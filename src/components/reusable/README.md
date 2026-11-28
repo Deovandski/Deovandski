@@ -25,7 +25,8 @@ and a project without translations just shows the English.
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
-| [RepoPulse.astro](RepoPulse.astro) | A dashboard of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`): pick all active repos or one; tiles (commits, issues, pull requests, median time to close and merge, longest streak, share co-authored with Claude) and charts (commits per week, lines added and deleted, weekday × hour heatmap, languages, a year day by day, a table of repos), plus a History section (when each old repo ran, commits per year). "As of …" says when it was pulled. Every chart has a "Show the numbers" table; colours checked with the dataviz validator. | Management tab (#334) |
+| [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
+| [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (PixelPet's shapes, drawn at build time) under a speech bubble. Lifts once the page's scripts and fonts are ready. | Every page: Peeta, "Please wait a sec" (#337) |
 | [ReelPicker.astro](ReelPicker.astro) | A View-Master-style picker: cards around the rim of a round plate, seen through a window that shows one card and slivers of its neighbours; drag or swipe to turn the plate, it snaps to a card. `orientation="horizontal"` lays the cards out in a flat row instead, the neighbours coming straight in from the left and right. Each card has a name, a detail line and an art box for a picture. | Concert tab (Saturday Night Fever routines, inside StageDancer); Photographer tab (the photo themes, as a flat horizontal row, inside ThemeGallery) |
 | [PlanetLap.astro](PlanetLap.astro) | How far around a planet a distance goes, Reus-style (the planet cut in half, seen side on), animated like an in-flight map: a little cyclist rides from the start flag, then the map keeps zooming in and out between the nearest places and the far ones, with a next-stop panel and distances to go, fossils under the surface, and an optional chaser that runs after the rider. | Cycling tab (from Fargo, ND), with Ursu Sintasus giving chase |
 | [PhotoQuiz.astro](PhotoQuiz.astro) | Guess where a photo was taken: rounds of photos (10 by default) with multiple-choice answers, a score card, and a helper slot under it who gives one freebie per game (narrows the answers to two), chats now and then, and shares fun facts after some answers. Every word is in the page, so it gets translated. | Traveler tab (Where in the World Was Deo?, #290) |
@@ -510,22 +511,50 @@ import stats from '../../content/pm/github-stats.json';
 | `label` | a short description | What it is, for screen readers. |
 | `class` | none | Extra class. |
 
-GitHub stats as a dashboard, drawn in the page (SVG, at the width it has, redrawn when that changes). One filter, a
-`<select>` of "All active repos" and each active repo, drives the tiles and the four charts: commits per week over 52
-weeks, lines added (up, teal) and deleted (down, orange) per week, a weekday × hour heatmap of when commits happen, and
-languages as ranked bars (top six and Other). "All active repos" adds a year of commits day by day (like GitHub's grid)
-and a table of the repos, where a name picks that repo. The History section shows the repos with no push in a year: a
-bar from each one's first to last commit on a shared year axis, and commits per year across every repo.
+GitHub mission control (#334, #337): the stats as a retro space console, drawn in the page (SVG, at the width it has,
+redrawn when that changes). Every repo counts the same; there's no repo picker.
 
-A repo the pull corrected by hand (`overrides` in `content/pm/github-repos.json`, #336) says so under its number ("5 of 5 commits
-(set by hand)").
+- **Readouts:** amber number windows (commits, issues closed and open, pull requests merged, median time to close and to
+  merge, longest streak), a needle gauge for the share co-authored with Claude, and "Mission elapsed time" counting up
+  from the first commit in any repo.
+- **The screen:** a green phosphor CRT with eight programs, picked with the **Display** knob (its placard lists them; a
+  number or a placard line turns the knob there): commits per week, lines added (up) and deleted (down), a weekday × hour
+  heatmap, languages, commits day by day, commits per year, when each repo ran, and every repo side by side (commits, with
+  the Claude part first). The **Time base** knob sets how many weeks programs 1, 2 and 5 show (13, 26 or 52). The
+  **Readout** switch flips the screen between the graph and a table of its numbers.
+- **Fleet status:** a lamp per repo, a link to it, lit when it was pushed in the past year.
 
-Tooltips show on hover and on keyboard focus (arrow keys, Home and End step through a chart's marks), over a
-full-height hover area per column so thin bars are easy to hit; every chart also has a "Show the numbers" table, so no
-value is only in a tooltip. Dates, weekdays and numbers are in the page's language; repo and language names aren't
-translated. Colours, checked with the dataviz palette validator against the dark surface: bars `--rp-mark` (#00a99c),
-lines deleted `--rp-mark-2` (#d36c00), heatmaps a five-step one-hue teal ramp `--rp-1` … `--rp-5` over `--rp-empty`; text
-and lines `--rp-text`, `--rp-muted`, `--rp-line`, `--rp-surface`. No animation.
+The knobs are sliders adapted from `IceFlasher` (drag, click to step, arrow keys, Home, End). Tooltips show on hover and
+on keyboard focus of the screen (arrow keys step through the marks); the table side shows every number. A repo the pull
+corrected by hand (`overrides` in `content/pm/github-repos.json`, #336) says "(set by hand)" in the table. Dates, weekdays
+and numbers are in the page's language; repo and language names aren't translated. Colours, checked with the dataviz
+palette validator against the screen (#03110a): bars `--rp-mark` (#12a854); lines deleted and commits with Claude
+`--rp-mark-2` (#de6c08), always with a legend and a gap; heatmaps a five-step one-hue green ramp `--rp-1` … `--rp-5` over
+`--rp-empty`. Screen text `--rp-text`, `--rp-muted`; the console `--rp-panel`, `--rp-ink`; number windows `--rp-amber`.
+With prefers-reduced-motion the needle, knobs and the screen's warm-up don't move.
+
+## PixelLoader
+
+```astro
+---
+import PixelLoader from './reusable/PixelLoader.astro';
+import { PIXEL_PETS } from '../lib/pixelPets';
+---
+<PixelLoader shapes={PIXEL_PETS.peeta.shapes} text="Please wait a sec" label="Loading" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `shapes` | (required) | The sprite on a 32 × 32 grid, the same shapes `PixelPet` takes. |
+| `text` | (required) | What the speech bubble says. |
+| `label` | `Loading` | What screen readers hear while it shows. |
+| `outline` | `#111` | The sprite's outline colour, or `none`. |
+
+A full-screen cover shown while the page loads, so nobody sees it half laid out (#337). It lifts once the page's scripts
+have run and its fonts are in (at most 1.5 s for fonts, 8 s in all), and never shows without JavaScript. The sprite is
+turned into pixels at build time (no image file). Put it once, first in `<body>` (Base.astro does). Theming:
+`--loader-bg`, `--loader-bubble`, `--loader-ink`, `--loader-px`. The sprite bobs and the dots blink only without
+prefers-reduced-motion.
 
 ## ReelPicker
 

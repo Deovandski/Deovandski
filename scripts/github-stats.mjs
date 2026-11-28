@@ -2,8 +2,8 @@
 // (or ask Claude to): it lists every repo Deo owns (forks left out; content/pm/github-repos.json is the fallback list, and
 // its order comes first), reads each one from GitHub's REST API, crunches the numbers and
 // writes content/pm/github-stats.json, which is committed. The build only reads that file (no network at build time),
-// and the dashboard shows when it was pulled ("As of …"). Repos pushed in the last 12 months are "active"; the rest
-// make the History section. All the repos are public; one pull uses about 100 requests.
+// and the dashboard shows when it was pulled ("As of …"). Every repo counts the same (#336: active and
+// History folded together); "active" (pushed in the last 12 months) only lights that repo's lamp. All the repos are public; one pull uses about 100 requests.
 //
 //   npm run github                     uses $GITHUB_TOKEN, or your `gh` login when it isn't set
 //   npm run github -- --overrides-only re-applies the overrides to the pulled file, without calling GitHub
@@ -128,8 +128,8 @@ function longestStreak(days) {
 
 const CLAUDE = /co-authored-by:\s*claude/i;
 const allDays = new Map(); // day -> commits across every repo
-const closeHours = []; // hours to close each issue, active repos (for the overall median)
-const mergeHours = []; // hours to merge each pull request, active repos
+const closeHours = []; // hours to close each issue, every repo (for the overall median)
+const mergeHours = []; // hours to merge each pull request, every repo
 const everyDay = []; // every commit day across every repo, for the overall streak
 
 async function repoStats(name) {
@@ -179,10 +179,8 @@ async function repoStats(name) {
   const prs = issues.filter(isPr);
   const hours = (a, b) => (Date.parse(b) - Date.parse(a)) / 3600000;
   const merged = prs.filter((p) => p.pull_request?.merged_at);
-  if (Date.now() - Date.parse(repo.pushed_at) < 365 * 86400000) {
-    closeHours.push(...onlyIssues.filter((i) => i.closed_at).map((i) => hours(i.created_at, i.closed_at)));
-    mergeHours.push(...merged.map((p) => hours(p.created_at, p.pull_request.merged_at)));
-  }
+  closeHours.push(...onlyIssues.filter((i) => i.closed_at).map((i) => hours(i.created_at, i.closed_at)));
+  mergeHours.push(...merged.map((p) => hours(p.created_at, p.pull_request.merged_at)));
   return {
     name,
     url: repo.html_url,

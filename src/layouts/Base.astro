@@ -5,6 +5,8 @@ import logo from '../assets/logo.png';
 import Starfield from '../components/Starfield.astro';
 import MikuDay from '../components/MikuDay.astro';
 import PhotoViewer from '../components/reusable/PhotoViewer.astro';
+import PixelLoader from '../components/reusable/PixelLoader.astro';
+import { PIXEL_PETS } from '../lib/pixelPets';
 import SettingsMenu from '../components/SettingsMenu.astro';
 import { url } from '../lib/url';
 
@@ -99,6 +101,8 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     </script>
   </head>
   <body class={bodyClass}>
+    <!-- Covers the page until its scripts have laid it out (#337): Peeta, from the Pets tab's pixel art. -->
+    <PixelLoader shapes={PIXEL_PETS.peeta.shapes} text="Please wait a sec" label="Loading" />
     <Starfield />
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">

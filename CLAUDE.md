@@ -215,12 +215,15 @@ Steam, Xbox and Takeout: run `npm run github` (it uses `$GITHUB_TOKEN`, or your 
 calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows when it was pulled.
 
 - **Which repos:** every repo Deo owns, forks left out. `content/pm/github-repos.json` sets the order and is the whole list
-  when the token can't list an account's repos (a Claude session). Repos pushed in the last 12 months are active; the rest
-  are History.
+  when the token can't list an account's repos (a Claude session). Every repo counts the same (#337 folded active and History
+  together); a repo pushed in the last 12 months only gets a lit lamp under Fleet status.
 - **Public numbers only:** counts, dates, languages and weekly totals. No code, no file names, nobody else's details.
 - **Overrides** (#336): `overrides` in `content/pm/github-repos.json` corrects a repo after counting. `claudeShare: 1` marks
   Deo Keyboard Tester as all Claude (its commits have no Co-Authored-By line). `npm run github -- --overrides-only` re-applies
-  them to the pulled file without calling GitHub; the dashboard says "(set by hand)".
+  them to the pulled file without calling GitHub; the table of repos says "(set by hand)".
+- **The look** (#337): a retro mission control console. Amber number windows, a needle gauge for the Claude share, a green
+  phosphor screen with eight programs picked by the DISPLAY knob, a TIME BASE knob (13, 26 or 52 weeks), a READOUT switch
+  (graph or table) and a lamp per repo. There's no repo picker.
 - **Kanban board columns** would need a token with `read:project`; not pulled today.
 
 ## Building
