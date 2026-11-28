@@ -135,8 +135,8 @@ loose buttons in the tab (#260).
 
 ## Sub-tabs (the tree's third level)
 
-A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Games |
-Software on Developer, Life hacks | Project Management on Management, Seen live | Wishlist on Concert and Theater & Opera, Movies | TV shows
+A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Board Games |
+Card Games on Board/Card Games, Games | Software on Developer, Life hacks | Project Management on Management, Seen live | Wishlist on Concert and Theater & Opera, Movies | TV shows
 on Potato.
 
 - **Data:** list them in the tab's entry in `facets` (`src/pages/index.astro`) as `subs: [{ id, icon, label, hash }]`, 2 to

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import SplitFlap from './reusable/SplitFlap.astro';
 
-// The Win vs Loss score card at the top of the MTG tab. Numbers come from content/mtg.md
+// The Win vs Loss score card at the top of Board/Card Games › Card Games (was the MTG tab). Numbers come from content/mtg.md
 // ("Wins: 1" and "Losses: 5" lines near the top).
 const FILE = 'content/mtg.md';
 const text = readFileSync(resolve(FILE), 'utf8').replace(/<!--[\s\S]*?-->/g, '');

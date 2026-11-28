@@ -2,7 +2,6 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import GimmickPlay from '../components/GimmickPlay.astro';
-import FastTab from '../components/reusable/FastTab.astro';
 import ThemeGallery from '../components/reusable/ThemeGallery.astro';
 import DayGallery from '../components/reusable/DayGallery.astro';
 import '@fontsource/im-fell-english/400-italic.css';
@@ -47,6 +46,10 @@ import { Content as FishingMore } from '../../content/fishing/more.md';
 import { Content as PhotoStory } from '../../content/photography/story.md';
 import { Content as CookingStory } from '../../content/cooking/story.md';
 import { Content as PhotoCritique } from '../../content/photography/critique.md';
+import { Content as PhotoCritiqueBad } from '../../content/photography/critique-bad.md';
+import { Content as PaintCritique } from '../../content/painting/critique.md';
+import { Content as PaintCritiqueBad } from '../../content/painting/critique-bad.md';
+import CriticAppraisal from '../components/reusable/CriticAppraisal.astro';
 import { Content as TattooSources } from '../../content/tattoo-sources.md';
 import { Content as MentorSources } from '../../content/mentor-sources.md';
 import YouTube from '../components/reusable/YouTube.astro';
@@ -300,7 +303,10 @@ const facets: { id: string; icon: string; label: string; sortAs?: string; subs?:
   { id: 'author', icon: '✍️', label: 'Author' },
   { id: 'aviation', icon: '✈️', label: 'Aviation' },
   { id: 'biomarkers', icon: '🫀', label: 'Biomarker Lab' },
-  { id: 'boardgames', icon: '♟️', label: 'Board Games' },
+  { id: 'boardgames', icon: '♟️', label: 'Board/Card Games', subs: [
+    { id: 'board', icon: '♟️', label: 'Board Games', hash: '#boardgames' },
+    { id: 'cards', icon: '🃏', label: 'Card Games', hash: '#mtg' },
+  ] },
   { id: 'botw', icon: '📼', label: 'BOTW' },
   { id: 'camping', icon: '⛺', label: 'Camping' },
   { id: 'churrasco', icon: '🥩', label: 'Churrasco' },
@@ -328,7 +334,6 @@ const facets: { id: string; icon: string; label: string; sortAs?: string; subs?:
     { id: 'pm', icon: '📋', label: 'Project Management', hash: '#pm' },
   ] },
   { id: 'mentor', icon: '🔥', label: 'Mentor' },
-  { id: 'mtg', icon: '🃏', label: 'MTG' },
   { id: 'multilingual', icon: '🗣️', label: 'Multilingual' },
   { id: 'musician', icon: '🎶', label: 'Musician' },
   { id: 'painting', icon: '🖌️', label: 'Painting/Drawing' },
@@ -351,12 +356,12 @@ const facets: { id: string; icon: string; label: string; sortAs?: string; subs?:
 // below sorts them, so the order of these lists doesn't matter; they're kept A to Z anyway so they read the same.
 // No facet opens by default: visitors grow a branch, then pick a facet.
 const branches = [
-  { id: 'craft', icon: '💼', label: 'Craft', blurb: 'What Deo builds, writes, plays and paints.', facets: ['author', 'dev', 'influencer', 'musician', 'painting', 'pm'] },
+  { id: 'craft', icon: '💼', label: 'Craft', blurb: 'What Deo builds, writes, shares and manages.', facets: ['author', 'dev', 'influencer', 'pm'] },
   { id: 'explorer', icon: '🌏', label: 'Explorer', blurb: 'Where Deo goes and the languages he speaks there.', facets: ['aviation', 'camping', 'fishing', 'multilingual', 'photographer', 'traveler'] },
   { id: 'frontrow', icon: '🎟️', label: 'Front Row', blurb: 'What Deo watches: live shows, the diva herself, anime, and the movies and TV worth (or not worth) the time.', facets: ['anime', 'botw', 'concert', 'miku', 'potato', 'theater'] },
   { id: 'hearth', icon: '🏡', label: 'Hearth', blurb: 'Family, pets, the grill, the kitchen, and the body that carries it all.', facets: ['biomarkers', 'churrasco', 'cooking', 'family', 'pets'] },
   { id: 'philosophy', icon: '🧭', label: 'Philosophy', blurb: 'How Deo thinks: mortality, mentoring, discipline, desire and ink.', facets: ['cycling', 'death', 'gym', 'lust', 'mentor', 'tattoo'] },
-  { id: 'play', icon: '🕹️', label: 'Play', blurb: 'Games at the table and on the screen, cards included.', facets: ['boardgames', 'dnd', 'gamer', 'mtg'] },
+  { id: 'play', icon: '🕹️', label: 'Play', blurb: 'Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.', facets: ['boardgames', 'dnd', 'gamer', 'musician', 'painting'] },
 ];
 
 // Every facet must sit in exactly one branch, and a branch holds at most 6 (one row of the tree).
@@ -866,9 +871,10 @@ const nf = new Intl.NumberFormat('en-US');
       <div class="story">
         <PhotoStory />
       </div>
-      <FastTab title="The critic's appraisal (by Claude)" summary="Overly fancy, by request" id="photographer-critique" class="critique">
-        <div class="critique__text"><PhotoCritique /></div>
-      </FastTab>
+      <div class="critics">
+        <CriticAppraisal mood="good" id="photographer-critique" summary="Overly fancy, by request"><PhotoCritique /></CriticAppraisal>
+        <CriticAppraisal mood="bad" id="photographer-critique-bad" summary="Zero chill, also by request"><PhotoCritiqueBad /></CriticAppraisal>
+      </div>
       <ThemeGallery themes={[photography.all, ...photography.themes]} name="photographer" label="Pick a theme" empty="Photos are on their way." />
     </section>
 
@@ -1040,16 +1046,21 @@ const nf = new Intl.NumberFormat('en-US');
           upper limit in this skill, but fortunately I know the right people with the skills to help transform my ideas into reality. Regardless, I still push myself to at least try!
         </p>
       </div>
+      <div class="critics">
+        <CriticAppraisal mood="good" id="painting-critique" summary="Overly fancy, by request"><PaintCritique /></CriticAppraisal>
+        <CriticAppraisal mood="bad" id="painting-critique-bad" summary="Zero chill, also by request"><PaintCritiqueBad /></CriticAppraisal>
+      </div>
       <PhotoGrid photos={painting} name="painting" caption="date" empty="Paintings and drawings are on their way." />
     </section>
 
     <section class="panel" role="region" id="panel-boardgames" aria-labelledby="tab-boardgames" tabindex="0" hidden>
-      <Sections data={boardgames} id="boardgames" slots={1} empty="Board game nights are on their way." photoAlt={(t) => `Board games: ${t}`} />
-    </section>
-
-    <section class="panel" role="region" id="panel-mtg" aria-labelledby="tab-mtg" tabindex="0" hidden>
-      <MtgScore />
-      <Sections data={mtg} id="mtg" slots={1} empty="Magic: The Gathering decks and stories are on their way." photoAlt={(t) => `Magic: The Gathering: ${t}`} />
+      <div id="boardgames-board" role="region" aria-labelledby="sub-boardgames-board" data-sub-panel>
+        <Sections data={boardgames} id="boardgames" slots={1} empty="Board game nights are on their way." photoAlt={(t) => `Board games: ${t}`} />
+      </div>
+      <div id="boardgames-cards" role="region" aria-labelledby="sub-boardgames-cards" data-sub-panel hidden>
+        <MtgScore />
+        <Sections data={mtg} id="mtg" slots={1} empty="Magic: The Gathering decks and stories are on their way." photoAlt={(t) => `Magic: The Gathering: ${t}`} />
+      </div>
     </section>
 
     <section class="panel" role="region" id="panel-concert" aria-labelledby="tab-concert" tabindex="0" hidden>
@@ -1428,11 +1439,15 @@ const nf = new Intl.NumberFormat('en-US');
   .panel > :last-child { margin-bottom: 0; }
 
   .story { max-width: var(--measure); }
-  /* Photographer: Claude's over-the-top critique, in italics, in IM Fell English (already used by Churrasco). */
-  .critique { max-width: var(--measure); margin: 1.25rem 0 1.5rem; --fasttab-accent: var(--teal); --fasttab-muted: var(--muted); }
-  .critique__text { font-family: 'IM Fell English', Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.12rem; line-height: 1.6; }
-  .critique__text :global(p) { margin: 0 0 0.9rem; }
-  .critique__text :global(em) { font-style: normal; }
+  /* Photographer and Painting/Drawing: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
+     keeps IM Fell English (already used by Churrasco). */
+  .critics {
+    margin: 1.25rem 0 1.5rem;
+    --critic-measure: var(--measure);
+    --critic-good-font: 'IM Fell English', Georgia, 'Times New Roman', serif;
+    --critic-accent: var(--teal);
+    --critic-muted: var(--muted);
+  }
   .story .pills { margin-top: 1.5rem; }
   .dev-headline {
     font-family: var(--font-display);
