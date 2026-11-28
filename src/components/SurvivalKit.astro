@@ -62,16 +62,26 @@ const guide = url('/survival/');
     text-align: center;
     box-shadow: inset 0 0 0 2px #1d2614;
   }
+  /* Monospace has no good glyphs for these scripts. */
+  .survival-kit__warn:is(:lang(ar), :lang(hi), :lang(th), :lang(zh), :lang(ja), :lang(ko)) {
+    font-family: inherit;
+  }
   .survival-kit {
     --switch-size: 0.95rem;
   }
+  /* Both options side by side, even on a phone: on a narrow screen (or with a
+     long translation) each half shares the width and its label wraps. */
   .survival-kit :global(.pill-switch) {
     margin-bottom: 1rem;
     flex-wrap: nowrap;
   }
-  /* Both options side by side, even on a phone. */
   .survival-kit :global(.pill-switch button) {
+    flex: 0 1 auto;
+    min-width: 0;
     padding-inline: 0.75rem;
+    white-space: normal;
+    line-height: 1.2;
+    overflow-wrap: normal;
   }
   .survival-kit__guide {
     max-width: 30rem;
