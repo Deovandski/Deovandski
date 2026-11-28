@@ -1,6 +1,6 @@
 # Board Games
 
-Edit and push; the Board Games tab rebuilds from this file.
+Edit and push; the Board Games sub-tab (Board/Card Games) rebuilds from this file.
 
 - Each `##` heading is one card (a game, a game night, a group...).
 - The plain text under it is the short description.

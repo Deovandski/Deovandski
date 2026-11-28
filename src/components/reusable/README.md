@@ -12,7 +12,7 @@ and a project without translations just shows the English.
 
 | Component | What it is | Used on |
 |---|---|---|
-| [SplitFlap.astro](SplitFlap.astro) | Split-flap (Solari board) display for a number or short word. It flips into place the first time it scrolls into view. | MTG tab (Win vs Loss) |
+| [SplitFlap.astro](SplitFlap.astro) | Split-flap (Solari board) display for a number or short word. It flips into place the first time it scrolls into view. | Board/Card Games tab, Card Games sub-tab (MTG Win vs Loss) |
 | [LedClock.astro](LedClock.astro) + [fonts/](fonts/) | Countdown in red LED digits: years, days, hours, minutes, seconds. It blinks and shows a message at zero. | Death tab |
 | [EasterEggBanner.astro](EasterEggBanner.astro) | A hidden banner (picture, title, message, Close) that your script shows when a visitor does something. In the page, or floating at the bottom of the screen. | Lust tab (Ara ara~ / didn't take the bait), the 10- and 20-facets easter eggs, Ursu Sintasus in Around the World in 80 Gears |
 | [IconMeter.astro](IconMeter.astro) | A quantity shown as a row of icons, with the last one partly filled (650 lb ÷ 500 lb per cow = 1.3 cows). | Churrasco tab (cow-meter) |
@@ -63,6 +63,7 @@ and a project without translations just shows the English.
 | [LedMatrix.astro](LedMatrix.astro) | A grid of round LEDs to draw on (click, drag, right-click erases, keyboard too), sized to fit the width. Starts with a stick figure and "Huehuehue" (or "Hue"). Clear, Reset, and Download (a PNG of the painting, glow included). From the LED Matrix Manager site. | Painting tab |
 | [DiceTray.astro](DiceTray.astro) | A row of dice (d4 to d20), each tumbling in its own sunken pit when clicked, with a Roll all button and total. Miku colours by default. | D&D tab |
 | [FastTab.astro](FastTab.astro) | A collapsible section in the style of D365 F&O FastTabs: bold title, summary fields on the right while collapsed, a chevron, and optional Expand all / Collapse all buttons. Built on `<details>`, so it works without JavaScript. | Playground page (one per gimmick, titled "Name (Tab facet)" through the `title` slot) |
+| [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in an elegant italic serif, `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer and Painting/Drawing tabs (#338) |
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. Put it once in the layout. | Every page (in `Base.astro`) |
 | [SourceList.astro](SourceList.astro) | A reading list of the people and works a page builds on ("Shoulders I stand on"): name in bold, work in italics, the idea, a link. Takes a Markdown list in its slot. | Death and Mentor tabs, inside their Links boxes |
 | [PillSwitch.astro](PillSwitch.astro) | A centred pill switch between two or more views ("📺 TV shows \| 🎬 Movies"): pressing an option shows its panel and hides the others; arrow keys, Home and End move between options. | Biomarker Lab tab (inside `MetricLab`); tabs with two lists use sub-tabs in the facet tree instead (#296) |
@@ -1205,6 +1206,33 @@ import DiceTray from './reusable/DiceTray.astro';
 Each die tumbles in its own sunken pit and lands on a result; a natural max or 1 on a d20 gets a pop.
 Theme with `--dice-face` (default Miku teal `#39c5bb`), `--dice-edge`, `--dice-ink`, `--dice-crit`
 (Miku pink `#e12885`), `--dice-pit` and `--dice-text`. Reduced motion skips the tumble.
+
+## CriticAppraisal
+
+```astro
+---
+import CriticAppraisal from './reusable/CriticAppraisal.astro';
+import { Content as Good } from '../content/critique.md';
+import { Content as Bad } from '../content/critique-bad.md';
+---
+<CriticAppraisal mood="good" id="gallery-critique" summary="Overly fancy"><Good /></CriticAppraisal>
+<CriticAppraisal mood="bad" id="gallery-critique-bad" summary="Zero chill"><Bad /></CriticAppraisal>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `mood` | (required) | `'good'` or `'bad'`: the look and the default title. |
+| `critic` | `"Claude"` | Who wrote it, for the default title: "The critic's appraisal (By Good Mood Claude)" / "(By Bad Mood Claude)". |
+| `title` | none | Replaces the whole default title. |
+| `summary` | `""` | Text on the right of the header while collapsed. |
+| `id` | none | Anchor: `#id` opens it and scrolls to it. |
+| `open` | `false` | Start expanded. |
+
+The slot is the appraisal (paragraphs, with `<em>` for the titles of works: plain in the good mood, yellow highlighter in
+the bad one). Theme with `--critic-good-font` (default Georgia, italic), `--critic-accent`, `--critic-muted`,
+`--critic-bad-ink`, `--critic-bad-shout` (red), `--critic-bad-paper` (black), `--critic-bad-tape` (yellow) and
+`--critic-measure` (default `70ch`). Reduced motion turns off the bad critic's shake. Copy `FastTab.astro` and the
+`fonts/Anton-Regular-*.woff2` files (with `fonts/ANTON-LICENSE.txt`) along with it.
 
 ## FastTab
 
