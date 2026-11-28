@@ -18,6 +18,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);
 - Dino Ambush's rounds won and lost (`dino-ambush`);
 - Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`);
+- the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of

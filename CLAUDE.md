@@ -237,7 +237,9 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
   "Save for offline" button asks the worker to save it again (the `save-page` message). The installed app tells the user
   once (`SurvivalNotice`, `survival-notice` in local storage); Settings and the app's long-press shortcuts link to it.
 - **English first:** the guide's text is translated one language per PR, after the English settles (Deo, #344).
-- The Field kit (compass, GPS, signals, timers) behind the Camping tab's ▶ Play comes next, in its own PR.
+- **Field kit** (`FieldKit`, the Camping tab's ▶ Play): compass, GPS with MGRS, up to three marks with the way back,
+  SOS on the flashlight or screen, Morse, a whistle, sun and moon, and timers. Position is read only when asked and
+  never sent; marks and a running timer are saved under `field-kit`.
 
 ## Building
 
