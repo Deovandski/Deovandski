@@ -1,7 +1,8 @@
-// Service worker: lets the installed app (and the site in Chrome) open the QR Code and Playground pages with no signal.
+// Service worker: lets the installed app (and the site in Chrome) open the QR Code, Playground and Survival guide pages
+// with no signal.
 //
 // What it saves on the phone:
-//   - the QR Code and Playground pages with everything they load (CSS, scripts, images such as the header
+//   - the QR Code, Playground and Survival guide (#344) pages with everything they load (CSS, scripts, images such as the header
 //     logo and the Whack-a-Miku sprite), and the home page
 //     with its CSS and scripts only, read from their HTML when the worker installs;
 //   - afterwards, any CSS, script or font the site loads (small, and the file names change with
@@ -15,12 +16,13 @@
 // after a deploy: #220.)
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
 const PLAYGROUND = new URL('playground/', SCOPE).href;
-const OFFLINE = [QR, PLAYGROUND]; // pages that must work offline
+const SURVIVAL = new URL('survival/', SCOPE).href;
+const OFFLINE = [QR, PLAYGROUND, SURVIVAL]; // pages that must work offline
 const PAGES = [SCOPE.href, ...OFFLINE];
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/shortcut-qr-96.png', 'icons/shortcut-playground-96.png', 'favicon.png'].map(
   (p) => new URL(p, SCOPE).href,
@@ -41,21 +43,24 @@ function assetsOf(html, pageUrl, withImages) {
   return [...found];
 }
 
+// Saves one page and the files it needs. The offline pages' files must all be saved; the home page's are best effort.
+async function savePage(cache, page) {
+  const res = await fetch(page, { cache: 'no-cache' });
+  if (!res.ok) return false;
+  const html = await res.clone().text();
+  await cache.put(page, res);
+  const offline = OFFLINE.includes(page);
+  const files = assetsOf(html, page, offline);
+  if (offline) await cache.addAll(files);
+  else await Promise.allSettled(files.map((f) => cache.add(f)));
+  return true;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      for (const page of PAGES) {
-        const res = await fetch(page, { cache: 'no-cache' });
-        if (!res.ok) continue;
-        const html = await res.clone().text();
-        await cache.put(page, res);
-        // The offline pages' files must all be saved; the home page's are best effort.
-        const offline = OFFLINE.includes(page);
-        const files = assetsOf(html, page, offline);
-        if (offline) await cache.addAll(files);
-        else await Promise.allSettled(files.map((f) => cache.add(f)));
-      }
+      for (const page of PAGES) await savePage(cache, page);
       await Promise.allSettled(EXTRA.map((f) => cache.add(f)));
       await self.skipWaiting();
     })(),
@@ -68,6 +73,22 @@ self.addEventListener('activate', (event) => {
       for (const key of await caches.keys()) if (key.startsWith('deovandski-') && key !== CACHE) await caches.delete(key);
       await self.clients.claim();
     })(),
+  );
+});
+
+// "Save for offline" (the Survival guide's button, #344): the page asks to save one of the offline pages again, and
+// hears back { ok } on the port it sent.
+self.addEventListener('message', (event) => {
+  const { data } = event;
+  if (data?.type !== 'save-page') return;
+  const page = OFFLINE.find((p) => p === data.url);
+  const reply = (ok) => event.ports[0]?.postMessage({ ok });
+  if (!page) return reply(false);
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => savePage(cache, page))
+      .then(reply, () => reply(false)),
   );
 });
 

@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 
 // The web app manifest: what Android (and desktop Chrome) need to install the site as an app.
 // Every address starts with the base path (/Deovandski/ on GitHub Pages), so it's built here, not in public/.
-// Long-pressing the installed app's icon shows the shortcuts (QR Code → /qr/, Playground → /playground/).
+// Long-pressing the installed app's icon shows the shortcuts (QR Code → /qr/, Playground → /playground/,
+// Survival guide → /survival/, #344).
 export const GET: APIRoute = () => {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const manifest = {
@@ -34,6 +35,12 @@ export const GET: APIRoute = () => {
         description: 'Every game and toy from the tabs (works offline)',
         url: `${base}playground/`,
         icons: [{ src: `${base}icons/shortcut-playground-96.png`, sizes: '96x96', type: 'image/png' }],
+      },
+      {
+        name: 'Survival guide',
+        short_name: 'Survival',
+        description: 'The survival guide (works offline)',
+        url: `${base}survival/`,
       },
     ],
   };

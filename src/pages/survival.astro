@@ -1,0 +1,385 @@
+---
+// Survival guide (/survival/, #344): the Camping tab's offline survival guide. Short, punchy chapters in Deo's voice,
+// summarized from the U.S. Army survival manual FM 3-05.70 (content/survival/*.md, one file per chapter), each with a
+// pixel scene of Deo in survival mode (SurvivalScene). One page, so the service worker can keep all of it on the phone:
+// public/sw.js saves it when the app installs, and the "Save for offline" button re-saves it (after an update, or in a
+// browser that hasn't). Search, the "Help now" buttons and the chapter list work offline too.
+import type { MarkdownInstance } from 'astro';
+import Base from '../layouts/Base.astro';
+import SurvivalScene from '../components/reusable/SurvivalScene.astro';
+import { url } from '../lib/url';
+
+type Chapter = { n: number; id: string; title: string; tagline: string; scene: string; alt: string; source: string };
+const files = import.meta.glob<MarkdownInstance<Chapter>>('/content/survival/[0-9]*.md', { eager: true });
+const chapters = Object.values(files).sort((a, b) => a.frontmatter.n - b.frontmatter.n);
+
+// The "Help now" buttons: the chapters you need in a hurry.
+const helpNow = [
+  { id: 'signaling', icon: '🆘', label: 'Get found' },
+  { id: 'first-aid', icon: '🩹', label: 'Bleeding or hurt' },
+  { id: 'water', icon: '💧', label: 'Water' },
+  { id: 'cold', icon: '🥶', label: 'Freezing' },
+  { id: 'desert', icon: '🥵', label: 'Too hot' },
+  { id: 'direction', icon: '🧭', label: 'Lost' },
+];
+---
+
+<Base title="Survival guide" description="Deo's offline survival guide: short, punchy chapters summarized from the U.S. Army survival manual, with pixel art. Works with no signal in the installed app.">
+  <div class="survival" data-survival>
+    <div class="survival__strings" hidden data-llms-skip>
+      <span data-k="saved">Saved for offline on this device. Works with no signal.</span>
+      <span data-k="notSaved">Not saved for offline yet.</span>
+      <span data-k="saving">Saving…</span>
+      <span data-k="failed">Couldn’t save it. Check your connection and try again.</span>
+      <span data-k="noWorker">This browser can’t keep pages offline. Install the app, or try Chrome, Edge or Safari.</span>
+      <span data-k="ios">On iPhone and iPad, add this site to your Home Screen to keep the guide offline: Safari clears saved pages after about a week without a visit.</span>
+      <span data-k="none">Nothing matches. Try another word.</span>
+      <span data-k="count">{'{n}'} chapters match</span>
+    </div>
+
+    <header class="survival__head">
+      <p class="survival__kicker">Camping › Survival guide</p>
+      <h1>Survival guide</h1>
+      <p class="survival__lede">
+        Hopefully you’re reading this on the couch. If you’re reading it in the woods with one bar of battery: hit <strong>Help now</strong>,
+        breathe, and keep reading.
+      </p>
+      <p>
+        Short and punchy on purpose: the U.S. Army survival manual (FM 3-05.70) boiled down, in my words, with Claude’s help. Every chapter says
+        which part of the manual it comes from. It’s a primer, not medical advice, and it doesn’t replace a map, a charged phone or a real
+        first-aid course.
+      </p>
+    </header>
+
+    <section class="survival__offline" aria-labelledby="survival-offline-h">
+      <h2 id="survival-offline-h">📴 Works offline</h2>
+      <p>
+        Install this site as an app (Settings › App) and this whole guide is kept on your phone, so it opens with no signal. Already
+        installed? It’s saved. The button saves it again after an update, or in a browser that hasn’t saved it yet.
+      </p>
+      <p class="survival__status" data-status role="status" aria-live="polite">…</p>
+      <p class="survival__ios" data-ios hidden></p>
+      <button type="button" class="survival__save" data-save>⬇ Save for offline</button>
+    </section>
+
+    <nav class="survival__help" aria-labelledby="survival-help-h">
+      <h2 id="survival-help-h">🚨 Help now</h2>
+      <ul>
+        {
+          helpNow.map((h) => (
+            <li>
+              <a href={`#${h.id}`}>
+                <span aria-hidden="true">{h.icon}</span> {h.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section class="survival__index" aria-labelledby="survival-index-h">
+      <h2 id="survival-index-h">Chapters</h2>
+      <label class="survival__search">
+        <span>Search the guide</span>
+        <input type="search" data-search placeholder="fire, snake, water…" autocomplete="off" />
+      </label>
+      <p class="survival__count" data-count aria-live="polite"></p>
+      <ol class="survival__toc">
+        {
+          chapters.map(({ frontmatter: c }) => (
+            <li data-toc={c.id}>
+              <a href={`#${c.id}`}>
+                <b>{c.title}</b>
+                <span>{c.tagline}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    {
+      chapters.map(({ frontmatter: c, Content }) => (
+        <article class="survival__chapter" id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-h`}>
+          <SurvivalScene scene={c.scene} label={c.alt} class="survival__scene" />
+          <div class="survival__body">
+            <p class="survival__n">Chapter {c.n}</p>
+            <h2 id={`${c.id}-h`}>{c.title}</h2>
+            <p class="survival__tagline">{c.tagline}</p>
+            <Content />
+            <p class="survival__source">Source: {c.source}</p>
+            <p class="survival__top">
+              <a href="#survival-index-h">↑ All chapters</a>
+            </p>
+          </div>
+        </article>
+      ))
+    }
+
+    <footer class="survival__foot">
+      <p>
+        Summarized from <cite>FM 3-05.70, Survival</cite> (U.S. Army, May 2002), a U.S. Government work. The pixel art is mine (well, pixel me).
+        <a href={url('/') + '#camping'}>Back to the Camping tab</a>.
+      </p>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .survival {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+  }
+  .survival__kicker {
+    margin: 0;
+    color: var(--muted, #9aa8bb);
+    font-size: 0.9em;
+  }
+  .survival__head h1 {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .survival__lede {
+    font-size: 1.1em;
+  }
+  .survival__offline,
+  .survival__help,
+  .survival__index {
+    margin: 1.2rem 0;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--night-2, #0e1636);
+    border: 1px solid rgba(190, 200, 209, 0.14);
+  }
+  .survival h2 {
+    margin: 0 0 0.5rem;
+  }
+  .survival__status {
+    font-weight: 700;
+  }
+  .survival__status[data-ok='1'] {
+    color: #6fe3a1;
+  }
+  .survival__ios {
+    color: #ffd27a;
+  }
+  .survival__save {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 10px;
+    border: 0;
+    background: var(--teal, #2ec4b6);
+    color: #04201c;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .survival__save:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .survival__help ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .survival__help ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .survival__help a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    background: #b3261e;
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .survival__help a:hover,
+  .survival__help a:focus-visible {
+    background: #d8433a;
+  }
+  .survival__search {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-weight: 700;
+  }
+  .survival__search input {
+    min-height: 44px;
+    padding: 0 0.8rem;
+    border-radius: 10px;
+    border: 1px solid rgba(190, 200, 209, 0.3);
+    background: #070b1f;
+    color: inherit;
+    font: inherit;
+  }
+  .survival__count {
+    min-height: 1.2em;
+    margin: 0.4rem 0;
+    color: var(--muted, #9aa8bb);
+  }
+  .survival__toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.4rem 1rem;
+    margin: 0;
+    padding-inline-start: 1.6rem;
+  }
+  .survival__toc a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  .survival__toc b {
+    color: var(--teal, #2ec4b6);
+  }
+  .survival__toc span {
+    color: var(--muted, #9aa8bb);
+    font-size: 0.9em;
+  }
+  .survival__chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(190, 200, 209, 0.14);
+    scroll-margin-top: 80px;
+  }
+  .survival__scene {
+    max-width: 420px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+  @media (min-width: 820px) {
+    .survival__chapter {
+      grid-template-columns: 300px minmax(0, 1fr);
+      align-items: start;
+    }
+    .survival__scene {
+      position: sticky;
+      top: 90px;
+    }
+  }
+  .survival__n {
+    margin: 0;
+    color: var(--muted, #9aa8bb);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .survival__tagline {
+    margin-top: -0.2rem;
+    font-style: italic;
+    color: #ffd27a;
+  }
+  .survival__body :global(blockquote) {
+    margin: 1rem 0;
+    padding: 0.6rem 0.9rem;
+    border-inline-start: 4px solid var(--teal, #2ec4b6);
+    background: rgba(46, 196, 182, 0.08);
+    border-radius: 0 8px 8px 0;
+    font-weight: 700;
+  }
+  .survival__source {
+    color: var(--muted, #9aa8bb);
+    font-size: 0.85em;
+  }
+  .survival__top {
+    margin: 0;
+    font-size: 0.9em;
+  }
+  .survival__foot {
+    margin-top: 2rem;
+    color: var(--muted, #9aa8bb);
+    font-size: 0.9em;
+  }
+  [data-chapter][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-survival]');
+  if (root) {
+    const words: Record<string, string> = {};
+    for (const s of root.querySelectorAll<HTMLElement>('.survival__strings [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+
+    // ---- Offline: is this page in the service worker's cache? The button asks the worker to save it again.
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const btn = root.querySelector<HTMLButtonElement>('[data-save]')!;
+    const ios = root.querySelector<HTMLElement>('[data-ios]')!;
+    const pageUrl = location.origin + location.pathname;
+    const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) {
+      ios.textContent = msg('ios');
+      ios.hidden = false;
+    }
+    const show = (ok: boolean) => {
+      status.textContent = ok ? msg('saved') : msg('notSaved');
+      status.dataset.ok = ok ? '1' : '0';
+    };
+    const check = async () => {
+      if (!('caches' in window) || !('serviceWorker' in navigator)) {
+        status.textContent = msg('noWorker');
+        btn.hidden = true;
+        return;
+      }
+      try {
+        show(!!(await caches.match(pageUrl)));
+      } catch {
+        show(false);
+      }
+    };
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      status.textContent = msg('saving');
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const worker = reg.active;
+        if (!worker) throw new Error('no worker');
+        const ok = await new Promise<boolean>((resolve) => {
+          const ch = new MessageChannel();
+          ch.port1.onmessage = (e) => resolve(!!e.data?.ok);
+          worker.postMessage({ type: 'save-page', url: pageUrl }, [ch.port2]);
+          setTimeout(() => resolve(false), 30000);
+        });
+        if (!ok) throw new Error('not saved');
+        show(true);
+      } catch {
+        status.textContent = msg('failed');
+        status.dataset.ok = '0';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    check();
+
+    // ---- Search: hides the chapters (and their list entries) that don't mention every word typed.
+    const input = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const text = new Map(chapters.map((c) => [c, (c.textContent ?? '').toLowerCase()]));
+    input.addEventListener('input', () => {
+      const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const c of chapters) {
+        const hit = terms.every((t) => text.get(c)!.includes(t));
+        c.hidden = !hit;
+        root.querySelector<HTMLElement>(`[data-toc="${c.dataset.chapter}"]`)!.hidden = !hit;
+        if (hit) n++;
+      }
+      count.textContent = !terms.length ? '' : n ? msg('count', { n }) : msg('none');
+    });
+  }
+</script>
