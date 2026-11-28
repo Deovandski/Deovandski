@@ -517,6 +517,9 @@ languages as ranked bars (top six and Other). "All active repos" adds a year of 
 and a table of the repos, where a name picks that repo. The History section shows the repos with no push in a year: a
 bar from each one's first to last commit on a shared year axis, and commits per year across every repo.
 
+A repo the pull corrected by hand (`overrides` in `content/pm/github-repos.json`, #336) says so under its number ("5 of 5 commits
+(set by hand)").
+
 Tooltips show on hover and on keyboard focus (arrow keys, Home and End step through a chart's marks), over a
 full-height hover area per column so thin bars are easy to hit; every chart also has a "Show the numbers" table, so no
 value is only in a tooltip. Dates, weekdays and numbers are in the page's language; repo and language names aren't

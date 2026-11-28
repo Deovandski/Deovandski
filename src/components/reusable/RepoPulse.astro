@@ -47,6 +47,7 @@ const strings: Record<string, string> = {
   all: 'All active repos',
   open: '{n} open',
   of: '{n} of {total} commits',
+  byHand: '{text} (set by hand)',
   fromTo: '{from} to {to}',
   days: '{n} days',
   day: '1 day',
@@ -537,6 +538,7 @@ const strings: Record<string, string> = {
     homepage: string | null;
     active: boolean;
     stale?: boolean;
+    overridden?: string[];
     languages: { name: string; bytes: number }[];
     commits: number;
     claude: number;
@@ -863,7 +865,8 @@ const strings: Record<string, string> = {
       t('streakSpan').textContent = r.streak.from ? msg('fromTo', { from: fmtDay(r.streak.from, { month: 'short', day: 'numeric' }), to: fmtDay(r.streak.to!) }) : '';
       const share = r.commits ? r.claude / r.commits : 0;
       t('claude').textContent = pct(share);
-      t('claudeOf').textContent = msg('of', { n: num(r.claude), total: num(r.commits) });
+      const of = msg('of', { n: num(r.claude), total: num(r.commits) });
+      t('claudeOf').textContent = r.overridden?.includes('claudeShare') ? msg('byHand', { text: of }) : of;
       t('claudeBar').style.width = `${share * 100}%`;
       const about = $('[data-about]');
       about.hidden = isAll;
