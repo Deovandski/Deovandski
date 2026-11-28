@@ -4,3 +4,10 @@
 [dseg](https://github.com/keshikan/DSEG) package so `LedClock.astro` looks like an old red LED
 display. License: SIL Open Font License 1.1, see [DSEG-LICENSE.txt](DSEG-LICENSE.txt). Copy this
 folder along with `LedClock.astro` when you reuse the clock in another project.
+
+# Anton
+
+`Anton-Regular-latin.woff2`, `Anton-Regular-latin-ext.woff2` and `Anton-Regular-vietnamese.woff2` are **Anton** by
+The Anton Project Authors, copied unaltered from the [@fontsource/anton](https://fontsource.org/fonts/anton) 5.3.0
+package so `CriticAppraisal.astro`'s bad-mood critic shouts in a heavy, condensed face. License: SIL Open Font License
+1.1, see [ANTON-LICENSE.txt](ANTON-LICENSE.txt). Copy these files along with `CriticAppraisal.astro`.

@@ -1,6 +1,6 @@
 # MTG (Magic: The Gathering)
 
-Edit and push; the MTG tab rebuilds from this file.
+Edit and push; the Card Games sub-tab (Board/Card Games) rebuilds from this file.
 
 Wins: 1
 Losses: 5
