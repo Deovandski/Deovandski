@@ -5,6 +5,7 @@ import DiceTray from './reusable/DiceTray.astro';
 import DinoAmbush from './reusable/DinoAmbush.astro';
 import DrawingPad from './reusable/DrawingPad.astro';
 import DrumKit from './reusable/DrumKit.astro';
+import FieldKit from './reusable/FieldKit.astro';
 import FireMeter from './reusable/FireMeter.astro';
 import IceFlasher from './reusable/IceFlasher.astro';
 import IsoFarm from './reusable/IsoFarm.astro';
@@ -96,6 +97,13 @@ const trip = id === 'where-was-deo' ? await travelQuiz() : null;
 {id === 'led-painting' && <LedMatrix label="LED matrix to paint on. Click or drag to light LEDs; arrow keys and Space work too." />}
 {id === 'paper-plane' && <PaperPlane />}
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
+{
+  id === 'field-kit' && (
+    <FieldKit saveKey="field-kit" guideUrl={url('/survival/')}>
+      <p slot="notice">⚠️ This kit and the guide are for info only, not professional advice. Don’t fucking sue my arse. Huehuehue.</p>
+    </FieldKit>
+  )
+}
 {id === 'photo-shoot' && <PhotoShoot stamp="deovandski.com" label="A photo shoot through a camera: chibi pixel Deo in his yellow king&apos;s robes holds the pose you pick, in front of the background you pick." />}
 {
   id === 'pixel-pets' && (

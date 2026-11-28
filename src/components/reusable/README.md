@@ -57,6 +57,7 @@ and a project without translations just shows the English.
 | [PixelPet.astro](PixelPet.astro) | A little virtual pet in an egg-shaped handheld: feed, pet, play and clean up poop. Drawn from shapes on a 32×32 pixel grid; saves in the browser. | Pets tab (Bidu, Fluffy, Peeta) |
 | [KitKot.astro](KitKot.astro) | A parody social app idle game on a phone: post for views, likes and followers on a slot-machine schedule (near misses, a hidden hot post type, fatigue, streaks, energy). "Under the hood" names each trick, with sources. | Influencer tab |
 | [KitKotHood.astro](KitKotHood.astro) + [kitkot/tricks.ts](kitkot/tricks.ts) | KitKot's "Under the hood" list (each trick a social app plays on you, with its source) placed elsewhere on the page, laid out like SourceList; the tricks light up there while KitKot is played. | Influencer tab's Links box (#328) |
+| [FieldKit.astro](FieldKit.astro) | A rugged handheld for the outdoors: a compass (heading, a locked bearing and its back bearing), GPS (latitude/longitude, MGRS, altitude), up to three marks with the distance and bearing back, SOS on the flashlight (Chrome on Android) or the screen, Morse for any text, a three-blast whistle, sunrise/sunset/daylight left and the moon's phase (worked out on the phone), and timers for treating water or the edibility test that keep the screen on. Works offline; nothing is sent anywhere. | Camping tab, Playground (#344) |
 | [FireMeter.astro](FireMeter.astro) | A fireplace with bellows and a meter: each pump grows the fire, climbs the meter and shows a phrase for that level; maxing out "bonks" and resets. | Lust tab (ecchi-meter) |
 | [WhackAMole.astro](WhackAMole.astro) | Whack-a-mole in the corners of the screen: a character pops up, you whack it (click, tap or keys 1–4) before it hides, faster and faster for 30 s. | Miku tab (Whack-a-Miku) |
 | [DrawingPad.astro](DrawingPad.astro) | A surface to draw on with a pen: ink colours, needle sizes, eraser, clear and download. Ships as a tattoo practice skin; the surface, colours and sizes are props. | Tattoo tab |
@@ -459,6 +460,35 @@ Made for the Aviation tab (#187).
 
 Theming: `--plane-accent`, `--plane-text`. Keyboard: arrows move the corner and Enter creases; when
 throwing, up/down set the angle, left/right the power, Space throws.
+
+## FieldKit
+
+```astro
+---
+import FieldKit from './reusable/FieldKit.astro';
+---
+<FieldKit saveKey="field-kit" guideUrl="/survival/" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `saveKey` | `''` | Local storage key for the marks (up to three, with their position) and a running timer. `''` saves nothing. |
+| `guideUrl` | `''` | A survival guide to link the "how to" lines to (`#direction`, `#signaling`, `#water`, `#plants`). |
+| `label` | a short description | What it is, for screen readers. |
+
+Six tools on one olive-drab handheld with an LCD, picked with chunky buttons (a tablist, arrow keys move between them):
+
+- **Compass:** the phone's magnetometer (`deviceorientationabsolute`, or `webkitCompassHeading` on iOS after a tap to allow motion). The dial turns under a red lubber line. Lock a bearing to see its back bearing and how far to turn.
+- **GPS:** read only when you press Get position. It shows latitude/longitude, **MGRS** (checked against the `mgrs` library on seven points, including southern, Norway and Svalbard zones), accuracy and altitude. Copy puts both on the clipboard.
+- **Marks:** Camp, Car, Water, Trailhead or Spot, up to three. Each shows its distance and bearing from where you are, with an arrow once the compass runs.
+- **Signal:**
+  - SOS on the flashlight through the camera's torch (Chrome on Android); elsewhere a full-screen strobe that flashes under 2 times a second, with a warning, and stops on a tap.
+  - Morse for any text, on light, sound and vibration.
+  - A three-blast whistle at 3.15 kHz.
+- **Sun:** sunrise, sunset and daylight left from your position (the sunrise equation, on the phone), plus the moon's phase and how much of it is lit.
+- **Timer:** 30 or 60 minutes for treating water, 15 minutes or 8 hours for the edibility test, or any number of minutes. It keeps the screen on (Wake Lock) where the browser allows, beeps and buzzes at the end, and survives a reload, since the end time is saved.
+
+Theming: `--fk-body`, `--fk-lcd`, `--fk-ink`, `--fk-accent`. Words the script writes are in a hidden `.fk__strings` block.
 
 ## SurvivalScene
 
