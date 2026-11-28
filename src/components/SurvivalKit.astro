@@ -1,0 +1,124 @@
+---
+// The Camping tab's ▶ Play (#344, gimmick "field-kit"): Deo's one-line warning, then a PillSwitch between the
+// Survival guide (the "Help now" buttons and the chapter list, linking into /survival/) and the Field kit.
+// One copy: Gimmick.astro renders this for the Camping tab and the Playground alike.
+import PillSwitch from './reusable/PillSwitch.astro';
+import FieldKit from './reusable/FieldKit.astro';
+import { chapters, helpNow, disclaimer } from '../lib/survival';
+import { url } from '../lib/url';
+
+const guide = url('/survival/');
+---
+
+<div class="survival-kit">
+  <p class="survival-kit__warn" role="note">{disclaimer}</p>
+  <PillSwitch
+    label="Survival guide or field kit"
+    selected={1}
+    options={[
+      { id: 'survival-kit-tab-guide', controls: 'survival-kit-guide', label: '📖 Survival guide' },
+      { id: 'survival-kit-tab-kit', controls: 'survival-kit-kit', label: '🧰 Field kit' },
+    ]}
+  />
+  <div id="survival-kit-guide" role="tabpanel" aria-labelledby="survival-kit-tab-guide" class="survival-kit__guide" hidden>
+    <h3 class="survival-kit__h">🚨 Help now</h3>
+    <ul class="survival-kit__help">
+      {
+        helpNow.map((h) => (
+          <li>
+            <a href={`${guide}#${h.id}`}>
+              <span aria-hidden="true">{h.icon}</span> {h.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <h3 class="survival-kit__h">Chapters</h3>
+    <ol class="survival-kit__toc">
+      {
+        chapters.map(({ frontmatter: c }) => (
+          <li>
+            <a href={`${guide}#${c.id}`}>{c.title}</a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="survival-kit__all"><a href={guide}>Open the whole guide (works offline) →</a></p>
+  </div>
+  <div id="survival-kit-kit" role="tabpanel" aria-labelledby="survival-kit-tab-kit">
+    <FieldKit saveKey="field-kit" guideUrl={guide} />
+  </div>
+</div>
+
+<style>
+  .survival-kit__warn {
+    max-width: none;
+    margin: 0 0 0.8rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    background: #f2b705;
+    color: #1d2614;
+    font: 700 13px/1.35 ui-monospace, 'Courier New', monospace;
+    text-align: center;
+    box-shadow: inset 0 0 0 2px #1d2614;
+  }
+  .survival-kit {
+    --switch-size: 0.95rem;
+  }
+  .survival-kit :global(.pill-switch) {
+    margin-bottom: 1rem;
+    flex-wrap: nowrap;
+  }
+  /* Both options side by side, even on a phone. */
+  .survival-kit :global(.pill-switch button) {
+    padding-inline: 0.75rem;
+  }
+  .survival-kit__guide {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+  .survival-kit__h {
+    margin: 0.4rem 0 0.5rem;
+    font-size: 1.05em;
+  }
+  .survival-kit__help {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .survival-kit__help a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 48px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 12px;
+    background: #b3261e;
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .survival-kit__help a:hover,
+  .survival-kit__help a:focus-visible {
+    background: #d8433a;
+  }
+  .survival-kit__toc {
+    columns: 2 11rem;
+    margin: 0;
+    padding-inline-start: 1.6rem;
+  }
+  .survival-kit__toc li {
+    break-inside: avoid;
+    margin-bottom: 0.25rem;
+  }
+  .survival-kit__toc a {
+    color: var(--teal, #2ec4b6);
+  }
+  .survival-kit__all {
+    margin-top: 1rem;
+    font-weight: 800;
+  }
+</style>

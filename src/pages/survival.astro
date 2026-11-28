@@ -4,24 +4,10 @@
 // pixel scene of Deo in survival mode (SurvivalScene). One page, so the service worker can keep all of it on the phone:
 // public/sw.js saves it when the app installs, and the "Save for offline" button re-saves it (after an update, or in a
 // browser that hasn't). Search, the "Help now" buttons and the chapter list work offline too.
-import type { MarkdownInstance } from 'astro';
 import Base from '../layouts/Base.astro';
 import SurvivalScene from '../components/reusable/SurvivalScene.astro';
 import { url } from '../lib/url';
-
-type Chapter = { n: number; id: string; title: string; tagline: string; scene: string; alt: string; source: string };
-const files = import.meta.glob<MarkdownInstance<Chapter>>('/content/survival/[0-9]*.md', { eager: true });
-const chapters = Object.values(files).sort((a, b) => a.frontmatter.n - b.frontmatter.n);
-
-// The "Help now" buttons: the chapters you need in a hurry.
-const helpNow = [
-  { id: 'signaling', icon: '🆘', label: 'Get found' },
-  { id: 'first-aid', icon: '🩹', label: 'Bleeding or hurt' },
-  { id: 'water', icon: '💧', label: 'Water' },
-  { id: 'cold', icon: '🥶', label: 'Freezing' },
-  { id: 'desert', icon: '🥵', label: 'Too hot' },
-  { id: 'direction', icon: '🧭', label: 'Lost' },
-];
+import { chapters, helpNow, disclaimer } from '../lib/survival';
 ---
 
 <Base title="Survival guide" description="Deo's offline survival guide: short, punchy chapters summarized from the U.S. Army survival manual, with pixel art. Works with no signal in the installed app.">
@@ -40,6 +26,7 @@ const helpNow = [
     <header class="survival__head">
       <p class="survival__kicker">Camping › Survival guide</p>
       <h1>Survival guide</h1>
+      <p class="survival__disclaimer" role="note">{disclaimer}</p>
       <p class="survival__lede">
         Hopefully you’re reading this on the couch. If you’re reading it in the woods with one bar of battery: hit <strong>Help now</strong>,
         breathe, and keep reading.
@@ -51,7 +38,6 @@ const helpNow = [
       </p>
     </header>
 
-    <p class="survival__disclaimer" role="note">⚠️ This guide is for info only, not professional advice. Don’t fucking sue my arse. Huehuehue.</p>
 
     <section class="survival__offline" aria-labelledby="survival-offline-h">
       <h2 id="survival-offline-h">📴 Works offline</h2>
@@ -145,13 +131,13 @@ const helpNow = [
     font-size: 1.1em;
   }
   .survival__disclaimer {
-    margin: 1rem 0;
-    padding: 0.7rem 1rem;
-    border-radius: 12px;
+    margin: 0 0 0.8rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
     background: #f2b705;
     color: #1d2614;
-    font-weight: 800;
-    box-shadow: inset 0 0 0 3px #1d2614;
+    font: 700 13px/1.35 ui-monospace, 'Courier New', monospace;
+    box-shadow: inset 0 0 0 2px #1d2614;
   }
   .survival__offline,
   .survival__help,
