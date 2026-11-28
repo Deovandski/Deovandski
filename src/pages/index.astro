@@ -440,14 +440,23 @@ const camping = loadSections('content/camping.md', 'content/camping');
 const dnd = loadSections('content/dnd.md', 'content/dnd');
 // Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
 // under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
-const gameGroups = (dir: string) =>
-  loadThemes(dir, 'Game night')
-    .themes.map((t) => ({
-      id: t.id,
-      title: t.label,
-      photos: t.photos.map((p) => ({ ...p, alt: `${t.label}: ${p.alt}`, date: /^\d{4}-\d{2}-\d{2}/.test(p.file) ? p.file.slice(0, 10) : null })),
-    }))
+// An optional names.json in the folder gives a game its real name where a folder can't (colons): { "Firefly-The-Game": "Firefly: The Game" }.
+const gameGroups = (dir: string) => {
+  const namesFile = resolve(dir, 'names.json');
+  const names: Record<string, string> = existsSync(namesFile) ? JSON.parse(readFileSync(namesFile, 'utf8')) : {};
+  // loadThemes ids a theme by its folder name, lower case.
+  const nameFor = (id: string) => names[Object.keys(names).find((k) => k.toLowerCase() === id) ?? ''];
+  return loadThemes(dir, 'Game night')
+    .themes.map((t) => {
+      const title = nameFor(t.id) ?? t.label;
+      return {
+        id: t.id,
+        title,
+        photos: t.photos.map((p) => ({ ...p, alt: `${title}. ${p.alt}`, date: /^\d{4}-\d{2}-\d{2}/.test(p.file) ? p.file.slice(0, 10) : null })),
+      };
+    })
     .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+};
 const boardGames = gameGroups('content/boardgames');
 const cardGames = gameGroups('content/cardgames');
 // Cooking (#320): photos named YYYY-MM-DD-HHMMSS-Caption.jpg, grouped by day under a banner.
