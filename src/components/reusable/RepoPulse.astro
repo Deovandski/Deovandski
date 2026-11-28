@@ -489,9 +489,15 @@ const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
   .rp__ro .rp__lbl {
     min-height: 2.5em;
   }
+  /* Small print under a number, kept to one line: it shrinks with the console (down to 9px), so the streak's dates
+     ("Nov 11 – 27, 2026") fit a phone's half-width tile. */
   .rp__sub {
-    font: 600 11px/1.2 ui-monospace, 'Courier New', monospace;
+    font: 600 clamp(9px, 2.6cqi, 11px) / 1.2 ui-monospace, 'Courier New', monospace;
+    letter-spacing: -0.04em;
     color: var(--_ink2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .rp__ro--gauge {
     grid-column: 1 / -1;
@@ -1081,7 +1087,12 @@ const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
     t('close').textContent = dur(S.medianCloseHours);
     t('merge').textContent = dur(S.medianMergeHours);
     t('streak').textContent = S.streak.days === 1 ? msg('day') : msg('days', { n: num(S.streak.days) });
-    t('streakSpan').textContent = S.streak.from ? msg('fromTo', { from: fmtDay(S.streak.from, { month: 'short', day: 'numeric' }), to: fmtDay(S.streak.to!) }) : '';
+    // The streak's dates as one short range in the page's language ("Nov 11 – 27, 2026"), so it fits one line on a phone.
+    const range = (a: string, b: string) => {
+      const f = new Intl.DateTimeFormat(lang, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      return typeof f.formatRange === 'function' ? f.formatRange(dayOf(a), dayOf(b)) : msg('fromTo', { from: fmtDay(a, { month: 'short', day: 'numeric' }), to: fmtDay(b) });
+    };
+    t('streakSpan').textContent = S.streak.from ? range(S.streak.from, S.streak.to!) : '';
     const share = all.commits ? all.claude / all.commits : 0;
     t('claude').textContent = pct(share);
     t('claudeOf').textContent = msg('of', { n: num(all.claude), total: num(all.commits) });
