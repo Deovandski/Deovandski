@@ -50,6 +50,8 @@ import { Content as PhotoCritique } from '../../content/photography/critique.md'
 import { Content as PhotoCritiqueBad } from '../../content/photography/critique-bad.md';
 import { Content as PaintCritique } from '../../content/painting/critique.md';
 import { Content as PaintCritiqueBad } from '../../content/painting/critique-bad.md';
+import { Content as FishCritique } from '../../content/fishing/critique.md';
+import { Content as FishCritiqueBad } from '../../content/fishing/critique-bad.md';
 import CriticAppraisal from '../components/reusable/CriticAppraisal.astro';
 import { Content as TattooSources } from '../../content/tattoo-sources.md';
 import { Content as MentorSources } from '../../content/mentor-sources.md';
@@ -923,6 +925,10 @@ const nf = new Intl.NumberFormat('en-US');
         <YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short />
         <FishingMore />
       </div>
+      <div class="critics">
+        <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
+        <CriticAppraisal mood="bad" id="fishing-critique-bad" summary="Zero chill, also by request"><FishCritiqueBad /></CriticAppraisal>
+      </div>
       <PhotoGrid photos={fishing.photos} name="fishing" caption="text" empty="Fishing photos are on their way." />
     </section>
 
@@ -1482,7 +1488,7 @@ const nf = new Intl.NumberFormat('en-US');
   .panel > :last-child { margin-bottom: 0; }
 
   .story { max-width: var(--measure); }
-  /* Photographer and Painting/Drawing: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
+  /* Photographer, Painting/Drawing and Fishing: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
      keeps IM Fell English (already used by Churrasco). */
   .critics {
     margin: 1.25rem 0 1.5rem;
