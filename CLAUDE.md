@@ -236,7 +236,7 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
 - **Offline:** it's one page, listed in `OFFLINE` in `public/sw.js`, so the installed app keeps it from the start. Its
   "Save for offline" button asks the worker to save it again (the `save-page` message). The installed app tells the user
   once (`SurvivalNotice`, `survival-notice` in local storage); Settings and the app's long-press shortcuts link to it.
-- **English first:** the guide's text is translated one language per PR, after the English settles (Deo, #344).
+- **Translated with the page:** the guide and the Field kit are in all 14 languages (#346). New or changed English waits for the next translation batch like any other text; the Field kit's LCD and the warning strip switch to the page's own font for Arabic, Hindi, Thai, Chinese, Japanese and Korean (monospace has no good glyphs for those).
 - **▶ Play** (`src/components/SurvivalKit.astro`, gimmick `field-kit`): Deo's one-line warning (`disclaimer` in
   `src/lib/survival.ts`, also under the guide's title), then a PillSwitch: **Survival guide** (Help now and the chapter
   list, linking into /survival/) or the **Field kit**. Chapters and Help now come from `src/lib/survival.ts` (one source).

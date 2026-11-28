@@ -542,6 +542,20 @@ const strings: Record<string, string> = {
       transition: none;
     }
   }
+  /* Monospace has no good Arabic, Thai, Devanagari or CJK glyphs, and letter
+     spacing breaks Arabic joining: use the page's own font, unspaced, for those
+     scripts (numbers in .fk__big and the Morse code stay monospace). */
+  :is(.fk__lcd, .fk__btn, .fk__select select, .fk__brand, .fk__label, .fk__key):is(
+      :lang(ar),
+      :lang(hi),
+      :lang(th),
+      :lang(zh),
+      :lang(ja),
+      :lang(ko)
+    ) {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
 </style>
 
 <script>

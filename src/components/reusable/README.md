@@ -488,7 +488,7 @@ Six tools on one olive-drab handheld with an LCD, picked with chunky buttons (a 
 - **Sun:** sunrise, sunset and daylight left from your position (the sunrise equation, on the phone), plus the moon's phase and how much of it is lit.
 - **Timer:** 30 or 60 minutes for treating water, 15 minutes or 8 hours for the edibility test, or any number of minutes. It keeps the screen on (Wake Lock) where the browser allows, beeps and buzzes at the end, and survives a reload, since the end time is saved.
 
-Theming: `--fk-body`, `--fk-lcd`, `--fk-ink`, `--fk-accent`. Words the script writes are in a hidden `.fk__strings` block.
+Theming: `--fk-body`, `--fk-lcd`, `--fk-ink`, `--fk-accent`. Words the script writes are in a hidden `.fk__strings` block. On pages in Arabic, Hindi, Thai, Chinese, Japanese or Korean, the LCD and buttons drop the monospace font and the letter spacing (no good glyphs, and spacing breaks Arabic joining); big numbers and the Morse code stay monospace.
 
 ## SurvivalScene
 
