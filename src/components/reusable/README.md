@@ -20,7 +20,8 @@ and a project without translations just shows the English.
 | [RouteMap.astro](RouteMap.astro) | A map that joins places with a curved great-circle line, kept inside the area you choose, with pinch and button zoom. Leaflet plus your own outline file: no API key, no tile server, no tracking. | Family tab (Itaituba → Fargo) |
 | [PhotoGrid.astro](PhotoGrid.astro) | A grid of square photo cards, each captioned with a short description or the date the photo was taken (`--/--/----` when unknown). Photos carry data attributes for one shared lightbox. | Pets, Fishing, Photographer, Family (descriptions), Painting/Drawing (dates), Cooking (inside DayGallery) |
 | [ThemeGallery.astro](ThemeGallery.astro) | A photo gallery split into themes: a flat ReelPicker row of theme cards (cover photo, name, photo count) to flip left and right, and the grid below swaps to that theme's photos. Built from ReelPicker and PhotoGrid. | Photographer tab (#316) |
-| [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on PhotoGrid. | Cooking tab (#320) |
+| [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on BannerGallery. | Cooking tab (#320) |
+| [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board/Card Games tab (one banner per game, #117); Cooking (through DayGallery) |
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
@@ -1237,6 +1238,29 @@ the bad one). Theme the good letter with `--critic-good-font` (body, default Geo
 `--critic-muted` and `--critic-measure` (default `70ch`). Reduced motion turns off the drifting clouds and the sheen on
 the good letter and the bad critic's shake. Copy `FastTab.astro` and these files from `fonts/` (licences beside them)
 along with it: `Anton-Regular-*.woff2`, `GreatVibes-Regular-*.woff2` and `CormorantGaramond-SemiBold-*.woff2`.
+
+## BannerGallery
+
+```astro
+---
+import BannerGallery from './reusable/BannerGallery.astro';
+const groups = [{ id: 'catan', title: 'Catan', photos: [{ src: catanJpg, alt: 'Catan', date: '2024-03-02' }] }];
+---
+<BannerGallery groups={groups} name="games" caption="date" empty="Photos are on their way." />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `groups` | (required) | `{ id, title, detail?, datetime?, photos }`, in the order given; empty groups are left out. `detail` is a monospace extra after the title (translate="no"); with `datetime` it's a `<time>`. |
+| `name` | (required) | Prefix for the photo viewer's galleries: each group is `<name>-<id>`. |
+| `caption` | `"text"` | PhotoGrid's caption: `"text"`, `"date"` or `"none"`. |
+| `empty` | none | Shown when no group has photos. |
+| `one` / `many` | `"1 photo"` / `"{n} photos"` | The count on each banner. |
+| `translateTitles` | `true` | `false` marks titles translate="no" (game and product names). |
+| `class` | none | Extra class. |
+
+Theme with `--banner-gallery-accent` (default `#39c5bb`), `--banner-gallery-banner-bg` and `--banner-gallery-ink`, plus
+PhotoGrid's own. Copy `PhotoGrid.astro` along with it.
 
 ## FastTab
 
