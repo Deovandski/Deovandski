@@ -63,7 +63,7 @@ and a project without translations just shows the English.
 | [LedMatrix.astro](LedMatrix.astro) | A grid of round LEDs to draw on (click, drag, right-click erases, keyboard too), sized to fit the width. Starts with a stick figure and "Huehuehue" (or "Hue"). Clear, Reset, and Download (a PNG of the painting, glow included). From the LED Matrix Manager site. | Painting tab |
 | [DiceTray.astro](DiceTray.astro) | A row of dice (d4 to d20), each tumbling in its own sunken pit when clicked, with a Roll all button and total. Miku colours by default. | D&D tab |
 | [FastTab.astro](FastTab.astro) | A collapsible section in the style of D365 F&O FastTabs: bold title, summary fields on the right while collapsed, a chevron, and optional Expand all / Collapse all buttons. Built on `<details>`, so it works without JavaScript. | Playground page (one per gimmick, titled "Name (Tab facet)" through the `title` slot) |
-| [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in an elegant italic serif, `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer and Painting/Drawing tabs (#338) |
+| [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in a heavenly letter (cream stationery with a gold double rule, corner flourishes, a drop cap, a script signature and a wax seal, floating on a dawn sky with clouds and light rays; #342), `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer and Painting/Drawing tabs (#338) |
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. Put it once in the layout. | Every page (in `Base.astro`) |
 | [SourceList.astro](SourceList.astro) | A reading list of the people and works a page builds on ("Shoulders I stand on"): name in bold, work in italics, the idea, a link. Takes a Markdown list in its slot. | Death and Mentor tabs, inside their Links boxes |
 | [PillSwitch.astro](PillSwitch.astro) | A centred pill switch between two or more views ("📺 TV shows \| 🎬 Movies"): pressing an option shows its panel and hides the others; arrow keys, Home and End move between options. | Biomarker Lab tab (inside `MetricLab`); tabs with two lists use sub-tabs in the facet tree instead (#296) |
@@ -1224,15 +1224,19 @@ import { Content as Bad } from '../content/critique-bad.md';
 | `mood` | (required) | `'good'` or `'bad'`: the look and the default title. |
 | `critic` | `"Claude"` | Who wrote it, for the default title: "The critic's appraisal (By Good Mood Claude)" / "(By Bad Mood Claude)". |
 | `title` | none | Replaces the whole default title. |
+| `signature` | `"Good Mood <critic>"` | Good mood only: the name signed under the letter. `''` leaves it unsigned. |
 | `summary` | `""` | Text on the right of the header while collapsed. |
 | `id` | none | Anchor: `#id` opens it and scrolls to it. |
 | `open` | `false` | Start expanded. |
 
 The slot is the appraisal (paragraphs, with `<em>` for the titles of works: plain in the good mood, yellow highlighter in
-the bad one). Theme with `--critic-good-font` (default Georgia, italic), `--critic-accent`, `--critic-muted`,
-`--critic-bad-ink`, `--critic-bad-shout` (red), `--critic-bad-paper` (black), `--critic-bad-tape` (yellow) and
-`--critic-measure` (default `70ch`). Reduced motion turns off the bad critic's shake. Copy `FastTab.astro` and the
-`fonts/Anton-Regular-*.woff2` files (with `fonts/ANTON-LICENSE.txt`) along with it.
+the bad one). Theme the good letter with `--critic-good-font` (body, default Georgia italic), `--critic-good-gold`
+(header, rules, flourishes, drop cap), `--critic-good-paper`, `--critic-good-ink`, `--critic-good-mint` (leaves),
+`--critic-good-seal` (wax seal) and `--critic-good-sky-top` / `--critic-good-sky-bottom`; the bad one with
+`--critic-bad-ink`, `--critic-bad-shout` (red), `--critic-bad-paper` (black) and `--critic-bad-tape` (yellow); both with
+`--critic-muted` and `--critic-measure` (default `70ch`). Reduced motion turns off the drifting clouds and the sheen on
+the good letter and the bad critic's shake. Copy `FastTab.astro` and these files from `fonts/` (licences beside them)
+along with it: `Anton-Regular-*.woff2`, `GreatVibes-Regular-*.woff2` and `CormorantGaramond-SemiBold-*.woff2`.
 
 ## FastTab
 
