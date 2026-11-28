@@ -17,8 +17,8 @@ const losses = read('Losses');
 const digits = Math.max(2, String(wins).length, String(losses).length);
 ---
 
-<section class="mtg-score" aria-label={`Win vs loss: ${wins} wins, ${losses} losses`}>
-  <p class="mtg-score__title">Win vs Loss</p>
+<section class="mtg-score" aria-label={`Magic: The Gathering win vs loss: ${wins} wins, ${losses} losses`}>
+  <p class="mtg-score__title">MTG Win vs Loss</p>
   <div class="mtg-score__board">
     <SplitFlap value={wins} digits={digits} label="Wins" size="lg" class="mtg-score__wins" />
     <span class="mtg-score__vs" aria-hidden="true">vs</span>
