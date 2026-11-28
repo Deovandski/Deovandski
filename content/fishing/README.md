@@ -13,3 +13,4 @@ Pets tab (`content/pets/peeta/`): drop them straight into this folder and push.
 - Full-size originals are fine; the site makes small, fast copies.
 - Strip the photo's location data before pushing (phones save GPS in every picture).
 - `story.md` is the text above the YouTube Short, `more.md` the text below it. Edit them freely.
+- `critique.md` (Good Mood Claude) and `critique-bad.md` (Bad Mood Claude) are Claude's reviews of Deo as a fisherman, shown under the text (#350).

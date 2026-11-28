@@ -50,6 +50,8 @@ import { Content as PhotoCritique } from '../../content/photography/critique.md'
 import { Content as PhotoCritiqueBad } from '../../content/photography/critique-bad.md';
 import { Content as PaintCritique } from '../../content/painting/critique.md';
 import { Content as PaintCritiqueBad } from '../../content/painting/critique-bad.md';
+import { Content as FishCritique } from '../../content/fishing/critique.md';
+import { Content as FishCritiqueBad } from '../../content/fishing/critique-bad.md';
 import CriticAppraisal from '../components/reusable/CriticAppraisal.astro';
 import { Content as TattooSources } from '../../content/tattoo-sources.md';
 import { Content as MentorSources } from '../../content/mentor-sources.md';
@@ -912,16 +914,21 @@ const nf = new Intl.NumberFormat('en-US');
           {
             links: [
               { href: 'https://lakeofthewoodsmn.com/', label: 'Lake of the Woods, Minnesota' },
+              { href: 'https://loonsnestcafe.com/', label: 'Loons Nest Cafe' },
               { href: 'https://www.google.com/maps/place/Tanjung+Rhu+Floating+Restaurant+%26+Fishfarm/@6.4602732,99.833168,829m/data=!3m2!1e3!4b1!4m6!3m5!1s0x304c7c9514796afb:0xeb3b22404705dbb0!8m2!3d6.4602732!4d99.833168!16s%2Fg%2F11gf3vkngg', label: 'Tanjung Rhu Floating Restaurant & Fish Farm, Langkawi' },
               { href: 'https://www.phuket-monster-fishing-park.com/', label: 'Phuket Monster Fishing Park' },
             ],
           },
         ]}
       />
-      <div class="story">
-        <FishingStory />
-        <YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short />
-        <FishingMore />
+      <div class="story story--aside">
+        <div class="story__a"><FishingStory /></div>
+        <div class="story__side"><YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short /></div>
+        <div class="story__b"><FishingMore /></div>
+      </div>
+      <div class="critics">
+        <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
+        <CriticAppraisal mood="bad" id="fishing-critique-bad" summary="Zero chill, also by request"><FishCritiqueBad /></CriticAppraisal>
       </div>
       <PhotoGrid photos={fishing.photos} name="fishing" caption="text" empty="Fishing photos are on their way." />
     </section>
@@ -1482,7 +1489,22 @@ const nf = new Intl.NumberFormat('en-US');
   .panel > :last-child { margin-bottom: 0; }
 
   .story { max-width: var(--measure); }
-  /* Photographer and Painting/Drawing: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
+  /* Fishing: on desktop the Short sits to the right of the text, in the space past the reading width; on phones it
+     stays between the two parts of the text. */
+  @media (min-width: 1024px) {
+    .story--aside {
+      display: grid;
+      grid-template-columns: minmax(0, var(--measure)) var(--yt-short-width, 20rem);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'a side' 'b side';
+      column-gap: clamp(2rem, 4vw, 4rem);
+      max-width: none;
+    }
+    .story--aside .story__a { grid-area: a; }
+    .story--aside .story__b { grid-area: b; }
+    .story--aside .story__side { grid-area: side; align-self: start; padding-top: 0.4rem; }
+  }
+  /* Photographer, Painting/Drawing and Fishing: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
      keeps IM Fell English (already used by Churrasco). */
   .critics {
     margin: 1.25rem 0 1.5rem;

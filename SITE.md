@@ -57,7 +57,7 @@ Pages by `.github/workflows/deploy.yml` on every push to `main`.
 | BOTW tab VHS pile (hours watched, the dates the history covers) | `content/botw-stats.json` (written by the script's `--stats`), video lengths in `content/botw-durations.json`, pile component `src/components/reusable/VhsPile.astro` |
 | D&D tab (one picture + story per campaign) | `content/dnd.md`, pictures in `content/dnd/<campaign>/` |
 | D&D tab dice (the row of dice under the title) | `src/components/reusable/DiceTray.astro`, behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |
-| Fishing tab (text, a YouTube Short, then the photo gallery) | `content/fishing/` (see its README): the text in `story.md` (above the Short) and `more.md` (below it); the Short's id and the Links box in `panel-fishing` in `src/pages/index.astro` |
+| Fishing tab (text, a YouTube Short, Claude's good cop / bad cop reviews, then the photo gallery) | `content/fishing/` (see its README): the text in `story.md` (above the Short) and `more.md` (below it); the reviews in `critique.md` and `critique-bad.md` (`CriticAppraisal`, #350); the Short's id and the Links box in `panel-fishing` in `src/pages/index.astro` |
 | Camping tab (location cards, 2 photos each) | `content/camping.md` |
 | Survival guide (`/survival/`, the Camping tab's card, #344) | one file per chapter in `content/survival/` (`NN-id.md`: title, tagline, pixel scene, source); the page is `src/pages/survival.astro` |
 | Theater & Opera tab (Seen live and Wishlist sub-tabs, like Concert) | `content/theater.md` and `content/theater-wishlist.md`, show images in `content/theater/shows/` |
