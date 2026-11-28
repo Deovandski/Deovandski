@@ -20,5 +20,11 @@
     "vocaloid-radio-windows",
     "deo-embercli-guide",
     "fakktion"
-  ]
+  ],
+  "overrides": {
+    "_about": "Per-repo corrections the pull applies after counting (#336). claudeShare: the share of commits made with Claude (0 to 1), for repos whose commits don't carry a Co-Authored-By: Claude line.",
+    "Deo-keyboard-tester": {
+      "claudeShare": 1
+    }
+  }
 }

@@ -218,6 +218,9 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
   when the token can't list an account's repos (a Claude session). Repos pushed in the last 12 months are active; the rest
   are History.
 - **Public numbers only:** counts, dates, languages and weekly totals. No code, no file names, nobody else's details.
+- **Overrides** (#336): `overrides` in `content/pm/github-repos.json` corrects a repo after counting. `claudeShare: 1` marks
+  Deo Keyboard Tester as all Claude (its commits have no Co-Authored-By line). `npm run github -- --overrides-only` re-applies
+  them to the pulled file without calling GitHub; the dashboard says "(set by hand)".
 - **Kanban board columns** would need a token with `read:project`; not pulled today.
 
 ## Building
