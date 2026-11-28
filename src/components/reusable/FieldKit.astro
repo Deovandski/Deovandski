@@ -19,7 +19,6 @@
  *   saveKey   local storage key for the marks and a running timer ('' saves nothing).
  *   guideUrl  a survival guide to link the "how to" lines to (anchors #direction, #signaling, #water, #plants).
  *   label     what it is, for screen readers.
- * Slot "notice": a banner over the screen (a disclaimer, say), e.g. <p slot="notice">For information only.</p>
  *
  * Theming: --fk-body (the case, #4b5320), --fk-lcd (#b9c7a3), --fk-ink (#1d2614), --fk-accent (#f2b705).
  *
@@ -113,7 +112,6 @@ const strings: Record<string, string> = {
     <div class="fk__brand" aria-hidden="true">
       <span>FIELD KIT</span><span class="fk__led" data-led></span>
     </div>
-    {Astro.slots.has('notice') && <div class="fk__notice" role="note"><slot name="notice" /></div>}
     <div class="fk__lcd">
       <!-- Compass -->
       <div class="fk__tool" role="tabpanel" id={`fk-compass`} data-tool="compass">
@@ -299,23 +297,6 @@ const strings: Record<string, string> = {
   .fk__led.is-on {
     background: #ff4d3a;
     box-shadow: 0 0 8px #ff4d3a;
-  }
-  .fk__notice {
-    margin: 0 0 10px;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: repeating-linear-gradient(-45deg, #f2b705 0 14px, #1d2614 14px 28px);
-    box-shadow: inset 0 0 0 2px #1d2614;
-  }
-  .fk__notice :global(p) {
-    margin: 0;
-    max-width: none;
-    padding: 6px 10px;
-    border-radius: 6px;
-    background: #f2b705;
-    color: #1d2614;
-    font: 800 13px/1.35 ui-monospace, 'Courier New', monospace;
-    text-align: center;
   }
   .fk__lcd {
     min-height: 330px;

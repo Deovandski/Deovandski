@@ -237,7 +237,10 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
   "Save for offline" button asks the worker to save it again (the `save-page` message). The installed app tells the user
   once (`SurvivalNotice`, `survival-notice` in local storage); Settings and the app's long-press shortcuts link to it.
 - **English first:** the guide's text is translated one language per PR, after the English settles (Deo, #344).
-- **Field kit** (`FieldKit`, the Camping tab's ▶ Play): compass, GPS with MGRS, up to three marks with the way back,
+- **▶ Play** (`src/components/SurvivalKit.astro`, gimmick `field-kit`): Deo's one-line warning (`disclaimer` in
+  `src/lib/survival.ts`, also under the guide's title), then a PillSwitch: **Survival guide** (Help now and the chapter
+  list, linking into /survival/) or the **Field kit**. Chapters and Help now come from `src/lib/survival.ts` (one source).
+- **Field kit** (`FieldKit`): compass, GPS with MGRS, up to three marks with the way back,
   SOS on the flashlight or screen, Morse, a whistle, sun and moon, and timers. Position is read only when asked and
   never sent; marks and a running timer are saved under `field-kit`.
 
