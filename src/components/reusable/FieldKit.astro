@@ -1,0 +1,1048 @@
+---
+/**
+ * FieldKit: a rugged handheld for the outdoors (#344), the Camping tab's ▶ Play. Six tools on one LCD, picked with
+ * the chunky buttons under it:
+ *   Compass  the phone's magnetometer: heading, a bearing you can lock, and its back bearing.
+ *   GPS      where you are: latitude/longitude, MGRS (the Army's grid) and altitude. Works with no signal.
+ *   Marks    save up to three spots (camp, car, water...) and get the distance and bearing back to each.
+ *   Signal   SOS on the flashlight (Chrome on Android) or the screen, Morse code for any text, a three-blast whistle.
+ *   Sun      sunrise, sunset and daylight left where you are, and the moon's phase. Worked out on the phone.
+ *   Timer    water treatment (30 or 60 min), the edibility test steps (15 min, 8 h), or any time; keeps the screen on.
+ * Nothing is sent anywhere; the position is only read when you ask. Marks and a running timer are saved in this
+ * browser (saveKey).
+ *
+ * Reusable on purpose: no imports; safe to use several times on a page.
+ *
+ *   <FieldKit saveKey="field-kit" guideUrl="/survival/" />
+ *
+ * Props:
+ *   saveKey   local storage key for the marks and a running timer ('' saves nothing).
+ *   guideUrl  a survival guide to link the "how to" lines to (anchors #direction, #signaling, #water, #plants).
+ *   label     what it is, for screen readers.
+ *
+ * Theming: --fk-body (the case, #4b5320), --fk-lcd (#b9c7a3), --fk-ink (#1d2614), --fk-accent (#f2b705).
+ *
+ * Accessible: the tool buttons are a tablist; every reading is text (the compass dial is a picture of the number
+ * beside it); live values are announced politely only when you ask for them. The SOS screen strobe flashes at under
+ * 2 times a second and only after you press it, with a warning; reduced motion turns the dial's spin off.
+ */
+interface Props {
+  saveKey?: string;
+  guideUrl?: string;
+  label?: string;
+}
+const { saveKey = '', guideUrl = '', label = 'Field kit: compass, GPS, marks, signals, sun and timer' } = Astro.props;
+const tools = [
+  { id: 'compass', icon: '🧭', name: 'Compass' },
+  { id: 'gps', icon: '📍', name: 'GPS' },
+  { id: 'marks', icon: '🚩', name: 'Marks' },
+  { id: 'signal', icon: '🆘', name: 'Signal' },
+  { id: 'sun', icon: '🌅', name: 'Sun' },
+  { id: 'timer', icon: '⏱️', name: 'Timer' },
+];
+const markNames = ['Camp', 'Car', 'Water', 'Trailhead', 'Spot'];
+const presets = [
+  { min: 30, name: 'Water: tablets, iodine or bleach (30 min)' },
+  { min: 60, name: 'Water: cold or cloudy (60 min)' },
+  { min: 15, name: 'Edibility test: one step (15 min)' },
+  { min: 480, name: 'Edibility test: the long wait (8 h)' },
+];
+const strings: Record<string, string> = {
+  summary: '{n} spots marked',
+  noCompass: 'No compass on this device. Try a phone, or use the sun (the shadow-tip method).',
+  compassAsk: 'Press Start, then hold the phone flat.',
+  compassDenied: 'Motion access was turned down. Allow it in the browser settings to use the compass.',
+  calibrate: 'Readings jumping? Wave the phone in a figure eight.',
+  locked: 'Locked bearing {b}°, back bearing {back}°',
+  turn: 'Turn {dir} {d}°',
+  onCourse: 'On course',
+  left: 'left',
+  right: 'right',
+  noGps: 'This device can’t tell its position.',
+  gpsAsk: 'Press Get position. It works with no signal; outdoors it’s faster.',
+  gpsWait: 'Finding you… (up to a minute outdoors)',
+  gpsDenied: 'Location access was turned down. Allow it in the browser settings.',
+  gpsFail: 'Couldn’t get a position. Step outside, away from tall buildings, and try again.',
+  accuracy: '± {m} m',
+  altitude: '{m} m above sea level',
+  noAltitude: 'No altitude from this device',
+  copied: 'Copied',
+  marked: '{name} marked here',
+  noMarks: 'No marks yet. Press Mark here at your camp, car or water.',
+  markFar: '{d} away, bearing {b}°',
+  needFix: 'Get a position first (GPS).',
+  forget: 'Forget {name}',
+  torchOn: 'Flashing SOS on the flashlight',
+  screenOn: 'Flashing SOS on the screen. Tap anywhere to stop.',
+  noTorch: 'No flashlight control in this browser, so the screen flashes instead.',
+  morseEmpty: 'Type something to send.',
+  sending: 'Sending: {code}',
+  stopped: 'Stopped',
+  sunAsk: 'Needs your position: press Get position on GPS first.',
+  sunrise: 'Sunrise {t}',
+  sunset: 'Sunset {t}',
+  daylight: '{h} h {m} min of daylight left',
+  dark: 'The sun is down. Sunrise in {h} h {m} min.',
+  polar: 'No sunrise or sunset here today.',
+  moon: 'Moon: {phase}, {pct} lit',
+  newMoon: 'new moon',
+  waxCres: 'waxing crescent',
+  firstQ: 'first quarter',
+  waxGib: 'waxing gibbous',
+  full: 'full moon',
+  wanGib: 'waning gibbous',
+  lastQ: 'last quarter',
+  wanCres: 'waning crescent',
+  timerDone: 'Time’s up: {name}',
+  timerLeft: '{name}: {t} left',
+  custom: 'Custom ({n} min)',
+  wakeOn: 'The screen stays on while the timer runs.',
+  wakeOff: 'This browser can’t keep the screen on; keep it awake yourself.',
+  km: '{n} km',
+  m: '{n} m',
+};
+---
+
+<section class="fk" data-field-kit data-save-key={saveKey} aria-label={label}>
+  <div class="fk__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+    {markNames.map((n) => <span data-mark-name>{n}</span>)}
+  </div>
+  <div class="fk__case">
+    <div class="fk__brand" aria-hidden="true">
+      <span>FIELD KIT</span><span class="fk__led" data-led></span>
+    </div>
+    <div class="fk__lcd">
+      <!-- Compass -->
+      <div class="fk__tool" role="tabpanel" id={`fk-compass`} data-tool="compass">
+        <div class="fk__dial" aria-hidden="true">
+          <svg viewBox="-60 -60 120 120" data-dial>
+            <circle r="56" class="fk__ring" />
+            {
+              Array.from({ length: 36 }, (_, i) => (
+                <line x1="0" y1={-56} x2="0" y2={i % 9 === 0 ? -46 : i % 3 === 0 ? -50 : -53} transform={`rotate(${i * 10})`} class="fk__tick" />
+              ))
+            }
+            <text y="-34" text-anchor="middle" class="fk__card fk__card--n">N</text>
+            <text x="36" y="4" text-anchor="middle" class="fk__card">E</text>
+            <text y="42" text-anchor="middle" class="fk__card">S</text>
+            <text x="-36" y="4" text-anchor="middle" class="fk__card">W</text>
+            <g data-lock-mark hidden><polygon points="0,-58 -4,-50 4,-50" class="fk__lockmark" /></g>
+          </svg>
+          <svg viewBox="-60 -60 120 120" class="fk__needle-svg">
+            <!-- The lubber line: where the top of the phone points. The dial turns under it. -->
+            <polygon points="0,-45 -6,-58 6,-58" class="fk__needle" />
+            <circle r="3" class="fk__hub" />
+          </svg>
+        </div>
+        <p class="fk__big" data-heading translate="no">—°</p>
+        <p class="fk__line" data-compass-msg role="status"></p>
+        <p class="fk__line" data-lock-msg></p>
+        <div class="fk__row">
+          <button type="button" class="fk__btn" data-act="compass-start">Start</button>
+          <button type="button" class="fk__btn" data-act="compass-lock">Lock bearing</button>
+        </div>
+        {guideUrl && <p class="fk__how"><a href={`${guideUrl}#direction`}>No compass? Find north with the sun →</a></p>}
+      </div>
+
+      <!-- GPS -->
+      <div class="fk__tool" role="tabpanel" id="fk-gps" data-tool="gps" hidden>
+        <p class="fk__label">Latitude, longitude</p>
+        <p class="fk__big fk__big--small" data-latlon translate="no">—</p>
+        <p class="fk__label">MGRS (the Army’s grid)</p>
+        <p class="fk__big fk__big--small" data-mgrs translate="no">—</p>
+        <p class="fk__line" data-gps-acc translate="no"></p>
+        <p class="fk__line" data-gps-alt></p>
+        <p class="fk__line" data-gps-msg role="status"></p>
+        <div class="fk__row">
+          <button type="button" class="fk__btn" data-act="gps-get">Get position</button>
+          <button type="button" class="fk__btn" data-act="gps-copy">Copy</button>
+        </div>
+      </div>
+
+      <!-- Marks -->
+      <div class="fk__tool" role="tabpanel" id="fk-marks" data-tool="marks" hidden>
+        <ul class="fk__marks" data-marks></ul>
+        <p class="fk__line" data-marks-msg role="status"></p>
+        <div class="fk__row">
+          <label class="fk__select">
+            <span class="fk__sr">Name</span>
+            <select data-mark-pick>
+              {markNames.map((n) => <option value={n}>{n}</option>)}
+            </select>
+          </label>
+          <button type="button" class="fk__btn" data-act="mark">Mark here</button>
+        </div>
+      </div>
+
+      <!-- Signal -->
+      <div class="fk__tool" role="tabpanel" id="fk-signal" data-tool="signal" hidden>
+        <p class="fk__line">SOS is · · · — — — · · · Three of anything means help.</p>
+        <div class="fk__row">
+          <button type="button" class="fk__btn fk__btn--red" data-act="sos-light">SOS light</button>
+          <button type="button" class="fk__btn" data-act="whistle">Whistle ×3</button>
+        </div>
+        <label class="fk__field">
+          <span>Send in Morse (light, sound and buzz)</span>
+          <input type="text" maxlength="40" data-morse-in autocomplete="off" placeholder="HELP" />
+        </label>
+        <p class="fk__code" data-morse-code translate="no"></p>
+        <div class="fk__row">
+          <button type="button" class="fk__btn" data-act="morse-send">Send</button>
+          <button type="button" class="fk__btn" data-act="signal-stop">Stop</button>
+        </div>
+        <p class="fk__line" data-signal-msg role="status"></p>
+        <p class="fk__warn">The screen strobe flashes white about twice a second. Skip it if flashing lights bother you.</p>
+        {guideUrl && <p class="fk__how"><a href={`${guideUrl}#signaling`}>Mirror, fire and ground signals →</a></p>}
+      </div>
+
+      <!-- Sun -->
+      <div class="fk__tool" role="tabpanel" id="fk-sun" data-tool="sun" hidden>
+        <p class="fk__big fk__big--small" data-sun-left></p>
+        <p class="fk__line" data-sunrise></p>
+        <p class="fk__line" data-sunset></p>
+        <p class="fk__line" data-moon></p>
+        <p class="fk__line" data-sun-msg role="status"></p>
+        <div class="fk__row">
+          <button type="button" class="fk__btn" data-act="sun-update">Update</button>
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="fk__tool" role="tabpanel" id="fk-timer" data-tool="timer" hidden>
+        <p class="fk__big" data-timer-left translate="no">00:00</p>
+        <p class="fk__line" data-timer-msg role="status"></p>
+        <div class="fk__presets">
+          {
+            presets.map((p) => (
+              <button type="button" class="fk__btn fk__btn--wide" data-act="timer-start" data-min={p.min} data-name={p.name}>
+                {p.name}
+              </button>
+            ))
+          }
+        </div>
+        <div class="fk__row">
+          <label class="fk__field fk__field--inline">
+            <span>Minutes</span>
+            <input type="number" min="1" max="1440" value="10" inputmode="numeric" data-timer-min />
+          </label>
+          <button type="button" class="fk__btn" data-act="timer-custom">Start</button>
+          <button type="button" class="fk__btn" data-act="timer-stop">Stop</button>
+        </div>
+        {guideUrl && <p class="fk__how"><a href={`${guideUrl}#water`}>How to treat water →</a> · <a href={`${guideUrl}#plants`}>The edibility test →</a></p>}
+      </div>
+    </div>
+
+    <div class="fk__keys" role="tablist" aria-label="Tools">
+      {
+        tools.map((t, i) => (
+          <button type="button" role="tab" class="fk__key" id={`fk-tab-${t.id}`} aria-controls={`fk-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
+            <span aria-hidden="true">{t.icon}</span>
+            <span>{t.name}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <div class="fk__strobe" data-strobe hidden></div>
+</section>
+
+<style>
+  .fk {
+    --_body: var(--fk-body, #4b5320);
+    --_lcd: var(--fk-lcd, #b9c7a3);
+    --_ink: var(--fk-ink, #1d2614);
+    --_accent: var(--fk-accent, #f2b705);
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+  .fk [hidden] {
+    display: none !important;
+  }
+  .fk__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .fk__case {
+    padding: 14px 14px 16px;
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.12), transparent 40%),
+      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 5px),
+      var(--_body);
+    border: 4px solid #2b2f17;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.15),
+      0 8px 22px rgba(0, 0, 0, 0.5);
+  }
+  .fk__brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 6px 10px;
+    font: 800 12px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 0.25em;
+    color: #e9e4c8;
+  }
+  .fk__led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3a3f22;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+  .fk__led.is-on {
+    background: #ff4d3a;
+    box-shadow: 0 0 8px #ff4d3a;
+  }
+  .fk__lcd {
+    min-height: 330px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--_lcd);
+    color: var(--_ink);
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.45),
+      0 0 0 4px #20240f;
+    font: 600 14px/1.35 ui-monospace, 'Courier New', monospace;
+  }
+  .fk__lcd p {
+    max-width: none;
+  }
+  .fk__lcd a {
+    color: var(--_ink);
+  }
+  .fk__big {
+    margin: 0.2rem 0;
+    font: 800 40px/1.1 ui-monospace, 'Courier New', monospace;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .fk__big--small {
+    font-size: 20px;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .fk__label {
+    margin: 0.4rem 0 0;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+  .fk__line {
+    margin: 0.3rem 0;
+    min-height: 1.2em;
+  }
+  .fk__warn {
+    margin: 0.4rem 0;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  .fk__how {
+    margin: 0.6rem 0 0;
+    font-size: 13px;
+  }
+  .fk__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: end;
+  }
+  .fk__btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid var(--_ink);
+    background: #d7e2c4;
+    color: var(--_ink);
+    font: 800 14px/1 ui-monospace, 'Courier New', monospace;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--_ink);
+  }
+  .fk__btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--_ink);
+  }
+  .fk__btn:focus-visible,
+  .fk__key:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .fk__btn--red {
+    background: #c8332a;
+    color: #fff;
+  }
+  .fk__btn--wide {
+    width: 100%;
+    text-align: start;
+    line-height: 1.2;
+    padding: 8px 12px;
+  }
+  .fk__presets {
+    display: grid;
+    gap: 8px;
+  }
+  .fk__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .fk__field--inline {
+    margin-top: 0;
+  }
+  .fk__field input,
+  .fk__select select {
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 2px solid var(--_ink);
+    background: #e3ecd3;
+    color: var(--_ink);
+    font: 700 16px ui-monospace, 'Courier New', monospace;
+  }
+  .fk__field--inline input {
+    width: 6rem;
+  }
+  .fk__code {
+    margin: 0.4rem 0 0;
+    min-height: 1.2em;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+  .fk__marks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .fk__marks li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 2px dashed rgba(29, 38, 20, 0.5);
+  }
+  .fk__marks b {
+    display: block;
+  }
+  .fk__marks button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--_ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .fk__dial {
+    position: relative;
+    width: min(220px, 70%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+  .fk__dial svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  [data-dial] {
+    transform: rotate(calc(var(--hd, 0) * -1deg));
+    transition: transform 0.25s ease-out;
+  }
+  .fk__ring {
+    fill: #cbd8b5;
+    stroke: var(--_ink);
+    stroke-width: 2;
+  }
+  .fk__tick {
+    stroke: var(--_ink);
+    stroke-width: 1.5;
+  }
+  .fk__card {
+    font: 800 13px ui-monospace, 'Courier New', monospace;
+    fill: var(--_ink);
+  }
+  .fk__card--n {
+    fill: #c8332a;
+  }
+  .fk__needle {
+    fill: #c8332a;
+  }
+  .fk__lubber {
+    stroke: #c8332a;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .fk__hub {
+    fill: var(--_accent);
+    stroke: var(--_ink);
+  }
+  .fk__lockmark {
+    fill: var(--_accent);
+    stroke: var(--_ink);
+  }
+  .fk__keys {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .fk__key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 6px 4px;
+    border-radius: 14px;
+    border: 0;
+    background: #2b2f17;
+    color: #e9e4c8;
+    font: 800 12px/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      0 4px 0 #15180a;
+  }
+  .fk__key span:first-child {
+    font-size: 20px;
+  }
+  .fk__key[aria-selected='true'] {
+    background: var(--_accent);
+    color: #2b2f17;
+  }
+  .fk__key:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #15180a;
+  }
+  .fk__strobe {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: #000;
+  }
+  .fk__strobe.is-lit {
+    background: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-dial] {
+      transition: none;
+    }
+  }
+  /* Monospace has no good Arabic, Thai, Devanagari or CJK glyphs, and letter
+     spacing breaks Arabic joining: use the page's own font, unspaced, for those
+     scripts (numbers in .fk__big and the Morse code stay monospace). */
+  :is(.fk__lcd, .fk__btn, .fk__select select, .fk__brand, .fk__label, .fk__key):is(
+      :lang(ar),
+      :lang(hi),
+      :lang(th),
+      :lang(zh),
+      :lang(ja),
+      :lang(ko)
+    ) {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
+</style>
+
+<script>
+  type Mark = { name: string; lat: number; lon: number; t: number };
+  type Save = { marks?: Mark[]; timer?: { end: number; name: string } };
+  const RAD = Math.PI / 180;
+  const MORSE: Record<string, string> = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
+    N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+  };
+
+  // ---- Geo math (WGS84). UTM and MGRS (the Army's grid), distance and bearing between two points.
+  function toMgrs(lat: number, lon: number): string {
+    if (lat < -80 || lat > 84) return '—';
+    let zone = Math.floor((lon + 180) / 6) + 1;
+    if (lat >= 56 && lat < 64 && lon >= 3 && lon < 12) zone = 32;
+    if (lat >= 72) {
+      if (lon >= 0 && lon < 9) zone = 31;
+      else if (lon >= 9 && lon < 21) zone = 33;
+      else if (lon >= 21 && lon < 33) zone = 35;
+      else if (lon >= 33 && lon < 42) zone = 37;
+    }
+    const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996;
+    const e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+    const phi = lat * RAD, lam = lon * RAD, lam0 = ((zone - 1) * 6 - 180 + 3) * RAD;
+    const N = a / Math.sqrt(1 - e2 * Math.sin(phi) ** 2);
+    const T = Math.tan(phi) ** 2, C = ep2 * Math.cos(phi) ** 2, A = Math.cos(phi) * (lam - lam0);
+    const e4 = e2 * e2, e6 = e4 * e2;
+    const M = a * ((1 - e2 / 4 - (3 * e4) / 64 - (5 * e6) / 256) * phi - ((3 * e2) / 8 + (3 * e4) / 32 + (45 * e6) / 1024) * Math.sin(2 * phi) + ((15 * e4) / 256 + (45 * e6) / 1024) * Math.sin(4 * phi) - ((35 * e6) / 3072) * Math.sin(6 * phi));
+    const E = k0 * N * (A + ((1 - T + C) * A ** 3) / 6 + ((5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5) / 120) + 500000;
+    let Nn = k0 * (M + N * Math.tan(phi) * (A ** 2 / 2 + ((5 - T + 9 * C + 4 * C * C) * A ** 4) / 24 + ((61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6) / 720));
+    if (lat < 0) Nn += 10000000;
+    const band = 'CDEFGHJKLMNPQRSTUVWX'[Math.min(19, Math.floor((lat + 80) / 8))];
+    const cols = ['ABCDEFGH', 'JKLMNPQR', 'STUVWXYZ'][(zone - 1) % 3];
+    const col = cols[Math.floor(E / 100000) - 1];
+    const rows = 'ABCDEFGHJKLMNPQRSTUV';
+    const row = rows[(Math.floor(Nn / 100000) + (zone % 2 === 0 ? 5 : 0)) % 20];
+    const pad = (n: number) => String(Math.floor(n) % 100000).padStart(5, '0');
+    return `${zone}${band} ${col}${row} ${pad(E)} ${pad(Nn)}`;
+  }
+  function distBearing(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
+    const p1 = a.lat * RAD, p2 = b.lat * RAD, dp = (b.lat - a.lat) * RAD, dl = (b.lon - a.lon) * RAD;
+    const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    const d = 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(h)));
+    const y = Math.sin(dl) * Math.cos(p2), x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return { d, b: (Math.atan2(y, x) / RAD + 360) % 360 };
+  }
+  // ---- Sun times for a day (the sunrise equation with refraction, -0.833°), and the moon's phase.
+  function sunTimes(date: Date, lat: number, lon: number) {
+    const J2000 = 2451545;
+    const jd = date.getTime() / 86400000 + 2440587.5;
+    const n = Math.round(jd - J2000 - 0.0009 + lon / 360);
+    const Js = J2000 + 0.0009 + n - lon / 360;
+    const M = (357.5291 + 0.98560028 * (Js - J2000)) % 360;
+    const Cc = 1.9148 * Math.sin(M * RAD) + 0.02 * Math.sin(2 * M * RAD) + 0.0003 * Math.sin(3 * M * RAD);
+    const L = (M + Cc + 180 + 102.9372) % 360;
+    const Jt = Js + 0.0053 * Math.sin(M * RAD) - 0.0069 * Math.sin(2 * L * RAD);
+    const dec = Math.asin(Math.sin(L * RAD) * Math.sin(23.4397 * RAD));
+    const cosH = (Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(dec)) / (Math.cos(lat * RAD) * Math.cos(dec));
+    if (cosH > 1 || cosH < -1) return null;
+    const H = Math.acos(cosH) / RAD / 360;
+    const toDate = (j: number) => new Date((j - 2440587.5) * 86400000);
+    return { rise: toDate(Jt - H), set: toDate(Jt + H) };
+  }
+  function moon(date: Date) {
+    const P = 29.530588853;
+    const age = (((date.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % P + P) % P;
+    return { age, lit: (1 - Math.cos((2 * Math.PI * age) / P)) / 2, idx: Math.round((age / P) * 8) % 8 };
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-field-kit]')) {
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const words: Record<string, string> = {};
+    for (const s of root.querySelectorAll<HTMLElement>('.fk__strings [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const lang = document.documentElement.lang || 'en';
+    const num = (n: number, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d });
+    const dist = (m: number) => (m >= 1000 ? msg('km', { n: num(m / 1000, m < 10000 ? 2 : 1) }) : msg('m', { n: num(m) }));
+    const time = (d: Date) => d.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+    const key = root.dataset.saveKey ?? '';
+    const load = (): Save => {
+      if (!key) return {};
+      try {
+        return JSON.parse(localStorage.getItem(key) ?? '{}');
+      } catch {
+        return {};
+      }
+    };
+    const store = (s: Save) => {
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(s));
+      } catch {
+        // private mode: keep it for this visit only
+      }
+    };
+    let save = load();
+
+    // ---- The tool buttons: a tablist (arrow keys move between them).
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const pick = (id: string, focus = false) => {
+      for (const t of tabs) {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      }
+      for (const p of root.querySelectorAll<HTMLElement>('[data-tool]')) p.hidden = p.dataset.tool !== id;
+      if (id === 'sun') sun();
+      if (id === 'marks') renderMarks();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t.dataset.tab!));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        pick(tabs[(i + d + tabs.length) % tabs.length].dataset.tab!, true);
+      });
+    });
+
+    // ---- Compass.
+    let heading: number | null = null;
+    let lock: number | null = null;
+    const dial = $<SVGElement>('[data-dial]');
+    const showHeading = () => {
+      if (heading === null) return;
+      const h = Math.round(heading) % 360;
+      $('[data-heading]').textContent = `${h}°`;
+      dial.style.setProperty('--hd', String(h));
+      if (lock !== null) {
+        const diff = ((lock - h + 540) % 360) - 180;
+        $('[data-lock-msg]').textContent =
+          msg('locked', { b: lock, back: (lock + 180) % 360 }) + ' · ' + (Math.abs(diff) <= 5 ? msg('onCourse') : msg('turn', { dir: diff > 0 ? msg('right') : msg('left'), d: Math.abs(Math.round(diff)) }));
+      }
+      updateMarkArrows();
+    };
+    const onOrient = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
+      let h: number | null = null;
+      if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+      else if (e.absolute && e.alpha !== null) h = 360 - e.alpha;
+      if (h === null) return;
+      const screenAngle = (screen.orientation?.angle ?? 0) as number;
+      heading = (h + screenAngle + 360) % 360;
+      showHeading();
+    };
+    const compassMsg = $('[data-compass-msg]');
+    compassMsg.textContent = 'DeviceOrientationEvent' in window ? msg('compassAsk') : msg('noCompass');
+    $('[data-act="compass-start"]').addEventListener('click', async () => {
+      const D = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+      if (!D) return (compassMsg.textContent = msg('noCompass'));
+      try {
+        if (typeof D.requestPermission === 'function' && (await D.requestPermission()) !== 'granted') return (compassMsg.textContent = msg('compassDenied'));
+      } catch {
+        return (compassMsg.textContent = msg('compassDenied'));
+      }
+      window.addEventListener('deviceorientationabsolute', onOrient as EventListener);
+      window.addEventListener('deviceorientation', onOrient as EventListener);
+      compassMsg.textContent = msg('calibrate');
+      setTimeout(() => {
+        if (heading === null) compassMsg.textContent = msg('noCompass');
+      }, 3000);
+    });
+    $('[data-act="compass-lock"]').addEventListener('click', () => {
+      if (heading === null) return;
+      lock = lock === null ? Math.round(heading) % 360 : null;
+      $('[data-lock-mark]').hidden = lock === null;
+      if (lock !== null) $('[data-lock-mark] polygon').setAttribute('transform', `rotate(${lock})`);
+      else $('[data-lock-msg]').textContent = '';
+      showHeading();
+    });
+
+    // ---- GPS: read only when asked.
+    let fix: { lat: number; lon: number; acc: number; alt: number | null } | null = null;
+    const gpsMsg = $('[data-gps-msg]');
+    gpsMsg.textContent = 'geolocation' in navigator ? msg('gpsAsk') : msg('noGps');
+    const getFix = () =>
+      new Promise<boolean>((resolve) => {
+        if (!('geolocation' in navigator)) return resolve(false);
+        gpsMsg.textContent = msg('gpsWait');
+        navigator.geolocation.getCurrentPosition(
+          (p) => {
+            fix = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, alt: p.coords.altitude };
+            const ns = fix.lat >= 0 ? 'N' : 'S', ew = fix.lon >= 0 ? 'E' : 'W';
+            $('[data-latlon]').textContent = `${Math.abs(fix.lat).toFixed(5)}° ${ns}, ${Math.abs(fix.lon).toFixed(5)}° ${ew}`;
+            $('[data-mgrs]').textContent = toMgrs(fix.lat, fix.lon);
+            $('[data-gps-acc]').textContent = msg('accuracy', { m: num(fix.acc) });
+            $('[data-gps-alt]').textContent = fix.alt === null ? msg('noAltitude') : msg('altitude', { m: num(fix.alt) });
+            gpsMsg.textContent = '';
+            renderMarks();
+            resolve(true);
+          },
+          (err) => {
+            gpsMsg.textContent = err.code === err.PERMISSION_DENIED ? msg('gpsDenied') : msg('gpsFail');
+            resolve(false);
+          },
+          { enableHighAccuracy: true, timeout: 60000, maximumAge: 10000 },
+        );
+      });
+    $('[data-act="gps-get"]').addEventListener('click', () => getFix());
+    $('[data-act="gps-copy"]').addEventListener('click', async () => {
+      if (!fix) return;
+      try {
+        await navigator.clipboard.writeText(`${$('[data-latlon]').textContent} · MGRS ${$('[data-mgrs]').textContent}`);
+        gpsMsg.textContent = msg('copied');
+      } catch {
+        // no clipboard: the numbers are on screen
+      }
+    });
+
+    // ---- Marks: up to three spots, with the distance and bearing back to each.
+    const marksBox = $('[data-marks]');
+    const marksMsg = $('[data-marks-msg]');
+    function renderMarks() {
+      const marks = save.marks ?? [];
+      marksBox.replaceChildren();
+      if (!marks.length) marksMsg.textContent = msg('noMarks');
+      else if (!fix) marksMsg.textContent = msg('needFix');
+      else marksMsg.textContent = '';
+      for (const m of marks) {
+        const li = document.createElement('li');
+        const info = document.createElement('span');
+        const b = document.createElement('b');
+        b.textContent = m.name;
+        const s = document.createElement('span');
+        s.dataset.markInfo = '';
+        if (fix) {
+          const r = distBearing(fix, m);
+          s.textContent = msg('markFar', { d: dist(r.d), b: Math.round(r.b) });
+          s.dataset.bearing = String(r.b);
+        }
+        info.append(b, s);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '✕';
+        del.setAttribute('aria-label', msg('forget', { name: m.name }));
+        del.addEventListener('click', () => {
+          save.marks = (save.marks ?? []).filter((x) => x !== m);
+          store(save);
+          renderMarks();
+        });
+        li.append(info, del);
+        marksBox.append(li);
+      }
+      updateMarkArrows();
+    }
+    function updateMarkArrows() {
+      if (heading === null) return;
+      for (const s of marksBox.querySelectorAll<HTMLElement>('[data-bearing]')) {
+        const diff = ((Number(s.dataset.bearing) - heading + 540) % 360) - 180;
+        const arrow = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][Math.round(((diff + 360) % 360) / 45) % 8];
+        s.dataset.arrow = arrow;
+        if (!s.textContent?.startsWith(arrow)) s.textContent = `${arrow} ${s.textContent?.replace(/^[↑↗→↘↓↙←↖] /, '')}`;
+      }
+    }
+    $('[data-act="mark"]').addEventListener('click', async () => {
+      if (!fix && !(await getFix())) return (marksMsg.textContent = msg('needFix'));
+      const name = $<HTMLSelectElement>('[data-mark-pick]').value;
+      const marks = (save.marks ?? []).filter((m) => m.name !== name);
+      marks.unshift({ name, lat: fix!.lat, lon: fix!.lon, t: Date.now() });
+      save.marks = marks.slice(0, 3);
+      store(save);
+      renderMarks();
+      marksMsg.textContent = msg('marked', { name });
+    });
+
+    // ---- Signals: Morse on the flashlight (or the screen), sound and vibration; a whistle.
+    const signalMsg = $('[data-signal-msg]');
+    const strobe = $('[data-strobe]');
+    const led = $('[data-led]');
+    let audio: AudioContext | null = null;
+    let stopFlag = false;
+    let torchTrack: MediaStreamTrack | null = null;
+    const tone = (freq: number, ms: number, vol = 0.3) => {
+      audio ??= new AudioContext();
+      const o = audio.createOscillator();
+      const g = audio.createGain();
+      o.frequency.value = freq;
+      g.gain.value = vol;
+      o.connect(g).connect(audio.destination);
+      o.start();
+      o.stop(audio.currentTime + ms / 1000);
+    };
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    async function getTorch(): Promise<MediaStreamTrack | null> {
+      if (torchTrack) return torchTrack;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const track = stream.getVideoTracks()[0];
+        const caps = (track.getCapabilities?.() ?? {}) as MediaTrackCapabilities & { torch?: boolean };
+        if (!caps.torch) {
+          track.stop();
+          return null;
+        }
+        return (torchTrack = track);
+      } catch {
+        return null;
+      }
+    }
+    const light = async (on: boolean, useTorch: boolean) => {
+      led.classList.toggle('is-on', on);
+      if (useTorch && torchTrack) await torchTrack.applyConstraints({ advanced: [{ torch: on } as MediaTrackConstraintSet] }).catch(() => {});
+      else strobe.classList.toggle('is-lit', on);
+    };
+    async function send(code: string, opts: { torch: boolean; sound: boolean; loop: boolean }) {
+      stopFlag = false;
+      const U = 300; // one Morse unit: under 2 flashes a second
+      if (!opts.torch) strobe.hidden = false;
+      do {
+        for (const ch of code) {
+          if (stopFlag) break;
+          if (ch === ' ') {
+            await sleep(U * 2);
+            continue;
+          }
+          if (ch === '/') {
+            await sleep(U * 4);
+            continue;
+          }
+          const len = ch === '.' ? U : U * 3;
+          await light(true, opts.torch);
+          if (opts.sound) tone(700, len, 0.2);
+          navigator.vibrate?.(len);
+          await sleep(len);
+          await light(false, opts.torch);
+          await sleep(U);
+        }
+        if (opts.loop && !stopFlag) await sleep(U * 7);
+      } while (opts.loop && !stopFlag);
+      stopSignals();
+    }
+    function stopSignals() {
+      stopFlag = true;
+      strobe.hidden = true;
+      strobe.classList.remove('is-lit');
+      led.classList.remove('is-on');
+      if (torchTrack) {
+        torchTrack.applyConstraints({ advanced: [{ torch: false } as MediaTrackConstraintSet] }).catch(() => {});
+        torchTrack.stop();
+        torchTrack = null;
+      }
+    }
+    strobe.addEventListener('click', () => {
+      stopSignals();
+      signalMsg.textContent = msg('stopped');
+    });
+    const encode = (text: string) =>
+      text
+        .toUpperCase()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((w) => [...w].map((c) => MORSE[c] ?? '').filter(Boolean).join(' '))
+        .join(' / ');
+    $('[data-act="sos-light"]').addEventListener('click', async () => {
+      stopSignals();
+      const t = await getTorch();
+      signalMsg.textContent = t ? msg('torchOn') : `${msg('noTorch')} ${msg('screenOn')}`;
+      send(encode('SOS'), { torch: !!t, sound: false, loop: true });
+    });
+    $('[data-act="whistle"]').addEventListener('click', async () => {
+      for (let i = 0; i < 3; i++) {
+        tone(3150, 900, 0.35);
+        navigator.vibrate?.(900);
+        await sleep(1400);
+      }
+    });
+    const morseIn = $<HTMLInputElement>('[data-morse-in]');
+    const morseCode = $('[data-morse-code]');
+    morseIn.addEventListener('input', () => (morseCode.textContent = encode(morseIn.value).replace(/\./g, '·').replace(/-/g, '—')));
+    $('[data-act="morse-send"]').addEventListener('click', async () => {
+      const code = encode(morseIn.value);
+      if (!code) return (signalMsg.textContent = msg('morseEmpty'));
+      stopSignals();
+      const t = await getTorch();
+      signalMsg.textContent = msg('sending', { code: code.replace(/\./g, '·').replace(/-/g, '—') });
+      send(code, { torch: !!t, sound: true, loop: false });
+    });
+    $('[data-act="signal-stop"]').addEventListener('click', () => {
+      stopSignals();
+      signalMsg.textContent = msg('stopped');
+    });
+
+    // ---- Sun and moon.
+    async function sun() {
+      const m = moon(new Date());
+      const phases = ['newMoon', 'waxCres', 'firstQ', 'waxGib', 'full', 'wanGib', 'lastQ', 'wanCres'];
+      $('[data-moon]').textContent = msg('moon', { phase: msg(phases[m.idx]), pct: m.lit.toLocaleString(lang, { style: 'percent' }) });
+      if (!fix) {
+        $('[data-sun-msg]').textContent = msg('sunAsk');
+        return;
+      }
+      $('[data-sun-msg]').textContent = '';
+      const now = new Date();
+      const today = sunTimes(now, fix.lat, fix.lon);
+      if (!today) {
+        $('[data-sun-left]').textContent = msg('polar');
+        $('[data-sunrise]').textContent = '';
+        $('[data-sunset]').textContent = '';
+        return;
+      }
+      $('[data-sunrise]').textContent = msg('sunrise', { t: time(today.rise) });
+      $('[data-sunset]').textContent = msg('sunset', { t: time(today.set) });
+      const hm = (ms: number) => ({ h: Math.floor(ms / 3600000), m: Math.floor((ms % 3600000) / 60000) });
+      if (now < today.set && now > today.rise) $('[data-sun-left]').textContent = msg('daylight', hm(today.set.getTime() - now.getTime()));
+      else {
+        const next = now < today.rise ? today.rise : sunTimes(new Date(now.getTime() + 86400000), fix.lat, fix.lon)?.rise;
+        $('[data-sun-left]').textContent = next ? msg('dark', hm(next.getTime() - now.getTime())) : msg('polar');
+      }
+    }
+    $('[data-act="sun-update"]').addEventListener('click', async () => {
+      if (!fix) await getFix();
+      sun();
+    });
+
+    // ---- Timer, with the screen kept on while it runs; it survives a reload (the end time is saved).
+    const left = $('[data-timer-left]');
+    const timerMsg = $('[data-timer-msg]');
+    let tick = 0;
+    let wake: { release: () => Promise<void> } | null = null;
+    const fmt = (ms: number) => {
+      const s = Math.max(0, Math.ceil(ms / 1000));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+      return (h ? `${h}:${String(m).padStart(2, '0')}` : String(m).padStart(2, '0')) + `:${String(x).padStart(2, '0')}`;
+    };
+    const keepAwake = async () => {
+      try {
+        const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } };
+        wake = (await nav.wakeLock?.request('screen')) ?? null;
+        return !!wake;
+      } catch {
+        return false;
+      }
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && save.timer && !wake) keepAwake();
+    });
+    function run() {
+      clearInterval(tick);
+      const t = save.timer;
+      if (!t) return;
+      const step = () => {
+        const ms = t.end - Date.now();
+        left.textContent = fmt(ms);
+        if (ms > 0) return;
+        clearInterval(tick);
+        timerMsg.textContent = msg('timerDone', { name: t.name });
+        for (let i = 0; i < 3; i++) setTimeout(() => tone(880, 400, 0.3), i * 600);
+        navigator.vibrate?.([400, 200, 400, 200, 400]);
+        save.timer = undefined;
+        store(save);
+        wake?.release().catch(() => {});
+        wake = null;
+      };
+      step();
+      tick = window.setInterval(step, 1000);
+    }
+    const startTimer = async (min: number, name: string) => {
+      save.timer = { end: Date.now() + min * 60000, name };
+      store(save);
+      tone(660, 120, 0.15);
+      timerMsg.textContent = (await keepAwake()) ? `${name} · ${msg('wakeOn')}` : `${name} · ${msg('wakeOff')}`;
+      run();
+    };
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-act="timer-start"]')) b.addEventListener('click', () => startTimer(Number(b.dataset.min), b.textContent!.trim()));
+    $('[data-act="timer-custom"]').addEventListener('click', () => {
+      const n = Math.max(1, Math.min(1440, Math.round(Number($<HTMLInputElement>('[data-timer-min]').value) || 0)));
+      startTimer(n, msg('custom', { n }));
+    });
+    $('[data-act="timer-stop"]').addEventListener('click', () => {
+      clearInterval(tick);
+      save.timer = undefined;
+      store(save);
+      left.textContent = '00:00';
+      timerMsg.textContent = msg('stopped');
+      wake?.release().catch(() => {});
+      wake = null;
+    });
+    if (save.timer) {
+      if (save.timer.end > Date.now()) {
+        timerMsg.textContent = msg('timerLeft', { name: save.timer.name, t: fmt(save.timer.end - Date.now()) });
+        run();
+      } else {
+        save.timer = undefined;
+        store(save);
+      }
+    }
+    renderMarks();
+  }
+</script>

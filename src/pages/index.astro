@@ -70,6 +70,8 @@ import { loadGamer, viewCategories } from '../lib/gamerCategories';
 import { loadBotw } from '../lib/botw';
 import botwStats from '../../content/botw-stats.json';
 import FacetMilestoneEggs from '../components/FacetMilestoneEggs.astro';
+import SurvivalScene from '../components/reusable/SurvivalScene.astro';
+import { url } from '../lib/url';
 
 type LinkItem = { href: string; label: string };
 
@@ -972,6 +974,16 @@ const nf = new Intl.NumberFormat('en-US');
     </section>
 
     <section class="panel" role="region" id="panel-camping" aria-labelledby="tab-camping" tabindex="0" hidden>
+      <GimmickPlay tab="camping" />
+      <!-- The survival guide (#344): a card to /survival/, which works offline in the installed app. -->
+      <a class="survival-card" href={url('/survival/')}>
+        <SurvivalScene scene="fire" label="Pixel Deo in survival mode (a leaf, his crown hat and beard) warming his hands at a campfire" class="survival-card__scene" />
+        <span class="survival-card__text">
+          <b>📴 Survival guide</b>
+          <span>The U.S. Army survival manual, boiled down and punchy: shelter, water, fire, food, getting found. Install the app and it works with no signal.</span>
+          <span class="survival-card__go">Open the guide →</span>
+        </span>
+      </a>
       <Sections data={camping} id="camping" layout="cards" slots={2} empty="Campsites are on their way." photoAlt={(t) => `Camping at ${t}`} />
     </section>
 
@@ -1456,6 +1468,14 @@ const nf = new Intl.NumberFormat('en-US');
   .facet-head__chips :global(button:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 
   .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
+  /* Camping: the survival guide card (#344). */
+  .survival-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: center; margin-bottom: 1.5rem; padding: 1rem; border-radius: 16px; background: rgba(46, 196, 182, 0.08); border: 1px solid rgba(46, 196, 182, 0.4); color: inherit; text-decoration: none; }
+  .survival-card:hover, .survival-card:focus-visible { background: rgba(46, 196, 182, 0.14); }
+  .survival-card__scene { max-width: 360px; }
+  .survival-card__text { display: flex; flex-direction: column; gap: 0.4rem; }
+  .survival-card__text b { font-size: 1.25em; }
+  .survival-card__go { color: var(--teal, #2ec4b6); font-weight: 800; }
+  @media (min-width: 720px) { .survival-card { grid-template-columns: 260px minmax(0, 1fr); } }
   .pick { margin: 0; max-width: none; padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--muted); border-top: 1px solid rgba(57, 197, 187, 0.2); }
   .pick[hidden] { display: none; }
   .panel:focus-visible { outline-offset: -4px; }
