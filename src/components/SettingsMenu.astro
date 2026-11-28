@@ -38,6 +38,7 @@ const languages = config.languages.filter((c) => byCode.has(c)).map((code) => ({
       <input data-setting="vraki" type="checkbox" />
     </label>
     <div class="setting"><span>App</span><InstallApp class="settings-install" /></div>
+    <p class="setting-link"><a href={url('/survival/')}>📴 Survival guide: works with no signal in the installed app</a></p>
     <div class="setting setting-debug"><span>Stats for nerds</span><a class="debug-btn" href={url('/debug/')} translate="no">DEBUG</a></div>
   </form>
 </dialog>

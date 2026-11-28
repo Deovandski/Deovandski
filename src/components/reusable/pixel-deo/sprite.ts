@@ -7,6 +7,9 @@
  *   const grid = render({ r: { hand: [9, -11], point: true }, l: { hand: [-4, 10] }, hip: 0, lean: 0, legs: 2 }, DEFAULT_COLORS);
  *   // grid[y][x] is a colour or null, GW x GH, outlined in black.
  *
+ * Survival mode (#344): render(pose, colors, { survival: true }) draws him bare, with a leaf over the essentials and
+ * the same crown hat and beard, for the Camping tab's survival guide (SurvivalScene).
+ *
  * No imports and no DOM, so it works in a <script> or at build time.
  */
 export type Colors = Record<'hat' | 'hatTrim' | 'skin' | 'beard' | 'robe' | 'pattern' | 'hem' | 'boots', string>;
@@ -42,7 +45,11 @@ export const DEFAULT_COLORS: Colors = {
   boots: '#f2b705',
 };
 
-export function render(pose: Pose, c: Colors): (string | null)[][] {
+export const LEAF = '#3f9b3a';
+export const LEAF_DARK = '#2a6e27';
+
+export function render(pose: Pose, c: Colors, opts: { survival?: boolean } = {}): (string | null)[][] {
+  const bare = !!opts.survival;
   const g: (string | null)[][] = Array.from({ length: GH }, () => Array(GW).fill(null));
   const set = (x: number, y: number, col: string) => {
     x = Math.round(x);
@@ -76,6 +83,12 @@ export function render(pose: Pose, c: Colors): (string | null)[][] {
     const kicking = pose.kick === side;
     const fx = cx + side * (kicking ? pose.legs + 6 : pose.legs) + hip * 0.5;
     const fy = kicking ? 45 + bob : 49 - (pose.toe ? 2 : 0);
+    if (bare) {
+      // Survival mode: bare legs from the hips, bare feet.
+      line(cx + side * 2 + hip * 0.6, 37 + bob, fx, fy + 1, 3, c.skin);
+      rect(fx - 2 + (side > 0 ? 0 : -1), fy + 1, 4, 2, c.skin);
+      continue;
+    }
     line(cx + side * 2 + hip, legY, fx, fy, 3, c.robe);
     if (pose.toe && !kicking) rect(fx - 1, fy, 3, 4, c.boots); // on tiptoe: a narrow boot standing up
     else rect(fx - 2, fy, 5, 3, c.boots);
@@ -83,7 +96,26 @@ export function render(pose: Pose, c: Colors): (string | null)[][] {
   // Robe: a trapezoid from the shoulders to a hem that swings with the hips, blue pattern, striped hem.
   const top = 24 + bob;
   const bottom = 44 + bob;
-  for (let y = top; y <= bottom; y++) {
+  if (bare) {
+    // Survival mode: a bare chibi body (a little belly), a belly button, and one big leaf where the robe's front was.
+    for (let y = top; y <= 38 + bob; y++) {
+      const k = (y - top) / (38 + bob - top);
+      const half = 5 + Math.sin(k * Math.PI) * 1.6;
+      for (let x = Math.round(cx - half + hip * k); x <= Math.round(cx + half + hip * k); x++) set(x, y, c.skin);
+    }
+    set(cx + Math.round(hip * 0.6), top + 9, '#c99a7c'); // belly button
+    set(cx - 3, top + 3, '#c99a7c'); // a hint of chest
+    set(cx + 3, top + 3, '#c99a7c');
+    const lx = cx + Math.round(hip * 0.9);
+    const ly = 36 + bob;
+    ellipse(lx, ly + 2, 3, 3, LEAF);
+    set(lx, ly - 2, LEAF);
+    set(lx, ly + 6, LEAF_DARK); // the stem
+    for (let y = ly - 1; y <= ly + 4; y++) set(lx, y, LEAF_DARK); // the vein
+    set(lx - 1, ly + 1, LEAF_DARK);
+    set(lx + 1, ly + 1, LEAF_DARK);
+  }
+  for (let y = top; y <= (bare ? top - 1 : bottom); y++) {
     const k = (y - top) / (bottom - top);
     const half = 6 + k * 4.5;
     const shift = hip * k;
@@ -100,12 +132,14 @@ export function render(pose: Pose, c: Colors): (string | null)[][] {
     const sy = top + 2;
     const hx = sx + arm.hand[0];
     const hy = sy + arm.hand[1];
+    const sleeve = bare ? c.skin : c.robe;
+    const w = bare ? 3 : 4;
     if (arm.elbow) {
       const ex = sx + arm.elbow[0];
       const ey = sy + arm.elbow[1];
-      line(sx, sy, ex, ey, 4, c.robe);
-      line(ex, ey, hx, hy, 3, c.robe);
-    } else line(sx, sy, hx, hy, 4, c.robe);
+      line(sx, sy, ex, ey, w, sleeve);
+      line(ex, ey, hx, hy, 3, sleeve);
+    } else line(sx, sy, hx, hy, w, sleeve);
     rect(hx - 1, hy - 1, 3, 3, c.skin);
     if (arm.point) {
       const dx = Math.sign(arm.hand[0]) || 1;

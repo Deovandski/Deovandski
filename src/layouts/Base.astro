@@ -6,6 +6,7 @@ import Starfield from '../components/Starfield.astro';
 import MikuDay from '../components/MikuDay.astro';
 import PhotoViewer from '../components/reusable/PhotoViewer.astro';
 import PixelLoader from '../components/reusable/PixelLoader.astro';
+import SurvivalNotice from '../components/SurvivalNotice.astro';
 import { PIXEL_PETS } from '../lib/pixelPets';
 import SettingsMenu from '../components/SettingsMenu.astro';
 import { url } from '../lib/url';
@@ -164,6 +165,7 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     </script>
     <!-- Every picture opens bigger here (the site's "pictures are clickable" rule; see CLAUDE.md). -->
     <PhotoViewer />
+    <SurvivalNotice />
   </body>
 </html>
 

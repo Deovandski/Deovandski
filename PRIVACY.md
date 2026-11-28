@@ -17,7 +17,9 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Ice fishing's count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (`ice-fishing`);
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);
 - Dino Ambush's rounds won and lost (`dino-ambush`);
-- Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`).
+- Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`);
+- the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`);
+- that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of
 them, with what this browser holds for each.
@@ -26,7 +28,7 @@ them, with what this browser holds for each.
 (`src`), so the page can show or hide a few things for that audience. It's forgotten when you close the tab.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves
-copies of the home page and the QR Code and Playground pages, with their styles, scripts and fonts, in your browser's Cache
+copies of the home page and the QR Code, Playground and Survival guide pages, with their styles, scripts and fonts, in your browser's Cache
 Storage. Gallery photos and anything from other websites are never saved. The copies stay on your device.
 
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from

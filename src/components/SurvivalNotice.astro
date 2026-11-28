@@ -1,0 +1,87 @@
+---
+// The installed app's one-time note (#344): "the survival guide works offline". Shows only inside the installed app
+// (display-mode: standalone), never on the guide itself, and only until it's answered: "Open the guide" or "Got it"
+// sets `survival-notice` in local storage (src/lib/saves.ts, PRIVACY.md), so it never shows again.
+import { url } from '../lib/url';
+---
+
+<aside class="survival-notice" data-survival-notice hidden aria-labelledby="survival-notice-h" data-llms-skip>
+  <p id="survival-notice-h"><strong>📴 New in the app:</strong> a survival guide that works with no signal. It’s already saved on this phone.</p>
+  <div class="survival-notice__actions">
+    <a class="survival-notice__open" href={url('/survival/')} data-answer>Open the guide</a>
+    <button type="button" data-answer>Got it</button>
+  </div>
+</aside>
+
+<style>
+  .survival-notice {
+    position: fixed;
+    inset-inline: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    background: #0e1636;
+    border: 1px solid #2ec4b6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    color: #e6edf3;
+  }
+  .survival-notice[hidden] {
+    display: none;
+  }
+  .survival-notice p {
+    margin: 0 0 0.6rem;
+  }
+  .survival-notice__actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .survival-notice__actions a,
+  .survival-notice__actions button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .survival-notice__open {
+    background: #2ec4b6;
+    color: #04201c;
+    text-decoration: none;
+  }
+  .survival-notice__actions button {
+    border: 1px solid rgba(190, 200, 209, 0.4);
+    background: transparent;
+    color: inherit;
+  }
+</style>
+
+<script>
+  const note = document.querySelector<HTMLElement>('[data-survival-notice]');
+  const KEY = 'survival-notice';
+  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  let seen = true;
+  try {
+    seen = !!localStorage.getItem(KEY);
+  } catch {
+    // private mode: never nag
+  }
+  if (note && standalone && !seen && !/\/survival\/?$/.test(location.pathname)) {
+    note.hidden = false;
+    for (const a of note.querySelectorAll('[data-answer]'))
+      a.addEventListener('click', () => {
+        try {
+          localStorage.setItem(KEY, new Date().toISOString().slice(0, 10));
+        } catch {
+          // nothing to do
+        }
+        note.hidden = true;
+      });
+  }
+</script>
