@@ -25,6 +25,7 @@ and a project without translations just shows the English.
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
+| [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
 | [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (PixelPet's shapes, drawn at build time) under a speech bubble. Lifts once the page's scripts and fonts are ready. | Every page: Peeta, "Please wait a sec" (#337) |
 | [ReelPicker.astro](ReelPicker.astro) | A View-Master-style picker: cards around the rim of a round plate, seen through a window that shows one card and slivers of its neighbours; drag or swipe to turn the plate, it snaps to a card. `orientation="horizontal"` lays the cards out in a flat row instead, the neighbours coming straight in from the left and right. Each card has a name, a detail line and an art box for a picture. | Concert tab (Saturday Night Fever routines, inside StageDancer); Photographer tab (the photo themes, as a flat horizontal row, inside ThemeGallery) |
@@ -458,6 +459,28 @@ Made for the Aviation tab (#187).
 
 Theming: `--plane-accent`, `--plane-text`. Keyboard: arrows move the corner and Enter creases; when
 throwing, up/down set the angle, left/right the power, Space throws.
+
+## SurvivalScene
+
+```astro
+---
+import SurvivalScene from './reusable/SurvivalScene.astro';
+---
+<SurvivalScene scene="fire" label="Pixel Deo, in a leaf and his crown hat, warming his hands at a campfire" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `scene` | (required) | A scene id from `pixel-deo/survival.ts` (`SCENES`): `mindset`, `kit`, `first-aid`, `shelter`, `water`, `fire`, `food`, `plants`, `poison`, `critters`, `tools`, `knots`, `desert`, `tropical`, `cold`, `sea`, `crossing`, `direction`, `signaling`. |
+| `label` | (required) | What it shows, for screen readers. |
+| `class` | none | Extra class. |
+
+Pixel Deo in survival mode: `render(pose, colors, { survival: true })` in `pixel-deo/sprite.ts` draws him bare with a
+leaf, keeping the crown hat and beard. Each scene (96 × 62 pixels) is drawn at build time and turned into tiny PNGs with
+`sharp`, inlined as `data:` URLs (a few KB each), so the page needs no image files and saves offline whole. The moving
+bits (flames, steam, a jumping fish, snow, waves, current, the mirror flash) are a second layer with two frames that
+CSS swaps; with prefers-reduced-motion they hold still. Scales to any width with square pixels; `--scene-radius` rounds
+the corners. The pictures skip the photo viewer (`data-no-zoom`).
 
 ## StageDancer
 

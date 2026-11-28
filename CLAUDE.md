@@ -226,6 +226,19 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
   (graph or table) and a lamp per repo. There's no repo picker.
 - **Kanban board columns** would need a token with `read:project`; not pulled today.
 
+## Survival guide (/survival/, #344)
+
+The Camping tab's survival guide: short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
+FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalScene` of pixel Deo in survival mode.
+
+- **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual
+  got wrong by today's first-aid standards gets a `> **Heads up:**` note (snakebites, tourniquets), never a silent fix.
+- **Offline:** it's one page, listed in `OFFLINE` in `public/sw.js`, so the installed app keeps it from the start. Its
+  "Save for offline" button asks the worker to save it again (the `save-page` message). The installed app tells the user
+  once (`SurvivalNotice`, `survival-notice` in local storage); Settings and the app's long-press shortcuts link to it.
+- **English first:** the guide's text is translated one language per PR, after the English settles (Deo, #344).
+- The Field kit (compass, GPS, signals, timers) behind the Camping tab's ▶ Play comes next, in its own PR.
+
 ## Building
 
 ```sh
