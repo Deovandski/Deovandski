@@ -7,6 +7,7 @@
 :root {
   /* Night sky */
   --night: #070b1f;
+  --loader-bg: var(--night); /* the page-load cover (PixelLoader, #337) */
   --night-2: #0e1636;
   --night-3: #18224a;
   /* Miku */

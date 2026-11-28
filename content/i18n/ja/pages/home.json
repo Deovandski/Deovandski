@@ -1,4 +1,8 @@
 {
+ "0016b7f63f3f": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">8</span> Every repo side by side ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">8</span> 全リポジトリを並べて"
+ },
  "00706b5e9ede": {
   "en": "Neon",
   "t": "ネオン"
@@ -227,6 +231,10 @@
   "en": "331 h",
   "t": "331 時間"
  },
+ "0424f6e7026f": {
+  "en": "Table",
+  "t": "表"
+ },
  "0432bdac943b": {
   "en": "Pull requests merged",
   "t": "マージしたプルリクエスト"
@@ -426,6 +434,10 @@
  "076daa55e11f": {
   "en": "{name}: {pct}",
   "t": "{name}：{pct}"
+ },
+ "076fd0344dd1": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">4</span> Languages (share of code) ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">4</span> 言語（コードの割合）"
  },
  "07813f7ab23c": {
   "en": "SKALD",
@@ -995,6 +1007,10 @@
   "en": "Vatican City",
   "t": "バチカン市国"
  },
+ "137cde0daaa9": {
+  "en": "Time base: {n} weeks",
+  "t": "タイムベース：{n} 週"
+ },
  "13876d38ea11": {
   "en": "Barely anything shows: turn the Gain up.",
   "t": "ほとんど何も映らない。ゲインを上げよう。"
@@ -1314,10 +1330,6 @@
  "1a68ba446a35": {
   "en": "Little Big Workshop",
   "t": "Little Big Workshop"
- },
- "1a8ce3a33e4b": {
-  "en": "All active repos",
-  "t": "アクティブな全リポジトリ"
  },
  "1ad741f3bb04": {
   "en": "Salty doggo",
@@ -3259,6 +3271,10 @@
   "en": "Sleep problems are far more common in autistic people and in people with ADHD than in their neurotypical peers, insomnia and a body clock that runs late above all, and having both tends to make it worse.",
   "t": "睡眠の問題は、自閉スペクトラムの人や ADHD の人ではニューロティピカルの人よりはるかに多い。特に不眠と遅れがちな体内時計で、両方あるとさらに悪くなりやすい。"
  },
+ "422a13a3631c": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">5</span> Commits day by day ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">5</span> 日ごとのコミット"
+ },
  "423208095dd7": {
   "en": "Distance",
   "t": "距離"
@@ -3863,6 +3879,10 @@
   "en": "Photo {n} of {roll} is on the roll.",
   "t": "{n} 枚目（全 {roll} 枚）をフィルムに記録しました。"
  },
+ "4f19183717f2": {
+  "en": "Other commits",
+  "t": "その他のコミット"
+ },
  "4f1e6278de06": {
   "en": "Enlarge: Sriracha maple bacon jerky",
   "t": "拡大: Sriracha メープルベーコンジャーキー"
@@ -4299,6 +4319,10 @@
   "en": "The Icelandic compass symbol, associated with guidance and finding one's way. I intentionally placed its center point over a single long white hair that I consider mystical.",
   "t": "アイスランドのコンパスのシンボルで、導きと自分の道を見つけることに結びついている。中心点は、俺が神秘的だと思っている一本の長い白い毛の上にわざと置いた。"
  },
+ "5688a3dda480": {
+  "en": "Time base",
+  "t": "タイムベース"
+ },
  "569bbd757e1b": {
   "en": "Market",
   "t": "市場"
@@ -4338,6 +4362,10 @@
  "5748b8b683ba": {
   "en": "Black crappie",
   "t": "ブラッククラッピー"
+ },
+ "574ff9b0c49c": {
+  "en": "Display",
+  "t": "表示"
  },
  "57574efdd4f6": {
   "en": "🔇 Sound off",
@@ -4386,6 +4414,10 @@
  "581afdb47a5c": {
   "en": " My hours by category as planets around a sun: Idle &amp; clickers 57%, RPGs &amp; open worlds 16%, City, colony &amp; strategy 5%, Survival &amp; crafting 5%, Factory &amp; automation 5%, Space &amp; flight 4%, Cozy &amp; life sims 3%, Other 7% ",
   "t": "カテゴリー別プレイ時間を太陽を回る惑星で：放置＆クリッカー 57%、RPG＆オープンワールド 16%、都市・コロニー＆ストラテジー 5%、サバイバル＆クラフト 5%、工場＆自動化 5%、宇宙＆フライト 4%、まったり＆生活シミュレーション 3%、Other 7%"
+ },
+ "58222495f4ca": {
+  "en": "pushed in the past year",
+  "t": "この1年にプッシュあり"
  },
  "583247c38dd5": {
   "en": "{name}: {hours} · {share}",
@@ -4843,10 +4875,6 @@
   "en": "\nBecause if I'm spending too much time on something, is it worth doing? And what can I do about it? That kind of data\n          helps me improve my workflows, my tools and my skill set. Being efficient with my time gives me more time for everything\n          else in life, including rest.\n",
   "t": "だって、何かに時間をかけすぎているなら、それはやる価値があるのか？ そして俺に何ができる？ そういうデータが、ワークフローやツールやスキルを改善する助けになる。時間を効率よく使えば、休息も含めて人生のほかのすべてに使える時間が増える。"
  },
- "6122d0e87c5c": {
-  "en": "Show the numbers",
-  "t": "数値を表示"
- },
  "612d8acb6101": {
   "en": "<span class=\"sr-only\" data-astro-cid-j7pv25f6=\"\">#26: </span>Best of the Worst: Dragon Hunt, Tartarus, and Born into Mafia",
   "t": "<span class=\"sr-only\" data-astro-cid-j7pv25f6=\"\">#26: </span>Best of the Worst: Dragon Hunt, Tartarus, and Born into Mafia"
@@ -5055,6 +5083,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-jytvyid3=\"\">🧠</span> Post intellectual video ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-jytvyid3=\"\">🧠</span> 知的な動画を投稿"
  },
+ "65096154d725": {
+  "en": "Program {n}: {name}",
+  "t": "プログラム {n}：{name}"
+ },
  "650caed8cd95": {
   "en": " GK ",
   "t": "GK"
@@ -5134,6 +5166,10 @@
  "66c8654946b5": {
   "en": "My entry point to the more morbid and twisted stuff like When They Cry, so it has a special place in my mind.",
   "t": "ひぐらしのなく頃にのような、より病的でねじれた作品への入口だったから、俺の中で特別な場所にある。"
+ },
+ "66c86de4e192": {
+  "en": " <span class=\"rp__led\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\"></span> Lit: pushed in the past year\n",
+  "t": "<span class=\"rp__led\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\"></span> 点灯：この1年にプッシュあり"
  },
  "66cdd003e2ab": {
   "en": "2 photos",
@@ -5999,6 +6035,10 @@
   "en": "Mash!",
   "t": "連打！"
  },
+ "7847caa02ea0": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">7</span> When each repo ran, from first to last commit ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">7</span> 各リポジトリが動いていた期間（最初から最後のコミットまで）"
+ },
  "785ddeb6d249": {
   "en": "Clicker Heroes series",
   "t": "Clicker Heroes シリーズ"
@@ -6387,10 +6427,6 @@
   "en": "Squirreled Away",
   "t": "Squirreled Away"
  },
- "80af725687ad": {
-  "en": "Commits per week, last 52 weeks",
-  "t": "週ごとのコミット（直近 52 週）"
- },
  "80c9de545946": {
   "en": "Do Better!<span class=\"sr-only\" data-astro-cid-nf35xw4x=\"\"> (written in Vraki)</span>",
   "t": "Do Better!<span class=\"sr-only\" data-astro-cid-nf35xw4x=\"\">（ヴラキ文字で表記）</span>"
@@ -6467,10 +6503,6 @@
   "en": "Enlarge: Destroying a whole chicken",
   "t": "拡大: 鶏を丸ごと一羽やっつける"
  },
- "82acef957ec1": {
-  "en": "When each one ran, from first to last commit",
-  "t": "それぞれの期間（最初から最後のコミットまで）"
- },
  "82af22fd64e6": {
   "en": " West March D&amp;D Campaign ",
   "t": "West March D&amp;D キャンペーン"
@@ -6486,6 +6518,10 @@
  "82d2abb6b0d8": {
   "en": "Skin tone",
   "t": "肌の色"
+ },
+ "82db5b22e6fb": {
+  "en": "Commits per week",
+  "t": "週ごとのコミット"
  },
  "82fb9c3d5b57": {
   "en": "Ecchi-meter: turn your phone sideways",
@@ -6955,6 +6991,10 @@
   "en": "High On Life",
   "t": "High On Life"
  },
+ "8e2325b1a9d5": {
+  "en": "{text} (set by hand)",
+  "t": "{text}（手動で設定）"
+ },
  "8e33e8618772": {
   "en": "Enlarge: Painting or drawing, 10/24/2017",
   "t": "拡大: 絵画またはスケッチ, 2017年10月24日"
@@ -7331,10 +7371,6 @@
   "en": "Row {row}, column {col} on",
   "t": "行 {row}、列 {col} オン"
  },
- "95610dc021f9": {
-  "en": "\nLines added and deleted per week\n<span class=\"rp__legend\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\"> <i class=\"rp__sw rp__sw--add\" data-astro-cid-lk2yyrml=\"\"></i> <span data-word=\"added\" data-astro-cid-lk2yyrml=\"\">Added</span> <i class=\"rp__sw rp__sw--del\" data-astro-cid-lk2yyrml=\"\"></i> <span data-word=\"deleted\" data-astro-cid-lk2yyrml=\"\">Deleted</span> </span> ",
-  "t": "週ごとの追加行と削除行 <span class=\"rp__legend\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\"> <i class=\"rp__sw rp__sw--add\" data-astro-cid-lk2yyrml=\"\"></i> <span data-word=\"added\" data-astro-cid-lk2yyrml=\"\">追加</span> <i class=\"rp__sw rp__sw--del\" data-astro-cid-lk2yyrml=\"\"></i> <span data-word=\"deleted\" data-astro-cid-lk2yyrml=\"\">削除</span> </span>"
- },
  "956ce2248d60": {
   "en": "Slide the latch all the way to open the film door.",
   "t": "ラッチを端まで動かして、裏ぶたを開けてください。"
@@ -7370,6 +7406,10 @@
  "9621c796d6ff": {
   "en": " GQ ",
   "t": "GQ"
+ },
+ "962420204d71": {
+  "en": "{n} weeks",
+  "t": "{n} 週"
  },
  "962ec2e88444": {
   "en": "Vraki West March Campaign D&amp;D",
@@ -7410,6 +7450,10 @@
  "96b6cea2d9d5": {
   "en": "God of War",
   "t": "ゴッド・オブ・ウォー"
+ },
+ "96da202e1d54": {
+  "en": "Fleet status",
+  "t": "艦隊ステータス"
  },
  "96db5469290a": {
   "en": " Saul Leiter ",
@@ -7519,10 +7563,6 @@
   "en": "Paraglider over the beach",
   "t": "ビーチ上空のパラグライダー"
  },
- "987b9ced08d4": {
-  "en": "Day",
-  "t": "曜日"
- },
  "988a8d031bb7": {
   "en": "Enlarge: Turquoise coast",
   "t": "拡大: ターコイズの海岸"
@@ -7622,6 +7662,10 @@
  "9a7378f878db": {
   "en": " <span class=\"sr-only\" data-astro-cid-dxfw2qho=\"\">Rank 33: </span> Placeholder movie 33 ",
   "t": "<span class=\"sr-only\" data-astro-cid-dxfw2qho=\"\">順位 33: </span> 仮の映画 33"
+ },
+ "9a7405ebcedd": {
+  "en": "Graph",
+  "t": "グラフ"
  },
  "9a7f74a3f509": {
   "en": "Where in the World Was Deo?: turn your phone sideways",
@@ -7798,6 +7842,10 @@
  "9eaeaf3ae148": {
   "en": "Minecraft: Xbox One Edition",
   "t": "Minecraft: Xbox One Edition"
+ },
+ "9ee7d45cfc29": {
+  "en": "Every repo side by side",
+  "t": "全リポジトリを並べて"
  },
  "9eebc9a6f361": {
   "en": "Log off and touch grass",
@@ -8219,9 +8267,17 @@
   "en": "Watch on YouTube",
   "t": "YouTube で見る"
  },
+ "a733b809d2f1": {
+  "en": "Active",
+  "t": "稼働中"
+ },
  "a740c7319559": {
   "en": "Tattoo",
   "t": "タトゥー"
+ },
+ "a743b1d00c8e": {
+  "en": "Commits day by day",
+  "t": "日ごとのコミット"
  },
  "a74615c9d0f5": {
   "en": "The hustle",
@@ -8294,6 +8350,10 @@
  "a8811bb91050": {
   "en": "Sinoi The Fisherman",
   "t": "Sinoi The Fisherman"
+ },
+ "a8a806c1cd60": {
+  "en": "{name}: {c}, {claude} with Claude",
+  "t": "{name}：{c}、うち Claude と {claude}"
  },
  "a8a9f9cd0ee1": {
   "en": "Enlarge: Painting or drawing, 01/18/2013",
@@ -8443,6 +8503,10 @@
   "en": "Bishops of the Thermometer",
   "t": "温度計の司教"
  },
+ "abc2045798f4": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">1</span> Commits per week ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">1</span> 週ごとのコミット"
+ },
  "abc4c339d728": {
   "en": "It wilted. You got {what}. Fertilizer, at least.",
   "t": "枯れた。{what} を得た。少なくとも肥料。"
@@ -8466,6 +8530,10 @@
  "ac0fb6c41287": {
   "en": "Paper plane workspace",
   "t": "紙飛行機の作業スペース"
+ },
+ "ac2c012b2169": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">6</span> Commits per year, every repo ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">6</span> 年ごとのコミット（全リポジトリ）"
  },
  "ac2c7047534f": {
   "en": "134 h",
@@ -8615,10 +8683,6 @@
   "en": "So close! Your post was one share away from blowing up.",
   "t": "あと少し！投稿があと1シェアで爆発するところだった。"
  },
- "af032e0aa425": {
-  "en": "Repos with no push in the past year: where it all started.",
-  "t": "この 1 年プッシュのないリポジトリ：すべての始まり。"
- },
  "af38615beb76": {
   "en": "The facets that fulfill Deo",
   "t": "Deo を満たす面々"
@@ -8702,6 +8766,10 @@
  "b115fa0f703f": {
   "en": "Every Miku concert I've been to, from Mikunopolis in 2011 onward.",
   "t": "2011 年の Mikunopolis 以来、俺が行ったすべてのミクのコンサート。"
+ },
+ "b11bba31db24": {
+  "en": "With Claude",
+  "t": "Claude と"
  },
  "b127454ab3aa": {
   "en": "More pictures below, including me making yellow snow and holding up more fish than strictly necessary. None of those made the cut for my dating profile, which is truly a pity. Maybe that’s why I had such bad matches the last time I tried it out, and realized it was worse than going into a wet market huehuehue.",
@@ -8911,6 +8979,10 @@
   "en": "Enlarge: Winter sunrise over the garages",
   "t": "拡大: ガレージに昇る冬の朝日"
  },
+ "b507b381227e": {
+  "en": "Lines added and deleted per week",
+  "t": "週ごとの追加行と削除行"
+ },
  "b51db5d42168": {
   "en": " <span class=\"sr-only\" data-astro-cid-dxfw2qho=\"\">Rank 36: </span> Seikon no Qwaser (The Qwaser of Stigmata) ",
   "t": "<span class=\"sr-only\" data-astro-cid-dxfw2qho=\"\">順位 36: </span> 聖痕のクェイサー"
@@ -8946,10 +9018,6 @@
  "b62a4d0e1ffc": {
   "en": " A2 ",
   "t": "A2"
- },
- "b62b7c21efb9": {
-  "en": "The active repos",
-  "t": "アクティブなリポジトリ"
  },
  "b644ea23206d": {
   "en": "\nThe algorithm is truly toxic, so much so that I don’t even have a fake/alt account. If you want to share memes with me,\n        share YouTube Shorts/videos on RCS.\n",
@@ -9162,6 +9230,10 @@
  "bae15ef895e9": {
   "en": "Fog",
   "t": "霧"
+ },
+ "bae7d5be7082": {
+  "en": "Status",
+  "t": "状態"
  },
  "bb0bc553b8e8": {
   "en": "Whack-a-Miku: turn your phone sideways",
@@ -9783,10 +9855,6 @@
   "en": "⬇ Download",
   "t": "⬇ ダウンロード"
  },
- "c8eca5b5c868": {
-  "en": "A year of commits, all repos, day by day",
-  "t": "1 年分のコミット（全リポジトリ、日ごと）"
- },
  "c92472adceec": {
   "en": "28 photos",
   "t": "写真 28 枚"
@@ -10398,6 +10466,10 @@
  "d44717167ec3": {
   "en": "23 h",
   "t": "23 時間"
+ },
+ "d44c00b3250e": {
+  "en": "Mission elapsed time",
+  "t": "ミッション経過時間"
  },
  "d45afe070593": {
   "en": "<span class=\"sr-only\" data-astro-cid-j7pv25f6=\"\">#22: </span>Best of the Worst: Halloween Spooktacular 2021",
@@ -11231,6 +11303,10 @@
   "en": "Each chunk is a category, as big as its hours. Drag to turn it; press a chunk to open it.",
   "t": "塊ひとつがカテゴリーで、大きさがプレイ時間です。ドラッグで回転、塊を押すと開きます。"
  },
+ "e6825f67b8ba": {
+  "en": "When each repo ran, from first to last commit",
+  "t": "各リポジトリが動いていた期間（最初から最後のコミットまで）"
+ },
  "e68aee3207bc": {
   "en": " 20 h  <span class=\"hbc__mark\" aria-hidden=\"true\" data-astro-cid-y6i3m4dy=\"\">*</span> <span class=\"hbc__sr\" data-astro-cid-y6i3m4dy=\"\">estimated</span>  ",
   "t": "20 時間  <span class=\"hbc__mark\" aria-hidden=\"true\" data-astro-cid-y6i3m4dy=\"\">*</span> <span class=\"hbc__sr\" data-astro-cid-y6i3m4dy=\"\">推定</span>"
@@ -11298,6 +11374,10 @@
  "e770cdafd2fb": {
   "en": "\nGitHub only has a fraction of all the code I developed in my developer career, but there's enough out there for y'all\n          to have fun and see my growth, and ambitions.\n",
   "t": "GitHub にあるのは、俺が開発者としてのキャリアで書いてきたコードのほんの一部だ。でも、みんなが楽しめて、俺の成長と野心が見えるくらいには置いてある。"
+ },
+ "e79898d427e3": {
+  "en": " Agensi ",
+  "t": "Agensi"
  },
  "e7a4615cfb4e": {
   "en": "Enlarge: Wet streets",
@@ -11546,6 +11626,10 @@
  "ed8d6e99dc88": {
   "en": "BONK! 🔨 Go to horny jail. (ﾉ´ｰ`)ﾉ",
   "t": "ボンク！🔨 エロ牢獄行き。(ﾉ´ｰ`)ﾉ"
+ },
+ "edc4e9cda880": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">2</span> Lines added and deleted per week ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">2</span> 週ごとの追加行と削除行"
  },
  "ee0f96685dbc": {
   "en": "<strong>Theodore Petti, Mayank Gupta, Yuli Fradkin &amp; Nihit Gupta</strong>, <em>BJPsych Open</em> (2023), sleep disorders in autism with co-occurring ADHD: sleep disruption shows up mostly as insomnia and a body clock out of step with the day, and having both brings more disruption than either one alone. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10755553/\">Paper</a>",
@@ -11959,6 +12043,10 @@
   "en": " <span class=\"sr-only\" data-astro-cid-dxfw2qho=\"\">Rank 32: </span> Placeholder movie 32 ",
   "t": "<span class=\"sr-only\" data-astro-cid-dxfw2qho=\"\">順位 32: </span> 仮の映画 32"
  },
+ "f865c8e7d845": {
+  "en": "Readout",
+  "t": "読み出し"
+ },
  "f876ef95a461": {
   "en": "Previous routine",
   "t": "前のルーチン"
@@ -12098,6 +12186,10 @@
  "fb20e5b0188c": {
   "en": "Enlarge: When the catnip hits just right",
   "t": "拡大: マタタビが効いてきたとき"
+ },
+ "fb2b2de44402": {
+  "en": " <span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">3</span> When the commits happen (Central time) ",
+  "t": "<span class=\"rp__pn\" aria-hidden=\"true\" data-astro-cid-lk2yyrml=\"\">3</span> コミットする時間帯（米国中部時間）"
  },
  "fb4d13ed6962": {
   "en": "Enlarge: Sleep first",
