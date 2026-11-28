@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import GimmickPlay from '../components/GimmickPlay.astro';
 import ThemeGallery from '../components/reusable/ThemeGallery.astro';
 import DayGallery from '../components/reusable/DayGallery.astro';
+import BannerGallery from '../components/reusable/BannerGallery.astro';
 import '@fontsource/im-fell-english/400-italic.css';
 import Ranking from '../components/Ranking.astro';
 import TravelerFacet from '../components/TravelerFacet.astro';
@@ -437,8 +438,18 @@ const painting = (
 ).sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.file.localeCompare(b.file, undefined, { numeric: true }));
 const camping = loadSections('content/camping.md', 'content/camping');
 const dnd = loadSections('content/dnd.md', 'content/dnd');
-const boardgames = loadSections('content/boardgames.md', 'content/boardgames');
-const mtg = loadSections('content/mtg.md', 'content/mtg');
+// Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
+// under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
+const gameGroups = (dir: string) =>
+  loadThemes(dir, 'Game night')
+    .themes.map((t) => ({
+      id: t.id,
+      title: t.label,
+      photos: t.photos.map((p) => ({ ...p, alt: `${t.label}: ${p.alt}`, date: /^\d{4}-\d{2}-\d{2}/.test(p.file) ? p.file.slice(0, 10) : null })),
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+const boardGames = gameGroups('content/boardgames');
+const cardGames = gameGroups('content/cardgames');
 // Cooking (#320): photos named YYYY-MM-DD-HHMMSS-Caption.jpg, grouped by day under a banner.
 const cooking = loadGallery('content/cooking', 'A dish Deo cooked').photos.map((p) => ({ ...p, date: p.file.slice(0, 10) }));
 const botw = loadBotw();
@@ -1056,11 +1067,13 @@ const nf = new Intl.NumberFormat('en-US');
 
     <section class="panel" role="region" id="panel-boardgames" aria-labelledby="tab-boardgames" tabindex="0" hidden>
       <div id="boardgames-board" role="region" aria-labelledby="sub-boardgames-board" data-sub-panel>
-        <Sections data={boardgames} id="boardgames" slots={1} empty="Board game nights are on their way." photoAlt={(t) => `Board games: ${t}`} />
+        <div class="story"><p>These are some of my fav board games!</p></div>
+        <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way." />
       </div>
       <div id="boardgames-cards" role="region" aria-labelledby="sub-boardgames-cards" data-sub-panel hidden>
         <MtgScore />
-        <Sections data={mtg} id="mtg" slots={1} empty="Magic: The Gathering decks and stories are on their way." photoAlt={(t) => `Magic: The Gathering: ${t}`} />
+        <div class="story"><p>These are some of my fav card games!</p></div>
+        <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way." />
       </div>
     </section>
 
