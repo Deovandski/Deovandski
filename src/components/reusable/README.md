@@ -32,6 +32,7 @@ and a project without translations just shows the English.
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
 | [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". No script. | Anime tab, Taste DNA (#396) |
 | [SplitBar.astro](SplitBar.astro) | One bar split into its parts in a fixed, colour-blind-checked colour order, with a legend giving each part's number and share. No script. | Anime tab, Taste DNA (#396) |
+| [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. | Tech Specs page (#401) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
@@ -1822,3 +1823,40 @@ import data from '../../content/family/bateia.json';
 | `label` | `'Bateia: pan for gold'` | What it is, for screen readers. |
 
 How it works (sources in #399): each grain has a specific gravity (light sand and gravel 2.65, garnet 4.0, ilmenite 4.7, magnetite 5.18, gold 15–19.3) and a size; gold flakes weigh `1.93 × d³` mg (a flake a tenth as thick as it is wide, `d` in mm), pickers `5.8 × d³`. **Shake** pulls every free grain toward its settled depth (heaviest lowest; flat flakes and flour gold move slower; rocks left in the pan slow it). **Wash** takes grains from the top layer, whose thickness grows with the tilt; heavies resist by `(sg/2.65)^1.6`, more so behind the riffles or in the bateia's cone while the tilt is under 30°. Over 30° the bed slumps now and then, from every layer. Clay balls hold some of everything until broken, and roll out with their gold on a tilt. Half the flour gold floats until soap. The magnet takes the magnetite, 15% of the flour gold and a little of the smallest flakes. The result knows every grain, so it tells where the gold went. Nothing animates at rest; phone motion listens only while panning.
+
+## FlowChart
+
+```astro
+---
+import FlowChart from './reusable/FlowChart.astro';
+---
+<FlowChart
+  title="What happens on git push"
+  across
+  steps={[
+    { kind: 'start', icon: '⬆️', title: 'git push', text: 'to main' },
+    { title: 'npm run build', code: 'astro build' },
+    { kind: 'decision', title: 'Did it build?', branches: [
+      { label: 'Yes', steps: [{ kind: 'end', title: 'Live' }] },
+      { label: 'No', steps: [{ kind: 'warn', title: 'Nothing changes' }] },
+    ] },
+  ]}
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `steps` | (required) | `[{ title, text?, icon?, code?, kind?, branches? }]` in order. `kind`: `'step'` (a box), `'start'` / `'end'` (a pill), `'decision'` (six-sided), `'store'` (a file or database, drum-shaped), `'warn'` (dashed, warm colour). `branches`: `[{ label, steps }]`, drawn side by side under the step, joined by a bar. |
+| `title` | none | The chart's `<figcaption>`, which also names it for screen readers. |
+| `caption` | none | A small line under the chart. |
+| `across` | `false` | On a box 46rem or wider, the top-level steps run in a row. Keep those to about six. Branches always run down. |
+| `words` | `{ decision: 'Choice:', store: 'Saved to:' }` | Read out before those kinds by screen readers (written into the page, so they get translated). |
+| `class` | none | Extra class. |
+
+It's an ordered list (branches are nested lists), so a screen reader reads the steps in order; the arrows are hidden from
+it. `code` is marked `translate="no"`. Branches never wrap to a new row, so the bar always lines up: keep a step to two or
+three branches, and nest at most twice (each level halves the width on a phone). After a step with branches the chain may
+carry on (both branches lead there), so put a step that only one branch reaches inside that branch. Theme with
+`--fc-line`, `--fc-node`, `--fc-ink`, `--fc-muted`, `--fc-accent`, `--fc-decision`, `--fc-warn`. The arrows' dashes flow
+while the pointer is over the chart or focus is inside it, and never with reduced motion. Built new for this repo (no
+flowchart existed here or in the other repos).

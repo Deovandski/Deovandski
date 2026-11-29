@@ -2,7 +2,7 @@
 // never has to work them out. It runs last in `npm run build` (npm's postbuild, after scripts/i18n.mjs build).
 //   code       which commit and pull request this build came from, when, and with which tools
 //   site       pages, languages, tabs, reusable components, files and size of what gets deployed
-//   data       when the Steam, Xbox, Google Takeout, GitHub and MyAnimeList numbers were last refreshed
+//   data       when each data pull (content/data-pulls.json) was last refreshed
 //   i18n       how much of each language is translated (the same counting as `node scripts/i18n.mjs status`)
 // Commit, branch, pull request and repository are left out when the repo is private (GitHub Actions says so in its
 // event file); a local build reads them from git.
@@ -90,14 +90,12 @@ const site = {
   serviceWorker: swVersion,
 };
 
-// ---------------------------------------------------------------- data refreshes (the "exported" day each file keeps)
-const data = {
-  steam: readJson('content/gaming/steam-games.json')?.exported ?? null,
-  xbox: readJson('content/gaming/xbox-games.json')?.exported ?? null,
-  takeout: readJson('content/biomarkers/daily.json')?.exported ?? readJson('content/cycling/rides.json')?.exported ?? null,
-  github: readJson('content/pm/github-stats.json')?.fetched?.slice(0, 10) ?? null,
-  mal: readJson('content/anime/mal.json')?.exported ?? null,
-};
+// ---------------------------------------------------------------- data refreshes (the day each pull's file keeps)
+// One list of pulls (#401): content/data-pulls.json, also shown on the Tech Specs page. A pull added there shows up here.
+const data = (readJson('content/data-pulls.json')?.pulls ?? []).map((p) => {
+  const raw = readJson(p.date.file)?.[p.date.field];
+  return { id: p.id, name: p.name, date: typeof raw === 'string' ? (p.date.slice ? raw.slice(0, p.date.slice) : raw) : null };
+});
 
 fs.writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify({ code, site, data, i18n }, null, 1) + '\n');
 console.log(`stats.json: ${code.builtBy}${code.commit ? ` @ ${code.commit.slice(0, 7)}` : ''}${pr ? ` (PR #${pr})` : ''} · ${files} files, ${(bytes / 1048576).toFixed(1)} MB`);

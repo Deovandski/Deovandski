@@ -31,6 +31,7 @@ const nav = [
   { href: '/contact/', label: 'Contact' },
   { href: '/playground/', label: 'Playground' },
   { href: '/survival/', label: 'Survival' },
+  { href: '/tech-specs/', label: 'Tech Specs' }, // how the site works (#401)
 ];
 
 const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ''), '') || '/';
@@ -296,17 +297,19 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     .site-header__row { gap: 0.4rem; flex-wrap: nowrap; }
     nav { flex: 1 1 auto; min-width: 0; }
     .brand img { width: 68px; }
-    /* Four menu words (Home, Contact, Playground, Survival; #360) fit one row at phone width. */
+    /* Phones: the logo is the way home, so Home leaves the menu (#401) and the other four (Contact, Playground,
+       Survival, Tech Specs) fit one row. */
+    nav li:first-child { display: none; }
     nav ul { gap: 0.05rem; }
-    nav a { padding: 0.3rem 0.3rem; font-size: var(--step--1); }
+    nav a { padding: 0.3rem 0.16rem; font-size: 0.77rem; }
     .site-main { padding-block: 2rem 3rem; }
   }
   @media (max-width: 400px) {
     .brand img { width: 58px; }
-    nav a { padding: 0.3rem 0.22rem; font-size: 0.8rem; }
+    nav a { padding: 0.3rem 0.14rem; font-size: 0.74rem; }
   }
   @media (max-width: 370px) {
     .site-header__row { gap: 0.3rem; }
-    nav a { padding: 0.3rem 0.16rem; font-size: 0.74rem; }
+    nav a { padding: 0.3rem 0.1rem; font-size: 0.68rem; }
   }
 </style>
