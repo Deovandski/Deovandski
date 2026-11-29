@@ -2,6 +2,9 @@
 // Renders one gimmick by its id from src/lib/gimmicks.ts, with the same props and saves wherever it shows:
 // in a tab's ▶ Play FastTab (GimmickPlay.astro) and on the Playground page (/playground/).
 import DiceTray from './reusable/DiceTray.astro';
+import DeathClockQuiz from './reusable/DeathClockQuiz.astro';
+import { deathClock, DEO_DEATH } from '../lib/deathClock';
+import { disclaimer as survivalDisclaimer } from '../lib/survival';
 import DinoAmbush from './reusable/DinoAmbush.astro';
 import DrawingPad from './reusable/DrawingPad.astro';
 import DrumKit from './reusable/DrumKit.astro';
@@ -107,6 +110,24 @@ const trip = id === 'where-was-deo' ? await travelQuiz() : null;
   )
 }
 {id === 'field-kit' && <SurvivalKit />}
+{
+  id === 'death-clock' && (
+    <DeathClockQuiz
+      table={deathClock.table}
+      questions={deathClock.questions}
+      calibration={deathClock.calibration}
+      refTarget={DEO_DEATH}
+      refName="Deo"
+      words={deathClock.words}
+      disclaimer={survivalDisclaimer}
+      saveKey="death-clock"
+    >
+      <Fragment slot="help">
+        If you're struggling right now, you don't have to carry it alone. In the US, call or text <a href="tel:988">988</a>, or chat at <a href="https://988lifeline.org/">988lifeline.org</a>. Anywhere else, <a href="https://findahelpline.com/">findahelpline.com</a> lists free, confidential helplines in your country.
+      </Fragment>
+    </DeathClockQuiz>
+  )
+}
 {id === 'photo-shoot' && <PhotoShoot stamp="deovandski.com" label="A photo shoot through a camera: chibi pixel Deo in his yellow king&apos;s robes holds the pose you pick, in front of the background you pick." />}
 {
   id === 'pixel-pets' && (

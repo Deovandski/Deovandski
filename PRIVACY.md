@@ -19,6 +19,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Dino Ambush's rounds won and lost (`dino-ambush`);
 - Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`);
 - the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`; the same save wherever the kit opens: Camping/Hiking's ▶ Play, the Playground and the survival guide);
+- the death clock's date, only if you tick "Remember my clock on this device" on the Death tab's ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (`death-clock`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of

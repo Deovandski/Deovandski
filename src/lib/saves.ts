@@ -24,5 +24,6 @@ export const SAVES: SaveInfo[] = [
   { key: 'dino-ambush', label: 'Dino Ambush', holds: 'rounds won and lost' },
   { key: 'terminal-typer', label: 'Type like a hacker', holds: 'best WPM and accuracy per length' },
   { key: 'field-kit', label: 'Field kit', holds: 'up to three marked spots (their position) and a running timer' },
+  { key: 'death-clock', label: 'Your death clock', holds: 'the date your clock runs out, only if you ticked "Remember my clock" (never your answers)' },
   { key: 'survival-notice', label: 'Survival guide', holds: 'that the installed app already told you the guide works offline' },
 ];
