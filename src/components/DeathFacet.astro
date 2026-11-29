@@ -1,10 +1,11 @@
 ---
 import { Content } from '../../content/death.md';
 import LedClock from './reusable/LedClock.astro';
+import { DEO_DEATH } from '../lib/deathClock';
 
-// The death clock counts down to this moment: 3/9/2076 at 3:39:39 AM, Central time
-// (that date is in daylight saving time, so UTC-5).
-const TARGET = '2076-03-09T03:39:39-05:00';
+// The death clock counts down to this moment: 3/9/2076 at 3:39:39 AM, Central time (DEO_DEATH, shared with the
+// ▶ Play death clock quiz, #374).
+const TARGET = DEO_DEATH;
 ---
 
 <div class="death">
