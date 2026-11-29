@@ -1,7 +1,19 @@
 {
+ "0763cd5dd950": {
+  "en": "Open the Concert tab",
+  "t": "เปิดแท็บคอนเสิร์ต"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "ข้ามไปยังเนื้อหา"
+ },
+ "0c9fda8a138e": {
+  "en": "Open the Influencer tab",
+  "t": "เปิดแท็บอินฟลูเอนเซอร์"
+ },
+ "0e45438c77ee": {
+  "en": "Open the Board/Card Games tab",
+  "t": "เปิดแท็บบอร์ดเกม/เกมการ์ด"
  },
  "13df5e1e35b0": {
   "en": "Deovandski, home",
@@ -10,6 +22,30 @@
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "คุณกำลังใช้แอปที่ติดตั้งแล้ว"
+ },
+ "15e919d5a02f": {
+  "en": "Open the Photographer tab",
+  "t": "เปิดแท็บช่างภาพ"
+ },
+ "19adde0612fc": {
+  "en": "Open the Cooking tab",
+  "t": "เปิดแท็บทำอาหาร"
+ },
+ "26977ed662b2": {
+  "en": "Open the Churrasco tab",
+  "t": "เปิดแท็บชูฮัสกู"
+ },
+ "341f7e200bc4": {
+  "en": "Open the Developer tab",
+  "t": "เปิดแท็บนักพัฒนา"
+ },
+ "3af184b6a3e5": {
+  "en": "Open the Biomarker Lab tab",
+  "t": "เปิดแท็บห้องแล็บไบโอมาร์กเกอร์"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "เมนู"
  },
  "5a1d7fe00c79": {
   "en": "Made by Deovandski Skibinski Junior cracking the whip on Claude huehuehue ;P · <a href=\"/llms.txt\" data-astro-cid-5hce7sga=\"\">llms.txt</a> · <a href=\"/llms-full.txt\" data-astro-cid-5hce7sga=\"\">llms-full.txt</a>",
@@ -27,9 +63,17 @@
   "en": "1 facet",
   "t": "1 ด้าน"
  },
+ "62a3c57d347c": {
+  "en": "Open the Aviation tab",
+  "t": "เปิดแท็บการบิน"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "เมนูหลัก"
+ },
+ "68e2f22fd3a9": {
+  "en": " Tech Specs ",
+  "t": "Tech Specs"
  },
  "6a0b0e34477c": {
   "en": "📴 Survival guide: works with no signal in the installed app",
@@ -43,6 +87,22 @@
   "en": " Home ",
   "t": "หน้าแรก"
  },
+ "75033ab910fa": {
+  "en": "Open the BOTW tab",
+  "t": "เปิดแท็บ BOTW"
+ },
+ "75b2e0e84807": {
+  "en": "Open the Pets tab",
+  "t": "เปิดแท็บสัตว์เลี้ยง"
+ },
+ "768bdb124cfc": {
+  "en": "Open the Author tab",
+  "t": "เปิดแท็บนักเขียน"
+ },
+ "80cb9263e082": {
+  "en": "Open the Gym tab",
+  "t": "เปิดแท็บยิม"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "ภาษา"
@@ -55,17 +115,49 @@
   "en": "Loading",
   "t": "กำลังโหลด"
  },
+ "90cabfedfe42": {
+  "en": "Open the Death tab",
+  "t": "เปิดแท็บความตาย"
+ },
  "9342b6980f8d": {
   "en": "← Survival guide",
   "t": "← คู่มือเอาตัวรอด"
+ },
+ "997b1a4e270c": {
+  "en": "Open the Fishing tab",
+  "t": "เปิดแท็บตกปลา"
+ },
+ "9b8f9f0e4491": {
+  "en": "Open the Cycling tab",
+  "t": "เปิดแท็บปั่นจักรยาน"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
  },
+ "a0d643e0f2de": {
+  "en": "Open the Camping/Hiking tab",
+  "t": "เปิดแท็บแคมป์ปิง/เดินป่า"
+ },
+ "a1fd326574a0": {
+  "en": "Open the Lust tab",
+  "t": "เปิดแท็บราคะ"
+ },
+ "a659eb5dbc93": {
+  "en": "Open the Theater &amp; Opera tab",
+  "t": "เปิดแท็บละครเวทีและโอเปรา"
+ },
  "a68eb230823a": {
   "en": " Playground ",
   "t": "เพลย์กราวด์"
+ },
+ "a6bc0773b28b": {
+  "en": "Open the 初音ミク tab",
+  "t": "เปิดแท็บ 初音ミク"
+ },
+ "ad6620e2b5c7": {
+  "en": "Open the Management tab",
+  "t": "เปิดแท็บการจัดการ"
  },
  "b37456c4530b": {
   "en": " Contact ",
@@ -79,6 +171,14 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "ติดตั้งแล้ว! เปิดได้จากหน้าจอโฮมหรือรายการแอป"
  },
+ "be7fb5bfab61": {
+  "en": "Open the Traveler tab",
+  "t": "เปิดแท็บนักเดินทาง"
+ },
+ "bec8dcc394fd": {
+  "en": "Open the Anime tab",
+  "t": "เปิดแท็บอนิเมะ"
+ },
  "c3850bab87fc": {
   "en": "Vraki mode <small data-astro-cid-pajorjl7=\"\">(read everything in the Vraki script)</small> <small class=\"vraki-note\" data-astro-cid-pajorjl7=\"\">Vraki mode works with the English text only.</small>",
   "t": "โหมดวรากี <small data-astro-cid-pajorjl7=\"\">(อ่านทุกอย่างเป็นอักษรวรากี)</small> <small class=\"vraki-note\" data-astro-cid-pajorjl7=\"\">โหมดวรากีใช้ได้กับข้อความภาษาอังกฤษเท่านั้น</small>"
@@ -86,6 +186,14 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "การตั้งค่า"
+ },
+ "c9f6d99ae49d": {
+  "en": "Open the Painting/Drawing tab",
+  "t": "เปิดแท็บภาพวาด/สเก็ตช์"
+ },
+ "ccc43774fb62": {
+  "en": "Open the Mentor tab",
+  "t": "เปิดแท็บเมนเทอร์"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
@@ -95,17 +203,45 @@
   "en": "Want a language added?",
   "t": "อยากให้เพิ่มภาษาไหม?"
  },
+ "d397ee1df153": {
+  "en": "Open the D&amp;D tab",
+  "t": "เปิดแท็บ D&amp;D"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "บน iPhone หรือ iPad: แตะแชร์ แล้วเพิ่มไปยังหน้าจอโฮม"
+ },
+ "e21226cb1dd5": {
+  "en": "Open the Family tab",
+  "t": "เปิดแท็บครอบครัว"
  },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "ติดตั้งแอป"
  },
+ "e802c598deb3": {
+  "en": "Open the Potato tab",
+  "t": "เปิดแท็บมันฝรั่ง"
+ },
+ "ebc564cc4294": {
+  "en": "Open the Gamer tab",
+  "t": "เปิดแท็บเกมเมอร์"
+ },
+ "f24bc6d88cfe": {
+  "en": "Open the Musician tab",
+  "t": "เปิดแท็บนักดนตรี"
+ },
+ "f594ebd9b2d0": {
+  "en": "Open the Tattoo tab",
+  "t": "เปิดแท็บรอยสัก"
+ },
  "fc4a695f02a8": {
   "en": "App",
   "t": "แอป"
+ },
+ "fcc3eb54c97e": {
+  "en": "Open the Multilingual tab",
+  "t": "เปิดแท็บหลายภาษา"
  },
  "fe88ea8d5fa6": {
   "en": " Survival ",
