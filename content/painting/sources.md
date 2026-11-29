@@ -1,0 +1,6 @@
+- **Giorgio Morandi**, *Still Life with Bottles and Pitcher* (1915): the "monk of the humble vessel", who spent his life on bottles and jars. The good critic says my bottles on teal are kin. [The Met](https://www.metmuseum.org/art/collection/search/373834)
+- **Wayne Thiebaud**, *Cakes* (1963): thirteen frosted cakes in thick paint. Both critics bring him up next to my doughnuts, and they don't agree. [National Gallery of Art](https://www.nga.gov/artworks/72040-cakes)
+- **Salvador Dalí**, *The Persistence of Memory* (1931): the melting clocks. Good critic: my red clock's hands just argue. Bad critic: they're painted wrong. [MoMA](https://www.moma.org/collection/works/79018)
+- **André Derain** and **Fauvism**: hot, straight-from-the-tube colour, painted with Matisse in 1905. Behind the good critic's take on my night street. [The Met](https://www.metmuseum.org/essays/fauvism)
+- **Andy Warhol**, *Campbell's Soup Cans* (1962): 32 canvases of the same can, repetition as the point. Both critics bring him up for my alien heads. [MoMA](https://www.moma.org/collection/works/79809)
+- **Leonardo da Vinci**, the *Codex Arundel*: his notebook of loose pages, now digitised. The good critic compares my sticky notes to it; the bad one has seen my signature pad. [The British Library](https://artsandculture.google.com/story/dwWhduf41qp6KA)
