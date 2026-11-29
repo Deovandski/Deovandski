@@ -51,6 +51,7 @@ import { Content as PhotoCritique } from '../../content/photography/critique.md'
 import { Content as PhotoCritiqueBad } from '../../content/photography/critique-bad.md';
 import { Content as PaintCritique } from '../../content/painting/critique.md';
 import { Content as PaintCritiqueBad } from '../../content/painting/critique-bad.md';
+import { Content as PaintSources } from '../../content/painting/sources.md';
 import { Content as FishCritique } from '../../content/fishing/critique.md';
 import { Content as FishCritiqueBad } from '../../content/fishing/critique-bad.md';
 import { Content as MikuGift } from '../../content/miku/gift.md';
@@ -1187,6 +1188,7 @@ const nf = new Intl.NumberFormat('en-US');
 
     <section class="panel" role="region" id="panel-painting" aria-labelledby="tab-painting" tabindex="0" hidden>
       <GimmickPlay tab="painting" />
+      <LinksMenu id="painting-links" toggle="external"><SourceList title="Who the critics name-drop"><PaintSources /></SourceList></LinksMenu>
       <div class="story">
         <p>
           Definitely I do not have enough dexterity to really get where I want in terms of this skill as I've approach my natural
