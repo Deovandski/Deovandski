@@ -31,6 +31,9 @@ Every game or toy (a "gimmick") exists once: its component in `src/components/re
 (the tab's ▶ Play FastTab through `GimmickPlay.astro`, the Playground) renders that same entry, so a change
 shows everywhere at once. Don't copy a game, its props or its data into a page; a copy needs Deo's OK.
 
+Phones turn a gimmick sideways on ▶ Play unless it's `inline`; `sideways: 'only'` in `gimmicks.ts` drops "Play upright
+instead" (the Churrasco tab's Holy Rite, #392, which also asks an upright phone to turn on the Playground).
+
 **Everything behind a tab's ▶ Play is also on the Playground.** A tab's Play only ever opens an entry of
 `src/lib/gimmicks.ts` (through `<GimmickPlay tab="…" />`), and the Playground lists every entry there, so adding a
 gimmick to a tab adds it to the Playground in the same PR. Never put a game, toy or animation behind Play another way.
