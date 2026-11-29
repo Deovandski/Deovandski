@@ -193,7 +193,7 @@ and the same storage key.
 `src/pages/debug.astro` (#306, from Deovandski-repo-template#19): the header and footer stay, the page turns black, and a
 terminal (`src/components/reusable/TerminalScreen.astro`, copied unchanged from the template) types out, fast and one
 character at a time, green with amber section headings: **Code** (repository, build, branch, commit, pull request, workflow
-run, tool versions, when the Steam, Xbox and Takeout data were refreshed), **Site** (pages, the facet tree's branches, tabs
+run, tool versions, when the Steam, Xbox, Takeout, GitHub and MyAnimeList data were refreshed), **Site** (pages, the facet tree's branches, tabs
 and sub-tabs, reusable parts, files and size, languages, Vraki mode, settings, offline worker), **Runtime**, **Network**,
 **Performance** and **Languages** (every language, % translated, pages ready).
 
@@ -240,6 +240,18 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
   phosphor screen with eight programs picked by the DISPLAY knob, a TIME BASE knob (13, 26 or 52 weeks), a READOUT switch
   (graph or table) and a lamp per repo. There's no repo picker.
 - **Kanban board columns** would need a token with `read:project`; not pulled today.
+
+## MyAnimeList list (Anime ▶ Play)
+
+The Anime tab's gimmick reads `content/anime/mal.json`, Deo's MyAnimeList list, a data pull like Steam and GitHub:
+run `npm run mal` in PowerShell from the repo folder and commit the file (#394). Steps in `content/anime/README.md`.
+
+- **No key:** the list is public, so the script reads what MAL's own list page loads (`load.json`, 300 shows a request,
+  1.5 s apart). With `$env:MAL_CLIENT_ID` it uses the official API instead (adds studios). The ID never goes in the repo.
+- **Trimmed:** only titles, Deo's status, score, episodes and finish day, and each show's type, year, episodes, genres,
+  demographic and MAL score. Never notes, tags or pictures. The full download stays in Downloads, outside the repo.
+- **Nothing calls MAL at build time.** `/debug/` shows the day it was pulled. A Claude session can't reach MAL from its
+  own shell; it can pull the list through Deo's built-in browser instead.
 
 ## Survival guide (/survival/, #344)
 
