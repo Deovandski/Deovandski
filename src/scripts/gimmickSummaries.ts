@@ -39,6 +39,7 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
   'whack-a-miku': (el) => fromSave(el, 'whack-a-miku', (s) => s.best),
   'holy-rite': (el) => fromSave(el, 'holy-rite', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
   'macro-guess': (el) => fromSave(el, 'macro-guess', (s) => s.best),
+  'deo-vs-crowd': (el) => fromSave(el, 'deo-vs-crowd', (s) => s.best),
   'where-was-deo': (el) => fromSave(el, 'where-was-deo', (s) => s.best),
   'ice-fishing': (el) => fromSave(el, 'ice-fishing', (s) => s.total),
   'saturday-night-fever': (el) => fromSave(el, 'saturday-night-fever', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),

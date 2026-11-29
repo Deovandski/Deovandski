@@ -20,6 +20,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'perfect-egg', label: 'Perfect egg', holds: 'best rating per egg, sound on or off' },
   { key: 'whack-a-miku', label: 'Whack-a-Miku', holds: 'best score' },
   { key: 'macro-guess', label: 'Guess the macros', holds: 'best round and rounds played' },
+  { key: 'deo-vs-crowd', label: 'Deo vs. the Crowd', holds: 'best streak and runs played' },
   { key: 'where-was-deo', label: 'Where was Deo?', holds: 'best score' },
   { key: 'ice-fishing', label: 'Ice fishing', holds: 'fish caught, the biggest, sound and reverse scroll' },
   { key: 'saturday-night-fever', label: 'Night Fever', holds: 'best on-beat streak per routine, music on or off' },

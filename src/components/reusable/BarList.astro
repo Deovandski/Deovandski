@@ -1,0 +1,261 @@
+---
+/**
+ * BarList: a small horizontal bar chart drawn at build time (#396). Each row is a label, a bar and its number, written
+ * at the end of the bar. Two modes:
+ *   "bars"      one bar per row, scaled to the biggest value (or `max`).
+ *   "dumbbell"  two numbers per row (value and compare) as two dots joined by a line, on a `min`–`max` scale; good for
+ *               "mine against the crowd's". A legend names the two.
+ * The Anime tab's Taste DNA (genres, decades, scores, and my average against MyAnimeList's by genre).
+ *
+ * Reusable on purpose: no imports, no script; safe to use several times on a page. Everything comes in as props.
+ *
+ *   <BarList title="Genres" rows={[{ label: 'Comedy', value: 269 }, { label: 'Fantasy', value: 217 }]} />
+ *   <BarList mode="dumbbell" min={6} max={9} decimals={2} names={['Deo', 'MAL crowd']}
+ *     rows={[{ label: 'Romance', value: 8.1, compare: 7.4 }]} />
+ *
+ * Props:
+ *   rows      [{ label, value, compare?, note? }]: note is a short line after the label (e.g. "40 shows").
+ *   mode      "bars" (default) or "dumbbell".
+ *   title     heading over the chart (an h3), also its name for screen readers.
+ *   names     ['value name', 'compare name'] for the legend and the hover text (dumbbell).
+ *   min, max  the scale. Bars start at 0 and default to the biggest value; a dumbbell defaults to the rows' range.
+ *   decimals  decimals in the numbers (default 0).
+ *   unit      a word after each number in the hover text, e.g. "shows".
+ *   locale    how numbers are written (default "en-US").
+ *   class     extra class.
+ *
+ * Theming: --bl-a (the bars, and the value dot), --bl-b (the compare dot), --bl-track, --bl-ink, --bl-muted.
+ * Text stays in the ink colours; colour only marks which side a dot is, and the legend and hover text say it in words.
+ *
+ * Accessible: a real list; each row reads out its label and numbers in words. No motion.
+ */
+interface Row {
+  label: string;
+  value: number;
+  compare?: number;
+  note?: string;
+}
+interface Props {
+  rows: Row[];
+  mode?: 'bars' | 'dumbbell';
+  title?: string;
+  names?: [string, string];
+  min?: number;
+  max?: number;
+  decimals?: number;
+  unit?: string;
+  locale?: string;
+  class?: string;
+}
+const { rows, mode = 'bars', title, names = ['Value', 'Compare'], decimals = 0, unit = '', locale = 'en-US', class: cls } = Astro.props;
+const nf = new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+const all = rows.flatMap((r) => (r.compare === undefined ? [r.value] : [r.value, r.compare]));
+const lo = mode === 'bars' ? 0 : (Astro.props.min ?? Math.floor(Math.min(...all)));
+const hi = Astro.props.max ?? (mode === 'bars' ? Math.max(1, ...all) : Math.ceil(Math.max(...all)));
+const pos = (v: number) => (((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo || 1)) * 100).toFixed(2);
+const say = (r: Row) =>
+  mode === 'dumbbell' && r.compare !== undefined
+    ? `${r.label}: ${names[0]} ${nf.format(r.value)}, ${names[1]} ${nf.format(r.compare)}`
+    : `${r.label}: ${nf.format(r.value)}${unit ? ` ${unit}` : ''}`;
+---
+
+<figure class:list={['bl', `bl--${mode}`, cls]}>
+  {title && <h3 class="bl__title">{title}</h3>}
+  {
+    mode === 'dumbbell' && (
+      <p class="bl__legend">
+        <span class="bl__key bl__key--a">{names[0]}</span>
+        <span class="bl__key bl__key--b">{names[1]}</span>
+      </p>
+    )
+  }
+  <ul class="bl__rows" aria-label={title}>
+    {
+      rows.map((r) => (
+        <li class="bl__row" title={say(r)}>
+          <span class="bl__label" aria-hidden="true">
+            {r.label}
+            {r.note && <small class="bl__note">{r.note}</small>}
+          </span>
+          {mode === 'bars' ? (
+            <span class="bl__track" aria-hidden="true">
+              <span class="bl__bar" style={`--w:${pos(r.value)}%`} />
+              <span class="bl__num">{nf.format(r.value)}</span>
+            </span>
+          ) : (
+            <span class="bl__track bl__track--line" aria-hidden="true">
+              <span
+                class="bl__span"
+                style={`--from:${Math.min(Number(pos(r.value)), Number(pos(r.compare ?? r.value)))}%;--to:${Math.max(Number(pos(r.value)), Number(pos(r.compare ?? r.value)))}%`}
+              />
+              {r.compare !== undefined && <span class="bl__dot bl__dot--b" style={`--x:${pos(r.compare)}%`} />}
+              <span class="bl__dot bl__dot--a" style={`--x:${pos(r.value)}%`} />
+              <span class="bl__pair">
+                <b class="bl__pa">{nf.format(r.value)}</b>
+                {r.compare !== undefined && <span class="bl__pb">{nf.format(r.compare)}</span>}
+              </span>
+            </span>
+          )}
+          <span class="bl__sr">{say(r)}</span>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    mode === 'dumbbell' && (
+      <p class="bl__scale" aria-hidden="true">
+        <span>{nf.format(lo)}</span>
+        <span>{nf.format(hi)}</span>
+      </p>
+    )
+  }
+</figure>
+
+<style>
+  .bl {
+    --a: var(--bl-a, #2aa59c);
+    --b: var(--bl-b, #d95926);
+    --track: var(--bl-track, rgb(255 255 255 / 0.07));
+    --ink: var(--bl-ink, #e6edf3);
+    --muted: var(--bl-muted, #9aa8bb);
+    margin: 0;
+    color: var(--ink);
+  }
+  .bl__title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
+  .bl__legend {
+    display: flex;
+    gap: 1rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .bl__key::before {
+    content: '';
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    margin-inline-end: 0.35rem;
+    vertical-align: -0.05rem;
+    background: var(--a);
+    box-shadow: 0 0 0 2px var(--surface, #10173a);
+  }
+  .bl__key--b::before {
+    background: var(--b);
+  }
+  .bl__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .bl__row {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 34%) 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.6rem;
+  }
+  .bl__label {
+    font-size: 0.88rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .bl__note {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  .bl__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 1.1rem;
+  }
+  .bl__bar {
+    display: block;
+    height: 0.7rem;
+    width: max(var(--w), 2px);
+    background: var(--a);
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+  }
+  .bl__num {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .bl__track--line {
+    display: block;
+    margin-inline-end: 4.8rem;
+    background: linear-gradient(var(--track), var(--track)) center / 100% 2px no-repeat;
+  }
+  .bl__span {
+    position: absolute;
+    inset-block: calc(50% - 1px);
+    inset-inline-start: var(--from);
+    width: calc(var(--to) - var(--from));
+    background: var(--muted);
+    height: 2px;
+  }
+  .bl__dot {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: var(--x);
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    translate: -50% -50%;
+    box-shadow: 0 0 0 2px var(--surface, #10173a);
+  }
+  :global([dir='rtl']) .bl__dot {
+    translate: 50% -50%;
+  }
+  .bl__dot--a {
+    background: var(--a);
+  }
+  .bl__dot--b {
+    background: var(--b);
+  }
+  .bl__pair {
+    position: absolute;
+    inset-inline-start: calc(100% + 0.5rem);
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bl__pb {
+    color: var(--muted);
+    margin-inline-start: 0.3rem;
+  }
+  .bl__scale {
+    display: flex;
+    justify-content: space-between;
+    margin-block: 0.3rem 0;
+    margin-inline: calc(34% + 0.6rem) 4.8rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .bl__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .bl__row {
+    position: relative;
+  }
+  .bl__row:hover .bl__label {
+    color: #fff;
+  }
+</style>
