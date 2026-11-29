@@ -1,0 +1,1557 @@
+---
+/**
+ * GoldPan: "Bateia", realistic gold panning (#399), the Family tab's ▶ Play. The game follows how panning really works
+ * (sources in #399): gold (specific gravity 15 to 19.3) sinks below black sand (magnetite 5.18) and light sand (2.65)
+ * when the pan is shaken level in water; you tilt and wash the top layer off, re-stratify whenever dark sand comes up,
+ * and finish on the concentrate, where the gold trails behind the black sand.
+ *
+ * 0. Choose the place and the pan: each place comes in as a prop (name, blurb, scene, richness, flake sizes and a
+ *    history card), and either pan works anywhere: the bateia (a wooden cone; the gold gathers at its point) or a
+ *    riffled pan (the riffles at the front catch the heavies).
+ * 1. Choose where to dig: an inside bend's gravel bar, a crack in the bedrock (richest, clayiest), the fast outside bend
+ *    (poor), or the top of a sandbar (fine gold, much of it floating).
+ * 2. Break up the clay (balls left in the pan roll out on a tilt, with their gold) and toss the big rocks (they get in
+ *    the way of the shaking).
+ * 3. Pan: Shake (or drag side to side) settles each grain at a rate set by its density and shape; Tilt and Wash (or
+ *    drag in circles) carry the top layer over the lip. Too steep or too hard and the bottom layer goes too, gold and
+ *    all. A side view shows the layers. Fine gold floats until a drop of Soap breaks the surface tension.
+ * 4. The concentrate: a gentle swirl brings the gold out of the black sand; a Magnet takes the magnetite (and may take
+ *    fine gold with it); tap each color to snuff it into the vial.
+ * 5. The result: colors and milligrams (each flake's size × gold's density), the share of the pan's real gold you kept
+ *    and where the rest went, a lifetime vial saved in the browser, a picture of the vial to download, and the place's
+ *    history card.
+ *
+ * Phones: played upright. On a phone with motion sensors the game asks once whether to use them (a small wiggle shakes
+ * the pan, about 15° of tilt is a full tilt); the choice is saved and a switch changes it. Little shaking is needed,
+ * and the pan's picture never jiggles, so the screen stays readable.
+ *
+ * Reusable on purpose: no site imports, safe to use several times on a page.
+ *
+ *   <GoldPan saveKey="bateia" places={[{ id: 'itaituba', name: 'Itaituba, on the Tapajós', blurb: '…', scene: 'tropical',
+ *     pan: 'bateia', richness: 1, flakeMin: 0.25, flakeMax: 1.2, card: { title: '…', text: ['…'], sources: [{ label, href }] } }]} />
+ *
+ * Props:
+ *   places   the places to pan (above). scene: 'tropical' (red earth, muddy water) or 'pine' (clear, cold); pan: the
+ *            default pan, 'bateia' or 'riffle'; richness: how much gold (1 = a good garimpo creek).
+ *   saveKey  local storage key for the vial (milligrams, pans, colors, best recovery) and the motion choice
+ *            ('' saves nothing). Default 'bateia'.
+ *   label    what it is, for screen readers.
+ *
+ * Theming (CSS custom properties): --gp-accent (gold, #e9b949), --gp-bg (#12161a), --gp-text (#eef0e6).
+ *
+ * Accessible: real buttons for every action, keys while it has focus (←/→ shake, ↑/↓ tilt, hold S to wash, Space snuffs
+ * a flake), and a text readout of what the pan shows (how much is left, how settled the layers are, what's on top).
+ * Reduced motion: no ripples or flying rocks. Phone motion is optional, never required.
+ */
+interface Card {
+  title: string;
+  text: string[];
+  sources?: { label: string; href: string }[];
+}
+interface Place {
+  id: string;
+  name: string;
+  blurb: string;
+  scene: 'tropical' | 'pine';
+  pan: 'bateia' | 'riffle';
+  richness: number;
+  flakeMin: number;
+  flakeMax: number;
+  card?: Card;
+}
+interface Props {
+  places: Place[];
+  saveKey?: string;
+  label?: string;
+  class?: string;
+}
+const { places, saveKey = 'bateia', label = 'Bateia: pan for gold', class: className } = Astro.props;
+const strings: Record<string, string> = {
+  summary: '{n} mg in the vial',
+  placePick: 'Where are we panning?',
+  panPick: 'Which pan?',
+  bateia: 'Bateia (wooden cone)',
+  riffle: 'Riffled pan',
+  bateiaSub: 'Swirl in circles; the gold gathers at the point of the cone.',
+  riffleSub: 'Wash over the front; the riffles catch the heavies.',
+  next: 'Next →',
+  digPick: 'Where do you dig?',
+  bend: 'Gravel bar, inside of a bend',
+  bendSub: 'Where the water slows down and drops its gold.',
+  bedrock: 'Crack in the bedrock',
+  bedrockSub: 'The richest, and the hardest to dig. Lots of clay.',
+  outside: 'Fast water, outside of a bend',
+  outsideSub: 'The current keeps the gold moving. Poor.',
+  sandbar: 'Top of a sandbar',
+  sandbarSub: 'Fine gold only, and plenty of floaters.',
+  prep: 'Pan full. Break up the clay (it holds gold) and toss the big rocks. Tap them, or use the buttons.',
+  rub: 'Rub a clay ball',
+  toss: 'Toss a rock',
+  startPan: 'Start panning ▶',
+  clayLeft: 'Clay left in the pan. It holds gold.',
+  clayGone: 'A clay ball rolled out of the pan, gold and all.',
+  slump: 'Too steep: part of the bed slid over the lip.',
+  pan: 'Shake to settle the layers, then tilt and wash the top off. Shake again whenever dark sand comes up.',
+  shake: '〰️ Shake',
+  wash: '🌊 Hold to wash',
+  soap: '🧼 A drop of soap',
+  soapDone: 'Soap in. The floaters sink.',
+  tilt: 'Tilt {n}°',
+  toConc: 'To the concentrate ▶',
+  washMore: 'Wash more first',
+  left: 'Left in the pan: {n}%',
+  layersMixed: 'Layers: all mixed up',
+  layersSettling: 'Layers: settling',
+  layersSettled: 'Layers: settled',
+  topLight: 'On top: light sand',
+  topDark: 'On top: dark sand showing',
+  topGold: 'On top: a glint of gold!',
+  floaters: 'Specks floating on the water',
+  conc: 'Down to the black sand. Little water now: a gentle swirl brings the gold out.',
+  swirl: '〰️ Gentle swirl',
+  magnet: '🧲 Magnet',
+  magnetDone: 'The magnet took the magnetite. Fine gold can cling to it.',
+  snuff: '🧪 Snuff a flake',
+  snuffFines: '✨ Snuff the fines',
+  vial: 'Into the vial ▶',
+  tapFlakes: 'Tap each color to snuff it into the vial.',
+  noneVisible: 'No color showing. Swirl a little more.',
+  resultTitle: '+{mg} mg of gold',
+  resultNone: 'No gold in this pan. That’s honest panning.',
+  colors: '{n} colors, {mg} mg',
+  color1: '1 color, {mg} mg',
+  fines: 'plus fines: {mg} mg',
+  recovery: 'You kept {n}% of the gold that was in the pan.',
+  lostWash: '{mg} mg washed out on wash {n}',
+  lostClay: '{mg} mg left in a clay ball',
+  lostFloat: '{mg} mg floated off',
+  lostMagnet: '{mg} mg went with the magnet',
+  lostLeft: '{mg} mg left in the pan',
+  whereLost: 'Where the rest went',
+  vialTotal: 'The vial: {mg} mg from {pans} pans',
+  vialTotal1: 'The vial: {mg} mg from 1 pan',
+  bestRec: 'Best recovery: {n}%',
+  download: '📷 Download the vial',
+  again: 'Pan again',
+  change: 'Change place',
+  vialTitle: 'My gold vial',
+  vialThis: '+{mg} mg this pan',
+  vialAll: '{mg} mg in the vial · {pans} pans',
+  vialAll1: '{mg} mg in the vial · 1 pan',
+  sources: 'Sources',
+  motionAsk: 'Use your phone’s motion to shake and tilt the pan?',
+  motionYes: 'Yes',
+  motionNo: 'No, touch only',
+  motionSwitch: 'Phone motion',
+  motionDenied: 'Motion access was turned down. Touch works fine.',
+  keys: 'Keys: ←/→ shake · ↑/↓ tilt · hold S to wash · Space snuffs',
+  mg: '{n} mg',
+};
+---
+
+<section class:list={['gp', className]} data-gold-pan data-save-key={saveKey} data-places={JSON.stringify(places)} aria-label={label} tabindex="-1">
+  <div class="gp__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+    {
+      places.map((p) => (
+        <div data-place={p.id}>
+          <span data-f="name">{p.name}</span>
+          <span data-f="blurb">{p.blurb}</span>
+          {p.card && <span data-f="title">{p.card.title}</span>}
+          {p.card?.text.map((t) => <span data-f="text">{t}</span>)}
+          {p.card?.sources?.map((s) => <a data-f="source" href={s.href}>{s.label}</a>)}
+        </div>
+      ))
+    }
+  </div>
+  <div class="gp__grid">
+    <div class="gp__stage">
+      <div class="gp__panwrap">
+        <canvas class="gp__pan" width="480" height="480" aria-hidden="true" data-pan data-no-zoom></canvas>
+        <p class="gp__readout" data-readout aria-hidden="true"></p>
+        <div class="gp__ask" data-ask hidden>
+          <p data-ask-text></p>
+          <div>
+            <button type="button" class="gp__btn gp__btn--main" data-ask-yes></button>
+            <button type="button" class="gp__btn" data-ask-no></button>
+          </div>
+        </div>
+      </div>
+      <canvas class="gp__xs" width="480" height="84" aria-hidden="true" data-xs data-no-zoom></canvas>
+    </div>
+    <div class="gp__side">
+      <p class="gp__say" role="status" aria-live="polite" data-say></p>
+      <p class="gp__desc" data-desc id={`${saveKey || 'gp'}-desc`}></p>
+      <div class="gp__controls" data-controls></div>
+      <div class="gp__result" data-result hidden></div>
+      <p class="gp__foot">
+        <label class="gp__switch" data-motion-wrap hidden><input type="checkbox" data-motion /> <span data-motion-label></span></label>
+        <span data-keys></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Global on purpose (every class starts with gp__): the script builds the buttons and the result. */
+  .gp {
+    --_accent: var(--gp-accent, #e9b949);
+    --_bg: var(--gp-bg, #12161a);
+    --_text: var(--gp-text, #eef0e6);
+    container-type: inline-size;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--_bg);
+    color: var(--_text);
+    font: 600 14px/1.4 system-ui, sans-serif;
+    outline: none;
+  }
+  .gp [hidden] {
+    display: none !important;
+  }
+  .gp__grid {
+    display: grid;
+    gap: 10px;
+  }
+  @container (min-width: 680px) {
+    .gp__grid {
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .gp__stage {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+  }
+  .gp__panwrap {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1;
+  }
+  .gp__pan {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .gp__xs {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 8px;
+  }
+  .gp__readout {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    margin: 0;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    font: 700 12px/1.35 ui-monospace, 'Courier New', monospace;
+    white-space: pre-line;
+    pointer-events: none;
+  }
+  .gp__readout:empty {
+    display: none;
+  }
+  .gp__ask {
+    position: absolute;
+    inset: 20% 8%;
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(10, 12, 14, 0.92);
+    border: 2px solid var(--_accent);
+    text-align: center;
+  }
+  .gp__ask p {
+    margin: 0;
+    font-size: 15px;
+  }
+  .gp__ask div {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .gp__side {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .gp__say {
+    margin: 0;
+    min-height: 2.8em; /* room for two lines, so the buttons don't jump while you hold one */
+    font-size: 15px;
+  }
+  .gp__desc {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .gp__desc:empty {
+    display: none;
+  }
+  .gp__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+  .gp__btn {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(238, 240, 230, 0.25);
+    background: #222a30;
+    color: var(--_text);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .gp__btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .gp__btn:focus-visible,
+  .gp__range input:focus-visible,
+  .gp__switch input:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .gp__btn[aria-pressed='true'] {
+    border-color: var(--_accent);
+    box-shadow: inset 0 0 0 1px var(--_accent);
+  }
+  .gp__btn.is-held {
+    background: #2d3a44;
+  }
+  .gp__btn--main {
+    background: var(--_accent);
+    border-color: #a57d1c;
+    color: #241a05;
+  }
+  .gp__btn--wide {
+    grid-column: 1 / -1;
+    text-align: start;
+  }
+  .gp__btn small {
+    display: block;
+    margin-top: 2px;
+    font-weight: 500;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .gp__label {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .gp__range {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .gp__range input {
+    width: 100%;
+    min-height: 32px;
+    accent-color: var(--_accent);
+  }
+  .gp__result {
+    display: grid;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+  }
+  .gp__result h4 {
+    margin: 0;
+    color: var(--_accent);
+    font-size: 18px;
+  }
+  .gp__result p,
+  .gp__result ul {
+    margin: 0;
+  }
+  .gp__result ul {
+    padding-inline-start: 1.1rem;
+  }
+  .gp__vial {
+    justify-self: center;
+    width: 150px;
+    height: 190px;
+  }
+  .gp__card {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-inline-start: 4px solid var(--_accent);
+    background: rgba(233, 185, 73, 0.07);
+  }
+  .gp__card h5 {
+    margin: 0 0 4px;
+    font-size: 15px;
+  }
+  .gp__card p {
+    margin: 0 0 6px;
+    font-weight: 500;
+  }
+  .gp__card a {
+    color: var(--_accent);
+  }
+  .gp__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .gp__switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  type Kind = 'sand' | 'gravel' | 'mag' | 'ilm' | 'garnet' | 'gold' | 'picker' | 'flour';
+  type P = {
+    k: Kind;
+    sg: number;
+    d: number; // grain size, mm
+    mob: number; // how readily it moves when shaken (flat flakes and flour are slow)
+    key: number; // its place in the settled order (heaviest lowest)
+    z: number; // depth in the bed, 0 = bottom, 1 = top
+    u: number;
+    v: number; // a resting spot in the pile (unit disc)
+    a: number;
+    clay: number; // the clay ball it's stuck in (-1: free)
+    lost: string;
+    pass: number;
+    picked: boolean;
+    floating: boolean;
+    mg: number;
+    hide: number;
+    col: string;
+  };
+  type Place = { id: string; name: string; blurb: string; scene: 'tropical' | 'pine'; pan: 'bateia' | 'riffle'; richness: number; flakeMin: number; flakeMax: number };
+  type Save = { mg?: number; pans?: number; colors?: number; best?: number; motion?: boolean };
+
+  const C = 240; // the pan's centre
+  const R = 205; // its rim
+  const F = 172; // the floor the material sits on
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const mix = (a: string, b: string, t: number) => {
+    const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const x = p(a), y = p(b);
+    return '#' + x.map((v, i) => Math.round(lerp(v, y[i], clamp(t, 0, 1))).toString(16).padStart(2, '0')).join('');
+  };
+  const rng = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse = window.matchMedia('(pointer: coarse)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gold-pan]')) {
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const words: Record<string, string> = {};
+    for (const s of root.querySelectorAll<HTMLElement>('.gp__strings > [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const lang = document.documentElement.lang || 'en';
+    const mgText = (n: number) => n.toLocaleString(lang, { maximumFractionDigits: n < 0.1 ? 3 : n < 10 ? 2 : 1, minimumFractionDigits: n === 0 ? 0 : n < 0.1 ? 3 : n < 10 ? 2 : 1 });
+    const places: Place[] = JSON.parse(root.dataset.places ?? '[]');
+    // The places' words come from the page, so they're translated with it.
+    const placeText = (id: string) => {
+      const el = root.querySelector<HTMLElement>(`.gp__strings [data-place="${id}"]`);
+      const f = (n: string) => [...(el?.querySelectorAll<HTMLElement>(`[data-f="${n}"]`) ?? [])];
+      return {
+        name: f('name')[0]?.textContent ?? id,
+        blurb: f('blurb')[0]?.textContent ?? '',
+        title: f('title')[0]?.textContent ?? '',
+        text: f('text').map((e) => e.textContent ?? ''),
+        sources: f('source').map((e) => ({ label: e.textContent ?? '', href: (e as HTMLAnchorElement).href })),
+      };
+    };
+    const key = root.dataset.saveKey ?? '';
+    let save: Save = {};
+    if (key)
+      try {
+        save = JSON.parse(localStorage.getItem(key) ?? '{}');
+      } catch {
+        save = {};
+      }
+    const store = () => {
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(save));
+      } catch {
+        // private mode: kept for this visit
+      }
+    };
+
+    const cv = $<HTMLCanvasElement>('[data-pan]');
+    const ctx = cv.getContext('2d')!;
+    const xs = $<HTMLCanvasElement>('[data-xs]');
+    const xctx = xs.getContext('2d')!;
+    const say = $('[data-say]');
+    const desc = $('[data-desc]');
+    const readout = $('[data-readout]');
+    const controls = $('[data-controls]');
+    const result = $('[data-result]');
+    $('[data-keys]').textContent = msg('keys');
+
+    // ---- The pan's state.
+    let phase = 'place';
+    let place: Place = places[0];
+    let panType: 'bateia' | 'riffle' = place?.pan ?? 'bateia';
+    let ps: P[] = [];
+    let clays: { x: number; y: number; hp: number; out: boolean }[] = [];
+    let rocks: { x: number; y: number; r: number; out: boolean; t: number }[] = [];
+    let initial = 0;
+    let lightStart = 0;
+    let tilt = 0; // 0..1 (0 to 45°)
+    let energy = 0; // shaking, decays
+    let washing = 0; // wash strength while held or swirled, 0..1
+    let washHeld = false;
+    let swirlUntil = 0;
+    let pass = 0;
+    let lastWashAt = 0;
+    let soaped = false;
+    let magnetUsed = false;
+    let reveal = 0;
+    let flash = '';
+    let scatterSeed = 1;
+
+    // ---- Filling the pan.
+    const fill = (spot: string) => {
+      const r = Math.random;
+      ps = [];
+      const rich = place.richness;
+      const add = (k: Kind, n: number) => {
+        for (let i = 0; i < n; i++) {
+          const ang = r() * Math.PI * 2;
+          const rad = Math.sqrt(r());
+          const grain: P = { k, sg: 2.65, d: 0.5, mob: 1, key: 0, z: r(), u: Math.cos(ang) * rad, v: Math.sin(ang) * rad, a: r() * Math.PI * 2, clay: -1, lost: '', pass: 0, picked: false, floating: false, mg: 0, hide: r() * 0.5, col: '' };
+          const tropical = place.scene === 'tropical';
+          if (k === 'sand') {
+            grain.d = 0.3 + r() * 1.2;
+            grain.col = mix(['#cdbb9a', '#bfae8e', '#d9cdb2', '#a89a7e'][Math.floor(r() * 4)], '#b4744a', tropical ? 0.35 : 0);
+          } else if (k === 'gravel') {
+            grain.d = 4 + r() * 8;
+            grain.col = mix(['#8f8676', '#a39a88', '#77706a'][Math.floor(r() * 3)], '#9a5a3a', tropical ? 0.3 : 0);
+          } else if (k === 'mag') {
+            grain.sg = 5.18;
+            grain.d = 0.2 + r() * 0.4;
+            grain.col = '#1d1b1f';
+          } else if (k === 'ilm') {
+            grain.sg = 4.7;
+            grain.d = 0.2 + r() * 0.4;
+            grain.col = '#302a29';
+          } else if (k === 'garnet') {
+            grain.sg = 4.0;
+            grain.d = 0.3 + r() * 0.6;
+            grain.col = '#8a2a3a';
+          } else if (k === 'gold') {
+            grain.sg = 15 + r() * 4.3;
+            grain.d = place.flakeMin + (place.flakeMax - place.flakeMin) * r() ** 1.8;
+            grain.mob = 0.7;
+            grain.mg = 1.93 * grain.d ** 3; // a flake about a tenth as thick as it is wide
+            grain.col = '#e9b949';
+          } else if (k === 'picker') {
+            grain.sg = 17 + r() * 2;
+            grain.d = 2 + r() * 1.6;
+            grain.mg = 9.65 * grain.d ** 3 * 0.6; // a flattened little nugget
+            grain.col = '#f0c255';
+          } else if (k === 'flour') {
+            grain.sg = 16 + r() * 3;
+            grain.d = 0.04 + r() * 0.05;
+            grain.mob = 0.35;
+            grain.mg = 1.93 * grain.d ** 3;
+            grain.floating = r() < 0.5;
+            grain.col = '#f3d36b';
+          }
+          grain.key = (grain.sg - 1) * (k === 'gold' ? 0.75 : k === 'flour' ? 0.55 : 1) + r() * 0.8;
+          ps.push(grain);
+        }
+      };
+      const n = (mean: number) => Math.max(0, Math.round(mean * (0.4 + r() * 1.2)));
+      add('sand', 470);
+      add('gravel', 60);
+      add('mag', 95);
+      add('ilm', 35);
+      add('garnet', 20);
+      const spots: Record<string, [number, number, number, number]> = {
+        // flakes (mean), picker chance, flour (mean), clay balls
+        bend: [7, 0.03, 4, 3],
+        bedrock: [14, 0.12, 6, 5],
+        outside: [1.2, 0.005, 1, 2],
+        sandbar: [1, 0, 25, 1],
+      };
+      const [fl, pick, flour, clayN] = spots[spot];
+      add('gold', n(fl * rich));
+      if (r() < pick * rich) add('picker', 1);
+      add('flour', n(flour * rich));
+      // Clay balls, each holding some of everything, gold included.
+      clays = Array.from({ length: clayN }, () => {
+        const ang = r() * Math.PI * 2, rad = 0.25 + r() * 0.55;
+        return { x: C + Math.cos(ang) * rad * F, y: C + Math.sin(ang) * rad * F, hp: 3, out: false };
+      });
+      for (const g of ps) if (clays.length && r() < (g.sg > 10 ? 0.25 : 0.06)) g.clay = Math.floor(r() * clays.length);
+      rocks = Array.from({ length: 3 + Math.floor(r() * 4) }, () => {
+        const ang = r() * Math.PI * 2, rad = 0.2 + r() * 0.6;
+        return { x: C + Math.cos(ang) * rad * F, y: C + Math.sin(ang) * rad * F, r: 13 + r() * 9, out: false, t: 0 };
+      });
+      initial = ps.length;
+      lightStart = ps.filter((p) => p.sg < 3).length;
+      tilt = energy = washing = reveal = 0;
+      pass = 0;
+      soaped = magnetUsed = false;
+      scatterSeed = Math.floor(r() * 9999) + 1;
+    };
+    const inPan = () => ps.filter((p) => !p.lost && !p.picked);
+    const isFree = (p: P) => p.clay < 0 || clays[p.clay].hp <= 0;
+    const golds = () => ps.filter((p) => p.sg > 10);
+
+    // Settled order: the heaviest at the bottom. Re-ranked whenever the pile changes.
+    const settleTargets = () => {
+      const live = inPan().filter(isFree).sort((a, b) => b.key - a.key);
+      const t = new Map<P, number>();
+      live.forEach((p, i) => t.set(p, (i + 0.5) / live.length));
+      return t;
+    };
+    // Keep depths spread 0..1 among what's left, in their current order.
+    const renormalize = () => {
+      const live = inPan().filter(isFree).sort((a, b) => a.z - b.z);
+      live.forEach((p, i) => (p.z = (i + 0.5) / live.length));
+    };
+    const settledness = () => {
+      const live = inPan().filter(isFree);
+      const heavy = live.filter((p) => p.sg > 3.5);
+      if (!heavy.length) return 1;
+      const share = heavy.length / live.length;
+      return heavy.filter((p) => p.z < share * 1.35).length / heavy.length;
+    };
+    const topLayer = () => {
+      const live = inPan().filter(isFree).sort((a, b) => b.z - a.z);
+      return live.slice(0, Math.max(6, Math.round(live.length * 0.15)));
+    };
+
+    // ---- Simulation step.
+    let last = 0;
+    const step = (dt: number) => {
+      const rockF = Math.max(0.4, 1 - 0.12 * rocks.filter((r) => !r.out).length);
+      if (energy > 0.003 && phase === 'pan') {
+        const t = settleTargets();
+        const rate = energy * 3 * rockF * dt;
+        for (const [p, target] of t) p.z += (target - p.z) * Math.min(1, rate * p.mob);
+        energy = Math.max(0, energy - dt * 1.2);
+      }
+      const now = performance.now();
+      const w = Math.max(washHeld ? 0.5 : 0, now < swirlUntil ? washing : 0);
+      if (w > 0 && phase === 'pan') {
+        if (now - lastWashAt > 600) pass++;
+        lastWashAt = now;
+        const L = 0.1 + tilt * 0.3 + w * 0.08;
+        const eff = 0.12 + 0.88 * clamp((tilt - 0.1) / 0.4, 0, 1);
+        for (const p of inPan()) {
+          if (!isFree(p)) continue;
+          const top = clamp((p.z - (1 - L)) / L, 0, 1);
+          let resist = (p.sg / 2.65) ** 1.6 * (p.k === 'gravel' ? 0.8 : 1);
+          if (p.sg > 3.5 && tilt < 0.65) resist *= panType === 'riffle' ? 2.5 : 1.8;
+          let chance = (top * w * eff * dt * 4) / resist;
+          if (p.floating) chance = w * dt * 3;
+          if (Math.random() < chance) {
+            p.lost = p.floating ? 'float' : 'wash';
+            p.pass = pass;
+          } else if (w > 0.6) p.z = clamp(p.z + (Math.random() - 0.5) * w * w * dt * 0.6, 0, 1);
+        }
+        // Too steep: now and then the whole bed slumps over the lip, from every layer, gold included.
+        if (tilt > 0.65 && Math.random() < (tilt - 0.65) * w * dt * 4) {
+          for (const p of inPan()) {
+            if (!isFree(p) || Math.random() > 0.08 / (p.sg / 2.65) ** 0.3) continue;
+            p.lost = 'wash';
+            p.pass = pass;
+          }
+          flash = 'slump';
+        }
+        // Clay balls left in the pan roll out on a tilt.
+        clays.forEach((c, i) => {
+          if (c.out || c.hp <= 0 || Math.random() > w * tilt * dt * 0.5) return;
+          c.out = true;
+          for (const p of ps) if (p.clay === i && !p.lost) ((p.lost = 'clay'), (p.pass = pass));
+          flash = 'clayGone';
+        });
+        renormalize();
+      }
+    };
+
+    // ---- Drawing.
+    const disc = (x: number, y: number, r: number, c: string) => {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const backdrop = () => {
+      const tropical = place.scene === 'tropical';
+      const g = ctx.createLinearGradient(0, 0, 0, 480);
+      g.addColorStop(0, tropical ? '#6b3f22' : '#2d4a58');
+      g.addColorStop(1, tropical ? '#8a5530' : '#3d6170');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 480, 480);
+      const r = rng(tropical ? 11 : 23);
+      // Ripples, pebbles and, at the edges, leaves or pine needles.
+      for (let i = 0; i < 40; i++) disc(r() * 480, r() * 480, 2 + r() * 5, tropical ? 'rgba(160,90,50,0.5)' : 'rgba(150,170,175,0.45)');
+      for (let i = 0; i < 26; i++) {
+        const x = r() < 0.5 ? r() * 60 : 420 + r() * 60;
+        const y = r() * 480;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(r() * Math.PI);
+        ctx.fillStyle = tropical ? (r() < 0.5 ? '#2f6b2a' : '#3f8a35') : '#2c4a2a';
+        if (tropical) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 16, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else ctx.fillRect(-10, -1, 20, 2);
+        ctx.restore();
+      }
+    };
+    const panBody = () => {
+      if (panType === 'bateia') {
+        const g = ctx.createRadialGradient(C, C, 4, C, C, R);
+        g.addColorStop(0, '#3e2210');
+        g.addColorStop(0.55, '#7a4a24');
+        g.addColorStop(0.92, '#a8723c');
+        g.addColorStop(1, '#5c3517');
+        disc(C, C, R, '#5c3517');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(C, C, R - 4, 0, Math.PI * 2);
+        ctx.fill();
+        // Wood grain rings, and the point of the cone.
+        ctx.strokeStyle = 'rgba(40,20,8,0.25)';
+        ctx.lineWidth = 1.5;
+        for (let rr = 30; rr < R - 10; rr += 22) {
+          ctx.beginPath();
+          ctx.ellipse(C, C, rr, rr * 0.97, 0.3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        disc(C, C, 6, '#2a160a');
+      } else {
+        disc(C, C, R, '#1e3a26');
+        const g = ctx.createRadialGradient(C, C, 20, C, C, R - 6);
+        g.addColorStop(0, '#1d3d27');
+        g.addColorStop(0.62, '#244a30');
+        g.addColorStop(1, '#3b6b47');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(C, C, R - 5, 0, Math.PI * 2);
+        ctx.fill();
+        // The riffles, on the front wall (the top of the screen).
+        for (const rr of [150, 166, 182]) {
+          ctx.strokeStyle = '#13281a';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(C, C, rr, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(160,210,170,0.35)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(C, C, rr - 2, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        }
+      }
+    };
+    // Where the pile sits: it shrinks as it's washed, toward the riffles (front) or the cone's point.
+    const pile = () => {
+      const left = inPan().length / (initial || 1);
+      const s = (panType === 'bateia' ? 0.12 : 0.16) + (panType === 'bateia' ? 0.68 : 0.62) * Math.sqrt(left);
+      const oy = panType === 'riffle' ? -(1 - left) * 0.45 : 0;
+      return { s, oy };
+    };
+    const grainXY = (p: P, s: number, oy: number) => {
+      const lx = panType === 'bateia' ? Math.cos(p.a) * Math.sqrt(p.z) : p.u * 0.9;
+      const ly = panType === 'bateia' ? Math.sin(p.a) * Math.sqrt(p.z) : -1 + 1.8 * p.z;
+      const x = lerp(p.u, lx, 0.55), y = lerp(p.v, ly, 0.55);
+      return { x: C + x * s * F, y: C + (oy + y * s) * F };
+    };
+    const grainSize = (p: P) => (p.k === 'gravel' ? 3 + p.d * 0.45 : p.k === 'picker' ? 6 : p.k === 'gold' ? 1.6 + p.d * 2.2 : p.k === 'flour' ? 0.8 : 1.6 + p.d * 0.9);
+    function draw() {
+      ctx.save();
+      backdrop();
+      ctx.translate(C, C);
+      ctx.scale(1, 1 - 0.18 * tilt);
+      ctx.translate(-C, -C);
+      panBody();
+      if (phase === 'finish' || phase === 'result') drawConcentrate();
+      else if (phase !== 'place' && phase !== 'dig') drawPile();
+      // Water over the pan: deep while panning, a skim on the concentrate.
+      ctx.fillStyle = place.scene === 'tropical' ? 'rgba(150,90,50,0.18)' : 'rgba(120,170,190,0.18)';
+      ctx.beginPath();
+      ctx.arc(C, C, R - 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      drawSide();
+    }
+    function drawPile() {
+      const { s, oy } = pile();
+      const live = inPan();
+      const top = topLayer();
+      const dark = top.filter((p) => p.sg > 3.5).length / (top.length || 1);
+      const bed = mix(place.scene === 'tropical' ? '#b98d64' : '#bfb294', '#2a2626', dark);
+      ctx.fillStyle = bed;
+      ctx.beginPath();
+      ctx.ellipse(C, C + oy * F, s * F * 1.06, s * F * 1.04, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // The top half of the bed, drawn bottom first so the top covers it; gold only shows once it's near the top.
+      const shown = live.filter((p) => isFree(p) && p.z > 0.45).sort((a, b) => a.z - b.z);
+      for (const p of shown) {
+        const { x, y } = grainXY(p, s, oy);
+        disc(x, y, grainSize(p), p.col);
+        if (p.sg > 10) disc(x - 0.6, y - 0.6, grainSize(p) * 0.45, '#fff0a0');
+      }
+      // Floating fine gold: specks on the surface.
+      const fr = rng(scatterSeed);
+      for (const p of live) if (p.floating) disc(C + (fr() - 0.5) * 300, C + (fr() - 0.5) * 300, 1.2, 'rgba(255,225,120,0.9)');
+      // Clay balls and rocks.
+      clays.forEach((c) => {
+        if (c.out || c.hp <= 0) return;
+        disc(c.x, c.y, 14 + c.hp * 2, place.scene === 'tropical' ? '#8e3b22' : '#7d7570');
+        disc(c.x - 4, c.y - 4, 5, 'rgba(255,255,255,0.15)');
+        if (c.hp < 3) {
+          ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(c.x - 8, c.y - 3);
+          ctx.lineTo(c.x + 2, c.y + 2);
+          ctx.lineTo(c.x + 7, c.y - 6);
+          ctx.stroke();
+        }
+      });
+      for (const r of rocks) {
+        if (r.out) continue;
+        disc(r.x + 2, r.y + 3, r.r, 'rgba(0,0,0,0.3)');
+        disc(r.x, r.y, r.r, '#6f6a62');
+        disc(r.x - r.r * 0.3, r.y - r.r * 0.3, r.r * 0.4, '#8b857b');
+      }
+    }
+    // The concentrate: black sand that spreads with each swirl, and the gold trailing out of it.
+    const flakeXY = (p: P, i: number) => {
+      const r = rng(i * 97 + scatterSeed);
+      const back = panType === 'riffle' ? -Math.PI / 2 : r() * Math.PI * 2;
+      const ang = back + (r() - 0.5) * 1.2;
+      const rad = (0.05 + r() * 0.1 + reveal * 0.06) * F;
+      return { x: C + Math.cos(ang) * rad, y: C + (panType === 'riffle' ? -0.3 * F : 0) + Math.sin(ang) * rad };
+    };
+    function drawConcentrate() {
+      const live = inPan();
+      const cy = C + (panType === 'riffle' ? -0.3 * F : 0);
+      const r = rng(scatterSeed + 7);
+      for (const p of live) {
+        if (p.sg > 10 || p.sg < 3) continue;
+        const ang = r() * Math.PI * 2;
+        const rad = (0.04 + r() * 0.1 + reveal * 0.22 * r()) * F;
+        disc(C + Math.cos(ang) * rad + (panType === 'riffle' ? 0 : 0), cy + Math.sin(ang) * rad, 1.6 + p.d * 0.9, p.col);
+      }
+      live.forEach((p) => {
+        const i = ps.indexOf(p);
+        if (p.sg < 10) return;
+        const vis = clamp(reveal * 1.6 - p.hide, 0, 1);
+        if (vis <= 0) return;
+        if (p.k === 'flour') {
+          const f = flakeXY(p, i);
+          ctx.globalAlpha = vis * 0.8;
+          disc(f.x, f.y, 0.9, p.col);
+          ctx.globalAlpha = 1;
+          return;
+        }
+        const f = flakeXY(p, i);
+        ctx.globalAlpha = vis;
+        disc(f.x, f.y, grainSize(p) + 0.5, p.col);
+        disc(f.x - 0.7, f.y - 0.7, grainSize(p) * 0.5, '#fff3b0');
+        ctx.globalAlpha = 1;
+      });
+    }
+    // The side view: the bed's layers, with the lip (riffled pan) or the rims (bateia) at the edges.
+    function drawSide() {
+      const W = 480, H = 84, bottom = 74;
+      xctx.fillStyle = '#0c1014';
+      xctx.fillRect(0, 0, W, H);
+      const left = inPan().length / (initial || 1);
+      const bedH = phase === 'place' || phase === 'dig' ? 0 : 6 + 54 * left;
+      xctx.fillStyle = place.scene === 'tropical' ? 'rgba(150,90,50,0.35)' : 'rgba(120,170,190,0.3)';
+      xctx.fillRect(24, bottom - bedH - 10, W - 48, bedH + 10);
+      xctx.strokeStyle = panType === 'bateia' ? '#a8723c' : '#3b6b47';
+      xctx.lineWidth = 3;
+      xctx.beginPath();
+      if (panType === 'bateia') {
+        xctx.moveTo(20, 8);
+        xctx.lineTo(W / 2, bottom + 6);
+        xctx.lineTo(W - 20, 8);
+      } else {
+        xctx.moveTo(20, 8);
+        xctx.lineTo(60, bottom);
+        xctx.lineTo(W - 60, bottom);
+        xctx.lineTo(W - 20, 8);
+        for (let i = 0; i < 3; i++) xctx.moveTo(W - 46 + i * 8, bottom - 18 - i * 14), xctx.lineTo(W - 38 + i * 8, bottom - 18 - i * 14);
+      }
+      xctx.stroke();
+      if (!bedH) return;
+      for (const p of inPan()) {
+        if (!isFree(p)) continue;
+        const x = panType === 'bateia' ? W / 2 + (p.u >= 0 ? 1 : -1) * Math.sqrt(p.z) * 0.4 * (W - 60) * (0.6 + Math.abs(p.u) * 0.4) : 70 + (1 - (p.v + 1) / 2) * 0.35 * (W - 140) + p.z * 0.65 * (W - 140) * 0.3 + ((p.u + 1) / 2) * (W - 140) * 0.45;
+        const y = bottom - 2 - p.z * bedH;
+        xctx.fillStyle = p.sg > 10 ? '#ffd24d' : p.col;
+        const s = p.sg > 10 ? 3 : p.k === 'gravel' ? 3 : 2;
+        xctx.fillRect(Math.round(x), Math.round(y), s, s);
+      }
+    }
+
+    // ---- The loop, only while something moves.
+    let raf = 0;
+    const busy = () => energy > 0.003 || washHeld || performance.now() < swirlUntil;
+    const frame = (now: number) => {
+      raf = 0;
+      const dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      step(dt);
+      draw();
+      describe();
+      if (busy()) raf = requestAnimationFrame(frame);
+      else last = 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+
+    // ---- The words beside the pan.
+    const describe = () => {
+      if (phase !== 'pan') return;
+      const left = Math.round((inPan().length / (initial || 1)) * 100);
+      const st = settledness();
+      const top = topLayer();
+      const goldTop = top.some((p) => p.sg > 10 && p.k !== 'flour');
+      const dark = top.filter((p) => p.sg > 3.5).length / (top.length || 1);
+      const lines = [
+        msg('left', { n: left }),
+        msg(st < 0.45 ? 'layersMixed' : st < 0.8 ? 'layersSettling' : 'layersSettled'),
+        msg(goldTop ? 'topGold' : dark > 0.35 ? 'topDark' : 'topLight'),
+      ];
+      if (inPan().some((p) => p.floating)) lines.push(msg('floaters'));
+      readout.textContent = lines.join('\n');
+      desc.textContent = lines.join('. ') + '.';
+      if (flash) {
+        say.textContent = msg(flash);
+        flash = '';
+      }
+      const lightLeft = inPan().filter((p) => p.sg < 3).length / (lightStart || 1);
+      const b = controls.querySelector<HTMLButtonElement>('[data-act="conc"]');
+      if (b) {
+        b.disabled = lightLeft > 0.1;
+        b.textContent = msg(b.disabled ? 'washMore' : 'toConc');
+      }
+    };
+
+    // ---- Controls.
+    const button = (label: string, onClick: () => void, cls = '', html = false) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `gp__btn ${cls}`;
+      if (html) b.innerHTML = label;
+      else b.textContent = label;
+      b.addEventListener('click', onClick);
+      controls.append(b);
+      return b;
+    };
+    const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const labelRow = (text: string) => {
+      const p = document.createElement('p');
+      p.className = 'gp__label';
+      p.textContent = text;
+      controls.append(p);
+    };
+    const clear = () => {
+      controls.replaceChildren();
+      readout.textContent = '';
+      desc.textContent = '';
+    };
+
+    function showPlace() {
+      phase = 'place';
+      result.hidden = true;
+      clear();
+      say.textContent = msg('placePick');
+      const placeBtns = places.map((p) => {
+        const t = placeText(p.id);
+        const b = button(`${escHtml(t.name)}<small>${escHtml(t.blurb)}</small>`, () => {
+          place = p;
+          panType = p.pan;
+          sync();
+          draw();
+        }, 'gp__btn--wide', true);
+        b.dataset.place = p.id;
+        return b;
+      });
+      labelRow(msg('panPick'));
+      const panBtns = (['bateia', 'riffle'] as const).map((k) => {
+        const b = button(`${escHtml(msg(k))}<small>${escHtml(msg(k + 'Sub'))}</small>`, () => {
+          panType = k;
+          sync();
+          draw();
+        }, '', true);
+        b.dataset.pan = k;
+        return b;
+      });
+      const sync = () => {
+        placeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.place === place.id)));
+        panBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pan === panType)));
+      };
+      sync();
+      button(msg('next'), showDig, 'gp__btn--main gp__btn--wide');
+      draw();
+    }
+    function showDig() {
+      phase = 'dig';
+      clear();
+      say.textContent = msg('digPick');
+      for (const s of ['bend', 'bedrock', 'outside', 'sandbar'])
+        button(`${escHtml(msg(s))}<small>${escHtml(msg(s + 'Sub'))}</small>`, () => {
+          fill(s);
+          showPrep();
+        }, 'gp__btn--wide', true);
+      draw();
+    }
+    const breakClay = (i: number) => {
+      const c = clays[i];
+      if (!c || c.hp <= 0) return;
+      c.hp--;
+      if (c.hp <= 0) for (const p of ps) if (p.clay === i) p.z = Math.random();
+    };
+    const tossRock = (i: number) => {
+      const r = rocks[i];
+      if (r && !r.out) r.out = true;
+    };
+    function showPrep() {
+      phase = 'prep';
+      clear();
+      say.textContent = msg('prep');
+      button(msg('rub'), () => {
+        const i = clays.findIndex((c) => c.hp > 0 && !c.out);
+        breakClay(i);
+        draw();
+      });
+      button(msg('toss'), () => {
+        tossRock(rocks.findIndex((r) => !r.out));
+        draw();
+      });
+      button(msg('startPan'), showPan, 'gp__btn--main gp__btn--wide');
+      draw();
+    }
+    function showPan() {
+      phase = 'pan';
+      clear();
+      say.textContent = clays.some((c) => c.hp > 0 && !c.out) ? `${msg('pan')} ${msg('clayLeft')}` : msg('pan');
+      const shake = button(msg('shake'), () => {
+        energy = Math.min(1.2, energy + 0.8);
+        kick();
+      });
+      shake.dataset.act = 'shake';
+      const wash = button(msg('wash'), () => {});
+      wash.dataset.act = 'wash';
+      const hold = (on: boolean) => {
+        if (on && !washHeld) {
+          pass++; // each press of Wash is a new pass
+          lastWashAt = performance.now();
+        }
+        washHeld = on;
+        wash.classList.toggle('is-held', on);
+        if (on) kick();
+      };
+      wash.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        wash.setPointerCapture?.(e.pointerId);
+        hold(true);
+      });
+      for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) wash.addEventListener(ev, () => hold(false));
+      wash.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') ((e.preventDefault(), hold(true)));
+      });
+      wash.addEventListener('keyup', () => hold(false));
+      wash.addEventListener('contextmenu', (e) => e.preventDefault());
+      const soap = button(msg('soap'), () => {
+        doSoap();
+        soap.disabled = true;
+      });
+      soap.disabled = soaped;
+      const wrap = document.createElement('label');
+      wrap.className = 'gp__range';
+      const lab = document.createElement('span');
+      tiltInput = document.createElement('input');
+      tiltInput.type = 'range';
+      tiltInput.min = '0';
+      tiltInput.max = '45';
+      tiltInput.step = '1';
+      tiltInput.value = String(Math.round(tilt * 45));
+      const show = () => (lab.textContent = msg('tilt', { n: Math.round(tilt * 45) }));
+      tiltInput.addEventListener('input', () => {
+        tilt = Number(tiltInput!.value) / 45;
+        show();
+        draw();
+      });
+      tiltLabel = show;
+      show();
+      wrap.append(lab, tiltInput);
+      controls.append(wrap);
+      const conc = button(msg('washMore'), showFinish, 'gp__btn--main gp__btn--wide');
+      conc.dataset.act = 'conc';
+      conc.disabled = true;
+      shake.setAttribute('aria-describedby', desc.id);
+      draw();
+      describe();
+      askMotion();
+      syncMotion();
+    }
+    let tiltInput: HTMLInputElement | null = null;
+    let tiltLabel = () => {};
+    const setTilt = (t: number) => {
+      tilt = clamp(t, 0, 1);
+      if (tiltInput) tiltInput.value = String(Math.round(tilt * 45));
+      tiltLabel();
+      kick();
+      draw();
+    };
+    const doSoap = () => {
+      soaped = true;
+      for (const p of ps) p.floating = false;
+      say.textContent = msg('soapDone');
+      draw();
+    };
+    function showFinish() {
+      phase = 'finish';
+      clear();
+      // The last light sand goes with a careful wash.
+      for (const p of inPan()) if (p.sg < 3) ((p.lost = 'gone'), (p.pass = pass));
+      tilt = 0.1;
+      reveal = 0;
+      say.textContent = msg('conc');
+      const swirl = button(msg('swirl'), () => {
+        if (!soaped) for (const p of inPan()) if (p.floating) ((p.lost = 'float'), (p.pass = pass));
+        reveal = Math.min(1, reveal + 0.34);
+        say.textContent = msg('tapFlakes');
+        draw();
+      });
+      swirl.dataset.act = 'swirl';
+      const mag = button(msg('magnet'), () => {
+        magnetUsed = true;
+        mag.disabled = true;
+        for (const p of inPan()) {
+          if (p.k === 'mag') p.lost = 'gone';
+          else if (p.k === 'flour' && Math.random() < 0.15) p.lost = 'magnet';
+          else if (p.k === 'gold' && p.d < 0.4 && Math.random() < 0.04) p.lost = 'magnet';
+        }
+        say.textContent = msg('magnetDone');
+        draw();
+      });
+      if (!soaped) {
+        const soap = button(msg('soap'), () => {
+          doSoap();
+          soap.disabled = true;
+        });
+      }
+      const snuff = button(msg('snuff'), () => {
+        if (!pickNext()) say.textContent = msg('noneVisible');
+      });
+      snuff.dataset.act = 'snuff';
+      button(msg('snuffFines'), () => {
+        let any = false;
+        for (const p of inPan()) if (p.k === 'flour' && reveal >= 0.6) ((p.picked = true), (any = true));
+        if (!any) say.textContent = msg('noneVisible');
+        draw();
+      });
+      button(msg('vial'), showResult, 'gp__btn--main gp__btn--wide');
+      draw();
+      syncMotion();
+    }
+    const visibleFlakes = () =>
+      inPan()
+        .map((p, i) => ({ p, i: ps.indexOf(p) }))
+        .filter(({ p }) => p.sg > 10 && p.k !== 'flour' && clamp(reveal * 1.6 - p.hide, 0, 1) > 0.5);
+    const pickNext = () => {
+      const f = visibleFlakes()[0];
+      if (!f) return false;
+      f.p.picked = true;
+      draw();
+      return true;
+    };
+
+    function showResult() {
+      phase = 'result';
+      clear();
+      for (const p of inPan()) if (p.sg > 10) p.lost = 'left';
+      const all = golds();
+      const total = all.reduce((s, p) => s + p.mg, 0);
+      const picked = all.filter((p) => p.picked);
+      const flakes = picked.filter((p) => p.k !== 'flour');
+      const pickedMg = picked.reduce((s, p) => s + p.mg, 0);
+      const finesMg = picked.filter((p) => p.k === 'flour').reduce((s, p) => s + p.mg, 0);
+      save.mg = (save.mg ?? 0) + pickedMg;
+      save.pans = (save.pans ?? 0) + 1;
+      save.colors = (save.colors ?? 0) + flakes.length;
+      const rec = total > 0 ? pickedMg / total : 0;
+      if (total > 0) save.best = Math.max(save.best ?? 0, rec);
+      store();
+      result.replaceChildren();
+      const add = (tag: string, text: string) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        result.append(el);
+        return el;
+      };
+      say.textContent = msg(save.pans === 1 ? 'vialTotal1' : 'vialTotal', { mg: mgText(save.mg ?? 0), pans: save.pans ?? 0 });
+      add('h4', total > 0 ? msg('resultTitle', { mg: mgText(pickedMg) }) : msg('resultNone'));
+      if (total > 0) {
+        add('p', msg(flakes.length === 1 ? 'color1' : 'colors', { n: flakes.length, mg: mgText(pickedMg - finesMg) }) + (finesMg > 0 ? ` · ${msg('fines', { mg: mgText(finesMg) })}` : ''));
+        add('p', msg('recovery', { n: Math.round(rec * 100) }));
+        // Where the rest went.
+        const losses: string[] = [];
+        const byPass = new Map<number, number>();
+        for (const p of all) if (p.lost === 'wash') byPass.set(p.pass, (byPass.get(p.pass) ?? 0) + p.mg);
+        [...byPass.entries()].filter(([, mg]) => mg >= 0.0005).sort((a, b) => b[1] - a[1]).slice(0, 3).forEach(([n, mg]) => losses.push(msg('lostWash', { mg: mgText(mg), n })));
+        for (const [reason, k] of [['clay', 'lostClay'], ['float', 'lostFloat'], ['magnet', 'lostMagnet'], ['left', 'lostLeft']]) {
+          const mg = all.filter((p) => p.lost === reason).reduce((s, p) => s + p.mg, 0);
+          if (mg >= 0.0005) losses.push(msg(k, { mg: mgText(mg) }));
+        }
+        if (losses.length) {
+          add('p', msg('whereLost'));
+          const ul = document.createElement('ul');
+          for (const l of losses) {
+            const li = document.createElement('li');
+            li.textContent = l;
+            ul.append(li);
+          }
+          result.append(ul);
+        }
+      }
+      // The vial.
+      const vial = document.createElement('canvas');
+      vial.className = 'gp__vial';
+      vial.width = 300;
+      vial.height = 380;
+      vial.setAttribute('role', 'img');
+      vial.setAttribute('aria-label', msg(save.pans === 1 ? 'vialTotal1' : 'vialTotal', { mg: mgText(save.mg ?? 0), pans: save.pans ?? 0 }));
+      vial.dataset.noZoom = '';
+      drawVial(vial.getContext('2d')!, 300, 380, false, pickedMg);
+      result.append(vial);
+      add('p', msg(save.pans === 1 ? 'vialTotal1' : 'vialTotal', { mg: mgText(save.mg ?? 0), pans: save.pans ?? 0 }));
+      if (save.best) add('p', msg('bestRec', { n: Math.round(save.best * 100) }));
+      // The place's history card.
+      const t = placeText(place.id);
+      if (t.title) {
+        const card = document.createElement('div');
+        card.className = 'gp__card';
+        const h = document.createElement('h5');
+        h.textContent = t.title;
+        card.append(h);
+        for (const x of t.text) {
+          const p = document.createElement('p');
+          p.textContent = x;
+          card.append(p);
+        }
+        if (t.sources.length) {
+          const p = document.createElement('p');
+          p.textContent = `${msg('sources')}: `;
+          t.sources.forEach((s, i) => {
+            const a = document.createElement('a');
+            a.href = s.href;
+            a.textContent = s.label;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            p.append(a);
+            if (i < t.sources.length - 1) p.append(' · ');
+          });
+          card.append(p);
+        }
+        result.append(card);
+      }
+      result.hidden = false;
+      button(msg('download'), () => downloadVial(pickedMg));
+      button(msg('again'), () => {
+        result.hidden = true;
+        showDig();
+      }, 'gp__btn--main');
+      button(msg('change'), showPlace);
+      draw();
+      syncMotion();
+    }
+    // A glass vial with the flakes in it; with words for the downloaded picture.
+    function drawVial(g: CanvasRenderingContext2D, w: number, h: number, words: boolean, thisPan: number) {
+      const total = save.mg ?? 0;
+      g.fillStyle = words ? '#12161a' : 'rgba(0,0,0,0)';
+      g.clearRect(0, 0, w, h);
+      if (words) g.fillRect(0, 0, w, h);
+      const vw = w * 0.26, vh = h * (words ? 0.5 : 0.78), vx = w / 2 - vw / 2, vy = h * (words ? 0.2 : 0.12);
+      // Cork, glass, water.
+      g.fillStyle = '#8a5a34';
+      g.fillRect(vx - 4, vy - h * 0.05, vw + 8, h * 0.06);
+      const glass = g.createLinearGradient(vx, 0, vx + vw, 0);
+      glass.addColorStop(0, 'rgba(200,225,235,0.35)');
+      glass.addColorStop(0.5, 'rgba(255,255,255,0.12)');
+      glass.addColorStop(1, 'rgba(200,225,235,0.35)');
+      g.fillStyle = glass;
+      g.beginPath();
+      g.roundRect(vx, vy, vw, vh, [4, 4, vw / 2, vw / 2]);
+      g.fill();
+      g.strokeStyle = 'rgba(230,240,245,0.7)';
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = 'rgba(140,190,210,0.25)';
+      g.fillRect(vx + 2, vy + vh * 0.2, vw - 4, vh * 0.8 - vw / 2);
+      g.beginPath();
+      g.arc(vx + vw / 2, vy + vh - vw / 2, vw / 2 - 2, 0, Math.PI);
+      g.fill();
+      // The gold: a heap that grows (slowly) with the vial's total.
+      const n = Math.min(160, Math.round(4 + Math.log2(1 + total * 4) * 14));
+      const r = rng(7);
+      const heap = Math.min(vh * 0.55, 6 + Math.log2(1 + total) * 9);
+      const rad = vw / 2 - 5;
+      const cyB = vy + vh - vw / 2; // the centre of the vial's round bottom
+      for (let i = 0; i < n; i++) {
+        const y = vy + vh - 6 - r() * heap;
+        // Inside the glass: the round bottom narrows toward the tip.
+        const half = y > cyB ? Math.sqrt(Math.max(0, rad * rad - (y - cyB) ** 2)) : rad;
+        const x = vx + vw / 2 + (r() - 0.5) * 2 * half * 0.9;
+        g.fillStyle = r() < 0.7 ? '#e9b949' : '#fff0a0';
+        g.fillRect(Math.round(x), Math.round(y), 2 + Math.round(r() * 2), 2);
+      }
+      if (!words) return;
+      g.fillStyle = '#e9b949';
+      g.textAlign = 'center';
+      g.font = `800 ${Math.round(w * 0.07)}px system-ui, sans-serif`;
+      g.fillText(msg('vialTitle'), w / 2, h * 0.1);
+      g.fillStyle = '#eef0e6';
+      g.font = `700 ${Math.round(w * 0.05)}px system-ui, sans-serif`;
+      g.fillText(msg('vialThis', { mg: mgText(thisPan) }), w / 2, h * 0.79);
+      g.font = `600 ${Math.round(w * 0.04)}px system-ui, sans-serif`;
+      g.fillText(msg(save.pans === 1 ? 'vialAll1' : 'vialAll', { mg: mgText(total), pans: save.pans ?? 0 }), w / 2, h * 0.85);
+      g.fillText(`${placeText(place.id).name} · ${new Date().toLocaleDateString(lang)}`, w / 2, h * 0.9);
+      g.fillStyle = 'rgba(238,240,230,0.6)';
+      g.font = `500 ${Math.round(w * 0.032)}px system-ui, sans-serif`;
+      g.fillText('Bateia · deovandski', w / 2, h * 0.96);
+    }
+    function downloadVial(thisPan: number) {
+      const c = document.createElement('canvas');
+      c.width = 600;
+      c.height = 800;
+      drawVial(c.getContext('2d')!, 600, 800, true, thisPan);
+      c.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gold-vial-${new Date().toISOString().slice(0, 10)}.png`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }, 'image/png');
+    }
+
+    // ---- Touch and mouse on the pan: tap clay, rocks and flakes; drag side to side to shake; drag in circles to wash.
+    const toCanvas = (e: PointerEvent) => {
+      const b = cv.getBoundingClientRect();
+      return { x: ((e.clientX - b.left) / b.width) * 480, y: ((e.clientY - b.top) / b.height) * 480 };
+    };
+    let down: { x: number; y: number; t: number } | null = null;
+    let lastPt = { x: 0, y: 0 };
+    let lastDir = 0;
+    let lastAng = 0;
+    cv.addEventListener('pointerdown', (e) => {
+      const p = toCanvas(e);
+      down = { ...p, t: performance.now() };
+      lastPt = p;
+      lastDir = 0;
+      lastAng = Math.atan2(p.y - C, p.x - C);
+      cv.setPointerCapture?.(e.pointerId);
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const p = toCanvas(e);
+      const dx = p.x - lastPt.x;
+      const ang = Math.atan2(p.y - C, p.x - C);
+      let dA = ang - lastAng;
+      if (dA > Math.PI) dA -= Math.PI * 2;
+      if (dA < -Math.PI) dA += Math.PI * 2;
+      lastAng = ang;
+      if (phase === 'pan') {
+        const dist = Math.hypot(p.x - C, p.y - C);
+        if (Math.abs(dA) > 0.04 && dist > 60) {
+          // Circles: a swirl that washes, stronger the faster you go.
+          washing = clamp(Math.abs(dA) * 6, 0.2, 1);
+          swirlUntil = performance.now() + 160;
+          kick();
+        } else if (Math.abs(dx) > 10) {
+          // Side to side: each change of direction is a shake.
+          const dir = Math.sign(dx);
+          if (lastDir && dir !== lastDir) {
+            energy = Math.min(1.2, energy + 0.3);
+            kick();
+          }
+          lastDir = dir;
+        }
+      } else if (phase === 'finish' && Math.abs(dA) > 0.05) {
+        reveal = Math.min(1, reveal + Math.abs(dA) * 0.05);
+        draw();
+      }
+      if (Math.abs(dx) > 10 || Math.abs(dA) > 0.04) lastPt = p;
+    });
+    cv.addEventListener('pointerup', (e) => {
+      if (!down) return;
+      const p = toCanvas(e);
+      const tap = Math.hypot(p.x - down.x, p.y - down.y) < 10 && performance.now() - down.t < 500;
+      down = null;
+      if (!tap) return;
+      if (phase === 'prep') {
+        const ci = clays.findIndex((c) => !c.out && c.hp > 0 && Math.hypot(c.x - p.x, c.y - p.y) < 22);
+        if (ci >= 0) breakClay(ci);
+        else tossRock(rocks.findIndex((r) => !r.out && Math.hypot(r.x - p.x, r.y - p.y) < r.r + 4));
+        draw();
+      } else if (phase === 'finish') {
+        const f = visibleFlakes().find(({ p: g, i }) => {
+          const xy = flakeXY(g, i);
+          return Math.hypot(xy.x - p.x, xy.y - p.y) < 14;
+        });
+        if (f) {
+          f.p.picked = true;
+          draw();
+        }
+      }
+    });
+    cv.addEventListener('pointercancel', () => (down = null));
+
+    // Keys while the game has focus.
+    let sHeld = false;
+    root.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.tagName === 'INPUT' && t.getAttribute('type') === 'range' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) return;
+      if (phase === 'pan' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault();
+        energy = Math.min(1.2, energy + 0.3);
+        kick();
+      } else if (phase === 'pan' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        setTilt(tilt + (e.key === 'ArrowUp' ? 5 : -5) / 45);
+      } else if (phase === 'pan' && e.key.toLowerCase() === 's' && !sHeld) {
+        sHeld = washHeld = true;
+        kick();
+      } else if (phase === 'finish' && e.key === ' ' && !t.closest('button')) {
+        e.preventDefault();
+        if (!pickNext()) say.textContent = msg('noneVisible');
+      }
+    });
+    root.addEventListener('keyup', (e) => {
+      if (e.key.toLowerCase() === 's' && sHeld) sHeld = washHeld = false;
+    });
+
+    // ---- Phone motion: asked once, saved, switchable. Listens only while panning and while the page is visible.
+    const motionWrap = $('[data-motion-wrap]');
+    const motionBox = $<HTMLInputElement>('[data-motion]');
+    const hasMotion = 'DeviceMotionEvent' in window && coarse.matches;
+    $('[data-motion-label]').textContent = msg('motionSwitch');
+    motionWrap.hidden = !hasMotion;
+    motionBox.checked = !!save.motion;
+    type Perm = { requestPermission?: () => Promise<string> };
+    const askPermission = async () => {
+      try {
+        const M = window.DeviceMotionEvent as unknown as Perm;
+        const O = window.DeviceOrientationEvent as unknown as Perm;
+        if (typeof M?.requestPermission === 'function' && (await M.requestPermission()) !== 'granted') return false;
+        if (typeof O?.requestPermission === 'function' && (await O.requestPermission()) !== 'granted') return false;
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const setMotion = async (on: boolean) => {
+      if (on && !(await askPermission())) {
+        on = false;
+        say.textContent = msg('motionDenied');
+      }
+      save.motion = on;
+      motionBox.checked = on;
+      store();
+      syncMotion();
+    };
+    motionBox.addEventListener('change', () => setMotion(motionBox.checked));
+    const ask = $('[data-ask]');
+    $('[data-ask-text]').textContent = msg('motionAsk');
+    $('[data-ask-yes]').textContent = msg('motionYes');
+    $('[data-ask-no]').textContent = msg('motionNo');
+    $('[data-ask-yes]').addEventListener('click', () => ((ask.hidden = true), setMotion(true)));
+    $('[data-ask-no]').addEventListener('click', () => ((ask.hidden = true), setMotion(false)));
+    function askMotion() {
+      if (hasMotion && save.motion === undefined) {
+        ask.hidden = false;
+        $<HTMLButtonElement>('[data-ask-yes]').focus();
+      }
+    }
+    let beta0: number | null = null;
+    let lastSign = 0;
+    let lastRev = 0;
+    const onMotion = (e: DeviceMotionEvent) => {
+      const ax = e.acceleration?.x ?? 0;
+      if (Math.abs(ax) < 1.4) return;
+      const sign = Math.sign(ax);
+      const now = performance.now();
+      if (sign !== lastSign && now - lastRev > 110) {
+        lastRev = now;
+        if (phase === 'pan') {
+          energy = Math.min(1.2, energy + 0.3);
+          kick();
+        } else if (phase === 'finish') {
+          reveal = Math.min(1, reveal + 0.05);
+          draw();
+        }
+      }
+      lastSign = sign;
+    };
+    const onOrient = (e: DeviceOrientationEvent) => {
+      if (e.beta === null || phase !== 'pan') return;
+      beta0 ??= e.beta;
+      // Tipping the top of the phone away from you tips the pan forward; about 15° is a full tilt.
+      setTilt((beta0 - e.beta - 3) / 15);
+    };
+    let listening = false;
+    function syncMotion() {
+      const on = !!save.motion && hasMotion && (phase === 'pan' || phase === 'finish') && !document.hidden;
+      if (on === listening) return;
+      listening = on;
+      beta0 = null;
+      if (on) {
+        window.addEventListener('devicemotion', onMotion);
+        window.addEventListener('deviceorientation', onOrient);
+      } else {
+        window.removeEventListener('devicemotion', onMotion);
+        window.removeEventListener('deviceorientation', onOrient);
+      }
+    }
+    document.addEventListener('visibilitychange', syncMotion);
+
+    showPlace();
+  }
+</script>

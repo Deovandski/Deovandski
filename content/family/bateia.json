@@ -1,0 +1,47 @@
+{
+  "_about": "The Family tab's gold panning game (▶ Play, GoldPan, #399): its two places and the history card shown after each pan. Edit and push. richness scales how much gold each spot holds (1 = Itaituba); flake sizes are in millimetres.",
+  "places": [
+    {
+      "id": "itaituba",
+      "name": "Itaituba, on the Tapajós",
+      "blurb": "A red-earth creek in the Amazon, where I was born into the garimpo. Fine to medium gold.",
+      "scene": "tropical",
+      "pan": "bateia",
+      "richness": 1,
+      "flakeMin": 0.25,
+      "flakeMax": 1.2,
+      "card": {
+        "title": "No mercury in this pan",
+        "text": [
+          "In the real garimpos of the Tapajós, mercury pulls the gold out of the black sand. The lump gets burned to drive the mercury off, so it goes into the air, and the rest washes into the rivers. The fish carry it, and so do the people who eat the fish.",
+          "The Munduruku pay the most. In one Fiocruz study along the Tapajós in Itaituba and Trairão, about 6 in 10 of them had mercury above the safe level. That's the price of the gold I was born next to."
+        ],
+        "sources": [
+          { "label": "Fiocruz: the Munduruku and mercury", "href": "https://fiocruz.br/node/82021" },
+          { "label": "Mercury in riverine and urban communities of the Tapajós (2022)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8910171" }
+        ]
+      }
+    },
+    {
+      "id": "french-creek",
+      "name": "French Creek, in the Black Hills",
+      "blurb": "The closest real panning to Fargo: a cold, pine-lined creek in South Dakota. Placer flakes, and less of them.",
+      "scene": "pine",
+      "pan": "riffle",
+      "richness": 0.6,
+      "flakeMin": 0.3,
+      "flakeMax": 1.6,
+      "card": {
+        "title": "The gold that cost the Lakota the Black Hills",
+        "text": [
+          "The 1868 Fort Laramie Treaty set the Black Hills apart for the Lakota. In 1874 the Custer Expedition confirmed gold in French Creek, the rush came anyway, and in 1877 Congress took the land.",
+          "In 1980 the Supreme Court called it \"a more ripe and rank case of dishonorable dealings\" than any in the nation's history, and ordered compensation. The Lakota refused the money. They want the land back."
+        ],
+        "sources": [
+          { "label": "United States v. Sioux Nation of Indians (1980)", "href": "https://www.law.cornell.edu/supremecourt/text/448/371" },
+          { "label": "Black Hills National Forest: gold panning", "href": "https://www.fs.usda.gov/r02/blackhills/recreation/gold-panning-rockhounding-metal-detecting" }
+        ]
+      }
+    }
+  ]
+}
