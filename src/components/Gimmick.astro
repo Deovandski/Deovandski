@@ -15,6 +15,8 @@ import IsoFarm from './reusable/IsoFarm.astro';
 import KitKot from './reusable/KitKot.astro';
 import LedMatrix from './reusable/LedMatrix.astro';
 import PaperPlane from './reusable/PaperPlane.astro';
+import GoldPan from './reusable/GoldPan.astro';
+import bateia from '../../content/family/bateia.json';
 import ChurrascoRite from './reusable/ChurrascoRite.astro';
 import church from '../../content/churrasco/church.json';
 import PortalCard from './reusable/PortalCard.astro';
@@ -121,6 +123,7 @@ const macroFoods =
 {id === 'kitkot' && <KitKot name="Deovandski Skibinski Junior" handle="deovandski" bio="Author, x++ dev, chasing the algorithm" hood="kitkot-hood" />}
 {id === 'led-painting' && <LedMatrix label="LED matrix to paint on. Click or drag to light LEDs; arrow keys and Space work too." />}
 {id === 'paper-plane' && <PaperPlane />}
+{id === 'bateia' && <GoldPan saveKey="bateia" places={bateia.places as never} />}
 {
   id === 'holy-rite' && (
     <ChurrascoRite saveKey="holy-rite" decreeTitle={church.decree.title} decree={church.decree.text} decreeSignature={church.decree.signature} />
