@@ -131,7 +131,7 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
-- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Photographer, Cooking, Family, Gym, Concert and Management. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Photographer, Cooking, Family, Gym, Concert, Management and Camping/Hiking. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Sub-tabs (the tree's third level)
 
@@ -228,7 +228,7 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 
 ## Survival guide (/survival/, #344)
 
-The Camping tab's survival guide: short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
+The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival; #360): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
 FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalScene` of pixel Deo in survival mode.
 
 - **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual
@@ -238,8 +238,10 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
   once (`SurvivalNotice`, `survival-notice` in local storage); Settings and the app's long-press shortcuts link to it.
 - **Translated with the page:** the guide and the Field kit are in all 14 languages (#346). New or changed English waits for the next translation batch like any other text; the Field kit's LCD and the warning strip switch to the page's own font for Arabic, Hindi, Thai, Chinese, Japanese and Korean (monospace has no good glyphs for those).
 - **▶ Play** (`src/components/SurvivalKit.astro`, gimmick `field-kit`): Deo's one-line warning (`disclaimer` in
-  `src/lib/survival.ts`, also under the guide's title), then a PillSwitch: **Survival guide** (Help now and the chapter
-  list, linking into /survival/) or the **Field kit**. Chapters and Help now come from `src/lib/survival.ts` (one source).
+  `src/lib/survival.ts`, also under the guide's title), the **Field kit**, then the guide's banner (`SurvivalBanner`, words
+  in `banner` in `src/lib/survival.ts`), which also closes the tab's story (#360). The guide itself shows the same gimmick
+  in a **Field kit** FastTab (no banner there), so the kit's saves are shared. Chapters and Help now come from
+  `src/lib/survival.ts` (one source).
 - **Field kit** (`FieldKit`): compass, GPS with MGRS, up to three marks with the way back,
   SOS on the flashlight or screen, Morse, a whistle, sun and moon, and timers. Position is read only when asked and
   never sent; marks and a running timer are saved under `field-kit`.

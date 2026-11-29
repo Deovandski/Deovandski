@@ -1,53 +1,22 @@
 ---
-// The Camping tab's ▶ Play (#344, gimmick "field-kit"): Deo's one-line warning, then a PillSwitch between the
-// Survival guide (the "Help now" buttons and the chapter list, linking into /survival/) and the Field kit.
-// One copy: Gimmick.astro renders this for the Camping tab and the Playground alike.
-import PillSwitch from './reusable/PillSwitch.astro';
+// The Camping/Hiking tab's ▶ Play (#344, gimmick "field-kit"): Deo's one-line warning, the Field kit, then the survival
+// guide's banner (#360; the PillSwitch with a mini guide is gone, the banner opens the real one). On /survival/ itself it
+// renders inside the guide's own "Field kit" FastTab, so the banner (a link to the page you're on) is left out there.
+// One copy: Gimmick.astro renders this for the tab, the Playground and the survival guide alike; the marks and a running
+// timer are saved under `field-kit` (src/lib/saves.ts), so they're the same wherever the kit is opened.
 import FieldKit from './reusable/FieldKit.astro';
-import { chapters, helpNow, disclaimer } from '../lib/survival';
+import SurvivalBanner from './reusable/SurvivalBanner.astro';
+import { banner, disclaimer } from '../lib/survival';
 import { url } from '../lib/url';
 
 const guide = url('/survival/');
+const onGuide = /\/survival\/?$/.test(Astro.url.pathname);
 ---
 
 <div class="survival-kit">
   <p class="survival-kit__warn" role="note">{disclaimer}</p>
-  <PillSwitch
-    label="Survival guide or field kit"
-    selected={1}
-    options={[
-      { id: 'survival-kit-tab-guide', controls: 'survival-kit-guide', label: '📖 Survival guide' },
-      { id: 'survival-kit-tab-kit', controls: 'survival-kit-kit', label: '🧰 Field kit' },
-    ]}
-  />
-  <div id="survival-kit-guide" role="tabpanel" aria-labelledby="survival-kit-tab-guide" class="survival-kit__guide" hidden>
-    <h3 class="survival-kit__h">🚨 Help now</h3>
-    <ul class="survival-kit__help">
-      {
-        helpNow.map((h) => (
-          <li>
-            <a href={`${guide}#${h.id}`}>
-              <span aria-hidden="true">{h.icon}</span> {h.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <h3 class="survival-kit__h">Chapters</h3>
-    <ol class="survival-kit__toc">
-      {
-        chapters.map(({ frontmatter: c }) => (
-          <li>
-            <a href={`${guide}#${c.id}`}>{c.title}</a>
-          </li>
-        ))
-      }
-    </ol>
-    <p class="survival-kit__all"><a href={guide}>Open the whole guide (works offline) →</a></p>
-  </div>
-  <div id="survival-kit-kit" role="tabpanel" aria-labelledby="survival-kit-tab-kit">
-    <FieldKit saveKey="field-kit" guideUrl={guide} />
-  </div>
+  <FieldKit saveKey="field-kit" guideUrl={guide} />
+  {!onGuide && <SurvivalBanner href={guide} {...banner} />}
 </div>
 
 <style>
@@ -65,70 +34,5 @@ const guide = url('/survival/');
   /* Monospace has no good glyphs for these scripts. */
   .survival-kit__warn:is(:lang(ar), :lang(hi), :lang(th), :lang(zh), :lang(ja), :lang(ko)) {
     font-family: inherit;
-  }
-  .survival-kit {
-    --switch-size: 0.95rem;
-  }
-  /* Both options side by side, even on a phone: on a narrow screen (or with a
-     long translation) each half shares the width and its label wraps. */
-  .survival-kit :global(.pill-switch) {
-    margin-bottom: 1rem;
-    flex-wrap: nowrap;
-  }
-  .survival-kit :global(.pill-switch button) {
-    flex: 0 1 auto;
-    min-width: 0;
-    padding-inline: 0.75rem;
-    white-space: normal;
-    line-height: 1.2;
-    overflow-wrap: normal;
-  }
-  .survival-kit__guide {
-    max-width: 30rem;
-    margin: 0 auto;
-  }
-  .survival-kit__h {
-    margin: 0.4rem 0 0.5rem;
-    font-size: 1.05em;
-  }
-  .survival-kit__help {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
-  }
-  .survival-kit__help a {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 48px;
-    padding: 0.3rem 0.7rem;
-    border-radius: 12px;
-    background: #b3261e;
-    color: #fff;
-    font-weight: 800;
-    text-decoration: none;
-  }
-  .survival-kit__help a:hover,
-  .survival-kit__help a:focus-visible {
-    background: #d8433a;
-  }
-  .survival-kit__toc {
-    columns: 2 11rem;
-    margin: 0;
-    padding-inline-start: 1.6rem;
-  }
-  .survival-kit__toc li {
-    break-inside: avoid;
-    margin-bottom: 0.25rem;
-  }
-  .survival-kit__toc a {
-    color: var(--teal, #2ec4b6);
-  }
-  .survival-kit__all {
-    margin-top: 1rem;
-    font-weight: 800;
   }
 </style>

@@ -16,7 +16,7 @@
 // after a deploy: #220.)
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v5';
+const VERSION = 'v6'; // v6: the survival guide gained the Field kit (#360)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
