@@ -20,7 +20,7 @@ export async function travelPlacesData() {
       photos: await Promise.all(
         c.photos.map(async (p) => {
           const [full, thumb, date] = await Promise.all([
-            getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp', quality: 80 }),
+            getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp', quality: 72 }),
             getImage({ src: p.src, width: Math.min(360, p.src.width), format: 'webp', quality: 70 }),
             photoDate(p.path, p.file), // read from the original, before resizing drops the metadata
           ]);

@@ -69,7 +69,7 @@ if (outline !== 'none')
       if (g[y][x]) continue;
       if ([g[y - 1]?.[x], g[y + 1]?.[x], g[y]?.[x - 1], g[y]?.[x + 1]].some(Boolean)) grid[y][x] = outline;
     }
-// One <rect> per run of same-coloured pixels in a row, and the sprite cropped to what's drawn.
+// Runs of same-coloured pixels in a row, and the sprite cropped to what's drawn.
 const runs: { x: number; y: number; w: number; c: string }[] = [];
 let minX = 32, maxX = 0, minY = 32, maxY = 0;
 grid.forEach((row, y) => {
@@ -90,13 +90,19 @@ grid.forEach((row, y) => {
   }
 });
 const vw = Math.max(1, maxX - minX), vh = Math.max(1, maxY - minY);
+// One <path> per colour, each run a little rectangle in it: the same pixels as a <rect> per run, in about a quarter of the
+// bytes. It's in every page's HTML (in every language), so its size adds up (#406).
+const paths = [...new Set(runs.map((r) => r.c))].map((c) => ({
+  c,
+  d: runs.filter((r) => r.c === c).map((r) => `M${r.x} ${r.y}h${r.w}v1h-${r.w}z`).join(''),
+}));
 ---
 
 <div class="pixel-loader" role="status" aria-label={label} data-pixel-loader data-llms-skip>
   <div class="pixel-loader__stage">
     <p class="pixel-loader__bubble">{text}<span class="pixel-loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
     <svg class="pixel-loader__sprite" viewBox={`${minX} ${minY} ${vw} ${vh}`} width={vw} height={vh} shape-rendering="crispEdges" aria-hidden="true">
-      {runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.c} />)}
+      {paths.map((p) => <path d={p.d} fill={p.c} />)}
     </svg>
     <span class="pixel-loader__shadow" aria-hidden="true" />
   </div>

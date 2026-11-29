@@ -60,7 +60,7 @@ const cards = await Promise.all(
     const spokenDate = p.dateLabel ?? (p.date ? dateText : 'date unknown');
     return {
       ...p,
-      full: (await getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp', quality: 80 })).src,
+      full: (await getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp', quality: 72 })).src,
       label: caption === 'date' ? `${p.alt}, ${spokenDate}` : p.alt,
       dateText,
     };

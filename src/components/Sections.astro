@@ -38,7 +38,7 @@ const ordered = sortAlpha
   : sections;
 // Each photo links to a large webp copy (opened by the photo viewer), not the original file: originals stay
 // out of the built site (see scripts/prune-originals.mjs).
-const bigCopy = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(1800, src.width), format: 'webp', quality: 80 })).src;
+const bigCopy = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(1800, src.width), format: 'webp', quality: 72 })).src;
 const areas = await Promise.all(
   ordered.map(async (a) => {
     const photos = slots ? a.photos.slice(0, slots) : a.photos; // with slots, show exactly that many photos

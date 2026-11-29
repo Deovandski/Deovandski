@@ -9,7 +9,7 @@ const heroFull = Object.fromEntries(
   await Promise.all(
     pets
       .filter((p) => p.hero)
-      .map(async (p) => [p.id, (await getImage({ src: p.hero!, width: Math.min(1800, p.hero!.width), format: 'webp', quality: 80 })).src]),
+      .map(async (p) => [p.id, (await getImage({ src: p.hero!, width: Math.min(1800, p.hero!.width), format: 'webp', quality: 72 })).src]),
   ),
 );
 ---

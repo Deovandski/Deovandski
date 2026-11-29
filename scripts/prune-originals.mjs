@@ -17,7 +17,22 @@ const walk = (dir) =>
 const files = walk(DIST);
 const text = files.filter((f) => TEXT.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
 // A picture counts as used if its file name appears in any text file, as is or URL-encoded.
-const used = (name) => text.includes(name) || text.includes(encodeURIComponent(name)) || text.includes(encodeURI(name));
+// Astro ends every name in a hash and the extension ("01 (145).YUocAppN_1oQYag.webp"), and encoding never changes that
+// ending, so the text is read once for every such ending and a name is only checked where its ending appears. Searching
+// the whole text once per picture grew with every page (7 s once every tab got its own page, #406; this takes 14 ms).
+const ENDING = /\.([A-Za-z0-9_-]{8,}\.(?:jpe?g|png|gif|webp|avif|heic|tiff?))/gi;
+const endings = new Map(); // "YUocAppN_1oQYag.webp" -> where each one ends in the text
+for (const m of text.matchAll(ENDING)) {
+  const at = endings.get(m[1]) ?? [];
+  at.push(m.index + m[0].length);
+  endings.set(m[1], at);
+}
+const variants = (name) => [name, encodeURIComponent(name), encodeURI(name)];
+const used = (name) => {
+  const ending = /\.([A-Za-z0-9_-]{8,}\.[a-z]+)$/i.exec(name)?.[1];
+  if (!ending) return variants(name).some((v) => text.includes(v)); // not Astro's pattern: search it all
+  return (endings.get(ending) ?? []).some((end) => variants(name).some((v) => text.startsWith(v, end - v.length)));
+};
 
 let count = 0;
 let bytes = 0;

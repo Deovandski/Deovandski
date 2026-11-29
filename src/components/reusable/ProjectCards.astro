@@ -38,7 +38,7 @@ interface Props {
   class?: string;
 }
 const { items, label, class: className } = Astro.props;
-const fulls = await Promise.all(items.map((i) => (i.image ? getImage({ src: i.image, width: Math.min(1800, i.image.width), format: 'webp', quality: 80 }) : null)));
+const fulls = await Promise.all(items.map((i) => (i.image ? getImage({ src: i.image, width: Math.min(1800, i.image.width), format: 'webp', quality: 72 }) : null)));
 ---
 
 <ul class:list={['project-cards', className]} aria-label={label}>

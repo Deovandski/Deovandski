@@ -380,7 +380,9 @@ npm run build        # builds dist/, llms.txt, the translated pages (dist/<lang>
 The build ends with `scripts/prune-originals.mjs`, which deletes the original photos Astro copies into
 `dist/_astro/` that no page uses. GitHub Pages refuses sites over 1 GB, and those originals were most of it.
 So never link or show an imported picture's original (`photo.src`). Use `<Image>` for the page and a
-`getImage()` webp copy (up to 1800px) for a link or the photo viewer's `data-full`. That copy is what ships.
+`getImage()` webp copy (up to 1800px, quality 72) for a link or the photo viewer's `data-full`. That copy is what ships.
+Those copies are most of the deploy (#406: quality 80 to 72 took them from about 231 MB to about 180 MB), so keep new ones
+at the same settings: `width: Math.min(1800, src.width), format: 'webp', quality: 72`.
 
 The deploy restores Astro's image cache (`node_modules/.astro`) from the last run, so only new or changed photos are
 encoded; a cold build (a fresh clone, or a cleared cache) takes about 5 minutes on two cores, a warm one under a minute.
