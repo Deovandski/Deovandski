@@ -18,6 +18,7 @@ import LifeHacksFacet from '../components/LifeHacksFacet.astro';
 import FamilyFacet from '../components/FamilyFacet.astro';
 import GymFacet from '../components/GymFacet.astro';
 import CyclingFacet from '../components/CyclingFacet.astro';
+import AnimeFacet from '../components/AnimeFacet.astro';
 import BiomarkersFacet from '../components/BiomarkersFacet.astro';
 import { Content as CyclingSources } from '../../content/cycling/sources.md';
 import LustFacet from '../components/LustFacet.astro';
@@ -424,7 +425,6 @@ const gamer = loadGamer();
 // The other views of the hours (#252): the four smallest categories share one grey "Other".
 const gamerViews = viewCategories(gamer.categories, 'Other');
 const CHIP_COLORS = { Steam: '#66c0f4', Xbox: '#6cc24a', PlayStation: '#5b9cff', PC: '#c3c9d9' };
-const anime = loadRankedList('content/anime/top39.md');
 const tvShows = loadRankedList('content/tv/top39.md');
 const movies = loadRankedList('content/movies/top39.md');
 const tattoos = loadSections('content/tattoos.md', 'content/tattoos');
@@ -1361,10 +1361,9 @@ const nf = new Intl.NumberFormat('en-US');
     </section>
 
     <section class="panel" role="region" id="panel-anime" aria-labelledby="tab-anime" tabindex="0" hidden>
+      <GimmickPlay tab="anime" />
       <LinksMenu id="anime-links" toggle="external" items={[{ links: [{ href: MAL, label: 'My full list on MyAnimeList' }] }]} />
-      <Ranking items={anime}>
-        <p class="ranking-lede">My top 39 favorite anime, ranked, and what each one means to me.</p>
-      </Ranking>
+      <AnimeFacet />
     </section>
 
     <section class="panel" role="region" id="panel-potato" aria-labelledby="tab-potato" tabindex="0" hidden>

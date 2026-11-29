@@ -29,6 +29,9 @@ and a project without translations just shows the English.
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author tab ▶ Play and the Playground (#376) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
+| [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
+| [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". No script. | Anime tab, Taste DNA (#396) |
+| [SplitBar.astro](SplitBar.astro) | One bar split into its parts in a fixed, colour-blind-checked colour order, with a legend giving each part's number and share. No script. | Anime tab, Taste DNA (#396) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
@@ -1729,3 +1732,74 @@ import ChurrascoRite from './reusable/ChurrascoRite.astro';
 The heat model: each minute the inside moves toward `212 + (grill − 350) × 0.25` °F by a rate of `0.0508 × 1.25 / thickness × √(grill/350)` (times 0.97 for ribeye, 1.05 for sirloin), so 7 + 7 minutes at 350°F takes a 1¼-inch steak from 45°F to about 128°F. The side that's down sears by `0.16 × (grill/350)²` a minute (a deep crust is 0.8 to 1.5). The picanha has four layers, the outside one heating at 0.11 a minute and each one deeper at half the rate before it; carving one exposes the next. Scored out of 100: salt 10, cut 10, preheat 10, coverage 10, waste 5, straight onto the fire 5, each side's sear 10 (on the picanha: slices alike 20), doneness 30 (125–135°F is holy), and −15 for resting it. Ranks follow the Holy Order: a Cardinal needs 80 or more without peeking; 95 or more gets His Holiness's nod.
 
 Pope Deo is `pixel-deo/sprite.ts` with `POPE_COLORS` and `{ mitre: true }`; the heathens of Vegetation Hell are drawn in the component. Words the script writes are in a hidden `.rite__strings` block. The styles are global on purpose (every class starts with `rite__`), since the script builds the buttons and the result list.
+
+## HigherLower
+
+```astro
+---
+import HigherLower from './reusable/HigherLower.astro';
+---
+<HigherLower src="/anime-duels.json" saveKey="deo-vs-crowd" notes={[{ key: 3, text: 'Yep. That anime tickled…' }]} />
+<HigherLower items={[{ id: 1, name: 'Akira', sub: 'Movie · 1988', ref: 8.16, value: 9 }]} />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `items` | none | `[{ id, name, sub?, ref, value, rank? }]`: `ref` is shown (the crowd), `value` is what you guess about. |
+| `src` | `''` | Or a URL to fetch the same list from, the first time the game comes on screen (keeps a long list off the page). |
+| `notes` | `[]` | `[{ key, text }]`: shown after a guess on the item whose `rank` is that key. Written into the page, so translations reach them. |
+| `words` | English | Replace any word (`crowd`, `you`, `question`, `right`, `wrong`, `even`, `rank`, `summary`…; see `W` in the file). |
+| `decimals` | `2` | Decimals for the crowd's number. |
+| `saveKey` | `''` | Local storage key for `{ best, runs }` (`''` saves nothing). |
+| `label` | a description | What it is, for screen readers. |
+
+One miss ends the run; Next (or Enter) deals another item, Play again starts over. ↑ and ↓ guess. Theme with `--hl-crowd`,
+`--hl-you`, `--hl-card`, `--hl-ink`, `--hl-muted`, `--hl-good` and `--hl-bad`. Reduced motion: no flip or count-up. On this
+site the list is `src/pages/anime-duels.json.ts` (every show Deo scored that MyAnimeList has an average for, from
+`src/lib/anime.ts`), and the notes are his top 39 write-ups.
+
+## BarList
+
+```astro
+---
+import BarList from './reusable/BarList.astro';
+---
+<BarList title="Genres" rows={[{ label: 'Comedy', value: 269 }, { label: 'Fantasy', value: 217 }]} unit="shows" />
+<BarList mode="dumbbell" decimals={2} names={['Me', 'MyAnimeList average']} rows={[{ label: 'Drama', note: '75 shows', value: 8.61, compare: 7.94 }]} />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `rows` | (required) | `[{ label, value, compare?, note? }]`. `note` is a small line under the label. |
+| `mode` | `"bars"` | `"bars"` or `"dumbbell"` (value and compare as two dots on a line). |
+| `title` | none | An h3 over the chart, also its name for screen readers. |
+| `names` | `['Value', 'Compare']` | The two sides, for the legend and the hover text (dumbbell). |
+| `min`, `max` | 0 and the biggest value (bars); the rows' range rounded out (dumbbell) | The scale. |
+| `decimals` | `0` | Decimals in the numbers. |
+| `unit` | `''` | A word after each number in the hover and screen reader text. |
+| `locale` | `"en-US"` | How numbers are written. |
+| `class` | none | Extra class. |
+
+Theme with `--bl-a` (bars and the value dot), `--bl-b` (the compare dot), `--bl-track`, `--bl-ink`, `--bl-muted`, and `--surface`
+(the ring around the dots). Numbers are written at the end of each bar; text stays in the ink colours.
+
+## SplitBar
+
+```astro
+---
+import SplitBar from './reusable/SplitBar.astro';
+---
+<SplitBar title="Format" parts={[{ label: 'TV', value: 316 }, { label: 'Movie', value: 54 }, { label: 'Other', value: 1, muted: true }]} />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `parts` | (required) | `[{ label, value, muted? }]` in drawing order. `muted` draws grey, outside the colour order (for "Other" or "Not listed"). |
+| `title` | none | An h3 over the bar, also the legend's name for screen readers. |
+| `colors` | eight dark-mode steps (blue, orange, aqua, yellow, magenta, green, violet, red) | The colour order. Past eight parts, fold the small ones into a muted "Other". |
+| `unit` | `''` | A word after each number. |
+| `locale` | `"en-US"` | How numbers are written. |
+| `class` | none | Extra class. |
+
+The legend gives every part's number and share, so colour is never the only clue. Theme with `--sb-height`, `--sb-gap` (the
+surface colour between parts), `--sb-ink`, `--sb-muted`, `--sb-grey`.
