@@ -1,0 +1,45 @@
+---
+// The Field kit in power save (#382): opened in a new tab by the kit's 🔋 Power save button, on a bare page (Base's
+// `bare`: black, no starfield, loader, confetti, header menu or footer), so the only thing running is the kit. It renders
+// the same gimmick entry as everywhere else (SurvivalKit sees this path and turns power save on), so the marks and a
+// running timer are the same save (`field-kit`) and stay in step with the tab it came from. Kept offline by public/sw.js.
+import Base from '../layouts/Base.astro';
+import Gimmick from '../components/Gimmick.astro';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="Field kit: power save"
+  description="Deo's Field kit on its own, in power save: black and still, slower to refresh, so the phone lasts longer."
+  noindex
+  bare={{ href: url('/survival/') + '#field-kit', label: '← Survival guide' }}
+>
+  <div class="fk-page">
+    <h1>🔋 Field kit · power save</h1>
+    <ul class="fk-page__tips">
+      <li>Turn the screen brightness down. It’s the biggest drain on the phone, way more than this page.</li>
+      <li>Close the other tabs and apps. This tab is all you need.</li>
+      <li>Sun’s out? A signal mirror costs no battery at all.</li>
+    </ul>
+    <Gimmick id="field-kit" />
+  </div>
+</Base>
+
+<style>
+  .fk-page {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+  .fk-page h1 {
+    margin: 0 0 0.4rem;
+    color: #a3a3a3;
+    font-size: 1.25rem;
+    filter: grayscale(1);
+  }
+  .fk-page__tips {
+    margin: 0 0 1rem;
+    padding-inline-start: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+</style>

@@ -18,9 +18,12 @@ interface Props {
   hideBrand?: boolean;
   noindex?: boolean; // hidden pages (like /qr/ and /debug/): kept out of search engines and sitemap.xml
   bodyClass?: string; // a class on <body>, for a page that looks different (the black /debug/ page uses "page-terminal")
+  stillStars?: boolean; // the starfield is drawn once and doesn't twinkle (the survival guide, #382)
+  bare?: { href: string; label: string }; // a battery-light page (the Field kit's power save, #382): black, no starfield,
+  // loader, confetti or footer; the header is one back link (href, label), so the translated pages' banner still has a place
 }
 
-const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass } = Astro.props;
+const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, bare } = Astro.props;
 const pageTitle = title ? `${title} | Deovandski` : "Deovandski's Blog";
 
 const nav = [
@@ -102,42 +105,57 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
       })();
     </script>
   </head>
-  <body class={bodyClass}>
-    <!-- Covers the page until its scripts have laid it out (#337): Peeta, from the Pets tab's pixel art. -->
-    <PixelLoader shapes={PIXEL_PETS.peeta.shapes} text="Please wait a sec" label="Loading" />
-    <Starfield />
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap site-header__row">
-        <a class:list={['brand', { 'brand--hidden': hideBrand }]} href={url('/')} aria-label="Deovandski, home">
-          <Image src={logo} alt="" width={160} height={68} loading="eager" />
-        </a>
-        <nav aria-label="Main">
-          <ul>
-            {
-              nav.map((item) => (
-                <li>
-                  <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-        <SettingsMenu />
-      </div>
-    </header>
-
+  <body class:list={[bodyClass, { 'page-bare': bare }]}>
+    {
+      bare ? (
+        <header class="site-header site-header--bare">
+          <div class="wrap">
+            <a href={bare.href}>{bare.label}</a>
+          </div>
+        </header>
+      ) : (
+        <Fragment>
+          <!-- Covers the page until its scripts have laid it out (#337): Peeta, from the Pets tab's pixel art. -->
+          <PixelLoader shapes={PIXEL_PETS.peeta.shapes} text="Please wait a sec" label="Loading" />
+          <Starfield still={stillStars} />
+          <a class="skip" href="#main">Skip to content</a>
+          <header class="site-header">
+            <div class="wrap site-header__row">
+              <a class:list={['brand', { 'brand--hidden': hideBrand }]} href={url('/')} aria-label="Deovandski, home">
+                <Image src={logo} alt="" width={160} height={68} loading="eager" />
+              </a>
+              <nav aria-label="Main">
+                <ul>
+                  {
+                    nav.map((item) => (
+                      <li>
+                        <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                          {item.label}
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </nav>
+              <SettingsMenu />
+            </div>
+          </header>
+        </Fragment>
+      )
+    }
     <main id="main" class:list={['site-main', { wrap: !wide }]}>
       <slot />
     </main>
 
-    <footer class="site-footer wrap">
-      <p>Made by Deovandski Skibinski Junior cracking the whip on Claude huehuehue ;P · <a href={url('/llms.txt')}>llms.txt</a> · <a href={url('/llms-full.txt')}>llms-full.txt</a></p>
-    </footer>
+    {
+      !bare && (
+        <footer class="site-footer wrap">
+          <p>Made by Deovandski Skibinski Junior cracking the whip on Claude huehuehue ;P · <a href={url('/llms.txt')}>llms.txt</a> · <a href={url('/llms-full.txt')}>llms-full.txt</a></p>
+        </footer>
+      )
+    }
 
-    <MikuDay />
+    {!bare && <MikuDay />}
 
     <script>
       // External links open in a new tab. "External" means another site: a different origin, or a
@@ -165,8 +183,8 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
       import '../scripts/settings.ts';
     </script>
     <!-- Every picture opens bigger here (the site's "pictures are clickable" rule; see CLAUDE.md). -->
-    <PhotoViewer />
-    <SurvivalNotice />
+    {!bare && <PhotoViewer />}
+    {!bare && <SurvivalNotice />}
   </body>
 </html>
 
@@ -230,6 +248,29 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
   }
 
   .site-main { padding-block: 3rem 4rem; }
+  /* A battery-light page (bare, #382): black (an OLED's black pixels are off), dim gray text, no blur or glow. */
+  :global(html:has(body.page-bare)) {
+    background: #000;
+  }
+  :global(body.page-bare) {
+    color: #a3a3a3;
+  }
+  .site-header--bare {
+    position: static;
+    background: #000;
+    backdrop-filter: none;
+    border-bottom: 1px solid #262626;
+  }
+  .site-header--bare .wrap {
+    padding-block: 0.6rem;
+  }
+  .site-header--bare a {
+    color: #a3a3a3;
+    font-weight: 700;
+  }
+  :global(body.page-bare) .site-main {
+    padding-block: 1rem 2rem;
+  }
 
   /* The notice on translated pages (written by scripts/i18n.mjs from content/i18n/<lang>/meta.json). */
   :global(.i18n-banner) {

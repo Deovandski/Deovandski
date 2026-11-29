@@ -3,7 +3,8 @@
 // summarized from the U.S. Army survival manual FM 3-05.70 (content/survival/*.md, one file per chapter), each with a
 // pixel scene of Deo in survival mode (SurvivalScene). One page, so the service worker can keep all of it on the phone:
 // public/sw.js saves it when the app installs, and the "Save for offline" button re-saves it (after an update, or in a
-// browser that hasn't). Search, the "Help now" buttons and the chapter list work offline too.
+// browser that hasn't). Search, the "Help now" buttons and the chapter list work offline too. The stars stand still here
+// (Base's stillStars, #382): this page gets read on a phone in the woods, so it doesn't redraw 60 times a second.
 import Base from '../layouts/Base.astro';
 import SurvivalScene from '../components/reusable/SurvivalScene.astro';
 import FastTab from '../components/reusable/FastTab.astro';
@@ -12,7 +13,7 @@ import { url } from '../lib/url';
 import { chapters, helpNow, disclaimer } from '../lib/survival';
 ---
 
-<Base title="Survival guide" description="Deo's offline survival guide: short, punchy chapters summarized from the U.S. Army survival manual, with pixel art. Works with no signal in the installed app.">
+<Base stillStars title="Survival guide" description="Deo's offline survival guide: short, punchy chapters summarized from the U.S. Army survival manual, with pixel art. Works with no signal in the installed app.">
   <div class="survival" data-survival>
     <div class="survival__strings" hidden data-llms-skip>
       <span data-k="saved">Saved for offline on this device. Works with no signal.</span>
