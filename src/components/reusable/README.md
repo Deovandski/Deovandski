@@ -62,7 +62,7 @@ and a project without translations just shows the English.
 | [PixelPet.astro](PixelPet.astro) | A little virtual pet in an egg-shaped handheld: feed, pet, play and clean up poop. Drawn from shapes on a 32×32 pixel grid; saves in the browser. | Pets tab (Bidu, Fluffy, Peeta) |
 | [KitKot.astro](KitKot.astro) | A parody social app idle game on a phone: post for views, likes and followers on a slot-machine schedule (near misses, a hidden hot post type, fatigue, streaks, energy). "Under the hood" names each trick, with sources. | Influencer tab |
 | [KitKotHood.astro](KitKotHood.astro) + [kitkot/tricks.ts](kitkot/tricks.ts) | KitKot's "Under the hood" list (each trick a social app plays on you, with its source) placed elsewhere on the page, laid out like SourceList; the tricks light up there while KitKot is played. | Influencer tab's Links box (#328) |
-| [FieldKit.astro](FieldKit.astro) | A rugged handheld for the outdoors: a compass (heading, a locked bearing and its back bearing), GPS (latitude/longitude, MGRS, altitude), up to three marks with the distance and bearing back, SOS on the flashlight (Chrome on Android) or the screen, Morse for any text, a three-blast whistle, sunrise/sunset/daylight left and the moon's phase (worked out on the phone), and timers for treating water or the edibility test that keep the screen on. Works offline; nothing is sent anywhere. | Camping/Hiking tab, Playground, the survival guide's Field kit FastTab (#344, #360) |
+| [FieldKit.astro](FieldKit.astro) | A rugged handheld for the outdoors: a compass (heading, a locked bearing and its back bearing), GPS (latitude/longitude, MGRS, altitude), up to three marks with the distance and bearing back, SOS on the flashlight (Chrome on Android) or the screen, Morse for any text, a three-blast whistle, sunrise/sunset/daylight left and the moon's phase (worked out on the phone), and timers for treating water or the edibility test that keep the screen on. A 🔋 Power save button opens it alone in a new tab, black and still, slower to refresh (#382). Works offline; nothing is sent anywhere. | Camping/Hiking tab, Playground, the survival guide's Field kit FastTab, `/field-kit/` (#344, #360, #382) |
 | [SurvivalBanner.astro](SurvivalBanner.astro) | A big card linking to a survival guide: one of SurvivalScene's pixel scenes beside a bold title, a line of text and a call to action. Stacks on narrow containers, side by side from 560px (a container query). | Camping/Hiking tab, under its story and under the Field kit behind ▶ Play (#360) |
 | [FireMeter.astro](FireMeter.astro) | A fireplace with bellows and a meter: each pump grows the fire, climbs the meter and shows a phrase for that level; maxing out "bonks" and resets. | Lust tab (ecchi-meter) |
 | [WhackAMole.astro](WhackAMole.astro) | Whack-a-mole in the corners of the screen: a character pops up, you whack it (click, tap or keys 1–4) before it hides, faster and faster for 30 s. | Miku tab (Whack-a-Miku) |
@@ -500,13 +500,17 @@ throwing, up/down set the angle, left/right the power, Space throws.
 ---
 import FieldKit from './reusable/FieldKit.astro';
 ---
-<FieldKit saveKey="field-kit" guideUrl="/survival/" />
+<FieldKit saveKey="field-kit" guideUrl="/survival/" powerUrl="/field-kit/" />
+<!-- on the power-save page: -->
+<FieldKit saveKey="field-kit" guideUrl="/survival/" power />
 ```
 
 | Prop | Default | |
 |---|---|---|
-| `saveKey` | `''` | Local storage key for the marks (up to three, with their position) and a running timer. `''` saves nothing. |
-| `guideUrl` | `''` | A survival guide to link the "how to" lines to (`#direction`, `#signaling`, `#water`, `#plants`). |
+| `saveKey` | `''` | Local storage key for the marks (up to three, with their position) and a running timer. `''` saves nothing. Two tabs with the same key stay in step (the `storage` event). |
+| `guideUrl` | `''` | A survival guide to link the "how to" lines to (`#direction`, `#signaling`, `#water`, `#plants`; `#field-kit` for "Back to the full kit" in power save). |
+| `powerUrl` | `''` | A page with the kit in power save. The 🔋 Power save button under the six tools opens it in a new tab; `''` hides the button. |
+| `power` | `false` | Run in power save (see below). |
 | `label` | a short description | What it is, for screen readers. |
 
 Six tools on one olive-drab handheld with an LCD, picked with chunky buttons (a tablist, arrow keys move between them):
@@ -520,6 +524,17 @@ Six tools on one olive-drab handheld with an LCD, picked with chunky buttons (a 
   - A three-blast whistle at 3.15 kHz.
 - **Sun:** sunrise, sunset and daylight left from your position (the sunrise equation, on the phone), plus the moon's phase and how much of it is lit.
 - **Timer:** 30 or 60 minutes for treating water, 15 minutes or 8 hours for the edibility test, or any number of minutes. It keeps the screen on (Wake Lock) where the browser allows, beeps and buzzes at the end, and survives a reload, since the end time is saved.
+
+**Battery** (#382, from the research in that issue: the screen and its brightness cost the most, then the GPS while it
+searches; the motion sensors themselves are cheap, redrawing on every reading isn't):
+
+- Always: the compass listens only while Start is on, Compass or Marks is showing and the page is visible. The GPS asks
+  once and never tracks. Where the browser shares the battery level (`navigator.getBattery`: Chrome, Edge, Samsung
+  Internet), it shows in the case, and at 20% or less the Power save button lights up and says so. It's never saved.
+- `power`: black and dim gray with a grayscale filter (an OLED's black pixels are off), no shadows, glow or
+  movement. The compass redraws once a second. The GPS reuses a fix from the last 5 minutes. The timer shows whole
+  minutes, redraws every 15 seconds and doesn't keep the screen on (the end time is saved). SOS rests 10 seconds
+  between rounds, with the flashlight's camera off while it rests. The SOS strobe stays full white.
 
 Theming: `--fk-body`, `--fk-lcd`, `--fk-ink`, `--fk-accent`. Words the script writes are in a hidden `.fk__strings` block. On pages in Arabic, Hindi, Thai, Chinese, Japanese or Korean, the LCD and buttons drop the monospace font and the letter spacing (no good glyphs, and spacing breaks Arabic joining); big numbers and the Morse code stay monospace.
 

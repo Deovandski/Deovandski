@@ -2,7 +2,7 @@
 // with no signal.
 //
 // What it saves on the phone:
-//   - the QR Code, Playground and Survival guide (#344) pages with everything they load (CSS, scripts, images such as the header
+//   - the QR Code, Playground, Survival guide (#344) and Field kit power-save (#382) pages with everything they load (CSS, scripts, images such as the header
 //     logo and the Whack-a-Miku sprite), and the home page
 //     with its CSS and scripts only, read from their HTML when the worker installs;
 //   - afterwards, any CSS, script or font the site loads (small, and the file names change with
@@ -16,13 +16,14 @@
 // after a deploy: #220.)
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v6'; // v6: the survival guide gained the Field kit (#360)
+const VERSION = 'v7'; // v7: the Field kit's power-save page (#382)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
 const PLAYGROUND = new URL('playground/', SCOPE).href;
 const SURVIVAL = new URL('survival/', SCOPE).href;
-const OFFLINE = [QR, PLAYGROUND, SURVIVAL]; // pages that must work offline
+const FIELD_KIT = new URL('field-kit/', SCOPE).href; // the Field kit in power save (#382)
+const OFFLINE = [QR, PLAYGROUND, SURVIVAL, FIELD_KIT]; // pages that must work offline
 const PAGES = [SCOPE.href, ...OFFLINE];
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/shortcut-qr-96.png', 'icons/shortcut-playground-96.png', 'favicon.png'].map(
   (p) => new URL(p, SCOPE).href,
