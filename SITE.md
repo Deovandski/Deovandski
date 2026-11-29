@@ -31,7 +31,7 @@ Pages by `.github/workflows/deploy.yml` on every push to `main`.
 | King of Hues photo | `src/assets/king-of-hues.jpg` |
 | Contact page (emails) | `src/pages/contact.astro` |
 | Traveler tab (map pins and photos) | `content/travel/` (see its README, COUNTRY_CODES.md and SUBDIVISION_CODES.md) |
-| Multilingual tab (language equalizer) | `content/languages.md` |
+| Multilingual tab (language equalizer, ▶ Play "Good Mood vs Bad Mood Claude: street phrasebook") | the equalizer in `content/languages.md`; the phrasebook's banks (30 travel phrases and 30 curses per language, explainers in English) in `content/multilingual/phrasebook.json` (`MoodPhrasebook`, #412); its sources in `multilingualLinks`, `multilingualResearch` and `multilingualSlang` in `src/components/HomeFacets.astro` |
 | Tattoo tab | `content/tattoos.md`, photos in `content/tattoos/<area>/` |
 | Tattoo tab Links box (the Vraki site, plus the "AuDHD, ink and grounding" reading list) | the link in `panel-tattoo` in `src/components/HomeFacets.astro`; the list in `content/tattoo-sources.md` |
 | Tattoo tab practice skin (draw a tattoo) | `src/components/reusable/DrawingPad.astro`, behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |

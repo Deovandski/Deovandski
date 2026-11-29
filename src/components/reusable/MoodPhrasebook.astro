@@ -1,0 +1,994 @@
+---
+/**
+ * MoodPhrasebook: learn a language from two Claudes (#412), the Multilingual tab's ▶ Play. Pick a language, and two
+ * buttons crash into each other: Good Mood Claude (the heavenly letter of CriticAppraisal: dawn sky, gold, a serif in
+ * italics) and Bad Mood Claude (CriticAppraisal's other half: Anton caps on black between strips of hazard tape). The
+ * layout breaks right down the middle where they meet: a jagged crack, the two halves knocked out of line, a VS badge
+ * riding the seam, and the crack moving toward whichever side you lean on.
+ *   - Good Mood: phrases that help travelers and learners.
+ *   - Bad Mood: curses and foul street lingo.
+ * Each press shows `count` phrases drawn at random from that mood's bank (30 per mood works well); "Another 10" shows
+ * the next ones, and the deck reshuffles once it has all been seen. Every phrase comes with its explainer, which is page
+ * text, so a translated page explains it in its own language; the phrase itself is translate="no". Phrases can also
+ * carry romaji (`r`) and where they're said (`w`, codes looked up in `regions`). A 🔊 button reads a phrase aloud with
+ * the browser's own voices (speechSynthesis), when the browser has them.
+ *
+ * Reusable on purpose: no site imports, safe to use several times on a page, and safe to start again when a tab's
+ * panel arrives later (it listens for `panel:loaded`).
+ *
+ *   <MoodPhrasebook
+ *     regions={{ GEN: 'Everywhere', MX: 'Mexico' }}
+ *     languages={[{ id: 'es', name: 'Spanish', lang: 'es', note: 'Street Spanish…',
+ *       good: [{ p: '¿Qué onda?', w: ['MX'], m: '"What\'s up?" The Mexican hello.' }],
+ *       bad: [{ p: '¡Mierda!', w: ['GEN'], m: '"Shit!"' }] }]}
+ *   />
+ *
+ * Props:
+ *   languages  [{ id, name, lang, note?, good: Phrase[], bad: Phrase[] }]. name is shown in the dropdown (page text, so
+ *              it's translated); lang is the phrases' language tag (en-US, pt-BR, ja…); note is a line about the variety
+ *              shown once a language is picked. Phrase: { p, m, r?, w? } (phrase, explainer, romaji, region codes).
+ *   regions    code -> name for the `w` tags. Default {}.
+ *   count      how many phrases one press shows. Default 10.
+ *   critic     whose two moods they are: "Good Mood <critic>" / "Bad Mood <critic>". Default "Claude".
+ *   label      what it is, for screen readers. Default "Learn a language from two Claudes".
+ *
+ * Theming (CSS custom properties, all with fallbacks):
+ *   good: --mpb-good-gold (#e2b94f), --mpb-good-paper (#fbf5e6), --mpb-good-ink (#2a2633),
+ *         --mpb-good-sky-top (#86bff0), --mpb-good-sky-bottom (#cfe7f7)
+ *   bad:  --mpb-bad-shout (#ff1f3d), --mpb-bad-paper (#0a0a0a), --mpb-bad-ink (#fff4f4), --mpb-bad-tape (#ffd400)
+ *   both: --mpb-accent (focus rings and the dropdown, #39c5bb)
+ *
+ * Accessible: a labelled <select> and real buttons (aria-pressed on the mood you picked); the list's heading takes the
+ * focus when it appears. The two moods are told apart by their words, never by colour alone.
+ * Reduced motion: no slam-in, shake, sliding crack or flicker; the broken layout stays, standing still.
+ * Needs from fonts/ (all SIL OFL 1.1, licences beside them, shared with CriticAppraisal): Anton-Regular-*.woff2,
+ * CormorantGaramond-SemiBold-*.woff2 and GreatVibes-Regular-*.woff2.
+ */
+interface Phrase {
+  p: string;
+  m: string;
+  r?: string;
+  w?: string[];
+}
+interface Lang {
+  id: string;
+  name: string;
+  lang: string;
+  note?: string;
+  good: Phrase[];
+  bad: Phrase[];
+}
+interface Props {
+  languages: Lang[];
+  regions?: Record<string, string>;
+  count?: number;
+  critic?: string;
+  label?: string;
+}
+const { languages, regions = {}, count = 10, critic = 'Claude', label = 'Learn a language from two Claudes' } = Astro.props;
+const uid = `mpb-${Math.random().toString(36).slice(2, 8)}`;
+const moods = ['good', 'bad'] as const;
+
+// Words the script writes, kept in the page so they're translated with it.
+const strings: Record<string, string> = {
+  goodTitle: 'Phrases for the road, in {lang}',
+  badTitle: 'Street curses in {lang}',
+  more: 'Another {n}',
+  toBad: `Ask Bad Mood ${critic} instead`,
+  toGood: `Ask Good Mood ${critic} instead`,
+  goodSign: `Good Mood ${critic}`,
+  badSign: `Bad Mood ${critic}`,
+  badWarn: 'Learn them to understand them. Said to a stranger, most of these start a fight.',
+  hear: 'Hear it',
+  shown: '{from} to {to} of {total}',
+};
+---
+
+<div class="mpb" data-mood-phrasebook data-count={count} role="group" aria-label={label}>
+  <div class="mpb__pickrow">
+    <label class="mpb__label" for={`${uid}-lang`}>Pick a language I speak</label>
+    <select class="mpb__select" id={`${uid}-lang`} data-mpb-select>
+      <option value="" selected>Choose one…</option>
+      {languages.map((l) => <option value={l.id}>{l.name}</option>)}
+    </select>
+  </div>
+  <p class="mpb__note" data-mpb-note dir="auto" hidden></p>
+
+  <div class="mpb__clash" data-mpb-clash hidden>
+    <button type="button" class="mpb__mood mpb__mood--good" data-mood="good" aria-pressed="false">
+      <span class="mpb__rays" aria-hidden="true"></span>
+      <span class="mpb__face">
+        <span class="mpb__who">Good Mood {critic}</span>
+        <span class="mpb__big">Teach me to travel</span>
+        <span class="mpb__sub">{count} phrases that open doors</span>
+      </span>
+    </button>
+    <button type="button" class="mpb__mood mpb__mood--bad" data-mood="bad" aria-pressed="false">
+      <span class="mpb__face">
+        <span class="mpb__who">Bad Mood {critic}</span>
+        <span class="mpb__big">Teach me to swear</span>
+        <span class="mpb__sub">{count} curses. No filter.</span>
+      </span>
+    </button>
+    <span class="mpb__seam" aria-hidden="true" data-llms-skip>
+      <svg class="mpb__bolt" viewBox="0 0 40 100" preserveAspectRatio="none" focusable="false">
+        <polyline points="24,0 14,18 26,34 12,52 23,68 10,84 20,100" />
+      </svg>
+      <span class="mpb__shard mpb__shard--1"></span>
+      <span class="mpb__shard mpb__shard--2"></span>
+      <span class="mpb__shard mpb__shard--3"></span>
+      <span class="mpb__shard mpb__shard--4"></span>
+      <span class="mpb__vs" translate="no">VS</span>
+    </span>
+  </div>
+
+  <section class="mpb__out" data-mpb-out hidden>
+    <h4 class="mpb__title" data-mpb-title dir="auto" tabindex="-1"></h4>
+    <p class="mpb__count" data-mpb-count dir="auto"></p>
+    <ol class="mpb__list" data-mpb-list></ol>
+    <p class="mpb__warn" data-mpb-warn dir="auto" hidden></p>
+    <p class="mpb__sign" data-mpb-sign></p>
+    <div class="mpb__actions">
+      <button type="button" class="mpb__btn" data-mpb-more></button>
+      <button type="button" class="mpb__btn mpb__btn--switch" data-mpb-switch></button>
+    </div>
+  </section>
+
+  <div class="mpb__bank" hidden data-llms-skip>
+    {
+      languages.map((l) => (
+        <div data-bank={l.id}>
+          {l.note && <p data-note>{l.note}</p>}
+          {moods.map((mood) => (
+            <ul data-mood={mood}>
+              {l[mood].map((x) => (
+                <li class="mpb__item">
+                  <span class="mpb__p" lang={l.lang} dir="auto" translate="no">{x.p}</span>
+                  {x.r && <span class="mpb__r" lang={`${l.lang}-Latn`} dir="ltr" translate="no">{x.r}</span>}
+                  {x.w && (
+                    <span class="mpb__w">
+                      {x.w.map((c) => (
+                        <span>{regions[c] ?? c}</span>
+                      ))}
+                    </span>
+                  )}
+                  <span class="mpb__m">{x.m}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="mpb__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+  </div>
+</div>
+
+<style>
+  /* Anton (David Jonathan Ross), Cormorant Garamond (The Cormorant Project Authors) and Great Vibes (The Great Vibes
+     Pro Project Authors), all SIL OFL 1.1, the same files CriticAppraisal uses (fonts/). Each face only downloads when
+     text in it is on screen. */
+  @font-face {
+    font-family: 'Mood Anton';
+    src: url('./fonts/Anton-Regular-vietnamese.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304,
+      U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'Mood Anton';
+    src: url('./fonts/Anton-Regular-latin-ext.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+      U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Mood Anton';
+    src: url('./fonts/Anton-Regular-latin.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Mood Cormorant';
+    src: url('./fonts/CormorantGaramond-SemiBold-vietnamese.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304,
+      U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'Mood Cormorant';
+    src: url('./fonts/CormorantGaramond-SemiBold-latin-ext.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+      U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Mood Cormorant';
+    src: url('./fonts/CormorantGaramond-SemiBold-latin.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Mood Vibes';
+    src: url('./fonts/GreatVibes-Regular-vietnamese.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304,
+      U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  @font-face {
+    font-family: 'Mood Vibes';
+    src: url('./fonts/GreatVibes-Regular-latin-ext.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+      U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Mood Vibes';
+    src: url('./fonts/GreatVibes-Regular-latin.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* Where the crack sits, across the clash (50% = the middle). Registered so it can slide. */
+  @property --mpb-split {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+
+  .mpb {
+    --gold: var(--mpb-good-gold, #e2b94f);
+    --paper: var(--mpb-good-paper, #fbf5e6);
+    --ink: var(--mpb-good-ink, #2a2633);
+    --shout: var(--mpb-bad-shout, #ff1f3d);
+    --night: var(--mpb-bad-paper, #0a0a0a);
+    --scream: var(--mpb-bad-ink, #fff4f4);
+    --tape: var(--mpb-bad-tape, #ffd400);
+    --accent: var(--mpb-accent, #39c5bb);
+    --good-font: 'Mood Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --bad-font: 'Mood Anton', Anton, Impact, 'Arial Narrow Bold', system-ui, sans-serif;
+    max-width: 52rem;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  /* ---------------------------------------------------------------- the dropdown */
+  .mpb__pickrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .mpb__label {
+    font-weight: 700;
+  }
+  .mpb__select {
+    font: inherit;
+    color: inherit;
+    min-height: 2.75rem;
+    min-width: 12rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    cursor: pointer;
+  }
+  .mpb__select option {
+    color: #111;
+    background: #fff;
+  }
+  .mpb__select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .mpb__note,
+  .mpb__count {
+    max-width: none;
+    margin-inline: auto;
+  }
+  .mpb__note {
+    margin-top: 0.6rem;
+    margin-bottom: 0;
+    text-align: center;
+    opacity: 0.85;
+    font-size: 0.95em;
+  }
+
+  /* ---------------------------------------------------------------- the clash
+     Both buttons fill the whole box and are cut along the same zigzag (each keeps its own side), with a hairline gap
+     between them. The halves are knocked out of line, the seam glows, and the crack slides toward the side you lean on.
+     Geometry is left to right even on Arabic pages; the words inside follow the page. */
+  .mpb__clash {
+    --mpb-split: 50%;
+    --lean-good: 60%;
+    --lean-bad: 40%;
+    --face-pad: 9%;
+    --gap: 0.9%;
+    position: relative;
+    direction: ltr;
+    height: clamp(11rem, 26vw, 13.5rem);
+    margin: 1.1rem 0 0.4rem;
+    border-radius: 1rem;
+    background:
+      radial-gradient(ellipse 14% 70% at var(--mpb-split) 50%, rgba(255, 255, 255, 0.95), rgba(255, 60, 90, 0.55) 45%, transparent 75%),
+      #050505;
+    transition: --mpb-split 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2);
+    isolation: isolate;
+  }
+  .mpb__clash:has(.mpb__mood--good:hover, .mpb__mood--good:focus-visible),
+  .mpb__clash:has(.mpb__mood--good[aria-pressed='true']) {
+    --mpb-split: var(--lean-good);
+  }
+  .mpb__clash:has(.mpb__mood--bad:hover, .mpb__mood--bad:focus-visible),
+  .mpb__clash:has(.mpb__mood--bad[aria-pressed='true']) {
+    --mpb-split: var(--lean-bad);
+  }
+  /* The one being leaned on wins over the one already picked. */
+  .mpb__clash:has(.mpb__mood--good:hover) {
+    --mpb-split: var(--lean-good);
+  }
+  .mpb__clash:has(.mpb__mood--bad:hover) {
+    --mpb-split: var(--lean-bad);
+  }
+
+  .mpb__mood {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    border: 0;
+    border-radius: 1rem;
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mpb__face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+    width: calc(var(--mpb-split) - var(--face-pad));
+    transition: width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2);
+  }
+  :global([dir='rtl']) .mpb__face {
+    direction: rtl;
+  }
+  .mpb__who {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mpb__big {
+    line-height: 1.05;
+  }
+  .mpb__sub {
+    font-size: 0.82rem;
+  }
+
+  /* Good Mood: a dawn sky, light rays, gold, and the letter's serif in italics. */
+  .mpb__mood--good {
+    justify-content: flex-start;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 60% 80% at 22% 0%, rgba(255, 252, 238, 0.95), transparent 70%),
+      linear-gradient(180deg, var(--mpb-good-sky-top, #86bff0), #b9dcfa 55%, var(--mpb-good-sky-bottom, #cfe7f7));
+    box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 6px rgba(255, 255, 255, 0.7), inset 0 0 0 7px var(--gold);
+    clip-path: polygon(
+      0 0,
+      calc(var(--mpb-split) + 4%) 0,
+      calc(var(--mpb-split) - 3%) 18%,
+      calc(var(--mpb-split) + 5%) 34%,
+      calc(var(--mpb-split) - 4%) 52%,
+      calc(var(--mpb-split) + 3%) 68%,
+      calc(var(--mpb-split) - 5%) 84%,
+      calc(var(--mpb-split) + 1%) 100%,
+      0 100%
+    );
+    transform: translateY(-3px) rotate(-0.7deg);
+    transform-origin: 0 50%;
+  }
+  .mpb__rays {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: repeating-conic-gradient(from 200deg at 18% -10%, rgba(255, 255, 255, 0.42) 0 4deg, transparent 4deg 11deg);
+    mask: linear-gradient(180deg, #000, transparent 85%);
+    pointer-events: none;
+  }
+  .mpb__mood--good .mpb__who {
+    color: #8a6413;
+    font-family: var(--good-font);
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(255, 236, 170, 0.9);
+  }
+  .mpb__mood--good .mpb__big {
+    font-family: var(--good-font);
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(1.35rem, 3.6vw, 2.1rem);
+  }
+  .mpb__mood--good .mpb__sub {
+    font-style: italic;
+    color: #3b3550;
+  }
+
+  /* Bad Mood: Anton caps on black, between strips of hazard tape. */
+  .mpb__mood--bad {
+    justify-content: flex-end;
+    color: var(--scream);
+    background:
+      repeating-linear-gradient(-45deg, var(--tape) 0 14px, #111 14px 28px) top / 100% 14px no-repeat,
+      repeating-linear-gradient(-45deg, var(--tape) 0 14px, #111 14px 28px) bottom / 100% 14px no-repeat,
+      radial-gradient(ellipse 50% 60% at 80% 50%, #2a0006, transparent 70%),
+      var(--night);
+    clip-path: polygon(
+      calc(var(--mpb-split) + 4% + var(--gap)) 0,
+      100% 0,
+      100% 100%,
+      calc(var(--mpb-split) + 1% + var(--gap)) 100%,
+      calc(var(--mpb-split) - 5% + var(--gap)) 84%,
+      calc(var(--mpb-split) + 3% + var(--gap)) 68%,
+      calc(var(--mpb-split) - 4% + var(--gap)) 52%,
+      calc(var(--mpb-split) + 5% + var(--gap)) 34%,
+      calc(var(--mpb-split) - 3% + var(--gap)) 18%
+    );
+    transform: translateY(4px) rotate(0.9deg);
+    transform-origin: 100% 50%;
+  }
+  .mpb__mood--bad .mpb__face {
+    width: calc(100% - var(--mpb-split) - var(--face-pad));
+  }
+  .mpb__mood--bad .mpb__who {
+    color: var(--shout);
+    font-family: var(--bad-font);
+    letter-spacing: 0.12em;
+  }
+  .mpb__mood--bad .mpb__big {
+    font-family: var(--bad-font);
+    text-transform: uppercase;
+    font-size: clamp(1.45rem, 4vw, 2.4rem);
+    text-shadow: 3px 3px 0 var(--shout);
+    transform: rotate(-2deg);
+  }
+  .mpb__mood--bad .mpb__sub {
+    font-family: var(--bad-font);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tape);
+  }
+
+  .mpb__mood:focus-visible {
+    outline: none;
+  }
+  .mpb__mood--good:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 7px var(--accent);
+  }
+  .mpb__mood--bad:focus-visible .mpb__face {
+    outline: 3px solid var(--accent);
+    outline-offset: 6px;
+  }
+  .mpb__mood[aria-pressed='true'] .mpb__big {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+  }
+
+  /* The seam: a bolt of light, flying shards and the VS badge, riding the crack. */
+  .mpb__seam {
+    position: absolute;
+    top: -6%;
+    bottom: -6%;
+    left: var(--mpb-split);
+    width: 3.2rem;
+    translate: -45% 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .mpb__bolt {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .mpb__bolt polyline {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 4px var(--shout)) drop-shadow(0 0 8px var(--gold));
+  }
+  .mpb__shard {
+    position: absolute;
+    width: 0.7rem;
+    height: 0.45rem;
+    clip-path: polygon(0 40%, 70% 0, 100% 100%);
+  }
+  .mpb__shard--1 { top: 12%; left: -40%; background: var(--gold); rotate: -25deg; }
+  .mpb__shard--2 { top: 30%; left: 105%; background: var(--tape); rotate: 40deg; }
+  .mpb__shard--3 { top: 74%; left: -55%; background: #fff; rotate: 70deg; }
+  .mpb__shard--4 { top: 88%; left: 95%; background: var(--shout); rotate: -60deg; }
+  .mpb__vs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    rotate: -12deg;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-family: var(--bad-font);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: linear-gradient(100deg, var(--gold) 0 49%, var(--shout) 51% 100%);
+    box-shadow: 0 0 0 3px #050505, 0 0 14px rgba(255, 255, 255, 0.7);
+    text-shadow: 1px 1px 0 #000;
+  }
+
+  /* They slam in from both sides, crunch, and the seam flickers now and then. */
+  .mpb__clash.is-in .mpb__mood--good { animation: mpb-in-left 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .mpb__clash.is-in .mpb__mood--bad { animation: mpb-in-right 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .mpb__clash.is-in { animation: mpb-crunch 0.32s steps(3, end) 0.42s both; }
+  .mpb__clash.is-in .mpb__seam { animation: mpb-flicker 3.2s steps(1, end) 0.5s infinite; }
+  .mpb__mood--bad:hover .mpb__big { animation: mpb-shake 0.3s steps(2, end) 1; }
+  @keyframes mpb-in-left {
+    from { transform: translateX(-60%) rotate(-6deg); opacity: 0; }
+  }
+  @keyframes mpb-in-right {
+    from { transform: translateX(60%) rotate(6deg); opacity: 0; }
+  }
+  @keyframes mpb-crunch {
+    33% { transform: translate(-3px, 2px); }
+    66% { transform: translate(3px, -2px); }
+  }
+  @keyframes mpb-flicker {
+    0%, 100% { opacity: 1; }
+    91% { opacity: 0.3; }
+    93% { opacity: 1; }
+    95% { opacity: 0.5; }
+  }
+  @keyframes mpb-shake {
+    50% { transform: rotate(-2deg) translateX(-3px); }
+    100% { transform: rotate(-2deg) translateX(2px); }
+  }
+
+  /* ---------------------------------------------------------------- the list */
+  .mpb__out {
+    margin-top: 1.4rem;
+    padding: 1.4rem 1.4rem 1.1rem;
+    border-radius: 0.4rem;
+  }
+  .mpb__title {
+    margin: 0;
+    text-align: center;
+  }
+  .mpb__title:focus {
+    outline: none;
+  }
+  .mpb__title:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .mpb__count {
+    margin: 0.2rem 0 0.9rem;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.75;
+  }
+  .mpb__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: mpb;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .mpb__list :global(.mpb__item) {
+    counter-increment: mpb;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr auto;
+    column-gap: 0.6rem;
+    row-gap: 0.15rem;
+    align-items: baseline;
+  }
+  .mpb__list :global(.mpb__item)::before {
+    content: counter(mpb);
+    grid-row: 1 / span 4;
+    justify-self: end;
+  }
+  .mpb__list :global(.mpb__item > :not(.mpb__hear)) {
+    grid-column: 2;
+  }
+  .mpb__list :global(.mpb__p) {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .mpb__list :global(.mpb__r) {
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.85;
+  }
+  .mpb__list :global(.mpb__w) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .mpb__list :global(.mpb__w > span) {
+    font-size: 0.72rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0.85;
+  }
+  .mpb__list :global(.mpb__m) {
+    line-height: 1.45;
+  }
+  .mpb__list :global(.mpb__hear) {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+  }
+  .mpb__list :global(.mpb__hear:focus-visible) {
+    outline: 3px solid var(--accent);
+  }
+  .mpb__warn {
+    margin: 1rem 0 0;
+    padding: 0.5rem 0.8rem;
+    text-align: center;
+    font-weight: 700;
+    color: #111;
+    background: var(--tape);
+  }
+  .mpb__sign {
+    margin: 1rem 0 0;
+    text-align: end;
+  }
+  .mpb__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .mpb__btn {
+    font: inherit;
+    font-weight: 700;
+    min-height: 2.75rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mpb__btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Good Mood's list: the heavenly letter. */
+  .mpb__out--good {
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
+      var(--paper);
+    border: 4px double var(--gold);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 25%, transparent), 0 10px 30px rgba(134, 191, 240, 0.35);
+  }
+  .mpb__out--good .mpb__title {
+    font-family: var(--good-font);
+    font-weight: 600;
+    font-size: 1.55rem;
+    color: #8a6413;
+  }
+  .mpb__out--good :global(.mpb__item)::before {
+    font-family: var(--good-font);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+  .mpb__out--good :global(.mpb__p) {
+    font-family: var(--good-font);
+    font-size: 1.45rem;
+  }
+  .mpb__out--good :global(.mpb__m) {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+  }
+  .mpb__out--good :global(.mpb__w > span) {
+    color: #8a6413;
+  }
+  .mpb__out--good .mpb__sign {
+    font-family: 'Mood Vibes', 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: #8a6413;
+  }
+  .mpb__out--good .mpb__btn {
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff6d8, #f1d98c);
+    border: 2px solid var(--gold);
+  }
+  .mpb__out--good .mpb__btn--switch {
+    color: var(--scream);
+    background: var(--night);
+    border-color: var(--shout);
+    font-family: var(--bad-font);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Bad Mood's list: shouting on black between hazard tape. */
+  .mpb__out--bad {
+    color: var(--scream);
+    background: var(--night);
+    border: 10px solid;
+    border-image: repeating-linear-gradient(-45deg, var(--tape) 0 14px, #111 14px 28px) 10;
+    border-radius: 0;
+  }
+  .mpb__out--bad .mpb__title {
+    font-family: var(--bad-font);
+    font-weight: 400;
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    color: var(--scream);
+    text-shadow: 3px 3px 0 var(--shout);
+  }
+  .mpb__out--bad :global(.mpb__item)::before {
+    font-family: var(--bad-font);
+    font-size: 1.5rem;
+    color: var(--tape);
+  }
+  .mpb__out--bad :global(.mpb__item:nth-child(odd)) {
+    transform: rotate(-0.4deg);
+  }
+  .mpb__out--bad :global(.mpb__item:nth-child(even)) {
+    transform: rotate(0.35deg) translateX(0.25rem);
+  }
+  .mpb__out--bad :global(.mpb__p) {
+    font-family: var(--bad-font);
+    font-weight: 400;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-shadow: 2px 2px 0 var(--shout);
+  }
+  .mpb__out--bad :global(.mpb__w > span) {
+    color: var(--tape);
+  }
+  .mpb__out--bad .mpb__sign {
+    font-family: var(--bad-font);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: var(--shout);
+  }
+  .mpb__out--bad .mpb__btn {
+    color: #111;
+    background: var(--tape);
+    border: 2px solid #111;
+    font-family: var(--bad-font);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mpb__out--bad .mpb__btn--switch {
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff6d8, #f1d98c);
+    border-color: var(--gold);
+    font-family: var(--good-font);
+    font-weight: 600;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* Narrow (a phone, or a narrow column): smaller words and a smaller lean, so both halves keep room for their words. */
+  @container (max-width: 520px) {
+    .mpb__clash {
+      --lean-good: 53%;
+      --lean-bad: 47%;
+      --face-pad: 8%;
+      height: 11.5rem;
+    }
+    .mpb__mood {
+      padding: 0.8rem 0.45rem;
+    }
+    .mpb__who {
+      font-size: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+    .mpb__mood--bad .mpb__who {
+      letter-spacing: 0.02em;
+      align-self: flex-end;
+    }
+    .mpb__mood--good .mpb__big {
+      font-size: 1.2rem;
+    }
+    .mpb__mood--bad .mpb__big {
+      font-size: 1.3rem;
+      text-shadow: 2px 2px 0 var(--shout);
+    }
+    .mpb__sub {
+      font-size: 0.66rem;
+    }
+    .mpb__vs {
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 0.9rem;
+    }
+    .mpb__out {
+      padding: 1rem 0.8rem 0.9rem;
+    }
+    .mpb__list :global(.mpb__item) {
+      grid-template-columns: 1.6rem 1fr auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mpb__clash,
+    .mpb__face {
+      transition: none;
+    }
+    .mpb__clash.is-in,
+    .mpb__clash.is-in .mpb__mood--good,
+    .mpb__clash.is-in .mpb__mood--bad,
+    .mpb__clash.is-in .mpb__seam,
+    .mpb__mood--bad:hover .mpb__big {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const shuffled = (n: number) => {
+    const a = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+
+  function setUp(root: HTMLElement) {
+    if (root.dataset.mpbReady) return; // a tab's panel can bring its script again
+    root.dataset.mpbReady = '1';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const words: Record<string, string> = {};
+    for (const s of root.querySelectorAll<HTMLElement>('.mpb__strings > [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const count = Number(root.dataset.count) || 10;
+    const select = $<HTMLSelectElement>('[data-mpb-select]');
+    const note = $('[data-mpb-note]');
+    const clash = $('[data-mpb-clash]');
+    const out = $('[data-mpb-out]');
+    const title = $('[data-mpb-title]');
+    const shown = $('[data-mpb-count]');
+    const list = $('[data-mpb-list]');
+    const warn = $('[data-mpb-warn]');
+    const sign = $('[data-mpb-sign]');
+    const more = $<HTMLButtonElement>('[data-mpb-more]');
+    const swap = $<HTMLButtonElement>('[data-mpb-switch]');
+    const moodButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('.mpb__mood'));
+    const decks = new Map<string, { order: number[]; at: number }>();
+    let lang = '';
+    let mood: 'good' | 'bad' | '' = '';
+
+    const bank = (m: string) => Array.from(root.querySelectorAll<HTMLLIElement>(`[data-bank="${lang}"] ul[data-mood="${m}"] > li`));
+
+    function speak(text: string, tag: string) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = tag;
+      const base = tag.split('-')[0];
+      const voices = speechSynthesis.getVoices();
+      u.voice = voices.find((v) => v.lang.toLowerCase() === tag.toLowerCase()) ?? voices.find((v) => v.lang.toLowerCase().startsWith(base)) ?? null;
+      u.rate = 0.9;
+      speechSynthesis.speak(u);
+    }
+
+    function show(m: 'good' | 'bad', focus: boolean) {
+      if (!lang) return;
+      if (m !== mood) decks.delete(`${lang}:${m}`); // switching moods starts that deck afresh
+      mood = m;
+      const items = bank(m);
+      const key = `${lang}:${m}`;
+      let deck = decks.get(key);
+      if (!deck || deck.at >= items.length) deck = { order: shuffled(items.length), at: 0 };
+      const from = deck.at;
+      const pick = deck.order.slice(from, from + count);
+      deck.at = from + pick.length;
+      decks.set(key, deck);
+
+      list.replaceChildren(
+        ...pick.map((i) => {
+          const li = items[i].cloneNode(true) as HTMLLIElement;
+          const phrase = li.querySelector<HTMLElement>('.mpb__p');
+          if (canSpeak && phrase) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'mpb__hear';
+            b.textContent = '🔊';
+            b.setAttribute('aria-label', `${msg('hear')}: ${phrase.textContent ?? ''}`);
+            b.addEventListener('click', () => speak(phrase.textContent ?? '', phrase.lang || 'en'));
+            li.append(b);
+          }
+          return li;
+        }),
+      );
+      const langName = select.selectedOptions[0]?.textContent?.trim() ?? '';
+      out.className = `mpb__out mpb__out--${m}`;
+      list.style.counterReset = `mpb ${from}`; // "Another 10" goes on from 11
+      title.textContent = msg(m === 'good' ? 'goodTitle' : 'badTitle', { lang: langName });
+      shown.textContent = msg('shown', { from: from + 1, to: from + pick.length, total: items.length });
+      warn.hidden = m !== 'bad';
+      warn.textContent = msg('badWarn');
+      sign.textContent = `— ${msg(m === 'good' ? 'goodSign' : 'badSign')}`;
+      more.textContent = msg('more', { n: count });
+      swap.textContent = msg(m === 'good' ? 'toBad' : 'toGood');
+      for (const b of moodButtons) b.setAttribute('aria-pressed', String(b.dataset.mood === m));
+      out.hidden = false;
+      if (focus) title.focus();
+    }
+
+    select.addEventListener('change', () => {
+      lang = select.value;
+      mood = '';
+      decks.clear();
+      if (canSpeak) speechSynthesis.cancel();
+      out.hidden = true;
+      for (const b of moodButtons) b.setAttribute('aria-pressed', 'false');
+      const n = root.querySelector<HTMLElement>(`[data-bank="${lang}"] [data-note]`);
+      note.textContent = n?.textContent ?? '';
+      // A note still in English on a translated page keeps its lang mark (dir="auto" turns it the right way round).
+      const noteLang = n?.getAttribute('lang');
+      if (noteLang) note.setAttribute('lang', noteLang);
+      else note.removeAttribute('lang');
+      note.hidden = !lang || !n;
+      if (!lang) {
+        clash.hidden = true;
+        return;
+      }
+      // Slam the two buttons in again for every new language.
+      clash.classList.remove('is-in');
+      clash.hidden = false;
+      void clash.offsetWidth;
+      clash.classList.add('is-in');
+    });
+    for (const b of moodButtons) b.addEventListener('click', () => show(b.dataset.mood as 'good' | 'bad', true));
+    more.addEventListener('click', () => mood && show(mood, false));
+    swap.addEventListener('click', () => mood && show(mood === 'good' ? 'bad' : 'good', true));
+    // Stop talking when the game is closed or scrolled away.
+    if (canSpeak) {
+      new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) speechSynthesis.cancel();
+      }).observe(root);
+    }
+  }
+
+  const scan = (el: ParentNode) => el.querySelectorAll<HTMLElement>('[data-mood-phrasebook]').forEach(setUp);
+  scan(document);
+  document.addEventListener('panel:loaded', (e) => scan(e.target as HTMLElement));
+</script>
