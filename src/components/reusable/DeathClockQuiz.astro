@@ -1,0 +1,837 @@
+---
+/**
+ * DeathClockQuiz: work out your own death clock from a short questionnaire and see it under someone else's (#374).
+ * Left: one question at a time, with a progress bar. Right: the reference clock (an LedClock counting down to a fixed
+ * date) on top, and the visitor's clock below it, blinking dashes until every question is answered. Then the verdict
+ * (who outlives whom, by how much), the answers that cost the most years and the one that buys the most.
+ *
+ * The maths, all in the browser (nothing is sent anywhere):
+ *   - `table.male` / `table.female`: qx, the chance of dying within a year at each exact age 0, 1, 2, … (a period life
+ *     table, e.g. SSA's). "Skip" on sex averages the two.
+ *   - Each answer carries a hazard ratio `hr`. Answers marked `lifestyle` are combined as
+ *     log(HR) = k × (Σ log hr − s0), with `calibration[sex] = { k, s0 }` fitted at build time (see src/lib/deathClock.ts
+ *     in Deovandski's site, which fits it to Li et al. 2018); the rest multiply on top.
+ *   - Every qx from the visitor's age on is multiplied by the combined HR; remaining life expectancy is the sum of the
+ *     survivors (deaths mid-year), interpolated between whole ages. The clock counts down to now + that many years.
+ *
+ *   <DeathClockQuiz
+ *     table={{ male: [...], female: [...] }}
+ *     questions={questions}
+ *     calibration={{ male: { k: 0.44, s0: 0.59 }, female: { k: 0.54, s0: 0.72 } }}
+ *     refTarget="2076-03-09T03:39:39-05:00"
+ *     refName="Deo"
+ *     words={words}
+ *     saveKey="death-clock"
+ *   ><Fragment slot="help">If you're struggling, call or text 988.</Fragment></DeathClockQuiz>
+ *
+ * Props:
+ *   table        { male: number[]; female: number[] } qx by exact age (required).
+ *   questions    [{ id, kind: 'date' | 'sex' | 'choice' | 'body', prompt, name?, lifestyle?, noGift?, options? }]:
+ *                'date' is the birthday; 'sex' options are male / female / skip; 'choice' options carry { id, label, hr };
+ *                'body' asks height and weight and picks the option whose `max` BMI it falls under (required).
+ *   calibration  { male: { k, s0 }, female: { k, s0 } } for the lifestyle answers. Default { k: 1, s0: 0 } (no scaling).
+ *   refTarget    the reference clock's date (ISO with offset) (required).
+ *   refName      whose clock that is. Default "Me".
+ *   words        the lines shown (see `w` below for every key and its default); {years}, {i}, {n}, {name} slots.
+ *   disclaimer   a one-line warning strip above the questions.
+ *   saveKey      local storage key for an opt-in "remember my clock" (the date only, never the answers). '' saves nothing.
+ *   slot "help"  small print under the result (a crisis line, say).
+ *
+ * Accessible: one fieldset per question, real radio buttons and inputs, a role="progressbar", the verdict in a live
+ * region, the clocks' own labels. The blinking clock is steady with reduced motion (LedClock).
+ * Theming: --dcq-accent (default #39c5bb), --dcq-warn (#e12885), --dcq-panel (#0e1636), --dcq-ink, --dcq-muted, plus
+ * LedClock's own (--led-clock-size is set smaller here).
+ */
+import LedClock from './LedClock.astro';
+
+type Option = { id: string; label: string; hr?: number; max?: number };
+type Question = { id: string; kind: 'date' | 'sex' | 'choice' | 'body' | string; prompt: string; name?: string; lifestyle?: boolean; noGift?: boolean; options?: Option[] };
+interface Props {
+  table: { male: number[]; female: number[] };
+  questions: Question[];
+  calibration?: { male: { k: number; s0: number }; female: { k: number; s0: number } };
+  refTarget: string;
+  refName?: string;
+  words?: Record<string, string>;
+  disclaimer?: string;
+  saveKey?: string;
+  class?: string;
+}
+const {
+  table,
+  questions,
+  calibration = { male: { k: 1, s0: 0 }, female: { k: 1, s0: 0 } },
+  refTarget,
+  refName = 'Me',
+  words = {},
+  disclaimer,
+  saveKey = '',
+  class: className,
+} = Astro.props;
+
+const w: Record<string, string> = {
+  intro: "Let's see how long you've got. Answer straight.",
+  counter: 'Question {i} of {n}',
+  back: '← Back',
+  next: 'Next →',
+  show: 'Show me',
+  you: 'You',
+  waiting: 'Answer every question to start your clock.',
+  until: 'Counting down to {date}.',
+  outlive: 'You outlive {name} by {years}.',
+  outlived: '{name} outlives you by {years}.',
+  even: 'Dead heat.',
+  statistic: 'This is a statistic, not a sentence. Every answer you change moves it.',
+  thieves: 'Biggest thieves',
+  gift: 'Biggest gift',
+  noThieves: 'Nothing is stealing years from you here. Keep it that way.',
+  years: '{n} years',
+  year: '1 year',
+  months: '{n} months',
+  month: '1 month',
+  minus: '−{years}',
+  plus: '+{years}',
+  change: 'Change my answers',
+  remember: 'Remember my clock on this device (just the date, never your answers)',
+  saved: 'Your saved clock.',
+  forget: 'Forget it',
+  badDate: 'That birthday doesn’t work. Try again.',
+  height: 'Height',
+  weight: 'Weight',
+  ft: 'ft',
+  in: 'in',
+  cm: 'cm',
+  lb: 'lb',
+  kg: 'kg',
+  imperial: 'ft / lb',
+  metric: 'cm / kg',
+  bmi: 'BMI {n}',
+  ...words,
+};
+const uid = `dcq-${Math.random().toString(36).slice(2, 8)}`;
+const today = new Date().toISOString().slice(0, 10);
+const config = JSON.stringify({ table, questions, calibration, refTarget, saveKey });
+---
+
+<div class:list={['dcq', className]} data-dcq data-config={config}>
+  <div class="dcq__strings" hidden data-llms-skip>
+    {
+      Object.entries(w).map(([k, v]) => (
+        <span data-k={k}>{v}</span>
+      ))
+    }
+  </div>
+
+  <section class="dcq__ask" aria-labelledby={`${uid}-counter`}>
+    {disclaimer && <p class="dcq__warn" role="note">{disclaimer}</p>}
+    <p class="dcq__intro">{w.intro}</p>
+    <div class="dcq__progress">
+      <p class="dcq__counter" id={`${uid}-counter`} data-counter>{w.counter.replace('{i}', '1').replace('{n}', String(questions.length))}</p>
+      <div class="dcq__bar" role="progressbar" aria-labelledby={`${uid}-counter`} aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow="0" data-bar>
+        <span class="dcq__fill" data-fill></span>
+      </div>
+    </div>
+
+    {
+      questions.map((q, i) => (
+        <fieldset class="dcq__step" data-step={q.id} data-kind={q.kind} hidden={i > 0}>
+          <legend class="dcq__q">{q.prompt}</legend>
+          {q.kind === 'date' && <input class="dcq__date" type="date" name={`${uid}-${q.id}`} max={today} min="1900-01-01" required aria-label={q.prompt} />}
+          {(q.kind === 'choice' || q.kind === 'sex') && (
+            <div class="dcq__options">
+              {q.options!.map((o) => (
+                <label class="dcq__opt">
+                  <input type="radio" name={`${uid}-${q.id}`} value={o.id} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          )}
+          {q.kind === 'body' && (
+            <div class="dcq__body">
+              <div class="dcq__units" role="radiogroup">
+                <label class="dcq__unit">
+                  <input type="radio" name={`${uid}-units`} value="imperial" checked />
+                  <span>{w.imperial}</span>
+                </label>
+                <label class="dcq__unit">
+                  <input type="radio" name={`${uid}-units`} value="metric" />
+                  <span>{w.metric}</span>
+                </label>
+              </div>
+              <div class="dcq__fields" data-units="imperial">
+                <label>
+                  <span>{w.height}</span>
+                  <span class="dcq__pair">
+                    <input type="number" inputmode="numeric" min="3" max="8" data-f="ft" aria-label={`${w.height} (${w.ft})`} />
+                    <span>{w.ft}</span>
+                    <input type="number" inputmode="numeric" min="0" max="11" data-f="in" aria-label={`${w.height} (${w.in})`} />
+                    <span>{w.in}</span>
+                  </span>
+                </label>
+                <label>
+                  <span>{w.weight}</span>
+                  <span class="dcq__pair">
+                    <input type="number" inputmode="decimal" min="50" max="900" data-f="lb" aria-label={`${w.weight} (${w.lb})`} />
+                    <span>{w.lb}</span>
+                  </span>
+                </label>
+              </div>
+              <div class="dcq__fields" data-units="metric" hidden>
+                <label>
+                  <span>{w.height}</span>
+                  <span class="dcq__pair">
+                    <input type="number" inputmode="numeric" min="90" max="250" data-f="cm" aria-label={`${w.height} (${w.cm})`} />
+                    <span>{w.cm}</span>
+                  </span>
+                </label>
+                <label>
+                  <span>{w.weight}</span>
+                  <span class="dcq__pair">
+                    <input type="number" inputmode="decimal" min="20" max="400" data-f="kg" aria-label={`${w.weight} (${w.kg})`} />
+                    <span>{w.kg}</span>
+                  </span>
+                </label>
+              </div>
+              <p class="dcq__bmi" aria-live="polite" data-bmi></p>
+            </div>
+          )}
+          <p class="dcq__error" role="alert" hidden data-error></p>
+        </fieldset>
+      ))
+    }
+
+    <div class="dcq__nav">
+      <button type="button" class="dcq__btn dcq__btn--ghost" data-back disabled>{w.back}</button>
+      <button type="button" class="dcq__btn" data-next disabled>{w.next}</button>
+    </div>
+  </section>
+
+  <section class="dcq__clocks" aria-label={`${refName} / ${w.you}`}>
+    <p class="dcq__who">{refName}</p>
+    <LedClock target={refTarget} label={`${refName}: time left`} class="dcq__clock" />
+    <p class="dcq__who">{w.you}</p>
+    <LedClock label={`${w.you}: time left`} caption={w.waiting} class="dcq__clock dcq__clock--you" />
+    <div class="dcq__result" hidden data-result>
+      <p class="dcq__verdict" role="status" aria-live="polite" data-verdict></p>
+      <div class="dcq__lists">
+        <div>
+          <p class="dcq__h">{w.thieves}</p>
+          <ul class="dcq__list dcq__list--minus" data-thieves></ul>
+        </div>
+        <div data-gift-box>
+          <p class="dcq__h">{w.gift}</p>
+          <ul class="dcq__list dcq__list--plus" data-gift></ul>
+        </div>
+      </div>
+      <p class="dcq__stat">{w.statistic}</p>
+      <div class="dcq__actions">
+        <button type="button" class="dcq__btn dcq__btn--ghost" data-change>{w.change}</button>
+        {
+          saveKey && (
+            <label class="dcq__remember">
+              <input type="checkbox" data-remember />
+              <span>{w.remember}</span>
+            </label>
+          )
+        }
+      </div>
+      <div class="dcq__help"><slot name="help" /></div>
+    </div>
+    <p class="dcq__saved" hidden data-saved>
+      <span>{w.saved}</span>
+      <button type="button" class="dcq__link" data-forget>{w.forget}</button>
+    </p>
+  </section>
+</div>
+
+<style>
+  .dcq {
+    --_accent: var(--dcq-accent, #39c5bb);
+    --_warn: var(--dcq-warn, #e12885);
+    --_panel: var(--dcq-panel, #0e1636);
+    --_ink: var(--dcq-ink, #e8edf5);
+    --_muted: var(--dcq-muted, #9aa8bb);
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 1rem;
+    color: var(--_ink);
+  }
+  @container (max-width: 560px) {
+    .dcq__ask,
+    .dcq__clocks {
+      grid-column: 1 / -1;
+    }
+  }
+  .dcq__ask,
+  .dcq__clocks {
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: var(--_panel);
+    border: 1px solid rgb(190 200 209 / 0.14);
+  }
+  .dcq__warn {
+    margin: 0 0 0.6rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    background: #f2b705;
+    color: #1d2614;
+    font: 700 12px/1.35 ui-monospace, 'Courier New', monospace;
+    text-align: center;
+  }
+  .dcq__intro {
+    margin: 0 0 0.6rem;
+    font-weight: 800;
+  }
+  .dcq__progress {
+    margin-bottom: 0.7rem;
+  }
+  .dcq__counter {
+    margin: 0 0 0.3rem;
+    color: var(--_muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .dcq__bar {
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    overflow: hidden;
+  }
+  .dcq__fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--_accent), var(--_warn));
+    transition: width 0.3s ease;
+  }
+  .dcq__step {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .dcq__step[hidden] {
+    display: none;
+  }
+  .dcq__q {
+    padding: 0;
+    margin-bottom: 0.7rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .dcq__options {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .dcq__opt,
+  .dcq__unit {
+    position: relative;
+    display: block;
+  }
+  .dcq__opt input,
+  .dcq__unit input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .dcq__opt span,
+  .dcq__unit span {
+    display: block;
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid rgb(190 200 209 / 0.25);
+    background: rgb(255 255 255 / 0.03);
+    line-height: 1.3;
+  }
+  .dcq__opt input:checked + span,
+  .dcq__unit input:checked + span {
+    border-color: var(--_accent);
+    background: color-mix(in srgb, var(--_accent) 18%, transparent);
+    font-weight: 700;
+  }
+  .dcq__opt input:focus-visible + span,
+  .dcq__unit input:focus-visible + span {
+    outline: 2px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .dcq__date,
+  .dcq__pair input {
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid rgb(190 200 209 / 0.35);
+    background: rgb(0 0 0 / 0.3);
+    color: inherit;
+    font: inherit;
+    color-scheme: dark;
+  }
+  .dcq__body {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .dcq__units {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .dcq__unit span {
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  .dcq__fields {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .dcq__fields[hidden] {
+    display: none;
+  }
+  .dcq__fields label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--_muted);
+  }
+  .dcq__pair {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--_ink);
+  }
+  .dcq__pair input {
+    width: 5.2rem;
+  }
+  .dcq__bmi {
+    margin: 0;
+    min-height: 1.2em;
+    color: var(--_accent);
+    font-weight: 700;
+  }
+  .dcq__error {
+    margin: 0.5rem 0 0;
+    color: var(--_warn);
+    font-weight: 700;
+  }
+  .dcq__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .dcq__btn {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 0;
+    background: var(--_accent);
+    color: #071017;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .dcq__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .dcq__btn--ghost {
+    background: transparent;
+    color: var(--_ink);
+    border: 1px solid rgb(190 200 209 / 0.35);
+  }
+  .dcq__btn:focus-visible {
+    outline: 2px solid var(--_ink);
+    outline-offset: 2px;
+  }
+
+  /* The clocks size to their own column (a container query), so both fit on one row sideways on a phone. */
+  .dcq__clocks {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+  .dcq__clocks :global(.dcq__clock) {
+    --led-clock-size: clamp(0.8rem, 5.6cqi, 2rem);
+  }
+  .dcq__clocks :global(.dcq__clock .led-clock__face) {
+    flex-wrap: nowrap;
+    gap: 0.2rem 0.3rem;
+  }
+  .dcq__clocks :global(.dcq__clock .led-clock__label) {
+    font-size: clamp(0.5rem, 1.9cqi, 0.7rem);
+  }
+  .dcq__who {
+    margin: 0 0 0.3rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--_muted);
+  }
+  .dcq__clocks :global(.dcq__clock) {
+    margin: 0 0 0.8rem;
+  }
+  .dcq__clocks :global(.dcq__clock .led-clock__face) {
+    padding: 0.8rem 0.6rem 0.6rem;
+  }
+  .dcq__verdict {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--_ink);
+  }
+  .dcq__lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .dcq__h {
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--_muted);
+  }
+  .dcq__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+  .dcq__list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .dcq__list--minus b {
+    color: var(--_warn);
+  }
+  .dcq__list--plus b {
+    color: var(--_accent);
+  }
+  .dcq__stat {
+    margin: 0.8rem 0 0.6rem;
+    color: var(--_muted);
+    font-style: italic;
+  }
+  .dcq__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+  .dcq__remember {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--_muted);
+  }
+  .dcq__help {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--_muted);
+  }
+  .dcq__help :global(a) {
+    color: var(--_accent);
+  }
+  .dcq__saved {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--_muted);
+  }
+  .dcq__link {
+    margin-inline-start: 0.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--_accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dcq__fill {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Option = { id: string; label: string; hr?: number; max?: number };
+  type Question = { id: string; kind: string; prompt: string; name?: string; lifestyle?: boolean; noGift?: boolean; options?: Option[] };
+  type Config = {
+    table: { male: number[]; female: number[] };
+    questions: Question[];
+    calibration: { male: { k: number; s0: number }; female: { k: number; s0: number } };
+    refTarget: string;
+    saveKey: string;
+  };
+  const YEAR = 365.2425 * 86_400_000;
+
+  document.querySelectorAll<HTMLElement>('[data-dcq]').forEach((root) => {
+    const cfg: Config = JSON.parse(root.dataset.config!);
+    const msg = (key: string, vars: Record<string, string | number> = {}) =>
+      Object.entries(vars).reduce(
+        (s, [k, v]) => s.replaceAll(`{${k}}`, String(v)),
+        root.querySelector(`.dcq__strings [data-k="${key}"]`)?.textContent ?? key,
+      );
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const steps = Array.from(root.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
+    const back = $<HTMLButtonElement>('[data-back]');
+    const next = $<HTMLButtonElement>('[data-next]');
+    const fill = $('[data-fill]');
+    const bar = $('[data-bar]');
+    const counter = $('[data-counter]');
+    // The visitor's LedClock (its root carries our class). It starts from a led-clock:set event.
+    const clockEl = $('.dcq__clock--you');
+    const result = $('[data-result]');
+    const savedNote = $('[data-saved]');
+    const answers: Record<string, string> = {};
+    let bmi = 0;
+    let at = 0;
+
+    // ---- the maths ----
+    const lifeExpectancy = (qx: number[], age: number, hr: number) => {
+      let alive = 1;
+      let years = 0;
+      for (let a = Math.max(0, Math.floor(age)); a < qx.length; a++) {
+        const q = Math.min(1, qx[a] * hr);
+        years += alive * (1 - q / 2);
+        alive *= 1 - q;
+      }
+      return years;
+    };
+    const hrOf = (q: Question, id: string) => q.options?.find((o) => o.id === id)?.hr ?? 1;
+    const hrFor = (sex: 'male' | 'female', a: Record<string, string>) => {
+      let s = 0;
+      let other = 1;
+      for (const q of cfg.questions) {
+        if (!q.options || q.kind === 'sex' || !(q.id in a)) continue;
+        const hr = hrOf(q, a[q.id]);
+        if (q.lifestyle) s += Math.log(hr);
+        else other *= hr;
+      }
+      const { k, s0 } = cfg.calibration[sex];
+      return Math.exp(k * (s - s0)) * other;
+    };
+    // Remaining years at a fractional age: interpolate between whole ages. Sex "skip" averages both tables.
+    const remaining = (age: number, a: Record<string, string>) => {
+      const sexes: ('male' | 'female')[] = a.sex === 'male' || a.sex === 'female' ? [a.sex] : ['male', 'female'];
+      const one = (sex: 'male' | 'female') => {
+        const hr = hrFor(sex, a);
+        const lo = lifeExpectancy(cfg.table[sex], age, hr);
+        const hi = lifeExpectancy(cfg.table[sex], age + 1, hr);
+        return lo + (hi - lo) * (age - Math.floor(age));
+      };
+      return sexes.reduce((t, s) => t + one(s), 0) / sexes.length;
+    };
+    const ageNow = () => (Date.now() - new Date(`${answers.born}T12:00:00`).getTime()) / YEAR;
+
+    const span = (years: number) => {
+      const y = Math.abs(years);
+      if (y >= 1) {
+        const n = Math.round(y * 10) / 10;
+        return n === 1 ? msg('year') : msg('years', { n });
+      }
+      const m = Math.max(1, Math.round(y * 12));
+      return m === 1 ? msg('month') : msg('months', { n: m });
+    };
+
+    // ---- the questions ----
+    const answered = (i: number) => {
+      const q = cfg.questions[i];
+      if (q.kind === 'body') return bmi > 0;
+      return q.id in answers;
+    };
+    const show = (i: number) => {
+      at = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach((s, j) => (s.hidden = j !== at));
+      back.disabled = at === 0;
+      next.textContent = msg(at === steps.length - 1 ? 'show' : 'next');
+      next.disabled = !answered(at);
+      counter.textContent = msg('counter', { i: at + 1, n: steps.length });
+      const done = cfg.questions.filter((_, j) => answered(j)).length;
+      fill.style.width = `${(done / steps.length) * 100}%`;
+      bar.setAttribute('aria-valuenow', String(done));
+    };
+    const refresh = () => show(at);
+
+    steps.forEach((step, i) => {
+      const q = cfg.questions[i];
+      const error = step.querySelector<HTMLElement>('[data-error]')!;
+      if (q.kind === 'date') {
+        const input = step.querySelector<HTMLInputElement>('input[type="date"]')!;
+        input.addEventListener('change', () => {
+          const t = new Date(`${input.value}T12:00:00`).getTime();
+          const age = (Date.now() - t) / YEAR;
+          const ok = input.value && Number.isFinite(t) && age >= 0 && age < 119;
+          error.hidden = !!ok;
+          error.textContent = ok ? '' : msg('badDate');
+          if (ok) answers[q.id] = input.value;
+          else delete answers[q.id];
+          refresh();
+        });
+      }
+      step.querySelectorAll<HTMLInputElement>('.dcq__opt input').forEach((input) =>
+        input.addEventListener('change', () => {
+          answers[q.id] = input.value;
+          refresh();
+          // A choice moves on by itself, unless it's the last question.
+          if (i < steps.length - 1) window.setTimeout(() => show(i + 1), 220);
+        }),
+      );
+      if (q.kind === 'body') {
+        const boxes = step.querySelectorAll<HTMLElement>('[data-units]');
+        const out = step.querySelector<HTMLElement>('[data-bmi]')!;
+        const val = (f: string) => Number(step.querySelector<HTMLInputElement>(`[data-f="${f}"]`)?.value || 0);
+        const units = () => step.querySelector<HTMLInputElement>('.dcq__unit input:checked')?.value ?? 'imperial';
+        const calc = () => {
+          const metric = units() === 'metric';
+          const m = metric ? val('cm') / 100 : (val('ft') * 12 + val('in')) * 0.0254;
+          const kg = metric ? val('kg') : val('lb') * 0.45359237;
+          bmi = m > 0.9 && m < 2.6 && kg > 20 && kg < 400 ? kg / (m * m) : 0;
+          out.textContent = bmi ? msg('bmi', { n: bmi.toFixed(1) }) : '';
+          if (bmi) answers[q.id] = (q.options!.find((o) => bmi < (o.max ?? Infinity)) ?? q.options![q.options!.length - 1]).id;
+          else delete answers[q.id];
+          refresh();
+        };
+        step.querySelectorAll<HTMLInputElement>('.dcq__unit input').forEach((r) =>
+          r.addEventListener('change', () => {
+            boxes.forEach((b) => (b.hidden = b.dataset.units !== units()));
+            calc();
+          }),
+        );
+        step.querySelectorAll<HTMLInputElement>('[data-f]').forEach((f) => f.addEventListener('input', calc));
+      }
+    });
+
+    back.addEventListener('click', () => show(at - 1));
+    next.addEventListener('click', () => {
+      if (!answered(at)) return;
+      if (at < steps.length - 1) show(at + 1);
+      else reveal();
+    });
+
+    // ---- the result ----
+    const read = () => {
+      if (!cfg.saveKey) return null;
+      try {
+        return JSON.parse(localStorage.getItem(cfg.saveKey) ?? 'null') as { target?: string } | null;
+      } catch {
+        return null;
+      }
+    };
+    const write = (v: object | null) => {
+      if (!cfg.saveKey) return;
+      try {
+        if (v) localStorage.setItem(cfg.saveKey, JSON.stringify(v));
+        else localStorage.removeItem(cfg.saveKey);
+      } catch {
+        /* private mode: nothing saved */
+      }
+    };
+    // Start (or stop) the visitor's clock, and swap its caption between "answer everything" and the date.
+    const caption = clockEl.querySelector<HTMLElement>('.led-clock__caption');
+    const lang = document.documentElement.lang || undefined;
+    const setClock = (iso: string) => {
+      clockEl.dispatchEvent(new CustomEvent('led-clock:set', { detail: { target: iso } }));
+      const date = new Date(iso).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+      if (caption) caption.textContent = msg('until', { date });
+    };
+    const clearClock = () => {
+      clockEl.dispatchEvent(new CustomEvent('led-clock:clear'));
+      if (caption) caption.textContent = msg('waiting');
+    };
+    const verdictFor = (target: number) => {
+      const name = root.querySelector('.dcq__who')?.textContent?.trim() ?? '';
+      const diff = (target - new Date(cfg.refTarget).getTime()) / YEAR;
+      if (Math.abs(diff) < 1 / 12) return msg('even');
+      return msg(diff > 0 ? 'outlive' : 'outlived', { name, years: span(diff) });
+    };
+    let lastTarget = '';
+
+    const reveal = () => {
+      const age = ageNow();
+      const years = remaining(age, answers);
+      const target = Date.now() + years * YEAR;
+      lastTarget = new Date(target).toISOString();
+      setClock(lastTarget);
+      $('[data-verdict]').textContent = verdictFor(target);
+
+      // What each answer costs against that question's best answer, and buys against its worst.
+      const thieves: [string, number][] = [];
+      const gifts: [string, number][] = [];
+      for (const q of cfg.questions) {
+        if (!q.options || q.kind === 'sex' || !(q.id in answers)) continue;
+        const hrs = q.options.map((o) => o.hr ?? 1);
+        const best = q.options[hrs.indexOf(Math.min(...hrs))].id;
+        const worst = q.options[hrs.indexOf(Math.max(...hrs))].id;
+        const cost = remaining(age, { ...answers, [q.id]: best }) - years;
+        const buys = years - remaining(age, { ...answers, [q.id]: worst });
+        if (cost > 0.05) thieves.push([q.name ?? q.id, cost]);
+        if (!q.noGift && buys > 0.05) gifts.push([q.name ?? q.id, buys]);
+      }
+      thieves.sort((a, b) => b[1] - a[1]);
+      gifts.sort((a, b) => b[1] - a[1]);
+      const li = ([name, y]: [string, number], sign: 'minus' | 'plus') => {
+        const el = document.createElement('li');
+        const label = document.createElement('span');
+        label.textContent = name;
+        const value = document.createElement('b');
+        value.textContent = msg(sign, { years: span(y) });
+        el.append(label, value);
+        return el;
+      };
+      const tList = $('[data-thieves]');
+      tList.replaceChildren(...thieves.slice(0, 2).map((t) => li(t, 'minus')));
+      if (!thieves.length) {
+        const el = document.createElement('li');
+        el.textContent = msg('noThieves');
+        tList.append(el);
+      }
+      $('[data-gift]').replaceChildren(...gifts.slice(0, 1).map((g) => li(g, 'plus')));
+      $('[data-gift-box]').hidden = !gifts.length;
+      result.hidden = false;
+      savedNote.hidden = true;
+      const remember = root.querySelector<HTMLInputElement>('[data-remember]');
+      if (remember) {
+        remember.checked = !!read();
+        if (remember.checked) write({ target: lastTarget });
+      }
+    };
+
+    root.querySelector<HTMLInputElement>('[data-remember]')?.addEventListener('change', (e) => {
+      write((e.target as HTMLInputElement).checked && lastTarget ? { target: lastTarget } : null);
+    });
+    $('[data-change]').addEventListener('click', () => {
+      result.hidden = true;
+      clearClock();
+      show(0);
+      steps[0].querySelector<HTMLElement>('input')?.focus();
+    });
+    $('[data-forget]').addEventListener('click', () => {
+      write(null);
+      savedNote.hidden = true;
+      clearClock();
+    });
+
+    // A clock remembered from an earlier visit starts right away (the answers were never kept).
+    const saved = read();
+    if (saved?.target && Number.isFinite(new Date(saved.target).getTime())) {
+      lastTarget = saved.target;
+      // After every script on the page has run, so LedClock is listening.
+      window.setTimeout(() => setClock(saved.target!), 0);
+      savedNote.hidden = false;
+    }
+    show(0);
+  });
+</script>

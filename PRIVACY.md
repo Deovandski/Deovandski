@@ -13,12 +13,14 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the pixel pets (`pixel-pet:<name>`);
 - Cook the perfect egg's best rating per egg and its sound setting (`perfect-egg`);
 - Whack-a-Miku's best score (`whack-a-miku`);
+- Guess the macros' best round and how many rounds you've played (`macro-guess`);
 - Where in the World Was Deo?'s best score (`where-was-deo`);
 - Ice fishing's count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (`ice-fishing`);
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);
 - Dino Ambush's rounds won and lost (`dino-ambush`);
 - Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`);
 - the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`; the same save wherever the kit opens: Camping/Hiking's ▶ Play, the Playground, the survival guide and its power-save page);
+- the death clock's date, only if you tick "Remember my clock on this device" on the Death tab's ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (`death-clock`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of
