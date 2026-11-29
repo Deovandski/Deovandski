@@ -23,7 +23,7 @@ To the people who were behind me at the show: I am sorry. Back then I didn't kno
 My parents gave me the chance to see this show, on the condition that I figure it all out myself: the visa, planning the travel, even finding my way around once I got there. My Japanese as of 2026 is rusty as fuck; back in 2014, all I could say was ありがとう (arigatou), おはよう (ohayou) and さようなら (sayounara), and I had no cell service either... Holy shit, my ADHD side completely took over with excitement, and those three days still feel dreamy in my head. Doing this trip by myself was a fulfilling challenge, and I actually got to see Miku in Japan itself... Damn!
 To the Japanese guy whose feet I stepped on... twice... sorry. If you ever see this, free churrasco on me too! I was flying high on sheer kid-like excitement.
 
-## Miku Expo VR (2021)
+## Miku Expo Online (2021)
 
 It's truly interesting how, in the span of a few years, I went from doing something so brave to not even leaving Fargo, my hometown since 2013, to travel internationally for several years... Now I know why: survival mode, mixed with starting to pay the cost of masking. So much had changed, yet my love for Hatsune Miku concerts, traveling and crowds was still there, hiding under the stress.
 
