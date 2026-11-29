@@ -2,7 +2,7 @@
 // never has to work them out. It runs last in `npm run build` (npm's postbuild, after scripts/i18n.mjs build).
 //   code       which commit and pull request this build came from, when, and with which tools
 //   site       pages, languages, tabs, reusable components, files and size of what gets deployed
-//   data       when the Steam, Xbox and Google Takeout numbers were last refreshed
+//   data       when the Steam, Xbox, Google Takeout, GitHub and MyAnimeList numbers were last refreshed
 //   i18n       how much of each language is translated (the same counting as `node scripts/i18n.mjs status`)
 // Commit, branch, pull request and repository are left out when the repo is private (GitHub Actions says so in its
 // event file); a local build reads them from git.
@@ -96,6 +96,7 @@ const data = {
   xbox: readJson('content/gaming/xbox-games.json')?.exported ?? null,
   takeout: readJson('content/biomarkers/daily.json')?.exported ?? readJson('content/cycling/rides.json')?.exported ?? null,
   github: readJson('content/pm/github-stats.json')?.fetched?.slice(0, 10) ?? null,
+  mal: readJson('content/anime/mal.json')?.exported ?? null,
 };
 
 fs.writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify({ code, site, data, i18n }, null, 1) + '\n');
