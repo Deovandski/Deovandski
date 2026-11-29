@@ -188,6 +188,11 @@ const spoken = `${label ? `${label}: ` : ''}${isNumber ? Number(value).toLocaleS
         run(e.target as HTMLElement);
       }
     }, { threshold: 0.6 });
-    document.querySelectorAll<HTMLElement>('[data-split-flap]').forEach((b) => seen.observe(b));
+    // Safe to run again (a page that adds boards later runs it again): a board already watched is skipped.
+    document.querySelectorAll<HTMLElement>('[data-split-flap]').forEach((b) => {
+      if (b.dataset.flapReady) return;
+      b.dataset.flapReady = '1';
+      seen.observe(b);
+    });
   }
 </script>

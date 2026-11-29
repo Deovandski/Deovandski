@@ -13,7 +13,7 @@ export async function travelQuiz() {
       places.map((p) =>
         Promise.all(
           p.photos.map(async (ph) => ({
-            src: (await getImage({ src: ph.src, width: Math.min(1800, ph.src.width), format: 'webp', quality: 80 })).src,
+            src: (await getImage({ src: ph.src, width: Math.min(1800, ph.src.width), format: 'webp', quality: 72 })).src,
             answer: p.key,
           })),
         ),

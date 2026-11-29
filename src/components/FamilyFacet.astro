@@ -19,7 +19,7 @@ const headerModules = import.meta.glob<ImageMetadata>('/content/family/header/*.
 const header = (name: string) => Object.entries(headerModules).find(([p]) => p.includes(`/${name}.`))?.[1];
 
 // A large copy of each picture for the photo viewer (every picture on the site opens bigger).
-const fullOf = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(1800, src.width), format: 'webp', quality: 80 })).src;
+const fullOf = async (src: ImageMetadata) => (await getImage({ src, width: Math.min(1800, src.width), format: 'webp', quality: 72 })).src;
 
 // Pictures placed between paragraphs: ![alt](name) → content/family/inline/name.*
 const inlineModules = import.meta.glob<ImageMetadata>('/content/family/inline/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {

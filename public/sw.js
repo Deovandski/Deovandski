@@ -10,13 +10,16 @@
 // What it never saves: photos from the galleries or anything from other websites, so it can't fill
 // the phone's storage.
 //
+// Home page tabs (#406): the home page fetches each tab from its own page (/gamer/) when it opens. Those fetches are
+// pages too (network first, saved), so a tab opened once still opens offline; one never opened shows its link.
+//
 // Pages: every page (the QR Code and Playground ones too) comes from the network first, so a new deploy
 // shows on the first visit; if there's no answer within 4 seconds (or no signal), the saved copy is used.
 // (The QR Code and Playground pages used to open from the saved copy first, which showed the old version
 // after a deploy: #220.)
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v7'; // v7: the Field kit's power-save page (#382)
+const VERSION = 'v8'; // v8: tabs fetched from their own pages are pages too (#406)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
@@ -123,7 +126,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== SCOPE.origin || !url.href.startsWith(SCOPE.href)) return; // other websites: hands off
 
-  if (request.mode === 'navigate') {
+  // A page: opened (navigate) or fetched by the home page for a tab. Every page's address ends in "/".
+  if (request.mode === 'navigate' || url.pathname.endsWith('/')) {
     const key = pageKey(url);
     event.respondWith(networkFirst(request, key));
     return;

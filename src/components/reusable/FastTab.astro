@@ -147,6 +147,11 @@ const { title, summary = '', open = false, id, keepSummary = false, class: class
       el.scrollIntoView({ block: 'start' });
     }
   }
-  openFromHash();
-  window.addEventListener('hashchange', openFromHash);
+  // Once per page, even if the script runs again (a page that adds FastTabs later runs it again).
+  const w = window as unknown as { fastTabHash?: boolean };
+  if (!w.fastTabHash) {
+    w.fastTabHash = true;
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
 </script>

@@ -127,7 +127,7 @@ Philosophy, Play) and the tabs inside each branch.
 - **Sub-tabs are A to Z too,** under their tab, by the same rule.
 - **It goes by the English label,** ignoring case, accents, emoji and punctuation ("D&D" sorts as "dd"). A label in
   another script sorts by its `sortAs` (`初音ミク` sorts as "Hatsune Miku").
-- **The code sorts the tree** (`byAlpha` in `src/pages/index.astro`), so a new tab or branch only needs its entry in
+- **The code sorts the tree** (`byAlpha` in `src/lib/facets.ts`), so a new tab or branch only needs its entry in
   `facets` and `branches`. Still write the entries there in A to Z order, so the lists read the same as the site.
 - **Renaming a tab can move it.** That's expected; don't reorder by hand or pin a tab to a spot.
 - Translated pages keep the English order.
@@ -148,7 +148,7 @@ loose buttons in the tab (#260).
   breadcrumb, each centred in half the header's width.
 - Build the box from `items`: groups of buttons (`style: 'primary'`, filled, for the main links; `'secondary'`,
   outlined, for the rest) and separators between them (`{ separator: 'Heading' }`, or `{ separator: true }` for a
-  plain line). The link list itself lives once, at the top of `src/pages/index.astro` (like `devLinks`), or in the
+  plain line). The link list itself lives once, at the top of `src/components/HomeFacets.astro` (like `devLinks`), or in the
   tab's own data.
 - A box can also hold its own layout in `LinksMenu`'s slot instead of button groups: Death and Mentor put their
   "Shoulders I stand on" reading list there, as a `SourceList` (#268); Aviation and Tattoo put one after their buttons.
@@ -163,7 +163,7 @@ A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, n
 Card Games on Board/Card Games, Games | Software on Developer, Life hacks | Project Management on Management, Seen live | Wishlist on Concert and Theater & Opera, Movies | TV shows
 on Potato.
 
-- **Data:** list them in the tab's entry in `facets` (`src/pages/index.astro`) as `subs: [{ id, icon, label, hash }]`, 2 to
+- **Data:** list them in the tab's entry in `facets` (`src/lib/facets.ts`) as `subs: [{ id, icon, label, hash }]`, 2 to
   6 of them. `hash` is the link that opens one (`#potato-movies`). Exactly one uses the tab's own link (`#potato`): it opens
   when the tab does, unless the visitor already picked another one on this visit. The build stops if these rules break.
 - **Panels:** inside the tab's panel, one `<div id="<tab>-<sub>" role="region" aria-labelledby="sub-<tab>-<sub>" data-sub-panel>`
@@ -173,6 +173,30 @@ on Potato.
 - **Phones fold the tree** to the open path (its branch, the tab and its sub-tabs) whenever a tab is open; pressing the
   branch shows the rest again, and pressing it once more folds everything up.
 - `PillSwitch` (#272) is still the switch *inside* a component, like the Biomarker Lab's views in `MetricLab`.
+
+## Tabs load when they open
+
+Every tab is its own page, `/gamer/`, `/cooking/`… (`src/pages/[facet].astro`, #406): the facet tree with that one tab open
+and its panel built in, indexed, shareable and working without JavaScript. The home page carries every panel empty, holding
+only a link to its page (`PanelLink`), and fetches the panel from there the first time the tab opens (`loadPanel()` in
+`src/components/HomeFacets.astro`). That took the home page from 278 KB of HTML and 147 KB of scripts (gzipped, as
+`npm run perf` counts them) to 17 KB and 14 KB.
+
+- **One source:** the tree and every panel live in `src/components/HomeFacets.astro`; `index.astro` adds the hero photo
+  and renders it with every panel empty, a tab's page renders it with `only` set to that tab. Facets and branches are in
+  `src/lib/facets.ts`.
+- **Links:** `/#gamer`, `/#dev-games`, `/#aviation-play` and a link to something inside a tab (`#biomarkers-exercise`,
+  `#gamer-roguelites`) still work on the home page: the tab loads first, then the option is picked or the heading
+  scrolled to. On a tab's page, opening another tab moves the address to the home page's (`/#cooking`).
+- **Scripts come with the panel** (Astro writes each component's `<script>` where the component is used) and run once it's
+  in place; the tree's events (`tabchange`, `facetopen`, `gimmick:open`, `switch:select`) wait until then. A component
+  used by more than one tab must be safe to start again: an **inline** script runs again for every tab that brings it,
+  so it skips elements it already set up (a `data-…-ready` mark); a script **from a file** runs only once per page, so
+  it also sets up what arrives later on `panel:loaded` (an event the panel sends, bubbling, once its scripts have run),
+  as `GimmickPlay` does. Never let a component's script depend on another tab being on the page.
+- **Offline:** a tab opened once is saved like any page (`public/sw.js`), so it opens again with no signal; one never
+  opened shows its link.
+- **Budgets:** the tab pages share the `tab` budget in `perf-budget.json`.
 
 ## Saved in the browser
 
@@ -316,7 +340,8 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
 
 ## Performance
 
-The home page holds every tab, so whatever one tab or game does at load, every visitor pays for, in all 15 languages.
+The home page fetches each tab when it opens (see "Tabs load when they open"), but a tab's scripts still run for everyone
+who opens it, and its page is built in all 15 languages.
 `npm run perf` (`scripts/perf-budget.mjs`) measures each built page against `perf-budget.json`; the deploy writes its table
 into the run's summary and warns when a page is over. Run it after `npm run build` and before opening a PR. These rules are
 also what `/code-review` and Code Review check (they read this file; `REVIEW.md` has the review-only rules), and
@@ -355,7 +380,9 @@ npm run build        # builds dist/, llms.txt, the translated pages (dist/<lang>
 The build ends with `scripts/prune-originals.mjs`, which deletes the original photos Astro copies into
 `dist/_astro/` that no page uses. GitHub Pages refuses sites over 1 GB, and those originals were most of it.
 So never link or show an imported picture's original (`photo.src`). Use `<Image>` for the page and a
-`getImage()` webp copy (up to 1800px) for a link or the photo viewer's `data-full`. That copy is what ships.
+`getImage()` webp copy (up to 1800px, quality 72) for a link or the photo viewer's `data-full`. That copy is what ships.
+Those copies are most of the deploy (#406: quality 80 to 72 took them from about 231 MB to about 180 MB), so keep new ones
+at the same settings: `width: Math.min(1800, src.width), format: 'webp', quality: 72`.
 
 The deploy restores Astro's image cache (`node_modules/.astro`) from the last run, so only new or changed photos are
 encoded; a cold build (a fresh clone, or a cleared cache) takes about 5 minutes on two cores, a warm one under a minute.

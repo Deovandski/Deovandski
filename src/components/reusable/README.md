@@ -416,8 +416,8 @@ import PhotoGrid from './reusable/PhotoGrid.astro';
 | `class` | none | Extra class, e.g. to theme it. |
 
 Each photo is a `<button>` with `data-gallery`, `data-index`, `data-full` (a large webp), `data-alt`
-and `data-caption`: the page brings its own lightbox (this site's is the `.viewer` dialog in
-`src/pages/index.astro`). Theme it from outside with `--photo-grid-card-border`,
+and `data-caption`: the page brings its own lightbox (this site's is `PhotoViewer`, in
+`src/layouts/Base.astro`). Theme it from outside with `--photo-grid-card-border`,
 `--photo-grid-card-bg`, `--photo-grid-tile-bg`, `--photo-grid-caption`, `--photo-grid-empty` and
 `--photo-grid-min`. Extracted from this site's old `Gallery.astro`; it doesn't read dates itself,
 so pass them in (this site uses `src/lib/photoDate.ts`: EXIF, then the filename).

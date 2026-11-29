@@ -138,7 +138,10 @@ const lit = (s: number) => (mode === 'fill' ? s < v : s === Math.min(v, segments
   const watch = new MutationObserver((records) => {
     for (const r of records) relight(r.target as HTMLElement);
   });
+  // Safe to run again (a page that adds meters later runs it again): a meter already watched is skipped.
   document.querySelectorAll<HTMLElement>('.segment-meter').forEach((m) => {
+    if (m.dataset.meterReady) return;
+    m.dataset.meterReady = '1';
     if (m.dataset.mode === 'marker') relight(m);
     watch.observe(m, { attributes: true, attributeFilter: ['data-value'] });
   });

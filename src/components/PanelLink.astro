@@ -1,0 +1,19 @@
+---
+// What an empty panel holds on the home page until its tab is fetched from its own page (#406): a plain link to that
+// page. It's what visitors without JavaScript (and search engines) follow, and what's left to press if the fetch
+// fails. The tree script (HomeFacets.astro) reads its href, so translated pages fetch the tab in their own language.
+import { facetById } from '../lib/facets';
+import { url } from '../lib/url';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const f = facetById.get(id)!;
+---
+
+<p class="panel-link"><a href={url(`/${id}/`)} data-panel-link>Open the {f.label} tab</a></p>
+
+<style>
+  .panel-link { margin: 0; color: var(--muted); }
+</style>
