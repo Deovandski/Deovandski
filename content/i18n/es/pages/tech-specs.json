@@ -1,0 +1,1226 @@
+{
+ "00a621bd71f8": {
+  "en": "SPEC 10",
+  "t": "SPEC 10"
+ },
+ "00e062a203a6": {
+  "en": "(my PC; reference only now, I'm Steam-only)",
+  "t": "(mi PC; ahora solo como referencia, solo uso Steam)"
+ },
+ "010c5f529c7b": {
+  "en": "the OpenXBL key, achievements (downloaded, never kept)",
+  "t": "la clave de OpenXBL, los logros (se descargan, nunca se guardan)"
+ },
+ "016e2cb0693f": {
+  "en": "facts about this build, for /debug/",
+  "t": "datos de esta compilación, para /debug/"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "idiomas"
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "Una pull request"
+ },
+ "0586ef633985": {
+  "en": "Tap it to see it bigger",
+  "t": "Tócala para verla más grande"
+ },
+ "06d430cf22dd": {
+  "en": "What your browser downloads, and when",
+  "t": "Lo que descarga tu navegador, y cuándo"
+ },
+ "07654dd150a9": {
+  "en": "each game's name and minutes played",
+  "t": "el nombre de cada juego y los minutos jugados"
+ },
+ "089c6172fefa": {
+  "en": "keeps only what a tab shows",
+  "t": "se queda solo con lo que muestra una pestaña"
+ },
+ "094090718404": {
+  "en": "Choice:",
+  "t": "Decisión:"
+ },
+ "096ef55c70fc": {
+  "en": "A branch",
+  "t": "Una rama"
+ },
+ "0979a7a38a1b": {
+  "en": "reads the rules in CLAUDE.md",
+  "t": "lee las reglas de CLAUDE.md"
+ },
+ "0a77e2574b40": {
+  "en": "Offered to search engines",
+  "t": "Se ofrece a los buscadores"
+ },
+ "0abc3cb999f0": {
+  "en": "reusable components",
+  "t": "componentes reutilizables"
+ },
+ "0b24c8cabba1": {
+  "en": "Download to my computer",
+  "t": "Descarga a mi ordenador"
+ },
+ "0c5b533f08f2": {
+  "en": "\nThe goal is a unique gimmick behind every tab's ▶ Play button. Each one exists once and both doors open the same thing, with the same save, so\n        a fix shows up everywhere at once. If you only came for the games, the <a href=\"/playground/\" data-astro-cid-vqhy6gur=\"\">Playground</a> has all of them.\n",
+  "t": "El objetivo es un gimmick único detrás del botón ▶ Jugar de cada pestaña. Cada uno existe una sola vez y las dos puertas abren lo mismo, con la misma partida guardada, así que un arreglo aparece en todas partes a la vez. Si solo vienes por los juegos, el <a href=\"/playground/\" data-astro-cid-vqhy6gur=\"\">Playground</a> los tiene todos."
+ },
+ "0dcbec744a0f": {
+  "en": "Performance budget",
+  "t": "Presupuesto de rendimiento"
+ },
+ "0eb1092937aa": {
+  "en": "what each page costs a visitor",
+  "t": "lo que cuesta cada página a quien la visita"
+ },
+ "0f8c4a481a88": {
+  "en": "Download it",
+  "t": "Descargarlo"
+ },
+ "100ccf5605ae": {
+  "en": "npm run build",
+  "t": "npm run build"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "archivos sencillos, nada más"
+ },
+ "1079d761bf6c": {
+  "en": "The game starts",
+  "t": "El juego empieza"
+ },
+ "11027554b055": {
+  "en": "and your browser does the rest",
+  "t": "y tu navegador hace el resto"
+ },
+ "110458d56e0d": {
+  "en": "What the offline worker does with every request",
+  "t": "Lo que hace el worker sin conexión con cada petición"
+ },
+ "127dddefb97a": {
+  "en": "\nEach game and widget ships its own small script. No React, no app shell, no 2 MB bundle just to show a list of anime.\n",
+  "t": "Cada juego y widget trae su propio script pequeño. Nada de React, nada de app shell, nada de un paquete de 2 MB solo para mostrar una lista de animes."
+ },
+ "129a58a15ce9": {
+  "en": "never stale: new name every build",
+  "t": "nunca desactualizado: nombre nuevo en cada compilación"
+ },
+ "1321d2d033b2": {
+  "en": "A file",
+  "t": "Un archivo"
+ },
+ "132a8080deb9": {
+  "en": "gimmicks",
+  "t": "gimmicks"
+ },
+ "137de6c4d23d": {
+  "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
+  "t": "puntos GPS, rutas, lugares, glucosa en sangre, insulina, presión arterial, ECG, estados de ánimo, diario, registros de comida, la propia exportación"
+ },
+ "158a49a36638": {
+  "en": "Back to the branch",
+  "t": "De vuelta a la rama"
+ },
+ "1609baf838e7": {
+  "en": "How an English page becomes 14 more",
+  "t": "Cómo una página en inglés se convierte en 14 más"
+ },
+ "16a65137ff63": {
+  "en": "Copy it and adapt it",
+  "t": "Copiarlo y adaptarlo"
+ },
+ "1ab33765a42b": {
+  "en": "How my numbers get here",
+  "t": "Cómo llegan aquí mis números"
+ },
+ "1ad79604bc37": {
+  "en": "How the work gets done",
+  "t": "Cómo se hace el trabajo"
+ },
+ "1b5f90cc4e1d": {
+  "en": "just not advertised yet",
+  "t": "solo que aún no se anuncia"
+ },
+ "1bd4164f083c": {
+  "en": "Your death clock",
+  "t": "Tu reloj de la muerte"
+ },
+ "1e4467f98f5f": {
+  "en": "\nThe whole list lives in one file, <a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/data-pulls.json\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">content/data-pulls.json</a>. These cards, /debug/\n        and <a href=\"https://github.com/Deovandski/Deovandski/blob/main/DATA-PULLS.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">DATA-PULLS.md</a> all read it.\n",
+  "t": "La lista completa vive en un archivo, <a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/data-pulls.json\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">content/data-pulls.json</a>. Estas tarjetas, /debug/ y <a href=\"https://github.com/Deovandski/Deovandski/blob/main/DATA-PULLS.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">DATA-PULLS.md</a> la leen todas."
+ },
+ "1f6a48d6cb11": {
+  "en": "A Markdown copy of each page",
+  "t": "Una copia en Markdown de cada página"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "Bajo el capó"
+ },
+ "21940d626b4c": {
+  "en": "places and medical records never leave",
+  "t": "los lugares y los historiales médicos nunca salen"
+ },
+ "2198d84e8939": {
+  "en": "\nSizes are what actually travels over the wire, compressed. Next on the list: the styles. Every tab still shares one stylesheet, so the home\n        page downloads every tab's look up front, even though their words now wait.\n",
+  "t": "Los tamaños son lo que viaja de verdad por la red, comprimido. Lo siguiente de la lista: los estilos. Todas las pestañas siguen compartiendo una hoja de estilos, así que la página de inicio descarga el aspecto de todas las pestañas de golpe, aunque sus textos ahora esperen."
+ },
+ "22c5653bfe57": {
+  "en": "one photo viewer for the whole site",
+  "t": "un visor de fotos para toda la web"
+ },
+ "25754fe3a4ea": {
+  "en": "GitHub's REST API, every public repo I own (forks left out)",
+  "t": "la REST API de GitHub, cada repositorio público mío (sin forks)"
+ },
+ "2613cfa1abf8": {
+  "en": "only the languages ready to show",
+  "t": "solo los idiomas listos para mostrarse"
+ },
+ "273c7d705b7f": {
+  "en": "with the day it was pulled",
+  "t": "con el día en que se importó"
+ },
+ "27bc81598636": {
+  "en": "Perfect egg",
+  "t": "Huevo perfecto"
+ },
+ "28066d6467f3": {
+  "en": "one reusable component",
+  "t": "un componente reutilizable"
+ },
+ "285eceac6e8e": {
+  "en": "Data pulls",
+  "t": "Importaciones de datos"
+ },
+ "2933f926425d": {
+  "en": "You play or change a setting",
+  "t": "Juegas o cambias un ajuste"
+ },
+ "29bb16b7ca42": {
+  "en": "A photo's trip from my phone to the site",
+  "t": "El viaje de una foto de mi móvil a la web"
+ },
+ "2b64e620297f": {
+  "en": "(my PC or a Claude session, whenever)",
+  "t": "(mi PC o una sesión de Claude, cuando sea)"
+ },
+ "2d2957ddd8e0": {
+  "en": "the API key (it's in the address I open, never in the saved file)",
+  "t": "la clave de la API (va en la dirección que abro, nunca en el archivo guardado)"
+ },
+ "2d4ecd37c425": {
+  "en": "GitHub Pages and GitHub Actions",
+  "t": "GitHub Pages y GitHub Actions"
+ },
+ "2d6d63bd06ae": {
+  "en": "Keeps",
+  "t": "Guarda"
+ },
+ "2ec5515cda6c": {
+  "en": "outside the repo, so the raw file never gets committed",
+  "t": "fuera del repositorio, así que el archivo bruto nunca se sube"
+ },
+ "2f01fbdb1e69": {
+  "en": "Each tab's own page",
+  "t": "La página propia de cada pestaña"
+ },
+ "32abe0174373": {
+  "en": "with TypeScript",
+  "t": "con TypeScript"
+ },
+ "35ff7f7dbe74": {
+  "en": "marked as English, until the next batch",
+  "t": "marcada como inglés, hasta la próxima tanda"
+ },
+ "3632db5188fc": {
+  "en": "\nClaude writes the translations ahead of time and they're committed to the repo, so nothing is machine-translated on the fly and nothing gets\n        sent to a translation service when you visit. Because every segment is keyed by its English, fixing a typo on one paragraph means re-translating\n        one paragraph, not the whole site. Names are written by sound, never translated, and Arabic flips the whole layout right to left.\n",
+  "t": "Claude escribe las traducciones de antemano y se suben al repositorio, así que nada se traduce a máquina sobre la marcha y nada se envía a un servicio de traducción cuando visitas la web. Como cada segmento se identifica por su inglés, corregir una errata en un párrafo significa volver a traducir un párrafo, no la web entera. Los nombres se escriben por cómo suenan, nunca se traducen, y el árabe da la vuelta a todo el diseño de derecha a izquierda."
+ },
+ "37dd0f6c5268": {
+  "en": "Open a tab",
+  "t": "Abres una pestaña"
+ },
+ "3800d504c9f2": {
+  "en": "Your browser asks for something",
+  "t": "Tu navegador pide algo"
+ },
+ "381e3298b2b8": {
+  "en": "Scripts",
+  "t": "Scripts"
+ },
+ "38efd2acf825": {
+  "en": "Saved to:",
+  "t": "Guardado en:"
+ },
+ "39315d5ab553": {
+  "en": "SPEC 12",
+  "t": "SPEC 12"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3aede343cb5f": {
+  "en": "\nAstro keeps a copy of every full-size original next to the resized ones, and those originals were most of the site's size. GitHub Pages refuses\n        anything over 1 GB, so the build deletes every original no page uses. You get a sharp copy up to 1800 pixels in the viewer, and the site stays\n        deployable.\n",
+  "t": "Astro guarda una copia de cada original a tamaño completo junto a las redimensionadas, y esos originales eran la mayor parte del tamaño de la web. GitHub Pages rechaza cualquier cosa de más de 1 GB, así que la compilación borra todos los originales que ninguna página usa. Tienes una copia nítida de hasta 1800 píxeles en el visor, y la web sigue siendo publicable."
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3b5618210c18": {
+  "en": "The folder decides where it shows",
+  "t": "La carpeta decide dónde aparece"
+ },
+ "3c53c477974a": {
+  "en": "How a slow change gets caught",
+  "t": "Cómo se pilla un cambio lento"
+ },
+ "3e0d6ef6a429": {
+  "en": "Swapped in",
+  "t": "Se sustituye"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "SPEC 01"
+ },
+ "3ec397ccc98f": {
+  "en": "\nEvery page has a budget: how much it may weigh before you touch anything. A change that blows it shows up in review, and raising a budget has\n        to be on purpose, with a reason. These are today's budgets, read from <a href=\"https://github.com/Deovandski/Deovandski/blob/main/perf-budget.json\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">perf-budget.json</a>:\n        the page itself, the styles it needs before it can show, the scripts it runs as it opens, and how many pictures it downloads right away.\n",
+  "t": "Cada página tiene un presupuesto: cuánto puede pesar antes de que toques nada. Un cambio que lo rebasa aparece en la revisión, y subir un presupuesto tiene que ser a propósito, con un motivo. Estos son los presupuestos de hoy, leídos de <a href=\"https://github.com/Deovandski/Deovandski/blob/main/perf-budget.json\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">perf-budget.json</a>: la página en sí, los estilos que necesita antes de poder mostrarse, los scripts que ejecuta al abrirse, y cuántas imágenes descarga de entrada."
+ },
+ "3f5a3fbcc33e": {
+  "en": "rounds won and lost",
+  "t": "rondas ganadas y perdidas"
+ },
+ "3f66052a107e": {
+  "en": "From",
+  "t": "De dónde"
+ },
+ "3fa676680f98": {
+  "en": "its words, then its photos; the map library too, on Traveler",
+  "t": "sus textos, luego sus fotos; también la biblioteca del mapa, en Viajero"
+ },
+ "414ad33613ed": {
+  "en": "\nAn outside AI once told me it couldn't read this site at all. Some AI tools block github.io, they don't run JavaScript, and they skip anything\n        hidden behind a tab. So the build writes plain-text copies of everything (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> and\n<a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) that any reader can take in one gulp.\n",
+  "t": "Una IA externa me dijo una vez que no podía leer esta web en absoluto. Algunas herramientas de IA bloquean github.io, no ejecutan JavaScript y se saltan todo lo que queda escondido tras una pestaña. Así que la compilación escribe copias en texto plano de todo (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> y <a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) que cualquier lector puede tragarse de una vez."
+ },
+ "42d818763db7": {
+  "en": "Text copies for AI readers",
+  "t": "Copias en texto para lectores de IA"
+ },
+ "42e0f987a4c5": {
+  "en": "fish caught, the biggest, sound and reverse scroll",
+  "t": "peces pescados, el más grande, sonido y desplazamiento invertido"
+ },
+ "43c5b131f6d4": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🎮</span> Steam ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🎮</span> Steam"
+ },
+ "4448928d67ce": {
+  "en": "An AI or a search engine",
+  "t": "Una IA o un buscador"
+ },
+ "4481948392a8": {
+  "en": "Nothing",
+  "t": "Nada"
+ },
+ "461d096a4aa7": {
+  "en": "Stop. Nothing gets committed",
+  "t": "Alto. No se sube nada"
+ },
+ "483df2d71a49": {
+  "en": "Never keeps",
+  "t": "Nunca guarda"
+ },
+ "4c66809ee67d": {
+  "en": "\nIf Astro stops being maintained, if a new version means rewriting most pages, or if the site ever needs a real backend (logins, live\n          data). Until then, boring and static wins.\n",
+  "t": "Si Astro deja de mantenerse, si una nueva versión supone reescribir la mayoría de las páginas, o si la web alguna vez necesita un backend de verdad (inicios de sesión, datos en directo). Hasta entonces, gana lo aburrido y estático."
+ },
+ "4c69f18dab4b": {
+  "en": "Resized copies for every screen",
+  "t": "Copias redimensionadas para cada pantalla"
+ },
+ "4d2f7921dbf0": {
+  "en": "The fresh page",
+  "t": "La página recién salida"
+ },
+ "4d3a47c5496a": {
+  "en": "best rating per egg, sound on or off",
+  "t": "mejor nota por huevo, sonido activado o desactivado"
+ },
+ "4d6a976be1d7": {
+  "en": "servers, databases and cookies",
+  "t": "servidores, bases de datos y cookies"
+ },
+ "4d8775b17882": {
+  "en": "Before building anything",
+  "t": "Antes de construir nada"
+ },
+ "4e512967515b": {
+  "en": "The numbers go in the pull request",
+  "t": "Los números van a la pull request"
+ },
+ "4ea07f8dd86b": {
+  "en": "(my PC, about once a year)",
+  "t": "(mi PC, más o menos una vez al año)"
+ },
+ "4ea154259853": {
+  "en": "and a copy is saved",
+  "t": "y se guarda una copia"
+ },
+ "4f4205fb6927": {
+  "en": "\nPhones save where every picture was taken. I don't want my exact locations in a public repo, so every photo loses its GPS before it's committed,\n        and the build strips it again just in case. Travel pins come from the folder a photo sits in (country, then state), never from the photo itself.\n",
+  "t": "Los móviles guardan dónde se tomó cada foto. No quiero mis ubicaciones exactas en un repositorio público, así que cada foto pierde su GPS antes de subirse, y la compilación lo quita otra vez por si acaso. Las chinchetas de viaje salen de la carpeta en la que está la foto (país, luego estado), nunca de la propia foto."
+ },
+ "4f9be057f0ea": {
+  "en": "Content",
+  "t": "Contenido"
+ },
+ "50468e8f1618": {
+  "en": "and keep CSS, scripts and fonts",
+  "t": "y guardar CSS, scripts y fuentes"
+ },
+ "51fd97d880d0": {
+  "en": "iPhone photos become JPEGs",
+  "t": "Las fotos de iPhone pasan a JPEG"
+ },
+ "52c64c4a52b4": {
+  "en": "(my PC, when I feel like it)",
+  "t": "(mi PC, cuando me apetece)"
+ },
+ "52db564b0ad8": {
+  "en": "Styles",
+  "t": "Estilos"
+ },
+ "53d806e67e02": {
+  "en": "SPEC 07",
+  "t": "SPEC 07"
+ },
+ "54d583a821b7": {
+  "en": "\nFeeds  <a href=\"/#cycling\" data-astro-cid-vqhy6gur=\"\">Cycling</a> , <a href=\"/#biomarkers\" data-astro-cid-vqhy6gur=\"\">Biomarker Lab</a> , <a href=\"/#gym\" data-astro-cid-vqhy6gur=\"\">Gym</a>  ",
+  "t": "Alimenta <a href=\"/#cycling\" data-astro-cid-vqhy6gur=\"\">Ciclismo</a> , <a href=\"/#biomarkers\" data-astro-cid-vqhy6gur=\"\">Laboratorio de Biomarcadores</a> , <a href=\"/#gym\" data-astro-cid-vqhy6gur=\"\">Gimnasio</a>"
+ },
+ "54f73ec5c180": {
+  "en": "Markdown and JSON files",
+  "t": "archivos Markdown y JSON"
+ },
+ "55f02e855916": {
+  "en": "the gold vial (milligrams, pans, colors), best recovery, phone motion on or off",
+  "t": "el vial de oro (miligramos, bateas, motas), mejor recuperación, movimiento del móvil activado o desactivado"
+ },
+ "5622afccb163": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🍥</span> MyAnimeList ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🍥</span> MyAnimeList"
+ },
+ "5683c373e3c4": {
+  "en": "up to three marked spots (their position) and a running timer; shared with the power-save page (/field-kit/)",
+  "t": "hasta tres puntos marcados (su posición) y un temporizador en marcha; compartido con la página de ahorro de batería (/field-kit/)"
+ },
+ "56cb07c18751": {
+  "en": "dropped into a folder",
+  "t": "soltada en una carpeta"
+ },
+ "56e1dfe54045": {
+  "en": "best streak and runs played",
+  "t": "mejor racha y partidas jugadas"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "SPEC 02"
+ },
+ "59fdec877053": {
+  "en": "every heading, paragraph, button and picture caption",
+  "t": "cada título, párrafo, botón y pie de imagen"
+ },
+ "5a5725935967": {
+  "en": "▶ Play",
+  "t": "▶ Jugar"
+ },
+ "5adc14847040": {
+  "en": "Steam's GetOwnedGames answer, saved from the browser with my own Web API key",
+  "t": "la respuesta GetOwnedGames de Steam, guardada desde el navegador con mi propia clave de la Web API"
+ },
+ "5af82265a4de": {
+  "en": "best distance",
+  "t": "mejor distancia"
+ },
+ "5b5d49da417b": {
+  "en": "How Deovandski's site works, in his words: the build, the stack and why, data pulls, translations, local saves, the offline app and the workflow, with flowcharts.",
+  "t": "Cómo funciona la web de Deovandski, en sus propias palabras: la compilación, el stack y por qué, las importaciones de datos, las traducciones, lo que se guarda en el navegador, la app sin conexión y el flujo de trabajo, con diagramas de flujo."
+ },
+ "5bce0120aa4a": {
+  "en": "Markdown, JSON and photos in the repo",
+  "t": "Markdown, JSON y fotos en el repositorio"
+ },
+ "5bd82046430e": {
+  "en": "just the text, no menus",
+  "t": "solo el texto, sin menús"
+ },
+ "5c19004e12c0": {
+  "en": "\nFeeds  <a href=\"/#anime\" data-astro-cid-vqhy6gur=\"\">Anime</a>  ",
+  "t": "Alimenta <a href=\"/#anime\" data-astro-cid-vqhy6gur=\"\">Anime</a>"
+ },
+ "5cfe2bab8455": {
+  "en": "Answer within 4 seconds?",
+  "t": "¿Respuesta en 4 segundos?"
+ },
+ "5dcca8732adc": {
+  "en": "iPhone HEIC becomes JPEG",
+  "t": "El HEIC del iPhone pasa a JPEG"
+ },
+ "5f00796ba310": {
+  "en": "best score",
+  "t": "mejor puntuación"
+ },
+ "5f5572571bf2": {
+  "en": "best WPM and accuracy per length",
+  "t": "mejores PPM y precisión por longitud"
+ },
+ "5f5d1b0d52bd": {
+  "en": "its name, its tab, its number",
+  "t": "su nombre, su pestaña, su número"
+ },
+ "612f662a4bac": {
+  "en": "best on-beat streak per routine, music on or off",
+  "t": "mejor racha a ritmo por coreografía, música activada o desactivada"
+ },
+ "620632af1ffb": {
+  "en": "\nWant the live numbers for this exact build (commit, page count, translation progress, your browser's specs)? That's\n<a href=\"/debug/\" data-astro-cid-vqhy6gur=\"\">Stats for nerds</a>. This page is the why. That one is the what.\n",
+  "t": "¿Quieres los números en directo de esta compilación exacta (commit, número de páginas, progreso de las traducciones, las especificaciones de tu navegador)? Eso está en <a href=\"/debug/\" data-astro-cid-vqhy6gur=\"\">Estadísticas para nerds</a>. Esta página es el porqué. Aquella es el qué."
+ },
+ "63656003a977": {
+  "en": "Merged and deployed",
+  "t": "Fusionada y publicada"
+ },
+ "63c904559993": {
+  "en": "Performance",
+  "t": "Rendimiento"
+ },
+ "6534d604c9f2": {
+  "en": "Press ▶ Play",
+  "t": "Pulsas ▶ Jugar"
+ },
+ "660b9914aaf8": {
+  "en": "Claude reviews it first",
+  "t": "Claude lo revisa primero"
+ },
+ "66f5957df734": {
+  "en": "Push to main",
+  "t": "Push a main"
+ },
+ "66fb15c31387": {
+  "en": "the last good site stays up until I fix it",
+  "t": "la última versión buena sigue en línea hasta que lo arreglo"
+ },
+ "685249edabe6": {
+  "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
+  "t": "Si una pieza de interfaz puede servir dos veces, se convierte en un componente reutilizable: un reloj, un tablero, una galería, un mapa, un juego. Cada uno funciona por sí solo, funciona con teclado y lector de pantalla, y se calma para quien desactiva las animaciones. Mis otras webs (#HusbandOutWorld, la campaña de D&amp;D, Sinoi the Fisherman, el sistema de escritura Vraki y la plantilla de repositorio) siguen la misma regla, así que se toman prestadas cosas entre sí. Los diagramas de flujo de esta página también lo son."
+ },
+ "6ba66b29338e": {
+  "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
+  "t": "Una importación de datos soy yo copiando números de una de mis cuentas a un archivo de este repositorio. Ejecuto el script a mano, miro lo que ha escrito y lo subo. La compilación nunca llama a Steam ni a Google, así que un servicio en un mal día no puede romper la web, y una clave nunca acaba en un archivo. La contrapartida: los números están tan frescos como mi última importación. Cada tarjeta dice cuándo fue."
+ },
+ "6fc69280c125": {
+  "en": "The 14 translated sites",
+  "t": "Las 14 webs traducidas"
+ },
+ "7012dea8fbcb": {
+  "en": "my public MyAnimeList list (the same data MAL's own list page loads; no key needed)",
+  "t": "mi lista pública de MyAnimeList (los mismos datos que carga la propia página de lista de MAL; no hace falta clave)"
+ },
+ "70771d05180d": {
+  "en": "\nFeeds  <a href=\"/#botw\" data-astro-cid-vqhy6gur=\"\">BOTW</a>  ",
+  "t": "Alimenta <a href=\"/#botw\" data-astro-cid-vqhy6gur=\"\">BOTW</a>"
+ },
+ "70b68b4009bd": {
+  "en": "with a usage example",
+  "t": "con un ejemplo de uso"
+ },
+ "714e7cdb098b": {
+  "en": "That tab loads",
+  "t": "Esa pestaña se carga"
+ },
+ "7177ef2f240a": {
+  "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
+  "t": "La cabecera, el pie y los Ajustes se escriben una vez y todas las páginas los usan. Una carpeta de archivos Markdown se convierte en una pestaña. Las páginas son archivos. Y escupe HTML sencillo, que es justo lo que necesita mi script de traducción. El mismo stack que mis otras webs, así que lo que aprendo en un repositorio me sirve en los demás."
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "SPEC 06"
+ },
+ "75c6ea4cb7a0": {
+  "en": "It stays there",
+  "t": "Se queda ahí"
+ },
+ "7972f203a75e": {
+  "en": "the rest of my viewing history (the file itself stays out of git)",
+  "t": "el resto de mi historial (el archivo en sí se queda fuera de git)"
+ },
+ "7b89cb01db5b": {
+  "en": "Night Fever",
+  "t": "Night Fever"
+ },
+ "7ba5bcbe32f1": {
+  "en": "Libraries I did let in",
+  "t": "Las bibliotecas que sí dejé entrar"
+ },
+ "7bb28e82aa1c": {
+  "en": "everything comes in as options",
+  "t": "todo entra como opciones"
+ },
+ "7bbcc24ed547": {
+  "en": "and in every deploy summary",
+  "t": "y al resumen de cada publicación"
+ },
+ "7bca67676ac3": {
+  "en": "AI readers and search engines",
+  "t": "Lectores de IA y buscadores"
+ },
+ "7c3fe369253f": {
+  "en": "One game, two doors",
+  "t": "Un juego, dos puertas"
+ },
+ "7ce9cf8782e3": {
+  "en": "one named key per game",
+  "t": "una clave con nombre por juego"
+ },
+ "7db754c008ea": {
+  "en": "\nClaude does a lot of the grunt work here, so the stack should catch Claude's mistakes before you do. A typo in a setting or a wrong\n          argument gets flagged while the code is written, and the build has checks of its own that stop it cold (a game saving something the\n          privacy page doesn't name, a broken sub-tab, an anime missing from my MyAnimeList pull). The build doesn't run the full type check\n          yet: there's a short list of old type errors to clear first.\n",
+  "t": "Claude hace buena parte del trabajo pesado aquí, así que el stack debe pillar los errores de Claude antes que tú. Una errata en un ajuste o un argumento equivocado se señala mientras se escribe el código, y la compilación tiene sus propias comprobaciones que la frenan en seco (un juego que guarda algo que la página de privacidad no menciona, una subpestaña rota, un anime que falta en mi importación de MyAnimeList). La compilación todavía no pasa la comprobación de tipos completa: antes hay que limpiar una lista corta de errores de tipo antiguos."
+ },
+ "7ea8eab41f39": {
+  "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
+  "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (el mapa de viajes, que solo se descarga al abrir la pestaña Viajero), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (los contornos de los países, servidos desde esta web, para que el mapa no necesite ningún servidor de teselas externo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (redimensiona todas las fotos), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (fotos de iPhone), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (el Día de Miku, cada 3/9, y solo se descarga ese día), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> y <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (permite a los scripts leer las páginas compiladas). Fuentes: M PLUS Rounded 1c para los títulos (solo sus letras latinas: las páginas en chino, japonés, coreano, tailandés, hindi y árabe usan las fuentes de tu sistema, así que nadie descarga una fuente enorme) y Atkinson Hyperlegible para todo lo que lees."
+ },
+ "7f07d09baac5": {
+  "en": "the new site is live in a minute or two",
+  "t": "la web nueva está en línea en un par de minutos"
+ },
+ "80b8eaf39292": {
+  "en": "on my public Kanban board",
+  "t": "en mi tablero Kanban público"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "No"
+ },
+ "81da31be5f8c": {
+  "en": "\nIt's a <strong data-astro-cid-vqhy6gur=\"\">static site</strong>. No server, no database, no login, no cookies. Every page is a plain HTML file made ahead of time, so\n        there's nothing to hack, nothing to patch at 2 a.m., and nothing that goes down when a service I depend on has a bad day. GitHub hosts it for\n        free, and it's been that way since I moved off Blogger.\n",
+  "t": "Es una <strong data-astro-cid-vqhy6gur=\"\">web estática</strong>. Sin servidor, sin base de datos, sin inicio de sesión, sin cookies. Cada página es un archivo HTML sencillo hecho de antemano, así que no hay nada que hackear, nada que parchear a las 2 de la madrugada, y nada que se caiga cuando un servicio del que dependo tiene un mal día. GitHub la aloja gratis, y así ha sido desde que dejé Blogger."
+ },
+ "82338684f495": {
+  "en": "llms.txt, a Markdown copy of every page, the sitemap",
+  "t": "llms.txt, una copia en Markdown de cada página, el sitemap"
+ },
+ "84367e161612": {
+  "en": "data pulls",
+  "t": "importaciones de datos"
+ },
+ "84f84795d52b": {
+  "en": "A script trims it",
+  "t": "Un script lo recorta"
+ },
+ "86d6109d4607": {
+  "en": "Listed in the folder README",
+  "t": "Listado en el README de la carpeta"
+ },
+ "87f427ea861b": {
+  "en": "counts and dates: stars, issues, pull requests, commits per week, lines, languages, how many commits carry Co-Authored-By: Claude",
+  "t": "recuentos y fechas: estrellas, issues, pull requests, commits por semana, líneas, lenguajes, cuántos commits llevan Co-Authored-By: Claude"
+ },
+ "881cd7692db7": {
+  "en": "best round and rounds played",
+  "t": "mejor ronda y rondas jugadas"
+ },
+ "8847be19ba5b": {
+  "en": "and say where it came from",
+  "t": "y decir de dónde viene"
+ },
+ "89b996a99ad4": {
+  "en": "SPEC 09",
+  "t": "SPEC 09"
+ },
+ "8a5385d47c3a": {
+  "en": "Tech Specs | Deovandski",
+  "t": "Tech Specs | Deovandski"
+ },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "El stack, y por qué"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "La visión general"
+ },
+ "8ad8302d110b": {
+  "en": "Translations",
+  "t": "Traducciones"
+ },
+ "8b02a7789a91": {
+  "en": "Its tab",
+  "t": "Su pestaña"
+ },
+ "8ba7cd71c8a2": {
+  "en": "No framework in the browser",
+  "t": "Ningún framework en el navegador"
+ },
+ "8c4b112cc44f": {
+  "en": "Steam, Google, GitHub, MyAnimeList",
+  "t": "Steam, Google, GitHub, MyAnimeList"
+ },
+ "8c81ad738872": {
+  "en": "A small file in the repo",
+  "t": "Un archivo pequeño en el repositorio"
+ },
+ "8de95fd5b412": {
+  "en": "Not yet",
+  "t": "Todavía no"
+ },
+ "8e45de8898df": {
+  "en": "rides (day, minutes, km, calories), daily biomarkers (resting heart rate, HRV, sleep, steps, SpO2 and friends) and one body fat average per year",
+  "t": "salidas en bici (día, minutos, km, calorías), biomarcadores diarios (frecuencia cardíaca en reposo, VFC, sueño, pasos, SpO2 y compañía) y una media de grasa corporal por año"
+ },
+ "91412a2249b9": {
+  "en": "The build reads the file",
+  "t": "La compilación lee el archivo"
+ },
+ "91e2eea91aaf": {
+  "en": "code review against CLAUDE.md, and the performance budget",
+  "t": "revisión de código frente a CLAUDE.md, y el presupuesto de rendimiento"
+ },
+ "935edbe91f7d": {
+  "en": "Pictures",
+  "t": "Imágenes"
+ },
+ "936bb26b9ac7": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🫀</span> Google Takeout (health) ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🫀</span> Google Takeout (salud)"
+ },
+ "93ab23d657cd": {
+  "en": "Is there a translation for that hash?",
+  "t": "¿Hay traducción para ese hash?"
+ },
+ "942e303889e5": {
+  "en": "Is the page 90% translated?",
+  "t": "¿Está la página traducida al 90%?"
+ },
+ "97211a888812": {
+  "en": "What",
+  "t": "Qué"
+ },
+ "98d79d85bc92": {
+  "en": "Last pulled",
+  "t": "Última importación"
+ },
+ "991b411cc600": {
+  "en": "sitemap.xml",
+  "t": "sitemap.xml"
+ },
+ "9a448b4d35cd": {
+  "en": "build steps and data pulls",
+  "t": "pasos de compilación e importaciones de datos"
+ },
+ "9aa7348246a0": {
+  "en": "Full steps",
+  "t": "Pasos completos"
+ },
+ "9b1ff2c96b99": {
+  "en": "Writes",
+  "t": "Escribe"
+ },
+ "9b5340331564": {
+  "en": "Does one exist in any of my repos?",
+  "t": "¿Existe ya en alguno de mis repositorios?"
+ },
+ "9b5f4611e667": {
+  "en": "What a robot gets",
+  "t": "Lo que recibe un robot"
+ },
+ "9c38b2d39923": {
+  "en": "Build and look",
+  "t": "Compilar y mirar"
+ },
+ "9d370889c6e3": {
+  "en": "builds the site, reusing the photos it resized last time",
+  "t": "compila la web, reutilizando las fotos que redimensionó la última vez"
+ },
+ "9f9cc36ea779": {
+  "en": "my YouTube history from takeout.google.com",
+  "t": "mi historial de YouTube de takeout.google.com"
+ },
+ "a29b99590a0a": {
+  "en": "OpenXBL (xbl.io), with a key kept in an environment variable",
+  "t": "OpenXBL (xbl.io), con una clave guardada en una variable de entorno"
+ },
+ "a2f89fde73de": {
+  "en": "A page",
+  "t": "Una página"
+ },
+ "a2fb4d680534": {
+  "en": "\nThe home page used to carry every facet of my life up front: every tab's words, pictures list and games, about 425 KB before you touched\n        anything, in all 15 languages. Now every tab is its own page (<a href=\"/gamer/\" data-astro-cid-vqhy6gur=\"\">/gamer/</a>, for one), and the home page\n        fetches a tab only when you open it, so it opens with about 30 KB. Same rule everywhere: nothing heavy happens until you ask for it. Photos\n        wait until their tab opens, games wait until you press ▶ Play, libraries like the map wait for the tab that needs them, and a game you closed\n        stops redrawing itself.\n",
+  "t": "La página de inicio cargaba antes todas las facetas de mi vida de golpe: los textos, la lista de imágenes y los juegos de cada pestaña, unos 425 KB antes de que tocaras nada, en los 15 idiomas. Ahora cada pestaña es su propia página (<a href=\"/gamer/\" data-astro-cid-vqhy6gur=\"\">/gamer/</a>, por ejemplo), y la página de inicio trae una pestaña solo cuando la abres, así que se abre con unos 30 KB. La misma regla en todas partes: no pasa nada pesado hasta que lo pides. Las fotos esperan a que se abra su pestaña, los juegos esperan a que pulses ▶ Jugar, las bibliotecas como la del mapa esperan a la pestaña que las necesita, y un juego que has cerrado deja de redibujarse."
+ },
+ "a337a7338b55": {
+  "en": "An issue",
+  "t": "Un issue"
+ },
+ "a3f4319eb5dd": {
+  "en": "A change on a branch",
+  "t": "Un cambio en una rama"
+ },
+ "a4cadc581d1f": {
+  "en": "Already saved?",
+  "t": "¿Ya está guardado?"
+ },
+ "a52ee6bf1b21": {
+  "en": "Did it all build?",
+  "t": "¿Se compiló todo?"
+ },
+ "a6ac4c2a9d33": {
+  "en": "one line per tab, with a description",
+  "t": "una línea por pestaña, con una descripción"
+ },
+ "a847348d8963": {
+  "en": "\nThere's no server, so there's literally nowhere to send your data. High scores, pets, the farm and your language live in your browser's local\n        storage and nowhere else. Clear your browser and they're gone; open the site on another device and you start fresh. Every key is listed below and\n        in <a href=\"https://github.com/Deovandski/Deovandski/blob/main/PRIVACY.md\" data-astro-cid-vqhy6gur=\"\">PRIVACY.md</a>, and the build stops if a game saves something the privacy page doesn't name.\n<a href=\"/debug/\" data-astro-cid-vqhy6gur=\"\">Stats for nerds</a> shows what's actually saved in this browser right now.\n",
+  "t": "No hay servidor, así que literalmente no hay adónde enviar tus datos. Los récords, las mascotas, la granja y tu idioma viven en el almacenamiento local de tu navegador y en ningún otro sitio. Borra el navegador y desaparecen; abre la web en otro dispositivo y empiezas de cero. Cada clave aparece abajo y en <a href=\"https://github.com/Deovandski/Deovandski/blob/main/PRIVACY.md\" data-astro-cid-vqhy6gur=\"\">PRIVACY.md</a>, y la compilación se detiene si un juego guarda algo que la página de privacidad no menciona. <a href=\"/debug/\" data-astro-cid-vqhy6gur=\"\">Estadísticas para nerds</a> muestra lo que hay guardado en este navegador ahora mismo."
+ },
+ "a9cd7e81f4ff": {
+  "en": "\nPages always try the network first, so the first visit after a deploy shows the new version. That's a lesson learned: the worker used to serve\n        its saved copy first, and the Playground showed an old game after a deploy. It never saves gallery photos or anything from other websites,\n        so it can't eat your phone's storage.\n",
+  "t": "Las páginas siempre prueban primero la red, así que la primera visita después de una publicación muestra la versión nueva. Es una lección aprendida: el worker servía primero su copia guardada, y el Playground mostró un juego antiguo después de una publicación. Nunca guarda fotos de las galerías ni nada de otras webs, así que no puede comerse el almacenamiento de tu móvil."
+ },
+ "ab563cc042c8": {
+  "en": "GitHub Pages refuses sites over 1 GB",
+  "t": "GitHub Pages rechaza webs de más de 1 GB"
+ },
+ "ac6f733b39ea": {
+  "en": "Where you open it",
+  "t": "Dónde lo abres"
+ },
+ "adeea61308e9": {
+  "en": "Unused original photos are deleted",
+  "t": "Se borran las fotos originales que no se usan"
+ },
+ "af369236459f": {
+  "en": "One issue, one pull request",
+  "t": "Un issue, una pull request"
+ },
+ "b0c797e5f272": {
+  "en": "a country folder puts a pin on the travel map",
+  "t": "una carpeta de país pone una chincheta en el mapa de viajes"
+ },
+ "b1b392607dea": {
+  "en": "Run",
+  "t": "Ejecutar"
+ },
+ "b1c8168d6aa8": {
+  "en": "Holds",
+  "t": "Guarda"
+ },
+ "b2736c7c1e9c": {
+  "en": "\"anything new?\" costs almost nothing when nothing changed",
+  "t": "«¿hay algo nuevo?» no cuesta casi nada cuando nada ha cambiado"
+ },
+ "b391c8c85aaa": {
+  "en": "best score and rank per path, sound on or off",
+  "t": "mejor puntuación y rango por camino, sonido activado o desactivado"
+ },
+ "b49cc22fe894": {
+  "en": "Saved in your browser",
+  "t": "Guardado en tu navegador"
+ },
+ "b64527df0ff1": {
+  "en": "each pet, one key per pet",
+  "t": "cada mascota, una clave por mascota"
+ },
+ "b7152342a267": {
+  "en": "Size",
+  "t": "Tamaño"
+ },
+ "b7184a6f4eb3": {
+  "en": "never a cookie, never sent anywhere",
+  "t": "nunca una cookie, nunca se envía a ningún sitio"
+ },
+ "b7b5ba228b09": {
+  "en": "code, file names, anybody else's details, the token",
+  "t": "código, nombres de archivo, datos de cualquier otra persona, el token"
+ },
+ "b8642a3031b0": {
+  "en": "and never calls the service",
+  "t": "y nunca llama al servicio"
+ },
+ "bab3c55e9a14": {
+  "en": "and picked for browsers in that language",
+  "t": "y se elige para los navegadores en ese idioma"
+ },
+ "bb830754017f": {
+  "en": "SPEC 08",
+  "t": "SPEC 08"
+ },
+ "bc891452d719": {
+  "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
+  "t": "Alimenta <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
+ },
+ "be5e6aeaed1d": {
+  "en": "desktop and phone, English and Arabic",
+  "t": "escritorio y móvil, inglés y árabe"
+ },
+ "bec58c83ce2a": {
+  "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
+  "t": "Has levantado el capó. Respeto. Así funciona la web de verdad: qué la genera, de dónde salen los números, qué guarda tu navegador, y por qué elegí cada pieza. Primero los diagramas, luego las palabras, porque soy arquitecto y así lo hacemos."
+ },
+ "bfd74951d763": {
+  "en": "llms.txt",
+  "t": "llms.txt"
+ },
+ "c0f02f31eea6": {
+  "en": "Still there",
+  "t": "Sigue ahí"
+ },
+ "c12e16e1e0de": {
+  "en": "\n\"Open the HTML file and it works\" is gone: it takes a build now. And there are more dependencies to upgrade. Astro and friends get their\n          own pull request when they move a major version, and every page gets a look before it ships.\n",
+  "t": "«Abres el archivo HTML y funciona» se acabó: ahora hace falta compilar. Y hay más dependencias que actualizar. Astro y compañía tienen su propia pull request cuando cambian de versión principal, y cada página se revisa antes de publicarse."
+ },
+ "c1353d0662cc": {
+  "en": "A photo from my phone",
+  "t": "Una foto de mi móvil"
+ },
+ "c165b3acf996": {
+  "en": "after a pull request is merged",
+  "t": "después de fusionar una pull request"
+ },
+ "c17590948549": {
+  "en": "Each one gets a hash of its English",
+  "t": "Cada uno recibe un hash de su inglés"
+ },
+ "c264df20f962": {
+  "en": "The offline app",
+  "t": "La app sin conexión"
+ },
+ "c276af036f14": {
+  "en": "Every other page",
+  "t": "Todas las demás páginas"
+ },
+ "c286a9480c1c": {
+  "en": "What I gave up, on purpose",
+  "t": "A lo que renuncié, a propósito"
+ },
+ "c2dd079e6958": {
+  "en": "Anything private in there?",
+  "t": "¿Hay algo privado ahí?"
+ },
+ "c311a4e6fff2": {
+  "en": "I need a widget",
+  "t": "Necesito un widget"
+ },
+ "c36bdd81da72": {
+  "en": "I write",
+  "t": "Yo escribo"
+ },
+ "c3c3bce4a8ea": {
+  "en": "Astro builds every page",
+  "t": "Astro compila cada página"
+ },
+ "c4569793d164": {
+  "en": "components, tabs, resized pictures",
+  "t": "componentes, pestañas, imágenes redimensionadas"
+ },
+ "c45f8d7a78fa": {
+  "en": "The Playground",
+  "t": "El Playground"
+ },
+ "c4a2b9096327": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🟩</span> Xbox ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🟩</span> Xbox"
+ },
+ "c59d2b789439": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">📼</span> YouTube watch history ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">📼</span> Historial de YouTube"
+ },
+ "c5b34eb07638": {
+  "en": "\nWhy bother? Because #HusbandOutWorld readers aren't all English speakers, and the same setup already ran on that site. Pick a language from the\n        gear (top right), and every translated page says so in a banner up top.\n",
+  "t": "¿Por qué tomarse la molestia? Porque no todos los lectores de #HusbandOutWorld hablan inglés, y el mismo sistema ya funcionaba en esa web. Elige un idioma en el engranaje (arriba a la derecha), y cada página traducida lo indica en un banner arriba."
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "Ficha técnica"
+ },
+ "c67dd20ee842": {
+  "en": "Key",
+  "t": "Clave"
+ },
+ "c681acd434be": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
+  "t": "Yo soy el arquitecto; Claude Code teclea mucho. Cada cambio pasa por una pull request que leo y fusiono yo mismo, y cada commit en el que trabajó Claude lo dice (Co-Authored-By: Claude), que es como el centro de control de misión de la pestaña Gestión puede contarlos. Las reglas que sigue Claude viven en el <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> del repositorio, así que también son públicas. Antes de que una pull request me llegue, Claude revisa su propio trabajo: una revisión de código que comprueba el cambio frente a esas mismas reglas (más <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), y una comprobación de rendimiento que compila la web y pesa cada página. Las ideas y los bugs son bienvenidos en el <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">tablero Kanban</a>."
+ },
+ "c7d0e7e0e4dd": {
+  "en": "Code review",
+  "t": "Revisión de código"
+ },
+ "c803cf9a4f62": {
+  "en": "The built English page",
+  "t": "La página en inglés compilada"
+ },
+ "c8b2e864eccb": {
+  "en": "Photos",
+  "t": "Fotos"
+ },
+ "c90002e15908": {
+  "en": "From my keyboard to your screen",
+  "t": "De mi teclado a tu pantalla"
+ },
+ "c90a3d4b318c": {
+  "en": "its first round and photos load now",
+  "t": "su primera ronda y sus fotos se cargan ahora"
+ },
+ "c91d35bf829f": {
+  "en": "Where was Deo?",
+  "t": "¿Dónde estuvo Deo?"
+ },
+ "cd5579e438b8": {
+  "en": "Reusable components",
+  "t": "Componentes reutilizables"
+ },
+ "ce39a49c8d06": {
+  "en": "Build it so others can copy it",
+  "t": "Construirlo para que otros lo copien"
+ },
+ "ceeeeffb8d1d": {
+  "en": "Deployed",
+  "t": "Publicada"
+ },
+ "cf0c8716e9ab": {
+  "en": "Astro components",
+  "t": "Componentes de Astro"
+ },
+ "d01fe737f65d": {
+  "en": "\nFeeds  <a href=\"/#pm\" data-astro-cid-vqhy6gur=\"\">Management</a>  ",
+  "t": "Alimenta <a href=\"/#pm\" data-astro-cid-vqhy6gur=\"\">Gestión</a>"
+ },
+ "d061af2f1aca": {
+  "en": "\nThe starfield behind every page is the one thing that always runs, so it got the most care: the still stars are painted once, and only the\n        ones that twinkle get redrawn. In my tests that took the idle home page from about 29% of a CPU core to under 9%. Your phone's battery says\n        thanks.\n",
+  "t": "El fondo de estrellas detrás de cada página es lo único que siempre está en marcha, así que es lo que más cuidado recibió: las estrellas quietas se pintan una vez, y solo se redibujan las que titilan. En mis pruebas eso bajó la página de inicio en reposo de un 29% de un núcleo de CPU a menos de un 9%. La batería de tu móvil te lo agradece."
+ },
+ "d07a388348a0": {
+  "en": "notes, tags, pictures, a Client ID",
+  "t": "notas, etiquetas, imágenes, un Client ID"
+ },
+ "d134ec9c987a": {
+  "en": "Stays in English",
+  "t": "Se queda en inglés"
+ },
+ "d2a11c9d8d33": {
+  "en": "Cut into segments",
+  "t": "Cortada en segmentos"
+ },
+ "d2a936ba7121": {
+  "en": "Plain HTML, CSS and a little JavaScript",
+  "t": "HTML, CSS y un poco de JavaScript, sin más"
+ },
+ "d2f0cbaebf76": {
+  "en": "A page, or a file?",
+  "t": "¿Una página, o un archivo?"
+ },
+ "d40af4d9edde": {
+  "en": "Gimmicks and the Playground",
+  "t": "Gimmicks y el Playground"
+ },
+ "d49db35abfd1": {
+  "en": "Nothing else loads",
+  "t": "No se carga nada más"
+ },
+ "d4a86cb946d4": {
+  "en": "TypeScript",
+  "t": "TypeScript"
+ },
+ "d513b68481b1": {
+  "en": "One of my accounts",
+  "t": "Una de mis cuentas"
+ },
+ "d52916fc660e": {
+  "en": "One entry in the list",
+  "t": "Una entrada en la lista"
+ },
+ "d69e30fc20f3": {
+  "en": "Ask the network first",
+  "t": "Pregunta primero a la red"
+ },
+ "d6a60116e360": {
+  "en": "Every game, A to Z",
+  "t": "Todos los juegos, de la A a la Z"
+ },
+ "d6c7e1b2965f": {
+  "en": "Nothing changes",
+  "t": "No cambia nada"
+ },
+ "d7b4a4f3427f": {
+  "en": "(my PC, in PowerShell, whenever)",
+  "t": "(mi PC, en PowerShell, cuando sea)"
+ },
+ "d81e76500058": {
+  "en": "Claude Code (or me) makes the change",
+  "t": "Claude Code (o yo) hace el cambio"
+ },
+ "d878b9ca4487": {
+  "en": "titles, my status, score, episodes and finish day, plus each show's type, year, genres, demographic and MAL score",
+  "t": "títulos, mi estado, nota, episodios y día en que lo terminé, además del tipo, el año, los géneros, el público y la nota de MAL de cada anime"
+ },
+ "d93b4e256a10": {
+  "en": "GPS stripped",
+  "t": "GPS eliminado"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "SPEC 04"
+ },
+ "d974bf5e53fb": {
+  "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
+  "t": "los vídeos de Best of the Worst clasificados, con cuántas veces vi cada uno, más los totales"
+ },
+ "dbea81f26b2f": {
+  "en": "The game itself",
+  "t": "El juego en sí"
+ },
+ "dc1de3299855": {
+  "en": "against its budget",
+  "t": "frente a su presupuesto"
+ },
+ "dc59c97c2ee4": {
+  "en": "Every photo loses its GPS",
+  "t": "Cada foto pierde su GPS"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "SPEC 03"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "Qué hay bajo el capó"
+ },
+ "e206069f3926": {
+  "en": "that the installed app already told you the guide works offline",
+  "t": "que la app instalada ya te avisó de que la guía funciona sin conexión"
+ },
+ "e3147f6a2768": {
+  "en": "what changed, the judgment calls, what is left for me",
+  "t": "qué ha cambiado, las decisiones tomadas, lo que me queda por hacer"
+ },
+ "e4e0bd9922d2": {
+  "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
+  "t": "Hasta aquí la visita. ¿Preguntas, o crees que elegí mal? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Dímelo</a>. Todo el código está <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">en GitHub</a>, huehuehue."
+ },
+ "e51afa5b5ded": {
+  "en": "the date and orientation stay",
+  "t": "la fecha y la orientación se quedan"
+ },
+ "e565389a2c78": {
+  "en": "What npm run build does, in order",
+  "t": "Lo que hace npm run build, en orden"
+ },
+ "e5da47afe8bf": {
+  "en": "I review it",
+  "t": "Yo la reviso"
+ },
+ "e96fe12a4e34": {
+  "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
+  "t": "la fecha en que se acaba tu reloj, solo si marcaste «Recordar mi reloj» (nunca tus respuestas)"
+ },
+ "ea98721329b7": {
+  "en": "the whole farm",
+  "t": "toda la granja"
+ },
+ "eb14d3a3aa39": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Instala la web como app (engranaje › App) y un pequeño worker sin conexión guarda unas cuantas páginas en tu móvil: la guía de Supervivencia y su Kit de campo, el Playground y la página del código QR. Se abren sin cobertura, que es justo la gracia de una guía de supervivencia. Cualquier pestaña que hayas abierto antes también se abre sin conexión: la página de inicio trae las pestañas desde sus propias páginas, y esas son páginas como cualquier otra. El worker espera a que la página que buscabas termine de cargar y a que tu navegador esté libre, y descarga cada archivo compartido una sola vez, no una vez por página."
+ },
+ "ebc2a918e0c0": {
+  "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
+  "t": "La publicación también comprueba tres cosas por el camino: avisa si una foto aún tiene ubicación, escribe en el resumen de la ejecución cuánto está traducido cada idioma, y pesa cada página frente a su presupuesto de rendimiento. Ninguna de ellas bloquea una publicación. Una compilación rota sí, y de eso se trata: el 29 de noviembre de 2026, la cabecera rota de un JPEG impidió publicar la web hasta que se arregló. Mejor una web desactualizada que una rota."
+ },
+ "ee62da580c87": {
+  "en": "You open the home page",
+  "t": "Abres la página de inicio"
+ },
+ "f336cc67942a": {
+  "en": "Where your high score goes",
+  "t": "Adónde va tu récord"
+ },
+ "f4ccb030d473": {
+  "en": "Node scripts",
+  "t": "Scripts de Node"
+ },
+ "f594f30ef172": {
+  "en": "Your browser's local storage",
+  "t": "El almacenamiento local de tu navegador"
+ },
+ "f62e3d2d245c": {
+  "en": "Then what?",
+  "t": "¿Y luego?"
+ },
+ "f6bc67da0b37": {
+  "en": "The saved copy",
+  "t": "La copia guardada"
+ },
+ "f71fcb4499e4": {
+  "en": "things saved in your browser",
+  "t": "cosas guardadas en tu navegador"
+ },
+ "f7547165d63d": {
+  "en": "the stars twinkle, everything else waits",
+  "t": "las estrellas titilan, todo lo demás espera"
+ },
+ "f8c6692229cf": {
+  "en": "Bateia (gold panning)",
+  "t": "Bateia (bateo de oro)"
+ },
+ "f8e624d4df94": {
+  "en": "When I'd change my mind",
+  "t": "Cuándo cambiaría de opinión"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "SPEC 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "fa0e8afc65f3": {
+  "en": "language and Vraki mode",
+  "t": "idioma y modo Vraki"
+ },
+ "fa2e5be854d0": {
+  "en": "SPEC 11",
+  "t": "SPEC 11"
+ },
+ "fb06270f7c21": {
+  "en": "Page",
+  "t": "Página"
+ },
+ "fc2401fa2f8e": {
+  "en": "my Google Health (ex-Fitbit) export from takeout.google.com, unzipped outside the repo",
+  "t": "mi exportación de Google Health (antes Fitbit) de takeout.google.com, descomprimida fuera del repositorio"
+ },
+ "fca93a865483": {
+  "en": "the page, its styles, the tree and the throne photo",
+  "t": "la página, sus estilos, el árbol y la foto del trono"
+ },
+ "fda78f41d192": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub"
+ },
+ "fea41e7b6976": {
+  "en": "stats.json",
+  "t": "stats.json"
+ },
+ "ff8de62a125f": {
+  "en": "Every page weighed",
+  "t": "Cada página pesada"
+ },
+ "ff946e3cb8ac": {
+  "en": "\nThe site lives in the same repo as my GitHub profile README, and every push to main rebuilds it. Free, versioned, and every change has a\n          pull request explaining why. Try getting that from Blogger.\n",
+  "t": "La web vive en el mismo repositorio que el README de mi perfil de GitHub, y cada push a main la vuelve a compilar. Gratis, con historial de versiones, y cada cambio tiene una pull request que explica el porqué. A ver quién consigue eso de Blogger."
+ }
+}
