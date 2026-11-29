@@ -3,7 +3,8 @@
 | File | What it holds |
 |---|---|
 | `top39.md` | My top 39 anime, with what each one meant to me. Edit it by hand. |
-| `mal.json` | My whole MyAnimeList list, trimmed: what the Anime tab's ▶ Play reads (#394). Written by `npm run mal`; don't edit it by hand. |
+| `mal.json` | My whole MyAnimeList list, trimmed: what Taste DNA and the ▶ Play game read (#394, #396). Written by `npm run mal`; don't edit it by hand. |
+| `top39-series.json` | The top 39 entries that are a whole series (Monogatari, Fate…), linked to their MyAnimeList shows. Every other entry is matched by its title. The build stops if an entry matches nothing. |
 
 ## Refresh the MyAnimeList list (whenever you like)
 

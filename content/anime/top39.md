@@ -5,7 +5,8 @@ Edit and push; the Anime tab rebuilds from this list.
 - Number each entry: `1. Title`. Write titles as `Romaji (English)`, e.g. `Shingeki no Kyojin (Attack on Titan)`;
   when both are the same (Bleach, Steins;Gate), write it once. Use each number from 1 to 39 once.
 - The lines under a title (until the next number) are its description.
-- Entries 11 to 39 are tucked behind a "See #11 to #39" link on the site.
+- On the site, the list sits under Taste DNA, each entry opening to its description, with my score and MyAnimeList's
+  next to it (from `mal.json`). A title has to match a show in `mal.json`; a whole series is linked in `top39-series.json`.
 
 1. Sword Art Online
 Very controversial, yes. But I have to give it #1 because of what it meant to me at a specific point in my life. In March 2019 I was stagnating, going through the motions: depressed, heavily masked, and unable to break the loop. I wasn't even traveling. Just work, eat, shit, sleep. Gaming and fishing were nice, but they only scratched the surface; something deeper was missing. I hadn't watched many anime before this (Bleach, AOT, Yosuga no Sora, To LOVE-Ru), so this one hit me like a freight train and triggered hyperfocus. It even breathed life back into me to do better at the gym (back then I used the gym to de-stress rather than truly enjoying being there). This anime was one of the cornerstones, alongside the Vraki writing I had done before, of what happened in October 2019: the #HusbandOutWorld project.

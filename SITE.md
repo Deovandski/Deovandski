@@ -67,7 +67,8 @@ Pages by `.github/workflows/deploy.yml` on every push to `main`.
 | Theater & Opera tab (Seen live and Wishlist sub-tabs, like Concert) | `content/theater.md` and `content/theater-wishlist.md`, show images in `content/theater/shows/` |
 | Gamer tab (games by category, with hours and a Steam/Xbox/PlayStation/PC chip) | categories in `content/gaming/categories.md`, hours in `content/gaming/steam-games.json`, `content/gaming/xbox-games.json` and `content/gaming/estimated.md` (estimates, hand-written) (refresh once a year: `content/gaming/README.md`); `src/components/reusable/HoursByCategory.astro`, with its other views (pie, sphere, orbits, days, shelf; `viewCategories()` in `src/lib/gamerCategories.ts`) and the Links box (`LinksMenu.astro`) |
 | Gamer tab Dino Ambush (the reverse dino game above the categories) | `src/components/reusable/DinoAmbush.astro`, behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |
-| Anime tab (top 39 anime, with descriptions) | `content/anime/top39.md` (numbered list) |
+| Anime tab: Taste DNA and my top 39 (folded into it, each entry opening to its description) | `src/components/AnimeFacet.astro`, data from `src/lib/anime.ts`; top 39 in `content/anime/top39.md` (numbered list), the series entries linked to their MyAnimeList shows in `content/anime/top39-series.json` |
+| Anime tab ▶ Play, Deo vs. the Crowd | `src/components/reusable/HigherLower.astro`, its shows from `src/pages/anime-duels.json.ts` (`src/lib/anime.ts`); see "Tab ▶ Play gimmicks" |
 | Anime tab, my MyAnimeList list (what its ▶ Play reads, #394) | `content/anime/mal.json`, written by `npm run mal` (`scripts/mal-anime.mjs`; steps in `content/anime/README.md`) |
 | Potato tab, TV shows sub-tab (top 39) | `content/tv/top39.md` (numbered list) |
 | Potato tab, Movies sub-tab (top 39) | `content/movies/top39.md` (numbered list) |

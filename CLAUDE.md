@@ -244,10 +244,14 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
   (graph or table) and a lamp per repo. There's no repo picker.
 - **Kanban board columns** would need a token with `read:project`; not pulled today.
 
-## MyAnimeList list (Anime ▶ Play)
+## MyAnimeList list (Anime tab)
 
-The Anime tab's gimmick reads `content/anime/mal.json`, Deo's MyAnimeList list, a data pull like Steam and GitHub:
+The Anime tab reads `content/anime/mal.json`, Deo's MyAnimeList list, a data pull like Steam and GitHub:
 run `npm run mal` in PowerShell from the repo folder and commit the file (#394). Steps in `content/anime/README.md`.
+`src/lib/anime.ts` is the one source for both uses (#396): **Taste DNA** at the top of the tab (`AnimeFacet.astro`, with
+`BarList` and `SplitBar` charts and his top 39 folded in) and the ▶ Play game **Deo vs. the Crowd** (`HigherLower`, its
+shows served from `/anime-duels.json`). Every top 39 title must match a show in `mal.json` (series in
+`content/anime/top39-series.json`), or the build stops.
 
 - **No key:** the list is public, so the script reads what MAL's own list page loads (`load.json`, 300 shows a request,
   1.5 s apart). With `$env:MAL_CLIENT_ID` it uses the official API instead (adds studios). The ID never goes in the repo.
