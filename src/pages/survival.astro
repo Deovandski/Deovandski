@@ -1,11 +1,13 @@
 ---
-// Survival guide (/survival/, #344): the Camping tab's offline survival guide. Short, punchy chapters in Deo's voice,
+// Survival guide (/survival/, #344): the Camping/Hiking tab's offline survival guide (in the header since #360). Short, punchy chapters in Deo's voice,
 // summarized from the U.S. Army survival manual FM 3-05.70 (content/survival/*.md, one file per chapter), each with a
 // pixel scene of Deo in survival mode (SurvivalScene). One page, so the service worker can keep all of it on the phone:
 // public/sw.js saves it when the app installs, and the "Save for offline" button re-saves it (after an update, or in a
 // browser that hasn't). Search, the "Help now" buttons and the chapter list work offline too.
 import Base from '../layouts/Base.astro';
 import SurvivalScene from '../components/reusable/SurvivalScene.astro';
+import FastTab from '../components/reusable/FastTab.astro';
+import Gimmick from '../components/Gimmick.astro';
 import { url } from '../lib/url';
 import { chapters, helpNow, disclaimer } from '../lib/survival';
 ---
@@ -24,7 +26,7 @@ import { chapters, helpNow, disclaimer } from '../lib/survival';
     </div>
 
     <header class="survival__head">
-      <p class="survival__kicker">Camping › Survival guide</p>
+      <p class="survival__kicker">Camping/Hiking › Survival guide</p>
       <h1>Survival guide</h1>
       <p class="survival__disclaimer" role="note">{disclaimer}</p>
       <p class="survival__lede">
@@ -64,6 +66,12 @@ import { chapters, helpNow, disclaimer } from '../lib/survival';
         }
       </ul>
     </nav>
+
+    <!-- The Field kit (#360): the same gimmick entry as Camping/Hiking's ▶ Play and the Playground, so its marks and a running
+         timer (local storage, `field-kit`) are shared, and it's kept offline with the rest of this page. -->
+    <FastTab title="🧰 Field kit" summary="Compass, GPS, marks, SOS, sun and timers" id="field-kit" class="survival__kit">
+      <Gimmick id="field-kit" />
+    </FastTab>
 
     <section class="survival__index" aria-labelledby="survival-index-h">
       <h2 id="survival-index-h">Chapters</h2>
@@ -107,7 +115,7 @@ import { chapters, helpNow, disclaimer } from '../lib/survival';
     <footer class="survival__foot">
       <p>
         Summarized from <cite>FM 3-05.70, Survival</cite> (U.S. Army, May 2002), a U.S. Government work. The pixel art is mine (well, pixel me).
-        <a href={url('/') + '#camping'}>Back to the Camping tab</a>.
+        <a href={url('/') + '#camping'}>Back to the Camping/Hiking tab</a>.
       </p>
     </footer>
   </div>
@@ -154,6 +162,18 @@ import { chapters, helpNow, disclaimer } from '../lib/survival';
   }
   .survival h2 {
     margin: 0 0 0.5rem;
+  }
+  /* The Field kit FastTab (#360), in a box like the sections around it. */
+  .survival :global(.survival__kit) {
+    margin: 1.2rem 0;
+    padding: 0.2rem 1.1rem;
+    border-radius: 14px;
+    background: var(--night-2, #0e1636);
+    border: 1px solid rgba(190, 200, 209, 0.14);
+    --fasttab-accent: var(--teal, #2ec4b6);
+  }
+  .survival :global(.survival__kit .fasttab__title) {
+    font-size: 1.2em;
   }
   .survival__status {
     font-weight: 700;
