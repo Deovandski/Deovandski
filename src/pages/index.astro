@@ -1099,6 +1099,22 @@ const nf = new Intl.NumberFormat('en-US');
 
     <section class="panel" role="region" id="panel-miku" aria-labelledby="tab-miku" tabindex="0" hidden>
       <GimmickPlay tab="miku" />
+      <LinksMenu
+        id="miku-links"
+        toggle="external"
+        items={[
+          {
+            links: [
+              { href: 'https://vocaloid.fandom.com/wiki/Mikunopolis_in_Los_Angeles', label: 'Mikunopolis, Los Angeles (2011)' },
+              { href: 'https://vocaloid.fandom.com/wiki/Hatsune_Miku_Magical_Mirai_2014', label: 'Magical Mirai, Osaka (2014)' },
+              { href: 'https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2021_Online', label: 'Miku Expo Online (2021)' },
+              { href: 'https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2024_North_America', label: 'Miku Expo, Boston (2024)' },
+              { href: 'https://vocaloid.fandom.com/wiki/Hatsune_Miku_Magical_Mirai_2024', label: 'Magical Mirai, Fukuoka (2024)' },
+              { href: 'https://vocaloid.fandom.com/wiki/HATSUNE_MIKU_EXPO_2026_North_America', label: 'Miku Expo, Chicago (2026)' },
+            ],
+          },
+        ]}
+      />
       <Sections
         data={mikuConcerts}
         id="miku"
