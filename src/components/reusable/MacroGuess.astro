@@ -1,0 +1,905 @@
+---
+/**
+ * MacroGuess: "Guess the macros" (#379), the Gym tab's ▶ Play. A food shows on a scanner screen; you slide Carbs,
+ * Protein and Fat to say where its calories come from, then press OK. Each guess counts when it's within `tolerance`
+ * points of the real share. The three sliders always add up to 100%: moving one shares the rest between the other
+ * two, in the same proportion they had. Some foods are gotchas (a "protein" bar that's mostly carbs and fat, peanut
+ * butter that's mostly fat, cereal with a quarter of a day's added sugar); those get a badge and the sugar line.
+ * A round is `perRound` foods, at least a few of them gotchas. The best round is saved in this browser (saveKey).
+ * Its look follows the Field kit (FieldKit.astro): a chunky case, a screen, controls under it and OK to the right.
+ *
+ * Reusable on purpose: no imports; safe to use several times on a page. Everything comes in as props.
+ *
+ *   <MacroGuess foods={foods} saveKey="macro-guess" />
+ *
+ * Props:
+ *   foods      [{ id, name, serving, img, carbs, protein, fat, sugar?, added?, fiber?, gotcha?, note?, source? }]
+ *              grams per serving; img is a picture URL (a square, about 256px). The share of calories is worked out
+ *              with 4 kcal per gram of carbs or protein and 9 per gram of fat.
+ *   perRound   foods per round (default 10).
+ *   tolerance  how close a guess must be, in percentage points (default 10).
+ *   saveKey    local storage key for the best round ('' saves nothing).
+ *   brand      the word on the case (default "MACRO SCANNER").
+ *   label      what it is, for screen readers.
+ *
+ * Theming: --mg-body (the case), --mg-screen, --mg-ink, --mg-carbs, --mg-protein, --mg-fat, --mg-accent.
+ *
+ * Accessible: three labelled native sliders (arrow keys, Page Up/Down), each read out as a percentage; the result is
+ * announced politely and written out in words, never by colour alone. Reduced motion turns the animations off.
+ */
+interface Food {
+  id: string;
+  name: string;
+  serving: string;
+  img: string;
+  carbs: number;
+  protein: number;
+  fat: number;
+  sugar?: number | null;
+  added?: number | null;
+  fiber?: number | null;
+  gotcha?: boolean;
+  note?: string;
+  source?: string;
+}
+interface Props {
+  foods: Food[];
+  perRound?: number;
+  tolerance?: number;
+  saveKey?: string;
+  brand?: string;
+  label?: string;
+}
+const { foods, perRound = 10, tolerance = 10, saveKey = '', brand = 'MACRO SCANNER', label = 'Guess the macros: where a food’s calories come from' } = Astro.props;
+const round = Math.min(perRound, foods.length);
+const max = round * 3;
+const uid = `mg${Math.random().toString(36).slice(2, 8)}`;
+const macros = [
+  { k: 'c', name: 'Carbs' },
+  { k: 'p', name: 'Protein' },
+  { k: 'f', name: 'Fat' },
+];
+const strings: Record<string, string> = {
+  summary: `Best {n} of ${max}`,
+  count: 'Food {n} of {total}',
+  score: 'Score {n}',
+  ok: 'OK',
+  next: 'Next',
+  finish: 'See my score',
+  again: 'Play again',
+  rowGood: '✓ {real}%',
+  rowBad: '✗ {real}%',
+  srRow: '{macro}: you said {you}%, the real share is {real}%.',
+  nailed: 'Nailed it! All three within {tol} points.',
+  some: '{n} of 3 within {tol} points.',
+  none: 'None within {tol} points this time.',
+  grams: 'Per serving ({serving}): {c} g carbs, {p} g protein, {f} g fat.',
+  sugarAdded: 'Sugar: {s} g, {a} g of it added.',
+  sugarOnly: 'Sugar: {s} g.',
+  addedOnly: 'Added sugar: {a} g.',
+  noAdded: 'Sugar: {s} g, none of it added.',
+  fiber: 'Fiber: {n} g (part of the carbs).',
+  done: '{n} of {max} points',
+  rank3: 'Macro master! You read food like a label.',
+  rank2: 'Label reader. A few gotchas got you.',
+  rank1: 'The gotchas won this round. Try again?',
+  best: 'Best: {n} of {max}',
+  newBest: 'New best!',
+  you: 'You',
+  real: 'Real',
+};
+const sources = [...new Set(foods.map((f) => f.source).filter(Boolean))].sort();
+---
+
+<section class="mg" data-macro-guess data-save-key={saveKey} data-per-round={round} data-tolerance={tolerance} aria-label={label}>
+  <div class="mg__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+  </div>
+  <ul class="mg__foods" hidden data-llms-skip>
+    {
+      foods.map((f) => (
+        <li
+          data-food
+          data-img={f.img}
+          data-c={f.carbs}
+          data-p={f.protein}
+          data-f={f.fat}
+          data-sugar={f.sugar ?? ''}
+          data-added={f.added ?? ''}
+          data-fiber={f.fiber ?? ''}
+          data-gotcha={f.gotcha ? '1' : ''}
+        >
+          <span data-name>{f.name}</span>
+          <span data-serving>{f.serving}</span>
+          <span data-note>{f.note ?? ''}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mg__case">
+    <div class="mg__brand">
+      <span aria-hidden="true">{brand}</span>
+      <span class="mg__count" data-count></span>
+      <span class="mg__score" data-score></span>
+    </div>
+
+    <div class="mg__screen" data-no-zoom>
+      <div class="mg__food" data-food-view>
+        <span class="mg__badge" data-badge hidden>Gotcha!</span>
+        <img class="mg__img" data-v-img alt="" width="256" height="256" data-no-zoom />
+        <div class="mg__label">
+          <p class="mg__name" data-v-name></p>
+          <p class="mg__serving" data-v-serving></p>
+        </div>
+      </div>
+      <p class="mg__q" data-question>Where do its calories come from?</p>
+
+      <div class="mg__result" data-result role="status" aria-live="polite" hidden>
+        <p class="mg__verdict" data-verdict></p>
+        <div class="mg__bars" aria-hidden="true">
+          <div class="mg__bar-row"><span class="mg__bar-label" data-k-you>You</span><div class="mg__bar" data-bar="you"></div></div>
+          <div class="mg__bar-row"><span class="mg__bar-label" data-k-real>Real</span><div class="mg__bar" data-bar="real"></div></div>
+        </div>
+        <p class="mg__sr" data-sr></p>
+        <p class="mg__grams" data-grams></p>
+        <p class="mg__sugar" data-sugar-line></p>
+        <p class="mg__note" data-v-note></p>
+      </div>
+
+      <div class="mg__end" data-end role="status" aria-live="polite" hidden>
+        <p class="mg__big" data-end-score></p>
+        <p class="mg__rank" data-end-rank></p>
+        <p class="mg__best" data-end-best></p>
+      </div>
+    </div>
+
+    <div class="mg__controls">
+      <div class="mg__sliders" data-sliders>
+        {
+          macros.map((m) => (
+            <div class={`mg__row mg__row--${m.k}`} data-row={m.k}>
+              <label class="mg__row-name" for={`${uid}-${m.k}`}>
+                {m.name}
+              </label>
+              <div class="mg__track">
+                <span class="mg__band" data-band hidden />
+                <span class="mg__mark" data-mark hidden />
+                <input id={`${uid}-${m.k}`} class="mg__range" type="range" min="0" max="100" step="1" value="33" data-range={m.k} />
+              </div>
+              <output class="mg__out" for={`${uid}-${m.k}`} data-out>
+                33%
+              </output>
+              <span class="mg__check" data-check />
+            </div>
+          ))
+        }
+      </div>
+      <button type="button" class="mg__ok" data-ok>OK</button>
+    </div>
+    <p class="mg__hint" data-hint>Slide carbs, protein and fat. They always add up to 100%, so moving one moves the other two.</p>
+  </div>
+
+  <details class="mg__src">
+    <summary>Where the numbers come from</summary>
+    <p>
+      Grams per serving from the USDA’s FoodData Central or the product’s own label. The game counts each as a share of calories: 4 kcal per gram of carbs or protein,
+      9 per gram of fat. Food pictures: Microsoft Fluent Emoji (MIT); the peanut butter jar, the protein bar and the cereal box are made-up look-alikes.
+    </p>
+    <ul>{sources.map((s) => <li>{s}</li>)}</ul>
+  </details>
+</section>
+
+<style>
+  .mg {
+    --_body: var(--mg-body, #2a2f3a);
+    --_screen: var(--mg-screen, #0f1626);
+    --_ink: var(--mg-ink, #eef2f7);
+    --_c: var(--mg-carbs, #f5b83d);
+    --_p: var(--mg-protein, #ef5a8a);
+    --_f: var(--mg-fat, #39c5bb);
+    --_accent: var(--mg-accent, #f5b83d);
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+  .mg [hidden] {
+    display: none !important;
+  }
+  .mg__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .mg__case {
+    padding: 14px 14px 12px;
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.14), transparent 40%),
+      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 5px),
+      var(--_body);
+    border: 4px solid #151922;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      0 8px 22px rgba(0, 0, 0, 0.5);
+  }
+  .mg__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 6px 10px;
+    font: 800 12px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 0.22em;
+    color: #d9dee8;
+  }
+  .mg__count {
+    margin-inline-start: auto;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+  .mg__score {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #10141c;
+    color: var(--_accent);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .mg__screen {
+    position: relative;
+    min-height: 200px;
+    padding: 14px;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+      var(--_screen);
+    color: var(--_ink);
+    box-shadow:
+      inset 0 3px 10px rgba(0, 0, 0, 0.6),
+      0 0 0 4px #0b0e14;
+  }
+  .mg__screen p {
+    max-width: none;
+  }
+  .mg__food {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+  .mg__img {
+    flex: none;
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    animation: mg-pop 0.35s ease-out;
+  }
+  @keyframes mg-pop {
+    from {
+      transform: scale(0.7) rotate(-6deg);
+      opacity: 0;
+    }
+  }
+  .mg__name {
+    margin: 0;
+    font: 800 clamp(1.15rem, 3.6vw, 1.5rem) / 1.15 var(--font-display, system-ui, sans-serif);
+  }
+  .mg__serving {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+  .mg__badge {
+    position: absolute;
+    inset-inline-start: -6px;
+    top: -6px;
+    z-index: 1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ff3d6e;
+    color: #fff;
+    font: 900 12px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-8deg);
+    box-shadow: 0 3px 10px rgba(255, 61, 110, 0.5);
+    animation: mg-stamp 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  @keyframes mg-stamp {
+    from {
+      transform: rotate(-8deg) scale(2.2);
+      opacity: 0;
+    }
+  }
+  .mg__q {
+    margin: 0.8rem 0 0;
+    font-weight: 700;
+    color: var(--_accent);
+  }
+  .mg__result,
+  .mg__end {
+    margin-top: 0.7rem;
+  }
+  .mg__verdict {
+    margin: 0 0 0.5rem;
+    font-weight: 800;
+  }
+  .mg__verdict.is-good {
+    color: #6ee7a8;
+  }
+  .mg__bars {
+    display: grid;
+    gap: 5px;
+  }
+  .mg__bar-row {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .mg__bar-label {
+    opacity: 0.8;
+    font-weight: 700;
+  }
+  .mg__bar {
+    display: flex;
+    height: 20px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  /* The segments are made by the script, so they need :global to get these styles. */
+  .mg__bar :global(.mg__seg) {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    color: #0f1626;
+    font: 800 11px/1 ui-monospace, 'Courier New', monospace;
+    transition: width 0.4s ease-out;
+  }
+  .mg__bar :global(.mg__seg + .mg__seg) {
+    border-inline-start: 2px solid var(--_screen);
+  }
+  .mg__bar :global(.mg__seg--c) {
+    background: var(--_c);
+  }
+  .mg__bar :global(.mg__seg--p) {
+    background: var(--_p);
+  }
+  .mg__bar :global(.mg__seg--f) {
+    background: var(--_f);
+  }
+  .mg__grams,
+  .mg__sugar,
+  .mg__note {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .mg__sugar.is-gotcha {
+    color: #ff8fab;
+    font-weight: 800;
+  }
+  .mg__note {
+    opacity: 0.9;
+    font-style: italic;
+  }
+  .mg__big {
+    margin: 0.4rem 0;
+    font: 900 2.2rem/1 var(--font-display, system-ui, sans-serif);
+    color: var(--_accent);
+    text-align: center;
+  }
+  .mg__rank,
+  .mg__best {
+    margin: 0.4rem 0 0;
+    text-align: center;
+  }
+  .mg__best {
+    opacity: 0.8;
+  }
+
+  /* Sliders under the screen, OK to their right (like the Field kit's chunky buttons). */
+  .mg__controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-top: 14px;
+    align-items: stretch;
+  }
+  .mg__sliders {
+    display: grid;
+    gap: 8px;
+  }
+  .mg__row {
+    --_m: var(--_c);
+    display: grid;
+    grid-template-columns: 4.4rem 1fr 3rem 3.4rem;
+    align-items: center;
+    gap: 8px;
+    color: #e6ebf3;
+    font: 700 13px/1.2 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  .mg__row--p {
+    --_m: var(--_p);
+  }
+  .mg__row--f {
+    --_m: var(--_f);
+  }
+  .mg__row-name {
+    overflow-wrap: anywhere;
+  }
+  .mg__row-name::before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-inline-end: 6px;
+    border-radius: 2px;
+    background: var(--_m);
+  }
+  .mg__track {
+    --_thumb: 26px;
+    position: relative;
+    height: 32px;
+  }
+  .mg__range {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .mg__range::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--_m) var(--v, 33%), rgba(255, 255, 255, 0.12) var(--v, 33%));
+  }
+  .mg__range::-moz-range-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .mg__range::-moz-range-progress {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--_m);
+  }
+  .mg__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    margin-top: -8px;
+    border-radius: 50%;
+    background: #f4f6fa;
+    border: 4px solid var(--_m);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+  .mg__range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f4f6fa;
+    border: 4px solid var(--_m);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+  .mg__range:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+  .mg__range:disabled {
+    cursor: default;
+  }
+  /* The real share and the ±tolerance band, placed where the thumb's centre would sit. */
+  .mg__mark,
+  .mg__band {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .mg__band {
+    height: 20px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    outline: 1px dashed rgba(255, 255, 255, 0.45);
+  }
+  .mg__mark {
+    z-index: 2;
+    width: 4px;
+    height: 30px;
+    margin-inline-start: -2px;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 0 0 2px #0b0e14;
+  }
+  .mg__out {
+    text-align: end;
+    font: 800 15px/1 ui-monospace, 'Courier New', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .mg__check {
+    font: 800 13px/1 ui-monospace, 'Courier New', monospace;
+    white-space: nowrap;
+  }
+  .mg__check.is-good {
+    color: #6ee7a8;
+  }
+  .mg__check.is-bad {
+    color: #ff8fab;
+  }
+  .mg__ok {
+    min-width: 5.2rem;
+    min-height: 56px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 3px solid #151922;
+    background: linear-gradient(180deg, #ffd56b, var(--_accent));
+    color: #1b1f27;
+    font: 900 20px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow:
+      0 5px 0 #151922,
+      inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  }
+  .mg__ok:active {
+    transform: translateY(3px);
+    box-shadow:
+      0 2px 0 #151922,
+      inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  }
+  .mg__ok:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .mg__hint {
+    margin: 10px 4px 0;
+    max-width: none;
+    color: #b8c0cc;
+    font-size: 0.8rem;
+  }
+  .mg__src {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--muted, #9aa4b2);
+  }
+  .mg__src summary {
+    cursor: pointer;
+  }
+  .mg__src ul {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  @media (max-width: 480px) {
+    .mg__case {
+      padding: 10px 10px 10px;
+    }
+    .mg__brand {
+      gap: 8px;
+      margin-inline: 2px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+    .mg__score {
+      white-space: nowrap;
+    }
+    .mg__img {
+      width: 88px;
+      height: 88px;
+    }
+    .mg__row {
+      grid-template-columns: 1fr 2.8rem 3.2rem;
+      grid-template-areas: 'name out check' 'track track track';
+      row-gap: 0;
+    }
+    .mg__row-name {
+      grid-area: name;
+    }
+    .mg__track {
+      grid-area: track;
+    }
+    .mg__out {
+      grid-area: out;
+    }
+    .mg__check {
+      grid-area: check;
+      text-align: end;
+    }
+    .mg__ok {
+      min-width: 4.2rem;
+      padding: 0 10px;
+      font-size: 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mg__img,
+    .mg__badge {
+      animation: none;
+    }
+    .mg__bar :global(.mg__seg) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Food = {
+    name: string;
+    serving: string;
+    note: string;
+    img: string;
+    g: [number, number, number];
+    sugar: number | null;
+    added: number | null;
+    fiber: number | null;
+    gotcha: boolean;
+  };
+  const KEYS = ['c', 'p', 'f'] as const;
+
+  // Share of calories, whole numbers that add up to 100 (largest remainder).
+  const split = (g: [number, number, number]) => {
+    const kcal = [g[0] * 4, g[1] * 4, g[2] * 9];
+    const total = kcal.reduce((a, b) => a + b, 0) || 1;
+    const raw = kcal.map((k) => (k * 100) / total);
+    const out = raw.map(Math.floor);
+    let left = 100 - out.reduce((a, b) => a + b, 0);
+    [0, 1, 2]
+      .sort((a, b) => raw[b] - out[b] - (raw[a] - out[a]))
+      .forEach((i) => {
+        if (left > 0) {
+          out[i] += 1;
+          left -= 1;
+        }
+      });
+    return out;
+  };
+  const shuffle = <T,>(a: T[]) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+  const num = (v: string | undefined) => (v === undefined || v === '' ? null : Number(v));
+  const fmt = (n: number) => String(Math.round(n * 10) / 10);
+
+  document.querySelectorAll<HTMLElement>('[data-macro-guess]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const words: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>('.mg__strings [data-k]').forEach((el) => (words[el.dataset.k!] = el.textContent ?? ''));
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+
+    const foods: Food[] = [...root.querySelectorAll<HTMLElement>('[data-food]')].map((li) => ({
+      name: li.querySelector('[data-name]')?.textContent ?? '',
+      serving: li.querySelector('[data-serving]')?.textContent ?? '',
+      note: li.querySelector('[data-note]')?.textContent ?? '',
+      img: li.dataset.img ?? '',
+      g: [Number(li.dataset.c), Number(li.dataset.p), Number(li.dataset.f)],
+      sugar: num(li.dataset.sugar),
+      added: num(li.dataset.added),
+      fiber: num(li.dataset.fiber),
+      gotcha: li.dataset.gotcha === '1',
+    }));
+    const perRound = Math.min(Number(root.dataset.perRound) || 10, foods.length);
+    const tol = Number(root.dataset.tolerance) || 10;
+    const saveKey = root.dataset.saveKey ?? '';
+    const max = perRound * 3;
+
+    const load = (): { best?: number; rounds?: number } => {
+      if (!saveKey) return {};
+      try {
+        return JSON.parse(localStorage.getItem(saveKey) ?? '{}') ?? {};
+      } catch {
+        return {};
+      }
+    };
+    const store = (s: object) => {
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(s));
+      } catch {
+        /* private mode: play on without saving */
+      }
+    };
+
+    const ranges = KEYS.map((k) => $<HTMLInputElement>(`[data-range="${k}"]`));
+    const rows = KEYS.map((k) => $(`[data-row="${k}"]`));
+    const macroNames = rows.map((r) => r.querySelector('label')?.textContent?.trim() ?? '');
+    const ok = $<HTMLButtonElement>('[data-ok]');
+    const img = $<HTMLImageElement>('[data-v-img]');
+    let vals = [34, 33, 33];
+    let order: Food[] = [];
+    let at = 0;
+    let score = 0;
+    let answered = false;
+    let over = false;
+
+    const paint = () => {
+      ranges.forEach((r, i) => {
+        r.value = String(vals[i]);
+        r.style.setProperty('--v', `${vals[i]}%`);
+        r.setAttribute('aria-valuetext', `${vals[i]}%`);
+        rows[i].querySelector('[data-out]')!.textContent = `${vals[i]}%`;
+      });
+    };
+    // Move one slider; the other two share what's left in the proportion they had.
+    const setVal = (i: number, v: number) => {
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      const [a, b] = [0, 1, 2].filter((j) => j !== i);
+      const rest = 100 - v;
+      const sum = vals[a] + vals[b];
+      const na = sum === 0 ? Math.floor(rest / 2) : Math.round((rest * vals[a]) / sum);
+      vals[i] = v;
+      vals[a] = na;
+      vals[b] = rest - na;
+      paint();
+    };
+    ranges.forEach((r, i) => r.addEventListener('input', () => setVal(i, Number(r.value))));
+
+    // A thumb's centre sits half a thumb in from each end of the track.
+    const place = (el: HTMLElement, pct: number, width = 0) => {
+      const t = 'var(--_thumb)';
+      el.style.insetInlineStart = `calc(${t} / 2 + (100% - ${t}) * ${pct / 100})`;
+      if (width) el.style.width = `calc((100% - ${t}) * ${width / 100})`;
+    };
+
+    const bar = (el: HTMLElement, parts: number[]) => {
+      el.replaceChildren(
+        ...parts.map((p, i) => {
+          const s = document.createElement('span');
+          s.className = `mg__seg mg__seg--${KEYS[i]}`;
+          s.style.width = `${p}%`;
+          s.textContent = p >= 12 ? `${p}%` : '';
+          return s;
+        }),
+      );
+    };
+
+    const header = () => {
+      $('[data-count]').textContent = over ? '' : msg('count', { n: at + 1, total: perRound });
+      $('[data-score]').textContent = msg('score', { n: score });
+    };
+
+    const show = () => {
+      const f = order[at];
+      answered = false;
+      vals = [34, 33, 33];
+      paint();
+      ranges.forEach((r) => (r.disabled = false));
+      rows.forEach((row) => {
+        (row.querySelector('[data-mark]') as HTMLElement).hidden = true;
+        (row.querySelector('[data-band]') as HTMLElement).hidden = true;
+        const c = row.querySelector('[data-check]') as HTMLElement;
+        c.textContent = '';
+        c.className = 'mg__check';
+      });
+      img.src = f.img;
+      img.alt = f.name;
+      // Restart the pop-in.
+      img.style.animation = 'none';
+      void img.offsetWidth;
+      img.style.animation = '';
+      $('[data-v-name]').textContent = f.name;
+      $('[data-v-serving]').textContent = f.serving;
+      $('[data-badge]').hidden = true;
+      $('[data-question]').hidden = false;
+      $('[data-result]').hidden = true;
+      $('[data-end]').hidden = true;
+      $('[data-food-view]').hidden = false;
+      $('[data-sliders]').hidden = false;
+      $('[data-hint]').hidden = false;
+      ok.textContent = msg('ok');
+      header();
+    };
+
+    const reveal = () => {
+      const f = order[at];
+      const real = split(f.g);
+      let hits = 0;
+      const sr: string[] = [];
+      rows.forEach((row, i) => {
+        const good = Math.abs(vals[i] - real[i]) <= tol;
+        if (good) hits += 1;
+        const mark = row.querySelector('[data-mark]') as HTMLElement;
+        const band = row.querySelector('[data-band]') as HTMLElement;
+        place(mark, real[i]);
+        const lo = Math.max(0, real[i] - tol);
+        const hi = Math.min(100, real[i] + tol);
+        place(band, lo, hi - lo);
+        mark.hidden = false;
+        band.hidden = false;
+        const c = row.querySelector('[data-check]') as HTMLElement;
+        c.textContent = msg(good ? 'rowGood' : 'rowBad', { real: real[i] });
+        c.className = `mg__check ${good ? 'is-good' : 'is-bad'}`;
+        sr.push(msg('srRow', { macro: macroNames[i], you: vals[i], real: real[i] }));
+      });
+      score += hits;
+      ranges.forEach((r) => (r.disabled = true));
+      const verdict = $('[data-verdict]');
+      verdict.textContent = hits === 3 ? msg('nailed', { tol }) : hits ? msg('some', { n: hits, tol }) : msg('none', { tol });
+      verdict.classList.toggle('is-good', hits === 3);
+      bar($('[data-bar="you"]'), vals);
+      bar($('[data-bar="real"]'), real);
+      $('[data-sr]').textContent = sr.join(' ');
+      $('[data-grams]').textContent = msg('grams', { serving: f.serving, c: fmt(f.g[0]), p: fmt(f.g[1]), f: fmt(f.g[2]) });
+      const sugarEl = $('[data-sugar-line]');
+      let sugar = '';
+      if (f.sugar !== null && f.added !== null) sugar = f.added > 0 ? msg('sugarAdded', { s: fmt(f.sugar), a: fmt(f.added) }) : msg('noAdded', { s: fmt(f.sugar) });
+      else if (f.sugar !== null) sugar = msg('sugarOnly', { s: fmt(f.sugar) });
+      else if (f.added !== null) sugar = msg('addedOnly', { a: fmt(f.added) });
+      if (f.fiber) sugar += `${sugar ? ' ' : ''}${msg('fiber', { n: fmt(f.fiber) })}`;
+      sugarEl.textContent = sugar;
+      sugarEl.hidden = !sugar;
+      sugarEl.classList.toggle('is-gotcha', f.gotcha && (f.added ?? 0) > 0);
+      $('[data-v-note]').textContent = f.note;
+      $('[data-v-note]').hidden = !f.note;
+      $('[data-badge]').hidden = !f.gotcha;
+      $('[data-question]').hidden = true;
+      $('[data-result]').hidden = false;
+      answered = true;
+      ok.textContent = at + 1 < perRound ? msg('next') : msg('finish');
+      header();
+    };
+
+    const end = () => {
+      over = true;
+      const save = load();
+      const isBest = score > (save.best ?? -1);
+      const best = Math.max(score, save.best ?? 0);
+      store({ best, rounds: (save.rounds ?? 0) + 1 });
+      $('[data-food-view]').hidden = true;
+      $('[data-question]').hidden = true;
+      $('[data-result]').hidden = true;
+      $('[data-sliders]').hidden = true;
+      $('[data-hint]').hidden = true;
+      $('[data-end]').hidden = false;
+      $('[data-end-score]').textContent = msg('done', { n: score, max });
+      const share = score / max;
+      $('[data-end-rank]').textContent = msg(share >= 0.8 ? 'rank3' : share >= 0.55 ? 'rank2' : 'rank1');
+      $('[data-end-best]').textContent = `${isBest && (save.rounds ?? 0) > 0 ? `${msg('newBest')} ` : ''}${msg('best', { n: best, max })}`;
+      ok.textContent = msg('again');
+      header();
+    };
+
+    // A round: a few gotchas for sure, the rest at random.
+    const start = () => {
+      const gotchas = shuffle(foods.filter((f) => f.gotcha));
+      const rest = shuffle(foods.filter((f) => !f.gotcha));
+      const g = Math.min(gotchas.length, Math.max(3, Math.round(perRound * 0.4)));
+      order = shuffle([...gotchas.slice(0, g), ...rest.slice(0, perRound - g), ...gotchas.slice(g)].slice(0, perRound));
+      at = 0;
+      score = 0;
+      over = false;
+      show();
+    };
+
+    ok.addEventListener('click', () => {
+      if (over) return start();
+      if (!answered) return reveal();
+      at += 1;
+      if (at < perRound) show();
+      else end();
+    });
+
+    // The bar labels come from the strings, so they're translated with the page.
+    $('[data-k-you]').textContent = msg('you');
+    $('[data-k-real]').textContent = msg('real');
+    start();
+  });
+</script>

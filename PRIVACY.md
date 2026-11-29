@@ -13,6 +13,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the pixel pets (`pixel-pet:<name>`);
 - Cook the perfect egg's best rating per egg and its sound setting (`perfect-egg`);
 - Whack-a-Miku's best score (`whack-a-miku`);
+- Guess the macros' best round and how many rounds you've played (`macro-guess`);
 - Where in the World Was Deo?'s best score (`where-was-deo`);
 - Ice fishing's count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (`ice-fishing`);
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);

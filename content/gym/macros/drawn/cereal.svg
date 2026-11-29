@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A made-up box of frosted corn flakes for the Gym tab's "Guess the macros" (#379). Drawn for the site; no real brand or mascot. -->
+  <defs>
+    <linearGradient id="front" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fb8ff"/><stop offset="1" stop-color="#1f6fd6"/></linearGradient>
+    <linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#1a5bb0"/><stop offset="1" stop-color="#123f7d"/></linearGradient>
+    <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#4fa3e8"/></linearGradient>
+    <linearGradient id="bowl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d7ea"/></linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="132" cy="236" rx="84" ry="12" fill="url(#shadow)"/>
+  <path d="M184 34 L208 22 V214 L184 232 Z" fill="url(#side)"/>
+  <path d="M56 34 L80 22 H208 L184 34 Z" fill="url(#top)"/>
+  <rect x="56" y="34" width="128" height="198" rx="4" fill="url(#front)"/>
+  <rect x="56" y="34" width="128" height="198" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <text x="120" y="70" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24" fill="#fff" stroke="#123f7d" stroke-width="1">SNOW</text>
+  <text x="120" y="96" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24" fill="#ffd84d" stroke="#123f7d" stroke-width="1">CRUNCH</text>
+  <text x="120" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#fff" letter-spacing="1">FROSTED CORN FLAKES</text>
+  <!-- bowl of flakes -->
+  <g transform="translate(120 172)">
+    <g fill="#f4b23c" stroke="#c9801d" stroke-width="1.5">
+      <path d="M-34 -14 l14 -8 l10 6 l-12 9 z"/><path d="M-12 -22 l13 -5 l9 9 l-14 5 z"/><path d="M8 -18 l14 -4 l6 10 l-15 4 z"/><path d="M24 -10 l10 -6 l8 9 l-12 4 z"/><path d="M-20 -6 l12 -6 l9 7 l-12 6 z"/><path d="M2 -6 l13 -4 l7 8 l-14 4 z"/>
+    </g>
+    <g fill="#fff"><circle cx="-24" cy="-18" r="1.8"/><circle cx="-4" cy="-24" r="1.8"/><circle cx="16" cy="-16" r="1.8"/><circle cx="30" cy="-8" r="1.8"/><circle cx="-10" cy="-4" r="1.8"/><circle cx="10" cy="-2" r="1.8"/></g>
+    <path d="M-46 -6 H46 Q44 30 0 34 Q-44 30 -46 -6 Z" fill="url(#bowl)"/>
+    <path d="M-46 -6 H46" stroke="#9fb4d0" stroke-width="2"/>
+  </g>
+  <g fill="#fff" opacity=".9">
+    <path d="M78 130 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"/><path d="M164 128 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/><path d="M168 214 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"/>
+  </g>
+  <path d="M64 44 V222" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+</svg>

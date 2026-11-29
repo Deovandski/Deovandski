@@ -28,6 +28,7 @@ and a project without translations just shows the English.
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author tab ▶ Play and the Playground (#376) |
+| [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
@@ -1648,6 +1649,30 @@ its title.
 | `label` | none | What the list is called, for screen readers. |
 
 Theme with `--cards-accent`, `--cards-border`, `--cards-bg`, `--cards-text`, `--cards-muted` and `--cards-ink`.
+
+## MacroGuess
+
+```astro
+---
+import MacroGuess from './reusable/MacroGuess.astro';
+---
+<MacroGuess foods={foods} saveKey="macro-guess" />
+```
+
+`foods` is a list of `{ id, name, serving, img, carbs, protein, fat, sugar?, added?, fiber?, gotcha?, note?, source? }`, with grams
+per serving. The game turns them into a share of calories (4 kcal per gram of carbs or protein, 9 per gram of fat). On this
+site they come from `content/gym/macros.json`, with each food's picture at `content/gym/macros/<id>.png` (Gimmick.astro).
+
+| Prop | Default | |
+|---|---|---|
+| `foods` | required | The foods (above). `img` is a square picture URL (about 256px). `gotcha: true` adds the badge and shows the added sugar in pink. |
+| `perRound` | `10` | Foods per round. Each round takes a few gotchas for sure, the rest at random. |
+| `tolerance` | `10` | How close a guess has to be, in percentage points, to count. |
+| `saveKey` | `''` | Local storage key for the best round and the rounds played (`''` saves nothing). |
+| `brand` | `MACRO SCANNER` | The word on the case. |
+| `label` | (a description) | What it is, for screen readers. |
+
+Theming: `--mg-body`, `--mg-screen`, `--mg-ink`, `--mg-carbs`, `--mg-protein`, `--mg-fat`, `--mg-accent`.
 
 ## PortalCard
 

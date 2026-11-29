@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A made-up "protein" chocolate cereal bar for the Gym tab's "Guess the macros" (#379). Drawn for the site; no real brand. -->
+  <defs>
+    <linearGradient id="wrap" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset=".45" stop-color="#1c1f26"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset=".5" stop-color="#ffb400"/><stop offset="1" stop-color="#e08a00"/></linearGradient>
+    <linearGradient id="choc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5432"/><stop offset=".5" stop-color="#5e3420"/><stop offset="1" stop-color="#3d2014"/></linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="128" cy="206" rx="104" ry="14" fill="url(#shadow)"/>
+  <g transform="rotate(-14 128 128)">
+    <!-- the bar poking out of the torn end -->
+    <rect x="176" y="96" width="62" height="66" rx="10" fill="url(#choc)"/>
+    <g fill="#c58a5c" opacity=".9">
+      <circle cx="192" cy="112" r="4"/><circle cx="208" cy="106" r="3"/><circle cx="222" cy="118" r="4"/><circle cx="198" cy="130" r="3"/><circle cx="216" cy="138" r="4"/><circle cx="228" cy="150" r="3"/><circle cx="190" cy="150" r="4"/><circle cx="206" cy="154" r="3"/>
+    </g>
+    <path d="M182 102 Q206 92 234 104" stroke="#a8714a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+    <!-- wrapper -->
+    <path d="M14 92 L22 98 L14 104 L22 110 L14 116 L22 122 L14 128 L22 134 L14 140 L22 146 L14 152 L22 158 L14 164 L186 166 L180 156 L188 146 L180 136 L188 126 L180 116 L188 106 L180 96 L186 90 Z" fill="url(#wrap)"/>
+    <path d="M22 96 H184" stroke="#fff" stroke-opacity=".18" stroke-width="4"/>
+    <rect x="28" y="103" width="110" height="24" rx="4" fill="url(#gold)"/>
+    <text x="83" y="121" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#1c1f26">12g PROTEIN!</text>
+    <text x="30" y="146" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="18" fill="#fff">SWOLE</text>
+    <text x="30" y="160" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#ffd84d" letter-spacing="1.5">CHOCO CRUNCH BAR</text>
+    <g transform="translate(161 117)">
+      <circle r="17" fill="#ffb400"/><circle r="17" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M-9 -2 H9 M-6 -8 V4 M6 -8 V4" stroke="#1c1f26" stroke-width="4" stroke-linecap="round"/>
+      <rect x="-11" y="-10" width="4" height="16" rx="1" fill="#1c1f26"/><rect x="7" y="-10" width="4" height="16" rx="1" fill="#1c1f26"/>
+    </g>
+  </g>
+</svg>

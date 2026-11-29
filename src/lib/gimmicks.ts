@@ -18,6 +18,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'death-clock', title: 'Your death clock vs mine', tab: 'death', tabName: 'Death', n: 22 },
   { id: 'dice-tray', title: 'Dice tray', tab: 'dnd', tabName: 'D&D', inline: true, n: 3 },
   { id: 'dino-ambush', title: 'Dino Ambush', tab: 'gamer', tabName: 'Gamer', n: 4 },
+  { id: 'macro-guess', title: 'Guess the macros', tab: 'gym', tabName: 'Gym', inline: true, n: 23 },
   { id: 'hoow-playground', title: 'Visit the #HusbandOutWorld Playground!', tab: 'author', tabName: 'Author', inline: true, n: 22 },
   { id: 'field-kit', title: 'Field kit', tab: 'camping', tabName: 'Camping/Hiking', inline: true, n: 21 },
   { id: 'drum-kit', title: 'Drum kit', tab: 'musician', tabName: 'Musician', n: 5 },
