@@ -7,6 +7,9 @@ its pictures under it, like the Cooking tab. Games are shown A to Z.
 - Name pictures `YYYY-MM-DD-HHMMSS-<What's-in-it>.jpg`: the local date and time taken (the date is the caption) and a
   short description (the photo viewer's caption, after the game's name; a double dash `--` for a hyphen). About 2400px on
   the long side, metadata (EXIF, GPS) stripped, like Cooking.
-- A name a folder can't hold (a colon) goes in `names.json`: `{ "Firefly-The-Game": "Firefly: The Game" }`.
+- `games.json` holds, per game folder, a name the folder can't (a colon) and its win/loss record for the glass
+  `WinLossMeter` under its banner (#364): `{ "Firefly-The-Game": { "name": "Firefly: The Game", "record": 0.5 } }`.
+  `record` runs from -1 (all wins) through 0 (even, the middle) to 1 (all losses); "½ into loss" is 0.5, counted from
+  the middle. `"off"` shows the meter turned off; leave `record` out for no meter.
 - Card games go in `content/cardgames/` the same way.
 - Drop pictures in and push; the tab rebuilds.

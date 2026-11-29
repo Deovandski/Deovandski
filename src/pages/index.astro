@@ -5,6 +5,7 @@ import GimmickPlay from '../components/GimmickPlay.astro';
 import ThemeGallery from '../components/reusable/ThemeGallery.astro';
 import DayGallery from '../components/reusable/DayGallery.astro';
 import BannerGallery from '../components/reusable/BannerGallery.astro';
+import WinLossMeter from '../components/reusable/WinLossMeter.astro';
 import '@fontsource/im-fell-english/400-italic.css';
 import Ranking from '../components/Ranking.astro';
 import TravelerFacet from '../components/TravelerFacet.astro';
@@ -500,18 +501,23 @@ const campTrips = [
 const dnd = loadSections('content/dnd.md', 'content/dnd');
 // Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
 // under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
-// An optional names.json in the folder gives a game its real name where a folder can't (colons): { "Firefly-The-Game": "Firefly: The Game" }.
+// An optional games.json in the folder gives each game folder its real name where a folder can't (colons) and its
+// win/loss record for the WinLossMeter under its banner (#364): { "Firefly-The-Game": { "name": "Firefly: The Game",
+// "record": 0.5 } }. record runs from -1 (all wins) through 0 (even) to 1 (all losses), or "off"; leave it out for none.
+type GameInfo = { name?: string; record?: number | 'off' };
 const gameGroups = (dir: string) => {
-  const namesFile = resolve(dir, 'names.json');
-  const names: Record<string, string> = existsSync(namesFile) ? JSON.parse(readFileSync(namesFile, 'utf8')) : {};
+  const infoFile = resolve(dir, 'games.json');
+  const info: Record<string, GameInfo> = existsSync(infoFile) ? JSON.parse(readFileSync(infoFile, 'utf8')) : {};
   // loadThemes ids a theme by its folder name, lower case.
-  const nameFor = (id: string) => names[Object.keys(names).find((k) => k.toLowerCase() === id) ?? ''];
+  const infoFor = (id: string): GameInfo => info[Object.keys(info).find((k) => k.toLowerCase() === id) ?? ''] ?? {};
   return loadThemes(dir, 'Game night')
     .themes.map((t) => {
-      const title = nameFor(t.id) ?? t.label;
+      const { name, record } = infoFor(t.id);
+      const title = name ?? t.label;
       return {
         id: t.id,
         title,
+        record,
         photos: t.photos.map((p) => ({ ...p, alt: `${title}. ${p.alt}`, date: /^\d{4}-\d{2}-\d{2}/.test(p.file) ? p.file.slice(0, 10) : null })),
       };
     })
@@ -1154,12 +1160,16 @@ const nf = new Intl.NumberFormat('en-US');
     <section class="panel" role="region" id="panel-boardgames" aria-labelledby="tab-boardgames" tabindex="0" hidden>
       <div id="boardgames-board" role="region" aria-labelledby="sub-boardgames-board" data-sub-panel>
         <div class="story"><p>These are some of my fav board games!</p></div>
-        <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way." />
+        <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way.">
+          {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
+        </BannerGallery>
       </div>
       <div id="boardgames-cards" role="region" aria-labelledby="sub-boardgames-cards" data-sub-panel hidden>
-        <MtgScore />
         <div class="story"><p>These are some of my fav card games!</p></div>
-        <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way." />
+        <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way.">
+          {(g: { id: string; record?: number | 'off' }) =>
+            g.id === 'magic-the-gathering' ? <MtgScore /> : g.record !== undefined && <WinLossMeter value={g.record} />}
+        </BannerGallery>
       </div>
     </section>
 
