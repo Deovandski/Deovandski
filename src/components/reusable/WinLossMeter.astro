@@ -1,0 +1,262 @@
+---
+/**
+ * WinLossMeter: a game's win/loss record on a glass tube. A colour spectrum runs from Win at one end to Loss at the
+ * other, and an LED sits inside the glass where the record falls: a strong, white-hot centre with a soft, diffuse glow
+ * spreading through the tube in the colour of that spot. Turned off, the tube goes dim and the LED goes dark.
+ * Made for the Board/Card Games tab (#364): one under each game's banner.
+ *
+ *   ---
+ *   import WinLossMeter from './reusable/WinLossMeter.astro';
+ *   ---
+ *   <WinLossMeter value={0.75} />            <!-- three quarters of the way from the middle into Loss -->
+ *   <WinLossMeter value={-1} />              <!-- all the way into Win -->
+ *   <WinLossMeter value={0} />               <!-- neutral, the middle -->
+ *   <WinLossMeter value="off" />             <!-- not rated -->
+ *
+ * Props:
+ *   value      a number from -1 (all wins) through 0 (even, the middle) to 1 (all losses), or "off". Out of range is clamped.
+ *   win        the Win end's word. Default "Win".
+ *   loss       the Loss end's word. Default "Loss".
+ *   label      what the meter is, for screen readers. Default "Win–loss record".
+ *   words      the spoken reading for each band, from all wins to all losses, plus "off":
+ *              { allWins, mostlyWins, moreWins, even, moreLosses, mostlyLosses, allLosses, off }. Defaults in English.
+ *   class      extra class.
+ *
+ * Accessible: role="meter" (-100 to 100) named by a visually hidden sentence ("Win–loss record: mostly losses"), so a
+ * translated page translates it; "off" is a plain image with its own sentence. The glow's slow breathing stops under
+ * prefers-reduced-motion.
+ * Theming (CSS custom properties, all with fallbacks): --wlm-win (default Miku teal #39c5bb), --wlm-mid (#e9e7f2),
+ * --wlm-loss (Miku pink #e12885), --wlm-height (the tube, default 18px), --wlm-width (the whole meter, default 26rem),
+ * --wlm-ink (the end words).
+ */
+interface Words {
+  allWins: string;
+  mostlyWins: string;
+  moreWins: string;
+  even: string;
+  moreLosses: string;
+  mostlyLosses: string;
+  allLosses: string;
+  off: string;
+}
+interface Props {
+  value: number | 'off';
+  win?: string;
+  loss?: string;
+  label?: string;
+  words?: Partial<Words>;
+  class?: string;
+}
+const { value, win = 'Win', loss = 'Loss', label = 'Win–loss record', words = {}, class: className } = Astro.props;
+const w: Words = {
+  allWins: 'all wins',
+  mostlyWins: 'mostly wins',
+  moreWins: 'more wins than losses',
+  even: 'even',
+  moreLosses: 'more losses than wins',
+  mostlyLosses: 'mostly losses',
+  allLosses: 'all losses',
+  off: 'not rated',
+  ...words,
+};
+const off = value === 'off' || typeof value !== 'number' || Number.isNaN(value);
+const v = off ? 0 : Math.max(-1, Math.min(1, value as number));
+const reading = off
+  ? w.off
+  : v <= -0.875
+    ? w.allWins
+    : v <= -0.375
+      ? w.mostlyWins
+      : v < -0.125
+        ? w.moreWins
+        : v <= 0.125
+          ? w.even
+          : v < 0.375
+            ? w.moreLosses
+            : v < 0.875
+              ? w.mostlyLosses
+              : w.allLosses;
+// Where the LED sits along the tube (0% = Win end, 100% = Loss end), kept off the rounded ends so it stays in the glass.
+const pos = ((v + 1) / 2) * 100;
+const shown = 5 + pos * 0.9;
+// The LED's colour is the spectrum's colour at that spot: Win → middle on the left half, middle → Loss on the right.
+const ledColor =
+  v <= 0
+    ? `color-mix(in oklab, var(--wlm-win, #39c5bb) ${Math.round(-v * 100)}%, var(--wlm-mid, #e9e7f2))`
+    : `color-mix(in oklab, var(--wlm-loss, #e12885) ${Math.round(v * 100)}%, var(--wlm-mid, #e9e7f2))`;
+const uid = `wlm-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={['wlm', { 'wlm--off': off }, className]} style={off ? undefined : `--wlm-pos: ${shown}%; --wlm-led: ${ledColor};`}>
+  <span class="wlm__sr" id={uid}>{label}: {reading}</span>
+  <span class="wlm__end wlm__end--win" aria-hidden="true">{win}</span>
+  {
+    off ? (
+      <span class="wlm__tube" role="img" aria-labelledby={uid}>
+        <span class="wlm__fill" />
+        <span class="wlm__mid" />
+        <span class="wlm__shine" />
+      </span>
+    ) : (
+      <span
+        class="wlm__tube"
+        role="meter"
+        aria-labelledby={uid}
+        aria-valuemin="-100"
+        aria-valuemax="100"
+        aria-valuenow={Math.round(v * 100)}
+        aria-valuetext={reading}
+      >
+        <span class="wlm__fill" />
+        <span class="wlm__mid" />
+        <span class="wlm__diffuse" />
+        <span class="wlm__shine" />
+        <span class="wlm__core" />
+      </span>
+    )
+  }
+  <span class="wlm__end wlm__end--loss" aria-hidden="true">{loss}</span>
+</div>
+
+<style>
+  .wlm {
+    --_h: var(--wlm-height, 18px);
+    --_win: var(--wlm-win, #39c5bb);
+    --_mid: var(--wlm-mid, #e9e7f2);
+    --_loss: var(--wlm-loss, #e12885);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: var(--wlm-width, 26rem);
+    margin: 0.85rem 0 0;
+  }
+  .wlm__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .wlm__end {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wlm-ink, currentColor);
+  }
+  .wlm__end--win {
+    color: var(--_win);
+  }
+  .wlm__end--loss {
+    color: var(--_loss);
+  }
+
+  /* The glass tube. Everything inside is clipped to it but the LED's core, whose halo spills a little past the glass. */
+  .wlm__tube {
+    position: relative;
+    display: block;
+    height: var(--_h);
+    border-radius: 999px;
+    background: rgb(10 14 30 / 0.55);
+    box-shadow:
+      inset 0 1px 2px rgb(0 0 0 / 0.55),
+      inset 0 -1px 1px rgb(255 255 255 / 0.12),
+      0 0 0 1px rgb(255 255 255 / 0.22),
+      0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  /* The spectrum, seen through tinted glass. */
+  .wlm__fill {
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--_win), var(--_mid) 50%, var(--_loss));
+    opacity: 0.42;
+    filter: saturate(1.1);
+  }
+  /* A faint mark at the middle (even). */
+  .wlm__mid {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 50%;
+    width: 1px;
+    background: rgb(255 255 255 / 0.35);
+  }
+  /* The LED's light, spread through the glass: a wide, soft bloom around the core, clipped to the tube. */
+  .wlm__diffuse {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 22% 140% at var(--wlm-pos) 50%, color-mix(in srgb, var(--wlm-led) 85%, transparent), transparent 70%),
+      radial-gradient(ellipse 45% 200% at var(--wlm-pos) 50%, color-mix(in srgb, var(--wlm-led) 40%, transparent), transparent 75%);
+    mix-blend-mode: screen;
+    animation: wlm-breathe 3.2s ease-in-out infinite;
+  }
+  /* Glass highlights: a bright streak along the top, a darker band along the bottom. */
+  .wlm__shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.18) 30%, rgb(255 255 255 / 0) 52%, rgb(0 0 0 / 0.18) 100%);
+    pointer-events: none;
+  }
+  .wlm__shine::after {
+    content: '';
+    position: absolute;
+    top: 18%;
+    left: 6%;
+    right: 6%;
+    height: 18%;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.55);
+    filter: blur(0.5px);
+  }
+  /* The LED itself: a white-hot centre fading to its colour, with a strong halo. */
+  .wlm__core {
+    position: absolute;
+    top: 50%;
+    left: var(--wlm-pos);
+    width: calc(var(--_h) * 0.62);
+    height: calc(var(--_h) * 0.62);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #fff 0 32%, color-mix(in srgb, var(--wlm-led) 55%, #fff) 52%, var(--wlm-led) 78%);
+    box-shadow:
+      0 0 4px 1px #fff,
+      0 0 10px 3px var(--wlm-led),
+      0 0 22px 8px color-mix(in srgb, var(--wlm-led) 45%, transparent);
+    animation: wlm-breathe 3.2s ease-in-out infinite;
+  }
+  @keyframes wlm-breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.82;
+    }
+  }
+
+  /* Off: dim, grey glass, no light. */
+  .wlm--off .wlm__fill {
+    opacity: 0.16;
+    filter: grayscale(1);
+  }
+  .wlm--off .wlm__end {
+    color: var(--wlm-ink, rgb(154 168 187 / 0.7));
+  }
+  .wlm--off .wlm__tube {
+    opacity: 0.75;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wlm__diffuse,
+    .wlm__core {
+      animation: none;
+    }
+  }
+</style>
