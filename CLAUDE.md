@@ -196,7 +196,7 @@ and the same storage key.
 `src/pages/debug.astro` (#306, from Deovandski-repo-template#19): the header and footer stay, the page turns black, and a
 terminal (`src/components/reusable/TerminalScreen.astro`, copied unchanged from the template) types out, fast and one
 character at a time, green with amber section headings: **Code** (repository, build, branch, commit, pull request, workflow
-run, tool versions, when the Steam, Xbox, Takeout, GitHub and MyAnimeList data were refreshed), **Site** (pages, the facet tree's branches, tabs
+run, tool versions, when each data pull in `content/data-pulls.json` was refreshed), **Site** (pages, the facet tree's branches, tabs
 and sub-tabs, reusable parts, files and size, languages, Vraki mode, settings, offline worker), **Runtime**, **Network**,
 **Performance** and **Languages** (every language, % translated, pages ready).
 
@@ -260,9 +260,31 @@ shows served from `/anime-duels.json`). Every top 39 title must match a show in 
 - **Nothing calls MAL at build time.** `/debug/` shows the day it was pulled. A Claude session can't reach MAL from its
   own shell; it can pull the list through Deo's built-in browser instead.
 
+## Data pulls (one list)
+
+Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history) is listed once, in
+`content/data-pulls.json` (#401): where it comes from, the command, what it keeps, what it never keeps, the files it writes,
+which field holds the day it was pulled, and the file with the full steps. The Tech Specs page shows a card per pull
+(through `src/lib/pulls.ts`), `scripts/stats.mjs` reads the dates for `/debug/`, and [DATA-PULLS.md](DATA-PULLS.md) points
+to each pull's steps. **New pull?** Add it to `content/data-pulls.json` and a row to DATA-PULLS.md, and have its file keep
+the day it was pulled.
+
+## Tech Specs (/tech-specs/, #401)
+
+How the site works and why, in Deo's voice, in the header after Survival: eleven "specs" (the big picture, stack and why,
+data pulls, translations, saved in your browser, the offline app, photos, gimmicks, reusable components, AI readers, how
+the work gets done), each opening with a `FlowChart` (`src/components/reusable/FlowChart.astro`: HTML and CSS, so its text
+is translated like the rest of the page) on blueprint paper. Nothing on it is typed in twice: the pull cards, the saves
+table and the counts come from their own lists. **When one of those things changes** (a build step, the offline worker's
+rules, a new kind of save), update its spec in the same PR.
+
+**The header menu** is `NavMenu` (`src/components/reusable/NavMenu.astro`; its list is `nav` in `src/layouts/Base.astro`): a
+row of pills on wide screens, and on phones (640px and narrower) one button with the current page's name and a ▾ that
+drops down every link. It's a `<details>`, so it works without JavaScript; Esc, a press outside or following a link closes it.
+
 ## Survival guide (/survival/, #344)
 
-The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival; #360): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
+The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs; #360, #401): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
 FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalScene` of pixel Deo in survival mode.
 
 - **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual
