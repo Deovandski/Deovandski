@@ -56,8 +56,14 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     <link rel="apple-touch-icon" href={url('/icons/apple-touch-icon.png')} />
     <script is:inline define:vars={{ swUrl: url('/sw.js'), swScope: url('/') }}>
       if ('serviceWorker' in navigator) {
+        // After load, once the browser is idle: installing the worker downloads the offline pages, which shouldn't
+        // compete with the page the visitor is looking at.
         addEventListener('load', function () {
-          navigator.serviceWorker.register(swUrl, { scope: swScope.replace(/\/?$/, '/') }).catch(function () {});
+          var go = function () {
+            navigator.serviceWorker.register(swUrl, { scope: swScope.replace(/\/?$/, '/') }).catch(function () {});
+          };
+          if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 5000 });
+          else setTimeout(go, 3000);
         });
       }
     </script>

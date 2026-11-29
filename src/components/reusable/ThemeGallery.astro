@@ -133,7 +133,15 @@ const covers = await Promise.all(
     // Each card (the plate repeats short lists) gets its theme's cover.
     root.querySelectorAll<HTMLElement>('[data-reel-art]').forEach((art) => {
       const img = root.querySelector<HTMLImageElement>(`.theme-gallery__covers img[data-index="${art.dataset.index}"]`);
-      if (img) art.append(img.cloneNode(true));
+      if (!img) return;
+      // cloneNode copies src before loading="lazy", which makes the copy download at once even in a hidden tab.
+      // Build the copy with loading set first, so it waits until the reel is on screen.
+      const copy = document.createElement('img');
+      copy.loading = 'lazy';
+      for (const a of img.attributes) if (a.name !== 'src' && a.name !== 'srcset') copy.setAttribute(a.name, a.value);
+      if (img.getAttribute('srcset')) copy.setAttribute('srcset', img.getAttribute('srcset')!);
+      copy.src = img.getAttribute('src')!;
+      art.append(copy);
     });
     root.addEventListener('reel:change', (e) => {
       const i = (e as CustomEvent<{ index: number }>).detail.index;

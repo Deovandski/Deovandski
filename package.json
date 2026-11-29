@@ -10,8 +10,10 @@
     "prebuild": "node scripts/convert-heic.mjs && node scripts/strip-gps.mjs",
     "photos:fix-heic": "node scripts/convert-heic.mjs",
     "photos:strip-gps": "node scripts/strip-gps.mjs",
+    "photos:resize": "node scripts/photos-resize.mjs",
     "postbuild": "node scripts/llms.mjs && node scripts/i18n.mjs build && node scripts/stats.mjs",
     "i18n": "node scripts/i18n.mjs",
+    "perf": "node scripts/perf-budget.mjs",
     "takeout": "node scripts/takeout.mjs",
     "github": "node scripts/github-stats.mjs",
     "mal": "node scripts/mal-anime.mjs"

@@ -1,0 +1,23 @@
+{
+ "_about": "What each built page may cost a visitor before they touch anything, in KB gzipped (eager = <img> without loading=\"lazy\"). Checked by scripts/perf-budget.mjs (npm run perf, and every deploy). Raise a number only on purpose, in the PR that needs it, saying why (CLAUDE.md › Performance).",
+ "default": {
+  "html": 60,
+  "css": 40,
+  "js": 40,
+  "eager": 3
+ },
+ "pages": {
+  "index.html": {
+   "html": 320,
+   "css": 75,
+   "js": 165,
+   "eager": 3
+  },
+  "playground/index.html": {
+   "html": 115,
+   "css": 40,
+   "js": 135,
+   "eager": 4
+  }
+ }
+}

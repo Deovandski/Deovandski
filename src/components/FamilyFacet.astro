@@ -57,7 +57,7 @@ const headerFull = await Promise.all(headers.map((h) => fullOf(h.src)));
   headers.length > 0 && (
     <div class="family-header">
       {headers.map((h, i) => (
-        <Image src={h.src} alt={h.alt} widths={[400, 800]} sizes="(max-width: 720px) 50vw, 360px" loading="eager" data-full={headerFull[i]} />
+        <Image src={h.src} alt={h.alt} widths={[400, 800]} sizes="(max-width: 720px) 50vw, 360px" loading="lazy" data-full={headerFull[i]} />
       ))}
     </div>
   )

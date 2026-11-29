@@ -26,6 +26,15 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
+      # Astro keeps every resized photo in node_modules/.astro; npm ci wipes node_modules, so without this every deploy
+      # re-encodes all ~2,300 images (about 5 minutes). Restored after npm ci; a new cache is saved per commit, and the
+      # prefix always brings back the latest one, so only new or changed photos get encoded.
+      - name: Restore resized photos from the last build
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ github.sha }}
+          restore-keys: astro-${{ runner.os }}-
       # Deo's rule (#373): no photo in the repo keeps its location. The build strips it from its own copy either way;
       # this only warns, so a photo uploaded with GPS gets noticed and cleaned (npm run photos:strip-gps).
       - name: Photos without a location
@@ -34,6 +43,9 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
+      - name: Performance budget
+        run: node scripts/perf-budget.mjs --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
       # How much of each language is translated (#87). It only reports: untranslated text shows in English.
       - name: Translation status
         run: node scripts/i18n.mjs status --markdown >> "$GITHUB_STEP_SUMMARY"

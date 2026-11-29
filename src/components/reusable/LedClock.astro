@@ -193,6 +193,7 @@ const units = [
 
     const tick = () => {
       if (Date.now() >= target) return expire();
+      if (!clock.offsetParent) return; // hidden tab: skip the redraw (and the style work it causes) until it's on screen
       const now = new Date();
       let years = 0;
       const anniversary = (y: number) => {
@@ -239,5 +240,6 @@ const units = [
     clock.addEventListener('led-clock:set', (e) => start(String((e as CustomEvent).detail?.target ?? '')));
     clock.addEventListener('led-clock:clear', wait);
     if (clock.dataset.target) start(clock.dataset.target);
+    new IntersectionObserver(() => target && tick()).observe(clock); // catch up the moment it comes on screen
   });
 </script>

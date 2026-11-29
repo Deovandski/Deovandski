@@ -507,12 +507,13 @@ const config = {
       say(msg('freebie', { a: label(a), b: label(b) }), 9000);
     });
 
-    start();
-    // Say hello the first time the game is on screen.
+    // The first round starts the first time the game is on screen, not with the page: a hidden quiz shouldn't
+    // download its photos (two big pictures on every visit to the page that holds it).
     let greeted = false;
     new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !greeted) {
         greeted = true;
+        start();
         setTimeout(() => say(msg('hello')), 800);
         idle();
       }
