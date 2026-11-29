@@ -1,4 +1,10 @@
-<canvas class="starfield" aria-hidden="true"></canvas>
+---
+// still: draw the stars once, with no twinkling (the survival guide, #382: a page read on a phone in the woods
+// shouldn't redraw 60 times a second). prefers-reduced-motion does the same.
+const { still = false } = Astro.props as { still?: boolean };
+---
+
+<canvas class="starfield" aria-hidden="true" data-still={still ? '' : undefined}></canvas>
 
 <style>
   .starfield {
@@ -14,7 +20,7 @@
 <script>
   const canvas = document.querySelector<HTMLCanvasElement>('.starfield');
   const ctx = canvas?.getContext('2d');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = canvas?.dataset.still !== undefined || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number; color: string };
   let stars: Star[] = [];

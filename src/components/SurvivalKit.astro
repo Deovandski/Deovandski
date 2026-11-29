@@ -3,21 +3,25 @@
 // guide's banner (#360; the PillSwitch with a mini guide is gone, the banner opens the real one). On /survival/ itself it
 // renders inside the guide's own "Field kit" FastTab, so the banner (a link to the page you're on) is left out there,
 // and so is the warning strip: the guide already shows it under its title (#369).
-// One copy: Gimmick.astro renders this for the tab, the Playground and the survival guide alike; the marks and a running
-// timer are saved under `field-kit` (src/lib/saves.ts), so they're the same wherever the kit is opened.
+// One copy: Gimmick.astro renders this for the tab, the Playground, the survival guide and the power-save page
+// (/field-kit/, #382) alike; the marks and a running timer are saved under `field-kit` (src/lib/saves.ts), so they're
+// the same wherever the kit is opened. On /field-kit/ the kit runs in power save, with a dark warning and no banner;
+// everywhere else its 🔋 Power save button opens that page in a new tab.
 import FieldKit from './reusable/FieldKit.astro';
 import SurvivalBanner from './reusable/SurvivalBanner.astro';
 import { banner, disclaimer } from '../lib/survival';
 import { url } from '../lib/url';
 
 const guide = url('/survival/');
+const powerPage = url('/field-kit/');
 const onGuide = /\/survival\/?$/.test(Astro.url.pathname);
+const power = /\/field-kit\/?$/.test(Astro.url.pathname);
 ---
 
 <div class="survival-kit">
-  {!onGuide && <p class="survival-kit__warn" role="note">{disclaimer}</p>}
-  <FieldKit saveKey="field-kit" guideUrl={guide} />
-  {!onGuide && <SurvivalBanner href={guide} {...banner} />}
+  {!onGuide && <p class:list={['survival-kit__warn', { 'survival-kit__warn--power': power }]} role="note">{disclaimer}</p>}
+  <FieldKit saveKey="field-kit" guideUrl={guide} powerUrl={power ? '' : powerPage} power={power} />
+  {!onGuide && !power && <SurvivalBanner href={guide} {...banner} />}
 </div>
 
 <style>
@@ -31,6 +35,12 @@ const onGuide = /\/survival\/?$/.test(Astro.url.pathname);
     font: 700 13px/1.35 ui-monospace, 'Courier New', monospace;
     text-align: center;
     box-shadow: inset 0 0 0 2px #1d2614;
+  }
+  /* Power save: the same words, gray on black. */
+  .survival-kit__warn--power {
+    background: #000;
+    color: #a3a3a3;
+    box-shadow: inset 0 0 0 1px #333;
   }
   /* Monospace has no good glyphs for these scripts. */
   .survival-kit__warn:is(:lang(ar), :lang(hi), :lang(th), :lang(zh), :lang(ja), :lang(ko)) {

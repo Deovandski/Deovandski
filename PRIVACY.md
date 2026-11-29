@@ -19,7 +19,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);
 - Dino Ambush's rounds won and lost (`dino-ambush`);
 - Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`);
-- the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`; the same save wherever the kit opens: Camping/Hiking's ▶ Play, the Playground and the survival guide);
+- the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`; the same save wherever the kit opens: Camping/Hiking's ▶ Play, the Playground, the survival guide and its power-save page);
 - the death clock's date, only if you tick "Remember my clock on this device" on the Death tab's ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (`death-clock`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
@@ -30,11 +30,15 @@ them, with what this browser holds for each.
 (`src`), so the page can show or hide a few things for that audience. It's forgotten when you close the tab.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves
-copies of the home page and the QR Code, Playground and Survival guide pages, with their styles, scripts and fonts, in your browser's Cache
+copies of the home page and the QR Code, Playground, Survival guide and Field kit power-save pages, with their styles, scripts and fonts, in your browser's Cache
 Storage. Gallery photos and anything from other websites are never saved. The copies stay on your device.
 
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from
 youtube-nocookie.com.
+
+**Field kit.** The Field kit reads your position only when you press Get position (or Mark here), and the compass only
+after you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it's
+low. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).
 
 **Photo shoot.** The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.
 Saving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.
