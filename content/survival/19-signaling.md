@@ -14,4 +14,6 @@ Getting found beats surviving. Make yourself impossible to miss:
 - **Sound and light:** three blasts on a whistle, or **SOS** in Morse: · · · — — — · · ·
 - **On the ground:** big shapes in a color that stands out. **V** means "need help", **X** means "need medical help", an arrow means "going this way". Or spell **SOS**.
 
+> 🧰 **Use the [Field kit](#field-kit) up top:** **GPS** gives you a grid (MGRS) to read out to rescuers, **Marks** saves camp so you can get back to it, and **Signal** flashes SOS and blows the whistle. But a dead phone signals nothing. Hit **🔋 Power save**, turn the brightness down, and use the mirror while the sun's out.
+
 > Three of anything means trouble. Make it big, make it bright, and keep at it.

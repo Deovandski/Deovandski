@@ -258,6 +258,12 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
 - **Field kit** (`FieldKit`): compass, GPS with MGRS, up to three marks with the way back,
   SOS on the flashlight or screen, Morse, a whistle, sun and moon, and timers. Position is read only when asked and
   never sent; marks and a running timer are saved under `field-kit`.
+- **Power save** (#382): the 🔋 button under the kit's six tools opens `/field-kit/` in a new tab: the same gimmick on a
+  `bare` page (Base: black, no starfield, loader, confetti or footer), with `power` on (black and gray, 1 Hz compass,
+  a 5-minute GPS fix reused, a 15-second timer that lets the screen sleep, SOS resting between rounds). It's in `OFFLINE`
+  in `public/sw.js`. The Signaling and Direction finding chapters point to the kit (`#field-kit`). Keep battery in mind
+  for anything new on these pages: no animation loops, nothing that listens or tracks when it isn't on screen. The
+  guide's stars stand still (`stillStars`).
 
 ## Building
 

@@ -9,15 +9,27 @@
  *   Sun      sunrise, sunset and daylight left where you are, and the moon's phase. Worked out on the phone.
  *   Timer    water treatment (30 or 60 min), the edibility test steps (15 min, 8 h), or any time; keeps the screen on.
  * Nothing is sent anywhere; the position is only read when you ask. Marks and a running timer are saved in this
- * browser (saveKey).
+ * browser (saveKey), and two tabs with the same saveKey stay in step.
+ *
+ * Battery (#382): the compass listens only while Compass or Marks is showing and the page is visible; the GPS asks
+ * once and never tracks. Where the browser shares the battery level (Chrome, Edge, Samsung Internet), it shows in the
+ * case, and at 20% or less the Power save button says so. With powerUrl, a 🔋 Power save button under the six tools
+ * opens that page in a new tab; put the kit there with power. Power save is black and gray (an OLED's black pixels
+ * are off), with no animation; the compass redraws once a second; the GPS reuses a fix from the last 5 minutes; the
+ * timer lets the screen sleep and redraws every 15 seconds; SOS rests 10 seconds between rounds, with the flashlight's
+ * camera off while it rests.
  *
  * Reusable on purpose: no imports; safe to use several times on a page.
  *
- *   <FieldKit saveKey="field-kit" guideUrl="/survival/" />
+ *   <FieldKit saveKey="field-kit" guideUrl="/survival/" powerUrl="/field-kit/" />
+ *   <FieldKit saveKey="field-kit" guideUrl="/survival/" power />   (on the power-save page)
  *
  * Props:
  *   saveKey   local storage key for the marks and a running timer ('' saves nothing).
- *   guideUrl  a survival guide to link the "how to" lines to (anchors #direction, #signaling, #water, #plants).
+ *   guideUrl  a survival guide to link the "how to" lines to (anchors #direction, #signaling, #water, #plants,
+ *             and #field-kit for the way back from power save).
+ *   powerUrl  a page with the kit in power save, opened in a new tab by the 🔋 Power save button ('' hides it).
+ *   power     this kit runs in power save.
  *   label     what it is, for screen readers.
  *
  * Theming: --fk-body (the case, #4b5320), --fk-lcd (#b9c7a3), --fk-ink (#1d2614), --fk-accent (#f2b705).
@@ -29,9 +41,11 @@
 interface Props {
   saveKey?: string;
   guideUrl?: string;
+  powerUrl?: string;
+  power?: boolean;
   label?: string;
 }
-const { saveKey = '', guideUrl = '', label = 'Field kit: compass, GPS, marks, signals, sun and timer' } = Astro.props;
+const { saveKey = '', guideUrl = '', powerUrl = '', power = false, label = 'Field kit: compass, GPS, marks, signals, sun and timer' } = Astro.props;
 const tools = [
   { id: 'compass', icon: '🧭', name: 'Compass' },
   { id: 'gps', icon: '📍', name: 'GPS' },
@@ -98,19 +112,31 @@ const strings: Record<string, string> = {
   custom: 'Custom ({n} min)',
   wakeOn: 'The screen stays on while the timer runs.',
   wakeOff: 'This browser can’t keep the screen on; keep it awake yourself.',
+  wakePower: 'Power save lets the screen sleep. The end time is saved, so look back; it beeps if the phone is awake.',
+  minLeft: '{m} min',
+  hMinLeft: '{h} h {m} min',
+  start: 'Start',
+  stop: 'Stop',
+  compassOff: 'Compass off.',
+  gpsOld: 'Position from {m} min ago (saves the GPS). Press again in 5 min for a fresh one.',
+  sosRest: 'Flashing SOS, resting {s} s between rounds to save battery. Tap the screen to stop.',
+  battery: 'Battery {pct}',
+  charging: 'Battery {pct}, charging',
+  powerLow: 'Battery {pct}. Power save stretches it.',
   km: '{n} km',
   m: '{n} m',
 };
 ---
 
-<section class="fk" data-field-kit data-save-key={saveKey} aria-label={label}>
+<section class:list={['fk', { 'fk--power': power }]} data-field-kit data-save-key={saveKey} data-power={power ? '' : undefined} aria-label={label}>
   <div class="fk__strings" hidden data-llms-skip>
     {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
     {markNames.map((n) => <span data-mark-name>{n}</span>)}
   </div>
   <div class="fk__case">
-    <div class="fk__brand" aria-hidden="true">
-      <span>FIELD KIT</span><span class="fk__led" data-led></span>
+    <div class="fk__brand">
+      <span aria-hidden="true">{power ? 'FIELD KIT · POWER SAVE' : 'FIELD KIT'}</span>
+      <span class="fk__brand-end"><span class="fk__batt" data-batt role="img" translate="no" hidden></span><span class="fk__led" data-led aria-hidden="true"></span></span>
     </div>
     <div class="fk__lcd">
       <!-- Compass -->
@@ -139,7 +165,7 @@ const strings: Record<string, string> = {
         <p class="fk__line" data-compass-msg role="status"></p>
         <p class="fk__line" data-lock-msg></p>
         <div class="fk__row">
-          <button type="button" class="fk__btn" data-act="compass-start">Start</button>
+          <button type="button" class="fk__btn" data-act="compass-start" aria-pressed="false">Start</button>
           <button type="button" class="fk__btn" data-act="compass-lock">Lock bearing</button>
         </div>
         {guideUrl && <p class="fk__how"><a href={`${guideUrl}#direction`}>No compass? Find north with the sun →</a></p>}
@@ -243,6 +269,29 @@ const strings: Record<string, string> = {
         ))
       }
     </div>
+    {
+      powerUrl && !power && (
+        <div class="fk__power">
+          <a class="fk__power-btn" href={powerUrl} target="_blank" rel="noopener" data-power-btn>
+            <span aria-hidden="true">🔋</span> Power save
+          </a>
+          <p class="fk__power-note" data-power-note>Opens the kit by itself in a new tab: black, still and slower to refresh.</p>
+        </div>
+      )
+    }
+    {
+      power && (
+        <div class="fk__power">
+          <p class="fk__power-btn is-on">
+            <span aria-hidden="true">🔋</span> Power save is on
+          </p>
+          <p class="fk__power-note">
+            Turn the screen brightness down too: it saves more than anything here.
+            {guideUrl && <a href={`${guideUrl}#field-kit`}>Back to the full kit</a>}
+          </p>
+        </div>
+      )
+    }
   </div>
   <div class="fk__strobe" data-strobe hidden></div>
 </section>
@@ -542,10 +591,143 @@ const strings: Record<string, string> = {
       transition: none;
     }
   }
+  .fk__brand-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fk__batt {
+    font: 700 11px/1 ui-monospace, 'Courier New', monospace;
+    letter-spacing: 0.05em;
+  }
+  /* The seventh button (#382): Power save, under the six tools. */
+  .fk__power {
+    margin-top: 14px;
+  }
+  .fk__power-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    margin: 0;
+    border-radius: 14px;
+    border: 2px dashed #e9e4c8;
+    color: #e9e4c8;
+    font: 800 13px/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  a.fk__power-btn:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .fk__power-btn:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .fk__power-btn.is-low {
+    border-style: solid;
+    border-color: var(--_accent);
+    background: var(--_accent);
+    color: #2b2f17;
+  }
+  .fk__power-note {
+    max-width: none;
+    margin: 6px 4px 0;
+    color: #e9e4c8;
+    font: 600 12px/1.35 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-align: center;
+  }
+  .fk__power-note a {
+    color: inherit;
+    margin-inline-start: 0.3em;
+  }
+  /* Power save (#382): black and dim gray, no gradients, shadows, glow or movement. On an OLED screen a black pixel is
+     off; the grayscale filter also takes the colour out of the emoji. (The SOS strobe sits outside the filtered case, so
+     its white stays full white: it has to be seen.) */
+  .fk--power .fk__case {
+    filter: grayscale(1);
+    background: #000;
+    border: 2px solid #333;
+    box-shadow: none;
+  }
+  .fk--power .fk__brand,
+  .fk--power .fk__power-note,
+  .fk--power .fk__power-btn {
+    color: #8c8c8c;
+  }
+  .fk--power .fk__power-btn {
+    border: 1px solid #333;
+  }
+  .fk--power .fk__lcd {
+    background: #000;
+    color: #a3a3a3;
+    box-shadow: 0 0 0 1px #333;
+  }
+  .fk--power .fk__lcd a {
+    color: #a3a3a3;
+  }
+  .fk--power .fk__btn,
+  .fk--power .fk__btn--red,
+  .fk--power .fk__field input,
+  .fk--power .fk__select select {
+    background: #000;
+    color: #a3a3a3;
+    border: 1px solid #555;
+    box-shadow: none;
+  }
+  .fk--power .fk__btn--red {
+    border-color: #a3a3a3;
+  }
+  .fk--power .fk__key {
+    background: #0d0d0d;
+    color: #8c8c8c;
+    box-shadow: none;
+  }
+  .fk--power .fk__key[aria-selected='true'] {
+    background: #0d0d0d;
+    color: #d0d0d0;
+    box-shadow: inset 0 0 0 1px #a3a3a3;
+  }
+  .fk--power :is(.fk__btn, .fk__key):active {
+    transform: none;
+  }
+  .fk--power .fk__ring {
+    fill: #000;
+    stroke: #8c8c8c;
+  }
+  .fk--power .fk__tick {
+    stroke: #8c8c8c;
+  }
+  .fk--power .fk__card,
+  .fk--power .fk__card--n,
+  .fk--power .fk__needle {
+    fill: #a3a3a3;
+  }
+  .fk--power .fk__hub,
+  .fk--power .fk__lockmark {
+    fill: #000;
+    stroke: #a3a3a3;
+  }
+  .fk--power [data-dial] {
+    transition: none;
+  }
+  .fk--power .fk__led {
+    background: #1a1a1a;
+    box-shadow: none;
+  }
+  .fk--power .fk__led.is-on {
+    background: #a3a3a3;
+    box-shadow: none;
+  }
+  .fk--power .fk__marks li {
+    border-color: #333;
+  }
   /* Monospace has no good Arabic, Thai, Devanagari or CJK glyphs, and letter
      spacing breaks Arabic joining: use the page's own font, unspaced, for those
      scripts (numbers in .fk__big and the Morse code stay monospace). */
-  :is(.fk__lcd, .fk__btn, .fk__select select, .fk__brand, .fk__label, .fk__key):is(
+  :is(.fk__lcd, .fk__btn, .fk__select select, .fk__brand, .fk__label, .fk__key, .fk__power-btn, .fk__power-note):is(
       :lang(ar),
       :lang(hi),
       :lang(th),
@@ -637,6 +819,7 @@ const strings: Record<string, string> = {
     const dist = (m: number) => (m >= 1000 ? msg('km', { n: num(m / 1000, m < 10000 ? 2 : 1) }) : msg('m', { n: num(m) }));
     const time = (d: Date) => d.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
     const key = root.dataset.saveKey ?? '';
+    const power = root.dataset.power !== undefined;
     const load = (): Save => {
       if (!key) return {};
       try {
@@ -667,6 +850,7 @@ const strings: Record<string, string> = {
       for (const p of root.querySelectorAll<HTMLElement>('[data-tool]')) p.hidden = p.dataset.tool !== id;
       if (id === 'sun') sun();
       if (id === 'marks') renderMarks();
+      syncCompass();
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => pick(t.dataset.tab!));
@@ -694,6 +878,9 @@ const strings: Record<string, string> = {
       }
       updateMarkArrows();
     };
+    // Power save draws the reading once a second instead of on every one (up to 60 a second).
+    let pending = false;
+    let drawTick = 0;
     const onOrient = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
       let h: number | null = null;
       if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
@@ -701,11 +888,45 @@ const strings: Record<string, string> = {
       if (h === null) return;
       const screenAngle = (screen.orientation?.angle ?? 0) as number;
       heading = (h + screenAngle + 360) % 360;
-      showHeading();
+      if (power) pending = true;
+      else showHeading();
     };
+    // The compass listens only while it's wanted (Start pressed), its reading is on screen (Compass, or Marks for the
+    // arrows) and the page is visible (#382). Before, it kept listening after you left it.
+    let compassWanted = false;
+    let listening = false;
+    const compassBtn = $<HTMLButtonElement>('[data-act="compass-start"]');
+    const showing = () => {
+      const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true')?.dataset.tab;
+      return t === 'compass' || t === 'marks';
+    };
+    const listen = (on: boolean) => {
+      if (on === listening) return;
+      listening = on;
+      for (const type of ['deviceorientationabsolute', 'deviceorientation']) {
+        if (on) window.addEventListener(type, onOrient as EventListener);
+        else window.removeEventListener(type, onOrient as EventListener);
+      }
+      clearInterval(drawTick);
+      if (on && power)
+        drawTick = window.setInterval(() => {
+          if (!pending) return;
+          pending = false;
+          showHeading();
+        }, 1000);
+    };
+    const syncCompass = () => listen(compassWanted && showing() && document.visibilityState === 'visible');
     const compassMsg = $('[data-compass-msg]');
     compassMsg.textContent = 'DeviceOrientationEvent' in window ? msg('compassAsk') : msg('noCompass');
-    $('[data-act="compass-start"]').addEventListener('click', async () => {
+    compassBtn.addEventListener('click', async () => {
+      if (compassWanted) {
+        compassWanted = false;
+        compassBtn.textContent = msg('start');
+        compassBtn.setAttribute('aria-pressed', 'false');
+        compassMsg.textContent = msg('compassOff');
+        syncCompass();
+        return;
+      }
       const D = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
       if (!D) return (compassMsg.textContent = msg('noCompass'));
       try {
@@ -713,8 +934,10 @@ const strings: Record<string, string> = {
       } catch {
         return (compassMsg.textContent = msg('compassDenied'));
       }
-      window.addEventListener('deviceorientationabsolute', onOrient as EventListener);
-      window.addEventListener('deviceorientation', onOrient as EventListener);
+      compassWanted = true;
+      compassBtn.textContent = msg('stop');
+      compassBtn.setAttribute('aria-pressed', 'true');
+      syncCompass();
       compassMsg.textContent = msg('calibrate');
       setTimeout(() => {
         if (heading === null) compassMsg.textContent = msg('noCompass');
@@ -740,12 +963,13 @@ const strings: Record<string, string> = {
         navigator.geolocation.getCurrentPosition(
           (p) => {
             fix = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, alt: p.coords.altitude };
+            const age = Math.floor((Date.now() - p.timestamp) / 60000);
             const ns = fix.lat >= 0 ? 'N' : 'S', ew = fix.lon >= 0 ? 'E' : 'W';
             $('[data-latlon]').textContent = `${Math.abs(fix.lat).toFixed(5)}° ${ns}, ${Math.abs(fix.lon).toFixed(5)}° ${ew}`;
             $('[data-mgrs]').textContent = toMgrs(fix.lat, fix.lon);
             $('[data-gps-acc]').textContent = msg('accuracy', { m: num(fix.acc) });
             $('[data-gps-alt]').textContent = fix.alt === null ? msg('noAltitude') : msg('altitude', { m: num(fix.alt) });
-            gpsMsg.textContent = '';
+            gpsMsg.textContent = age >= 1 ? msg('gpsOld', { m: age }) : '';
             renderMarks();
             resolve(true);
           },
@@ -753,7 +977,8 @@ const strings: Record<string, string> = {
             gpsMsg.textContent = err.code === err.PERMISSION_DENIED ? msg('gpsDenied') : msg('gpsFail');
             resolve(false);
           },
-          { enableHighAccuracy: true, timeout: 60000, maximumAge: 10000 },
+          // Power save takes a position from the last 5 minutes if the phone has one, rather than turning the GPS on.
+          { enableHighAccuracy: true, timeout: 60000, maximumAge: power ? 300000 : 10000 },
         );
       });
     $('[data-act="gps-get"]').addEventListener('click', () => getFix());
@@ -884,20 +1109,35 @@ const strings: Record<string, string> = {
           await light(false, opts.torch);
           await sleep(U);
         }
-        if (opts.loop && !stopFlag) await sleep(U * 7);
+        if (opts.loop && !stopFlag) {
+          if (!power) await sleep(U * 7);
+          else {
+            // Power save: rest 10 s between rounds, with the flashlight's camera off, then pick it up again.
+            if (opts.torch) releaseTorch();
+            const end = Date.now() + REST;
+            while (!stopFlag && Date.now() < end) await sleep(500);
+            if (opts.torch && !stopFlag && !(await getTorch())) {
+              opts.torch = false;
+              strobe.hidden = false;
+            }
+          }
+        }
       } while (opts.loop && !stopFlag);
       stopSignals();
+    }
+    const REST = 10000;
+    function releaseTorch() {
+      if (!torchTrack) return;
+      torchTrack.applyConstraints({ advanced: [{ torch: false } as MediaTrackConstraintSet] }).catch(() => {});
+      torchTrack.stop();
+      torchTrack = null;
     }
     function stopSignals() {
       stopFlag = true;
       strobe.hidden = true;
       strobe.classList.remove('is-lit');
       led.classList.remove('is-on');
-      if (torchTrack) {
-        torchTrack.applyConstraints({ advanced: [{ torch: false } as MediaTrackConstraintSet] }).catch(() => {});
-        torchTrack.stop();
-        torchTrack = null;
-      }
+      releaseTorch();
     }
     strobe.addEventListener('click', () => {
       stopSignals();
@@ -913,7 +1153,7 @@ const strings: Record<string, string> = {
     $('[data-act="sos-light"]').addEventListener('click', async () => {
       stopSignals();
       const t = await getTorch();
-      signalMsg.textContent = t ? msg('torchOn') : `${msg('noTorch')} ${msg('screenOn')}`;
+      signalMsg.textContent = power ? (t ? '' : `${msg('noTorch')} `) + msg('sosRest', { s: REST / 1000 }) : t ? msg('torchOn') : `${msg('noTorch')} ${msg('screenOn')}`;
       send(encode('SOS'), { torch: !!t, sound: false, loop: true });
     });
     $('[data-act="whistle"]').addEventListener('click', async () => {
@@ -975,11 +1215,23 @@ const strings: Record<string, string> = {
     const left = $('[data-timer-left]');
     const timerMsg = $('[data-timer-msg]');
     let tick = 0;
+    let endT = 0;
     let wake: { release: () => Promise<void> } | null = null;
     const fmt = (ms: number) => {
       const s = Math.max(0, Math.ceil(ms / 1000));
       const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
       return (h ? `${h}:${String(m).padStart(2, '0')}` : String(m).padStart(2, '0')) + `:${String(x).padStart(2, '0')}`;
+    };
+    // Power save shows whole minutes, so it only has to redraw every 15 seconds.
+    const fmtMin = (ms: number) => {
+      const t = Math.max(0, Math.ceil(ms / 60000));
+      const h = Math.floor(t / 60), m = t % 60;
+      return h ? msg('hMinLeft', { h, m: String(m).padStart(2, '0') }) : msg('minLeft', { m });
+    };
+    const show = (ms: number) => (left.textContent = power ? fmtMin(ms) : fmt(ms));
+    const stopTicks = () => {
+      clearInterval(tick);
+      clearTimeout(endT);
     };
     const keepAwake = async () => {
       try {
@@ -991,17 +1243,18 @@ const strings: Record<string, string> = {
       }
     };
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && save.timer && !wake) keepAwake();
+      if (document.visibilityState === 'visible' && save.timer && !wake && !power) keepAwake();
+      syncCompass();
     });
     function run() {
-      clearInterval(tick);
+      stopTicks();
       const t = save.timer;
       if (!t) return;
       const step = () => {
         const ms = t.end - Date.now();
-        left.textContent = fmt(ms);
+        show(ms);
         if (ms > 0) return;
-        clearInterval(tick);
+        stopTicks();
         timerMsg.textContent = msg('timerDone', { name: t.name });
         for (let i = 0; i < 3; i++) setTimeout(() => tone(880, 400, 0.3), i * 600);
         navigator.vibrate?.([400, 200, 400, 200, 400]);
@@ -1011,13 +1264,14 @@ const strings: Record<string, string> = {
         wake = null;
       };
       step();
-      tick = window.setInterval(step, 1000);
+      tick = window.setInterval(step, power ? 15000 : 1000);
+      endT = window.setTimeout(step, Math.max(0, t.end - Date.now()) + 50);
     }
     const startTimer = async (min: number, name: string) => {
       save.timer = { end: Date.now() + min * 60000, name };
       store(save);
       tone(660, 120, 0.15);
-      timerMsg.textContent = (await keepAwake()) ? `${name} · ${msg('wakeOn')}` : `${name} · ${msg('wakeOff')}`;
+      timerMsg.textContent = power ? `${name} · ${msg('wakePower')}` : (await keepAwake()) ? `${name} · ${msg('wakeOn')}` : `${name} · ${msg('wakeOff')}`;
       run();
     };
     for (const b of root.querySelectorAll<HTMLButtonElement>('[data-act="timer-start"]')) b.addEventListener('click', () => startTimer(Number(b.dataset.min), b.textContent!.trim()));
@@ -1026,23 +1280,64 @@ const strings: Record<string, string> = {
       startTimer(n, msg('custom', { n }));
     });
     $('[data-act="timer-stop"]').addEventListener('click', () => {
-      clearInterval(tick);
+      stopTicks();
       save.timer = undefined;
       store(save);
-      left.textContent = '00:00';
+      show(0);
       timerMsg.textContent = msg('stopped');
       wake?.release().catch(() => {});
       wake = null;
     });
     if (save.timer) {
       if (save.timer.end > Date.now()) {
-        timerMsg.textContent = msg('timerLeft', { name: save.timer.name, t: fmt(save.timer.end - Date.now()) });
+        timerMsg.textContent = msg('timerLeft', { name: save.timer.name, t: power ? fmtMin(save.timer.end - Date.now()) : fmt(save.timer.end - Date.now()) });
         run();
       } else {
         save.timer = undefined;
         store(save);
       }
     }
+    if (power) show(0);
+
+    // ---- Another tab with the same save (the power-save one, say) changed the marks or the timer: catch up.
+    if (key)
+      window.addEventListener('storage', (e) => {
+        if (e.key !== key) return;
+        save = load();
+        renderMarks();
+        if (save.timer && save.timer.end > Date.now()) run();
+        else {
+          stopTicks();
+          show(0);
+          wake?.release().catch(() => {});
+          wake = null;
+        }
+      });
+
+    // ---- Battery, where the browser shares it: shown in the case; at 20% or less the Power save button says so.
+    // Read in this browser only; never saved or sent.
+    const batt = $('[data-batt]');
+    const powerBtn = root.querySelector<HTMLElement>('[data-power-btn]');
+    const powerNote = root.querySelector<HTMLElement>('[data-power-note]');
+    const powerNoteText = powerNote?.textContent ?? '';
+    type Battery = EventTarget & { level: number; charging: boolean };
+    (navigator as Navigator & { getBattery?: () => Promise<Battery> })
+      .getBattery?.()
+      .then((b) => {
+        const update = () => {
+          const pct = Math.round(b.level * 100).toLocaleString(lang) + '%';
+          batt.hidden = false;
+          batt.textContent = `${b.charging ? '⚡' : '🔋'}${pct}`;
+          batt.setAttribute('aria-label', msg(b.charging ? 'charging' : 'battery', { pct }));
+          const low = !b.charging && b.level <= 0.2;
+          powerBtn?.classList.toggle('is-low', low);
+          if (powerNote) powerNote.textContent = low ? msg('powerLow', { pct }) : powerNoteText;
+        };
+        update();
+        b.addEventListener('levelchange', update);
+        b.addEventListener('chargingchange', update);
+      })
+      .catch(() => {});
     renderMarks();
   }
 </script>
