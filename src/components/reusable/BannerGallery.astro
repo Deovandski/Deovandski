@@ -15,7 +15,8 @@
  *   <BannerGallery groups={groups} name="games" caption="date" empty="Photos are on their way." />
  *
  * Props:
- *   groups     { id, title, detail?, datetime?, photos }, shown in the order given; groups with no photos are left out.
+ *   groups     { id, title, detail?, datetime?, text?, photos }, shown in the order given; groups with no photos are left out.
+ *              `text` is a list of plain paragraphs shown under the banner, above the photos (Camping/Hiking's story, #360).
  *              `detail` is shown in a monospace face after the title and marked translate="no" (a date, a score);
  *              with `datetime` it's a <time>. Photos are PhotoGrid photos ({ src, alt, date?, dateLabel? }).
  *   name       a prefix for the photo viewer's galleries: each group is its own gallery (`<name>-<id>`), so ‹ › step
@@ -27,7 +28,7 @@
  *   class      extra class.
  *
  * Theming (CSS custom properties): --banner-gallery-accent (default #39c5bb), --banner-gallery-banner-bg,
- * --banner-gallery-ink, plus PhotoGrid's own. (DayGallery passes its --day-gallery-* ones through.)
+ * --banner-gallery-ink, --banner-gallery-measure (the text's width, default 70ch), plus PhotoGrid's own. (DayGallery passes its --day-gallery-* ones through.)
  *
  * Accessible: each group is a section named by its banner (a heading), so screen readers can jump group to group.
  */
@@ -45,6 +46,7 @@ interface Group {
   title: string;
   detail?: string;
   datetime?: string;
+  text?: string[];
   photos: Photo[];
 }
 interface Props {
@@ -98,6 +100,13 @@ const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
               ))}
             <span class="banner-gallery__count">{g.count}</span>
           </h3>
+          {g.text?.length ? (
+            <div class="banner-gallery__text">
+              {g.text.map((t) => (
+                <p>{t}</p>
+              ))}
+            </div>
+          ) : null}
           <PhotoGrid photos={g.photos} name={`${name}-${slug(g.id)}`} caption={caption} class="banner-gallery__grid" />
         </section>
       ))}
@@ -147,6 +156,16 @@ const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
     font-size: 0.85em;
     font-weight: 600;
     opacity: 0.8;
+  }
+  .banner-gallery__text {
+    max-width: var(--banner-gallery-measure, 70ch);
+    margin: 0.85rem 0 0;
+  }
+  .banner-gallery__text p {
+    margin: 0 0 0.75rem;
+  }
+  .banner-gallery__text p:last-child {
+    margin-bottom: 0;
   }
   .banner-gallery__group :global(.banner-gallery__grid) {
     margin-top: 0.85rem;
