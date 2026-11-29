@@ -17,6 +17,9 @@
  * Props:
  *   groups     { id, title, detail?, datetime?, text?, photos }, shown in the order given; groups with no photos are left out.
  *              `text` is a list of plain paragraphs shown under the banner, above the photos (Camping/Hiking's story, #360).
+ *   children   optional: a function of the group, whose result shows under that group's banner, after its text and above
+ *              its photos (Board/Card Games: the MTG score card and each game's WinLossMeter, #364):
+ *                <BannerGallery groups={games} name="games">{(g) => g.id === 'catan' && <WinLossMeter value={0.5} />}</BannerGallery>
  *              `detail` is shown in a monospace face after the title and marked translate="no" (a date, a score);
  *              with `datetime` it's a <time>. Photos are PhotoGrid photos ({ src, alt, date?, dateLabel? }).
  *   name       a prefix for the photo viewer's galleries: each group is its own gallery (`<name>-<id>`), so ‹ › step
@@ -73,6 +76,8 @@ const {
 const shown = groups
   .filter((g) => g.photos.length > 0)
   .map((g) => ({ ...g, count: g.photos.length === 1 ? one : many.replace('{n}', String(g.photos.length)) }));
+// Per-group extras from a function child (a callback slot), rendered once per group.
+const extras = Astro.slots.has('default') ? await Promise.all(shown.map((g) => Astro.slots.render('default', [g]))) : [];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
 ---
@@ -107,6 +112,7 @@ const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
               ))}
             </div>
           ) : null}
+          {extras[i] && <Fragment set:html={extras[i]} />}
           <PhotoGrid photos={g.photos} name={`${name}-${slug(g.id)}`} caption={caption} class="banner-gallery__grid" />
         </section>
       ))}
