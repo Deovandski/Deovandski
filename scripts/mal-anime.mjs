@@ -59,8 +59,9 @@ function isoDate(s) {
   m = s.match(/^(\d{2})-(\d{2})-(\d{2})$/);
   if (!m) return null;
   const yy = Number(m[3]);
-  const nextYear = (new Date().getFullYear() + 1) % 100;
-  const year = (yy <= nextYear ? 2000 : 1900) + yy; // two-digit years: up to next year is 20xx, the rest 19xx
+  // Two-digit years: up to 10 years from now is 20xx (announced shows can be a few years out, "28" is 2028), the rest 19xx.
+  const pivot = (new Date().getFullYear() + 10) % 100;
+  const year = (yy <= pivot ? 2000 : 1900) + yy;
   return `${year}-${m[1]}-${m[2]}`;
 }
 const yearOf = (s) => (s ? Number(String(isoDate(s) ?? s).slice(0, 4)) || null : null);
