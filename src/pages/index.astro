@@ -52,6 +52,9 @@ import { Content as PaintCritique } from '../../content/painting/critique.md';
 import { Content as PaintCritiqueBad } from '../../content/painting/critique-bad.md';
 import { Content as FishCritique } from '../../content/fishing/critique.md';
 import { Content as FishCritiqueBad } from '../../content/fishing/critique-bad.md';
+import { Content as MikuGift } from '../../content/miku/gift.md';
+import { Content as MikuCritique } from '../../content/miku/critique.md';
+import { Content as MikuCritiqueBad } from '../../content/miku/critique-bad.md';
 import CriticAppraisal from '../components/reusable/CriticAppraisal.astro';
 import { Content as TattooSources } from '../../content/tattoo-sources.md';
 import { Content as MentorSources } from '../../content/mentor-sources.md';
@@ -1090,7 +1093,27 @@ const nf = new Intl.NumberFormat('en-US');
 
     <section class="panel" role="region" id="panel-miku" aria-labelledby="tab-miku" tabindex="0" hidden>
       <GimmickPlay tab="miku" />
-      <Sections data={mikuConcerts} id="miku" layout="cards" slots={2} titleAbove noDescription="Description coming soon." photoAlt={(t) => `Me at ${t}`} />
+      <Sections
+        data={mikuConcerts}
+        id="miku"
+        layout="cards"
+        slots={2}
+        titleAbove
+        noDescription="Description coming soon."
+        photoAlt={(t, f) => (/^\d+-[A-Za-z]/.test(f) ? f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '').replace(/-/g, ' ') : `Me at ${t}`)}
+      />
+      <section class="miku-gift" aria-labelledby="miku-gift-title">
+        <h3 id="miku-gift-title">A gift from “Influencer Deo”</h3>
+        <div class="story"><MikuGift /></div>
+        <div class="miku-gift__videos">
+          <YouTube id="qKd4PzPhbW0" title="Miku Expo 2024" short />
+          <YouTube id="LCINp0T8LzY" title="Miku Expo 2026" short />
+        </div>
+      </section>
+      <div class="critics">
+        <CriticAppraisal mood="good" id="miku-critique" summary="Overly fancy, by request"><MikuCritique /></CriticAppraisal>
+        <CriticAppraisal mood="bad" id="miku-critique-bad" summary="Zero chill, also by request"><MikuCritiqueBad /></CriticAppraisal>
+      </div>
     </section>
 
     <section class="panel" role="region" id="panel-churrasco" aria-labelledby="tab-churrasco" tabindex="0" hidden>
@@ -1541,6 +1564,13 @@ const nf = new Intl.NumberFormat('en-US');
   .panel > :last-child { margin-bottom: 0; }
 
   .story { max-width: var(--measure); }
+  /* Miku: the Influencer facet's two Shorts, side by side when there's room. */
+  .miku-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(190, 200, 209, 0.12); }
+  .miku-gift h3 { margin: 0 0 0.5rem; font-size: var(--step-1); }
+  .miku-gift__videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem)); justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+  .miku-gift__videos > :global(*) { width: 100%; margin-inline: 0; }
+  /* Three concerts to a row on desktop (their descriptions are long), so the six line up 2011–2021 and 2024–2026. */
+  #panel-miku :global(.areas--cards) { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
   /* Fishing: on desktop the Short sits to the right of the text, in the space past the reading width; on phones it
      stays between the two parts of the text. */
   @media (min-width: 1024px) {
@@ -1556,7 +1586,7 @@ const nf = new Intl.NumberFormat('en-US');
     .story--aside .story__b { grid-area: b; }
     .story--aside .story__side { grid-area: side; align-self: start; padding-top: 0.4rem; }
   }
-  /* Photographer, Painting/Drawing and Fishing: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
+  /* Photographer, Painting/Drawing, Fishing and Miku: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
      keeps IM Fell English (already used by Churrasco). */
   .critics {
     margin: 1.25rem 0 1.5rem;
