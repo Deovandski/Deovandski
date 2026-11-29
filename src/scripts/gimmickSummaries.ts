@@ -37,10 +37,19 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
     }
   },
   'whack-a-miku': (el) => fromSave(el, 'whack-a-miku', (s) => s.best),
+  'macro-guess': (el) => fromSave(el, 'macro-guess', (s) => s.best),
   'where-was-deo': (el) => fromSave(el, 'where-was-deo', (s) => s.best),
   'ice-fishing': (el) => fromSave(el, 'ice-fishing', (s) => s.total),
   'saturday-night-fever': (el) => fromSave(el, 'saturday-night-fever', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
   'dino-ambush': (el) => fromSave(el, 'dino-ambush', (s) => s.won),
+  'death-clock': (el) => {
+    try {
+      const t = new Date(JSON.parse(read('death-clock') ?? '{}').target ?? '').getFullYear();
+      return t ? word(el, 'summary', 'Your clock runs out in {n}', t) : null;
+    } catch {
+      return null;
+    }
+  },
   'field-kit': (el) => fromSave(el, 'field-kit', (s) => (Array.isArray(s.marks) ? s.marks.length : 0)),
   'terminal-typer': (el) =>
     fromSave(el, 'terminal-typer', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, { wpm: number }>).map((b) => Number(b.wpm)))),

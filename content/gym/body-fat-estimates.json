@@ -1,0 +1,12 @@
+{
+  "note": "Estimated body fat for years with no smart scale readings (Deo, #379). Made by hand from that year's weight (content/gym/weights.md) and Deo's height (5 ft 9 in) with the Deurenberg BMI formula, then raised 1.2 points so it matches the years the scale did measure (2024 and 2025 land within half a point). The Gym tab shows these as hollow dots on dashed lines. A year in body-fat.json (the scale) always wins over one here. The Takeout script never touches this file. Add a year here when a weight year has no scale reading.",
+  "years": [
+    { "year": 2016, "percent": 43.5 },
+    { "year": 2017, "percent": 29.5 },
+    { "year": 2018, "percent": 31.5 },
+    { "year": 2019, "percent": 33.5 },
+    { "year": 2020, "percent": 37.3 },
+    { "year": 2021, "percent": 32.2 },
+    { "year": 2022, "percent": 35.1 }
+  ]
+}

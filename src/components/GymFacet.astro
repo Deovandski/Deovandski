@@ -66,16 +66,34 @@ const pins = await Promise.all(
 const nf = new Intl.NumberFormat('en-US');
 
 // ---- body fat: content/gym/body-fat.json, one average per year (scripts/biomarkers-from-takeout.mjs) ----
+// Years the scale never measured come from content/gym/body-fat-estimates.json (made by hand from weight
+// and height, #379): hollow dots, dashed lines. A scale year always wins over an estimate.
 // Its own small chart under the weight one, on the same years, so each measure keeps its own scale.
-const fatYears = (JSON.parse(readFileSync(resolve('content/gym/body-fat.json'), 'utf8')) as { years: { year: number; percent: number; readings: number }[] }).years.filter((f) => f.year >= y0 && f.year <= y1);
-const FH = 170, FT = 44, FB = 36;
+type FatYear = { year: number; percent: number; est: boolean };
+const scaleFat = (JSON.parse(readFileSync(resolve('content/gym/body-fat.json'), 'utf8')) as { years: { year: number; percent: number }[] }).years;
+const estFat = (JSON.parse(readFileSync(resolve('content/gym/body-fat-estimates.json'), 'utf8')) as { years: { year: number; percent: number }[] }).years;
+const fatByYear = new Map<number, FatYear>();
+for (const f of estFat) fatByYear.set(f.year, { year: f.year, percent: f.percent, est: true });
+for (const f of scaleFat) fatByYear.set(f.year, { year: f.year, percent: f.percent, est: false });
+const fatYears = [...fatByYear.values()].filter((f) => f.year >= y0 && f.year <= y1).sort((a, b) => a.year - b.year);
+const hasEst = fatYears.some((f) => f.est);
+const FH = 210, FT = 52, FB = 36;
 const fLo = Math.floor((Math.min(...fatYears.map((f) => f.percent), 100) - 2) / 5) * 5;
 const fHi = Math.ceil((Math.max(...fatYears.map((f) => f.percent), 0) + 2) / 5) * 5;
 const fy = (v: number) => FT + ((fHi - v) / (fHi - fLo || 1)) * (FH - FT - FB);
 const fTicks: number[] = [];
 for (let t = fLo; t <= fHi; t += 5) fTicks.push(t);
-const fatLine = fatYears.map((f, i) => `${i ? 'L' : 'M'}${x(f.year).toFixed(1)},${fy(f.percent).toFixed(1)}`).join(' ');
+// One segment per pair of years; it's dashed when either end is an estimate.
+const fatSegs = fatYears.slice(1).map((f, i) => {
+  const a = fatYears[i];
+  return { d: `M${x(a.year).toFixed(1)},${fy(a.percent).toFixed(1)} L${x(f.year).toFixed(1)},${fy(f.percent).toFixed(1)}`, est: a.est || f.est };
+});
 const pf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const valley = (f: FatYear) => {
+  const i = fatYears.indexOf(f), a = fatYears[i - 1], b = fatYears[i + 1];
+  return !!a && !!b && f.percent < a.percent && f.percent < b.percent;
+};
+const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : ''}`;
 ---
 
 <div class="gym">
@@ -84,7 +102,7 @@ const pf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFra
   <figure class="chart">
     <figcaption class="sr-only">
       Weight by year: {points.map((p) => `${p.year}, ${p.weight} pounds`).join('; ')}. Goal: {goal} pounds.
-      {fatYears.length > 0 && ` Body fat, yearly average: ${fatYears.map((f) => `${f.year}, ${pf.format(f.percent)}%`).join('; ')}.`}
+      {fatYears.length > 0 && ` Body fat, yearly average: ${fatYears.map((f) => `${f.year}, ${fatText(f)}`).join('; ')}.`}
     </figcaption>
     <div class="chart__scroll">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Weight trend from ${y0} to ${y1}, with a goal of ${goal} pounds`}>
@@ -141,7 +159,7 @@ const pf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFra
         ))}
       </svg>
       {fatYears.length > 0 && (
-        <svg class="fat" viewBox={`0 0 ${W} ${FH}`} role="img" aria-label={`Body fat, yearly average: ${fatYears.map((f) => `${f.year}, ${pf.format(f.percent)}%`).join('; ')}`}>
+        <svg class="fat" viewBox={`0 0 ${W} ${FH}`} role="img" aria-label={`Body fat, yearly average: ${fatYears.map((f) => `${f.year}, ${fatText(f)}`).join('; ')}`}>
           <text class="fat__title" x={M.l} y="20">Body fat, yearly average</text>
           {fTicks.map((t) => (
             <g class="grid">
@@ -152,24 +170,31 @@ const pf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFra
           {pins.map((p) => (
             <g class="year"><text x={p.px} y={FH - FB + 24} text-anchor="middle">{p.year}</text></g>
           ))}
-          <path class="fat__line" d={fatLine} />
+          {fatSegs.map((s) => <path class:list={['fat__line', { 'fat__line--est': s.est }]} d={s.d} />)}
           {fatYears.map((f) => (
-            <g class="pt" tabindex="0" data-tip={`${f.year}: ${pf.format(f.percent)}%`} data-x={x(f.year)} data-y={fy(f.percent)}>
+            <g class="pt" tabindex="0" data-tip={`${f.year}: ${fatText(f)}`} data-x={x(f.year)} data-y={fy(f.percent)}>
               <circle class="hit" cx={x(f.year)} cy={fy(f.percent)} r="16" />
-              <circle class="dot fat__dot" cx={x(f.year)} cy={fy(f.percent)} r="5" />
-              <text class="value" x={x(f.year)} y={fy(f.percent) - 12} text-anchor="middle">{pf.format(f.percent)}%</text>
+              <circle class:list={['dot fat__dot', { 'fat__dot--est': f.est }]} cx={x(f.year)} cy={fy(f.percent)} r="5" />
+              {/* The first label sits right of its dot, clear of the axis labels; a low point (a valley) puts its label under the dot, off the line. */}
+              <text class="value" x={f.year === y0 ? x(f.year) + 10 : x(f.year)} y={fy(f.percent) + (valley(f) ? 22 : -12)} text-anchor={f.year === y0 ? 'start' : 'middle'}>{pf.format(f.percent)}%</text>
             </g>
           ))}
         </svg>
       )}
       <div class="tip" role="status" hidden></div>
     </div>
+    {hasEst && (
+      <p class="fat__key">
+        <svg class="fat__key-mark" viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6 H26" /><circle cx="32" cy="6" r="4" /></svg>
+        Hollow dots and dashed lines are estimates from my weight and height, for the years before the smart scale.
+      </p>
+    )}
     <details class="table-view">
       <summary>Show as a table</summary>
       <table>
         <thead><tr><th scope="col">Year</th><th scope="col">Weight (lb)</th><th scope="col">Body fat (yearly average)</th></tr></thead>
         <tbody>
-          {points.map((p) => { const f = fatYears.find((x) => x.year === p.year); return (<tr><td>{p.year}</td><td>{p.weight}</td><td>{f ? `${pf.format(f.percent)}%` : '–'}</td></tr>); })}
+          {points.map((p) => { const f = fatYears.find((x) => x.year === p.year); return (<tr><td>{p.year}</td><td>{p.weight}</td><td>{f ? fatText(f) : '–'}</td></tr>); })}
         </tbody>
       </table>
     </details>
@@ -203,6 +228,12 @@ const pf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFra
   .fat__title { fill: var(--silver); font-size: 14px; font-weight: 700; }
   .fat__line { fill: none; stroke: var(--pink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .dot.fat__dot { fill: var(--pink); }
+  .fat__line--est { stroke-dasharray: 5 6; stroke-linecap: butt; }
+  .dot.fat__dot--est { fill: var(--night-2); stroke: var(--pink); stroke-width: 2; }
+  .fat__key { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; font-size: var(--step--1); color: var(--muted); }
+  .fat__key-mark { flex: none; width: 2.5rem; min-width: 0; height: auto; }
+  .fat__key-mark path { stroke: var(--pink); stroke-width: 2; stroke-dasharray: 5 6; fill: none; }
+  .fat__key-mark circle { fill: var(--night-2); stroke: var(--pink); stroke-width: 2; }
   .trend { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .dot { fill: var(--teal); stroke: var(--night-2); stroke-width: 2; }
   .hit { fill: transparent; }

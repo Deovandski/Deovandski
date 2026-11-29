@@ -18,11 +18,13 @@ export const SAVES: SaveInfo[] = [
   { key: 'pixel-pet:', label: 'Pixel pets', holds: 'each pet, one key per pet', prefix: true },
   { key: 'perfect-egg', label: 'Perfect egg', holds: 'best rating per egg, sound on or off' },
   { key: 'whack-a-miku', label: 'Whack-a-Miku', holds: 'best score' },
+  { key: 'macro-guess', label: 'Guess the macros', holds: 'best round and rounds played' },
   { key: 'where-was-deo', label: 'Where was Deo?', holds: 'best score' },
   { key: 'ice-fishing', label: 'Ice fishing', holds: 'fish caught, the biggest, sound and reverse scroll' },
   { key: 'saturday-night-fever', label: 'Night Fever', holds: 'best on-beat streak per routine, music on or off' },
   { key: 'dino-ambush', label: 'Dino Ambush', holds: 'rounds won and lost' },
   { key: 'terminal-typer', label: 'Type like a hacker', holds: 'best WPM and accuracy per length' },
   { key: 'field-kit', label: 'Field kit', holds: 'up to three marked spots (their position) and a running timer; shared with the power-save page (/field-kit/)' },
+  { key: 'death-clock', label: 'Your death clock', holds: 'the date your clock runs out, only if you ticked "Remember my clock" (never your answers)' },
   { key: 'survival-notice', label: 'Survival guide', holds: 'that the installed app already told you the guide works offline' },
 ];
