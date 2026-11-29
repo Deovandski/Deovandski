@@ -12,6 +12,7 @@ import IsoFarm from './reusable/IsoFarm.astro';
 import KitKot from './reusable/KitKot.astro';
 import LedMatrix from './reusable/LedMatrix.astro';
 import PaperPlane from './reusable/PaperPlane.astro';
+import PortalCard from './reusable/PortalCard.astro';
 import PerfectEgg from './reusable/PerfectEgg.astro';
 import PlanetLap from './reusable/PlanetLap.astro';
 import PhotoQuiz from './reusable/PhotoQuiz.astro';
@@ -97,6 +98,14 @@ const trip = id === 'where-was-deo' ? await travelQuiz() : null;
 {id === 'led-painting' && <LedMatrix label="LED matrix to paint on. Click or drag to light LEDs; arrow keys and Space work too." />}
 {id === 'paper-plane' && <PaperPlane />}
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
+{
+  id === 'hoow-playground' && (
+    <PortalCard
+      href="https://www.husbandoutworld.com/playground/"
+      cta="Open the Playground"
+    />
+  )
+}
 {id === 'field-kit' && <SurvivalKit />}
 {id === 'photo-shoot' && <PhotoShoot stamp="deovandski.com" label="A photo shoot through a camera: chibi pixel Deo in his yellow king&apos;s robes holds the pose you pick, in front of the background you pick." />}
 {
