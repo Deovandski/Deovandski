@@ -1,0 +1,754 @@
+---
+// Tech Specs (/tech-specs/, #401, in the header since): how this site works, in Deo's voice. The build, the stack and why,
+// the data pulls, translations, what's saved in the browser, the offline app, photos, gimmicks, reusable components,
+// AI readers and how the work gets done. Each section opens with a FlowChart (reusable, HTML and CSS, so the text gets
+// translated like any other page). Nothing here is typed in twice: the pull cards come from content/data-pulls.json
+// (src/lib/pulls.ts), the saves from src/lib/saves.ts, the gimmicks from src/lib/gimmicks.ts, the languages from
+// content/i18n/config.json, and the component count from the folder itself. /debug/ has the live numbers.
+// The whys come from docs/ARCHITECTURE.md in Deovandski-repo-template (Deo & Claude Code) and from the issues named.
+import Base from '../layouts/Base.astro';
+import FlowChart from '../components/reusable/FlowChart.astro';
+import { url } from '../lib/url';
+import { PULLS, REPO } from '../lib/pulls';
+import { SAVES } from '../lib/saves';
+import { GIMMICKS } from '../lib/gimmicks';
+import i18nConfig from '../../content/i18n/config.json';
+
+const reusable = Object.keys(import.meta.glob('../components/reusable/*.astro')).length;
+const languages = i18nConfig.languages.length + 1; // plus English
+const file = (p: string) => `${REPO}/blob/main/${p}`;
+
+const toc = [
+  ['big-picture', 'The big picture'],
+  ['stack', 'Stack, and why'],
+  ['pulls', 'Data pulls'],
+  ['translations', 'Translations'],
+  ['saves', 'Saved in your browser'],
+  ['offline', 'The offline app'],
+  ['photos', 'Photos'],
+  ['gimmicks', 'Gimmicks and the Playground'],
+  ['components', 'Reusable components'],
+  ['ai-readers', 'AI readers and search engines'],
+  ['workflow', 'How the work gets done'],
+];
+
+const stats = [
+  { n: languages, label: 'languages' },
+  { n: reusable, label: 'reusable components' },
+  { n: GIMMICKS.length, label: 'gimmicks' },
+  { n: PULLS.length, label: 'data pulls' },
+  { n: SAVES.length, label: 'things saved in your browser' },
+  { n: 0, label: 'servers, databases and cookies' },
+];
+---
+
+<Base title="Tech Specs" description="How Deovandski's site works, in his words: the build, the stack and why, data pulls, translations, local saves, the offline app and the workflow, with flowcharts.">
+  <div class="specs">
+    <header class="specs__head">
+      <p class="specs__kicker">Under the hood</p>
+      <h1>Tech Specs</h1>
+      <p class="specs__lede">
+        You popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why
+        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.
+      </p>
+      <p>
+        Want the live numbers for this exact build (commit, page count, translation progress, your browser's specs)? That's
+        <a href={url('/debug/')}>Stats for nerds</a>. This page is the why. That one is the what.
+      </p>
+      <ul class="specs__stats">
+        {
+          stats.map((s) => (
+            <li>
+              <b translate="no">{s.n}</b>
+              <span>{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <nav class="specs__toc" aria-labelledby="specs-toc-h">
+        <h2 id="specs-toc-h">Specs sheet</h2>
+        <ol>
+          {
+            toc.map(([id, label]) => (
+              <li>
+                <a href={`#${id}`}>{label}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </header>
+
+    <section class="spec" id="big-picture" aria-labelledby="big-picture-h">
+      <p class="spec__n" aria-hidden="true">SPEC 01</p>
+      <h2 id="big-picture-h">The big picture</h2>
+      <FlowChart
+        title="From my keyboard to your screen"
+        across
+        steps={[
+          { kind: 'start', icon: '⌨️', title: 'I write', text: 'Markdown, JSON and photos in the repo' },
+          { icon: '⬆️', title: 'Push to main', text: 'after a pull request is merged' },
+          { icon: '⚙️', title: 'GitHub Actions', text: 'builds the whole site from scratch' },
+          { kind: 'store', icon: '📦', title: 'GitHub Pages', text: 'plain files, nothing else' },
+          { kind: 'end', icon: '🖥️', title: 'You', text: 'and your browser does the rest' },
+        ]}
+      />
+      <p>
+        It's a <strong>static site</strong>. No server, no database, no login, no cookies. Every page is a plain HTML file made ahead of time, so
+        there's nothing to hack, nothing to patch at 2 a.m., and nothing that goes down when a service I depend on has a bad day. GitHub hosts it for
+        free, and it's been that way since I moved off Blogger.
+      </p>
+      <FlowChart
+        title="What npm run build does, in order"
+        steps={[
+          { kind: 'start', title: 'npm run build' },
+          { icon: '📱', title: 'iPhone photos become JPEGs', code: 'scripts/convert-heic.mjs' },
+          { icon: '📍', title: 'Every photo loses its GPS', code: 'scripts/strip-gps.mjs' },
+          { icon: '🚀', title: 'Astro builds every page', text: 'components, tabs, resized pictures', code: 'astro build' },
+          { icon: '✂️', title: 'Unused original photos are deleted', text: 'GitHub Pages refuses sites over 1 GB', code: 'scripts/prune-originals.mjs' },
+          { icon: '🤖', title: 'Text copies for AI readers', text: 'llms.txt, a Markdown copy of every page, the sitemap', code: 'scripts/llms.mjs' },
+          { icon: '🌐', title: `The ${languages - 1} translated sites`, code: 'scripts/i18n.mjs build' },
+          { kind: 'store', icon: '📊', title: 'stats.json', text: 'facts about this build, for /debug/', code: 'scripts/stats.mjs' },
+          {
+            kind: 'decision',
+            title: 'Did it all build?',
+            branches: [
+              { label: 'Yes', steps: [{ kind: 'end', title: 'Deployed', text: 'the new site is live in a minute or two' }] },
+              { label: 'No', steps: [{ kind: 'warn', title: 'Nothing changes', text: 'the last good site stays up until I fix it' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        The deploy also checks two things on the way: it warns if a photo still has a location, and it writes how much of each language is translated
+        into the run's summary. Neither one blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG
+        header kept the site from deploying until it was fixed. Better a stale site than a broken one.
+      </p>
+    </section>
+
+    <section class="spec" id="stack" aria-labelledby="stack-h">
+      <p class="spec__n" aria-hidden="true">SPEC 02</p>
+      <h2 id="stack-h">Stack, and why</h2>
+      <FlowChart
+        title="What's under the hood"
+        across
+        steps={[
+          { icon: '📝', title: 'Content', text: 'Markdown and JSON files' },
+          { icon: '🧩', title: 'Astro components', text: 'with TypeScript' },
+          { icon: '🛠️', title: 'Node scripts', text: 'build steps and data pulls' },
+          { kind: 'end', icon: '📄', title: 'Plain HTML, CSS and a little JavaScript' },
+        ]}
+      />
+      <dl class="specs__why">
+        <dt>Astro</dt>
+        <dd>
+          The header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.
+          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one
+          repo carries over.
+        </dd>
+        <dt>TypeScript</dt>
+        <dd>
+          Claude does a lot of the grunt work here, so the stack should catch Claude's mistakes before you do. A typo in a setting or a wrong
+          argument fails the build instead of quietly breaking a tab nobody opens for a month.
+        </dd>
+        <dt>GitHub Pages and GitHub Actions</dt>
+        <dd>
+          The site lives in the same repo as my GitHub profile README, and every push to main rebuilds it. Free, versioned, and every change has a
+          pull request explaining why. Try getting that from Blogger.
+        </dd>
+        <dt>No framework in the browser</dt>
+        <dd>
+          Each game and widget ships its own small script. No React, no app shell, no 2 MB bundle just to show a list of anime.
+        </dd>
+        <dt>Libraries I did let in</dt>
+        <dd>
+          <span translate="no">Leaflet</span> (the travel map), <span translate="no">world-atlas</span> (country outlines served from this site, so the map
+          needs no outside tile server), <span translate="no">sharp</span> (resizes every photo), <span translate="no">heic-convert</span> (iPhone photos),
+          <span translate="no">canvas-confetti</span> (Miku Day, every 3/9), <span translate="no">qrcode</span> and <span translate="no">linkedom</span>
+          (lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings and Atkinson Hyperlegible for everything you read.
+        </dd>
+        <dt>What I gave up, on purpose</dt>
+        <dd>
+          "Open the HTML file and it works" is gone: it takes a build now. And there are more dependencies to upgrade. Astro and friends get their
+          own pull request when they move a major version, and every page gets a look before it ships.
+        </dd>
+        <dt>When I'd change my mind</dt>
+        <dd>
+          If Astro stops being maintained, if a new version means rewriting most pages, or if the site ever needs a real backend (logins, live
+          data). Until then, boring and static wins.
+        </dd>
+      </dl>
+    </section>
+
+    <section class="spec" id="pulls" aria-labelledby="pulls-h">
+      <p class="spec__n" aria-hidden="true">SPEC 03</p>
+      <h2 id="pulls-h">Data pulls</h2>
+      <FlowChart
+        title="How my numbers get here"
+        steps={[
+          { kind: 'start', icon: '👤', title: 'One of my accounts', text: 'Steam, Google, GitHub, MyAnimeList' },
+          { icon: '⬇️', title: 'Download to my computer', text: 'outside the repo, so the raw file never gets committed' },
+          { icon: '✂️', title: 'A script trims it', text: 'keeps only what a tab shows' },
+          {
+            kind: 'decision',
+            title: 'Anything private in there?',
+            branches: [
+              {
+                label: 'No',
+                steps: [
+                  { kind: 'store', title: 'A small file in the repo', text: 'with the day it was pulled' },
+                  { kind: 'end', icon: '🏗️', title: 'The build reads the file', text: 'and never calls the service' },
+                ],
+              },
+              { label: 'Yes', steps: [{ kind: 'warn', title: 'Stop. Nothing gets committed', text: 'places and medical records never leave' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        A data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit
+        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:
+        the numbers are only as fresh as my last pull. Each card says when that was.
+      </p>
+      <ul class="pulls">
+        {
+          PULLS.map((p) => (
+            <li class="pull" id={`pull-${p.id}`}>
+              <h3>
+                <span aria-hidden="true">{p.icon}</span> {p.name}
+              </h3>
+              <p class="pull__tabs">
+                Feeds{' '}
+                {p.tabs.map((t, i) => (
+                  <Fragment>
+                    {i > 0 && ', '}
+                    <a href={url(`/#${t.id}`)}>{t.name}</a>
+                  </Fragment>
+                ))}
+              </p>
+              <dl>
+                <dt>From</dt>
+                <dd>{p.source}</dd>
+                <dt>Run</dt>
+                <dd>
+                  <code translate="no">{p.command}</code> <span class="pull__where">({p.where})</span>
+                </dd>
+                <dt>Keeps</dt>
+                <dd>{p.keeps}</dd>
+                <dt>Never keeps</dt>
+                <dd>{p.never}</dd>
+                <dt>Writes</dt>
+                <dd>
+                  {p.writes.map((w, i) => (
+                    <Fragment>
+                      {i > 0 && ', '}
+                      <a href={file(w)} translate="no">
+                        {w}
+                      </a>
+                    </Fragment>
+                  ))}
+                </dd>
+                <dt>Last pulled</dt>
+                <dd>
+                  <time translate="no">{p.pulled ?? 'n/a'}</time>
+                </dd>
+              </dl>
+              <p class="pull__docs">
+                <a href={file(p.docs)}>Full steps</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        The whole list lives in one file, <a href={file('content/data-pulls.json')} translate="no">content/data-pulls.json</a>. These cards, /debug/
+        and <a href={file('DATA-PULLS.md')} translate="no">DATA-PULLS.md</a> all read it.
+      </p>
+    </section>
+
+    <section class="spec" id="translations" aria-labelledby="translations-h">
+      <p class="spec__n" aria-hidden="true">SPEC 04</p>
+      <h2 id="translations-h">Translations</h2>
+      <FlowChart
+        title={`How an English page becomes ${languages - 1} more`}
+        steps={[
+          { kind: 'start', icon: '🇺🇸', title: 'The built English page' },
+          { icon: '🔪', title: 'Cut into segments', text: 'every heading, paragraph, button and picture caption' },
+          { icon: '#️⃣', title: 'Each one gets a hash of its English' },
+          {
+            kind: 'decision',
+            title: 'Is there a translation for that hash?',
+            branches: [
+              { label: 'Yes', steps: [{ title: 'Swapped in' }] },
+              { label: 'No', steps: [{ kind: 'warn', title: 'Stays in English', text: 'marked as English, until the next batch' }] },
+            ],
+          },
+          {
+            kind: 'decision',
+            title: 'Is the page 90% translated?',
+            branches: [
+              { label: 'Yes', steps: [{ kind: 'end', title: 'Offered to search engines', text: 'and picked for browsers in that language' }] },
+              { label: 'No', steps: [{ title: 'Still there', text: 'just not advertised yet' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        Claude writes the translations ahead of time and they're committed to the repo, so nothing is machine-translated on the fly and nothing gets
+        sent to a translation service when you visit. Because every segment is keyed by its English, fixing a typo on one paragraph means re-translating
+        one paragraph, not the whole site. Names are written by sound, never translated, and Arabic flips the whole layout right to left.
+      </p>
+      <p>
+        Why bother? Because #HusbandOutWorld readers aren't all English speakers, and the same setup already ran on that site. Pick a language from the
+        gear (top right), and every translated page says so in a banner up top.
+      </p>
+    </section>
+
+    <section class="spec" id="saves" aria-labelledby="saves-h">
+      <p class="spec__n" aria-hidden="true">SPEC 05</p>
+      <h2 id="saves-h">Saved in your browser</h2>
+      <FlowChart
+        title="Where your high score goes"
+        across
+        steps={[
+          { kind: 'start', icon: '🎮', title: 'You play or change a setting' },
+          { kind: 'store', icon: '💾', title: "Your browser's local storage", text: 'one named key per game' },
+          { kind: 'end', icon: '🔒', title: 'It stays there', text: 'never a cookie, never sent anywhere' },
+        ]}
+      />
+      <p>
+        There's no server, so there's literally nowhere to send your data. High scores, pets, the farm and your language live in your browser's local
+        storage and nowhere else. Clear your browser and they're gone; open the site on another device and you start fresh. Every key is listed below and
+        in <a href={file('PRIVACY.md')}>PRIVACY.md</a>, and the build stops if a game saves something the privacy page doesn't name.
+        <a href={url('/debug/')}>Stats for nerds</a> shows what's actually saved in this browser right now.
+      </p>
+      <div class="specs__table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What</th>
+              <th scope="col">Key</th>
+              <th scope="col">Holds</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              SAVES.map((s) => (
+                <tr>
+                  <td>{s.label}</td>
+                  <td>
+                    <code translate="no">
+                      {s.key}
+                      {s.prefix ? '…' : ''}
+                    </code>
+                  </td>
+                  <td>{s.holds}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spec" id="offline" aria-labelledby="offline-h">
+      <p class="spec__n" aria-hidden="true">SPEC 06</p>
+      <h2 id="offline-h">The offline app</h2>
+      <FlowChart
+        title="What the offline worker does with every request"
+        steps={[
+          { kind: 'start', icon: '📶', title: 'Your browser asks for something' },
+          {
+            kind: 'decision',
+            title: 'A page, or a file?',
+            branches: [
+              {
+                label: 'A page',
+                steps: [
+                  { icon: '🌐', title: 'Ask the network first', text: '"anything new?" costs almost nothing when nothing changed' },
+                  {
+                    kind: 'decision',
+                    title: 'Answer within 4 seconds?',
+                    branches: [
+                      { label: 'Yes', steps: [{ kind: 'end', title: 'The fresh page', text: 'and a copy is saved' }] },
+                      { label: 'No', steps: [{ kind: 'store', title: 'The saved copy' }] },
+                    ],
+                  },
+                ],
+              },
+              {
+                label: 'A file',
+                steps: [
+                  {
+                    kind: 'decision',
+                    title: 'Already saved?',
+                    branches: [
+                      { label: 'Yes', steps: [{ kind: 'store', title: 'The saved copy', text: 'never stale: new name every build' }] },
+                      { label: 'No', steps: [{ kind: 'end', title: 'Download it', text: 'and keep CSS, scripts and fonts' }] },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ]}
+      />
+      <p>
+        Install the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the
+        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide.
+      </p>
+      <p>
+        Pages always try the network first, so the first visit after a deploy shows the new version. That's a lesson learned: the worker used to serve
+        its saved copy first, and the Playground showed an old game after a deploy. It never saves gallery photos or anything from other websites,
+        so it can't eat your phone's storage.
+      </p>
+    </section>
+
+    <section class="spec" id="photos" aria-labelledby="photos-h">
+      <p class="spec__n" aria-hidden="true">SPEC 07</p>
+      <h2 id="photos-h">Photos</h2>
+      <FlowChart
+        title="A photo's trip from my phone to the site"
+        steps={[
+          { kind: 'start', icon: '📸', title: 'A photo from my phone', text: 'dropped into a folder' },
+          { icon: '🔄', title: 'iPhone HEIC becomes JPEG' },
+          { kind: 'warn', icon: '📍', title: 'GPS stripped', text: 'the date and orientation stay' },
+          { icon: '🗂️', title: 'The folder decides where it shows', text: 'a country folder puts a pin on the travel map' },
+          { icon: '🖼️', title: 'Resized copies for every screen' },
+          { kind: 'end', icon: '🔍', title: 'Tap it to see it bigger', text: 'one photo viewer for the whole site' },
+        ]}
+      />
+      <p>
+        Phones save where every picture was taken. I don't want my exact locations in a public repo, so every photo loses its GPS before it's committed,
+        and the build strips it again just in case. Travel pins come from the folder a photo sits in (country, then state), never from the photo itself.
+      </p>
+      <p>
+        Astro keeps a copy of every full-size original next to the resized ones, and those originals were most of the site's size. GitHub Pages refuses
+        anything over 1 GB, so the build deletes every original no page uses. You get a sharp copy up to 1800 pixels in the viewer, and the site stays
+        deployable.
+      </p>
+    </section>
+
+    <section class="spec" id="gimmicks" aria-labelledby="gimmicks-h">
+      <p class="spec__n" aria-hidden="true">SPEC 08</p>
+      <h2 id="gimmicks-h">Gimmicks and the Playground</h2>
+      <FlowChart
+        title="One game, two doors"
+        steps={[
+          { kind: 'start', icon: '🧩', title: 'The game itself', text: 'one reusable component' },
+          { icon: '📋', title: 'One entry in the list', text: 'its name, its tab, its number', code: 'src/lib/gimmicks.ts' },
+          {
+            kind: 'decision',
+            title: 'Where you open it',
+            branches: [
+              { label: 'Its tab', steps: [{ kind: 'end', icon: '▶️', title: '▶ Play' }] },
+              { label: 'The Playground', steps: [{ kind: 'end', icon: '🛝', title: 'Every game, A to Z' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        The goal is a unique gimmick behind every tab's ▶ Play button. Each one exists once and both doors open the same thing, with the same save, so
+        a fix shows up everywhere at once. If you only came for the games, the <a href={url('/playground/')}>Playground</a> has all of them.
+      </p>
+    </section>
+
+    <section class="spec" id="components" aria-labelledby="components-h">
+      <p class="spec__n" aria-hidden="true">SPEC 09</p>
+      <h2 id="components-h">Reusable components</h2>
+      <FlowChart
+        title="Before building anything"
+        steps={[
+          { kind: 'start', icon: '💡', title: 'I need a widget' },
+          {
+            kind: 'decision',
+            title: 'Does one exist in any of my repos?',
+            branches: [
+              { label: 'Yes', steps: [{ title: 'Copy it and adapt it', text: 'and say where it came from' }] },
+              { label: 'No', steps: [{ title: 'Build it so others can copy it', text: 'everything comes in as options' }] },
+            ],
+          },
+          { kind: 'end', icon: '📚', title: 'Listed in the folder README', text: 'with a usage example' },
+        ]}
+      />
+      <p>
+        If a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,
+        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&D campaign,
+        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on
+        this page are one too.
+      </p>
+    </section>
+
+    <section class="spec" id="ai-readers" aria-labelledby="ai-readers-h">
+      <p class="spec__n" aria-hidden="true">SPEC 10</p>
+      <h2 id="ai-readers-h">AI readers and search engines</h2>
+      <FlowChart
+        title="What a robot gets"
+        across
+        steps={[
+          { kind: 'start', icon: '🤖', title: 'An AI or a search engine' },
+          { icon: '🧾', title: 'llms.txt', text: 'one line per tab, with a description' },
+          { icon: '📄', title: 'A Markdown copy of each page', text: 'just the text, no menus' },
+          { kind: 'end', icon: '🗺️', title: 'sitemap.xml', text: 'only the languages ready to show' },
+        ]}
+      />
+      <p>
+        An outside AI once told me it couldn't read this site at all. Some AI tools block github.io, they don't run JavaScript, and they skip anything
+        hidden behind a tab. So the build writes plain-text copies of everything (<a href={url('/llms.txt')} translate="no">llms.txt</a> and
+        <a href={url('/llms-full.txt')} translate="no">llms-full.txt</a>) that any reader can take in one gulp.
+      </p>
+    </section>
+
+    <section class="spec" id="workflow" aria-labelledby="workflow-h">
+      <p class="spec__n" aria-hidden="true">SPEC 11</p>
+      <h2 id="workflow-h">How the work gets done</h2>
+      <FlowChart
+        title="One issue, one pull request"
+        steps={[
+          { kind: 'start', icon: '🎫', title: 'An issue', text: 'on my public Kanban board' },
+          { icon: '🌿', title: 'A branch', text: 'Claude Code (or me) makes the change' },
+          { icon: '🔬', title: 'Build and look', text: 'desktop and phone, English and Arabic' },
+          { icon: '📬', title: 'A pull request', text: 'what changed, the judgment calls, what is left for me' },
+          {
+            kind: 'decision',
+            title: 'I review it',
+            branches: [
+              { label: 'Good', steps: [{ kind: 'end', title: 'Merged and deployed' }] },
+              { label: 'Not yet', steps: [{ kind: 'warn', title: 'Back to the branch' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        I'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude
+        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in
+        the repo's <a href={file('CLAUDE.md')} translate="no">CLAUDE.md</a>, so they're public too. Ideas and bugs are welcome on the
+        <a href="https://github.com/users/Deovandski/projects/2">Kanban board</a>.
+      </p>
+    </section>
+
+    <footer class="specs__foot">
+      <p>
+        That's the tour. Questions, or think I picked wrong? <a href={url('/contact/')}>Tell me</a>. The code is all
+        <a href={REPO}>on GitHub</a>, huehuehue.
+      </p>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .specs {
+    --bp: #0b2350;
+    --bp-line: rgba(158, 197, 255, 0.14);
+    --fc-line: #9ec5ff;
+    --fc-node: rgba(11, 35, 80, 0.85);
+    --fc-accent: var(--teal, #39c5bb);
+    padding-bottom: 2rem;
+  }
+  .specs__head h1 {
+    margin: 0 0 0.4rem;
+  }
+  .specs__kicker,
+  .spec__n {
+    margin: 0;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9ec5ff;
+  }
+  .specs__lede {
+    font-size: 1.1rem;
+  }
+  .specs__head p {
+    max-width: 48rem;
+  }
+  .specs__stats {
+    list-style: none;
+    margin: 1.4rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .specs__stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--fc-line);
+    border-radius: 6px;
+    background: var(--bp);
+  }
+  .specs__stats b {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .specs__stats span {
+    font-size: 0.85rem;
+    color: var(--muted, #9aa3b5);
+  }
+  .specs__toc {
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--fc-line);
+    border-radius: 6px;
+  }
+  .specs__toc h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+  }
+  .specs__toc ol {
+    margin: 0;
+    padding-inline-start: 1.4rem;
+    columns: 2 16rem;
+    column-gap: 2rem;
+  }
+  .specs__toc li {
+    margin: 0.15rem 0;
+  }
+
+  /* Each spec sits on blueprint paper. */
+  .spec {
+    margin-top: 2.2rem;
+    padding: 1.3rem clamp(0.9rem, 3vw, 1.8rem) 0.6rem;
+    border: 1px solid rgba(158, 197, 255, 0.35);
+    border-radius: 8px;
+    background-color: var(--bp);
+    background-image: linear-gradient(var(--bp-line) 1px, transparent 1px), linear-gradient(90deg, var(--bp-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    scroll-margin-top: 5rem;
+  }
+  .spec h2 {
+    margin: 0.1rem 0 0.6rem;
+  }
+  .spec p {
+    max-width: 52rem;
+  }
+  .spec a,
+  .specs__head a,
+  .specs__foot a {
+    color: var(--teal, #39c5bb);
+  }
+
+  .specs__why {
+    margin: 1rem 0;
+  }
+  .specs__why dt {
+    font-weight: 700;
+    color: #fff;
+    margin-top: 0.8rem;
+  }
+  .specs__why dd {
+    margin: 0.2rem 0 0;
+    max-width: 52rem;
+  }
+
+  .pulls {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 0.8rem;
+  }
+  .pull {
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--fc-line);
+    border-radius: 6px;
+    background: rgba(7, 11, 31, 0.6);
+  }
+  .pull h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .pull__tabs {
+    margin: 0.1rem 0 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted, #9aa3b5);
+  }
+  .pull dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.7rem;
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .pull dt {
+    color: #9ec5ff;
+    font-weight: 700;
+  }
+  .pull dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pull code {
+    font-size: 0.8rem;
+    color: var(--teal, #39c5bb);
+  }
+  .pull__where {
+    color: var(--muted, #9aa3b5);
+  }
+  .pull__docs {
+    margin: 0.6rem 0 0;
+    font-weight: 700;
+  }
+
+  .specs__table {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .specs__table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .specs__table th,
+  .specs__table td {
+    text-align: start;
+    padding: 0.35rem 0.6rem;
+    border-bottom: 1px solid rgba(158, 197, 255, 0.2);
+    vertical-align: top;
+  }
+  .specs__table th {
+    color: #9ec5ff;
+  }
+  .specs__table code {
+    color: var(--teal, #39c5bb);
+    white-space: nowrap;
+  }
+
+  /* Phones: each saved key becomes a two-line row (what and key, then what it holds). */
+  @media (max-width: 560px) {
+    .specs__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .specs__table tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 0.6rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(158, 197, 255, 0.2);
+    }
+    .specs__table td {
+      display: block;
+      padding: 0.05rem 0;
+      border: 0;
+    }
+    .specs__table td:nth-child(3) {
+      grid-column: 1 / -1;
+      color: var(--muted, #9aa3b5);
+    }
+  }
+
+  .specs__foot {
+    margin-top: 2rem;
+    color: var(--muted, #9aa3b5);
+  }
+</style>

@@ -1,0 +1,93 @@
+{
+ "_about": "Every data pull: numbers copied from one of Deo's accounts into a file in this repo, by a script run by hand (nothing calls these services at build time). The one list (#401): the Tech Specs page shows a card per pull, /debug/ shows each one's date (scripts/stats.mjs reads `date`), and DATA-PULLS.md points here. Add a pull here and it shows up in all three. `date.field` is read from `date.file`; `slice` cuts it to a day. `docs` is the file with the full steps.",
+ "pulls": [
+  {
+   "id": "steam",
+   "name": "Steam",
+   "icon": "🎮",
+   "tabs": [{ "id": "gamer", "name": "Gamer" }],
+   "source": "Steam's GetOwnedGames answer, saved from the browser with my own Web API key",
+   "command": "node scripts/steam-games.mjs ~/Downloads/steam-games.json",
+   "where": "my PC, about once a year",
+   "keeps": "each game's name and minutes played",
+   "never": "the API key (it's in the address I open, never in the saved file)",
+   "writes": ["content/gaming/steam-games.json"],
+   "date": { "file": "content/gaming/steam-games.json", "field": "exported" },
+   "docs": "content/gaming/README.md"
+  },
+  {
+   "id": "xbox",
+   "name": "Xbox",
+   "icon": "🟩",
+   "tabs": [{ "id": "gamer", "name": "Gamer" }],
+   "source": "OpenXBL (xbl.io), with a key kept in an environment variable",
+   "command": "node scripts/xbox-fetch.mjs, then node scripts/xbox-games.mjs",
+   "where": "my PC; reference only now, I'm Steam-only",
+   "keeps": "each game's name and minutes played",
+   "never": "the OpenXBL key, achievements (downloaded, never kept)",
+   "writes": ["content/gaming/xbox-games.json"],
+   "date": { "file": "content/gaming/xbox-games.json", "field": "exported" },
+   "docs": "content/gaming/README.md"
+  },
+  {
+   "id": "takeout",
+   "name": "Google Takeout (health)",
+   "icon": "🫀",
+   "tabs": [
+    { "id": "cycling", "name": "Cycling" },
+    { "id": "biomarkers", "name": "Biomarker Lab" },
+    { "id": "gym", "name": "Gym" }
+   ],
+   "source": "my Google Health (ex-Fitbit) export from takeout.google.com, unzipped outside the repo",
+   "command": "npm run takeout -- ~/Downloads/Takeout",
+   "where": "my PC, about once a year",
+   "keeps": "rides (day, minutes, km, calories), daily biomarkers (resting heart rate, HRV, sleep, steps, SpO2 and friends) and one body fat average per year",
+   "never": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
+   "writes": ["content/cycling/rides.json", "content/biomarkers/daily.json", "content/gym/body-fat.json"],
+   "date": { "file": "content/biomarkers/daily.json", "field": "exported" },
+   "docs": "TAKEOUT.md"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "icon": "🐙",
+   "tabs": [{ "id": "pm", "name": "Management" }],
+   "source": "GitHub's REST API, every public repo I own (forks left out)",
+   "command": "npm run github",
+   "where": "my PC or a Claude session, whenever",
+   "keeps": "counts and dates: stars, issues, pull requests, commits per week, lines, languages, how many commits carry Co-Authored-By: Claude",
+   "never": "code, file names, anybody else's details, the token",
+   "writes": ["content/pm/github-stats.json"],
+   "date": { "file": "content/pm/github-stats.json", "field": "fetched", "slice": 10 },
+   "docs": "scripts/github-stats.mjs"
+  },
+  {
+   "id": "mal",
+   "name": "MyAnimeList",
+   "icon": "🍥",
+   "tabs": [{ "id": "anime", "name": "Anime" }],
+   "source": "my public MyAnimeList list (the same data MAL's own list page loads; no key needed)",
+   "command": "npm run mal",
+   "where": "my PC, in PowerShell, whenever",
+   "keeps": "titles, my status, score, episodes and finish day, plus each show's type, year, genres, demographic and MAL score",
+   "never": "notes, tags, pictures, a Client ID",
+   "writes": ["content/anime/mal.json"],
+   "date": { "file": "content/anime/mal.json", "field": "exported" },
+   "docs": "content/anime/README.md"
+  },
+  {
+   "id": "botw",
+   "name": "YouTube watch history",
+   "icon": "📼",
+   "tabs": [{ "id": "botw", "name": "BOTW" }],
+   "source": "my YouTube history from takeout.google.com",
+   "command": "node scripts/botw-from-history.mjs watch-history.html --stats content/botw-stats.json",
+   "where": "my PC, when I feel like it",
+   "keeps": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
+   "never": "the rest of my viewing history (the file itself stays out of git)",
+   "writes": ["content/botw.md", "content/botw-stats.json"],
+   "date": { "file": "content/botw-stats.json", "field": "to" },
+   "docs": "scripts/botw-from-history.mjs"
+  }
+ ]
+}
