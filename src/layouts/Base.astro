@@ -9,6 +9,7 @@ import PixelLoader from '../components/reusable/PixelLoader.astro';
 import SurvivalNotice from '../components/SurvivalNotice.astro';
 import { PIXEL_PETS } from '../lib/pixelPets';
 import SettingsMenu from '../components/SettingsMenu.astro';
+import NavMenu from '../components/reusable/NavMenu.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -125,19 +126,7 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
               <a class:list={['brand', { 'brand--hidden': hideBrand }]} href={url('/')} aria-label="Deovandski, home">
                 <Image src={logo} alt="" width={160} height={68} loading="eager" />
               </a>
-              <nav aria-label="Main">
-                <ul>
-                  {
-                    nav.map((item) => (
-                      <li>
-                        <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                          {item.label}
-                        </a>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </nav>
+              <NavMenu class="site-nav" items={nav.map((item) => ({ href: url(item.href), label: item.label, current: isCurrent(item.href) }))} />
               <SettingsMenu />
             </div>
           </header>
@@ -225,27 +214,14 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     border-radius: 8px;
     box-shadow: 0 0 0 1px rgba(57, 197, 187, 0.35), 0 0 18px rgba(57, 197, 187, 0.2);
   }
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  nav a {
-    display: block;
-    padding: 0.4rem 0.8rem;
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-weight: 500;
-    color: var(--silver);
-    text-decoration: none;
-  }
-  nav a:hover { color: var(--text); background: rgba(57, 197, 187, 0.12); }
-  nav a[aria-current='page'] {
-    color: var(--night);
-    background: var(--teal);
+  /* The menu (NavMenu, #401): a row of pills on wide screens, a drop-down on phones. */
+  :global(.site-nav) {
+    --nav-font: var(--font-display);
+    --nav-accent: var(--teal);
+    --nav-on-accent: var(--night);
+    --nav-text: var(--text);
+    --nav-muted: var(--silver);
+    --nav-surface: var(--night-2);
   }
 
   .site-main { padding-block: 3rem 4rem; }
@@ -293,23 +269,13 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
   .site-footer p { margin: 0; }
 
   @media (max-width: 640px) {
-    /* Logo, menu and gear stay on one row; long menu words (some languages) wrap inside the menu instead. */
-    .site-header__row { gap: 0.4rem; flex-wrap: nowrap; }
-    nav { flex: 1 1 auto; min-width: 0; }
+    /* Logo, menu and gear stay on one row: the menu is one drop-down button here (NavMenu, #401). */
+    .site-header__row { gap: 0.6rem; flex-wrap: nowrap; }
+    :global(.site-nav) { flex: 1 1 auto; min-width: 0; }
     .brand img { width: 68px; }
-    /* Phones: the logo is the way home, so Home leaves the menu (#401) and the other four (Contact, Playground,
-       Survival, Tech Specs) fit one row. */
-    nav li:first-child { display: none; }
-    nav ul { gap: 0.05rem; }
-    nav a { padding: 0.3rem 0.16rem; font-size: 0.77rem; }
     .site-main { padding-block: 2rem 3rem; }
   }
   @media (max-width: 400px) {
     .brand img { width: 58px; }
-    nav a { padding: 0.3rem 0.14rem; font-size: 0.74rem; }
-  }
-  @media (max-width: 370px) {
-    .site-header__row { gap: 0.3rem; }
-    nav a { padding: 0.3rem 0.1rem; font-size: 0.68rem; }
   }
 </style>
