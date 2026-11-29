@@ -223,6 +223,7 @@ const lustLinks: LinkItem[] = [
 // Camping/Hiking (#360): the people and places named in its story.
 const campingLinks: LinkItem[] = [
   { href: 'https://www.goodreads.com/author/show/1320762.Jim_Woodman', label: 'Jim Woodman on Goodreads' },
+  { href: 'https://en.wikipedia.org/wiki/Itasca_State_Park', label: 'Itasca State Park' },
   { href: 'https://en.wikipedia.org/wiki/Finland_State_Forest', label: 'Finland State Forest' },
   { href: 'https://en.wikipedia.org/wiki/Boundary_Waters', label: 'Boundary Waters' },
 ];
@@ -455,6 +456,21 @@ const campAmazon = campDated('content/camping/amazon', 'In the Amazon');
 const campGeol = campDated('content/camping/geol-107', 'GEOL 107 field trip');
 const campItasca = campDated('content/camping/itasca', 'Camping at Itasca State Park');
 const campFinland = campDated('content/camping/finland', 'Camping in Finland, Minnesota');
+// One banner per trip, like Cooking's day banners but spanning the trip: "Saturday – Sunday  09/13/2014 – 09/14/2014"
+// (a single day shows just that day; undated photos, "Circa 2006", show that label).
+const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const campTrip = (id: string, photos: { date: string | null; dateLabel?: string }[]) => {
+  const dates = photos.map((p) => p.date).filter((d): d is string => !!d).sort();
+  const day = (d: string) => WEEKDAY[new Date(`${d}T12:00:00Z`).getUTCDay()];
+  const us = (d: string) => `${d.slice(5, 7)}/${d.slice(8, 10)}/${d.slice(0, 4)}`;
+  const [first, last] = [dates[0], dates[dates.length - 1]];
+  const label = photos.find((p) => p.dateLabel)?.dateLabel;
+  if (!first) return { id, title: label ?? '', photos };
+  if (label && first.slice(0, 4) === label.replace(/\D/g, '')) return { id, title: label, photos }; // "Circa 2006" covers it
+  return first === last
+    ? { id, title: day(first), detail: us(first), datetime: first, photos }
+    : { id, title: `${day(first)} – ${day(last)}`, detail: `${us(first)} – ${us(last)}`, photos };
+};
 const dnd = loadSections('content/dnd.md', 'content/dnd');
 // Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
 // under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
@@ -1003,21 +1019,21 @@ const nf = new Intl.NumberFormat('en-US');
           Author Jim Woodman but I guess it's not true camping when it's work?
         </p>
       </div>
-      <PhotoGrid photos={campAmazon} name="camping-amazon" caption="date" class="camp-gallery" />
+      <BannerGallery groups={[campTrip('amazon', campAmazon)]} name="camping" class="camp-gallery" />
       <div class="story">
         <p>
           Perhaps that's in the 2010s I only went camping twice, and one of those times it was because I had to as part of GEOL 107
           class
         </p>
       </div>
-      <PhotoGrid photos={campGeol} name="camping-geol-107" caption="date" class="camp-gallery" />
+      <BannerGallery groups={[campTrip('geol-107', campGeol)]} name="camping" class="camp-gallery" />
       <div class="story">
         <p>
           and another was Itasca State Park in 2017. All I remember is that we just walked into a wooded area, and then lit up an entire
           log on fire, ate stuff, and just stayed the night...
         </p>
       </div>
-      <PhotoGrid photos={campItasca} name="camping-itasca" caption="date" class="camp-gallery" />
+      <BannerGallery groups={[campTrip('itasca', campItasca)]} name="camping" class="camp-gallery" />
       <div class="story">
         <p>
           It was remarkably fun that I didn't camp again for nearly 10 years! 2025 is when I broke the seal on both camping again, and
@@ -1025,7 +1041,7 @@ const nf = new Intl.NumberFormat('en-US');
           so... Good times!
         </p>
       </div>
-      <DayGallery photos={campFinland} name="camping-finland" class="camp-gallery" />
+      <BannerGallery groups={[campTrip('finland', campFinland)]} name="camping" class="camp-gallery" />
       <div class="story">
         <p>I still have a lot more places to hit up, including boundary waters!</p>
         <p>
