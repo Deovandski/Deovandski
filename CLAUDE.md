@@ -95,7 +95,9 @@ top of [scripts/i18n.mjs](scripts/i18n.mjs).
   Japanese title. **Every tab is translated**, Lust, Tattoo and Mentor included.
 - **Variants:** Simplified Chinese, Brazilian Portuguese, Spain Spanish, Malaysian Malay, German (Germany, informal *du*),
   French (France), standard Indonesian, standard Hindi. Arabic is right to left (`dir="rtl"`): fix anything placed with
-  left/right in the right-to-left block of `src/styles/global.css`.
+  left/right in the right-to-left block of `src/styles/global.css`. On right-to-left pages the build wraps every
+  `#HusbandOutWorld` in the text in invisible left-to-right isolates (`isolateHashtags()` in `scripts/i18n.mjs`, #391), so the
+  `#` stays in front; write the hashtag plainly in translations and leave the rest to the build.
 - **Anything that must not be translated** gets `translate="no"`: Vraki-typeface text, names in a logo, code.
 - **Text a script writes at run time** (game messages, counters) must be in the built page to be translated. Each reusable
   game keeps its words in a hidden `<div class="<name>__strings" hidden data-llms-skip>` of `<span data-k="key">` elements

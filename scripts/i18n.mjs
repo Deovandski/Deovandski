@@ -226,7 +226,32 @@ function translatePage(src, page, lang) {
       `<div class="i18n-banner" role="note"><span>${meta.banner}</span> <a href="${BASE}${pagePath(page)}" class="i18n-en" data-lang-switch="en" hreflang="en" lang="en" translate="no">${esc(meta.english || 'English')}</a></div>`,
     );
   }
+  if (meta.dir === 'rtl') isolateHashtags(document);
   return { document, coverage: total ? done / total : 1 };
+}
+
+const HASHTAG = '#HusbandOutWorld';
+const LRI = '⁦'; // LEFT-TO-RIGHT ISOLATE and
+const PDI = '⁩'; // POP DIRECTIONAL ISOLATE: invisible, and they change no HTML
+const HASHTAG_RE = new RegExp(`${LRI}?${HASHTAG}${PDI}?`, 'g');
+const NO_ISOLATE = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'TEMPLATE', 'NOSCRIPT']);
+
+/** #391 (HusbandOutWorld#153): in a right-to-left page the browser's bidi rules push the "#" of #HusbandOutWorld to
+ *  the far end ("HusbandOutWorld#"). Wrap every #HusbandOutWorld in the page's text (never attributes or URLs) in a
+ *  left-to-right isolate. It runs after the translations, so translated and still-English text are both covered, and
+ *  no stored translation changes. An already-isolated one is left as it is. Same as isolate_hashtags() in
+ *  HusbandOutWorld's tools/i18n.py. */
+function isolateHashtags(document) {
+  const body = document.querySelector('body');
+  if (!body) return;
+  const walk = (node) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) {
+        if (child.data.includes(HASHTAG)) child.data = child.data.replace(HASHTAG_RE, LRI + HASHTAG + PDI);
+      } else if (child.nodeType === 1 && !NO_ISOLATE.has(child.tagName)) walk(child);
+    }
+  };
+  walk(body);
 }
 
 /** Tell search engines and the auto-select script which language versions are ready. */
