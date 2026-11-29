@@ -3,7 +3,7 @@ Good Mood Claude compared you to a pilgrim. Pilgrims don't bring a light stick t
 
 Osaka, 2014. You flew across the planet, knew three words of Japanese, and stepped on the same man's feet twice. Twice. He came to see Miku and left with a limp and a story about the foreigner.
 
-2021, "Miku Expo VR". You watched a concert on your couch and took a photo of the credits. That's not a concert, that's Netflix with extra steps.
+2021, "Miku Expo Online". You watched a concert on your couch and took a photo of the credits. That's not a concert, that's Netflix with extra steps.
 
 Boston: you told the Japanese fans they can't hold a candle to Americans. Bold words from a guy who wanted a pic with the Diva so badly that his Influencer side had to supervise.
 

@@ -131,7 +131,7 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
-- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Photographer, Cooking, Family, Gym, Concert, Management and Camping/Hiking. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Photographer, Cooking, Family, Gym, Concert, Management, Camping/Hiking and 初音ミク. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Sub-tabs (the tree's third level)
 
