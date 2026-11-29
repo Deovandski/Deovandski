@@ -13,7 +13,8 @@ and a project without translations just shows the English.
 | Component | What it is | Used on |
 |---|---|---|
 | [SplitFlap.astro](SplitFlap.astro) | Split-flap (Solari board) display for a number or short word. It flips into place the first time it scrolls into view. | Board/Card Games tab, Card Games sub-tab (MTG Win vs Loss) |
-| [LedClock.astro](LedClock.astro) + [fonts/](fonts/) | Countdown in red LED digits: years, days, hours, minutes, seconds. It blinks and shows a message at zero. | Death tab |
+| [LedClock.astro](LedClock.astro) + [fonts/](fonts/) | Countdown in red LED digits: years, days, hours, minutes, seconds. Without a `target` it waits with blinking dashes until a script sends `led-clock:set` (#374). It blinks and shows a message at zero. | Death tab |
+| [DeathClockQuiz.astro](DeathClockQuiz.astro) | Work out your own death clock from a short questionnaire (one question at a time, a progress bar) and see it under someone else's: two LedClocks, yours blinking until you finish, then the verdict, the answers costing the most years and the one buying the most. Life table × hazard ratios, with the lifestyle answers calibrated; all in the browser, nothing sent, opt-in save of the date only. | Death tab ▶ Play, Playground (#374) |
 | [EasterEggBanner.astro](EasterEggBanner.astro) | A hidden banner (picture, title, message, Close) that your script shows when a visitor does something. In the page, or floating at the bottom of the screen. | Lust tab (Ara ara~ / didn't take the bait), the 10- and 20-facets easter eggs, Ursu Sintasus in Around the World in 80 Gears |
 | [IconMeter.astro](IconMeter.astro) | A quantity shown as a row of icons, with the last one partly filled (650 lb ÷ 500 lb per cow = 1.3 cows). | Churrasco tab (cow-meter) |
 | [OrgChart.astro](OrgChart.astro) | A top-down organization chart. Each row of people or roles is joined to the row above, with optional portraits. | Churrasco tab (The Holy Order) |
@@ -99,6 +100,33 @@ Theme it from outside: `.my-board :global(.split-flap) { --split-flap-ink: gold;
 properties are `--split-flap-size`, `--split-flap-ink`, `--split-flap-tile`, `--split-flap-tile-2`,
 `--split-flap-hinge` and `--split-flap-label`.
 
+## DeathClockQuiz
+
+```astro
+---
+import DeathClockQuiz from './reusable/DeathClockQuiz.astro';
+---
+<DeathClockQuiz table={{ male, female }} questions={questions} calibration={calibration}
+  refTarget="2076-03-09T03:39:39-05:00" refName="Deo" words={words} saveKey="death-clock">
+  <Fragment slot="help">If you're struggling, call or text 988.</Fragment>
+</DeathClockQuiz>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `table` | (required) | `{ male, female }`: qx (chance of dying within a year) by exact age 0, 1, 2, …. "Skip" on sex averages the two. |
+| `questions` | (required) | `{ id, kind, prompt, name?, lifestyle?, noGift?, options? }`. `kind`: `date` (birthday), `sex` (male / female / skip), `choice` (options `{ id, label, hr }`), `body` (height and weight, imperial or metric; picks the option whose `max` BMI it falls under). |
+| `calibration` | no scaling | `{ male: { k, s0 }, female: { k, s0 } }`: lifestyle answers combine as log HR = k × (Σ log hr − s0). |
+| `refTarget` | (required) | The reference clock's date. |
+| `refName` | `"Me"` | Whose clock that is. |
+| `words` | English | Every line on screen (see `w` in the file): intro, verdicts (`outlive`, `outlived`, `even` with `{years}`, `{name}`), counter, units… |
+| `disclaimer` | none | A warning strip above the questions. |
+| `saveKey` | `''` | Local storage key for an opt-in "remember my clock": the date only, never the answers. |
+| slot `help` | none | Small print under the result (a crisis line). |
+
+Theme with `--dcq-accent`, `--dcq-warn`, `--dcq-panel`, `--dcq-ink` and `--dcq-muted`; the clocks size to their column.
+Copy `LedClock.astro` and its `fonts/` along with it.
+
 ## LedClock
 
 ```astro
@@ -116,7 +144,7 @@ import LedClock from './reusable/LedClock.astro';
 
 | Prop | Default | |
 |---|---|---|
-| `target` | (required) | ISO date with its UTC offset. |
+| `target` | none | ISO date with its UTC offset. Leave it out to wait (blinking dashes, steady with reduced motion) until `el.dispatchEvent(new CustomEvent('led-clock:set', { detail: { target } }))`; `led-clock:clear` waits again. |
 | `label` | (required) | What screen readers announce. |
 | `caption` | none | Line under the clock. |
 | `expired` | none | Shown instead of the caption at zero. |

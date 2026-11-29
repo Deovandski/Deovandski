@@ -17,12 +17,16 @@
  * At zero the digits blink and `expired` replaces the caption. With `preview="deathclock"`,
  * adding ?deathclock=0 to the page URL shows the zero state on any day.
  *
+ * Waiting for a date (#374): leave `target` empty and the clock shows blinking dashes (steady with reduced motion)
+ * until a script sends it one. `el.dispatchEvent(new CustomEvent('led-clock:set', { detail: { target: iso } }))`
+ * starts it; `led-clock:clear` puts it back to waiting. The death clock quiz on the Death tab uses this.
+ *
  * The digit face carries data-llms-skip, so text extractors that honor it skip the "-- Years"
  * placeholders. Give a caption, so the clock still reads as words in plain text.
  */
 interface Props {
-  /** The moment to count down to, as an ISO date with its UTC offset. */
-  target: string;
+  /** The moment to count down to, as an ISO date with its UTC offset. Empty: wait for a led-clock:set event. */
+  target?: string;
   /** What screen readers announce for the clock. */
   label: string;
   /** Line under the clock. */
@@ -35,7 +39,7 @@ interface Props {
   class?: string;
 }
 
-const { target, label, caption, expired, preview, class: className } = Astro.props;
+const { target = '', label, caption, expired, preview, class: className } = Astro.props;
 
 const units = [
   { key: 'y', label: 'Years', width: 2 },
@@ -46,7 +50,7 @@ const units = [
 ];
 ---
 
-<figure class:list={['led-clock', className]} data-led-clock data-target={target} data-preview={preview}>
+<figure class:list={['led-clock', { 'led-clock--pending': !target }, className]} data-led-clock data-target={target} data-preview={preview}>
   <!-- data-llms-skip: text tools (like scripts/llms.mjs) leave the digits out; the caption says it in words. -->
   <div class="led-clock__face" role="timer" aria-label={label} data-llms-skip>
     {
@@ -138,6 +142,8 @@ const units = [
   .led-clock--expired .led-clock__value,
   .led-clock--expired .led-clock__colon { animation: led-clock-expired 1s steps(1) infinite; }
   @keyframes led-clock-expired { 50% { opacity: 0.12; } }
+  /* Waiting for a date: the dashes blink slowly. */
+  .led-clock--pending .led-clock__value { animation: led-clock-expired 1.2s steps(1) infinite; }
   .led-clock__expired {
     margin: 0.9rem auto 0;
     max-width: 40rem;
@@ -153,7 +159,8 @@ const units = [
   @media (prefers-reduced-motion: reduce) {
     .led-clock__colon,
     .led-clock--expired .led-clock__value,
-    .led-clock--expired .led-clock__colon { animation: none; }
+    .led-clock--expired .led-clock__colon,
+    .led-clock--pending .led-clock__value { animation: none; }
   }
   @media (max-width: 560px) {
     .led-clock__face { gap: 0.6rem 0.35rem; padding: 1.1rem 0.6rem 0.9rem; }
@@ -167,18 +174,18 @@ const units = [
   document.querySelectorAll<HTMLElement>('[data-led-clock]').forEach((clock) => {
     const param = clock.dataset.preview;
     const previewZero = !!param && new URLSearchParams(location.search).get(param) === '0';
-    const target = previewZero ? Date.now() - 1000 : new Date(clock.dataset.target!).getTime();
+    let target = 0;
     let timer = 0;
     const cells = Object.fromEntries(
       Array.from(clock.querySelectorAll<HTMLElement>('[data-unit]')).map((el) => [el.dataset.unit!, el]),
     );
     const pad = (n: number, w: number) => String(Math.max(0, n)).padStart(w, '0');
+    const caption = clock.querySelector<HTMLElement>('.led-clock__caption');
+    const message = clock.querySelector<HTMLElement>('.led-clock__expired');
 
     const expire = () => {
       for (const el of Object.values(cells)) el.textContent = '0'.repeat(Number(el.dataset.width));
       clock.classList.add('led-clock--expired');
-      const caption = clock.querySelector<HTMLElement>('.led-clock__caption');
-      const message = clock.querySelector<HTMLElement>('.led-clock__expired');
       if (caption && message) caption.hidden = true;
       if (message) message.hidden = false;
       window.clearInterval(timer);
@@ -206,7 +213,31 @@ const units = [
       const values: Record<string, number> = { y: years, d: days, h: hours, m: minutes, s: seconds };
       for (const [key, el] of Object.entries(cells)) el.textContent = pad(values[key], Number(el.dataset.width));
     };
-    timer = window.setInterval(tick, 1000);
-    tick();
+
+    // Back to waiting: blinking dashes, no countdown.
+    const wait = () => {
+      window.clearInterval(timer);
+      target = 0;
+      clock.classList.add('led-clock--pending');
+      clock.classList.remove('led-clock--expired');
+      for (const el of Object.values(cells)) el.textContent = '-'.repeat(Number(el.dataset.width));
+      if (caption) caption.hidden = false;
+      if (message) message.hidden = true;
+    };
+    const start = (iso: string) => {
+      window.clearInterval(timer);
+      const t = new Date(iso).getTime();
+      if (!Number.isFinite(t)) return wait();
+      target = previewZero ? Date.now() - 1000 : t;
+      clock.dataset.target = iso;
+      clock.classList.remove('led-clock--pending', 'led-clock--expired');
+      if (caption) caption.hidden = false;
+      if (message) message.hidden = true;
+      timer = window.setInterval(tick, 1000);
+      tick();
+    };
+    clock.addEventListener('led-clock:set', (e) => start(String((e as CustomEvent).detail?.target ?? '')));
+    clock.addEventListener('led-clock:clear', wait);
+    if (clock.dataset.target) start(clock.dataset.target);
   });
 </script>

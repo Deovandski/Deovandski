@@ -79,6 +79,7 @@ import FacetMilestoneEggs from '../components/FacetMilestoneEggs.astro';
 import SurvivalBanner from '../components/reusable/SurvivalBanner.astro';
 import { banner as survivalBanner } from '../lib/survival';
 import { url } from '../lib/url';
+import { deathClockLinks } from '../lib/deathClock';
 
 type LinkItem = { href: string; label: string };
 
@@ -826,8 +827,9 @@ const nf = new Intl.NumberFormat('en-US');
     </section>
 
     <section class="panel" role="region" id="panel-death" aria-labelledby="tab-death" tabindex="0" hidden>
-      <!-- "Shoulders I stand on" lives in the tab's Links box (#268). -->
-      <LinksMenu id="death-links" toggle="external"><SourceList title="Shoulders I stand on"><DeathSources /></SourceList></LinksMenu>
+      <GimmickPlay tab="death" />
+      <!-- Links box: first the research behind the death clock (#374), then "Shoulders I stand on" (#268). -->
+      <LinksMenu id="death-links" toggle="external" items={[{ links: deathClockLinks }, { separator: 'Shoulders I stand on' }]}><SourceList><DeathSources /></SourceList></LinksMenu>
       <DeathFacet />
     </section>
 
