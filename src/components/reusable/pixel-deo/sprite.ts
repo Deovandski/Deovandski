@@ -10,6 +10,9 @@
  * Survival mode (#344): render(pose, colors, { survival: true }) draws him bare, with a leaf over the essentials and
  * the same crown hat and beard, for the Camping tab's survival guide (SurvivalScene).
  *
+ * Pope mode (#392): render(pose, POPE_COLORS, { mitre: true }) swaps the crown hat for a papal mitre (hat = the mitre,
+ * hatTrim = its gold bands), for Pope Deo in the Churrasco tab's Holy Rite (ChurrascoRite).
+ *
  * No imports and no DOM, so it works in a <script> or at build time.
  */
 export type Colors = Record<'hat' | 'hatTrim' | 'skin' | 'beard' | 'robe' | 'pattern' | 'hem' | 'boots', string>;
@@ -45,10 +48,22 @@ export const DEFAULT_COLORS: Colors = {
   boots: '#f2b705',
 };
 
+// Pope Deo (#392): the green and gold robes of the Churrasco tab's portrait, with a cream mitre.
+export const POPE_COLORS: Colors = {
+  hat: '#f4efdc',
+  hatTrim: '#e2b33c',
+  skin: '#f0c8a8',
+  beard: '#3b2a20',
+  robe: '#2f7d3a',
+  pattern: '#e2b33c',
+  hem: '#e2b33c',
+  boots: '#e2b33c',
+};
+
 export const LEAF = '#3f9b3a';
 export const LEAF_DARK = '#2a6e27';
 
-export function render(pose: Pose, c: Colors, opts: { survival?: boolean } = {}): (string | null)[][] {
+export function render(pose: Pose, c: Colors, opts: { survival?: boolean; mitre?: boolean } = {}): (string | null)[][] {
   const bare = !!opts.survival;
   const g: (string | null)[][] = Array.from({ length: GH }, () => Array(GW).fill(null));
   const set = (x: number, y: number, col: string) => {
@@ -173,11 +188,22 @@ export function render(pose: Pose, c: Colors, opts: { survival?: boolean } = {})
     rect(hx - 5, hy - 2, 3, 1, c.beard);
     rect(hx + 3, hy - 2, 3, 1, c.beard);
   }
-  // Crown hat: black with gold trim and studs, a little gold top.
-  rect(hx - 7, hy - 10, 15, 5, c.hat);
-  rect(hx - 8, hy - 6, 17, 2, c.hatTrim);
-  rect(hx - 1, hy - 13, 3, 3, c.hatTrim);
-  for (let i = -6; i <= 6; i += 3) set(hx + i, hy - 8, c.hatTrim);
+  if (opts.mitre) {
+    // Papal mitre: a tall pointed hat, gold band down the middle and across, a gold rim.
+    for (let y = hy - 14; y <= hy - 6; y++) {
+      const half = Math.min(7, 1 + (y - (hy - 14)) * 0.9);
+      rect(hx - half, y, half * 2 + 1, 1, c.hat);
+    }
+    for (let y = hy - 13; y <= hy - 6; y++) set(hx, y, c.hatTrim);
+    rect(hx - 6, hy - 9, 13, 1, c.hatTrim);
+    rect(hx - 8, hy - 6, 17, 2, c.hatTrim);
+  } else {
+    // Crown hat: black with gold trim and studs, a little gold top.
+    rect(hx - 7, hy - 10, 15, 5, c.hat);
+    rect(hx - 8, hy - 6, 17, 2, c.hatTrim);
+    rect(hx - 1, hy - 13, 3, 3, c.hatTrim);
+    for (let i = -6; i <= 6; i += 3) set(hx + i, hy - 8, c.hatTrim);
+  }
   // Arms marked front go over the face (the dab, a hand on the face).
   for (const [side, arm] of [[1, pose.r], [-1, pose.l]] as [number, Arm][]) if (arm.front) drawArm(side, arm);
   // Outline.

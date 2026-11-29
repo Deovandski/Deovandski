@@ -8,9 +8,10 @@
 // tabName  how the tab is called in text ("From the Aviation tab").
 // inline   true for gimmicks that open on phones exactly as on desktop, in the FastTab under the title
 //          (no full screen, no turning sideways). Leave it out and phones turn the gimmick sideways on Play.
+// sideways 'only' for gimmicks that phones play sideways with no "Play upright instead" (the Holy Rite, #392).
 // n        its permanent number in the Playground's share code (?open=…, #316): which FastTabs are open. Never
 //          change or reuse one, or old links open the wrong games; a new gimmick takes the next free number.
-export type GimmickInfo = { id: string; title: string; tab: string; tabName: string; inline?: boolean; n: number };
+export type GimmickInfo = { id: string; title: string; tab: string; tabName: string; inline?: boolean; sideways?: 'only'; n: number };
 
 export const GIMMICKS: GimmickInfo[] = [
   { id: 'around-the-world', title: 'Around the World in 80 Gears', tab: 'cycling', tabName: 'Cycling', inline: true, n: 1 },
@@ -19,6 +20,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'dice-tray', title: 'Dice tray', tab: 'dnd', tabName: 'D&D', inline: true, n: 3 },
   { id: 'dino-ambush', title: 'Dino Ambush', tab: 'gamer', tabName: 'Gamer', n: 4 },
   { id: 'macro-guess', title: 'Guess the macros', tab: 'gym', tabName: 'Gym', inline: true, n: 23 },
+  { id: 'holy-rite', title: 'The Holy Rite', tab: 'churrasco', tabName: 'Churrasco', sideways: 'only', n: 25 },
   { id: 'hoow-playground', title: 'Visit the #HusbandOutWorld Playground!', tab: 'author', tabName: 'Author', inline: true, n: 22 },
   { id: 'field-kit', title: 'Field kit', tab: 'camping', tabName: 'Camping/Hiking', inline: true, n: 21 },
   { id: 'drum-kit', title: 'Drum kit', tab: 'musician', tabName: 'Musician', n: 5 },

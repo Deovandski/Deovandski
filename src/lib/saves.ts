@@ -16,6 +16,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'paper-plane-best', label: 'Paper plane', holds: 'best distance' },
   { key: 'balls-farm', label: 'Balls farm', holds: 'the whole farm' },
   { key: 'pixel-pet:', label: 'Pixel pets', holds: 'each pet, one key per pet', prefix: true },
+  { key: 'holy-rite', label: 'The Holy Rite', holds: 'best score and rank per path, sound on or off' },
   { key: 'perfect-egg', label: 'Perfect egg', holds: 'best rating per egg, sound on or off' },
   { key: 'whack-a-miku', label: 'Whack-a-Miku', holds: 'best score' },
   { key: 'macro-guess', label: 'Guess the macros', holds: 'best round and rounds played' },
