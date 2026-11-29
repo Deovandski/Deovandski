@@ -1112,6 +1112,7 @@ const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
     const launch = Math.min(...firsts);
     const met = $('[data-met]');
     const tick = () => {
+      if (!met.offsetParent) return; // hidden (the game is closed): nothing to redraw, so no style work every second
       const s = Math.max(0, Math.floor((Date.now() - launch) / 1000));
       const d = Math.floor(s / 86400);
       const hms = [Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].map((x) => String(x).padStart(2, '0')).join(':');
@@ -1119,6 +1120,7 @@ const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
     };
     tick();
     setInterval(tick, 1000);
+    new IntersectionObserver(() => tick()).observe(met); // catch up the moment it comes on screen
 
     // ---- Drawing helpers.
     const el = (tag: string, attrs: Record<string, string | number> = {}, parent?: Element) => {

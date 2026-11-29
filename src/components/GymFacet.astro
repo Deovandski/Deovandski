@@ -139,7 +139,7 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
             <line x1={p.px} x2={p.px} y1={p.above ? p.cy + PIN_HALF : p.cy - PIN_HALF} y2={p.above ? p.py - 7 : p.py + 7} />
             {p.img ? (
               <a href={p.full} aria-label={`Photo from ${p.year}`}>
-                <image href={p.img} x={p.px - PIN_W / 2} y={p.cy - PIN_HALF} width={PIN_W} height={PIN_H} clip-path={`url(#pin-${p.year})`} preserveAspectRatio="xMidYMid slice" />
+                <image data-href={p.img} x={p.px - PIN_W / 2} y={p.cy - PIN_HALF} width={PIN_W} height={PIN_H} clip-path={`url(#pin-${p.year})`} preserveAspectRatio="xMidYMid slice" />
                 <rect class="ring" x={p.px - PIN_W / 2} y={p.cy - PIN_HALF} width={PIN_W} height={PIN_H} rx={PIN_RX} />
               </a>
             ) : (
@@ -296,6 +296,13 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
       tip.hidden = false;
     };
     const hide = () => (tip.hidden = true);
+    // SVG <image> has no lazy loading, so the year photos get their href only once the chart is on screen.
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      root.querySelectorAll<SVGImageElement>('image[data-href]').forEach((im) => im.setAttribute('href', im.dataset.href!));
+    });
+    io.observe(root);
     root.querySelectorAll<SVGGElement>('.pt').forEach((pt) => {
       pt.addEventListener('mouseenter', () => show(pt));
       pt.addEventListener('focus', () => show(pt));

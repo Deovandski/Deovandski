@@ -1,35 +1,10 @@
 ---
-import { getImage } from 'astro:assets';
 import { loadPlaces, type Place } from '../lib/travel';
-import { photoDate } from '../lib/photoDate';
 import { url } from '../lib/url';
 import FastTab from './reusable/FastTab.astro';
 import { Content as Planning } from '../../content/travel-planning.md';
 
 const places = loadPlaces();
-
-const data = await Promise.all(
-  places.map(async (c) => ({
-    key: c.key,
-    country: c.country,
-    name: c.sub ? `${c.sub}, ${c.countryName}` : c.name,
-    pin: c.name,
-    years: c.years ?? null,
-    caption: c.caption ?? null,
-    lat: c.lat,
-    lng: c.lng,
-    photos: await Promise.all(
-      c.photos.map(async (p) => {
-        const [full, thumb, date] = await Promise.all([
-          getImage({ src: p.src, width: Math.min(1800, p.src.width), format: 'webp', quality: 80 }),
-          getImage({ src: p.src, width: Math.min(360, p.src.width), format: 'webp', quality: 70 }),
-          photoDate(p.path, p.file), // read from the original, before resizing drops the metadata
-        ]);
-        return { full: full.src, thumb: thumb.src, w: full.attributes.width ?? p.src.width, h: full.attributes.height ?? p.src.height, date };
-      }),
-    ),
-  })),
-);
 
 // region -> country -> { country-level place?, states[] }
 type CountryGroup = { code: string; name: string; self?: Place; subs: Place[] };
@@ -83,7 +58,7 @@ const grandTotal = tallyText(total);
   <div class="planning__steps"><Planning /></div>
 </FastTab>
 
-<div class="map" id="map" data-world={url('/world.json')} data-countries={JSON.stringify(data)} aria-label="World map of visited places"></div>
+<div class="map" id="map" data-world={url('/world.json')} data-places={url('/places.json')} aria-label="World map of visited places"></div>
 
   {
     places.length > 0 && (
@@ -310,7 +285,9 @@ const grandTotal = tallyText(total);
 </style>
 
 <script>
-  import L from 'leaflet';
+  import type * as Leaflet from 'leaflet';
+  // Leaflet (~150 KB) loads the first time the Traveler tab opens, not with the page.
+  let L: typeof Leaflet;
 
   type Photo = { full: string; thumb: string; w: number; h: number; date: string | null };
 
@@ -323,19 +300,37 @@ const grandTotal = tallyText(total);
   type Place = { key: string; country: string; name: string; pin: string; years: string | null; caption: string | null; lat: number; lng: number; photos: Photo[] };
 
   const el = document.getElementById('map')!;
-  const places: Place[] = JSON.parse(el.dataset.countries || '[]');
-  const visited = new Set(places.map((p) => p.country));
+  // Pins and photos come from /places.json the first time they're needed (map or list), not with the page.
+  let places: Place[] = [];
+  let visited = new Set<string>();
+  let placesLoad: Promise<void> | null = null;
+  const loadPlaces = () =>
+    (placesLoad ??= fetch(el.dataset.places!)
+      .then((r) => r.json())
+      .then((list: Place[]) => {
+        places = list;
+        visited = new Set(places.map((p) => p.country));
+      })
+      .catch(() => {
+        placesLoad = null; // offline or a hiccup: try again next time
+      }));
   const panel = el.closest<HTMLElement>('.panel');
-  let map: L.Map | null = null;
-  let markers: L.Marker[] = [];
+  let map: Leaflet.Map | null = null;
+  let markers: Leaflet.Marker[] = [];
 
   // Leaflet needs a visible box to measure, so build the map the first time its tab opens.
+  let mapLoading = false;
   function ensureMap() {
     if (map) {
       map.invalidateSize();
       return;
     }
-    buildMap();
+    if (mapLoading) return;
+    mapLoading = true;
+    Promise.all([import('leaflet'), loadPlaces()]).then(([m]) => {
+      L = (m.default ?? m) as typeof Leaflet;
+      buildMap();
+    });
   }
   document.addEventListener('tabchange', (e) => {
     if ((e as CustomEvent<string>).detail === panel?.id) ensureMap();
@@ -420,7 +415,8 @@ const grandTotal = tallyText(total);
     thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', String(j === index)));
   }
 
-  function openTrip(key: string) {
+  async function openTrip(key: string) {
+    await loadPlaces();
     current = places.find((p) => p.key === key) ?? null;
     if (!current) return;
     title.textContent = current.name;

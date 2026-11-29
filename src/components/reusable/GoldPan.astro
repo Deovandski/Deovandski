@@ -1537,8 +1537,15 @@ const strings: Record<string, string> = {
       setTilt((beta0 - e.beta - 3) / 15);
     };
     let listening = false;
+    // Motion sensors fire ~60 times a second: stop listening when the game is closed or scrolled away, not only when
+    // the browser tab is hidden.
+    let onScreen = false;
+    new IntersectionObserver((entries) => {
+      onScreen = entries.some((e) => e.isIntersecting);
+      syncMotion();
+    }).observe(root);
     function syncMotion() {
-      const on = !!save.motion && hasMotion && (phase === 'pan' || phase === 'finish') && !document.hidden;
+      const on = !!save.motion && hasMotion && (phase === 'pan' || phase === 'finish') && !document.hidden && onScreen;
       if (on === listening) return;
       listening = on;
       beta0 = null;
