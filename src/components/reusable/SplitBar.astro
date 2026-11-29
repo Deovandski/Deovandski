@@ -1,0 +1,126 @@
+---
+/**
+ * SplitBar: one bar split into its parts, with a legend (#396). Each part is as wide as its share of the total, in a
+ * fixed colour order (the categorical palette below, checked for colour blindness on a dark background), with a thin
+ * gap between parts. The legend lists every part with its number and share, so the colours are never the only clue.
+ * The Anime tab's Taste DNA (who a show is made for, and what shape it comes in).
+ *
+ * Reusable on purpose: no imports, no script; safe to use several times on a page. Everything comes in as props.
+ *
+ *   <SplitBar title="Format" parts={[{ label: 'TV', value: 331 }, { label: 'Movie', value: 77 }]} />
+ *
+ * Props:
+ *   parts     [{ label, value, muted? }] in the order to draw them. `muted: true` draws a part in grey (for
+ *             "not listed" or "other"), outside the colour order.
+ *   title     heading over the bar (an h3), also its name for screen readers.
+ *   colors    the colour order (default: blue, orange, aqua, yellow, magenta, green, violet, red, dark-mode steps).
+ *             Past eight parts, fold the small ones into one muted "Other".
+ *   unit      a word after each number, e.g. "shows".
+ *   locale    how numbers are written (default "en-US").
+ *   class     extra class.
+ *
+ * Theming: --sb-height, --sb-gap (the surface colour between parts), --sb-ink, --sb-muted, --sb-grey.
+ *
+ * Accessible: the bar is hidden from screen readers; the legend is a real list with each number and share. No motion.
+ */
+interface Part {
+  label: string;
+  value: number;
+  muted?: boolean;
+}
+interface Props {
+  parts: Part[];
+  title?: string;
+  colors?: string[];
+  unit?: string;
+  locale?: string;
+  class?: string;
+}
+const {
+  parts,
+  title,
+  colors = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#0ca30c', '#9085e9', '#e66767'],
+  unit = '',
+  locale = 'en-US',
+  class: cls,
+} = Astro.props;
+const total = parts.reduce((s, p) => s + p.value, 0) || 1;
+const nf = new Intl.NumberFormat(locale);
+const pf = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 });
+let ci = 0;
+const drawn = parts.map((p) => ({ ...p, color: p.muted ? 'var(--grey)' : colors[ci++ % colors.length], share: p.value / total }));
+---
+
+<figure class:list={['sb', cls]}>
+  {title && <h3 class="sb__title">{title}</h3>}
+  <div class="sb__bar" aria-hidden="true">
+    {drawn.map((p) => <span class="sb__part" style={`flex:${p.value} 0 0;background:${p.color}`} title={`${p.label}: ${nf.format(p.value)} (${pf.format(p.share)})`} />)}
+  </div>
+  <ul class="sb__legend" aria-label={title}>
+    {
+      drawn.map((p) => (
+        <li>
+          <span class="sb__swatch" style={`background:${p.color}`} aria-hidden="true" />
+          <span class="sb__label">{p.label}</span>
+          <span class="sb__num">
+            {nf.format(p.value)}
+            {unit ? ` ${unit}` : ''} · {pf.format(p.share)}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</figure>
+
+<style>
+  .sb {
+    --h: var(--sb-height, 1rem);
+    --gap: var(--sb-gap, #10173a);
+    --ink: var(--sb-ink, #e6edf3);
+    --muted: var(--sb-muted, #9aa8bb);
+    --grey: var(--sb-grey, #5b6678);
+    margin: 0;
+    color: var(--ink);
+  }
+  .sb__title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
+  .sb__bar {
+    display: flex;
+    gap: 2px;
+    height: var(--h);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--gap);
+  }
+  .sb__part {
+    min-width: 2px;
+  }
+  .sb__legend {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .sb__legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .sb__swatch {
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    translate: 0 0.08rem;
+  }
+  .sb__num {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

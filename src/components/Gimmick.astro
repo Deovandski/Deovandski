@@ -19,6 +19,9 @@ import ChurrascoRite from './reusable/ChurrascoRite.astro';
 import church from '../../content/churrasco/church.json';
 import PortalCard from './reusable/PortalCard.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
+import HigherLower from './reusable/HigherLower.astro';
+import { top39 } from '../lib/anime';
+import { url } from '../lib/url';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import macroData from '../../content/gym/macros.json';
@@ -125,6 +128,8 @@ const macroFoods =
 }
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
 {id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
+{/* Deo vs. the Crowd (#396): my MyAnimeList scores against MAL's averages; my top 39 write-ups show after a guess. Shows come from /anime-duels.json (src/lib/anime.ts). */}
+{id === 'deo-vs-crowd' && <HigherLower src={url('/anime-duels.json')} notes={top39.filter((t) => t.description).map((t) => ({ key: t.rank, text: t.description! }))} saveKey="deo-vs-crowd" label="Deo vs. the Crowd: guess if Deo scored each anime higher or lower than MyAnimeList's average" />}
 {
   id === 'hoow-playground' && (
     <PortalCard
