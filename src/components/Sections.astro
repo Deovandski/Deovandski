@@ -6,7 +6,8 @@ import { imageFor, type Sections } from '../lib/sections';
 interface Props {
   data: Sections;
   id: string; // prefix for heading ids, e.g. "tattoo"
-  photoAlt: (sectionTitle: string) => string;
+  /** Alt text (the photo viewer's caption) for a section's photo, from the section's title and the photo's file name. */
+  photoAlt: (sectionTitle: string, file: string) => string;
   layout?: 'rows' | 'cards';
   slots?: number; // force this many photo boxes per section (e.g. 2 for Fishing/Camping)
   empty?: string; // shown when the file has no sections yet
@@ -70,7 +71,7 @@ const areas = await Promise.all(
         <div class="area__photos">
           {area.photos.map((p) => (
             <a href={p.full} class="photo">
-              <Image src={p.src} alt={photoAlt(area.title)} width={640} widths={[320, 640]} sizes="(max-width: 720px) 100vw, 320px" />
+              <Image src={p.src} alt={photoAlt(area.title, p.file)} width={640} widths={[320, 640]} sizes="(max-width: 720px) 100vw, 320px" />
             </a>
           ))}
           {Array.from({ length: area.missing }, () => (

@@ -1,0 +1,1 @@
+This facet of mine is now fulfilled and buried, but I don't regret anything it did or the lessons it brought me. This is a gift to cherish his memories and joy, which I'll share with those who come looking, not because the algorithm pushed it:
