@@ -652,6 +652,10 @@ const stats = [
     text-transform: uppercase;
     color: #9ec5ff;
   }
+  /* Letter spacing pulls Arabic letters apart (they join) and breaks the line over Hindi and Thai words. */
+  :global(html:is([lang|='ar'], [lang|='hi'], [lang|='th'])) .specs__kicker {
+    letter-spacing: normal;
+  }
   .specs__lede {
     font-size: 1.1rem;
   }
