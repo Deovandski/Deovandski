@@ -22,6 +22,7 @@ and a project without translations just shows the English.
 | [ThemeGallery.astro](ThemeGallery.astro) | A photo gallery split into themes: a flat ReelPicker row of theme cards (cover photo, name, photo count) to flip left and right, and the grid below swaps to that theme's photos. Built from ReelPicker and PhotoGrid. | Photographer tab (#316) |
 | [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on BannerGallery. | Cooking tab (#320) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board/Card Games tab (one banner per game, #117); Cooking (through DayGallery) |
+| [WinLossMeter.astro](WinLossMeter.astro) | A win/loss record on a glass tube: a colour spectrum from Win to Loss, and an LED inside the glass where the record falls (a white-hot centre with a soft, diffuse glow in that spot's colour). Off: dim glass, no light. `role="meter"` with a spoken reading ("mostly losses"). | Board/Card Games tab, under each game's banner (#364) |
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
@@ -1312,6 +1313,7 @@ const groups = [{ id: 'catan', title: 'Catan', photos: [{ src: catanJpg, alt: 'C
 | `one` / `many` | `"1 photo"` / `"{n} photos"` | The count on each banner. |
 | `translateTitles` | `true` | `false` marks titles translate="no" (game and product names). |
 | `class` | none | Extra class. |
+| children | none | A function of each group; what it returns shows under that group's banner, above its photos: `{(g) => <WinLossMeter value={g.record} />}`. |
 
 Theme with `--banner-gallery-accent` (default `#39c5bb`), `--banner-gallery-banner-bg`, `--banner-gallery-ink` and `--banner-gallery-measure` (the text's width, default `70ch`), plus
 PhotoGrid's own. Copy `PhotoGrid.astro` along with it.
@@ -1336,6 +1338,27 @@ import SurvivalBanner from './reusable/SurvivalBanner.astro';
 | `class` | none | Extra class. |
 
 Theme with `--survival-banner-accent` (default `#2ec4b6`). Copy `SurvivalScene.astro` and `pixel-deo/` along with it.
+
+## WinLossMeter
+
+```astro
+---
+import WinLossMeter from './reusable/WinLossMeter.astro';
+---
+<WinLossMeter value={0.75} />   <!-- ¾ of the way from the middle into Loss -->
+<WinLossMeter value="off" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `value` | (required) | -1 (all wins) through 0 (even, the middle) to 1 (all losses), or `"off"`. Clamped. |
+| `win` / `loss` | `"Win"` / `"Loss"` | The end words. |
+| `label` | `"Win–loss record"` | What it is, for screen readers. |
+| `words` | English | The spoken readings: `allWins`, `mostlyWins`, `moreWins`, `even`, `moreLosses`, `mostlyLosses`, `allLosses`, `off`. |
+| `class` | none | Extra class. |
+
+Theme with `--wlm-win` (default `#39c5bb`), `--wlm-mid` (`#e9e7f2`), `--wlm-loss` (`#e12885`), `--wlm-height` (the
+tube, `18px`), `--wlm-width` (`26rem`) and `--wlm-ink` (the end words). The glow breathes slowly; reduced motion stops it.
 
 ## FastTab
 
