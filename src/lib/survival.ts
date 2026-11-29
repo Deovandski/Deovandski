@@ -1,5 +1,5 @@
 // The survival guide's chapters (content/survival/*.md, #344) and its "Help now" shortcuts: one source for the guide
-// page (/survival/) and the mini guide in the Camping tab's ▶ Play (SurvivalKit.astro).
+// page (/survival/); the Camping/Hiking tab's ▶ Play links to it through the banner below (#360).
 import type { MarkdownInstance } from 'astro';
 
 export type Chapter = { n: number; id: string; title: string; tagline: string; scene: string; alt: string; source: string };
@@ -17,5 +17,14 @@ export const helpNow = [
   { id: 'direction', icon: '🧭', label: 'Lost' },
 ];
 
-// The one-line warning, shown above the Camping tab's ▶ Play and under the guide's title (Deo, #344).
+// The one-line warning, shown above the Camping/Hiking tab's ▶ Play and under the guide's title (Deo, #344).
 export const disclaimer = '⚠️ Info only, not professional advice. Don’t fucking sue my arse. Huehuehue.';
+
+// The survival guide's banner (#360): under the Camping/Hiking story and under the Field kit behind ▶ Play (SurvivalBanner).
+export const banner = {
+  title: '📴 Survival guide',
+  text: 'The U.S. Army survival manual, boiled down and punchy: shelter, water, fire, food, getting found. Install the app and it works with no signal.',
+  cta: 'Open the guide →',
+  scene: 'fire',
+  sceneLabel: 'Pixel Deo in survival mode (a leaf, his crown hat and beard) warming his hands at a campfire',
+};

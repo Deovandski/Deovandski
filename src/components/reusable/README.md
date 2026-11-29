@@ -26,7 +26,7 @@ and a project without translations just shows the English.
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
-| [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping tab (#344) |
+| [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
 | [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (PixelPet's shapes, drawn at build time) under a speech bubble. Lifts once the page's scripts and fonts are ready. | Every page: Peeta, "Please wait a sec" (#337) |
 | [ReelPicker.astro](ReelPicker.astro) | A View-Master-style picker: cards around the rim of a round plate, seen through a window that shows one card and slivers of its neighbours; drag or swipe to turn the plate, it snaps to a card. `orientation="horizontal"` lays the cards out in a flat row instead, the neighbours coming straight in from the left and right. Each card has a name, a detail line and an art box for a picture. | Concert tab (Saturday Night Fever routines, inside StageDancer); Photographer tab (the photo themes, as a flat horizontal row, inside ThemeGallery) |
@@ -58,7 +58,8 @@ and a project without translations just shows the English.
 | [PixelPet.astro](PixelPet.astro) | A little virtual pet in an egg-shaped handheld: feed, pet, play and clean up poop. Drawn from shapes on a 32×32 pixel grid; saves in the browser. | Pets tab (Bidu, Fluffy, Peeta) |
 | [KitKot.astro](KitKot.astro) | A parody social app idle game on a phone: post for views, likes and followers on a slot-machine schedule (near misses, a hidden hot post type, fatigue, streaks, energy). "Under the hood" names each trick, with sources. | Influencer tab |
 | [KitKotHood.astro](KitKotHood.astro) + [kitkot/tricks.ts](kitkot/tricks.ts) | KitKot's "Under the hood" list (each trick a social app plays on you, with its source) placed elsewhere on the page, laid out like SourceList; the tricks light up there while KitKot is played. | Influencer tab's Links box (#328) |
-| [FieldKit.astro](FieldKit.astro) | A rugged handheld for the outdoors: a compass (heading, a locked bearing and its back bearing), GPS (latitude/longitude, MGRS, altitude), up to three marks with the distance and bearing back, SOS on the flashlight (Chrome on Android) or the screen, Morse for any text, a three-blast whistle, sunrise/sunset/daylight left and the moon's phase (worked out on the phone), and timers for treating water or the edibility test that keep the screen on. Works offline; nothing is sent anywhere. | Camping tab, Playground (#344) |
+| [FieldKit.astro](FieldKit.astro) | A rugged handheld for the outdoors: a compass (heading, a locked bearing and its back bearing), GPS (latitude/longitude, MGRS, altitude), up to three marks with the distance and bearing back, SOS on the flashlight (Chrome on Android) or the screen, Morse for any text, a three-blast whistle, sunrise/sunset/daylight left and the moon's phase (worked out on the phone), and timers for treating water or the edibility test that keep the screen on. Works offline; nothing is sent anywhere. | Camping/Hiking tab, Playground, the survival guide's Field kit FastTab (#344, #360) |
+| [SurvivalBanner.astro](SurvivalBanner.astro) | A big card linking to a survival guide: one of SurvivalScene's pixel scenes beside a bold title, a line of text and a call to action. Stacks on narrow containers, side by side from 560px (a container query). | Camping/Hiking tab, under its story and under the Field kit behind ▶ Play (#360) |
 | [FireMeter.astro](FireMeter.astro) | A fireplace with bellows and a meter: each pump grows the fire, climbs the meter and shows a phrase for that level; maxing out "bonks" and resets. | Lust tab (ecchi-meter) |
 | [WhackAMole.astro](WhackAMole.astro) | Whack-a-mole in the corners of the screen: a character pops up, you whack it (click, tap or keys 1–4) before it hides, faster and faster for 30 s. | Miku tab (Whack-a-Miku) |
 | [DrawingPad.astro](DrawingPad.astro) | A surface to draw on with a pen: ink colours, needle sizes, eraser, clear and download. Ships as a tattoo practice skin; the surface, colours and sizes are props. | Tattoo tab |
@@ -1314,6 +1315,27 @@ const groups = [{ id: 'catan', title: 'Catan', photos: [{ src: catanJpg, alt: 'C
 
 Theme with `--banner-gallery-accent` (default `#39c5bb`), `--banner-gallery-banner-bg` and `--banner-gallery-ink`, plus
 PhotoGrid's own. Copy `PhotoGrid.astro` along with it.
+
+## SurvivalBanner
+
+```astro
+---
+import SurvivalBanner from './reusable/SurvivalBanner.astro';
+---
+<SurvivalBanner href="/survival/" title="📴 Survival guide" text="Shelter, water, fire, food, getting found." />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `href` | (required) | Where the card goes. |
+| `title` | (required) | The bold first line. |
+| `text` | none | A line or two under it. |
+| `cta` | `"Open the guide →"` | The call to action at the end. |
+| `scene` | `"fire"` | A SurvivalScene id; `''` shows no picture. |
+| `sceneLabel` | a campfire description | What the scene shows, for screen readers. |
+| `class` | none | Extra class. |
+
+Theme with `--survival-banner-accent` (default `#2ec4b6`). Copy `SurvivalScene.astro` and `pixel-deo/` along with it.
 
 ## FastTab
 
