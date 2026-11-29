@@ -240,7 +240,7 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
 - **▶ Play** (`src/components/SurvivalKit.astro`, gimmick `field-kit`): Deo's one-line warning (`disclaimer` in
   `src/lib/survival.ts`, also under the guide's title), the **Field kit**, then the guide's banner (`SurvivalBanner`, words
   in `banner` in `src/lib/survival.ts`), which also closes the tab's story (#360). The guide itself shows the same gimmick
-  in a **Field kit** FastTab (no banner there), so the kit's saves are shared. Chapters and Help now come from
+  in a **Field kit** FastTab, open by default, without the banner or the warning strip (the guide shows the strip under its title, #369), so the kit's saves are shared. Chapters and Help now come from
   `src/lib/survival.ts` (one source).
 - **Field kit** (`FieldKit`): compass, GPS with MGRS, up to three marks with the way back,
   SOS on the flashlight or screen, Morse, a whistle, sun and moon, and timers. Position is read only when asked and
