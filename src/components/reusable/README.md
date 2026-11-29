@@ -1305,7 +1305,7 @@ const groups = [{ id: 'catan', title: 'Catan', photos: [{ src: catanJpg, alt: 'C
 
 | Prop | Default | |
 |---|---|---|
-| `groups` | (required) | `{ id, title, detail?, datetime?, photos }`, in the order given; empty groups are left out. `detail` is a monospace extra after the title (translate="no"); with `datetime` it's a `<time>`. |
+| `groups` | (required) | `{ id, title, detail?, datetime?, text?, photos }`, in the order given; empty groups are left out. `text` is plain paragraphs shown under the banner, above the photos. `detail` is a monospace extra after the title (translate="no"); with `datetime` it's a `<time>`. |
 | `name` | (required) | Prefix for the photo viewer's galleries: each group is `<name>-<id>`. |
 | `caption` | `"text"` | PhotoGrid's caption: `"text"`, `"date"` or `"none"`. |
 | `empty` | none | Shown when no group has photos. |
@@ -1313,7 +1313,7 @@ const groups = [{ id: 'catan', title: 'Catan', photos: [{ src: catanJpg, alt: 'C
 | `translateTitles` | `true` | `false` marks titles translate="no" (game and product names). |
 | `class` | none | Extra class. |
 
-Theme with `--banner-gallery-accent` (default `#39c5bb`), `--banner-gallery-banner-bg` and `--banner-gallery-ink`, plus
+Theme with `--banner-gallery-accent` (default `#39c5bb`), `--banner-gallery-banner-bg`, `--banner-gallery-ink` and `--banner-gallery-measure` (the text's width, default `70ch`), plus
 PhotoGrid's own. Copy `PhotoGrid.astro` along with it.
 
 ## SurvivalBanner

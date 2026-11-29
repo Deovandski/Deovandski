@@ -471,6 +471,31 @@ const campTrip = (id: string, photos: { date: string | null; dateLabel?: string 
     ? { id, title: day(first), detail: us(first), datetime: first, photos }
     : { id, title: `${day(first)} – ${day(last)}`, detail: `${us(first)} – ${us(last)}`, photos };
 };
+// Deo's story, one part per trip (grammar pass #360, his voice kept).
+const campTrips = [
+  {
+    ...campTrip('amazon', campAmazon),
+    text: [
+      'I guess I was technically “camping” when I was working with my father in the middle of the Amazon and chaperoning author Jim Woodman, but it’s not really camping when it’s work, is it?',
+    ],
+  },
+  {
+    ...campTrip('geol-107', campGeol),
+    text: ['Perhaps that’s why I only went camping twice in the 2010s. The first time was because I had to, as part of my GEOL 107 class.'],
+  },
+  {
+    ...campTrip('itasca', campItasca),
+    text: [
+      'The second was Itasca State Park in 2017. All I remember is that we walked into a wooded area, set an entire log on fire, ate stuff, and just stayed the night...',
+    ],
+  },
+  {
+    ...campTrip('finland', campFinland),
+    text: [
+      'It was so remarkably fun that I didn’t camp again for nearly 10 years! 2025 is when I finally broke the seal: I went camping again and even started hiking for fun! The 2000s version of me would question my sanity for sleeping outside because I actually wanted to... Good times!',
+    ],
+  },
+];
 const dnd = loadSections('content/dnd.md', 'content/dnd');
 // Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
 // under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
@@ -1013,39 +1038,12 @@ const nf = new Intl.NumberFormat('en-US');
     <section class="panel" role="region" id="panel-camping" aria-labelledby="tab-camping" tabindex="0" hidden>
       <GimmickPlay tab="camping" />
       <LinksMenu id="camping-links" toggle="external" items={[{ links: campingLinks }]} />
+      <!-- Each part of the story sits under its trip's banner, above its photos (#360). -->
+      <BannerGallery groups={campTrips} name="camping" class="camp-gallery" />
       <div class="story">
+        <p>I still have a lot more places to hit up, including the Boundary Waters!</p>
         <p>
-          I guess technically I was "camping" when I was working with my father in the middle of the Amazon, and being chaperone to
-          Author Jim Woodman but I guess it's not true camping when it's work?
-        </p>
-      </div>
-      <BannerGallery groups={[campTrip('amazon', campAmazon)]} name="camping" class="camp-gallery" />
-      <div class="story">
-        <p>
-          Perhaps that's in the 2010s I only went camping twice, and one of those times it was because I had to as part of GEOL 107
-          class
-        </p>
-      </div>
-      <BannerGallery groups={[campTrip('geol-107', campGeol)]} name="camping" class="camp-gallery" />
-      <div class="story">
-        <p>
-          and another was Itasca State Park in 2017. All I remember is that we just walked into a wooded area, and then lit up an entire
-          log on fire, ate stuff, and just stayed the night...
-        </p>
-      </div>
-      <BannerGallery groups={[campTrip('itasca', campItasca)]} name="camping" class="camp-gallery" />
-      <div class="story">
-        <p>
-          It was remarkably fun that I didn't camp again for nearly 10 years! 2025 is when I broke the seal on both camping again, and
-          even started hiking for fun! Myself from 2000s would question my sanity that I slept outside because I actually wanted to do
-          so... Good times!
-        </p>
-      </div>
-      <BannerGallery groups={[campTrip('finland', campFinland)]} name="camping" class="camp-gallery" />
-      <div class="story">
-        <p>I still have a lot more places to hit up, including boundary waters!</p>
-        <p>
-          And because I wanted to, I decided to drop a Survival guide within my app! The other one I had was outdated, and crappy UX,
+          And because I wanted to, I decided to drop a survival guide into my app! The one I used before was outdated and had crappy UX,
           so why not make a better one?
         </p>
       </div>
@@ -1535,7 +1533,7 @@ const nf = new Intl.NumberFormat('en-US');
 
   .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
   /* Camping/Hiking (#360): a small gallery after each part of the story. */
-  .panel :global(.camp-gallery) { margin: 1rem 0 1.75rem; --photo-grid-min: 150px; }
+  .panel :global(.camp-gallery) { margin: 1rem 0 1.75rem; --photo-grid-min: 150px; --banner-gallery-measure: var(--measure); }
   .pick { margin: 0; max-width: none; padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--muted); border-top: 1px solid rgba(57, 197, 187, 0.2); }
   .pick[hidden] { display: none; }
   .panel:focus-visible { outline-offset: -4px; }

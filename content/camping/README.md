@@ -1,6 +1,6 @@
 # Camping/Hiking pictures
 
-Camping/Hiking (#360). The tab's story is in `src/pages/index.astro` (`panel-camping`), with a small gallery after each part, under one banner spanning the trip's dates
+Camping/Hiking (#360). The tab's story is in `src/pages/index.astro` (`campTrips`): each part sits under its trip's banner, above its photos, under one banner spanning the trip's dates
 ("Saturday – Sunday 09/13/2014 – 09/14/2014"; "Circa 2006" when the photos only have a year):
 
 - `amazon/`: working with Deo's dad in the Amazon and chaperoning author Jim Woodman
