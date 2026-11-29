@@ -26,6 +26,10 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
+      # Deo's rule (#373): no photo in the repo keeps its location. The build strips it from its own copy either way;
+      # this only warns, so a photo uploaded with GPS gets noticed and cleaned (npm run photos:strip-gps).
+      - name: Photos without a location
+        run: node scripts/strip-gps.mjs --check || echo "::warning::A photo in content/ still has a location (GPS). Run npm run photos:strip-gps and commit."
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}

@@ -53,4 +53,4 @@ The gallery shows the date each photo was taken (MM/DD/YYYY), read at build time
    `20160522_…`, WhatsApp `IMG-20231113-WA0022`) or `YYYY-MM-DD`.
 3. Otherwise `--/--/----`.
 
-Metadata (including GPS) is only read, never stripped from the files here.
+The location (GPS) is stripped from every photo (`npm run photos:strip-gps`, and before every build, #373); the date taken stays, so it can still be read. Pins come from the folders, never from a photo's location.
