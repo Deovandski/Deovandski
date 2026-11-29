@@ -51,6 +51,19 @@ up: any `<img>` with alt text opens by itself, and so does a link straight to an
 - **Opt out** with `data-no-zoom` on a picture or its container (game sprites, decorations). Pictures in
   links, buttons, the header, maps and games are already skipped.
 
+## Photos never keep their location
+
+Deo's rule (#373): no photo in the repo or on the site carries a location. Phones save GPS in every picture, so strip it
+from **every** new photo before committing, whatever the tab (travel, pets, cooking, galleries, anything under `content/`).
+
+- **`npm run photos:strip-gps`** removes only the GPS part of each JPEG's EXIF, in place and without re-encoding the picture,
+  so the date taken and the orientation keep working. It also runs before every build (npm's `prebuild`, after
+  `convert-heic`). `node scripts/strip-gps.mjs --check` changes nothing and fails if a photo still has a location; the deploy
+  runs it and warns.
+- Photos copied in from Deo's computer: strip them as you copy (`jpegtran -copy none`, turning the picture upright first
+  if it relied on the EXIF orientation), or run the script before committing. Check before you push.
+- Never read a photo's location to place it anywhere (a pin, a caption). Travel pins come from the folders.
+
 ## Translations (Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi, Indonesian)
 
 The site is also published at `/zh/`, `/ja/`, `/pt/`, `/es/`, `/ar/`, `/ko/`, `/ms/`, `/th/`, `/de/`, `/vi/`, `/it/`, `/fr/`,
