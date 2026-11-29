@@ -13,6 +13,7 @@ Pages by `.github/workflows/deploy.yml` on every push to `main`.
 | Facet tree (which branch each facet sits in, branch blurbs; both levels are A to Z on their own, see CLAUDE.md) | `facets` and `branches` near the top of `src/pages/index.astro`; the build stops if a facet is missing, listed twice, or a branch has more than 6 |
 | Family tab (header photos, text, Itaituba → Fargo map, photos) | `content/family/_intro.md`, header photos in `content/family/header/`, photos in `content/family/` (see its README); layout and map in `src/components/FamilyFacet.astro` |
 | Aviation tab (text + YouTube video) | `content/aviation.md`; video id in `src/pages/index.astro` (`panel-aviation`), shown by the reusable `src/components/reusable/YouTube.astro` |
+| Author tab ▶ Play (Visit the #HusbandOutWorld Playground!) | the `hoow-playground` entry in `src/components/Gimmick.astro` (a `PortalCard` linking to https://www.husbandoutworld.com/playground/, opens in a new tab), behind the tab's ▶ Play button and on the Playground (#376) |
 | Aviation paper plane | `src/components/reusable/PaperPlane.astro`, behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |
 | Mentor tab | `content/mentor.md` (plain Markdown); its "Shoulders I stand on" list, in the Links box, in `content/mentor-sources.md` |
 | Mentor tab Balls farm (seeds, odds, trades, mantra) | `content/mentor-farm.json`; `src/components/reusable/IsoFarm.astro`, behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |

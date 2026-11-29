@@ -26,6 +26,7 @@ and a project without translations just shows the English.
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
+| [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author tab ▶ Play and the Playground (#376) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
@@ -1619,3 +1620,22 @@ its title.
 | `label` | none | What the list is called, for screen readers. |
 
 Theme with `--cards-accent`, `--cards-border`, `--cards-bg`, `--cards-text`, `--cards-muted` and `--cards-ink`.
+
+## PortalCard
+
+```astro
+---
+import PortalCard from './reusable/PortalCard.astro';
+---
+<PortalCard href="https://www.husbandoutworld.com/playground/" title="Visit the #HusbandOutWorld Playground!" cta="Open the Playground" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `href` | required | Where the button goes. Opens in a new tab (`rel="noopener"`); screen readers hear "(opens in a new tab)". |
+| `title` | none | The card's heading. Leave it out when the box around it already says it (the Author ▶ Play FastTab does). |
+| `text` | none | A line under the title. |
+| `cta` | `Open it` | The button's words. |
+| `class` | none | Extra class. |
+
+Theming: `--portal-accent`, `--portal-surface`, `--portal-text`, `--portal-on-accent`. No script; no hover lift with reduced motion.
