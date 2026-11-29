@@ -66,6 +66,12 @@ from **every** new photo before committing, whatever the tab (travel, pets, cook
 - Photos copied in from Deo's computer: strip them as you copy (`jpegtran -copy none`, turning the picture upright first
   if it relied on the EXIF orientation), or run the script before committing. Check before you push.
 - Never read a photo's location to place it anywhere (a pin, a caption). Travel pins come from the folders.
+- **Git history keeps what a fix removed:** stripping GPS from a file leaves the old copy, location and all, in the repo's
+  history. `scripts/photos-history-rewrite.ps1` (Windows; it drives `scripts/photos-history-rewrite.mjs`) resizes any photo
+  over 2400px, then drops every old photo version and every copy that still holds a location from the history, step by
+  step with a typed confirmation before each change. It rewrites history (every commit hash changes), so only Deo runs it,
+  after merging or closing open pull requests; start with `-ReportOnly`. The steps and what's left afterwards (re-clone,
+  the GitHub Support request it writes) are at the top of both scripts.
 
 ## Translations (Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi, Indonesian)
 
