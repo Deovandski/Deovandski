@@ -37,6 +37,14 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
     }
   },
   'whack-a-miku': (el) => fromSave(el, 'whack-a-miku', (s) => s.best),
+  bateia: (el) => {
+    try {
+      const mg = Number(JSON.parse(read('bateia') ?? '{}').mg);
+      return mg > 0 ? word(el, 'summary', '{n} mg in the vial', mg < 10 ? mg.toFixed(2) : mg.toFixed(1)) : null;
+    } catch {
+      return null;
+    }
+  },
   'holy-rite': (el) => fromSave(el, 'holy-rite', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
   'macro-guess': (el) => fromSave(el, 'macro-guess', (s) => s.best),
   'deo-vs-crowd': (el) => fromSave(el, 'deo-vs-crowd', (s) => s.best),
