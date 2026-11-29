@@ -15,6 +15,8 @@ import IsoFarm from './reusable/IsoFarm.astro';
 import KitKot from './reusable/KitKot.astro';
 import LedMatrix from './reusable/LedMatrix.astro';
 import PaperPlane from './reusable/PaperPlane.astro';
+import ChurrascoRite from './reusable/ChurrascoRite.astro';
+import church from '../../content/churrasco/church.json';
 import PortalCard from './reusable/PortalCard.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
 import { getImage } from 'astro:assets';
@@ -116,6 +118,11 @@ const macroFoods =
 {id === 'kitkot' && <KitKot name="Deovandski Skibinski Junior" handle="deovandski" bio="Author, x++ dev, chasing the algorithm" hood="kitkot-hood" />}
 {id === 'led-painting' && <LedMatrix label="LED matrix to paint on. Click or drag to light LEDs; arrow keys and Space work too." />}
 {id === 'paper-plane' && <PaperPlane />}
+{
+  id === 'holy-rite' && (
+    <ChurrascoRite saveKey="holy-rite" decreeTitle={church.decree.title} decree={church.decree.text} decreeSignature={church.decree.signature} />
+  )
+}
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
 {id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
 {

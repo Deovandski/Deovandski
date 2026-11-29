@@ -1,0 +1,1737 @@
+---
+/**
+ * ChurrascoRite: "The Holy Rite", the Church of Churrasco's grilling mini-game (#392). Same flow as the Paper plane:
+ * a few scored prep steps, the main event, then a result card with what helped and what hurt, and a best per path.
+ *
+ * 0. Choose thy path: Bishop of the Thermometer (easier: the inside temperature, every minute), Cardinal of the Touch
+ *    (harder: no numbers, read the juices on top, the sear when you flip, and Poke, which dents and buzzes; the touch
+ *    method itself is never explained, as the Scripture says), or Picanha on the espeto (hardest: a rotating grill, no
+ *    flip; carve the outside a slice at a time when it's ready). Peek at the thermometer on the hard paths and the
+ *    run's rank is capped at Bishop.
+ * 1. The Sacred Salt (Sal Lebre, Mariza and Aji-Sal pass; Himalayan and table salt are heresy).
+ * 2. The cut and its thickness (1 to 1½ in is right; 2 in or more loses the salt's power). Not on the picanha path.
+ * 3. Preheat to 350°F: hold the flame, hold the lid open to cool.
+ * 4. Anoint: rub rock salt across the steak by hand (scored on coverage; salt that misses is waste), then onto the
+ *    grill at once (letting it sit is marked down).
+ * 5. Endure the fire: each press is one minute. Flip at about seven, pull when it's right. The heat model: the inside
+ *    moves toward the grill's heat each minute (slower when thicker); the side that's down sears. Well done (155°F),
+ *    or 25 minutes, ends the run in Vegetation Hell: the Papal Decree over hellfire, broccoli and its heathens.
+ *    After the pull, "Let it rest" is a trap: waiting is for heathens; it's cut fresh and dipped in its juices.
+ * 6. Cut, dip in the blood, eat; cut again, dip in the farinha, eat. Then the verdict and a rank from the Holy Order.
+ *
+ * Pope Deo (pixel-deo/sprite.ts in his mitre and green and gold robes) watches the whole game from the corner and
+ * guides each step in a speech bubble. Phones play it sideways only: an upright phone gets "Turn thy phone
+ * sideways, my child" over the game.
+ *
+ * Reusable on purpose: no site imports (only pixel-deo/sprite.ts), no site CSS needed, safe to use several times on a
+ * page. Copy this file and pixel-deo/ into any Astro project.
+ *
+ *   <ChurrascoRite />
+ *   <ChurrascoRite saveKey="holy-rite" decreeTitle="A Papal Decree" decree="Hear ye… **well done**…" decreeSignature="Pope Deo" />
+ *
+ * Props:
+ *   saveKey          local storage key for the best score and rank per path and the sound setting ('' saves nothing).
+ *                    Default 'holy-rite'.
+ *   decreeTitle      the heading on the Vegetation Hell screen. Default 'A Papal Decree'.
+ *   decree           the decree read out there (**bold** works).
+ *   decreeSignature  who signed it.
+ *   label            what it is, for screen readers.
+ *
+ * Theming (CSS custom properties): --rite-accent (gold, #e2b33c), --rite-bg (#120d14), --rite-text (#f3ead7).
+ *
+ * Controls: real buttons, and keys while the game has focus: Space is +1 minute, F flips, P pokes, C carves, Enter
+ * pulls. Accessible: the Pope's words are announced; the readout under the minute button describes what's on the
+ * grill (the inside temperature, or the look and feel on the hard paths). Reduced motion: no smoke, shake or jabbing.
+ * Sound (Web Audio, made on the fly) can be turned off, and that choice is saved.
+ */
+interface Props {
+  saveKey?: string;
+  decreeTitle?: string;
+  decree?: string;
+  decreeSignature?: string;
+  label?: string;
+  class?: string;
+}
+const {
+  saveKey = 'holy-rite',
+  decreeTitle = 'A Papal Decree',
+  decree = 'All are welcome unto the Holy Church of Churrasco, save those who eateth their steak **well done**.',
+  decreeSignature = 'His Holiness, Pope Deo',
+  label = 'The Holy Rite: a churrasco grilling game',
+  class: className,
+} = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const md = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+// Everything the script writes. In the page, so the site's translations reach it.
+const strings: Record<string, string> = {
+  summary: 'Best rite: {n} of 100',
+  soundOn: 'Sound: on',
+  soundOff: 'Sound: off',
+  pathPick: 'Choose thy path, my child.',
+  bishop: 'Bishop of the Thermometer',
+  bishopSub: 'Easier: the thermometer tells thee all.',
+  cardinal: 'Cardinal of the Touch',
+  cardinalSub: 'Harder: no numbers. Look, listen and poke.',
+  picanha: 'Picanha on the espeto',
+  picanhaSub: 'Hardest: the sword, the turning fire, and thy judgment.',
+  best: 'Best {n}',
+  next: 'Next →',
+  saltPick: 'Step 1: procure the Sacred Salt.',
+  saltLebre: 'Sal Lebre',
+  saltMariza: 'Mariza Churrasco D’Chef',
+  saltAji: 'Aji-Sal',
+  saltHima: 'Himalayan salt',
+  saltTable: 'Table salt',
+  saltGood: 'Blessed salt. Rocky, iodized, Brazilian. True.',
+  saltAjiSays: 'Aji-Sal. A worthy interlude: its MSG puts a spin on the flavor.',
+  saltHimaSays: 'Himalayan?! Heathens have tried this, and paid the price with a ruined steak.',
+  saltTableSays: 'Fine table salt? It melts away and over-salts. For shame.',
+  cutPick: 'Step 2: choose thy cut, and how thick.',
+  cutStrip: 'New York strip',
+  cutRibeye: 'Ribeye',
+  cutSirloin: 'Top sirloin',
+  thick: 'Thickness {n} in ({cm} cm)',
+  thickGood: '{cut}, {n} in. One to one and a half inches, as the Scripture says.',
+  thickThin: '{cut}, {n} in? So thin, it shall cook before it sears.',
+  thickThick: '{cut}, {n} in. At two inches or more the salt loses its power, and the long fire harms the taste.',
+  preheatPick: 'Step 3: preheat the altar to 350°F. Hold the flame. Too hot? Hold the lid open.',
+  heat: '🔥 Hold to heat',
+  cool: '💨 Hold the lid open',
+  grillReady: 'The altar is ready',
+  grillTemp: 'Grill {f}°F ({c}°C)',
+  preheatGood: 'The altar burns true.',
+  preheatHot: 'Too hot. The outside shall burn before the inside wakes.',
+  preheatCold: 'Too cool. A grey steak awaits thee.',
+  saltRub: 'Step 4: the meat hath thawed ten minutes. Anoint it: rub the salt across it, by hand.',
+  saltRubPicanha: 'Step 4: the picanha is on the sword. Anoint it: rub the salt across it, by hand.',
+  sprinkle: '🧂 Sprinkle a pinch',
+  onGrill: 'On the fire!',
+  covered: 'Salted {n}% of the meat',
+  needSalt: 'Not one grain yet. Rub the salt on, my child.',
+  wasted: 'Salt on the grill, not the meat. It is against the laws of the Church to waste salt.',
+  sat: 'Thou hast let it sit. Let it not sit, nor marinate.',
+  grillIntro: 'Step 5: endure the fire. Each press is one minute. Flip at about seven.',
+  picanhaIntro: 'Step 5: the espeto turns by itself. Each press is one minute. Carve the outside when it is ready.',
+  minute: '+1 minute',
+  flip: '🔄 Flip',
+  poke: '👆 Poke',
+  peek: '🌡️ Peek',
+  pull: '🍽️ Pull it',
+  carve: '🔪 Carve a slice',
+  clock: 'Minute {m} · side {s} down',
+  clockPicanha: 'Minute {m} · slice {n} of 4',
+  inside: 'Inside {f}°F ({c}°C)',
+  beads0: 'No juices on top yet.',
+  beads1: 'A few beads of juice on top.',
+  beads2: 'Juices pooling on top.',
+  beads3: 'Juice running off the top.',
+  outside0: 'The outside is still red.',
+  outside1: 'The outside is turning brown.',
+  outside2: 'A deep brown crust all around.',
+  outside3: 'The outside is dark and dry.',
+  sideUp: 'The side up: {w}.',
+  searPale: 'pale',
+  searGolden: 'golden',
+  searCrust: 'a deep crust',
+  searBurnt: 'charcoal',
+  poke0: 'Soft. It gives way under the finger.',
+  poke1: 'It gives, then springs back slowly.',
+  poke2: 'It springs back. Some push-back now.',
+  poke3: 'Firm.',
+  poke4: 'Hard as a boot. Pray.',
+  peeked: 'A Cardinal… peeking? So be it. Thy rank shall be a Bishop’s.',
+  flipEarly: 'Already? That side is barely kissed by the fire.',
+  flipGood: 'A fine crust. Now the other side.',
+  flipLate: 'That side hath seen too much fire.',
+  close: 'Close now, my child. Watch it.',
+  tooFar: 'I cannot look.',
+  carveRaw: 'Still mooing. Patience next time.',
+  carveGood: 'A holy slice.',
+  carveOver: 'That slice is grey. Faster with the knife!',
+  pulled: 'Thou hast pulled it. Now: cut it, or let it rest?',
+  cutNow: '🔪 Cut it now',
+  rest: '😴 Let it rest 10 minutes',
+  restScold: 'REST?! Waiting is for heathens! The juices are for dipping, not for the board.',
+  cutFresh: 'Cut it fresh from the fire, as it is written.',
+  moo: 'It still moos.',
+  mooText: 'Raw inside, {f}°F. Back on the fire next time, my child.',
+  eatIntro: 'Step 6: cut, dip, eat.',
+  eatCut: '🔪 Cut a slice',
+  dipBlood: '🩸 Dip in the blood',
+  eat: '😋 Eat',
+  dipFarinha: '🌾 Dip in the farinha',
+  bloodGood: 'A holy pool. Dip it well.',
+  bloodPoor: 'Barely a puddle. Thou hast rested it, or worse.',
+  bloodNote: 'The Church calls it blood. Science calls it myoglobin. The Church does not care.',
+  farinha: 'Now the farinha, to refresh thy palate.',
+  amem: 'Amém.',
+  sweats: 'Rest thy soul as the meat sweats take over thy body.',
+  score: 'Thy rite: {n} of 100',
+  rank: 'Rank: {r}',
+  rank0: 'Worshiper. Great is thy zeal; long is thy path.',
+  rank1: 'Churrasco Fanatic',
+  rank2: 'Bishop of the Thermometer',
+  rank3: 'Cardinal of the Touch',
+  rank4: 'Cardinal of the Touch. His Holiness nods. Once.',
+  newBest: 'A new best!',
+  again: 'Grill again',
+  changePath: 'Change thy path',
+  helped: 'What helped',
+  hurt: 'What hurt',
+  rSalt: 'Salt: {w}',
+  rThick: '{cut}, {n} in thick',
+  rPicanha: 'Picanha on the espeto, the true churrasco',
+  rPreheat: 'Grill at {f}°F',
+  rCovered: 'Salt covered {n}% of the meat',
+  rWaste: '{n}% of the salt wasted',
+  rSat: 'Let it sit {n} s before the fire',
+  rFast: 'Straight onto the fire',
+  rSide1: 'Side 1: {w}',
+  rSide2: 'Side 2: {w}',
+  rDone: 'Inside: {w}, {f}°F',
+  rSlices: 'Slices: {w}',
+  rEven: 'Slices alike',
+  rUneven: 'Slices all over the place',
+  rRest: 'Let it rest (heathen)',
+  rFresh: 'Cut fresh from the fire',
+  rPeek: 'Peeked at the thermometer',
+  dRaw: 'raw',
+  dRare: 'rare',
+  dMR: 'medium-rare, holy',
+  dM: 'medium',
+  dMW: 'medium-well',
+  dWell: 'well done',
+  hellWell: 'Thou hast cooked it well done. To Vegetation Hell with thee.',
+  hellTime: 'Twenty-five minutes on the fire. To Vegetation Hell with thee.',
+  hellPicanha: 'The picanha is grey to the bone. To Vegetation Hell with thee.',
+  turn: 'Turn thy phone sideways, my child.',
+  keys: 'Keys: Space +1 minute · F flip · P poke · C carve · Enter pull',
+};
+---
+
+<section class:list={['rite', className]} data-rite data-save-key={saveKey} aria-label={label} tabindex="-1">
+  <div class="rite__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+  </div>
+  <div class="rite__grid">
+  <div class="rite__stage">
+    <canvas class="rite__scene" width="320" height="180" aria-hidden="true" data-no-zoom data-scene></canvas>
+    <p class="rite__readout" data-readout aria-hidden="true"></p>
+    <p class="rite__bubble" role="status" aria-live="polite" data-bubble></p>
+    <div class="rite__hell" data-hell hidden>
+      <p class="rite__hell-title">{decreeTitle}</p>
+      <p class="rite__hell-text" set:html={md(decree)} />
+      <p class="rite__hell-sign">✠ {decreeSignature} ✠</p>
+    </div>
+  </div>
+  <div class="rite__side">
+    <p class="rite__desc" id={`${saveKey || 'rite'}-desc`} data-desc></p>
+    <div class="rite__controls" data-controls></div>
+    <div class="rite__result" data-result hidden></div>
+    <p class="rite__foot">
+      <button type="button" class="rite__sound" data-sound aria-pressed="true">Sound: on</button>
+      <span class="rite__keys" data-keys></span>
+    </p>
+  </div>
+  </div>
+  <div class="rite__turn" data-turn hidden>
+    <canvas width="60" height="70" aria-hidden="true" data-turn-pope data-no-zoom></canvas>
+    <p data-turn-text></p>
+  </div>
+</section>
+
+<style is:global>
+  /* Global on purpose (every class starts with rite__): the buttons and result list are made by the script. */
+  .rite {
+    --_accent: var(--rite-accent, #e2b33c);
+    --_bg: var(--rite-bg, #120d14);
+    --_text: var(--rite-text, #f3ead7);
+    position: relative;
+    container-type: inline-size;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--_bg);
+    color: var(--_text);
+    font: 600 14px/1.35 system-ui, sans-serif;
+    outline: none;
+  }
+  .rite [hidden] {
+    display: none !important;
+  }
+  .rite__grid {
+    display: grid;
+    gap: 10px;
+  }
+  @container (min-width: 620px) {
+    .rite__grid {
+      grid-template-columns: minmax(0, 1fr) 230px;
+      align-items: start;
+    }
+  }
+  .rite__stage {
+    position: relative;
+    width: 100%;
+    max-width: calc(68vh * 16 / 9);
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1b1424;
+  }
+  .rite__scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    touch-action: manipulation;
+  }
+  .rite__scene.is-rubbing {
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .rite__readout {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    max-width: 50%;
+    margin: 0;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    font: 700 clamp(10px, 2.4cqi, 13px) / 1.3 ui-monospace, 'Courier New', monospace;
+    white-space: pre-line;
+  }
+  .rite__readout:empty {
+    display: none;
+  }
+  .rite__bubble {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    max-width: 52%;
+    margin: 0;
+    padding: 6px 9px;
+    border-radius: 10px 10px 2px 10px;
+    background: #f7f0dc;
+    color: #2a1d0f;
+    font: 700 clamp(10px, 2.3cqi, 13px) / 1.3 Georgia, 'Times New Roman', serif;
+    box-shadow: 0 2px 0 #b8922c;
+  }
+  .rite__bubble:empty {
+    display: none;
+  }
+  .rite__hell {
+    position: absolute;
+    left: 6%;
+    right: 26%;
+    bottom: 6%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(30, 6, 4, 0.82);
+    border: 2px solid var(--_accent);
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .rite__hell-title {
+    margin: 0;
+    color: var(--_accent);
+    font-size: clamp(12px, 3cqi, 18px);
+    font-weight: 800;
+  }
+  .rite__hell-text {
+    margin: 4px 0;
+    font-size: clamp(10px, 2.2cqi, 13px);
+    line-height: 1.35;
+  }
+  .rite__hell-sign {
+    margin: 0;
+    font-size: clamp(9px, 2cqi, 12px);
+    font-style: italic;
+  }
+  .rite__side {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .rite__desc {
+    margin: 0;
+    min-height: 1.3em;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .rite__desc:empty {
+    display: none;
+  }
+  .rite__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+    gap: 8px;
+  }
+  .rite__btn {
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 2px solid #5b3a1c;
+    background: #3a2516;
+    color: var(--_text);
+    font: inherit;
+    font-weight: 800;
+    line-height: 1.15;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #1a0f08;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .rite__btn:active,
+  .rite__btn.is-held {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1a0f08;
+  }
+  .rite__btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .rite__btn:focus-visible,
+  .rite__sound:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .rite__btn--main {
+    grid-column: 1 / -1;
+    min-height: 56px;
+    background: var(--_accent);
+    border-color: #8a6416;
+    color: #2a1d0f;
+    font-size: 17px;
+  }
+  .rite__btn--trap {
+    background: #2a2a33;
+    border-color: #4a4a58;
+  }
+  .rite__btn--wide {
+    grid-column: 1 / -1;
+    text-align: start;
+  }
+  .rite__btn small {
+    display: block;
+    margin-top: 2px;
+    font-weight: 600;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .rite__btn .rite__best {
+    display: block;
+    margin-top: 2px;
+    color: var(--_accent);
+    font-size: 12px;
+  }
+  .rite__range {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .rite__range input {
+    width: 100%;
+    min-height: 32px;
+    accent-color: var(--_accent);
+  }
+  .rite__result {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+  }
+  .rite__result h4 {
+    margin: 0 0 4px;
+    color: var(--_accent);
+    font-size: 16px;
+  }
+  .rite__result p {
+    margin: 0 0 4px;
+  }
+  .rite__result ul {
+    margin: 0 0 6px;
+    padding-inline-start: 1.1rem;
+  }
+  .rite__result .is-good::marker {
+    content: '✓ ';
+    color: #7fd47f;
+  }
+  .rite__result .is-bad::marker {
+    content: '✗ ';
+    color: #ff7a6b;
+  }
+  .rite__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .rite__sound {
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(243, 234, 215, 0.35);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .rite__turn {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--_bg);
+    text-align: center;
+    font: 700 18px/1.3 Georgia, 'Times New Roman', serif;
+  }
+  .rite__turn canvas {
+    width: 120px;
+    height: 140px;
+    image-rendering: pixelated;
+  }
+  .rite__turn p {
+    margin: 0;
+    max-width: 16rem;
+  }
+  @media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+    .rite {
+      min-height: 260px;
+    }
+  }
+</style>
+
+<script>
+  import { render, GW, GH, POPE_COLORS, type Pose } from './pixel-deo/sprite';
+
+  type Path = 'bishop' | 'cardinal' | 'picanha';
+  type Save = { best?: Partial<Record<Path, number>>; rank?: Partial<Record<Path, number>>; sound?: boolean };
+  const W = 320;
+  const H = 180;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const upright = window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)');
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const toC = (f: number) => Math.round(((f - 32) * 5) / 9);
+  // A colour between two hex colours.
+  const mix = (a: string, b: string, t: number) => {
+    const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const x = p(a), y = p(b);
+    return '#' + x.map((v, i) => Math.round(lerp(v, y[i], clamp(t, 0, 1))).toString(16).padStart(2, '0')).join('');
+  };
+  // Seeded random, so marbling, beads and broccoli stay put between frames.
+  const rng = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  // Pope Deo's poses (pixel-deo/sprite.ts). The staff is drawn beside him.
+  const POSES: Record<string, Pose> = {
+    idle: { r: { hand: [5, 9] }, l: { hand: [-5, 9] }, hip: 0, lean: 0, legs: 2 },
+    point: { r: { hand: [-12, -3], elbow: [-5, 2], point: true }, l: { hand: [-5, 9] }, hip: 0, lean: -1, legs: 2, look: -1 },
+    thumb: { r: { hand: [8, -6], thumb: true }, l: { hand: [-5, 9] }, hip: 1, lean: 0, legs: 2, grin: true },
+    shrug: { r: { hand: [9, -3] }, l: { hand: [-9, -3] }, hip: 0, lean: 0, legs: 3 },
+    lean: { r: { hand: [-4, 6] }, l: { hand: [-9, 4] }, hip: -1, lean: -2, legs: 2, look: -1 },
+    eyes: { r: { hand: [-3, -12], elbow: [3, -3], front: true }, l: { hand: [3, -12], elbow: [-3, -3], front: true }, hip: 0, lean: 0, legs: 2 },
+    grin: { r: { hand: [9, -8] }, l: { hand: [-9, -8] }, hip: 0, lean: 0, legs: 3, grin: true, toe: true },
+  };
+  const popeCache = new Map<string, (string | null)[][]>();
+  const popeGrid = (pose: string) => {
+    if (!popeCache.has(pose)) popeCache.set(pose, render(POSES[pose], POPE_COLORS, { mitre: true }));
+    return popeCache.get(pose)!;
+  };
+
+  // The heathens of Vegetation Hell: little sprites drawn in code (kind 0: short dark blue hair and a septum ring;
+  // kind 1: a man bun and a linen shirt), each with a fork, broccoli on the tines.
+  function heathen(kind: number): (string | null)[][] {
+    const w = 18, h = 30;
+    const g: (string | null)[][] = Array.from({ length: h }, () => Array(w).fill(null));
+    const set = (x: number, y: number, c: string) => {
+      if (x >= 0 && y >= 0 && x < w && y < h) g[y][x] = c;
+    };
+    const rect = (x: number, y: number, rw: number, rh: number, c: string) => {
+      for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) set(x + i, y + j, c);
+    };
+    const skin = kind ? '#e8c19c' : '#f1cdb0';
+    // Legs and body.
+    rect(6, 22, 2, 7, kind ? '#6b5a44' : '#2b2f4a');
+    rect(10, 22, 2, 7, kind ? '#6b5a44' : '#2b2f4a');
+    rect(5, 14, 8, 9, kind ? '#d8cfb5' : '#1d1d22');
+    if (!kind) rect(6, 16, 6, 1, '#3f8a35'); // a "plants are friends" tee
+    // Arms: one down, one up holding the fork out toward you.
+    rect(3, 15, 2, 6, skin);
+    rect(13, 11, 2, 5, skin);
+    // Fork: handle up and forward, three tines, a broccoli floret on them.
+    for (let y = 2; y <= 11; y++) set(15, y, '#c9ccd3');
+    set(14, 2, '#c9ccd3');
+    set(16, 2, '#c9ccd3');
+    set(14, 1, '#c9ccd3');
+    set(16, 1, '#c9ccd3');
+    set(15, 1, '#c9ccd3');
+    rect(13, 0, 5, 2, '#3f8a35');
+    set(15, 3, '#7aa65a');
+    // Head.
+    for (let y = 4; y <= 13; y++)
+      for (let x = 4; x <= 13; x++) if (((x - 8.5) / 4.6) ** 2 + ((y - 9) / 4.8) ** 2 <= 1) set(x, y, skin);
+    rect(6, 8, 1, 1, '#141414');
+    rect(10, 8, 1, 1, '#141414');
+    rect(7, 12, 3, 1, '#8b3a2e');
+    if (kind === 0) {
+      // Short dark blue hair, bangs, and a septum ring.
+      rect(4, 4, 10, 3, '#1f2f7a');
+      rect(4, 7, 2, 5, '#1f2f7a');
+      rect(12, 7, 2, 5, '#1f2f7a');
+      rect(5, 7, 3, 1, '#1f2f7a');
+      set(8, 11, '#d7dce4');
+      set(9, 11, '#d7dce4');
+      set(8, 10, '#d7dce4');
+    } else {
+      // Brown hair pulled back into a man bun, and a scruffy beard.
+      rect(4, 4, 10, 2, '#6a4528');
+      rect(4, 6, 1, 3, '#6a4528');
+      rect(13, 6, 1, 3, '#6a4528');
+      rect(7, 1, 4, 3, '#6a4528');
+      rect(5, 11, 1, 2, '#6a4528');
+      rect(12, 11, 1, 2, '#6a4528');
+      rect(6, 13, 6, 1, '#6a4528');
+    }
+    // Outline.
+    const out = g.map((r) => r.slice());
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) if (!g[y][x] && (g[y - 1]?.[x] || g[y + 1]?.[x] || g[y][x - 1] || g[y][x + 1])) out[y][x] = '#0d0b10';
+    return out;
+  }
+  const HEATHENS = [heathen(0), heathen(1)];
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-rite]')) {
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const words: Record<string, string> = {};
+    for (const s of root.querySelectorAll<HTMLElement>('.rite__strings [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const lang = document.documentElement.lang || 'en';
+    const num = (n: number, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d });
+    const key = root.dataset.saveKey ?? '';
+    let save: Save = {};
+    if (key)
+      try {
+        save = JSON.parse(localStorage.getItem(key) ?? '{}');
+      } catch {
+        save = {};
+      }
+    save.best ??= {};
+    save.rank ??= {};
+    save.sound ??= true;
+    const store = () => {
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(save));
+      } catch {
+        // private mode: keep it for this visit
+      }
+    };
+
+    const canvas = $<HTMLCanvasElement>('[data-scene]');
+    const ctx = canvas.getContext('2d')!;
+    ctx.imageSmoothingEnabled = false;
+    const bubble = $('[data-bubble]');
+    const readout = $('[data-readout]');
+    const desc = $('[data-desc]');
+    const controls = $('[data-controls]');
+    const result = $('[data-result]');
+    const hellBox = $('[data-hell]');
+    $('[data-keys]').textContent = msg('keys');
+
+    // ---- Sound (Web Audio, made on the fly; tone and noise as in PerfectEgg).
+    let audio: AudioContext | null = null;
+    const ac = () => {
+      if (!save.sound) return null;
+      try {
+        audio ??= new AudioContext();
+        if (audio.state === 'suspended') audio.resume();
+        return audio;
+      } catch {
+        return null;
+      }
+    };
+    const tone = (freq: number, dur: number, type: OscillatorType = 'sine', vol = 0.12, to?: number) => {
+      const a = ac();
+      if (!a) return;
+      const t = a.currentTime;
+      const o = a.createOscillator();
+      const g = a.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(a.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    };
+    const noise = (dur: number, freq: number, vol = 0.25, type: BiquadFilterType = 'bandpass') => {
+      const a = ac();
+      if (!a) return;
+      const buf = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (Math.random() < 0.05 ? 1 : 0.4) * (1 - i / ch.length);
+      const src = a.createBufferSource();
+      src.buffer = buf;
+      const f = a.createBiquadFilter();
+      f.type = type;
+      f.frequency.value = freq;
+      const g = a.createGain();
+      g.gain.value = vol;
+      src.connect(f).connect(g).connect(a.destination);
+      src.start();
+    };
+    const sfx = {
+      sizzle: (heat = 1) => noise(0.5, 3500 + heat * 1200, 0.12 + heat * 0.08),
+      flip: () => (noise(0.15, 300, 0.4, 'lowpass'), setTimeout(() => noise(0.7, 4200, 0.25), 120)),
+      good: () => (tone(660, 0.12, 'triangle'), setTimeout(() => tone(990, 0.16, 'triangle'), 90)),
+      bad: () => tone(220, 0.35, 'sawtooth', 0.08, 140),
+      chop: () => noise(0.08, 900, 0.5, 'highpass'),
+      chomp: () => (noise(0.07, 600, 0.4, 'lowpass'), setTimeout(() => noise(0.07, 500, 0.4, 'lowpass'), 110)),
+      choir: () => [392, 494, 587, 784].forEach((f, i) => setTimeout(() => tone(f, 1.1, 'sine', 0.07), i * 60)),
+      hell: () => (tone(110, 1.2, 'sawtooth', 0.1, 55), noise(1.2, 200, 0.3, 'lowpass')),
+      poke: () => tone(180, 0.1, 'sine', 0.15, 120),
+    };
+    const soundBtn = $<HTMLButtonElement>('[data-sound]');
+    const showSound = () => {
+      soundBtn.textContent = msg(save.sound ? 'soundOn' : 'soundOff');
+      soundBtn.setAttribute('aria-pressed', String(!!save.sound));
+    };
+    soundBtn.addEventListener('click', () => {
+      save.sound = !save.sound;
+      store();
+      showSound();
+    });
+    showSound();
+
+    // ---- The run's state.
+    type Run = {
+      path: Path;
+      salt: string;
+      saltScore: number;
+      cut: string;
+      cutK: number;
+      tol: number;
+      thick: number;
+      grill: number;
+      grains: { x: number; y: number }[];
+      cells: number[];
+      outside: number;
+      lastGrain: number;
+      sat: number;
+      minute: number;
+      core: number; // steak: inside temperature, °F
+      down: 0 | 1;
+      sear: [number, number];
+      flips: number;
+      layers: number[]; // picanha: each layer's temperature, outside first
+      exposed: number;
+      slices: number[];
+      peeked: boolean;
+      rested: boolean;
+      final: number;
+      said: Set<string>;
+      eat: number; // step of the cut-dip-eat
+    };
+    let run: Run;
+    let phase = 'path';
+    let pose = 'idle';
+    const newRun = (path: Path): Run => ({
+      path,
+      salt: '',
+      saltScore: 0,
+      cut: path === 'picanha' ? 'picanha' : '',
+      cutK: 1,
+      tol: 0,
+      thick: 1.25,
+      grill: 70,
+      grains: [],
+      cells: Array(60).fill(0),
+      outside: 0,
+      lastGrain: 0,
+      sat: 0,
+      minute: 0,
+      core: 45,
+      down: 0,
+      sear: [0, 0],
+      flips: 0,
+      layers: [45, 45, 45, 45],
+      exposed: 0,
+      slices: [],
+      peeked: false,
+      rested: false,
+      final: 0,
+      said: new Set(),
+      eat: 0,
+    });
+    run = newRun('bishop');
+    const say = (k: string, p = 'idle', v: Record<string, string | number> = {}) => {
+      bubble.textContent = msg(k, v);
+      pose = p;
+    };
+    const sayOnce = (k: string, p: string) => {
+      if (run.said.has(k)) return;
+      run.said.add(k);
+      say(k, p);
+    };
+
+    // ---- The steak's shape (top view) and the salt grid over it.
+    const SX = 132, SY = 112, RX = 46, RY = 26;
+    // A steak's outline, not a pizza's: a wobbly oval, fuller at one end.
+    const edge = (a: number) => 1 + 0.1 * Math.sin(2 * a + 1) + 0.06 * Math.cos(3 * a) - 0.05 * Math.cos(a);
+    const inSteak = (x: number, y: number, rx = RX, ry = RY) => {
+      const dx = (x - SX) / rx, dy = (y - SY) / ry;
+      return dx * dx + dy * dy <= edge(Math.atan2(dy, dx)) ** 2;
+    };
+    const cellOf = (x: number, y: number) => {
+      const cx = Math.floor(((x - (SX - RX)) / (RX * 2)) * 10);
+      const cy = Math.floor(((y - (SY - RY)) / (RY * 2)) * 6);
+      return cx >= 0 && cx < 10 && cy >= 0 && cy < 6 ? cy * 10 + cx : -1;
+    };
+    const cellCenter = (i: number) => ({ x: SX - RX + ((i % 10) + 0.5) * ((RX * 2) / 10), y: SY - RY + (Math.floor(i / 10) + 0.5) * ((RY * 2) / 6) });
+    const meatCells = [...Array(60).keys()].filter((i) => {
+      const c = cellCenter(i);
+      return inSteak(c.x, c.y);
+    });
+
+    // ---- Words for what's on the grill.
+    const doneWord = (t: number) => msg(t < 115 ? 'dRaw' : t < 125 ? 'dRare' : t <= 135 ? 'dMR' : t < 145 ? 'dM' : t < 155 ? 'dMW' : 'dWell');
+    const searWord = (s: number) => msg(s < 0.5 ? 'searPale' : s < 0.8 ? 'searGolden' : s <= 1.5 ? 'searCrust' : 'searBurnt');
+    const firm = (t: number) => clamp((t - 90) / 70, 0, 1);
+    const nowTemp = () => (run.path === 'picanha' ? run.layers[run.exposed] ?? run.layers[3] : run.core);
+    const beads = (t: number) => (t < 108 ? 0 : t < 120 ? 1 : t < 140 ? 2 : 3);
+    const describe = () => {
+      const t = nowTemp();
+      const lines: string[] = [];
+      lines.push(run.path === 'picanha' ? msg('clockPicanha', { m: run.minute, n: Math.min(4, run.exposed + 1) }) : msg('clock', { m: run.minute, s: run.down + 1 }));
+      if (run.path === 'bishop') lines.push(msg('inside', { f: Math.round(t), c: toC(t) }));
+      else if (run.path === 'picanha') lines.push(msg('outside' + (t < 100 ? 0 : t < 125 ? 1 : t < 145 ? 2 : 3)));
+      else {
+        lines.push(msg('beads' + beads(t)));
+        if (run.flips) lines.push(msg('sideUp', { w: searWord(run.sear[run.down ? 0 : 1]) }));
+      }
+      readout.textContent = lines.join('\n');
+      desc.textContent = lines.map((l) => (/[.!?]$/.test(l) ? l : l + '.')).join(' ');
+    };
+
+    // ---- Scoring.
+    const band = (v: number, lo: number, hi: number, zeroLo: number, zeroHi: number) =>
+      v < lo ? clamp(((v - zeroLo) / (lo - zeroLo)) * 100, 0, 100) : v > hi ? clamp(((zeroHi - v) / (zeroHi - hi)) * 100, 0, 100) : 100;
+    const scores = () => {
+      const r = run;
+      const thickS = r.path === 'picanha' ? 100 : r.thick >= 1 && r.thick <= 1.5 ? 100 : r.thick === 0.75 || r.thick === 1.75 ? 70 : r.thick === 2 || r.thick === 0.5 ? 40 : 25;
+      const preheat = clamp(100 - Math.max(0, Math.abs(r.grill - 350) - 10) * (100 / 110), 0, 100);
+      const covered = meatCells.filter((i) => r.cells[i] > 0).length / meatCells.length;
+      const heavy = meatCells.reduce((s, i) => s + Math.max(0, r.cells[i] - 8), 0);
+      const total = r.grains.length + r.outside || 1;
+      const waste = (r.outside + heavy) / total;
+      const items: { w: number; s: number; good: string; bad?: string }[] = [
+        { w: 10, s: r.saltScore, good: msg('rSalt', { w: msg(r.salt) }) },
+        { w: 10, s: thickS, good: r.path === 'picanha' ? msg('rPicanha') : msg('rThick', { cut: msg(r.cut), n: num(r.thick, 2) }) },
+        { w: 10, s: preheat, good: msg('rPreheat', { f: Math.round(r.grill) }) },
+        { w: 10, s: covered >= 0.9 ? 100 : (covered / 0.9) * 100, good: msg('rCovered', { n: Math.round(covered * 100) }) },
+        { w: 5, s: band(waste, 0, 0.08, 0, 0.4), good: msg('rWaste', { n: Math.round(waste * 100) }) },
+        { w: 5, s: clamp(100 - Math.max(0, r.sat - 8) * 10, 0, 100), good: r.sat > 8 ? msg('rSat', { n: Math.round(r.sat) }) : msg('rFast') },
+      ];
+      if (r.path === 'picanha') {
+        const mean = r.slices.reduce((a, b) => a + b, 0) / (r.slices.length || 1);
+        const sd = Math.sqrt(r.slices.reduce((a, b) => a + (b - mean) ** 2, 0) / (r.slices.length || 1));
+        items.push({ w: 20, s: band(sd, 0, 3, 0, 15), good: msg(sd <= 6 ? 'rEven' : 'rUneven') });
+        const each = r.slices.map((t) => band(t, 125, 135, 112, 150));
+        items.push({ w: 30, s: each.reduce((a, b) => a + b, 0) / (each.length || 1), good: msg('rSlices', { w: r.slices.map((t) => doneWord(t)).join(', ') }) });
+      } else {
+        items.push({ w: 10, s: band(r.sear[0], 0.8, 1.5, 0.2, 2.4), good: msg('rSide1', { w: searWord(r.sear[0]) }) });
+        items.push({ w: 10, s: band(r.sear[1], 0.8, 1.5, 0.2, 2.4), good: msg('rSide2', { w: searWord(r.sear[1]) }) });
+        items.push({ w: 30, s: band(r.final, 125 - r.tol, 135 + r.tol, 112, 150), good: msg('rDone', { w: doneWord(r.final), f: Math.round(r.final) }) });
+      }
+      let total100 = items.reduce((a, i) => a + (i.w * i.s) / 100, 0);
+      if (r.rested) total100 -= 15;
+      return { items, total: Math.round(clamp(total100, 0, 100)) };
+    };
+    const rankOf = (score: number) => {
+      const touch = run.path !== 'bishop' && !run.peeked;
+      if (touch && score >= 95) return 4;
+      if (touch && score >= 80) return 3;
+      if (score >= 70) return 2;
+      if (score >= 40) return 1;
+      return 0;
+    };
+
+    // ---- Drawing.
+    const px = (x: number, y: number, w: number, h: number, c: string) => {
+      ctx.fillStyle = c;
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    };
+    const blob = (cx: number, cy: number, rx: number, ry: number, c: string) => {
+      ctx.fillStyle = c;
+      for (let y = -ry; y <= ry; y++) {
+        const half = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y / (ry + 0.4)) ** 2)));
+        ctx.fillRect(Math.round(cx - half), Math.round(cy + y), half * 2 + 1, 1);
+      }
+    };
+    const drawGrid = (g: (string | null)[][], x: number, y: number, s = 1) => {
+      for (let j = 0; j < g.length; j++)
+        for (let i = 0; i < g[j].length; i++) {
+          const c = g[j][i];
+          if (c) px(x + i * s, y + j * s, s, s, c);
+        }
+    };
+    const drawPope = (x = 268, y = 124, p = pose) => {
+      // The golden staff beside him (not while his hands are busy over his eyes).
+      if (p === 'idle' || p === 'lean' || p === 'thumb') {
+        px(x + 34, y + 6, 2, 46, '#e2b33c');
+        px(x + 31, y + 9, 8, 2, '#e2b33c');
+        px(x + 33, y + 2, 4, 4, '#f6d36b');
+      }
+      drawGrid(popeGrid(p), x, y);
+    };
+    const night = () => {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#191229');
+      g.addColorStop(0.65, '#2a1a24');
+      g.addColorStop(1, '#3a2418');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      // A brick wall and the yard.
+      for (let y = 0; y < 70; y += 8) for (let x = (y / 8) % 2 ? -8 : 0; x < W; x += 16) px(x + 1, y + 1, 14, 6, 'rgba(120,60,40,0.18)');
+      px(0, 150, W, 30, '#2b1c12');
+    };
+    const heat = () => clamp((run.grill - 150) / 400, 0, 1);
+    // The grill, seen from the front and a little above: the fire bed on top, its front face, two legs.
+    const drawGrill = (flicker = 0) => {
+      px(70, 150, 6, 28, '#202024');
+      px(194, 150, 6, 28, '#202024');
+      px(56, 132, 158, 18, '#2b2b30');
+      px(56, 132, 158, 2, '#4a4a52');
+      px(56, 80, 158, 52, '#3a3a40');
+      px(60, 84, 150, 46, '#160f0e');
+      // Embers glow brighter with the grill's heat.
+      const r = rng(7 + flicker);
+      for (let i = 0; i < 90; i++) {
+        const x = 62 + r() * 144;
+        const y = 86 + r() * 42;
+        const hot = r() < 0.3 + heat() * 0.55;
+        px(x, y, 3, 2, hot ? mix('#a8341c', '#ffb347', heat() * r()) : '#3d1e14');
+      }
+      ctx.fillStyle = `rgba(255,120,40,${0.05 + heat() * 0.16})`;
+      ctx.fillRect(60, 84, 150, 46);
+    };
+    const grates = () => {
+      for (let x = 64; x < 208; x += 7) px(x, 84, 2, 46, 'rgba(120,120,130,0.85)');
+    };
+    const steakColor = (s: number) => (s <= 0 ? '#a8202f' : s < 0.5 ? mix('#a8202f', '#9a6a52', s / 0.5) : s < 1 ? mix('#9a6a52', '#7a3f1d', (s - 0.5) / 0.5) : s < 1.6 ? mix('#7a3f1d', '#4a2410', (s - 1) / 0.6) : mix('#4a2410', '#1b1210', (s - 1.6) / 0.8));
+    const steakShape = (rx: number, ry: number, c: string, dy = 0) => {
+      ctx.fillStyle = c;
+      for (let y = -Math.ceil(ry * 1.2); y <= ry * 1.2; y++)
+        for (let x = -Math.ceil(rx * 1.2); x <= rx * 1.2; x++) if (inSteak(SX + x, SY + y, rx, ry)) ctx.fillRect(SX + x, SY + y + dy, 1, 1);
+    };
+    const drawSteak = (opts: { up: number; core: number; salt?: boolean; squash?: number; poke?: number }) => {
+      const r = rng(31);
+      const ry = Math.max(1, RY * (opts.squash ?? 1));
+      // A shadow, the fat edge (strip and ribeye), then the meat.
+      steakShape(RX + 2, ry + 2, 'rgba(0,0,0,0.35)', 3);
+      if (run.cut !== 'cutSirloin') steakShape(RX + 3, ry + 3, opts.up > 0.3 ? mix('#efe2c8', '#a8763c', Math.min(1, opts.up)) : '#efe2c8');
+      steakShape(RX, ry, steakColor(opts.up));
+      if (run.cut === 'cutRibeye' && opts.up < 0.3) blob(SX - 8, SY - 2, 6, 4, 'rgba(240,220,205,0.55)'); // the ribeye's eye of fat
+      // Marbling on a raw face; grill marks on a seared one.
+      if (opts.up < 0.3) {
+        const n = run.cut === 'cutRibeye' ? 26 : run.cut === 'cutSirloin' ? 6 : 14;
+        for (let i = 0; i < n; i++) {
+          const x = SX + (r() - 0.5) * RX * 1.5;
+          const y = SY + (r() - 0.5) * ry * 1.4;
+          if (inSteak(x, y)) px(x, y, 3, 1, 'rgba(240,215,215,0.55)');
+        }
+        // The top greys at the edges as the inside heats.
+        const grey = clamp((opts.core - 70) / 120, 0, 0.5);
+        if (grey > 0) {
+          ctx.strokeStyle = `rgba(150,110,100,${grey})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(SX, SY, RX - 2, Math.max(1, ry - 2), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        for (let k = -4; k <= 4; k++) {
+          ctx.fillStyle = 'rgba(20,10,5,0.45)';
+          for (let t = -30; t <= 30; t++) {
+            const x = SX + k * 10 + t * 0.6;
+            const y = SY + t * 0.8;
+            if (inSteak(x, y)) ctx.fillRect(Math.round(x), Math.round(y), 2, 1);
+          }
+        }
+      }
+      // Salt.
+      if (opts.salt) for (const g of run.grains) px(g.x, g.y, 1, 1, '#f4f4f0');
+      // Juice beads on top.
+      const b = beads(opts.core);
+      const rb = rng(77);
+      for (let i = 0; i < b * 6; i++) {
+        const x = SX + (rb() - 0.5) * RX * 1.4;
+        const y = SY + (rb() - 0.5) * ry * 1.2;
+        if (inSteak(x, y)) {
+          px(x, y, 2, 2, '#c4162a');
+          px(x, y, 1, 1, '#ff8a8a');
+        }
+      }
+      if (b === 3) px(SX + RX - 4, SY + 4, 3, 8, '#a3121f');
+      if (opts.poke !== undefined) {
+        // The poke: a dent that's deep on soft meat and shallow on firm meat, and the finger.
+        const d = 1 - opts.poke;
+        blob(SX + 6, SY - 2, 4 + d * 7, 2 + d * 4, 'rgba(40,10,10,0.45)');
+        blob(SX + 9, SY - 12 + (1 - d) * 2, 4, 9, '#f0c8a8');
+      }
+    };
+    const drawPicanha = (spin = 0) => {
+      const t = run.layers[Math.min(3, run.exposed)];
+      const left = 4 - run.exposed;
+      const h = 10 + left * 8;
+      const cx = 135, cy = 100;
+      // The sword: a long blade through it, a handle at the right.
+      px(40, cy - 1, 190, 3, '#d3d6dc');
+      px(226, cy - 4, 14, 9, '#5a3a1c');
+      if (left > 0) {
+        const outside = steakColor(clamp((t - 45) / 90, 0, 2.2));
+        blob(cx, cy, 48, h / 2, outside);
+        // The fat cap on top, and stripes that move as it turns.
+        blob(cx, cy - h / 2 + 2, 46, 3, mix('#efe2c8', '#c58a4a', clamp((t - 60) / 120, 0, 1)));
+        for (let i = 0; i < 7; i++) px(cx - 42 + ((i * 13 + spin * 5) % 84), cy - h / 2 + 4, 2, h - 6, 'rgba(30,12,5,0.25)');
+        const b = beads(t);
+        const rb = rng(55);
+        for (let i = 0; i < b * 5; i++) px(cx + (rb() - 0.5) * 80, cy + (rb() - 0.5) * (h - 6), 2, 2, '#c4162a');
+      }
+      // The carved slices on a board.
+      if (run.slices.length) {
+        px(14, 150, 80, 12, '#a0703c');
+        run.slices.forEach((s, i) => sliceAt(20 + i * 18, 142, 14, 10, s));
+      }
+    };
+    const insideColor = (t: number) => (t < 115 ? '#8c0f22' : t < 125 ? '#b0162e' : t <= 135 ? '#cf3a52' : t < 145 ? '#d97a86' : t < 155 ? '#b99a92' : '#8e7466');
+    const sliceAt = (x: number, y: number, w: number, h: number, t: number, coat = '') => {
+      px(x, y, w, h, '#4a2410');
+      px(x + 2, y + 2, w - 4, h - 4, mix(insideColor(t), '#f0c0c8', 0.15));
+      px(x + 4, y + 3, w - 8, h - 6, insideColor(t));
+      if (coat === 'blood') px(x, y + h - 3, w, 3, '#9e0f1f');
+      if (coat === 'farinha') for (let i = 0; i < w; i += 2) px(x + i, y + h - 3 + (i % 3), 1, 1, '#efe1a8');
+    };
+
+    // ---- Animation, only while something moves (no loop at rest).
+    let anim = 0;
+    let animUntil = 0;
+    let puffs: { x: number; y: number; t0: number }[] = [];
+    let squashAt = 0;
+    let pokeAt = 0;
+    let chopAt = 0;
+    let shakeAt = 0;
+    const animate = (ms: number) => {
+      animUntil = Math.max(animUntil, performance.now() + ms);
+      if (!anim) anim = requestAnimationFrame(frame);
+    };
+    function frame(now: number) {
+      anim = 0;
+      draw(now);
+      if (now < animUntil) anim = requestAnimationFrame(frame);
+    }
+
+    function draw(now = performance.now()) {
+      ctx.save();
+      if (!reduced.matches && now - shakeAt < 300) ctx.translate(Math.round(Math.sin(now / 20) * 2), 0);
+      if (phase === 'hell') drawHell(now);
+      else {
+        night();
+        if (phase === 'path') {
+          drawGrill();
+          grates();
+        } else if (['salt', 'cut', 'preheat'].includes(phase)) {
+          drawGrill(Math.floor(now / 120));
+          grates();
+          if (phase === 'cut') {
+            // The steak on a board, and its side as a bar for the thickness.
+            px(70, 90, 124, 46, '#a0703c');
+            drawSteak({ up: 0, core: 45 });
+            const th = run.thick * 8;
+            px(206, 120 - th, 40, th, '#b3283a');
+            px(206, 120 - th, 40, 2, '#efe2c8');
+            px(204, 120, 44, 2, '#5c5c63');
+          }
+          if (phase === 'salt') {
+            const shelf = ['saltLebre', 'saltMariza', 'saltAji', 'saltHima', 'saltTable'];
+            shelf.forEach((k, i) => {
+              const x = 64 + i * 30;
+              const col = ['#2f5fbf', '#c8332a', '#d9a21b', '#e8a0b0', '#e9e9e9'][i];
+              px(x, 92, 18, 26, col);
+              px(x + 2, 98, 14, 8, '#f4f4f0');
+              if (run.salt === k) px(x - 2, 120, 22, 2, '#e2b33c');
+            });
+          }
+        } else if (phase === 'rub') {
+          px(70, 90, 124, 46, '#a0703c');
+          drawSteak({ up: 0, core: 45, salt: true });
+        } else if (phase === 'grill' || phase === 'pulled') {
+          drawGrill(run.minute);
+          grates();
+          const sq = reduced.matches ? 1 : clamp(Math.abs((now - squashAt) / 150 - 1), 0, 1);
+          const pk = now - pokeAt < 600 ? firm(run.core) : undefined;
+          drawSteak({ up: run.flips ? run.sear[run.down ? 0 : 1] : 0, core: run.core, salt: !run.flips, squash: now - squashAt < 300 ? sq : 1, poke: pk });
+        } else if (phase === 'espeto') {
+          drawGrill(run.minute);
+          drawPicanha(run.minute + (now - squashAt < 400 && !reduced.matches ? (now - squashAt) / 80 : 0));
+          if (now - pokeAt < 600) {
+            const d = 1 - firm(nowTemp());
+            blob(140, 96, 3 + d * 6, 2 + d * 3, 'rgba(40,10,10,0.45)');
+            blob(143, 86, 4, 8, '#f0c8a8');
+          }
+        } else if (phase === 'eat' || phase === 'verdict') drawTable(now);
+        // Smoke puffs after each minute.
+        if (!reduced.matches)
+          puffs = puffs.filter((p) => {
+            const k = (now - p.t0) / 900;
+            if (k > 1) return false;
+            ctx.fillStyle = `rgba(210,210,220,${0.35 * (1 - k)})`;
+            blob(p.x, p.y - k * 40, 3 + k * 6, 2 + k * 4, ctx.fillStyle as string);
+            return true;
+          });
+        drawPope();
+        if (phase === 'verdict') {
+          // The meat sweats.
+          for (const [x, y] of [[272, 128], [298, 132], [268, 140]]) px(x, y, 1, 2, '#8fd3ff');
+        }
+      }
+      ctx.restore();
+    }
+    function drawTable(now: number) {
+      px(40, 120, 200, 40, '#7a5230');
+      px(40, 118, 200, 3, '#9a6a3c');
+      px(60, 100, 90, 34, '#a0703c'); // the board
+      const t = run.final;
+      const juice = clamp(1 - (t - 130) / 30, 0.1, 1) * (run.rested ? 0.35 : 1);
+      blob(176, 120, 6 + juice * 10, 2 + juice * 4, '#8e0e1c');
+      // The farinha bowl.
+      blob(214, 118, 13, 6, '#ece6da');
+      blob(214, 115, 10, 3, '#efe1a8');
+      // The steak (or what's left of the picanha) and the slice being eaten.
+      if (phase === 'eat') {
+        if (run.path !== 'picanha') {
+          blob(100, 116, 32, 12, '#4a2410');
+          blob(100, 116, 28, 9, mix(insideColor(t), '#4a2410', 0.3));
+        }
+        const step = run.eat;
+        if (step >= 1 && step !== 3 && step !== 6) {
+          // Slice in hand: on the board, then in the blood or the farinha.
+          const coat = step === 2 ? 'blood' : step === 5 ? 'farinha' : '';
+          const at = step === 2 ? [166, 106] : step === 5 ? [204, 104] : [128, 106];
+          sliceAt(at[0], at[1], 22, 12, t, coat);
+        }
+        if (now - chopAt < 300 && !reduced.matches) px(118 + ((now - chopAt) / 300) * 20, 92, 2, 26, '#d3d6dc');
+      }
+    }
+    function drawHell(now: number) {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#3a0606');
+      g.addColorStop(0.6, '#a3260c');
+      g.addColorStop(1, '#ff8a1c');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      // Broccoli trees in the background.
+      const r = rng(9);
+      for (let i = 0; i < 7; i++) {
+        const x = 10 + i * 46 + r() * 10;
+        const h = 30 + r() * 30;
+        px(x + 6, 120 - h, 6, h, '#9bc46b');
+        for (let k = 0; k < 6; k++) blob(x + 3 + r() * 12, 118 - h - r() * 10, 6, 5, k % 2 ? '#2f6b2a' : '#3f8a35');
+      }
+      // Hellfire.
+      const f = rng(Math.floor(now / 90) % 50);
+      for (let x = 0; x < W; x += 6) {
+        const h = 18 + f() * (reduced.matches ? 10 : 34);
+        px(x, H - h, 6, h, f() < 0.5 ? '#ff5a1c' : '#ffb347');
+        px(x + 2, H - h * 0.6, 2, h * 0.6, '#ffe08a');
+      }
+      // The heathens, poking their forks at you.
+      [[30, 0, 0], [96, 1, 1.3], [160, 0, 2.6]].forEach(([x, kind, ph]) => {
+        const jab = reduced.matches ? 0 : Math.max(0, Math.sin(now / 160 + ph));
+        const s = 2;
+        const grid = HEATHENS[kind];
+        const sx = x - jab * 4;
+        const sy = 84 - jab * 6;
+        ctx.save();
+        ctx.translate(sx + 18, sy + 30);
+        ctx.scale(1 + jab * 0.18, 1 + jab * 0.18);
+        ctx.translate(-18, -30);
+        drawGrid(grid, 0, 0, s);
+        ctx.restore();
+      });
+      drawPope(268, 124, 'shrug');
+    }
+
+    // ---- Controls.
+    const button = (label: string, onClick: () => void, cls = '', html = false) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `rite__btn ${cls}`;
+      if (html) b.innerHTML = label;
+      else b.textContent = label;
+      b.addEventListener('click', onClick);
+      controls.append(b);
+      return b;
+    };
+    // A button you hold (the flame, the lid): calls tick while held, by pointer or by Space/Enter.
+    const holdButton = (label: string, tick: (dt: number) => void) => {
+      const b = button(label, () => {});
+      let raf = 0;
+      let last = 0;
+      const loop = (now: number) => {
+        tick((now - last) / 1000);
+        last = now;
+        draw();
+        raf = requestAnimationFrame(loop);
+      };
+      const start = () => {
+        if (raf) return;
+        b.classList.add('is-held');
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      };
+      const stop = () => {
+        b.classList.remove('is-held');
+        cancelAnimationFrame(raf);
+        raf = 0;
+      };
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        b.setPointerCapture?.(e.pointerId);
+        start();
+      });
+      for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(ev, stop);
+      b.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          start();
+        }
+      });
+      b.addEventListener('keyup', stop);
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+      return b;
+    };
+    const clear = () => {
+      controls.replaceChildren();
+      readout.textContent = '';
+      desc.textContent = '';
+    };
+
+    // ---- The steps.
+    function showPath() {
+      phase = 'path';
+      hellBox.hidden = true;
+      result.hidden = true;
+      clear();
+      say('pathPick', 'point');
+      for (const p of ['bishop', 'cardinal', 'picanha'] as Path[]) {
+        const best = save.best?.[p];
+        const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        button(
+          `${esc(msg(p))}<small>${esc(msg(p + 'Sub'))}</small>${best ? `<span class="rite__best">${esc(msg('best', { n: best }))}</span>` : ''}`,
+          () => {
+            run = newRun(p);
+            showSalt();
+          },
+          'rite__btn--wide',
+          true,
+        );
+      }
+      draw();
+    }
+    function showSalt() {
+      phase = 'salt';
+      clear();
+      say('saltPick', 'point');
+      const salts: [string, number, string][] = [
+        ['saltLebre', 100, 'saltGood'],
+        ['saltMariza', 100, 'saltGood'],
+        ['saltAji', 90, 'saltAjiSays'],
+        ['saltHima', 0, 'saltHimaSays'],
+        ['saltTable', 20, 'saltTableSays'],
+      ];
+      for (const [k, score, says] of salts)
+        button(msg(k), () => {
+          run.salt = k;
+          run.saltScore = score;
+          say(says, score >= 90 ? 'thumb' : 'shrug');
+          (score >= 90 ? sfx.good : sfx.bad)();
+          draw();
+          next(run.path === 'picanha' ? showPreheat : showCut);
+        });
+      draw();
+    }
+    // A choice made: the choices stay, and a Next button joins them.
+    const next = (fn: () => void) => {
+      controls.querySelector('[data-next]')?.remove();
+      const b = button(msg('next'), fn, 'rite__btn--main');
+      b.dataset.next = '';
+      b.focus();
+    };
+    function showCut() {
+      phase = 'cut';
+      clear();
+      say('cutPick', 'point');
+      run.cut = 'cutStrip';
+      const cuts: [string, number, number][] = [
+        ['cutStrip', 1, 0],
+        ['cutRibeye', 0.97, 3],
+        ['cutSirloin', 1.05, 0],
+      ];
+      const verdict = () => {
+        const t = run.thick;
+        const k = t >= 1 && t <= 1.5 ? 'thickGood' : t < 1 ? 'thickThin' : 'thickThick';
+        say(k, k === 'thickGood' ? 'thumb' : 'shrug', { cut: msg(run.cut), n: num(t, 2) });
+      };
+      const btns = cuts.map(([k, kk, tol]) =>
+        button(msg(k), () => {
+          run.cut = k;
+          run.cutK = kk;
+          run.tol = tol;
+          btns.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === msg(k))));
+          verdict();
+          draw();
+        }),
+      );
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+      const wrap = document.createElement('label');
+      wrap.className = 'rite__range';
+      const lab = document.createElement('span');
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = '0.5';
+      input.max = '2.5';
+      input.step = '0.25';
+      input.value = String(run.thick);
+      const show = () => (lab.textContent = msg('thick', { n: num(run.thick, 2), cm: num(run.thick * 2.54, 1) }));
+      input.addEventListener('input', () => {
+        run.thick = Number(input.value);
+        show();
+        verdict();
+        draw();
+      });
+      show();
+      wrap.append(lab, input);
+      controls.append(wrap);
+      verdict();
+      next(showPreheat);
+      draw();
+    }
+    function showPreheat() {
+      phase = 'preheat';
+      clear();
+      say('preheatPick', 'point');
+      run.grill = 70;
+      const show = () => {
+        readout.textContent = msg('grillTemp', { f: Math.round(run.grill), c: toC(run.grill) });
+        desc.textContent = readout.textContent;
+      };
+      let speed = 0;
+      holdButton(msg('heat'), (dt) => {
+        speed = Math.min(160, speed + dt * 120);
+        run.grill = Math.min(650, run.grill + (40 + speed) * dt);
+        show();
+      }).addEventListener('pointerup', () => (speed = 0));
+      holdButton(msg('cool'), (dt) => {
+        run.grill = Math.max(70, run.grill - 60 * dt);
+        show();
+      });
+      button(
+        msg('grillReady'),
+        () => {
+          const d = run.grill - 350;
+          say(Math.abs(d) <= 25 ? 'preheatGood' : d > 0 ? 'preheatHot' : 'preheatCold', Math.abs(d) <= 25 ? 'thumb' : 'shrug');
+          (Math.abs(d) <= 25 ? sfx.good : sfx.bad)();
+          setTimeout(showRub, 1200);
+          controls.querySelectorAll('button').forEach((b) => (b.disabled = true));
+        },
+        'rite__btn--main',
+      );
+      show();
+      draw();
+    }
+    function showRub() {
+      phase = 'rub';
+      clear();
+      say(run.path === 'picanha' ? 'saltRubPicanha' : 'saltRub', 'point');
+      canvas.classList.add('is-rubbing');
+      const status = () => {
+        const covered = meatCells.filter((i) => run.cells[i] > 0).length / meatCells.length;
+        readout.textContent = msg('covered', { n: Math.round(covered * 100) });
+        desc.textContent = readout.textContent;
+      };
+      button(msg('sprinkle'), () => {
+        // A pinch on the three least-salted spots (the keyboard's way to salt evenly).
+        for (const i of [...meatCells].sort((a, b) => run.cells[a] - run.cells[b]).slice(0, 3)) {
+          const c = cellCenter(i);
+          for (let k = 0; k < 2; k++) grain(c.x + (Math.random() - 0.5) * 6, c.y + (Math.random() - 0.5) * 5);
+        }
+        status();
+        draw();
+      });
+      button(
+        msg('onGrill'),
+        () => {
+          if (!run.grains.length) return say('needSalt', 'shrug');
+          canvas.classList.remove('is-rubbing');
+          run.sat = (performance.now() - run.lastGrain) / 1000;
+          const total = run.grains.length + run.outside;
+          if (run.outside / total > 0.15) say('wasted', 'shrug');
+          else if (run.sat > 8) say('sat', 'shrug');
+          sfx.flip();
+          setTimeout(run.path === 'picanha' ? showEspeto : showGrill, run.outside / total > 0.15 || run.sat > 8 ? 1500 : 0);
+        },
+        'rite__btn--main',
+      );
+      status();
+      draw();
+    }
+    const grain = (x: number, y: number) => {
+      if (inSteak(x, y)) {
+        run.grains.push({ x, y });
+        const c = cellOf(x, y);
+        if (c >= 0) run.cells[c]++;
+      } else run.outside++;
+      run.lastGrain = performance.now();
+    };
+    // Rubbing salt on with a finger or the mouse.
+    let rubbing = false;
+    let lastXY = { x: -99, y: -99 };
+    const toScene = (e: PointerEvent) => {
+      const b = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - b.left) / b.width) * W, y: ((e.clientY - b.top) / b.height) * H };
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+      if (phase !== 'rub') return;
+      rubbing = true;
+      canvas.setPointerCapture?.(e.pointerId);
+      lastXY = { x: -99, y: -99 };
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!rubbing || phase !== 'rub') return;
+      const p = toScene(e);
+      if (Math.hypot(p.x - lastXY.x, p.y - lastXY.y) < 3) return;
+      lastXY = p;
+      grain(p.x + (Math.random() - 0.5) * 4, p.y + (Math.random() - 0.5) * 4);
+      if (Math.random() < 0.5) grain(p.x + (Math.random() - 0.5) * 6, p.y + (Math.random() - 0.5) * 6);
+      const covered = meatCells.filter((i) => run.cells[i] > 0).length / meatCells.length;
+      readout.textContent = msg('covered', { n: Math.round(covered * 100) });
+      draw();
+    });
+    for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => (rubbing = false));
+
+    // The minute button, with the readout as its description.
+    const minuteButton = (fn: () => void) => {
+      const b = button(msg('minute'), fn, 'rite__btn--main');
+      b.setAttribute('aria-describedby', desc.id);
+      b.dataset.act = 'minute';
+      setTimeout(() => b.focus(), 0);
+      return b;
+    };
+    const pokeButton = () => {
+      const b = button(msg('poke'), () => {
+        pokeAt = performance.now();
+        const f = firm(nowTemp());
+        navigator.vibrate?.(Math.round(20 + f * 90));
+        sfx.poke();
+        bubble.textContent = msg('poke' + Math.min(4, Math.floor(f * 5)));
+        animate(600);
+      });
+      b.dataset.act = 'poke';
+    };
+    const peekButton = () => {
+      button(msg('peek'), () => {
+        const t = nowTemp();
+        if (!run.peeked) {
+          run.peeked = true;
+          say('peeked', 'shrug');
+        }
+        readout.textContent += '\n' + msg('inside', { f: Math.round(t), c: toC(t) });
+      });
+    };
+    // The heat model: the inside moves toward the heat each minute, slower when thicker; the side down sears.
+    const heatTarget = () => 212 + (run.grill - 350) * 0.25;
+    const rate = () => 0.0508 * (1.25 / run.thick) * Math.sqrt(Math.max(0.3, run.grill / 350)) * run.cutK;
+    function showGrill() {
+      phase = 'grill';
+      clear();
+      say('grillIntro', 'point');
+      minuteButton(() => {
+        run.minute++;
+        run.core += rate() * (heatTarget() - run.core);
+        run.sear[run.down] += 0.16 * (run.grill / 350) ** 2;
+        tick();
+        if (run.core >= 155) return toHell('hellWell');
+        if (run.minute > 25) return toHell('hellTime');
+        guide(run.core);
+      });
+      const flip = button(msg('flip'), () => {
+        run.down = run.down ? 0 : 1;
+        run.flips++;
+        squashAt = performance.now();
+        sfx.flip();
+        const s = run.sear[run.down ? 0 : 1];
+        say(s < 0.6 ? 'flipEarly' : s <= 1.5 ? 'flipGood' : 'flipLate', s >= 0.6 && s <= 1.5 ? 'thumb' : 'shrug');
+        describe();
+        animate(320);
+      });
+      flip.dataset.act = 'flip';
+      if (run.path === 'cardinal') {
+        pokeButton();
+        peekButton();
+      }
+      const pull = button(msg('pull'), () => {
+        if (!run.minute) return;
+        if (run.core < 115) return moo(run.core);
+        run.final = run.core;
+        showPulled();
+      });
+      pull.dataset.act = 'pull';
+      describe();
+      draw();
+    }
+    const tick = () => {
+      sfx.sizzle(heat());
+      puffs.push({ x: SX - 20 + Math.random() * 40, y: SY - 20, t0: performance.now() });
+      squashAt = 0;
+      describe();
+      animate(900);
+    };
+    // Pope Deo leans in as it gets close and covers his eyes as it goes too far (a hint on the hard paths too).
+    const guide = (t: number) => {
+      const tgt = 130;
+      if (t >= 140) {
+        if (run.path === 'bishop') sayOnce('tooFar', 'eyes');
+        else pose = 'eyes';
+      } else if (t >= tgt - 12) {
+        if (run.path === 'bishop') sayOnce('close', 'lean');
+        else pose = 'lean';
+      } else pose = 'idle';
+    };
+    function showEspeto() {
+      phase = 'espeto';
+      clear();
+      say('picanhaIntro', 'point');
+      minuteButton(() => {
+        run.minute++;
+        const te = heatTarget();
+        const k = 0.11 * Math.sqrt(Math.max(0.3, run.grill / 350));
+        for (let i = run.exposed; i < 4; i++) run.layers[i] += k * 0.5 ** (i - run.exposed) * (te - run.layers[i]);
+        squashAt = performance.now();
+        tick();
+        if (run.layers[run.exposed] >= 155) return toHell('hellPicanha');
+        if (run.minute > 40) return toHell('hellTime');
+        guide(run.layers[run.exposed]);
+      });
+      const carve = button(msg('carve'), () => {
+        if (!run.minute) return;
+        const t = run.layers[run.exposed];
+        run.slices.push(t);
+        run.exposed++;
+        sfx.chop();
+        say(t < 115 ? 'carveRaw' : t <= 140 ? 'carveGood' : 'carveOver', t >= 120 && t <= 138 ? 'thumb' : 'shrug');
+        if (run.exposed >= 4) {
+          run.final = run.slices.reduce((a, b) => a + b, 0) / 4;
+          return setTimeout(showEat, 900);
+        }
+        describe();
+        draw();
+      });
+      carve.dataset.act = 'carve';
+      pokeButton();
+      peekButton();
+      describe();
+      draw();
+    }
+    function showPulled() {
+      phase = 'pulled';
+      clear();
+      say('pulled', 'point');
+      readout.textContent = '';
+      button(msg('cutNow'), () => {
+        say('cutFresh', 'thumb');
+        sfx.good();
+        showEat();
+      }, 'rite__btn--main');
+      button(msg('rest'), () => {
+        run.rested = true;
+        run.final += 6;
+        sfx.bad();
+        shakeAt = performance.now();
+        animate(300);
+        say('restScold', 'shrug');
+        controls.querySelectorAll('button').forEach((b) => (b.disabled = true));
+        setTimeout(showEat, 2200);
+      }, 'rite__btn--trap');
+      draw();
+    }
+    function showEat() {
+      phase = 'eat';
+      run.eat = 0;
+      clear();
+      if (!run.rested) say('eatIntro', 'point');
+      const steps: [string, () => void][] = [
+        ['eatCut', () => ((chopAt = performance.now()), sfx.chop(), animate(300))],
+        ['dipBlood', () => say(run.rested || run.final > 145 ? 'bloodPoor' : 'bloodGood', 'thumb')],
+        ['eat', () => (sfx.chomp(), say('farinha', 'grin'))],
+        ['eatCut', () => ((chopAt = performance.now()), sfx.chop(), animate(300))],
+        ['dipFarinha', () => say('farinha', 'thumb')],
+        ['eat', () => (sfx.chomp(), say('amem', 'grin'))],
+      ];
+      const b = button(msg(steps[0][0]), () => {
+        steps[run.eat][1]();
+        run.eat++;
+        if (run.eat === 2) desc.textContent = msg('bloodNote');
+        if (run.eat >= steps.length) {
+          b.disabled = true;
+          draw();
+          return setTimeout(showVerdict, 900);
+        }
+        b.textContent = msg(steps[run.eat][0]);
+        draw();
+      }, 'rite__btn--main');
+      setTimeout(() => b.focus(), 0);
+      draw();
+    }
+    function showVerdict() {
+      phase = 'verdict';
+      clear();
+      const { items, total } = scores();
+      const rank = rankOf(total);
+      const p = run.path;
+      const isBest = total > (save.best![p] ?? -1);
+      if (isBest) {
+        save.best![p] = total;
+        save.rank![p] = rank;
+        store();
+      }
+      say(total >= 70 ? 'sweats' : 'sweats', total >= 70 ? 'grin' : 'idle');
+      if (total >= 70) sfx.choir();
+      result.replaceChildren();
+      const h = document.createElement('h4');
+      h.textContent = msg('score', { n: total }) + (isBest ? ` · ${msg('newBest')}` : '');
+      const r = document.createElement('p');
+      r.textContent = msg('rank', { r: msg('rank' + rank) });
+      result.append(h, r);
+      const good = items.filter((i) => i.s >= 70);
+      const bad = items.filter((i) => i.s < 70);
+      const extra = run.rested ? [msg('rRest')] : [];
+      if (run.path !== 'picanha' && !run.rested) good.push({ w: 0, s: 100, good: msg('rFresh') });
+      if (run.peeked) extra.push(msg('rPeek'));
+      for (const [title, list, cls] of [
+        ['helped', good.map((i) => i.good), 'is-good'],
+        ['hurt', [...bad.map((i) => i.good), ...extra], 'is-bad'],
+      ] as [string, string[], string][]) {
+        if (!list.length) continue;
+        const t = document.createElement('p');
+        t.textContent = msg(title);
+        const ul = document.createElement('ul');
+        for (const x of list) {
+          const li = document.createElement('li');
+          li.className = cls;
+          li.textContent = x;
+          ul.append(li);
+        }
+        result.append(t, ul);
+      }
+      result.hidden = false;
+      button(msg('again'), () => {
+        const path = run.path;
+        run = newRun(path);
+        result.hidden = true;
+        showSalt();
+      }, 'rite__btn--main');
+      button(msg('changePath'), showPath);
+      draw();
+    }
+    function toHell(k: string) {
+      phase = 'hell';
+      clear();
+      sfx.hell();
+      say(k, 'shrug');
+      hellBox.hidden = false;
+      button(msg('again'), () => {
+        const path = run.path;
+        run = newRun(path);
+        hellBox.hidden = true;
+        cancelAnimationFrame(hellRaf);
+        showSalt();
+      }, 'rite__btn--main');
+      button(msg('changePath'), () => {
+        hellBox.hidden = true;
+        cancelAnimationFrame(hellRaf);
+        showPath();
+      });
+      hellLoop();
+    }
+    // Vegetation Hell keeps burning while it's on screen and visible (and not at all with reduced motion).
+    let hellRaf = 0;
+    const hellLoop = () => {
+      cancelAnimationFrame(hellRaf);
+      draw();
+      if (phase !== 'hell' || reduced.matches || document.hidden || !root.isConnected) return;
+      hellRaf = requestAnimationFrame(() => setTimeout(hellLoop, 60));
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && phase === 'hell') hellLoop();
+    });
+    function moo(t: number) {
+      phase = 'verdict';
+      clear();
+      say('moo', 'shrug');
+      sfx.bad();
+      result.replaceChildren();
+      const h = document.createElement('h4');
+      h.textContent = msg('moo');
+      const p = document.createElement('p');
+      p.textContent = msg('mooText', { f: Math.round(t) });
+      result.append(h, p);
+      result.hidden = false;
+      run.final = t;
+      button(msg('again'), () => {
+        const path = run.path;
+        run = newRun(path);
+        result.hidden = true;
+        showSalt();
+      }, 'rite__btn--main');
+      button(msg('changePath'), showPath);
+      draw();
+    }
+
+    // Keys while the game has focus.
+    root.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      const act = k === ' ' && !(e.target as HTMLElement).closest('button') ? 'minute' : k === 'f' ? 'flip' : k === 'p' ? 'poke' : k === 'c' ? 'carve' : k === 'enter' && !(e.target as HTMLElement).closest('button') ? 'pull' : '';
+      const b = act && controls.querySelector<HTMLButtonElement>(`[data-act="${act}"]`);
+      if (b && !b.disabled) {
+        e.preventDefault();
+        b.click();
+      }
+    });
+
+    // ---- Sideways only: an upright phone gets Pope Deo asking to turn it.
+    const turn = $('[data-turn]');
+    $('[data-turn-text]').textContent = msg('turn');
+    const tctx = $<HTMLCanvasElement>('[data-turn-pope]').getContext('2d')!;
+    const g = popeGrid('point');
+    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) if (g[y][x]) ((tctx.fillStyle = g[y][x]!), tctx.fillRect(x + 10, y + 8, 1, 1));
+    const checkTurn = () => (turn.hidden = !upright.matches);
+    upright.addEventListener('change', checkTurn);
+    checkTurn();
+
+    showPath();
+  }
+</script>

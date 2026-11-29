@@ -57,6 +57,7 @@ and a project without translations just shows the English.
 | [DinoAmbush.astro](DinoAmbush.astro) | The endless-runner dino, reversed: the dino dodges on its own, you spend mana throwing cactus, birds, rocks and dinos at it. Win or get flipped off. | Gamer tab |
 | [IceFlasher.astro](IceFlasher.astro) | Ice fishing with a working three-colour flasher (based on the Vexilar FL-18): the spinning-LED dial (red, orange, green), working Range, Mode and Gain knobs (press Gain for the 10 IR steps), the motor's whir and ping ticks (Web Audio), and a first-person view of the hole with your rod and a beer on the ice. Scroll or swipe to jig, flick hard when the rod tip flashes (phones buzz), then reel, keeping the Line gauge (SegmentMeter) in the green. | Fishing tab (#310) |
 | [PerfectEgg.astro](PerfectEgg.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | Cook the perfect egg, a tapping mini-game inspired by Rayman Raving Rabbids: pick Sunny side up, Scrambled, Soft-boiled or Omelette and cook it in 4 steps, each one of six tap mechanics (the beat, mash and hold the heat, hold and release, wait for the big sizzle, stop the swing, tap an exact count). Misses fill one Chaos meter for the whole run: full on a heat step means black smoke and a smoke alarm, otherwise a kaboom. A finished egg gets 0 to 3 stars; pixel Deo reacts beside the pan. Saves the best rating per egg in local storage. | Cooking tab (#142) |
+| [ChurrascoRite.astro](ChurrascoRite.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | The Holy Rite, the Church of Churrasco's grilling game (the Paper plane's flow): pick a path (Bishop of the Thermometer, Cardinal of the Touch with no numbers and a Poke that dents and buzzes, or Picanha on the espeto), then the salt, the cut and thickness, preheat to 350°F, rub the salt on by hand, and endure the fire one minute per press: flip, pull (resting is a trap), cut, dip in the blood, eat, dip in the farinha, eat. Well done or 25 minutes ends in Vegetation Hell. Pixel Pope Deo guides the whole game. Sideways only on phones. Saves the best score and rank per path. | Churrasco tab, Playground (#392) |
 | [PhotoShoot.astro](PhotoShoot.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A photo shoot through a camera: chibi pixel Deo holds one of 9 meme poses in front of one of 9 backgrounds. The camera body sets ISO, shutter speed and aperture (an exposure meter; background blur; hand shake), the lens (fisheye to 200mm, aimed with arrows), white balance and a filter. Shots go onto a 24-photo roll: ↓ saves a PNG; sliding the film door latch (a knurled knob, like an old film camera's) all the way downloads them all as a .zip and loads a fresh roll. | Photographer tab (#318) |
 | [SegmentMeter.astro](SegmentMeter.astro) | A column of lit segments like a graphic-equalizer bar: a level lit from the bottom up (fill), or a scale with one lit segment (marker), one colour or one per segment, updated live through `data-value`. Taken from the Multilingual tab's language levels. | Multilingual tab (language levels), ice fishing (the Line gauge, #314) |
 | [PixelPet.astro](PixelPet.astro) | A little virtual pet in an egg-shaped handheld: feed, pet, play and clean up poop. Drawn from shapes on a 32×32 pixel grid; saves in the browser. | Pets tab (Bidu, Fluffy, Peeta) |
@@ -1707,3 +1708,24 @@ import PortalCard from './reusable/PortalCard.astro';
 | `class` | none | Extra class. |
 
 Theming: `--portal-accent`, `--portal-surface`, `--portal-text`, `--portal-on-accent`. No script; no hover lift with reduced motion.
+
+## ChurrascoRite
+
+```astro
+---
+import ChurrascoRite from './reusable/ChurrascoRite.astro';
+---
+<ChurrascoRite saveKey="holy-rite" decreeTitle="A Papal Decree" decree="Hear ye… **well done**…" decreeSignature="His Holiness, Pope Deo" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `saveKey` | `'holy-rite'` | Local storage key for the best score and rank per path and the sound setting. `''` saves nothing. |
+| `decreeTitle` | `'A Papal Decree'` | The heading on the Vegetation Hell screen. |
+| `decree` | a short decree | The decree read out there; `**bold**` and `*italic*` work. |
+| `decreeSignature` | `'His Holiness, Pope Deo'` | Who signed it. |
+| `label` | a short description | What it is, for screen readers. |
+
+The heat model: each minute the inside moves toward `212 + (grill − 350) × 0.25` °F by a rate of `0.0508 × 1.25 / thickness × √(grill/350)` (times 0.97 for ribeye, 1.05 for sirloin), so 7 + 7 minutes at 350°F takes a 1¼-inch steak from 45°F to about 128°F. The side that's down sears by `0.16 × (grill/350)²` a minute (a deep crust is 0.8 to 1.5). The picanha has four layers, the outside one heating at 0.11 a minute and each one deeper at half the rate before it; carving one exposes the next. Scored out of 100: salt 10, cut 10, preheat 10, coverage 10, waste 5, straight onto the fire 5, each side's sear 10 (on the picanha: slices alike 20), doneness 30 (125–135°F is holy), and −15 for resting it. Ranks follow the Holy Order: a Cardinal needs 80 or more without peeking; 95 or more gets His Holiness's nod.
+
+Pope Deo is `pixel-deo/sprite.ts` with `POPE_COLORS` and `{ mitre: true }`; the heathens of Vegetation Hell are drawn in the component. Words the script writes are in a hidden `.rite__strings` block. The styles are global on purpose (every class starts with `rite__`), since the script builds the buttons and the result list.

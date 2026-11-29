@@ -12,6 +12,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the Balls farm (`balls-farm`);
 - the pixel pets (`pixel-pet:<name>`);
 - Cook the perfect egg's best rating per egg and its sound setting (`perfect-egg`);
+- the Holy Rite's best score and rank per path, and its sound setting (`holy-rite`);
 - Whack-a-Miku's best score (`whack-a-miku`);
 - Guess the macros' best round and how many rounds you've played (`macro-guess`);
 - Where in the World Was Deo?'s best score (`where-was-deo`);
