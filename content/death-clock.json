@@ -1,0 +1,627 @@
+{
+ "_about": "Death clock (#374): the Death tab's ▶ Play. Baseline: SSA 2023 period life table (probability of dying within a year, qx, by exact age 0-119). Each answer is a hazard ratio (HR) on those qx from its study; the five lifestyle answers (smoke, drinks, move, body, diet) are scaled together so Li 2018's all-five vs none gap at 50 comes out right ('calibration'). Years given by a study are turned into an HR with the Gompertz slope 'gompertzB' (mortality doubles about every 8 years): HR = exp(-years x b).",
+ "gompertzB": 0.0858,
+ "words": {
+  "intro": "Let's see how long you've got. Answer straight. Lying to a clock only robs you.",
+  "waiting": "Answer every question and your clock starts.",
+  "outlive": "You outlive me by {years}. Don't waste them.",
+  "outlived": "I'm outliving you by {years}. Plenty of time to change that, so start.",
+  "even": "Dead heat. See you on the other side.",
+  "statistic": "This is a statistic, not a sentence. Every answer you change moves it.",
+  "noThieves": "Nothing here is stealing years from you. Keep it that way.",
+  "summary": "Your clock runs out in {n}"
+ },
+ "lifeTable": {
+  "source": "ssa",
+  "year": 2023,
+  "male": [
+   0.006015,
+   0.000479,
+   0.00032,
+   0.000249,
+   0.000194,
+   0.000159,
+   0.000137,
+   0.000125,
+   0.00012,
+   0.00012,
+   0.000125,
+   0.00014,
+   0.000173,
+   0.000233,
+   0.000327,
+   0.000463,
+   0.000634,
+   0.000819,
+   0.000999,
+   0.001138,
+   0.001235,
+   0.001315,
+   0.001378,
+   0.001439,
+   0.001509,
+   0.001595,
+   0.001685,
+   0.001783,
+   0.001876,
+   0.00197,
+   0.002085,
+   0.002202,
+   0.002308,
+   0.002407,
+   0.00249,
+   0.002577,
+   0.002665,
+   0.002764,
+   0.002864,
+   0.002987,
+   0.003115,
+   0.003253,
+   0.003419,
+   0.0036,
+   0.003777,
+   0.003931,
+   0.004073,
+   0.004245,
+   0.004477,
+   0.004795,
+   0.005126,
+   0.005496,
+   0.005917,
+   0.006404,
+   0.006923,
+   0.007491,
+   0.008173,
+   0.008938,
+   0.009714,
+   0.010494,
+   0.011337,
+   0.012232,
+   0.013196,
+   0.014229,
+   0.015316,
+   0.016455,
+   0.017574,
+   0.018735,
+   0.019981,
+   0.021366,
+   0.022903,
+   0.024615,
+   0.026504,
+   0.028648,
+   0.031071,
+   0.033802,
+   0.03701,
+   0.041158,
+   0.045461,
+   0.050346,
+   0.055633,
+   0.061757,
+   0.068358,
+   0.07542,
+   0.083364,
+   0.09268,
+   0.103459,
+   0.115502,
+   0.129018,
+   0.14381,
+   0.159458,
+   0.176551,
+   0.19536,
+   0.216286,
+   0.238799,
+   0.262268,
+   0.286291,
+   0.310944,
+   0.332325,
+   0.349036,
+   0.366568,
+   0.38496,
+   0.404252,
+   0.424488,
+   0.445712,
+   0.467998,
+   0.491398,
+   0.515968,
+   0.541766,
+   0.568854,
+   0.597297,
+   0.627162,
+   0.65852,
+   0.691446,
+   0.726018,
+   0.762319,
+   0.800435,
+   0.840457,
+   0.88248,
+   0.926604
+  ],
+  "female": [
+   0.005125,
+   0.000392,
+   0.000229,
+   0.000188,
+   0.000155,
+   0.000133,
+   0.000115,
+   0.000105,
+   0.0001,
+   9.8e-05,
+   0.000101,
+   0.000111,
+   0.000126,
+   0.000152,
+   0.000188,
+   0.000229,
+   0.000273,
+   0.000323,
+   0.000372,
+   0.00041,
+   0.000441,
+   0.000476,
+   0.000513,
+   0.000546,
+   0.000582,
+   0.000609,
+   0.000641,
+   0.000683,
+   0.00074,
+   0.000808,
+   0.000878,
+   0.000947,
+   0.001018,
+   0.001089,
+   0.001154,
+   0.001209,
+   0.001263,
+   0.001347,
+   0.001438,
+   0.001533,
+   0.001643,
+   0.001742,
+   0.001845,
+   0.001954,
+   0.002075,
+   0.002187,
+   0.002306,
+   0.002438,
+   0.002595,
+   0.002791,
+   0.00303,
+   0.003288,
+   0.003554,
+   0.003847,
+   0.004172,
+   0.004532,
+   0.004923,
+   0.005365,
+   0.005815,
+   0.006333,
+   0.006923,
+   0.007555,
+   0.00822,
+   0.008881,
+   0.009514,
+   0.010188,
+   0.01088,
+   0.011659,
+   0.012543,
+   0.013581,
+   0.014769,
+   0.016153,
+   0.017705,
+   0.019495,
+   0.021533,
+   0.023846,
+   0.026458,
+   0.0297,
+   0.033135,
+   0.036982,
+   0.041183,
+   0.045959,
+   0.051282,
+   0.057262,
+   0.064107,
+   0.071752,
+   0.08049,
+   0.090566,
+   0.102204,
+   0.115178,
+   0.129176,
+   0.144229,
+   0.160353,
+   0.177635,
+   0.196502,
+   0.216846,
+   0.23875,
+   0.261359,
+   0.283899,
+   0.306491,
+   0.32968,
+   0.353333,
+   0.3773,
+   0.401416,
+   0.425501,
+   0.451031,
+   0.478092,
+   0.506778,
+   0.537185,
+   0.568854,
+   0.597297,
+   0.627162,
+   0.65852,
+   0.691446,
+   0.726018,
+   0.762319,
+   0.800435,
+   0.840457,
+   0.88248,
+   0.926604
+  ]
+ },
+ "calibration": {
+  "source": "li2018",
+  "age": 50,
+  "male": {
+   "best": 37.6,
+   "worst": 25.5
+  },
+  "female": {
+   "best": 43.1,
+   "worst": 29.0
+  },
+  "best": {
+   "smoke": "never",
+   "drinks": "0-7",
+   "move": "150-300",
+   "body": "18.5-25",
+   "diet": "real"
+  },
+  "worst": {
+   "smoke": "current",
+   "drinks": "15-25",
+   "move": "none",
+   "body": "30-35",
+   "diet": "typical"
+  }
+ },
+ "questions": [
+  {
+   "id": "born",
+   "kind": "date",
+   "prompt": "When were you born? The clock needs a starting line.",
+   "source": "ssa"
+  },
+  {
+   "id": "sex",
+   "kind": "sex",
+   "prompt": "What sex were you born? Not a culture-war thing: the life tables only come in two flavors. Skip it and I'll average them.",
+   "source": "ssa",
+   "options": [
+    {
+     "id": "male",
+     "label": "Male"
+    },
+    {
+     "id": "female",
+     "label": "Female"
+    },
+    {
+     "id": "skip",
+     "label": "Skip"
+    }
+   ]
+  },
+  {
+   "id": "smoke",
+   "kind": "choice",
+   "lifestyle": true,
+   "source": "jha2013",
+   "name": "Smoking",
+   "prompt": "Cigarettes. Do you smoke? “Only when I drink” counts.",
+   "options": [
+    {
+     "id": "never",
+     "label": "Never have",
+     "hr": 1
+    },
+    {
+     "id": "quit<35",
+     "label": "Quit before 35",
+     "hr": 1.05
+    },
+    {
+     "id": "quit35",
+     "label": "Quit at 35–44",
+     "hr": 1.15
+    },
+    {
+     "id": "quit45",
+     "label": "Quit at 45–54",
+     "hr": 1.4
+    },
+    {
+     "id": "quit55",
+     "label": "Quit at 55 or later",
+     "hr": 1.8
+    },
+    {
+     "id": "current",
+     "label": "Still smoking",
+     "hr": 2.8
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "kind": "choice",
+   "lifestyle": true,
+   "source": "wood2018",
+   "name": "Drinking",
+   "prompt": "How many drinks in a normal week? One beer, one glass of wine or one shot is one drink. Count them, don't round down.",
+   "options": [
+    {
+     "id": "0-7",
+     "label": "0 to 7",
+     "hr": 1
+    },
+    {
+     "id": "8-14",
+     "label": "8 to 14",
+     "hr": 1.04
+    },
+    {
+     "id": "15-25",
+     "label": "15 to 25",
+     "hr": 1.14
+    },
+    {
+     "id": "26+",
+     "label": "26 or more",
+     "hr": 1.45
+    }
+   ]
+  },
+  {
+   "id": "move",
+   "kind": "choice",
+   "lifestyle": true,
+   "source": "moore2012",
+   "name": "Moving",
+   "prompt": "How much do you move on purpose each week? Brisk walk or harder. Walking to the fridge doesn't count.",
+   "options": [
+    {
+     "id": "none",
+     "label": "Basically nothing",
+     "hr": 1.167
+    },
+    {
+     "id": "<75",
+     "label": "Under 75 minutes",
+     "hr": 1
+    },
+    {
+     "id": "75-150",
+     "label": "75 to 150 minutes",
+     "hr": 0.942
+    },
+    {
+     "id": "150-300",
+     "label": "150 to 300 minutes",
+     "hr": 0.872
+    },
+    {
+     "id": "300-450",
+     "label": "300 to 450 minutes",
+     "hr": 0.814
+    },
+    {
+     "id": "450+",
+     "label": "450 minutes or more",
+     "hr": 0.793
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "kind": "body",
+   "lifestyle": true,
+   "source": "psc2009",
+   "name": "Weight",
+   "prompt": "Height and weight. Yes, BMI is a blunt tool: if you lift and you're built like a fridge, it'll overcharge you. It's still the best big data we've got.",
+   "options": [
+    {
+     "id": "<18.5",
+     "label": "BMI under 18.5",
+     "max": 18.5,
+     "hr": 1.3
+    },
+    {
+     "id": "18.5-25",
+     "label": "BMI 18.5 to 25",
+     "max": 25,
+     "hr": 1
+    },
+    {
+     "id": "25-30",
+     "label": "BMI 25 to 30",
+     "max": 30,
+     "hr": 1.1
+    },
+    {
+     "id": "30-35",
+     "label": "BMI 30 to 35",
+     "max": 35,
+     "hr": 1.35
+    },
+    {
+     "id": "35-40",
+     "label": "BMI 35 to 40",
+     "max": 40,
+     "hr": 1.7
+    },
+    {
+     "id": "40+",
+     "label": "BMI 40 or more",
+     "max": 999,
+     "hr": 2.2
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "kind": "choice",
+   "lifestyle": true,
+   "source": "fadnes2022",
+   "name": "Your plate",
+   "prompt": "What's on your plate most days?",
+   "options": [
+    {
+     "id": "typical",
+     "label": "Fast food, processed meat, soda. The American special.",
+     "hr": 1
+    },
+    {
+     "id": "mix",
+     "label": "A mix. Some greens, some garbage.",
+     "hr": 0.56
+    },
+    {
+     "id": "real",
+     "label": "Mostly real food: veggies, fruit, beans, whole grains, nuts, fish. Soda and processed meat are rare.",
+     "hr": 0.362
+    }
+   ]
+  },
+  {
+   "id": "sleep",
+   "kind": "choice",
+   "source": "cappuccio2010",
+   "name": "Sleep",
+   "prompt": "How many hours do you actually sleep on a normal night? Not what you wish.",
+   "options": [
+    {
+     "id": "<6",
+     "label": "Under 6",
+     "hr": 1.12
+    },
+    {
+     "id": "6-8",
+     "label": "6 to 8",
+     "hr": 1
+    },
+    {
+     "id": "9+",
+     "label": "9 or more",
+     "hr": 1.3
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "kind": "choice",
+   "source": "holtlunstad2010",
+   "name": "Your people",
+   "prompt": "It's 3 AM and your life just went to shit. How many people would actually pick up?",
+   "options": [
+    {
+     "id": "nobody",
+     "label": "Nobody, honestly.",
+     "hr": 1.45
+    },
+    {
+     "id": "few",
+     "label": "One or two.",
+     "hr": 1.15
+    },
+    {
+     "id": "crew",
+     "label": "A whole crew.",
+     "hr": 1
+    }
+   ]
+  },
+  {
+   "id": "conditions",
+   "kind": "choice",
+   "source": "erfc2015",
+   "name": "Diabetes, heart attack, stroke",
+   "noGift": true,
+   "prompt": "Has a doctor ever told you that you have diabetes, or have you had a heart attack or a stroke? Count them.",
+   "options": [
+    {
+     "id": "0",
+     "label": "None",
+     "hr": 1
+    },
+    {
+     "id": "1",
+     "label": "One of them",
+     "hr": 2.0
+    },
+    {
+     "id": "2",
+     "label": "Two",
+     "hr": 3.7
+    },
+    {
+     "id": "3",
+     "label": "All three",
+     "hr": 6.9
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ssa",
+   "label": "SSA Actuarial Life Table (2023)",
+   "href": "https://www.ssa.gov/oact/STATS/table4c6.html"
+  },
+  {
+   "id": "jha2013",
+   "label": "Jha et al. 2013, NEJM: smoking and quitting",
+   "href": "https://doi.org/10.1056/NEJMsa1211128"
+  },
+  {
+   "id": "wood2018",
+   "label": "Wood et al. 2018, Lancet: alcohol thresholds",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5899998/"
+  },
+  {
+   "id": "moore2012",
+   "label": "Moore et al. 2012, PLOS Medicine: physical activity",
+   "href": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1001335"
+  },
+  {
+   "id": "psc2009",
+   "label": "Prospective Studies Collaboration 2009, Lancet: BMI",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2662372/"
+  },
+  {
+   "id": "fadnes2022",
+   "label": "Fadnes et al. 2022, PLOS Medicine: food choices",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824353/"
+  },
+  {
+   "id": "cappuccio2010",
+   "label": "Cappuccio et al. 2010, Sleep: sleep duration",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2864873/"
+  },
+  {
+   "id": "holtlunstad2010",
+   "label": "Holt-Lunstad et al. 2010, PLOS Medicine: social ties",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910600/"
+  },
+  {
+   "id": "erfc2015",
+   "label": "ERFC 2015, JAMA: diabetes, heart attack, stroke",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4664176/"
+  },
+  {
+   "id": "li2018",
+   "label": "Li et al. 2018, Circulation: five habits (calibration)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6207481/"
+  }
+ ]
+}
