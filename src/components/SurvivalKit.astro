@@ -1,7 +1,8 @@
 ---
 // The Camping/Hiking tab's ▶ Play (#344, gimmick "field-kit"): Deo's one-line warning, the Field kit, then the survival
 // guide's banner (#360; the PillSwitch with a mini guide is gone, the banner opens the real one). On /survival/ itself it
-// renders inside the guide's own "Field kit" FastTab, so the banner (a link to the page you're on) is left out there.
+// renders inside the guide's own "Field kit" FastTab, so the banner (a link to the page you're on) is left out there,
+// and so is the warning strip: the guide already shows it under its title (#369).
 // One copy: Gimmick.astro renders this for the tab, the Playground and the survival guide alike; the marks and a running
 // timer are saved under `field-kit` (src/lib/saves.ts), so they're the same wherever the kit is opened.
 import FieldKit from './reusable/FieldKit.astro';
@@ -14,7 +15,7 @@ const onGuide = /\/survival\/?$/.test(Astro.url.pathname);
 ---
 
 <div class="survival-kit">
-  <p class="survival-kit__warn" role="note">{disclaimer}</p>
+  {!onGuide && <p class="survival-kit__warn" role="note">{disclaimer}</p>}
   <FieldKit saveKey="field-kit" guideUrl={guide} />
   {!onGuide && <SurvivalBanner href={guide} {...banner} />}
 </div>

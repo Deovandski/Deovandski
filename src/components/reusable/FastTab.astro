@@ -90,8 +90,11 @@ const { title, summary = '', open = false, id, keepSummary = false, class: class
   .fasttab__title :global(a) {
     color: var(--fasttab-accent, #39c5bb);
   }
+  /* The summary only gets the room the title leaves (a zero basis), so a short title like "🧰 Field kit" never
+     wraps on a phone just to make space for a long summary (#369). */
   .fasttab__summary {
-    margin-left: auto;
+    flex: 1 1 0;
+    text-align: end;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
