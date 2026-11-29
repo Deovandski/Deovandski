@@ -130,7 +130,10 @@ const titleId = `egg-${name}-title`;
 <script>
   // Every banner: download its picture the first time it's shown, and hide it on Close.
   // Floating ones also take keyboard focus when shown and close with Escape.
+  // Safe to run again (a page that adds banners later runs it again): a banner already set up is skipped.
   document.querySelectorAll<HTMLElement>('[data-egg]').forEach((egg) => {
+    if (egg.dataset.eggReady) return;
+    egg.dataset.eggReady = '1';
     const img = egg.querySelector<HTMLImageElement>('.egg__img');
     const close = egg.querySelector<HTMLButtonElement>('.egg__close')!;
     const floating = egg.classList.contains('egg--floating');

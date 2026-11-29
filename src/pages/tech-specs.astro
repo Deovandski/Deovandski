@@ -22,6 +22,7 @@ const file = (p: string) => `${REPO}/blob/main/${p}`;
 const pageName: Record<string, string> = { 'index.html': 'Home', 'playground/index.html': 'Playground' };
 const budgetRows = [
   { page: 'Every other page', ...perfBudget.default },
+  { page: "Each tab's own page", ...perfBudget.default, ...perfBudget.tab },
   ...Object.entries(perfBudget.pages).map(([page, b]) => ({ page: pageName[page] ?? `/${page.replace(/index\.html$/, '')}`, ...perfBudget.default, ...b })),
 ];
 
@@ -407,7 +408,8 @@ const stats = [
       />
       <p>
         Install the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the
-        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. The worker waits until the page you
+        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens
+        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you
         came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.
       </p>
       <p>
@@ -555,16 +557,18 @@ const stats = [
             title: 'Then what?',
             branches: [
               { label: 'Nothing', steps: [{ kind: 'end', icon: '😴', title: 'Nothing else loads', text: 'the stars twinkle, everything else waits' }] },
-              { label: 'Open a tab', steps: [{ kind: 'end', icon: '🖼️', title: 'Its photos load', text: 'the map library too, on Traveler' }] },
+              { label: 'Open a tab', steps: [{ kind: 'end', icon: '🖼️', title: 'That tab loads', text: 'its words, then its photos; the map library too, on Traveler' }] },
               { label: 'Press ▶ Play', steps: [{ kind: 'end', icon: '🎮', title: 'The game starts', text: 'its first round and photos load now' }] },
             ],
           },
         ]}
       />
       <p>
-        The home page holds every facet of my life, so it's a big page, and anything one tab does when the page opens, every visitor pays for, in all
-        {languages} languages. The rule: nothing heavy happens until you ask for it. Photos wait until their tab opens, games wait until you press
-        ▶ Play, libraries like the map wait for the tab that needs them, and a game you closed stops redrawing itself.
+        The home page used to carry every facet of my life up front: every tab's words, pictures list and games, about 425 KB before you touched
+        anything, in all {languages} languages. Now every tab is its own page (<a href={url('/gamer/')}>/gamer/</a>, for one), and the home page
+        fetches a tab only when you open it, so it opens with about 30 KB. Same rule everywhere: nothing heavy happens until you ask for it. Photos
+        wait until their tab opens, games wait until you press ▶ Play, libraries like the map wait for the tab that needs them, and a game you closed
+        stops redrawing itself.
       </p>
       <p>
         The starfield behind every page is the one thing that always runs, so it got the most care: the still stars are painted once, and only the
@@ -613,8 +617,8 @@ const stats = [
         </table>
       </div>
       <p>
-        Sizes are what actually travels over the wire, compressed. The biggest job left: today the home page carries every tab's words and pictures
-        list up front. Loading each tab only when you open it is the next big job.
+        Sizes are what actually travels over the wire, compressed. Next on the list: the styles. Every tab still shares one stylesheet, so the home
+        page downloads every tab's look up front, even though their words now wait.
       </p>
     </section>
 

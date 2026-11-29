@@ -1,16 +1,22 @@
 {
- "_about": "What each built page may cost a visitor before they touch anything, in KB gzipped (eager = <img> without loading=\"lazy\"). Checked by scripts/perf-budget.mjs (npm run perf, and every deploy). Raise a number only on purpose, in the PR that needs it, saying why (CLAUDE.md › Performance).",
+ "_about": "What each built page may cost a visitor before they touch anything, in KB gzipped (eager = <img> without loading=\"lazy\"). Checked by scripts/perf-budget.mjs (npm run perf, and every deploy). Raise a number only on purpose, in the PR that needs it, saying why (CLAUDE.md › Performance). \"tab\" is the budget of every home page tab's own page (/gamer/), which the home page fetches its tabs from (#406).",
  "default": {
   "html": 60,
   "css": 40,
   "js": 40,
   "eager": 3
  },
+ "tab": {
+  "html": 60,
+  "css": 75,
+  "js": 45,
+  "eager": 3
+ },
  "pages": {
   "index.html": {
-   "html": 320,
+   "html": 30,
    "css": 75,
-   "js": 165,
+   "js": 30,
    "eager": 3
   },
   "playground/index.html": {

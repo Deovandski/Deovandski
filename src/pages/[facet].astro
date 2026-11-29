@@ -1,0 +1,21 @@
+---
+// Each home page tab on its own page (#406): /gamer/, /cooking/… It's the home page's facet tree with this one tab
+// open and its panel built in, so it works without JavaScript, can be shared and is indexed by search engines. The
+// home page fetches its panel from here when a visitor opens the tab, instead of carrying every tab up front.
+import Base from '../layouts/Base.astro';
+import HomeFacets from '../components/HomeFacets.astro';
+import { facets, branchOf } from '../lib/facets';
+
+export function getStaticPaths() {
+  return facets.map((f) => ({ params: { facet: f.id } }));
+}
+
+const { facet } = Astro.params;
+const f = facets.find((x) => x.id === facet)!;
+const branch = branchOf(f.id);
+---
+
+<Base title={f.label} description={`${f.label}, one of Deo's facets (${branch.label}): ${branch.blurb}`}>
+  <h1 class="sr-only">{f.label}</h1>
+  <HomeFacets only={f.id} />
+</Base>

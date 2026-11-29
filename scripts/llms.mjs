@@ -2,8 +2,7 @@
 // Same idea as the #HusbandOutWorld site's llms.txt.
 //   dist/llms.txt         an index of the home tabs, per https://llmstxt.org/
 //   dist/llms-full.txt    the text of every home tab, as visitors see it
-//   dist/facets/<id>.md   one tab per file, so each tab has its own URL. Links like /#death all
-//                         fetch the same home page, and readers drop its hidden panels.
+//   dist/facets/<id>.md   one tab per file, as plain text (each tab's page, /death/, is the same tab as HTML, #406)
 //   dist/sitemap.xml      every page and every file above, for search engines
 //   dist/robots.txt       points search engines to the sitemap (only when the site is at a domain root)
 // Anything in the page marked data-llms-skip (like the LED clock's digits) is left out of the text.
@@ -104,12 +103,22 @@ const tabs = [...html.matchAll(/<button[^>]*data-tab="([^"]+)"[^>]*>([\s\S]*?)<\
   label: decode(m[2].replace(/<span class="tree__disc"[\s\S]*?<\/span>/, '').replace(/<[^>]+>/g, '')).trim(),
 }));
 
-// Panel bodies: from each panel's opening tag to the next panel (or the end of the tab container).
-const starts = [...html.matchAll(/<section[^>]*id="panel-([^"]+)"[^>]*>/g)].map((m) => ({ id: m[1], at: m.index + m[0].length }));
-const end = html.indexOf('<dialog');
-const panels = new Map(
-  starts.map((s, i) => [s.id, html.slice(s.at, i + 1 < starts.length ? starts[i + 1].at : end > 0 ? end : html.length)]),
-);
+// Panel bodies: the home page's panels are empty until a tab opens (#406), so each tab's text comes from its own page
+// (dist/<id>/index.html): from its panel's opening tag to the next panel (or the end of the tab container).
+const panelOf = (id) => {
+  let page;
+  try {
+    page = readFileSync(`dist/${id}/index.html`, 'utf8');
+  } catch {
+    return null;
+  }
+  const open = new RegExp(`<section[^>]*id="panel-${id}"[^>]*>`).exec(page);
+  if (!open) return null;
+  const at = open.index + open[0].length;
+  const ends = [page.indexOf('<section class="panel"', at), page.indexOf('<dialog', at)].filter((i) => i > 0);
+  return page.slice(at, ends.length ? Math.min(...ends) : page.length);
+};
+const panels = new Map(tabs.map((t) => [t.id, panelOf(t.id)]).filter(([, p]) => p));
 
 const kept = tabs.filter((t) => !SKIP.has(t.id) && panels.has(t.id));
 // Index blurb: the tab's first sentence-like line; tabs without one list their section headings.
@@ -142,7 +151,7 @@ const index = [
   '',
   '## Facets (home page tabs)',
   '',
-  'Each link is that tab as its own Markdown file. On the site, the same tab opens at /#<id>.',
+  'Each link is that tab as its own Markdown file. On the site, the same tab is its own page, /<id>/ (or /#<id> on the home page).',
   '',
   ...kept.map((t) => `- [${t.label}](${root}/facets/${t.id}.md): ${short(firstLine(t))}`),
   '',
@@ -162,7 +171,7 @@ writeFileSync('dist/llms.txt', index.join('\n'));
 
 const texts = new Map(kept.map((t) => [t.id, toText(panels.get(t.id))]));
 
-const full = [...intro, ...kept.flatMap((t) => [`## ${t.label}`, '', `URL: ${root}/#${t.id}`, '', texts.get(t.id), ''])];
+const full = [...intro, ...kept.flatMap((t) => [`## ${t.label}`, '', `URL: ${root}/${t.id}/`, '', texts.get(t.id), ''])];
 writeFileSync('dist/llms-full.txt', full.join('\n'));
 
 // One Markdown file per tab.
@@ -171,7 +180,7 @@ for (const t of kept) {
   const md = [
     `# ${t.label}: Deovandski's Blog`,
     '',
-    `> One facet (home page tab) of Deovandski's personal hub. On the site: ${root}/#${t.id}`,
+    `> One facet (home page tab) of Deovandski's personal hub. On the site: ${root}/${t.id}/`,
     `> Every facet: ${root}/llms.txt`,
     '',
     texts.get(t.id),

@@ -36,10 +36,12 @@ import EasterEggBanner from './reusable/EasterEggBanner.astro';
   };
   let firstFacet: string | null = null;
   let shown = false;
+  // The home page loads this tab only when it opens (#406), after the visitor's first pick: the tree says which facet
+  // that was (`first`).
   document.addEventListener('facetopen', (e) => {
-    const { id, source } = (e as CustomEvent<{ id: string; source: 'user' | 'hash' }>).detail;
+    const { id, source, first } = (e as CustomEvent<{ id: string; source: 'user' | 'hash'; first?: string }>).detail;
     if (source !== 'user') return;
-    firstFacet ??= id;
+    firstFacet ??= first ?? id;
     if (id !== 'lust' || shown) return;
     const banner = firstFacet === 'lust' ? banners.first : banners.later;
     if (banner) banner.hidden = false; // EasterEggBanner loads the picture and handles Close

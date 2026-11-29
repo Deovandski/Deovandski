@@ -61,7 +61,9 @@ function measure(page) {
 const rows = [];
 let over = 0;
 for (const page of pages.sort()) {
-  const limit = { ...budget.default, ...(budget.pages[page] ?? {}) };
+  // Each home page tab's own page (/gamer/, #406) shares one budget, "tab", unless it has its own line in "pages".
+  const isTab = /\bdata-facet-page="/.test(fs.readFileSync(path.join(DIST, page), 'utf8'));
+  const limit = { ...budget.default, ...(isTab ? budget.tab : {}), ...(budget.pages[page] ?? {}) };
   const got = measure(page);
   const bad = Object.keys(got).filter((k) => limit[k] != null && got[k] > (k === 'eager' ? limit[k] : limit[k] * 1024));
   if (bad.length) over++;

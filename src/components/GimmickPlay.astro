@@ -1,5 +1,5 @@
 ---
-// A tab's gimmick behind the ▶ Play button in the tab's title (index.astro's facet head). It sits at the top
+// A tab's gimmick behind the ▶ Play button in the tab's title (HomeFacets.astro's facet head). It sits at the top
 // of the tab's panel, hidden; Play shows it as an open FastTab right under the title. Closing it (Hide, the
 // FastTab's chevron, Esc) hides it again, which pauses the game. It starts closed on every visit, and
 // #<tab>-play opens the tab with it open.
@@ -207,7 +207,9 @@ if (!g) throw new Error(`GimmickPlay: no gimmick for the "${tab}" tab in src/lib
   // A touch phone held upright: Play turns the game sideways there.
   const phonePortrait = window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 600px)');
   const landscape = window.matchMedia('(orientation: landscape)');
-  const wrappers = Array.from(document.querySelectorAll<HTMLElement>('.gimmick-play'));
+  // Every Play box on the page. The home page loads its tabs when they open (#406), so boxes that arrive later join
+  // on `panel:loaded` (this script runs once per page, however many tabs bring it).
+  const wrappers: HTMLElement[] = [];
   const byTab = (tab: string) => wrappers.find((w) => w.dataset.gimmickTab === tab);
   const parts = (w: HTMLElement) => ({
     details: w.querySelector<HTMLDetailsElement>('details.fasttab')!,
@@ -320,7 +322,9 @@ if (!g) throw new Error(`GimmickPlay: no gimmick for the "${tab}" tab in src/lib
     emit(w.dataset.gimmickTab!, false, returnFocus);
   }
 
-  for (const w of wrappers) {
+  function setUp(w: HTMLElement) {
+    if (wrappers.includes(w)) return;
+    wrappers.push(w);
     const { details, exit, turn } = parts(w);
     // The FastTab's own header closes the whole thing (it reopens, hidden, for next time).
     details.addEventListener('toggle', () => {
@@ -342,6 +346,9 @@ if (!g) throw new Error(`GimmickPlay: no gimmick for the "${tab}" tab in src/lib
       }
     });
   }
+  const scan = (root: ParentNode) => root.querySelectorAll<HTMLElement>('.gimmick-play').forEach(setUp);
+  scan(document);
+  document.addEventListener('panel:loaded', (e) => scan(e.target as HTMLElement));
 
   // The phone was turned: start the waiting game, or ask again if it's turned back upright.
   landscape.addEventListener('change', () => {

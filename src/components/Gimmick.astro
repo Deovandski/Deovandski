@@ -218,9 +218,11 @@ const macroFoods =
 <script>
   // Ursu Sintasus: pressing the creature that runs after the bike opens its popup. The popup moves to <body> first,
   // because the FastTab panels use transforms, which would trap a fixed layer inside them.
+  // Runs again for each tab the home page loads (#406): a wrap already set up is skipped.
   document.querySelectorAll<HTMLElement>('[data-ursu]').forEach((wrap) => {
     const egg = wrap.querySelector<HTMLElement>('[data-egg]');
-    if (!egg) return;
+    if (!egg || wrap.dataset.ursuReady) return;
+    wrap.dataset.ursuReady = '1';
     wrap.addEventListener('planet:chaser', () => {
       if (egg.parentElement !== document.body) document.body.append(egg);
       egg.hidden = false;
