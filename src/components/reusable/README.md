@@ -944,7 +944,7 @@ import PhotoShoot from './reusable/PhotoShoot.astro';
 A photo shoot seen through a camera. The viewfinder (left, or on top when narrow) shows chibi pixel Deo standing still
 in the pose you pick: Dab, T-pose, Roll Safe, Shrug, Gigachad, Success Kid, Distracted Boyfriend, Hide the Pain Harold or
 Jojo pose. The backgrounds: Studio, Beach, Neon city, Concert fog (the crowd in front), Snowy woods, Chicago lakefront,
-FITM 2025 stage, Hue throne room (from the King of Hues photo) and The squad (the same hall, five friends in blue áo dài
+FITM 2025 stage, Hue throne room (from the King of Hues photo) and The squad (the same hall, six friends in blue áo dài
 and feathered hats behind him). Over the frame: a rule-of-thirds grid, focus brackets, the settings, shots left, the pose
 and an exposure meter (−2 to +2, red when far off).
 

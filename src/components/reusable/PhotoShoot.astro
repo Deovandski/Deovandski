@@ -986,7 +986,7 @@ const strings: Record<string, string> = {
     },
     // Hue throne room: the palace hall from the King of Hues photo on the Traveler tab.
     { back: throneRoom },
-    // The squad: the same hall, with five friends in blue áo dài behind Deo.
+    // The squad: the same hall, with six friends in blue áo dài behind Deo.
     { back: throneRoom, squad: true },
   ];
   function throneRoom(g: CanvasRenderingContext2D) {
@@ -1012,7 +1012,7 @@ const strings: Record<string, string> = {
     for (let x = 0; x < WW; x += 30) box(g, x, 200, 1, WH - 200, '#a72b25');
   }
 
-  // ---- Five friends in the blue áo dài, white trousers and feathered hats from the King of Hues photo. ----
+  // ---- Six friends in the blue áo dài, white trousers and feathered hats from the King of Hues photo. ----
   const LW = 40;
   const LH = 62;
   function renderFriend(skin: string): (string | null)[][] {
@@ -1243,7 +1243,7 @@ const strings: Record<string, string> = {
     let backCache = { key: '', back: canvas(WW, WH), mid: canvas(WW, WH), front: canvas(WW, WH) };
     const world = canvas(WW, WH);
     const wg = ctx2d(world);
-    const friends = ['#6b4226', '#4a2c1b', '#8a5a3b', '#3a2416', '#7a4a2e'].map(renderFriend);
+    const friends = ['#f2cfb3', '#4a2c1b', '#b5794d', '#3a2416', '#e9bf9b', '#9a6440'].map(renderFriend);
     function layers() {
       const r = Math.max(0, [3, 3, 2, 1, 1, 0, 0, 0][st.aperture]);
       const key = `${st.scene}:${r}`;
@@ -1257,8 +1257,8 @@ const strings: Record<string, string> = {
       const mid = canvas(WW, WH);
       if (sc.squad) {
         const mg = ctx2d(mid);
-        // Four in a row behind Deo; the fifth stands on the throne's step right behind him, her face just over his crown.
-        [-132, -72, 72, 132, 0].forEach((dx, i) => paint(mg, friends[i], WW / 2 + dx - LW, FEET - 10 - LH * 2 + (i === 4 ? -22 : 0), 2));
+        // Four in a row behind Deo; the last two stand on the throne's step right behind him, one on each side of his crown.
+        [-140, -84, 84, 140, -30, 30].forEach((dx, i) => paint(mg, friends[i], WW / 2 + dx - LW, FEET - 10 - LH * 2 + (i >= 4 ? -22 : 0), 2));
         blur(mid, Math.max(0, r - 1));
       }
       const front = canvas(WW, WH);
