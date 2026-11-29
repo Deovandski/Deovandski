@@ -447,12 +447,13 @@ const painting = (
     }),
   )
 ).sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.file.localeCompare(b.file, undefined, { numeric: true }));
-// Camping/Hiking (#360): three small galleries, one per part of the story (content/camping/<part>/). Photos named
+// Camping/Hiking (#360): four small galleries, one per part of the story (content/camping/<part>/). Photos named
 // YYYY-MM-DD-HHMMSS-Caption.jpg (or YYYY-Caption.jpg for "Circa YYYY"), local time, EXIF stripped.
 const campDated = (dir: string, alt: string) =>
   loadGallery(dir, alt).photos.map((p) => ({ ...p, date: /^\d{4}-\d{2}-\d{2}/.test(p.file) ? p.file.slice(0, 10) : null }));
 const campAmazon = campDated('content/camping/amazon', 'In the Amazon');
 const campGeol = campDated('content/camping/geol-107', 'GEOL 107 field trip');
+const campItasca = campDated('content/camping/itasca', 'Camping at Itasca State Park');
 const campFinland = campDated('content/camping/finland', 'Camping in Finland, Minnesota');
 const dnd = loadSections('content/dnd.md', 'content/dnd');
 // Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
@@ -1006,12 +1007,17 @@ const nf = new Intl.NumberFormat('en-US');
       <div class="story">
         <p>
           Perhaps that's in the 2010s I only went camping twice, and one of those times it was because I had to as part of GEOL 107
-          class, and another was because a friend I had insisted I went on to a state or national park that I can't even seem to find
-          pictures of. All I remember is that we just walked into a wooded area, and then lit up an entire log on fire and just stayed
-          the night...
+          class
         </p>
       </div>
       <PhotoGrid photos={campGeol} name="camping-geol-107" caption="date" class="camp-gallery" />
+      <div class="story">
+        <p>
+          and another was Itasca State Park in 2017. All I remember is that we just walked into a wooded area, and then lit up an entire
+          log on fire, ate stuff, and just stayed the night...
+        </p>
+      </div>
+      <PhotoGrid photos={campItasca} name="camping-itasca" caption="date" class="camp-gallery" />
       <div class="story">
         <p>
           It was remarkably fun that I didn't camp again for nearly 10 years! 2025 is when I broke the seal on both camping again, and

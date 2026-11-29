@@ -4,6 +4,7 @@ Camping/Hiking (#360). The tab's story is in `src/pages/index.astro` (`panel-cam
 
 - `amazon/`: working with Deo's dad in the Amazon and chaperoning author Jim Woodman (PhotoGrid, date captions)
 - `geol-107/`: the GEOL 107 class camping trip, Sept 2014 (PhotoGrid, date captions)
+- `itasca/`: Itasca State Park, April 2017, the burning log (PhotoGrid, date captions)
 - `finland/`: Finland, Minnesota, Aug 30 – Sept 1, 2025 (DayGallery, a banner per day)
 
 Name pictures `YYYY-MM-DD-HHMMSS-<What's-in-it>.jpg` (local time taken), or `YYYY-<What's-in-it>.jpg` for a "Circa YYYY"
