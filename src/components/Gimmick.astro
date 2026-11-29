@@ -16,6 +16,10 @@ import KitKot from './reusable/KitKot.astro';
 import LedMatrix from './reusable/LedMatrix.astro';
 import PaperPlane from './reusable/PaperPlane.astro';
 import PortalCard from './reusable/PortalCard.astro';
+import MacroGuess from './reusable/MacroGuess.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import macroData from '../../content/gym/macros.json';
 import PerfectEgg from './reusable/PerfectEgg.astro';
 import PlanetLap from './reusable/PlanetLap.astro';
 import PhotoQuiz from './reusable/PhotoQuiz.astro';
@@ -48,6 +52,18 @@ const { id } = Astro.props;
 const pixelPets = PETS.filter((p) => PIXEL_PETS[p.id]);
 const hours = Math.round(botwStats.hours).toLocaleString('en-US');
 const trip = id === 'where-was-deo' ? await travelQuiz() : null;
+// Guess the macros (#379): the foods from content/gym/macros.json, each with its picture content/gym/macros/<id>.png.
+const macroPics = import.meta.glob<ImageMetadata>('/content/gym/macros/*.png', { eager: true, import: 'default' });
+const macroFoods =
+  id === 'macro-guess'
+    ? await Promise.all(
+        macroData.foods.map(async (f) => {
+          const pic = macroPics[`/content/gym/macros/${f.id}.png`];
+          if (!pic) throw new Error(`content/gym/macros/${f.id}.png is missing (Guess the macros).`);
+          return { ...f, img: (await getImage({ src: pic, width: 256, format: 'webp' })).src };
+        }),
+      )
+    : [];
 ---
 
 {
@@ -101,6 +117,7 @@ const trip = id === 'where-was-deo' ? await travelQuiz() : null;
 {id === 'led-painting' && <LedMatrix label="LED matrix to paint on. Click or drag to light LEDs; arrow keys and Space work too." />}
 {id === 'paper-plane' && <PaperPlane />}
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
+{id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
 {
   id === 'hoow-playground' && (
     <PortalCard
