@@ -72,7 +72,8 @@ import { loadGamer, viewCategories } from '../lib/gamerCategories';
 import { loadBotw } from '../lib/botw';
 import botwStats from '../../content/botw-stats.json';
 import FacetMilestoneEggs from '../components/FacetMilestoneEggs.astro';
-import SurvivalScene from '../components/reusable/SurvivalScene.astro';
+import SurvivalBanner from '../components/reusable/SurvivalBanner.astro';
+import { banner as survivalBanner } from '../lib/survival';
 import { url } from '../lib/url';
 
 type LinkItem = { href: string; label: string };
@@ -219,6 +220,13 @@ const lustLinks: LinkItem[] = [
 ];
 
 // Links that used to sit in a tab's text (#328): the text keeps the words, the Links box keeps the link.
+// Camping/Hiking (#360): the people and places named in its story.
+const campingLinks: LinkItem[] = [
+  { href: 'https://www.goodreads.com/author/show/1320762.Jim_Woodman', label: 'Jim Woodman on Goodreads' },
+  { href: 'https://en.wikipedia.org/wiki/Itasca_State_Park', label: 'Itasca State Park' },
+  { href: 'https://en.wikipedia.org/wiki/Finland_State_Forest', label: 'Finland State Forest' },
+  { href: 'https://en.wikipedia.org/wiki/Boundary_Waters', label: 'Boundary Waters' },
+];
 const cookingLinks: LinkItem[] = [{ href: 'https://www.youtube.com/@calebhammer', label: 'Caleb Hammer on YouTube' }];
 const cookingResearch: LinkItem[] = [
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7543022/', label: 'ADHD and loose, unstructured creativity' },
@@ -314,7 +322,7 @@ const facets: { id: string; icon: string; label: string; sortAs?: string; subs?:
     { id: 'cards', icon: '🃏', label: 'Card Games', hash: '#mtg' },
   ] },
   { id: 'botw', icon: '📼', label: 'BOTW' },
-  { id: 'camping', icon: '⛺', label: 'Camping' },
+  { id: 'camping', icon: '⛺', label: 'Camping/Hiking' },
   { id: 'churrasco', icon: '🥩', label: 'Churrasco' },
   { id: 'concert', icon: '🤘', label: 'Concert', subs: [
     { id: 'seen', icon: '🤘', label: 'Seen live', hash: '#concert' },
@@ -440,7 +448,55 @@ const painting = (
     }),
   )
 ).sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.file.localeCompare(b.file, undefined, { numeric: true }));
-const camping = loadSections('content/camping.md', 'content/camping');
+// Camping/Hiking (#360): four small galleries, one per part of the story (content/camping/<part>/). Photos named
+// YYYY-MM-DD-HHMMSS-Caption.jpg (or YYYY-Caption.jpg for "Circa YYYY"), local time, EXIF stripped.
+const campDated = (dir: string, alt: string) =>
+  loadGallery(dir, alt).photos.map((p) => ({ ...p, date: /^\d{4}-\d{2}-\d{2}/.test(p.file) ? p.file.slice(0, 10) : null }));
+const campAmazon = campDated('content/camping/amazon', 'In the Amazon');
+const campGeol = campDated('content/camping/geol-107', 'GEOL 107 field trip');
+const campItasca = campDated('content/camping/itasca', 'Camping at Itasca State Park');
+const campFinland = campDated('content/camping/finland', 'Camping in Finland, Minnesota');
+// One banner per trip, like Cooking's day banners but spanning the trip: "Saturday – Sunday  09/13/2014 – 09/14/2014"
+// (a single day shows just that day; undated photos, "Circa 2006", show that label).
+const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const campTrip = (id: string, photos: { date: string | null; dateLabel?: string }[]) => {
+  const dates = photos.map((p) => p.date).filter((d): d is string => !!d).sort();
+  const day = (d: string) => WEEKDAY[new Date(`${d}T12:00:00Z`).getUTCDay()];
+  const us = (d: string) => `${d.slice(5, 7)}/${d.slice(8, 10)}/${d.slice(0, 4)}`;
+  const [first, last] = [dates[0], dates[dates.length - 1]];
+  const label = photos.find((p) => p.dateLabel)?.dateLabel;
+  if (!first) return { id, title: label ?? '', photos };
+  if (label && first.slice(0, 4) === label.replace(/\D/g, '')) return { id, title: label, photos }; // "Circa 2006" covers it
+  return first === last
+    ? { id, title: day(first), detail: us(first), datetime: first, photos }
+    : { id, title: `${day(first)} – ${day(last)}`, detail: `${us(first)} – ${us(last)}`, photos };
+};
+// Deo's story, one part per trip (grammar pass #360, his voice kept).
+const campTrips = [
+  {
+    ...campTrip('amazon', campAmazon),
+    text: [
+      'I guess I was technically “camping” when I was working with my father in the middle of the Amazon and chaperoning author Jim Woodman, but it’s not really camping when it’s work, is it?',
+    ],
+  },
+  {
+    ...campTrip('geol-107', campGeol),
+    text: ['Perhaps that’s why I only went camping twice in the 2010s. The first time was because I had to, as part of my GEOL 107 class.'],
+  },
+  {
+    ...campTrip('itasca', campItasca),
+    text: [
+      'The second was Itasca State Park in 2017. All I remember is that we walked into a wooded area, set an entire log on fire, ate stuff, and just stayed the night...',
+      'I mean, that’s camping, all right, but I really don’t remember much about who I was with. I think it’s because I was already dealing with the stress from 2016 and the anxiety of my upcoming graduation and the shift to STEM OPT, so I didn’t really enjoy any of it. If only I’d known I was masking my AuDHD by sheer willpower, which explains why I lost so much hair and wrecked my health over the next few years...',
+    ],
+  },
+  {
+    ...campTrip('finland', campFinland),
+    text: [
+      'It was so remarkably fun that I didn’t camp again for nearly 10 years! 2025 is when I finally broke the seal: I went camping again and even started hiking for fun! The 2000s version of me would question my sanity for sleeping outside because I actually wanted to... Good times!',
+    ],
+  },
+];
 const dnd = loadSections('content/dnd.md', 'content/dnd');
 // Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
 // under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
@@ -982,16 +1038,18 @@ const nf = new Intl.NumberFormat('en-US');
 
     <section class="panel" role="region" id="panel-camping" aria-labelledby="tab-camping" tabindex="0" hidden>
       <GimmickPlay tab="camping" />
-      <!-- The survival guide (#344): a card to /survival/, which works offline in the installed app. -->
-      <a class="survival-card" href={url('/survival/')}>
-        <SurvivalScene scene="fire" label="Pixel Deo in survival mode (a leaf, his crown hat and beard) warming his hands at a campfire" class="survival-card__scene" />
-        <span class="survival-card__text">
-          <b>📴 Survival guide</b>
-          <span>The U.S. Army survival manual, boiled down and punchy: shelter, water, fire, food, getting found. Install the app and it works with no signal.</span>
-          <span class="survival-card__go">Open the guide →</span>
-        </span>
-      </a>
-      <Sections data={camping} id="camping" layout="cards" slots={2} empty="Campsites are on their way." photoAlt={(t) => `Camping at ${t}`} />
+      <LinksMenu id="camping-links" toggle="external" items={[{ links: campingLinks }]} />
+      <!-- Each part of the story sits under its trip's banner, above its photos (#360). -->
+      <BannerGallery groups={campTrips} name="camping" class="camp-gallery" />
+      <div class="story">
+        <p>I still have a lot more places to hit up, including the Boundary Waters!</p>
+        <p>
+          And because I wanted to, I decided to drop a survival guide into my app! The one I used before was outdated and had crappy UX,
+          so why not make a better one?
+        </p>
+      </div>
+      <!-- The survival guide (#344, #360): a card to /survival/, which works offline in the installed app. -->
+      <SurvivalBanner href={url('/survival/')} {...survivalBanner} />
     </section>
 
     <section class="panel" role="region" id="panel-multilingual" aria-labelledby="tab-multilingual" tabindex="0" hidden>
@@ -1475,14 +1533,8 @@ const nf = new Intl.NumberFormat('en-US');
   .facet-head__chips :global(button:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 
   .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
-  /* Camping: the survival guide card (#344). */
-  .survival-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: center; margin-bottom: 1.5rem; padding: 1rem; border-radius: 16px; background: rgba(46, 196, 182, 0.08); border: 1px solid rgba(46, 196, 182, 0.4); color: inherit; text-decoration: none; }
-  .survival-card:hover, .survival-card:focus-visible { background: rgba(46, 196, 182, 0.14); }
-  .survival-card__scene { max-width: 360px; }
-  .survival-card__text { display: flex; flex-direction: column; gap: 0.4rem; }
-  .survival-card__text b { font-size: 1.25em; }
-  .survival-card__go { color: var(--teal, #2ec4b6); font-weight: 800; }
-  @media (min-width: 720px) { .survival-card { grid-template-columns: 260px minmax(0, 1fr); } }
+  /* Camping/Hiking (#360): a small gallery after each part of the story. */
+  .panel :global(.camp-gallery) { margin: 1rem 0 1.75rem; --photo-grid-min: 150px; --banner-gallery-measure: var(--measure); }
   .pick { margin: 0; max-width: none; padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--muted); border-top: 1px solid rgba(57, 197, 187, 0.2); }
   .pick[hidden] { display: none; }
   .panel:focus-visible { outline-offset: -4px; }

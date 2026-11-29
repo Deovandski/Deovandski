@@ -17,7 +17,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'balls-farm', title: 'Balls farm', tab: 'mentor', tabName: 'Mentor', n: 2 },
   { id: 'dice-tray', title: 'Dice tray', tab: 'dnd', tabName: 'D&D', inline: true, n: 3 },
   { id: 'dino-ambush', title: 'Dino Ambush', tab: 'gamer', tabName: 'Gamer', n: 4 },
-  { id: 'field-kit', title: 'Field kit', tab: 'camping', tabName: 'Camping', inline: true, n: 21 },
+  { id: 'field-kit', title: 'Field kit', tab: 'camping', tabName: 'Camping/Hiking', inline: true, n: 21 },
   { id: 'drum-kit', title: 'Drum kit', tab: 'musician', tabName: 'Musician', n: 5 },
   { id: 'ecchi-meter', title: 'Ecchi-meter', tab: 'lust', tabName: 'Lust', n: 6 },
   { id: 'ice-fishing', title: 'Ice fishing', tab: 'fishing', tabName: 'Fishing', inline: true, n: 7 },

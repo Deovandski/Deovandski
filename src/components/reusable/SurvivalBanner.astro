@@ -1,0 +1,104 @@
+---
+/**
+ * SurvivalBanner: a big card that links to a survival guide, with one of the guide's pixel scenes beside a title, a
+ * line of text and a call to action. Pulled out of the Camping tab's card (#344) for Camping/Hiking (#360), where it
+ * shows under the tab's story and again under the Field Kit behind ▶ Play (and on the Playground).
+ *
+ *   ---
+ *   import SurvivalBanner from './reusable/SurvivalBanner.astro';
+ *   ---
+ *   <SurvivalBanner href="/survival/" title="📴 Survival guide" text="Shelter, water, fire, food, getting found." />
+ *
+ * Props:
+ *   href        where the card goes (required).
+ *   title       bold first line (required).
+ *   text        a line or two under it.
+ *   cta         the call to action at the end. Default "Open the guide →".
+ *   scene       a SurvivalScene id (default "fire"); '' shows no picture.
+ *   sceneLabel  what the scene shows, for screen readers.
+ *   class       extra class.
+ *
+ * Side by side once the card itself is at least 560px wide (a container query, so it fits a FastTab or a full tab
+ * alike); stacked below that. Theming (CSS custom properties, with fallbacks): --survival-banner-accent (default
+ * #2ec4b6: border, hover and call to action). Needs SurvivalScene.astro and pixel-deo/ next to it.
+ */
+import SurvivalScene from './SurvivalScene.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  text?: string;
+  cta?: string;
+  scene?: string;
+  sceneLabel?: string;
+  class?: string;
+}
+const {
+  href,
+  title,
+  text,
+  cta = 'Open the guide →',
+  scene = 'fire',
+  sceneLabel = 'Pixel Deo in survival mode warming his hands at a campfire',
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['survival-banner', className]}>
+  <a class="survival-banner__card" href={href}>
+    {scene && <SurvivalScene scene={scene} label={sceneLabel} class="survival-banner__scene" />}
+    <span class="survival-banner__text">
+      <b>{title}</b>
+      {text && <span>{text}</span>}
+      <span class="survival-banner__go">{cta}</span>
+    </span>
+  </a>
+</div>
+
+<style>
+  .survival-banner {
+    --_accent: var(--survival-banner-accent, #2ec4b6);
+    container-type: inline-size;
+    margin: 1.5rem 0;
+  }
+  .survival-banner__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--_accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--_accent) 40%, transparent);
+    color: inherit;
+    text-decoration: none;
+  }
+  .survival-banner__card:hover,
+  .survival-banner__card:focus-visible {
+    background: color-mix(in srgb, var(--_accent) 14%, transparent);
+  }
+  .survival-banner__card:focus-visible {
+    outline: 2px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .survival-banner :global(.survival-banner__scene) {
+    max-width: 360px;
+  }
+  .survival-banner__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .survival-banner__text b {
+    font-size: 1.25em;
+  }
+  .survival-banner__go {
+    color: var(--_accent);
+    font-weight: 800;
+  }
+  @container (min-width: 560px) {
+    .survival-banner__card {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+  }
+</style>

@@ -27,6 +27,7 @@ const nav = [
   { href: '/', label: 'Home' },
   { href: '/contact/', label: 'Contact' },
   { href: '/playground/', label: 'Playground' },
+  { href: '/survival/', label: 'Survival' },
 ];
 
 const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ''), '') || '/';
@@ -253,8 +254,18 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     /* Logo, menu and gear stay on one row; long menu words (some languages) wrap inside the menu instead. */
     .site-header__row { gap: 0.4rem; flex-wrap: nowrap; }
     nav { flex: 1 1 auto; min-width: 0; }
-    .brand img { width: 84px; }
-    nav a { padding: 0.3rem 0.45rem; font-size: var(--step--1); }
+    .brand img { width: 68px; }
+    /* Four menu words (Home, Contact, Playground, Survival; #360) fit one row at phone width. */
+    nav ul { gap: 0.05rem; }
+    nav a { padding: 0.3rem 0.3rem; font-size: var(--step--1); }
     .site-main { padding-block: 2rem 3rem; }
+  }
+  @media (max-width: 400px) {
+    .brand img { width: 58px; }
+    nav a { padding: 0.3rem 0.22rem; font-size: 0.8rem; }
+  }
+  @media (max-width: 370px) {
+    .site-header__row { gap: 0.3rem; }
+    nav a { padding: 0.3rem 0.16rem; font-size: 0.74rem; }
   }
 </style>
