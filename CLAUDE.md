@@ -276,8 +276,11 @@ data pulls, translations, saved in your browser, the offline app, photos, gimmic
 the work gets done), each opening with a `FlowChart` (`src/components/reusable/FlowChart.astro`: HTML and CSS, so its text
 is translated like the rest of the page) on blueprint paper. Nothing on it is typed in twice: the pull cards, the saves
 table and the counts come from their own lists. **When one of those things changes** (a build step, the offline worker's
-rules, a new kind of save), update its spec in the same PR. Phones hide Home from the header menu (the logo goes home) so
-the other four fit one row.
+rules, a new kind of save), update its spec in the same PR.
+
+**The header menu** is `NavMenu` (`src/components/reusable/NavMenu.astro`; its list is `nav` in `src/layouts/Base.astro`): a
+row of pills on wide screens, and on phones (640px and narrower) one button with the current page's name and a ▾ that
+drops down every link. It's a `<details>`, so it works without JavaScript; Esc, a press outside or following a link closes it.
 
 ## Survival guide (/survival/, #344)
 
