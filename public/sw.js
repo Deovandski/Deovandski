@@ -51,7 +51,9 @@ async function savePage(cache, page) {
   const html = await res.clone().text();
   await cache.put(page, res);
   const offline = OFFLINE.includes(page);
-  const files = assetsOf(html, page, offline);
+  // The pages share most of their CSS and scripts: fetch each file once, not once per page.
+  const files = [];
+  for (const f of assetsOf(html, page, offline)) if (!(await cache.match(f))) files.push(f);
   if (offline) await cache.addAll(files);
   else await Promise.allSettled(files.map((f) => cache.add(f)));
   return true;

@@ -900,6 +900,12 @@ const sources = [...new Set(foods.map((f) => f.source).filter(Boolean))].sort();
     // The bar labels come from the strings, so they're translated with the page.
     $('[data-k-you]').textContent = msg('you');
     $('[data-k-real]').textContent = msg('real');
-    start();
+    // The first round starts when the game is first on screen, so a closed game doesn't download a food photo.
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      start();
+    });
+    io.observe(root);
   });
 </script>

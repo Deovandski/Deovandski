@@ -81,7 +81,9 @@ const images = {
 </style>
 
 <script>
-  import confetti from 'canvas-confetti';
+  import type confettiFn from 'canvas-confetti';
+  // canvas-confetti loads only on a party day (or ?miku), not on every page view.
+  let confetti: typeof confettiFn;
 
   // month is 1-12. `image` names a picture from `images` in the frontmatter; `sub` is optional.
   type Party = { month: number; day: number; title: string; jp?: string; sub?: string; image?: string; imageAlt?: string };
@@ -119,7 +121,7 @@ const images = {
   function burst() {
     if (still) return;
     const note = confetti.shapeFromText({ text: '♪', scalar: 2, color: '#39c5bb' });
-    const shapes: confetti.Shape[] = ['square', 'circle', note];
+    const shapes: confettiFn.Shape[] = ['square', 'circle', note];
     const end = Date.now() + 3000;
     (function frame() {
       confetti({ particleCount: 4, angle: 60, spread: 60, origin: { x: 0, y: 0.75 }, colors: COLORS, shapes, scalar: 1.1 });
@@ -129,7 +131,8 @@ const images = {
     confetti({ particleCount: 140, spread: 100, startVelocity: 45, origin: { y: 0.4 }, colors: COLORS, shapes, scalar: 1.2 });
   }
 
-  if (party && banner) {
+  if (party && banner) void import('canvas-confetti').then((m) => {
+    confetti = m.default;
     const titleEl = banner.querySelector('.miku__title')!;
     titleEl.textContent = party.title;
     if (party.jp) {
@@ -157,5 +160,5 @@ const images = {
       confetti.reset();
     });
     if (still) banner.querySelector<HTMLElement>('.miku__again')!.hidden = true;
-  }
+  });
 </script>

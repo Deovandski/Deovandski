@@ -13,10 +13,17 @@ import { PULLS, REPO } from '../lib/pulls';
 import { SAVES } from '../lib/saves';
 import { GIMMICKS } from '../lib/gimmicks';
 import i18nConfig from '../../content/i18n/config.json';
+import perfBudget from '../../perf-budget.json';
 
 const reusable = Object.keys(import.meta.glob('../components/reusable/*.astro')).length;
 const languages = i18nConfig.languages.length + 1; // plus English
 const file = (p: string) => `${REPO}/blob/main/${p}`;
+// The performance budgets, straight from perf-budget.json (scripts/perf-budget.mjs checks every build against them).
+const pageName: Record<string, string> = { 'index.html': 'Home', 'playground/index.html': 'Playground' };
+const budgetRows = [
+  { page: 'Every other page', ...perfBudget.default },
+  ...Object.entries(perfBudget.pages).map(([page, b]) => ({ page: pageName[page] ?? `/${page.replace(/index\.html$/, '')}`, ...perfBudget.default, ...b })),
+];
 
 const toc = [
   ['big-picture', 'The big picture'],
@@ -29,6 +36,7 @@ const toc = [
   ['gimmicks', 'Gimmicks and the Playground'],
   ['components', 'Reusable components'],
   ['ai-readers', 'AI readers and search engines'],
+  ['performance', 'Performance'],
   ['workflow', 'How the work gets done'],
 ];
 
@@ -88,7 +96,7 @@ const stats = [
         steps={[
           { kind: 'start', icon: '⌨️', title: 'I write', text: 'Markdown, JSON and photos in the repo' },
           { icon: '⬆️', title: 'Push to main', text: 'after a pull request is merged' },
-          { icon: '⚙️', title: 'GitHub Actions', text: 'builds the whole site from scratch' },
+          { icon: '⚙️', title: 'GitHub Actions', text: 'builds the site, reusing the photos it resized last time' },
           { kind: 'store', icon: '📦', title: 'GitHub Pages', text: 'plain files, nothing else' },
           { kind: 'end', icon: '🖥️', title: 'You', text: 'and your browser does the rest' },
         ]}
@@ -109,6 +117,7 @@ const stats = [
           { icon: '🤖', title: 'Text copies for AI readers', text: 'llms.txt, a Markdown copy of every page, the sitemap', code: 'scripts/llms.mjs' },
           { icon: '🌐', title: `The ${languages - 1} translated sites`, code: 'scripts/i18n.mjs build' },
           { kind: 'store', icon: '📊', title: 'stats.json', text: 'facts about this build, for /debug/', code: 'scripts/stats.mjs' },
+          { icon: '⏱️', title: 'Performance budget', text: 'what each page costs a visitor', code: 'scripts/perf-budget.mjs' },
           {
             kind: 'decision',
             title: 'Did it all build?',
@@ -120,8 +129,8 @@ const stats = [
         ]}
       />
       <p>
-        The deploy also checks two things on the way: it warns if a photo still has a location, and it writes how much of each language is translated
-        into the run's summary. Neither one blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG
+        The deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated
+        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG
         header kept the site from deploying until it was fixed. Better a stale site than a broken one.
       </p>
     </section>
@@ -149,7 +158,9 @@ const stats = [
         <dt>TypeScript</dt>
         <dd>
           Claude does a lot of the grunt work here, so the stack should catch Claude's mistakes before you do. A typo in a setting or a wrong
-          argument fails the build instead of quietly breaking a tab nobody opens for a month.
+          argument gets flagged while the code is written, and the build has checks of its own that stop it cold (a game saving something the
+          privacy page doesn't name, a broken sub-tab, an anime missing from my MyAnimeList pull). The build doesn't run the full type check
+          yet: there's a short list of old type errors to clear first.
         </dd>
         <dt>GitHub Pages and GitHub Actions</dt>
         <dd>
@@ -162,10 +173,11 @@ const stats = [
         </dd>
         <dt>Libraries I did let in</dt>
         <dd>
-          <span translate="no">Leaflet</span> (the travel map), <span translate="no">world-atlas</span> (country outlines served from this site, so the map
+          <span translate="no">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate="no">world-atlas</span> (country outlines served from this site, so the map
           needs no outside tile server), <span translate="no">sharp</span> (resizes every photo), <span translate="no">heic-convert</span> (iPhone photos),
-          <span translate="no">canvas-confetti</span> (Miku Day, every 3/9), <span translate="no">qrcode</span> and <span translate="no">linkedom</span>
-          (lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings and Atkinson Hyperlegible for everything you read.
+          <span translate="no">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate="no">qrcode</span> and <span translate="no">linkedom</span>
+          (lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages
+          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.
         </dd>
         <dt>What I gave up, on purpose</dt>
         <dd>
@@ -395,7 +407,8 @@ const stats = [
       />
       <p>
         Install the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the
-        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide.
+        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. The worker waits until the page you
+        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.
       </p>
       <p>
         Pages always try the network first, so the first visit after a deploy shows the new version. That's a lesson learned: the worker used to serve
@@ -508,6 +521,7 @@ const stats = [
           { kind: 'start', icon: '🎫', title: 'An issue', text: 'on my public Kanban board' },
           { icon: '🌿', title: 'A branch', text: 'Claude Code (or me) makes the change' },
           { icon: '🔬', title: 'Build and look', text: 'desktop and phone, English and Arabic' },
+          { icon: '🧐', title: 'Claude reviews it first', text: 'code review against CLAUDE.md, and the performance budget', code: '/code-review · npm run perf' },
           { icon: '📬', title: 'A pull request', text: 'what changed, the judgment calls, what is left for me' },
           {
             kind: 'decision',
@@ -522,8 +536,85 @@ const stats = [
       <p>
         I'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude
         worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in
-        the repo's <a href={file('CLAUDE.md')} translate="no">CLAUDE.md</a>, so they're public too. Ideas and bugs are welcome on the
+        the repo's <a href={file('CLAUDE.md')} translate="no">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its
+        own work: a code review that checks the change against those same rules (plus <a href={file('REVIEW.md')} translate="no">REVIEW.md</a>), and a
+        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the
         <a href="https://github.com/users/Deovandski/projects/2">Kanban board</a>.
+      </p>
+    </section>
+
+    <section class="spec" id="performance" aria-labelledby="performance-h">
+      <p class="spec__n" aria-hidden="true">SPEC 12</p>
+      <h2 id="performance-h">Performance</h2>
+      <FlowChart
+        title="What your browser downloads, and when"
+        steps={[
+          { kind: 'start', icon: '🏠', title: 'You open the home page', text: 'the page, its styles, the tree and the throne photo' },
+          {
+            kind: 'decision',
+            title: 'Then what?',
+            branches: [
+              { label: 'Nothing', steps: [{ kind: 'end', icon: '😴', title: 'Nothing else loads', text: 'the stars twinkle, everything else waits' }] },
+              { label: 'Open a tab', steps: [{ kind: 'end', icon: '🖼️', title: 'Its photos load', text: 'the map library too, on Traveler' }] },
+              { label: 'Press ▶ Play', steps: [{ kind: 'end', icon: '🎮', title: 'The game starts', text: 'its first round and photos load now' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        The home page holds every facet of my life, so it's a big page, and anything one tab does when the page opens, every visitor pays for, in all
+        {languages} languages. The rule: nothing heavy happens until you ask for it. Photos wait until their tab opens, games wait until you press
+        ▶ Play, libraries like the map wait for the tab that needs them, and a game you closed stops redrawing itself.
+      </p>
+      <p>
+        The starfield behind every page is the one thing that always runs, so it got the most care: the still stars are painted once, and only the
+        ones that twinkle get redrawn. In my tests that took the idle home page from about 29% of a CPU core to under 9%. Your phone's battery says
+        thanks.
+      </p>
+      <FlowChart
+        title="How a slow change gets caught"
+        across
+        steps={[
+          { kind: 'start', icon: '🌿', title: 'A change on a branch' },
+          { icon: '🧐', title: 'Code review', text: 'reads the rules in CLAUDE.md', code: '/code-review' },
+          { icon: '⏱️', title: 'Every page weighed', text: 'against its budget', code: 'npm run perf' },
+          { kind: 'end', icon: '📬', title: 'The numbers go in the pull request', text: 'and in every deploy summary' },
+        ]}
+      />
+      <p>
+        Every page has a budget: how much it may weigh before you touch anything. A change that blows it shows up in review, and raising a budget has
+        to be on purpose, with a reason. These are today's budgets, read from <a href={file('perf-budget.json')} translate="no">perf-budget.json</a>:
+        the page itself, the styles it needs before it can show, the scripts it runs as it opens, and how many pictures it downloads right away.
+      </p>
+      <div class="specs__table specs__table--wide">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Page</th>
+              <th scope="col">Size</th>
+              <th scope="col">Styles</th>
+              <th scope="col">Scripts</th>
+              <th scope="col">Pictures</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              budgetRows.map((b) => (
+                <tr>
+                  <td>{b.page}</td>
+                  <td translate="no">{b.html} KB</td>
+                  <td translate="no">{b.css} KB</td>
+                  <td translate="no">{b.js} KB</td>
+                  <td translate="no">{b.eager}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Sizes are what actually travels over the wire, compressed. The biggest job left: today the home page carries every tab's words and pictures
+        list up front. Loading each tab only when you open it is the next big job.
       </p>
     </section>
 
@@ -719,29 +810,33 @@ const stats = [
     color: var(--teal, #39c5bb);
     white-space: nowrap;
   }
+  .specs__table--wide td:not(:first-child) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
 
   /* Phones: each saved key becomes a two-line row (what and key, then what it holds). */
   @media (max-width: 560px) {
-    .specs__table thead {
+    .specs__table:not(.specs__table--wide) thead {
       position: absolute;
       width: 1px;
       height: 1px;
       overflow: hidden;
       clip-path: inset(50%);
     }
-    .specs__table tr {
+    .specs__table:not(.specs__table--wide) tr {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 0 0.6rem;
       padding: 0.4rem 0;
       border-bottom: 1px solid rgba(158, 197, 255, 0.2);
     }
-    .specs__table td {
+    .specs__table:not(.specs__table--wide) td {
       display: block;
       padding: 0.05rem 0;
       border: 0;
     }
-    .specs__table td:nth-child(3) {
+    .specs__table:not(.specs__table--wide) td:nth-child(3) {
       grid-column: 1 / -1;
       color: var(--muted, #9aa3b5);
     }

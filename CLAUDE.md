@@ -271,9 +271,9 @@ the day it was pulled.
 
 ## Tech Specs (/tech-specs/, #401)
 
-How the site works and why, in Deo's voice, in the header after Survival: eleven "specs" (the big picture, stack and why,
+How the site works and why, in Deo's voice, in the header after Survival: twelve "specs" (the big picture, stack and why,
 data pulls, translations, saved in your browser, the offline app, photos, gimmicks, reusable components, AI readers, how
-the work gets done), each opening with a `FlowChart` (`src/components/reusable/FlowChart.astro`: HTML and CSS, so its text
+the work gets done, performance), each opening with a `FlowChart` (`src/components/reusable/FlowChart.astro`: HTML and CSS, so its text
 is translated like the rest of the page) on blueprint paper. Nothing on it is typed in twice: the pull cards, the saves
 table and the counts come from their own lists. **When one of those things changes** (a build step, the offline worker's
 rules, a new kind of save), update its spec in the same PR.
@@ -308,6 +308,37 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
   for anything new on these pages: no animation loops, nothing that listens or tracks when it isn't on screen. The
   guide's stars stand still (`stillStars`).
 
+## Performance
+
+The home page holds every tab, so whatever one tab or game does at load, every visitor pays for, in all 15 languages.
+`npm run perf` (`scripts/perf-budget.mjs`) measures each built page against `perf-budget.json`; the deploy writes its table
+into the run's summary and warns when a page is over. Run it after `npm run build` and before opening a PR. These rules are
+also what `/code-review` and Code Review check (they read this file; `REVIEW.md` has the review-only rules), and
+`.claude/skills/perf-review/` walks a session through a full check.
+
+- **Nothing heavy at load that a visitor hasn't opened.** A library only one tab or game needs is loaded with `import()`
+  when it opens (Leaflet in `TravelerFacet` and `RouteMap`, `canvas-confetti` in `MikuDay`), never with a top-level `import`.
+- **Games start when they're on screen.** A gimmick's first round, its photos and its sounds wait for the first time its
+  root is visible (an `IntersectionObserver`), as `PhotoQuiz` and `MacroGuess` do. Never start a round at page load.
+- **Nothing ticks for a hidden screen.** A timer or animation loop may keep the game's state (energy, hunger, time), but it
+  only writes to the page while the element is on screen (`if (!root.offsetParent) return`), and motion sensors listen only
+  while the game is on screen (`GoldPan`). A `requestAnimationFrame` loop runs only while something moves.
+- **Pictures:** every `<img>` that isn't in the first screen gets `loading="lazy"` (Astro's `<Image>` does it by default;
+  don't override it with `eager` inside a tab). Make a copy of an image with `document.createElement('img')` and set
+  `loading` before `src`; `cloneNode` copies `src` first and downloads at once (`ThemeGallery`). SVG `<image>` never lazy-loads:
+  give it `data-href` and set `href` when it's on screen (`GymFacet`).
+- **Data:** more than a few KB of JSON doesn't go in an HTML attribute (it's copied into every language). Serve it from an
+  endpoint in `src/pages/*.json.ts` and fetch it when needed (`world.json`, `places.json`, `anime-duels.json`).
+- **Fonts:** the heading font's faces live in `src/styles/fonts-mplus.css` (Latin, Latin Extended, Vietnamese, each with
+  its `unicode-range`). Never import a fontsource stylesheet whole (M PLUS Rounded 1c's is 250+ Japanese rules, 300 KB that
+  blocks every page) or its single-subset files (they have no `unicode-range`, so every page downloads all of them). The
+  CJK, Thai, Hindi and Arabic pages use the system's fonts (global.css), so they need no font download at all.
+- **The starfield** draws its still stars once and redraws only the twinkling ones. Keep it that way: a full-screen canvas
+  redrawn 60 times a second costs a phone a quarter of a CPU core forever.
+- **Photos:** nothing in `content/` needs to be over 2400px on its long side (the viewer's biggest copy is 1800px).
+  `npm run photos:resize` shrinks the ones that are, keeping the date taken; run `npm run photos:strip-gps` after it.
+- **Raise a budget only on purpose,** in the same PR, saying why. A page over budget is a finding in review.
+
 ## Building
 
 ```sh
@@ -319,5 +350,8 @@ The build ends with `scripts/prune-originals.mjs`, which deletes the original ph
 `dist/_astro/` that no page uses. GitHub Pages refuses sites over 1 GB, and those originals were most of it.
 So never link or show an imported picture's original (`photo.src`). Use `<Image>` for the page and a
 `getImage()` webp copy (up to 1800px) for a link or the photo viewer's `data-full`. That copy is what ships.
+
+The deploy restores Astro's image cache (`node_modules/.astro`) from the last run, so only new or changed photos are
+encoded; a cold build (a fresh clone, or a cleared cache) takes about 5 minutes on two cores, a warm one under a minute.
 
 Check changes at desktop (1280px) and phone (412px) widths before opening a PR.

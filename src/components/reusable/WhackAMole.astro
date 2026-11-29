@@ -89,7 +89,7 @@ const strings: Record<string, string> = {
 >
   <div class="wam__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
   <div class="wam__card">
-    <img class="wam__preview" src={sprite.src} width={sprite.width} height={sprite.height} alt="" />
+    <img class="wam__preview" src={sprite.src} width={sprite.width} height={sprite.height} alt="" loading="lazy" decoding="async" />
     <div>
       <h3 class="wam__title">{title}</h3>
       <p class="wam__status" aria-live="polite">
@@ -110,7 +110,7 @@ const strings: Record<string, string> = {
         tabindex="-1"
         hidden
       >
-        <img src={sprite.src} width={sprite.width} height={sprite.height} alt={spriteAlt ?? `${name} popped up`} />
+        <img src={sprite.src} width={sprite.width} height={sprite.height} alt={spriteAlt ?? `${name} popped up`} loading="lazy" decoding="async" />
       </button>
     ))
   }

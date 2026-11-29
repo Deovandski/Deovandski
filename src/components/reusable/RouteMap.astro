@@ -135,7 +135,10 @@ const {
 </style>
 
 <script>
-  import L from 'leaflet';
+  import type * as Leaflet from 'leaflet';
+  // Leaflet (~150 KB) loads the first time a map is on screen, not with the page.
+  let L: typeof Leaflet;
+  const leaflet = () => import('leaflet').then((m) => (L = (m.default ?? m) as typeof Leaflet));
 
   type Point = { name: string; lat: number; lng: number };
 
@@ -209,11 +212,14 @@ const {
 
   // Build each map the first time it has a size (hidden tabs have none), and keep it sized after.
   document.querySelectorAll<HTMLElement>('[data-route-map]').forEach((el) => {
-    let map: L.Map | null = null;
+    let map: Leaflet.Map | null = null;
+    let loading = false;
     new ResizeObserver(() => {
       if (!el.offsetWidth || !el.offsetHeight) return;
-      if (!map) map = build(el);
-      else map.invalidateSize();
+      if (map) return map.invalidateSize();
+      if (loading) return;
+      loading = true;
+      leaflet().then(() => (map = build(el)));
     }).observe(el);
   });
 </script>
