@@ -5,7 +5,7 @@ export type RankedItem = { rank: number; name: string; value: number | null; tag
 
 /**
  * Reads a "| Rank | <item> | <value> |" Markdown table, e.g.
- * content/anime/top39.md, content/tv/top39.md or content/movies/top39.md.
+ * content/anime/top39.md.
  * Throws a readable error listing every bad line so the build tells you what to fix.
  */
 export function loadRanking(file: string, itemColumn: string, valueColumn: string | null, tagColumn?: string): RankedItem[] {

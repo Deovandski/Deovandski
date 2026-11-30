@@ -1,0 +1,262 @@
+{
+  "_about": "The Potato tab (#414): what Deo has watched, written from memory (some of it from when he was 10), so there is no tracker pull. Anime is not counted here, Studio Ghibli included: it has its own tab. y = the year it first aired or came out, g = genres (IMDb-style, from the list in src/lib/potato.ts), a = animated. Film series are broken into their films as of Nov 2026; add a film to its series when Deo watches it.",
+  "imdb": "https://www.imdb.com/user/p.5z5wgt4vlyopz76wehnttpb7ju/watchlist/?ref_=hm_nv_urwls_all",
+  "tv": [
+    { "t": "American Dad!", "y": 2005, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "Breaking Bad", "y": 2008, "g": ["Crime", "Drama", "Thriller"] },
+    { "t": "Chernobyl", "y": 2019, "g": ["Drama", "History", "Thriller"] },
+    { "t": "El Chavo del Ocho", "y": 1973, "g": ["Comedy", "Family"] },
+    { "t": "Euphoria", "y": 2019, "g": ["Drama"] },
+    { "t": "Fallout", "y": 2024, "g": ["Action", "Adventure", "Drama"] },
+    { "t": "Family Guy", "y": 1999, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "Futurama", "y": 1999, "g": ["Animation", "Comedy", "Sci-Fi"], "a": true },
+    { "t": "Game of Thrones", "y": 2011, "g": ["Action", "Adventure", "Drama"] },
+    { "t": "House", "y": 2004, "g": ["Drama", "Mystery"] },
+    { "t": "IT: Welcome to Derry", "y": 2025, "g": ["Drama", "Fantasy", "Horror"] },
+    { "t": "Last Week Tonight with John Oliver", "y": 2014, "g": ["Comedy", "News", "Talk Show"] },
+    { "t": "Late Night with Seth Meyers", "y": 2014, "g": ["Comedy", "Talk Show"] },
+    { "t": "MythBusters", "y": 2003, "g": ["Documentary", "Reality"] },
+    { "t": "Narcos", "y": 2015, "g": ["Biography", "Crime", "Drama"] },
+    { "t": "Rick and Morty", "y": 2013, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+    { "t": "Severance", "y": 2022, "g": ["Drama", "Mystery", "Sci-Fi"] },
+    { "t": "Shaun the Sheep", "y": 2007, "g": ["Animation", "Comedy", "Family"], "a": true },
+    { "t": "Signs of a Psychopath", "y": 2020, "g": ["Documentary", "Crime"] },
+    { "t": "Silicon Valley", "y": 2014, "g": ["Comedy"] },
+    { "t": "South Park", "y": 1997, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "Stranger Things", "y": 2016, "g": ["Drama", "Fantasy", "Horror"] },
+    { "t": "The Boys", "y": 2019, "g": ["Action", "Comedy", "Crime"] },
+    { "t": "The Daily Show (with Jon Stewart)", "y": 1996, "g": ["Comedy", "News", "Talk Show"] },
+    { "t": "The Simpsons", "y": 1989, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "Tosh.0", "y": 2009, "g": ["Comedy", "Talk Show"] },
+    { "t": "V", "y": 2009, "g": ["Action", "Drama", "Sci-Fi"] },
+    { "t": "Westworld", "y": 2016, "g": ["Drama", "Mystery", "Sci-Fi"] },
+    { "t": "Whose Line Is It Anyway?", "y": 1998, "g": ["Comedy", "Game Show"] }
+  ],
+  "series": [
+    {
+      "name": "Alien",
+      "films": [
+        { "t": "Alien", "y": 1979, "g": ["Horror", "Sci-Fi"] },
+        { "t": "Aliens", "y": 1986, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Alien 3", "y": 1992, "g": ["Action", "Horror", "Sci-Fi"] },
+        { "t": "Alien Resurrection", "y": 1997, "g": ["Action", "Horror", "Sci-Fi"] },
+        { "t": "Prometheus", "y": 2012, "g": ["Adventure", "Mystery", "Sci-Fi"] },
+        { "t": "Alien: Covenant", "y": 2017, "g": ["Horror", "Sci-Fi", "Thriller"] },
+        { "t": "Alien: Romulus", "y": 2024, "g": ["Horror", "Sci-Fi", "Thriller"] }
+      ]
+    },
+    {
+      "name": "Austin Powers",
+      "films": [
+        { "t": "Austin Powers: International Man of Mystery", "y": 1997, "g": ["Adventure", "Comedy"] },
+        { "t": "Austin Powers: The Spy Who Shagged Me", "y": 1999, "g": ["Adventure", "Comedy"] },
+        { "t": "Austin Powers in Goldmember", "y": 2002, "g": ["Adventure", "Comedy"] }
+      ]
+    },
+    {
+      "name": "The Avengers (up to Endgame)",
+      "films": [
+        { "t": "The Avengers", "y": 2012, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Avengers: Age of Ultron", "y": 2015, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Avengers: Infinity War", "y": 2018, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Avengers: Endgame", "y": 2019, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Blade Runner",
+      "films": [
+        { "t": "Blade Runner", "y": 1982, "g": ["Action", "Drama", "Sci-Fi"] },
+        { "t": "Blade Runner 2049", "y": 2017, "g": ["Action", "Drama", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Dune",
+      "films": [
+        { "t": "Dune", "y": 2021, "g": ["Adventure", "Drama", "Sci-Fi"] },
+        { "t": "Dune: Part Two", "y": 2024, "g": ["Adventure", "Drama", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Ghostbusters",
+      "films": [
+        { "t": "Ghostbusters", "y": 1984, "g": ["Action", "Comedy", "Fantasy"] },
+        { "t": "Ghostbusters II", "y": 1989, "g": ["Action", "Comedy", "Fantasy"] },
+        { "t": "Ghostbusters", "y": 2016, "g": ["Action", "Comedy", "Fantasy"] },
+        { "t": "Ghostbusters: Afterlife", "y": 2021, "g": ["Adventure", "Comedy", "Fantasy"] },
+        { "t": "Ghostbusters: Frozen Empire", "y": 2024, "g": ["Adventure", "Comedy", "Fantasy"] }
+      ]
+    },
+    {
+      "name": "Harry Potter (with Fantastic Beasts)",
+      "films": [
+        { "t": "Harry Potter and the Sorcerer's Stone", "y": 2001, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Chamber of Secrets", "y": 2002, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Prisoner of Azkaban", "y": 2004, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Goblet of Fire", "y": 2005, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Order of the Phoenix", "y": 2007, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Half-Blood Prince", "y": 2009, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Deathly Hallows – Part 1", "y": 2010, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Harry Potter and the Deathly Hallows – Part 2", "y": 2011, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Fantastic Beasts and Where to Find Them", "y": 2016, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Fantastic Beasts: The Crimes of Grindelwald", "y": 2018, "g": ["Adventure", "Family", "Fantasy"] },
+        { "t": "Fantastic Beasts: The Secrets of Dumbledore", "y": 2022, "g": ["Adventure", "Family", "Fantasy"] }
+      ]
+    },
+    {
+      "name": "Jurassic Park",
+      "films": [
+        { "t": "Jurassic Park", "y": 1993, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "The Lost World: Jurassic Park", "y": 1997, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Jurassic Park III", "y": 2001, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Jurassic World", "y": 2015, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Jurassic World: Fallen Kingdom", "y": 2018, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Jurassic World Dominion", "y": 2022, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Jurassic World Rebirth", "y": 2025, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "The Lord of the Rings (with The Hobbit)",
+      "films": [
+        { "t": "The Lord of the Rings: The Fellowship of the Ring", "y": 2001, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Lord of the Rings: The Two Towers", "y": 2002, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Lord of the Rings: The Return of the King", "y": 2003, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Hobbit: An Unexpected Journey", "y": 2012, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Hobbit: The Desolation of Smaug", "y": 2013, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Hobbit: The Battle of the Five Armies", "y": 2014, "g": ["Action", "Adventure", "Fantasy"] }
+      ]
+    },
+    {
+      "name": "Mad Max",
+      "films": [
+        { "t": "Mad Max", "y": 1979, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Mad Max 2: The Road Warrior", "y": 1981, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Mad Max Beyond Thunderdome", "y": 1985, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Mad Max: Fury Road", "y": 2015, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Furiosa: A Mad Max Saga", "y": 2024, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "The Matrix",
+      "films": [
+        { "t": "The Matrix", "y": 1999, "g": ["Action", "Sci-Fi"] },
+        { "t": "The Matrix Reloaded", "y": 2003, "g": ["Action", "Sci-Fi"] },
+        { "t": "The Matrix Revolutions", "y": 2003, "g": ["Action", "Sci-Fi"] },
+        { "t": "The Matrix Resurrections", "y": 2021, "g": ["Action", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Men in Black",
+      "films": [
+        { "t": "Men in Black", "y": 1997, "g": ["Action", "Comedy", "Sci-Fi"] },
+        { "t": "Men in Black II", "y": 2002, "g": ["Action", "Comedy", "Sci-Fi"] },
+        { "t": "Men in Black 3", "y": 2012, "g": ["Action", "Comedy", "Sci-Fi"] },
+        { "t": "Men in Black: International", "y": 2019, "g": ["Action", "Comedy", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Monsters, Inc.",
+      "films": [
+        { "t": "Monsters, Inc.", "y": 2001, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+        { "t": "Monsters University", "y": 2013, "g": ["Animation", "Adventure", "Comedy"], "a": true }
+      ]
+    },
+    {
+      "name": "The Naked Gun",
+      "films": [
+        { "t": "The Naked Gun: From the Files of Police Squad!", "y": 1988, "g": ["Comedy", "Crime"] },
+        { "t": "The Naked Gun 2½: The Smell of Fear", "y": 1991, "g": ["Comedy", "Crime"] },
+        { "t": "Naked Gun 33⅓: The Final Insult", "y": 1994, "g": ["Comedy", "Crime"] },
+        { "t": "The Naked Gun", "y": 2025, "g": ["Comedy", "Crime"] }
+      ]
+    },
+    {
+      "name": "Pirates of the Caribbean",
+      "films": [
+        { "t": "Pirates of the Caribbean: The Curse of the Black Pearl", "y": 2003, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "Pirates of the Caribbean: Dead Man's Chest", "y": 2006, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "Pirates of the Caribbean: At World's End", "y": 2007, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "Pirates of the Caribbean: On Stranger Tides", "y": 2011, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "Pirates of the Caribbean: Dead Men Tell No Tales", "y": 2017, "g": ["Action", "Adventure", "Fantasy"] }
+      ]
+    },
+    {
+      "name": "Spider-Man (live action)",
+      "films": [
+        { "t": "Spider-Man", "y": 2002, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Spider-Man 2", "y": 2004, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Spider-Man 3", "y": 2007, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "The Amazing Spider-Man", "y": 2012, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "The Amazing Spider-Man 2", "y": 2014, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Spider-Man: Homecoming", "y": 2017, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Spider-Man: Far From Home", "y": 2019, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Spider-Man: No Way Home", "y": 2021, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Spider-Man: Brand New Day", "y": 2026, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Star Wars (with Rogue One)",
+      "films": [
+        { "t": "Star Wars: Episode IV – A New Hope", "y": 1977, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode V – The Empire Strikes Back", "y": 1980, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode VI – Return of the Jedi", "y": 1983, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode I – The Phantom Menace", "y": 1999, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode II – Attack of the Clones", "y": 2002, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode III – Revenge of the Sith", "y": 2005, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode VII – The Force Awakens", "y": 2015, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Rogue One: A Star Wars Story", "y": 2016, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode VIII – The Last Jedi", "y": 2017, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Star Wars: Episode IX – The Rise of Skywalker", "y": 2019, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Terminator",
+      "films": [
+        { "t": "The Terminator", "y": 1984, "g": ["Action", "Sci-Fi"] },
+        { "t": "Terminator 2: Judgment Day", "y": 1991, "g": ["Action", "Sci-Fi"] },
+        { "t": "Terminator 3: Rise of the Machines", "y": 2003, "g": ["Action", "Sci-Fi"] },
+        { "t": "Terminator Salvation", "y": 2009, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Terminator Genisys", "y": 2015, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Terminator: Dark Fate", "y": 2019, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Top Gun",
+      "films": [
+        { "t": "Top Gun", "y": 1986, "g": ["Action", "Drama"] },
+        { "t": "Top Gun: Maverick", "y": 2022, "g": ["Action", "Drama"] }
+      ]
+    },
+    {
+      "name": "Toy Story",
+      "films": [
+        { "t": "Toy Story", "y": 1995, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+        { "t": "Toy Story 2", "y": 1999, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+        { "t": "Toy Story 3", "y": 2010, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+        { "t": "Toy Story 4", "y": 2019, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+        { "t": "Toy Story 5", "y": 2026, "g": ["Animation", "Adventure", "Comedy"], "a": true }
+      ]
+    }
+  ],
+  "movies": [
+    { "t": "Bicentennial Man", "y": 1999, "g": ["Comedy", "Drama", "Sci-Fi"] },
+    { "t": "Catch Me If You Can", "y": 2002, "g": ["Biography", "Crime", "Drama"] },
+    { "t": "Ex Machina", "y": 2014, "g": ["Drama", "Sci-Fi", "Thriller"] },
+    { "t": "Fargo", "y": 1996, "g": ["Crime", "Drama", "Thriller"] },
+    { "t": "Finding Nemo", "y": 2003, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+    { "t": "Inception", "y": 2010, "g": ["Action", "Adventure", "Sci-Fi"] },
+    { "t": "Inside Out", "y": 2015, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+    { "t": "Interstellar", "y": 2014, "g": ["Adventure", "Drama", "Sci-Fi"] },
+    { "t": "Joker", "y": 2019, "g": ["Crime", "Drama", "Thriller"] },
+    { "t": "Mamonas Assassinas: O Filme", "y": 2023, "g": ["Biography", "Drama", "Music"] },
+    { "t": "Monty Python and the Holy Grail", "y": 1975, "g": ["Adventure", "Comedy", "Fantasy"] },
+    { "t": "Sleepy Hollow", "y": 1999, "g": ["Fantasy", "Horror", "Mystery"] },
+    { "t": "Soul Plane", "y": 2004, "g": ["Comedy"] },
+    { "t": "Spaceballs", "y": 1987, "g": ["Adventure", "Comedy", "Sci-Fi"] },
+    { "t": "Sully", "y": 2016, "g": ["Biography", "Drama"] },
+    { "t": "The Lion King", "y": 1994, "g": ["Animation", "Adventure", "Drama"], "a": true },
+    { "t": "The Nightmare Before Christmas", "y": 1993, "g": ["Animation", "Family", "Fantasy"], "a": true },
+    { "t": "The Thing", "y": 1982, "g": ["Horror", "Mystery", "Sci-Fi"] },
+    { "t": "Up", "y": 2009, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+    { "t": "WALL·E", "y": 2008, "g": ["Animation", "Adventure", "Sci-Fi"], "a": true }
+  ]
+}

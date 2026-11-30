@@ -30,7 +30,7 @@ and a project without translations just shows the English.
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author tab ▶ Play and the Playground (#376) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
-| [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". No script. | Anime tab, Taste DNA (#396) |
+| [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". A row can be a drawer that opens to its list (a genre to its titles). No script. | Anime tab, Taste DNA (#396); Potato tab, both sub-tabs (#414) |
 | [SplitBar.astro](SplitBar.astro) | One bar split into its parts in a fixed, colour-blind-checked colour order, with a legend giving each part's number and share. No script. | Anime tab, Taste DNA (#396) |
 | [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. | Tech Specs page (#401) |
 | [NavMenu.astro](NavMenu.astro) | A site's main menu: a row of pill links on wide screens; on phones one button with the current page's name and a ▾ that drops down every link. Built on `<details>` (works without JavaScript); Esc, a press outside or following a link closes it. | The header on every page (`src/layouts/Base.astro`, #401) |
@@ -1770,21 +1770,24 @@ import BarList from './reusable/BarList.astro';
 ---
 <BarList title="Genres" rows={[{ label: 'Comedy', value: 269 }, { label: 'Fantasy', value: 217 }]} unit="shows" />
 <BarList mode="dumbbell" decimals={2} names={['Me', 'MyAnimeList average']} rows={[{ label: 'Drama', note: '75 shows', value: 8.61, compare: 7.94 }]} />
+<BarList group="tv-genres" unit="shows" rows={[{ label: 'Horror', value: 2, items: [{ label: 'IT: Welcome to Derry', note: '2025' }, { label: 'Stranger Things', note: '2016' }] }]} />
 ```
 
 | Prop | Default | |
 |---|---|---|
-| `rows` | (required) | `[{ label, value, compare?, note? }]`. `note` is a small line under the label. |
+| `rows` | (required) | `[{ label, value, compare?, note?, items? }]`. `note` is a small line under the label. `items` (`[{ label, note?, lang? }]`, bars only) makes the row a drawer: pressing it opens the list under it, in the order given. `lang` marks an item in another language. |
 | `mode` | `"bars"` | `"bars"` or `"dumbbell"` (value and compare as two dots on a line). |
 | `title` | none | An h3 over the chart, also its name for screen readers. |
 | `names` | `['Value', 'Compare']` | The two sides, for the legend and the hover text (dumbbell). |
 | `min`, `max` | 0 and the biggest value (bars); the rows' range rounded out (dumbbell) | The scale. |
 | `decimals` | `0` | Decimals in the numbers. |
 | `unit` | `''` | A word after each number in the hover and screen reader text. |
+| `unitOne` | `unit` | The word after 1 (`"show"` when `unit` is `"shows"`). |
 | `locale` | `"en-US"` | How numbers are written. |
+| `group` | none | A name the chart's drawers share (`<details name>`), so opening one closes the other. Give each chart its own. |
 | `class` | none | Extra class. |
 
-Theme with `--bl-a` (bars and the value dot), `--bl-b` (the compare dot), `--bl-track`, `--bl-ink`, `--bl-muted`, and `--surface`
+Drawers are `<details>`, so they open with the keyboard and without JavaScript. Theme with `--bl-a` (bars and the value dot), `--bl-b` (the compare dot), `--bl-track`, `--bl-ink`, `--bl-muted`, and `--surface`
 (the ring around the dots). Numbers are written at the end of each bar; text stays in the ink colours.
 
 ## SplitBar

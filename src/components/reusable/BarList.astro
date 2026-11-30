@@ -5,35 +5,49 @@
  *   "bars"      one bar per row, scaled to the biggest value (or `max`).
  *   "dumbbell"  two numbers per row (value and compare) as two dots joined by a line, on a `min`–`max` scale; good for
  *               "mine against the crowd's". A legend names the two.
- * The Anime tab's Taste DNA (genres, decades, scores, and my average against MyAnimeList's by genre).
+ * The Anime tab's Taste DNA (genres, decades, scores, and my average against MyAnimeList's by genre), and the Potato
+ * tab's (#414), where every genre, decade and film series opens to its titles.
  *
  * Reusable on purpose: no imports, no script; safe to use several times on a page. Everything comes in as props.
  *
  *   <BarList title="Genres" rows={[{ label: 'Comedy', value: 269 }, { label: 'Fantasy', value: 217 }]} />
  *   <BarList mode="dumbbell" min={6} max={9} decimals={2} names={['Deo', 'MAL crowd']}
  *     rows={[{ label: 'Romance', value: 8.1, compare: 7.4 }]} />
+ *   <BarList group="tv-genres" rows={[{ label: 'Horror', value: 2, items: [{ label: 'Stranger Things', note: '2016' }] }]} />
  *
  * Props:
- *   rows      [{ label, value, compare?, note? }]: note is a short line after the label (e.g. "40 shows").
+ *   rows      [{ label, value, compare?, note?, items? }]: note is a short line after the label (e.g. "40 shows").
+ *             items [{ label, note?, lang? }] makes the row a drawer: pressing it opens the list under it, in the order
+ *             given (sort it first). lang marks an item in another language for screen readers. Bars mode only.
+ *   group     a name shared by a chart's drawers, so opening one closes the one that was open (<details name>).
+ *             Give each chart its own; leave it out to let several stay open.
  *   mode      "bars" (default) or "dumbbell".
  *   title     heading over the chart (an h3), also its name for screen readers.
  *   names     ['value name', 'compare name'] for the legend and the hover text (dumbbell).
  *   min, max  the scale. Bars start at 0 and default to the biggest value; a dumbbell defaults to the rows' range.
  *   decimals  decimals in the numbers (default 0).
  *   unit      a word after each number in the hover text, e.g. "shows".
+ *   unitOne   the word after 1, e.g. "show" (default: unit).
  *   locale    how numbers are written (default "en-US").
  *   class     extra class.
  *
  * Theming: --bl-a (the bars, and the value dot), --bl-b (the compare dot), --bl-track, --bl-ink, --bl-muted.
  * Text stays in the ink colours; colour only marks which side a dot is, and the legend and hover text say it in words.
  *
- * Accessible: a real list; each row reads out its label and numbers in words. No motion.
+ * Accessible: a real list; each row reads out its label and numbers in words. Drawers are <details>, so they open with
+ * the keyboard and work without JavaScript. No motion.
  */
+interface Item {
+  label: string;
+  note?: string;
+  lang?: string;
+}
 interface Row {
   label: string;
   value: number;
   compare?: number;
   note?: string;
+  items?: Item[];
 }
 interface Props {
   rows: Row[];
@@ -44,10 +58,12 @@ interface Props {
   max?: number;
   decimals?: number;
   unit?: string;
+  unitOne?: string;
   locale?: string;
+  group?: string;
   class?: string;
 }
-const { rows, mode = 'bars', title, names = ['Value', 'Compare'], decimals = 0, unit = '', locale = 'en-US', class: cls } = Astro.props;
+const { rows, mode = 'bars', title, group, names = ['Value', 'Compare'], decimals = 0, unit = '', unitOne = unit, locale = 'en-US', class: cls } = Astro.props;
 const nf = new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 const all = rows.flatMap((r) => (r.compare === undefined ? [r.value] : [r.value, r.compare]));
 const lo = mode === 'bars' ? 0 : (Astro.props.min ?? Math.floor(Math.min(...all)));
@@ -56,7 +72,7 @@ const pos = (v: number) => (((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo || 
 const say = (r: Row) =>
   mode === 'dumbbell' && r.compare !== undefined
     ? `${r.label}: ${names[0]} ${nf.format(r.value)}, ${names[1]} ${nf.format(r.compare)}`
-    : `${r.label}: ${nf.format(r.value)}${unit ? ` ${unit}` : ''}`;
+    : `${r.label}: ${nf.format(r.value)}${(r.value === 1 ? unitOne : unit) ? ` ${r.value === 1 ? unitOne : unit}` : ''}`;
 ---
 
 <figure class:list={['bl', `bl--${mode}`, cls]}>
@@ -71,8 +87,9 @@ const say = (r: Row) =>
   }
   <ul class="bl__rows" aria-label={title}>
     {
-      rows.map((r) => (
-        <li class="bl__row" title={say(r)}>
+      rows.map((r) => {
+        const body = (
+          <Fragment>
           <span class="bl__label" aria-hidden="true">
             {r.label}
             {r.note && <small class="bl__note">{r.note}</small>}
@@ -97,8 +114,30 @@ const say = (r: Row) =>
             </span>
           )}
           <span class="bl__sr">{say(r)}</span>
-        </li>
-      ))
+          </Fragment>
+        );
+        return mode === 'bars' && r.items?.length ? (
+          <li class="bl__row bl__row--drawer">
+            <details name={group}>
+              <summary class="bl__sum" title={say(r)}>
+                {body}
+              </summary>
+              <ol class="bl__items">
+                {r.items.map((it) => (
+                  <li lang={it.lang}>
+                    {it.label}
+                    {it.note && <small class="bl__inote">{it.note}</small>}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </li>
+        ) : (
+          <li class="bl__row" title={say(r)}>
+            {body}
+          </li>
+        );
+      })
     }
   </ul>
   {
@@ -257,5 +296,84 @@ const say = (r: Row) =>
   }
   .bl__row:hover .bl__label {
     color: #fff;
+  }
+  /* Drawers: the summary is the row, the list opens under it. */
+  .bl__row--drawer {
+    display: block;
+  }
+  .bl__sum {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 34%) 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.6rem;
+    padding-inline: 0.25rem;
+    margin-inline: -0.25rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .bl__sum::-webkit-details-marker {
+    display: none;
+  }
+  .bl__sum:hover {
+    background: rgb(255 255 255 / 0.05);
+  }
+  .bl__sum:focus-visible {
+    outline: 2px solid var(--a);
+    outline-offset: 1px;
+  }
+  /* The chevron sits on the summary, not the label, so it stays at the row's start even when a label is in another
+     direction (an English label left untranslated on an Arabic page). Physical borders, turned by the page's direction. */
+  .bl__sum {
+    position: relative;
+    padding-inline-start: 1.2rem;
+  }
+  .bl__sum::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.35rem;
+    top: calc(0.8rem - 0.2em);
+    width: 0.4em;
+    height: 0.4em;
+    border-top: 2px solid var(--muted);
+    border-right: 2px solid var(--muted);
+    rotate: 45deg;
+  }
+  :global([dir='rtl']) .bl__sum::before {
+    rotate: 225deg;
+  }
+  details[open] > .bl__sum::before {
+    rotate: 135deg;
+    border-color: var(--a);
+  }
+  details[open] > .bl__sum .bl__label {
+    color: var(--a);
+    font-weight: 700;
+  }
+  .bl__items {
+    list-style: none;
+    margin: 0.3rem 0 0.6rem;
+    padding: 0.5rem 0.7rem;
+    columns: 2 14rem;
+    column-gap: 1.2rem;
+    border-inline-start: 2px solid var(--a);
+    background: rgb(255 255 255 / 0.03);
+    border-radius: 0 0.4rem 0.4rem 0;
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+  :global([dir='rtl']) .bl__items {
+    border-radius: 0.4rem 0 0 0.4rem;
+  }
+  .bl__items li {
+    break-inside: avoid;
+    padding-block: 0.15rem;
+  }
+  .bl__inote {
+    margin-inline-start: 0.4em;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
   }
 </style>

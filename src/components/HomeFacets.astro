@@ -6,7 +6,6 @@ import DayGallery from './reusable/DayGallery.astro';
 import BannerGallery from './reusable/BannerGallery.astro';
 import WinLossMeter from './reusable/WinLossMeter.astro';
 import '@fontsource/im-fell-english/400-italic.css';
-import Ranking from './Ranking.astro';
 import TravelerFacet from './TravelerFacet.astro';
 import MentorFacet from './MentorFacet.astro';
 import MultilingualFacet from './MultilingualFacet.astro';
@@ -18,6 +17,7 @@ import FamilyFacet from './FamilyFacet.astro';
 import GymFacet from './GymFacet.astro';
 import CyclingFacet from './CyclingFacet.astro';
 import AnimeFacet from './AnimeFacet.astro';
+import PotatoFacet from './PotatoFacet.astro';
 import BiomarkersFacet from './BiomarkersFacet.astro';
 import { Content as CyclingSources } from '../../content/cycling/sources.md';
 import LustFacet from './LustFacet.astro';
@@ -70,7 +70,7 @@ import { loadGallery, loadThemes } from '../lib/gallery';
 import { photoDate } from '../lib/photoDate';
 import { resolve } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
-import { loadRankedList } from '../lib/ranking';
+import { imdb as potatoImdb } from '../lib/potato';
 import { loadSections } from '../lib/sections';
 import { loadGamer, viewCategories } from '../lib/gamerCategories';
 import { loadBotw } from '../lib/botw';
@@ -342,8 +342,8 @@ const gamer = loadGamer();
 // The other views of the hours (#252): the four smallest categories share one grey "Other".
 const gamerViews = viewCategories(gamer.categories, 'Other');
 const CHIP_COLORS = { Steam: '#66c0f4', Xbox: '#6cc24a', PlayStation: '#5b9cff', PC: '#c3c9d9' };
-const tvShows = loadRankedList('content/tv/top39.md');
-const movies = loadRankedList('content/movies/top39.md');
+// The Potato tab's Links box (#414): my IMDb lists. The tab's numbers come from src/lib/potato.ts.
+const potatoLinks = [{ links: [{ href: potatoImdb, label: 'My watchlist on IMDb' }] }];
 const tattoos = loadSections('content/tattoos.md', 'content/tattoos');
 const mikuConcerts = loadSections('content/miku.md', 'content/miku');
 const concerts = loadSections('content/concerts.md', 'content/concerts');
@@ -1457,15 +1457,12 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-potato" aria-labelledby="tab-potato" tabindex="0" data-panel="potato" hidden={only !== 'potato'}>
       {only === 'potato' ? (
       <Fragment>
+    <LinksMenu id="potato-links" toggle="external" items={potatoLinks} />
     <div id="potato-tv" role="region" aria-labelledby="sub-potato-tv" data-sub-panel>
-      <Ranking items={tvShows}>
-        <p class="ranking-lede">My top 39 TV shows. Anime gets its own tab because of how much it means to me.</p>
-      </Ranking>
+      <PotatoFacet kind="tv" />
     </div>
     <div id="potato-movies" role="region" aria-labelledby="sub-potato-movies" data-sub-panel hidden>
-      <Ranking items={movies}>
-        <p class="ranking-lede">My top 39 movies.</p>
-      </Ranking>
+      <PotatoFacet kind="movies" />
     </div>
   </Fragment>
       ) : (
