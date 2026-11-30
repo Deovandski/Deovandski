@@ -244,6 +244,17 @@ const concertLinks: LinkItem[] = [
   { href: 'https://www.songkick.com/home', label: 'Songkick' },
   { href: 'https://philorch.ensembleartsphilly.org/tickets-and-events/2025-26-season/the-four-seasons', label: 'Philadelphia Orchestra: The Four Seasons' },
 ];
+const theaterLinks: LinkItem[] = [
+  { href: 'https://en.wikipedia.org/wiki/Madama_Butterfly', label: 'Madama Butterfly (Wikipedia)' },
+  { href: 'https://en.wikipedia.org/wiki/Un_bel_d%C3%AC_vedremo', label: 'Un bel dì vedremo (Wikipedia)' },
+  { href: 'https://www.laopera.org/discover/blog/an-inspired-puccini-composes-the-humming-chorus/', label: 'LA Opera: how Puccini wrote the Humming Chorus' },
+  { href: 'https://imslp.org/wiki/Madama_Butterfly_(Puccini,_Giacomo)', label: 'Madama Butterfly score (IMSLP)' },
+  { href: 'https://en.wikipedia.org/wiki/Giselle', label: 'Giselle (Wikipedia)' },
+  { href: 'https://imslp.org/wiki/Giselle_(Adam,_Adolphe)', label: 'Giselle score (IMSLP)' },
+  { href: 'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=897', label: 'Giselle pas de deux (Mutopia Project)' },
+  { href: 'https://www.102fmmacapa.com.br/programa/406058/os-cabucus/', label: 'Os Cabuçus on 102 FM Macapá' },
+  { href: 'http://casteloroger.blogspot.com/2011/05/verdadeira-historia-do-bar-caboclo.html', label: 'The real story of the Bar Caboclo (in Portuguese)' },
+];
 const pmLinks: LinkItem[] = [{ href: 'https://www.onecalendar.nl/', label: 'OneCalendar' }];
 const gymLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
@@ -1308,6 +1319,10 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-theater" aria-labelledby="tab-theater" tabindex="0" data-panel="theater" hidden={only !== 'theater'}>
       {only === 'theater' ? (
       <Fragment>
+    <GimmickPlay tab="theater">
+      <p slot="intro">Pixel Deo takes the stage in his king's robe. Steer his pitch onto the bars and keep the crowd on your side, or dodge the tomatoes.</p>
+    </GimmickPlay>
+    <LinksMenu id="theater-links" toggle="external" items={[{ links: theaterLinks }]} />
     <div id="theater-seen" role="region" aria-labelledby="sub-theater-seen" data-sub-panel>
       <Sections data={theater} id="theater" layout="cards" sortAlpha avatarsDir="content/theater/shows" photoAlt={(t) => `At ${t}`} />
     </div>

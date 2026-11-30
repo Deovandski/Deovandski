@@ -18,6 +18,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'pixel-pet:', label: 'Pixel pets', holds: 'each pet, one key per pet', prefix: true },
   { key: 'holy-rite', label: 'The Holy Rite', holds: 'best score and rank per path, sound on or off' },
   { key: 'bateia', label: 'Bateia (gold panning)', holds: 'the gold vial (milligrams, pans, colors), best recovery, phone motion on or off' },
+  { key: 'stage-karaoke', label: 'Stage Fright Karaoke', holds: 'best score per song, difficulty and control, and the sound setting' },
   { key: 'spud-creator', label: 'Create-a-Spud', holds: 'your last spud (every slider and pick) and its name' },
   { key: 'perfect-egg', label: 'Perfect egg', holds: 'best rating per egg, sound on or off' },
   { key: 'whack-a-miku', label: 'Whack-a-Miku', holds: 'best score' },

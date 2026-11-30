@@ -38,6 +38,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'pixel-pets', title: 'Pixel pets', tab: 'pets', tabName: 'Pets', n: 11 },
   { id: 'repo-pulse', title: 'GitHub mission control', tab: 'pm', tabName: 'Management', inline: true, n: 20 },
   { id: 'saturday-night-fever', title: 'Saturday Night Fever', tab: 'concert', tabName: 'Concert', inline: true, n: 12 },
+  { id: 'stage-fright-karaoke', title: 'Stage Fright Karaoke', tab: 'theater', tabName: 'Theater & Opera', n: 30 },
   { id: 'tattoo-skin', title: 'Tattoo practice skin', tab: 'tattoo', tabName: 'Tattoo', n: 13 },
   { id: 'terminal-typer', title: 'Type like a hacker', tab: 'dev', tabName: 'Developer', inline: true, n: 19 },
   { id: 'vhs-pile', title: 'VHS pile', tab: 'botw', tabName: 'BOTW', inline: true, n: 14 },
