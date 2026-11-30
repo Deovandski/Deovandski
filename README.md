@@ -33,6 +33,7 @@ Want to reach out? Find me on [LinkedIn](https://www.linkedin.com/in/deovandski)
 |---|---|---|---|
 | [Superb-Hawk](https://github.com/Deovandski/Superb-Hawk) | A horizontal wave defense game: a college project built on XNA, brought back to life in Godot | [Website](https://deovandski.github.io/Superb-Hawk/) · [Play v1](https://deovandski.github.io/Superb-Hawk/v1/) · [Play v2](https://deovandski.github.io/Superb-Hawk/v2/) | 2026 |
 | [The-League-of-Stench](https://github.com/Deovandski/The-League-of-Stench) | A goofball superhero story my mother and I made up when I was a kid, now a minigame party game | [Website](https://deovandski.github.io/The-League-of-Stench/) · [Play](https://deovandski.github.io/The-League-of-Stench/play/) | 2026 |
+| [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
 
 ### 🛠️ Tools and learning
 
@@ -42,13 +43,12 @@ Want to reach out? Find me on [LinkedIn](https://www.linkedin.com/in/deovandski)
 | [Deo-keyboard-tester](https://github.com/Deovandski/Deo-keyboard-tester) | A keyboard tester in Miku colours, my first project with Claude Code (and a React.js refresher) | [Website](https://deovandski.github.io/Deo-keyboard-tester/) | 2026 |
 | [Deo-Scripts](https://github.com/Deovandski/Deo-Scripts) | My PowerShell, Batch and other scripts: backups, photo clean-up and more | — | 2026 |
 | [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template) | The shared template for all my repos: AI disclosure, 14 languages, website build and more | [Website](https://deovandski.github.io/Deovandski-repo-template/) | 2026 |
-| [Deo-ASPNET5-API-Workshop](https://github.com/Deovandski/Deo-ASPNET5-API-Workshop) | What came out of an ASP.NET 5 API workshop I attended | — | 2021 |
 
-### 🦕 Real old stuff (before 2020)
+### 🦕 Real old stuff
 
 | Repo | What it is | Related | Since |
 |---|---|---|---|
-| [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
+| [Deo-ASPNET5-API-Workshop](https://github.com/Deovandski/Deo-ASPNET5-API-Workshop) | What came out of an ASP.NET 5 API workshop I attended | — | 2021 |
 | [monitor-fluffy](https://github.com/Deovandski/monitor-fluffy) | Records audio and plays sounds at random so Fluffy doesn't bother the neighbors when she's home alone | — | 2019 |
 | [DSP_KOS](https://github.com/Deovandski/DSP_KOS) | Deo's Space Program: Kerbal Operating System scripts for Kerbal Space Program | — | 2017 |
 | [deo-embercli-guide](https://github.com/Deovandski/deo-embercli-guide) | My guide to Ember CLI | — | 2016 |
