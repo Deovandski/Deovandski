@@ -1150,6 +1150,9 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-biomarkers" aria-labelledby="tab-biomarkers" tabindex="0" data-panel="biomarkers" hidden={only !== 'biomarkers'}>
       {only === 'biomarkers' ? (
       <Fragment>
+    <GimmickPlay tab="biomarkers">
+      <p slot="intro">The body is the temple. Keep Deo’s for a week, and see the real mornings his watch logged after days like the ones you plan.</p>
+    </GimmickPlay>
     <LinksMenu
       id="biomarkers-links"
       toggle="external"

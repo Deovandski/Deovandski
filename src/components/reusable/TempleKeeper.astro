@@ -1,0 +1,393 @@
+---
+/**
+ * TempleKeeper: "Temple Keeper, a week in Deo's body" (#424). You plan seven days of Deo's life (what exercise, when he
+ * goes to bed), each with a "life happens" card that takes an option away, and every next morning is a REAL morning
+ * from his watch: one that followed a day like the one you planned. So you learn what actually works for his body, luck
+ * included. Each morning gets a Temple score against his own normal; the week ends with a grade, a chart and which kind
+ * of day gave him his best mornings in the data.
+ *
+ * Reusable on purpose: no site imports. The game's code loads with import() the first time it's on screen
+ * (temple-keeper/game.ts), and the data is fetched when the first week starts.
+ *
+ *   <TempleKeeper src="/biomarkers.json" />
+ *   <TempleKeeper src={url('/biomarkers.json')} saveKey="temple-keeper" />
+ *
+ * Props:
+ *   src      URL of the Biomarker Lab's columns: { dates: [...], rhr, hrv, sleepScore, sleepMin, bedH, ready,
+ *            exWalk, exBike, exCardio, exRun, exStrength, exOther } (arrays, one entry per day, null when missing).
+ *   saveKey  local storage key for the best week and weeks played ('' saves nothing). Default 'temple-keeper'.
+ *   label    what it is, for screen readers.
+ *
+ * Theming: --tk-accent (default #f2c14e), --tk-bg (default #0f1626).
+ *
+ * Accessible: real radio groups and buttons; the morning's numbers are text; each step is announced. Reduced motion:
+ * no night-to-morning fade, and the heartbeat line stands still.
+ */
+interface Props {
+  src: string;
+  saveKey?: string;
+  label?: string;
+}
+const { src, saveKey = 'temple-keeper', label = 'Temple Keeper: plan a week of Deo’s days and see the real mornings that followed days like them.' } = Astro.props;
+const KINDS = [
+  ['rest', '🛋️', 'Rest day'],
+  ['walk', '🚶', 'A walk'],
+  ['bike', '🚴', 'A bike ride'],
+  ['cardio', '🏋️', 'Cardio (elliptical, rowing)'],
+  ['run', '🏃', 'A run'],
+  ['other', '🏊', 'Something else (a swim, a sport)'],
+];
+const BEDS = [
+  ['early', '🌙', 'Bed before 11 pm'],
+  ['mid', '🕛', 'Bed 11 pm to midnight'],
+  ['late', '🦉', 'Bed after midnight'],
+];
+const CARDS = [
+  ['normal', '📅', 'An ordinary day. Your call.'],
+  ['rain', '🌧️', 'Rain all day: no bike ride, no run.'],
+  ['deadline', '💻', 'A deadline at work: bed after midnight, no way around it.'],
+  ['friends', '🍻', 'Friends in town: no early night.'],
+  ['lazy', '🛌', 'Lazy Sunday mood: rest or a walk, nothing more.'],
+  ['gym', '🚧', 'The gym is closed: no cardio machines.'],
+  ['early', '⏰', 'An early start tomorrow: no staying up past midnight.'],
+];
+---
+
+<div class="tk" data-temple-keeper data-src={src} data-save-key={saveKey} role="group" aria-label={label}>
+  <div class="tk__strings" hidden data-llms-skip>
+    {KINDS.map(([k, , t]) => <span data-k={`kind-${k}`}>{t}</span>)}
+    {BEDS.map(([k, , t]) => <span data-k={`bed-${k}`}>{t}</span>)}
+    {CARDS.map(([k, , t]) => <span data-k={`card-${k}`}>{t}</span>)}
+    <span data-k="day">Day {'{n}'} of 7</span>
+    <span data-k="loading">Opening Deo’s watch data…</span>
+    <span data-k="loadFail">The data didn’t load. Check the connection and try again.</span>
+    <span data-k="real">This morning really happened: {'{date}'}</span>
+    <span data-k="pool">One of {'{n}'} real mornings after a day like that.</span>
+    <span data-k="poolFew">Only {'{n}'} nights like that in the data, so this morning followed a day of “{'{kind}'}”, any bedtime.</span>
+    <span data-k="sleeping">Deo is asleep…</span>
+    <span data-k="score">Temple score: {'{n}'}</span>
+    <span data-k="rhr">Resting heart rate</span>
+    <span data-k="hrv">HRV</span>
+    <span data-k="sleepScore">Sleep score</span>
+    <span data-k="sleepMin">Asleep</span>
+    <span data-k="bpm">{'{n}'} bpm</span>
+    <span data-k="ms">{'{n}'} ms</span>
+    <span data-k="hm">{'{h}'} h {'{m}'} min</span>
+    <span data-k="better">better than {'{n}'}% of his mornings</span>
+    <span data-k="mood-0">Wrecked. Coffee, please.</span>
+    <span data-k="mood-1">Groggy, but alive.</span>
+    <span data-k="mood-2">A solid morning.</span>
+    <span data-k="mood-3">Fresh as a new temple!</span>
+    <span data-k="grade-4">Temple of gold</span>
+    <span data-k="grade-3">Well kept</span>
+    <span data-k="grade-2">Needs some dusting</span>
+    <span data-k="grade-1">Cracks in the walls</span>
+    <span data-k="grade-0">Ruins</span>
+    <span data-k="weekScore">Week average: {'{n}'}</span>
+    <span data-k="best">Your best week: {'{n}'}</span>
+    <span data-k="newBest">New best week!</span>
+    <span data-k="insightBest">In all of Deo’s data, his best mornings follow “{'{kind}'}” + “{'{bed}'}”: {'{n}'} on average, over {'{count}'} mornings.</span>
+    <span data-k="insightWorst">His worst: “{'{kind}'}” + “{'{bed}'}”: {'{n}'} on average, over {'{count}'} mornings.</span>
+    <span data-k="nextDay">Next day ▶</span>
+    <span data-k="seeWeek">See the week ▶</span>
+    <span data-k="dayShort">D{'{n}'}</span>
+    <span data-k="summary">Best week: {'{n}'}</span>
+  </div>
+
+  <canvas class="tk__scene" width="360" height="150" aria-hidden="true" data-tk-scene></canvas>
+
+  <div class="tk__panel" data-tk-intro>
+    <p class="tk__lead">The body is the temple. Keep Deo’s for a week: plan each day, then see the real morning that followed a day like it.</p>
+    <p class="tk__best" data-tk-intro-best></p>
+    <button type="button" class="tk__btn tk__btn--main" data-tk-start>🏛️ Begin the week</button>
+  </div>
+
+  <form class="tk__panel" data-tk-plan hidden>
+    <p class="tk__day" data-tk-day></p>
+    <p class="tk__card" data-tk-card></p>
+    <fieldset class="tk__group">
+      <legend>What Deo does today</legend>
+      <div class="tk__pills">
+        {
+          KINDS.map(([k, e, t], i) => (
+            <label class="tk__pill">
+              <input type="radio" name="kind" value={k} checked={i === 0} />
+              <span>
+                <span aria-hidden="true">{e}</span> {t}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <fieldset class="tk__group">
+      <legend>When he goes to bed</legend>
+      <div class="tk__pills">
+        {
+          BEDS.map(([k, e, t], i) => (
+            <label class="tk__pill">
+              <input type="radio" name="bed" value={k} checked={i === 1} />
+              <span>
+                <span aria-hidden="true">{e}</span> {t}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <button type="submit" class="tk__btn tk__btn--main">🌙 Sleep on it</button>
+  </form>
+
+  <div class="tk__panel" data-tk-morning hidden>
+    <p class="tk__date" data-tk-date></p>
+    <canvas class="tk__ecg" width="360" height="40" aria-hidden="true" data-tk-ecg></canvas>
+    <div class="tk__tiles">
+      <div class="tk__tile"><span data-tk-l="rhr"></span><b data-tk-v="rhr" translate="no"></b><i data-tk-p="rhr"></i></div>
+      <div class="tk__tile"><span data-tk-l="hrv"></span><b data-tk-v="hrv" translate="no"></b><i data-tk-p="hrv"></i></div>
+      <div class="tk__tile"><span data-tk-l="sleepScore"></span><b data-tk-v="sleepScore" translate="no"></b><i data-tk-p="sleepScore"></i></div>
+      <div class="tk__tile"><span data-tk-l="sleepMin"></span><b data-tk-v="sleepMin" translate="no"></b><i data-tk-p="sleepMin"></i></div>
+    </div>
+    <p class="tk__score" data-tk-score></p>
+    <p class="tk__mood" data-tk-mood></p>
+    <p class="tk__note" data-tk-note></p>
+    <button type="button" class="tk__btn tk__btn--main" data-tk-next>Next day ▶</button>
+  </div>
+
+  <div class="tk__panel" data-tk-end hidden>
+    <p class="tk__grade" data-tk-grade></p>
+    <p data-tk-week></p>
+    <div class="tk__chart" data-tk-chart></div>
+    <p class="tk__best" data-tk-end-best></p>
+    <p class="tk__note" data-tk-insight></p>
+    <p class="tk__note" data-tk-insight2></p>
+    <button type="button" class="tk__btn tk__btn--main" data-tk-again>↻ Another week</button>
+  </div>
+  <p class="tk__status" role="status" aria-live="polite" data-tk-status></p>
+</div>
+
+<style is:global>
+  /* Global (every class starts with tk__): the chart's bars are made by the script, so scoped styles would miss them. */
+  .tk {
+    --accent: var(--tk-accent, #f2c14e);
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.7rem;
+    border-radius: 0.8rem;
+    background: var(--tk-bg, #0f1626);
+    color: #eef2f8;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .tk__scene {
+    width: 100%;
+    max-width: 36rem;
+    justify-self: center;
+    height: auto;
+    aspect-ratio: 360 / 150;
+    image-rendering: pixelated;
+    border-radius: 0.5rem;
+  }
+  .tk__panel {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .tk__panel[hidden] {
+    display: none;
+  }
+  .tk__panel p {
+    margin: 0;
+  }
+  .tk__lead {
+    font-size: 0.95rem;
+  }
+  .tk__day {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .tk__card {
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+    font-weight: 700;
+  }
+  .tk__group {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .tk__group legend {
+    padding: 0;
+    margin-bottom: 0.3rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .tk__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tk__pill {
+    position: relative;
+  }
+  .tk__pill input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .tk__pill > span {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 99px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.05);
+    font-size: 0.85rem;
+  }
+  .tk__pill input:checked + span {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .tk__pill input:disabled + span {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+  .tk__pill input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tk__btn {
+    justify-self: start;
+    font: inherit;
+    color: inherit;
+    font-size: 0.95rem;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 99px;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+  }
+  .tk__btn--main {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #22180a;
+    font-weight: 800;
+  }
+  .tk__btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tk__date {
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+  .tk__ecg {
+    width: 100%;
+    height: 2.5rem;
+    border-radius: 0.4rem;
+    background: #06100c;
+  }
+  .tk__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.4rem;
+  }
+  .tk__tile {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.5rem;
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .tk__tile span {
+    font-size: 0.72rem;
+    opacity: 0.8;
+  }
+  .tk__tile b {
+    font-size: calc(20px * var(--scale, 1));
+    font-variant-numeric: tabular-nums;
+  }
+  .tk__tile i {
+    font-style: normal;
+    font-size: 0.7rem;
+    color: var(--p-color, #9fb3c8);
+  }
+  .tk__score {
+    font-size: calc(22px * var(--scale, 1));
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .tk__mood {
+    font-weight: 700;
+  }
+  .tk__note {
+    font-size: 0.82rem;
+    opacity: 0.8;
+  }
+  .tk__grade {
+    font-size: calc(28px * var(--scale, 1));
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .tk__best {
+    color: #5fd068;
+    font-weight: 700;
+  }
+  .tk__chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+    align-items: end;
+    max-width: 28rem;
+  }
+  .tk__bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.15rem;
+    height: 8rem;
+    text-align: center;
+    font-size: 0.7rem;
+  }
+  .tk__bar i {
+    display: block;
+    height: calc(var(--v, 50) * 0.055rem);
+    border-radius: 0.3rem 0.3rem 0 0;
+    background: var(--c, var(--accent));
+  }
+  .tk__bar b {
+    font-variant-numeric: tabular-nums;
+  }
+  .tk__status {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  // The game's code (and pixel Deo) loads the first time it's on screen: temple-keeper/game.ts.
+  const boot = (root: HTMLElement) => {
+    if (root.dataset.tkBoot) return;
+    root.dataset.tkBoot = '1';
+    root.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      import('./temple-keeper/game').then((m) => m.setUp(root));
+    });
+    io.observe(root);
+  };
+  const scan = (el: ParentNode) => el.querySelectorAll<HTMLElement>('[data-temple-keeper]').forEach(boot);
+  scan(document);
+  document.addEventListener('panel:loaded', (e) => scan(e.target as HTMLElement));
+</script>

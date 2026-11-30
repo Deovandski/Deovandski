@@ -22,6 +22,7 @@ and a project without translations just shows the English.
 | [RouteMap.astro](RouteMap.astro) | A map that joins places with a curved great-circle line, kept inside the area you choose, with pinch and button zoom. Leaflet plus your own outline file: no API key, no tile server, no tracking. | Family tab (Itaituba → Fargo) |
 | [PhotoGrid.astro](PhotoGrid.astro) | A grid of square photo cards, each captioned with a short description or the date the photo was taken (`--/--/----` when unknown). Photos carry data attributes for one shared lightbox. | Pets, Fishing, Photographer, Family (descriptions), Painting/Drawing (dates), Cooking (inside DayGallery) |
 | [StageKaraoke.astro](StageKaraoke.astro) + [stage-karaoke/songs.ts](stage-karaoke/songs.ts) | Stage Fright Karaoke: pixel Deo sings on a theater stage while bars scroll in on a pitch lane, like the Yakuza karaoke. Steer by dragging (or ↑ ↓), or sing into the microphone (pitch found on the device, nothing recorded or sent). Casual or Passionate. A hype meter runs the show: spotlights, phone lights, confetti and roses when it's high; dim lights, yawns and people leaving when it's low; boos, rude gestures and tomatoes that stick to Deo at the bottom. Five ~30 s 8-bit songs (three public domain with their real words and a subtitle, two originals with stand-in words), synthesized with Web Audio. Saves the best score per song. | Theater & Opera tab (#421) |
+| [TempleKeeper.astro](TempleKeeper.astro) + [temple-keeper/game.ts](temple-keeper/game.ts) | Temple Keeper: plan seven days of Deo's life (exercise and bedtime), each with a "life happens" card that takes an option away, and every next morning is a real one from his watch data that followed a day like it (resting heart rate, HRV, sleep score, time asleep, and its date). A Temple score per morning against his own normal, a heartbeat line at that morning's real resting heart rate, pixel Deo waking up happy or wrecked, and a week report with a chart and his best and worst kind of day in the data. Saves the best week. | Biomarker Lab tab (#424) |
 | [ThemeGallery.astro](ThemeGallery.astro) | A photo gallery split into themes: a flat ReelPicker row of theme cards (cover photo, name, photo count) to flip left and right, and the grid below swaps to that theme's photos. Built from ReelPicker and PhotoGrid. | Photographer tab (#316) |
 | [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on BannerGallery. | Cooking tab (#320) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board/Card Games tab (one banner per game, #117); Cooking (through DayGallery) |
@@ -398,6 +399,34 @@ hidden tabs. Scroll-wheel zoom turns on only after a click, so it never takes ov
 pinch and the +/− buttons always work. Theme it with `--route-map-sea`, `--route-map-land`,
 `--route-map-border`, `--route-map-line`, `--route-map-pin`, `--route-map-label-bg` and
 `--route-map-label-ink`.
+
+## TempleKeeper
+
+```astro
+---
+import TempleKeeper from './reusable/TempleKeeper.astro';
+---
+<TempleKeeper src="/biomarkers.json" />
+<TempleKeeper src={url('/biomarkers.json')} saveKey="temple-keeper" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `src` | (required) | URL of the Biomarker Lab's columns (`/biomarkers.json`): `dates` and, one entry per day, `rhr`, `hrv`, `sleepScore`, `sleepMin`, `bedH` and the exercise minutes `exWalk`, `exBike`, `exCardio`, `exRun`, `exStrength`, `exOther`. |
+| `saveKey` | `'temple-keeper'` | Local storage key for the best week score and weeks played. `''` saves nothing. |
+| `label` | a short description | What it is, for screen readers. |
+
+How a morning is picked (`temple-keeper/game.ts`): each day's kind is its biggest exercise column (10 minutes or more;
+strength counts with "something else"), otherwise a rest day; its bedtime is the next day's `bedH` (before 11 pm, 11 pm to
+midnight, after midnight), since a night belongs to the day you wake up. The morning shown is drawn at random from the real
+next mornings that match, never twice in a week; with fewer than 3 of them, the bedtime is let go and the game says so.
+The Temple score is how that morning ranks among all of his mornings (lower resting heart rate, higher HRV, sleep score
+and time asleep), averaged, 0 to 100. The week report adds his best and worst kind of day over the whole data (kinds
+with 8 mornings or more).
+
+The game's code loads with `import()` the first time it's on screen, and the data when the first week starts. Theme with
+`--tk-accent` and `--tk-bg`. Reduced motion: no night pause, and the heartbeat line stands still; the line only moves while
+the morning is on screen.
 
 ## MemoryMatch
 
