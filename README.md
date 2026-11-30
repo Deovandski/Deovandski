@@ -10,8 +10,6 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 🌐 **Everything else lives on my site:** dev, author, mentor, traveler, gamer, anime, D&D, Miku, cat dad and more facets of my life at
 [deovandski.com](https://deovandski.com/)
 
-Want to reach out? Find me on [LinkedIn](https://www.linkedin.com/in/deovandski).
-
 ### 🌐 My site
 
 | Repo | What it is | Related | Since |
