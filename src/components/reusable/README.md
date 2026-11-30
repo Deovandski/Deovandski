@@ -31,6 +31,7 @@ and a project without translations just shows the English.
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
 | [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". A row can be a drawer that opens to its list (a genre to its titles). No script. | Anime tab, Taste DNA (#396); Potato tab, both sub-tabs (#414) |
+| [SpudCreator.astro](SpudCreator.astro) + [spud/draw.ts](spud/draw.ts) | Create-a-Spud: a big-budget RPG character creator for a potato. Ten tabs and about 80 sliders and pickers (eye height to two decimals, ancestral dirt, a lump pattern), presets (generic ones, Deo, and #HusbandOutWorld characters), Surprise me, a camera (front, side, back, or drag to turn), a name with a fake "can never change it" pop-up, loading-screen tips between tabs, and a 1080 x 1350 PNG to download with the name on it. All SVG drawn in code. Saves the last spud in local storage. | Potato tab (#416) |
 | [SplitBar.astro](SplitBar.astro) | One bar split into its parts in a fixed, colour-blind-checked colour order, with a legend giving each part's number and share. No script. | Anime tab, Taste DNA (#396) |
 | [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. | Tech Specs page (#401) |
 | [NavMenu.astro](NavMenu.astro) | A site's main menu: a row of pill links on wide screens; on phones one button with the current page's name and a ▾ that drops down every link. Built on `<details>` (works without JavaScript); Esc, a press outside or following a link closes it. | The header on every page (`src/layouts/Base.astro`, #401) |
@@ -1789,6 +1790,31 @@ import BarList from './reusable/BarList.astro';
 
 Drawers are `<details>`, so they open with the keyboard and without JavaScript. Theme with `--bl-a` (bars and the value dot), `--bl-b` (the compare dot), `--bl-track`, `--bl-ink`, `--bl-muted`, and `--surface`
 (the ring around the dots). Numbers are written at the end of each bar; text stays in the ink colours.
+
+## SpudCreator
+
+```astro
+---
+import SpudCreator from './reusable/SpudCreator.astro';
+---
+<SpudCreator />
+<SpudCreator saveKey="spud-creator" site="deovandski.com" credit="Character spuds drawn from the #HusbandOutWorld character sheets." />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `saveKey` | `'spud-creator'` | Local storage key for the last spud and its name. `''` saves nothing. |
+| `site` | `''` | Small text in a corner of the downloaded picture. `''` for none. |
+| `credit` | `''` | A line under the character presets, saying where they come from. |
+| `label` | a short description | What it is, for screen readers. |
+
+The drawing is `spud/draw.ts` (no DOM, no imports): `drawSpud(settings, id, view)` returns the SVG, `CONTROLS` lists every
+tab and control with its English label, and `PRESETS` lists the presets. The component builds its controls from `CONTROLS`,
+so a new slider is one line there plus the drawing code that uses it. The first picture is drawn at build time.
+
+Theme with `--spud-accent` (gold), `--spud-bg` and `--spud-ink`. Sliders are range inputs, pickers are selects with ‹ ›,
+colors are radio groups, and the tabs are real tabs. A live line describes the spud in words. Reduced motion turns off the
+googly-eye wobble and the fake loading. The download is drawn on a canvas in the browser; nothing is uploaded.
 
 ## SplitBar
 

@@ -17,6 +17,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'around-the-world', title: 'Around the World in 80 Gears', tab: 'cycling', tabName: 'Cycling', inline: true, n: 1 },
   { id: 'balls-farm', title: 'Balls farm', tab: 'mentor', tabName: 'Mentor', n: 2 },
   { id: 'bateia', title: 'Bateia: pan for gold', tab: 'family', tabName: 'Family', inline: true, n: 27 },
+  { id: 'create-a-spud', title: 'Create-a-Spud', tab: 'potato', tabName: 'Potato', inline: true, n: 29 },
   { id: 'death-clock', title: 'Your death clock vs mine', tab: 'death', tabName: 'Death', n: 24 },
   { id: 'deo-vs-crowd', title: 'Deo vs. the Crowd', tab: 'anime', tabName: 'Anime', inline: true, n: 26 },
   { id: 'dice-tray', title: 'Dice tray', tab: 'dnd', tabName: 'D&D', inline: true, n: 3 },

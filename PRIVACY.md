@@ -13,6 +13,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the pixel pets (`pixel-pet:<name>`);
 - Bateia's gold vial (the milligrams, pans and colors you've panned), your best recovery and whether you let it use your phone's motion (`bateia`; the motion sensors are read only while you pan, and nothing is sent);
 - Cook the perfect egg's best rating per egg and its sound setting (`perfect-egg`);
+- Create-a-Spud's last spud (every slider and pick) and its name (`spud-creator`; the picture you download is made in your browser and never uploaded);
 - the Holy Rite's best score and rank per path, and its sound setting (`holy-rite`);
 - Whack-a-Miku's best score (`whack-a-miku`);
 - Guess the macros' best round and how many rounds you've played (`macro-guess`);

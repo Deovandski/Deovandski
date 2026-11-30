@@ -343,7 +343,10 @@ const gamer = loadGamer();
 const gamerViews = viewCategories(gamer.categories, 'Other');
 const CHIP_COLORS = { Steam: '#66c0f4', Xbox: '#6cc24a', PlayStation: '#5b9cff', PC: '#c3c9d9' };
 // The Potato tab's Links box (#414): my IMDb lists. The tab's numbers come from src/lib/potato.ts.
-const potatoLinks = [{ links: [{ href: potatoImdb, label: 'My watchlist on IMDb' }] }];
+const potatoLinks = [
+  { links: [{ href: potatoImdb, label: 'My watchlist on IMDb' }] },
+  { style: 'secondary' as const, links: [{ href: 'https://www.husbandoutworld.com/lore/characters/', label: 'The #HusbandOutWorld characters behind the spuds' }] },
+];
 const tattoos = loadSections('content/tattoos.md', 'content/tattoos');
 const mikuConcerts = loadSections('content/miku.md', 'content/miku');
 const concerts = loadSections('content/concerts.md', 'content/concerts');
@@ -1457,6 +1460,7 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-potato" aria-labelledby="tab-potato" tabindex="0" data-panel="potato" hidden={only !== 'potato'}>
       {only === 'potato' ? (
       <Fragment>
+    <GimmickPlay tab="potato" />
     <LinksMenu id="potato-links" toggle="external" items={potatoLinks} />
     <div id="potato-tv" role="region" aria-labelledby="sub-potato-tv" data-sub-panel>
       <PotatoFacet kind="tv" />
