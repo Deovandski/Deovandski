@@ -37,7 +37,7 @@ Want to reach out? Find me on [LinkedIn](https://www.linkedin.com/in/deovandski)
 | [The-League-of-Stench](https://github.com/Deovandski/The-League-of-Stench) | A goofball superhero story my mother and I made up when I was a kid, now a minigame party game | [Website](https://deovandski.github.io/The-League-of-Stench/) · [Play](https://deovandski.github.io/The-League-of-Stench/play/) | 2026 |
 | [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
 
-### 🛠️ Tools and learning
+### 🛠️ Tools
 
 | Repo | What it is | Related | Since |
 |---|---|---|---|
