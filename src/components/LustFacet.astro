@@ -2,6 +2,9 @@
 import { Content } from '../../content/lust.md';
 import { url } from '../lib/url';
 import EasterEggBanner from './reusable/EasterEggBanner.astro';
+import { branches } from '../lib/facets';
+// The other facets in Lust's branch (Philosophy): the "didn't take the bait" banner needs one of them opened first.
+const siblings = (branches.find((b) => b.facets.includes('lust'))?.facets ?? []).filter((id) => id !== 'lust');
 ---
 
 <!-- Two banners: one when Lust is the first facet the visitor opens, one when they opened another facet first. -->
@@ -14,7 +17,7 @@ import EasterEggBanner from './reusable/EasterEggBanner.astro';
   <p>Zero tracking, zero metrics. I'll never know, so if you see me out in the wild, brag about it. 😉</p>
 </EasterEggBanner>
 
-<div class="lust">
+<div class="lust" data-lust-siblings={siblings.join(' ')}>
   <Content />
 </div>
 
@@ -26,25 +29,28 @@ import EasterEggBanner from './reusable/EasterEggBanner.astro';
 </style>
 
 <script>
-  // The first time the Lust facet is opened, show a banner: "Ara ara~" if it's the first facet the visitor opened,
-  // or the "you didn't take the bait" one if they opened another facet first. Only facets the visitor opens
-  // themselves count ('user'); growing or folding branches in the tree, other clicks on the page, and links
-  // (#lust or #sex on arrival, links between facets) don't. The tree announces each open with a `facetopen` event.
+  // The first time the Lust facet is opened, show a banner: "Ara ara~" if it's the first facet the visitor opened, or the
+  // "you didn't take the bait" one if they opened another facet in Philosophy (Lust's own branch) before it. Opened from
+  // anywhere else first, it shows neither (Deo's rule). Only facets the visitor opens themselves count ('user'); growing
+  // or folding branches in the tree, other clicks on the page, and links (#lust or #sex on arrival, links between facets)
+  // don't. The tree announces each open with a `facetopen` event, with the facets opened so far (`opened`).
   const banners = {
     first: document.querySelector<HTMLElement>('[data-egg="lust-first"]'),
     later: document.querySelector<HTMLElement>('[data-egg="lust-later"]'),
   };
+  const siblings = (document.querySelector<HTMLElement>('[data-lust-siblings]')?.dataset.lustSiblings ?? '').split(' ').filter(Boolean);
   let firstFacet: string | null = null;
-  let shown = false;
-  // The home page loads this tab only when it opens (#406), after the visitor's first pick: the tree says which facet
-  // that was (`first`).
+  let decided = false;
+  // The home page loads this tab only when it opens (#406), after the visitor's first picks: the tree says which facet
+  // came first (`first`) and every one opened so far (`opened`).
   document.addEventListener('facetopen', (e) => {
-    const { id, source, first } = (e as CustomEvent<{ id: string; source: 'user' | 'hash'; first?: string }>).detail;
+    const { id, source, first, opened } = (e as CustomEvent<{ id: string; source: 'user' | 'hash'; first?: string; opened?: string[] }>).detail;
     if (source !== 'user') return;
     firstFacet ??= first ?? id;
-    if (id !== 'lust' || shown) return;
-    const banner = firstFacet === 'lust' ? banners.first : banners.later;
+    if (id !== 'lust' || decided) return;
+    decided = true; // decided on Lust's first open only: opening it again later never shows a banner
+    const before = (opened ?? [id]).slice(0, (opened ?? [id]).indexOf('lust'));
+    const banner = firstFacet === 'lust' ? banners.first : before.some((f) => siblings.includes(f)) ? banners.later : null;
     if (banner) banner.hidden = false; // EasterEggBanner loads the picture and handles Close
-    shown = true;
   });
 </script>
