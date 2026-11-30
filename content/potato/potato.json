@@ -3,8 +3,12 @@
   "imdb": "https://www.imdb.com/user/p.5z5wgt4vlyopz76wehnttpb7ju/watchlist/?ref_=hm_nv_urwls_all",
   "tv": [
     { "t": "American Dad!", "y": 2005, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "The Big Bang Theory", "y": 2007, "g": ["Comedy"] },
+    { "t": "The Boys", "y": 2019, "g": ["Action", "Comedy", "Crime"] },
     { "t": "Breaking Bad", "y": 2008, "g": ["Crime", "Drama", "Thriller"] },
     { "t": "Chernobyl", "y": 2019, "g": ["Drama", "History", "Thriller"] },
+    { "t": "Dahmer – Monster: The Jeffrey Dahmer Story", "y": 2022, "g": ["Biography", "Crime", "Drama"] },
+    { "t": "The Daily Show (with Jon Stewart)", "y": 1996, "g": ["Comedy", "News", "Talk Show"] },
     { "t": "El Chavo del Ocho", "y": 1973, "g": ["Comedy", "Family"] },
     { "t": "Euphoria", "y": 2019, "g": ["Drama"] },
     { "t": "Fallout", "y": 2024, "g": ["Action", "Adventure", "Drama"] },
@@ -22,11 +26,11 @@
     { "t": "Shaun the Sheep", "y": 2007, "g": ["Animation", "Comedy", "Family"], "a": true },
     { "t": "Signs of a Psychopath", "y": 2020, "g": ["Documentary", "Crime"] },
     { "t": "Silicon Valley", "y": 2014, "g": ["Comedy"] },
-    { "t": "South Park", "y": 1997, "g": ["Animation", "Comedy"], "a": true },
-    { "t": "Stranger Things", "y": 2016, "g": ["Drama", "Fantasy", "Horror"] },
-    { "t": "The Boys", "y": 2019, "g": ["Action", "Comedy", "Crime"] },
-    { "t": "The Daily Show (with Jon Stewart)", "y": 1996, "g": ["Comedy", "News", "Talk Show"] },
     { "t": "The Simpsons", "y": 1989, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "South Park", "y": 1997, "g": ["Animation", "Comedy"], "a": true },
+    { "t": "Squid Game", "y": 2021, "g": ["Action", "Drama", "Thriller"] },
+    { "t": "Stranger Things", "y": 2016, "g": ["Drama", "Fantasy", "Horror"] },
+    { "t": "Takeshi's Castle", "y": 1986, "g": ["Comedy", "Game Show"] },
     { "t": "Tosh.0", "y": 2009, "g": ["Comedy", "Talk Show"] },
     { "t": "V", "y": 2009, "g": ["Action", "Drama", "Sci-Fi"] },
     { "t": "Westworld", "y": 2016, "g": ["Drama", "Mystery", "Sci-Fi"] },
@@ -63,10 +67,32 @@
       ]
     },
     {
+      "name": "Beetlejuice",
+      "films": [
+        { "t": "Beetlejuice", "y": 1988, "g": ["Comedy", "Fantasy"] },
+        { "t": "Beetlejuice Beetlejuice", "y": 2024, "g": ["Comedy", "Fantasy", "Horror"] }
+      ]
+    },
+    {
       "name": "Blade Runner",
       "films": [
         { "t": "Blade Runner", "y": 1982, "g": ["Action", "Drama", "Sci-Fi"] },
         { "t": "Blade Runner 2049", "y": 2017, "g": ["Action", "Drama", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Deadpool",
+      "films": [
+        { "t": "Deadpool", "y": 2016, "g": ["Action", "Comedy", "Sci-Fi"] },
+        { "t": "Deadpool 2", "y": 2018, "g": ["Action", "Comedy", "Sci-Fi"] },
+        { "t": "Deadpool & Wolverine", "y": 2024, "g": ["Action", "Comedy", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "Doctor Strange",
+      "films": [
+        { "t": "Doctor Strange", "y": 2016, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "Doctor Strange in the Multiverse of Madness", "y": 2022, "g": ["Action", "Adventure", "Fantasy"] }
       ]
     },
     {
@@ -84,6 +110,21 @@
         { "t": "Ghostbusters", "y": 2016, "g": ["Action", "Comedy", "Fantasy"] },
         { "t": "Ghostbusters: Afterlife", "y": 2021, "g": ["Adventure", "Comedy", "Fantasy"] },
         { "t": "Ghostbusters: Frozen Empire", "y": 2024, "g": ["Adventure", "Comedy", "Fantasy"] }
+      ]
+    },
+    {
+      "name": "Gremlins",
+      "films": [
+        { "t": "Gremlins", "y": 1984, "g": ["Comedy", "Fantasy", "Horror"] },
+        { "t": "Gremlins 2: The New Batch", "y": 1990, "g": ["Comedy", "Fantasy", "Horror"] }
+      ]
+    },
+    {
+      "name": "Guardians of the Galaxy",
+      "films": [
+        { "t": "Guardians of the Galaxy", "y": 2014, "g": ["Action", "Adventure", "Comedy"] },
+        { "t": "Guardians of the Galaxy Vol. 2", "y": 2017, "g": ["Action", "Adventure", "Comedy"] },
+        { "t": "Guardians of the Galaxy Vol. 3", "y": 2023, "g": ["Action", "Adventure", "Comedy"] }
       ]
     },
     {
@@ -161,6 +202,14 @@
       ]
     },
     {
+      "name": "The Mummy",
+      "films": [
+        { "t": "The Mummy", "y": 1999, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Mummy Returns", "y": 2001, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Mummy: Tomb of the Dragon Emperor", "y": 2008, "g": ["Action", "Adventure", "Fantasy"] }
+      ]
+    },
+    {
       "name": "The Naked Gun",
       "films": [
         { "t": "The Naked Gun: From the Files of Police Squad!", "y": 1988, "g": ["Comedy", "Crime"] },
@@ -209,6 +258,13 @@
       ]
     },
     {
+      "name": "Suicide Squad",
+      "films": [
+        { "t": "Suicide Squad", "y": 2016, "g": ["Action", "Adventure", "Fantasy"] },
+        { "t": "The Suicide Squad", "y": 2021, "g": ["Action", "Adventure", "Comedy"] }
+      ]
+    },
+    {
       "name": "Terminator",
       "films": [
         { "t": "The Terminator", "y": 1984, "g": ["Action", "Sci-Fi"] },
@@ -235,28 +291,60 @@
         { "t": "Toy Story 4", "y": 2019, "g": ["Animation", "Adventure", "Comedy"], "a": true },
         { "t": "Toy Story 5", "y": 2026, "g": ["Animation", "Adventure", "Comedy"], "a": true }
       ]
+    },
+    {
+      "name": "X-Men",
+      "films": [
+        { "t": "X-Men", "y": 2000, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "X2", "y": 2003, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "X-Men: The Last Stand", "y": 2006, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "X-Men: First Class", "y": 2011, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "X-Men: Days of Future Past", "y": 2014, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "X-Men: Apocalypse", "y": 2016, "g": ["Action", "Adventure", "Sci-Fi"] },
+        { "t": "Dark Phoenix", "y": 2019, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
     }
   ],
   "movies": [
+    { "t": "2001: A Space Odyssey", "y": 1968, "g": ["Adventure", "Sci-Fi"] },
+    { "t": "The Apprentice", "y": 2024, "g": ["Biography", "Drama"] },
+    { "t": "Batman v Superman: Dawn of Justice", "y": 2016, "g": ["Action", "Adventure", "Sci-Fi"] },
     { "t": "Bicentennial Man", "y": 1999, "g": ["Comedy", "Drama", "Sci-Fi"] },
+    { "t": "The Blob", "y": 1988, "g": ["Horror", "Sci-Fi"] },
+    { "t": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan", "y": 2006, "g": ["Comedy"] },
     { "t": "Catch Me If You Can", "y": 2002, "g": ["Biography", "Crime", "Drama"] },
+    { "t": "District 9", "y": 2009, "g": ["Action", "Sci-Fi", "Thriller"] },
+    { "t": "Everything Everywhere All at Once", "y": 2022, "g": ["Action", "Adventure", "Comedy"] },
     { "t": "Ex Machina", "y": 2014, "g": ["Drama", "Sci-Fi", "Thriller"] },
     { "t": "Fargo", "y": 1996, "g": ["Crime", "Drama", "Thriller"] },
     { "t": "Finding Nemo", "y": 2003, "g": ["Animation", "Adventure", "Comedy"], "a": true },
+    { "t": "Freddy Got Fingered", "y": 2001, "g": ["Comedy"] },
+    { "t": "Free Guy", "y": 2021, "g": ["Action", "Adventure", "Comedy"] },
+    { "t": "Get Out", "y": 2017, "g": ["Horror", "Mystery", "Thriller"] },
+    { "t": "Ghost Ship", "y": 2002, "g": ["Horror", "Mystery", "Thriller"] },
     { "t": "Inception", "y": 2010, "g": ["Action", "Adventure", "Sci-Fi"] },
+    { "t": "Independence Day", "y": 1996, "g": ["Action", "Adventure", "Sci-Fi"] },
     { "t": "Inside Out", "y": 2015, "g": ["Animation", "Adventure", "Comedy"], "a": true },
     { "t": "Interstellar", "y": 2014, "g": ["Adventure", "Drama", "Sci-Fi"] },
     { "t": "Joker", "y": 2019, "g": ["Crime", "Drama", "Thriller"] },
+    { "t": "The Lion King", "y": 1994, "g": ["Animation", "Adventure", "Drama"], "a": true },
+    { "t": "Logan", "y": 2017, "g": ["Action", "Drama", "Sci-Fi"] },
     { "t": "Mamonas Assassinas: O Filme", "y": 2023, "g": ["Biography", "Drama", "Music"] },
+    { "t": "Mars Attacks!", "y": 1996, "g": ["Comedy", "Sci-Fi"] },
+    { "t": "The Menu", "y": 2022, "g": ["Comedy", "Horror", "Thriller"] },
     { "t": "Monty Python and the Holy Grail", "y": 1975, "g": ["Adventure", "Comedy", "Fantasy"] },
+    { "t": "The Nightmare Before Christmas", "y": 1993, "g": ["Animation", "Family", "Fantasy"], "a": true },
+    { "t": "Predator", "y": 1987, "g": ["Action", "Adventure", "Horror"] },
+    { "t": "The Return of the Living Dead", "y": 1985, "g": ["Comedy", "Horror", "Sci-Fi"] },
     { "t": "Sleepy Hollow", "y": 1999, "g": ["Fantasy", "Horror", "Mystery"] },
     { "t": "Soul Plane", "y": 2004, "g": ["Comedy"] },
     { "t": "Spaceballs", "y": 1987, "g": ["Adventure", "Comedy", "Sci-Fi"] },
     { "t": "Sully", "y": 2016, "g": ["Biography", "Drama"] },
-    { "t": "The Lion King", "y": 1994, "g": ["Animation", "Adventure", "Drama"], "a": true },
-    { "t": "The Nightmare Before Christmas", "y": 1993, "g": ["Animation", "Family", "Fantasy"], "a": true },
     { "t": "The Thing", "y": 1982, "g": ["Horror", "Mystery", "Sci-Fi"] },
+    { "t": "Total Recall", "y": 1990, "g": ["Action", "Sci-Fi"] },
+    { "t": "Tremors", "y": 1990, "g": ["Comedy", "Horror"] },
     { "t": "Up", "y": 2009, "g": ["Animation", "Adventure", "Comedy"], "a": true },
-    { "t": "WALL·E", "y": 2008, "g": ["Animation", "Adventure", "Sci-Fi"], "a": true }
+    { "t": "WALL·E", "y": 2008, "g": ["Animation", "Adventure", "Sci-Fi"], "a": true },
+    { "t": "Who Framed Roger Rabbit", "y": 1988, "g": ["Animation", "Comedy", "Crime"] }
   ]
 }
