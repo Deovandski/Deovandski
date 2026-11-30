@@ -10,8 +10,6 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 🌐 **Everything else lives on my site:** dev, author, mentor, traveler, gamer, anime, D&D, Miku, cat dad and more facets of my life at
 [deovandski.com](https://deovandski.com/)
 
-GitHub only has a fraction of my code because of NDAs, but here's everything that's public. Ideas, issues and PRs are welcome!
-
 Want to reach out? Find me on [LinkedIn](https://www.linkedin.com/in/deovandski).
 
 ### 🌐 My site
