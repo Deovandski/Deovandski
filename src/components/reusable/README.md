@@ -1782,6 +1782,7 @@ import BarList from './reusable/BarList.astro';
 | `min`, `max` | 0 and the biggest value (bars); the rows' range rounded out (dumbbell) | The scale. |
 | `decimals` | `0` | Decimals in the numbers. |
 | `unit` | `''` | A word after each number in the hover and screen reader text. |
+| `unitOne` | `unit` | The word after 1 (`"show"` when `unit` is `"shows"`). |
 | `locale` | `"en-US"` | How numbers are written. |
 | `group` | none | A name the chart's drawers share (`<details name>`), so opening one closes the other. Give each chart its own. |
 | `class` | none | Extra class. |

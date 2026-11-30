@@ -27,6 +27,7 @@
  *   min, max  the scale. Bars start at 0 and default to the biggest value; a dumbbell defaults to the rows' range.
  *   decimals  decimals in the numbers (default 0).
  *   unit      a word after each number in the hover text, e.g. "shows".
+ *   unitOne   the word after 1, e.g. "show" (default: unit).
  *   locale    how numbers are written (default "en-US").
  *   class     extra class.
  *
@@ -57,11 +58,12 @@ interface Props {
   max?: number;
   decimals?: number;
   unit?: string;
+  unitOne?: string;
   locale?: string;
   group?: string;
   class?: string;
 }
-const { rows, mode = 'bars', title, group, names = ['Value', 'Compare'], decimals = 0, unit = '', locale = 'en-US', class: cls } = Astro.props;
+const { rows, mode = 'bars', title, group, names = ['Value', 'Compare'], decimals = 0, unit = '', unitOne = unit, locale = 'en-US', class: cls } = Astro.props;
 const nf = new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 const all = rows.flatMap((r) => (r.compare === undefined ? [r.value] : [r.value, r.compare]));
 const lo = mode === 'bars' ? 0 : (Astro.props.min ?? Math.floor(Math.min(...all)));
@@ -70,7 +72,7 @@ const pos = (v: number) => (((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo || 
 const say = (r: Row) =>
   mode === 'dumbbell' && r.compare !== undefined
     ? `${r.label}: ${names[0]} ${nf.format(r.value)}, ${names[1]} ${nf.format(r.compare)}`
-    : `${r.label}: ${nf.format(r.value)}${unit ? ` ${unit}` : ''}`;
+    : `${r.label}: ${nf.format(r.value)}${(r.value === 1 ? unitOne : unit) ? ` ${r.value === 1 ? unitOne : unit}` : ''}`;
 ---
 
 <figure class:list={['bl', `bl--${mode}`, cls]}>

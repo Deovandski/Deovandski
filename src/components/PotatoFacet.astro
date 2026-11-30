@@ -57,10 +57,10 @@ const tiles =
     kind === 'tv' ? (
       <div class="potato__grid">
         <div class="potato__card">
-          <BarList title="Genres (A to Z inside)" group="potato-tv-genres" rows={tv.genres} unit="shows" />
+          <BarList title="Genres (A to Z inside)" group="potato-tv-genres" rows={tv.genres} unit="shows" unitOne="show" />
         </div>
         <div class="potato__card">
-          <BarList title="When it first aired" group="potato-tv-decades" rows={tv.decades} unit="shows" />
+          <BarList title="When it first aired" group="potato-tv-decades" rows={tv.decades} unit="shows" unitOne="show" />
           <SplitBar
             class="potato__split2"
             title="Live action or animated"
@@ -75,10 +75,10 @@ const tiles =
     ) : (
       <div class="potato__grid">
         <div class="potato__card">
-          <BarList title="Genres (A to Z inside)" group="potato-movies-genres" rows={mv.genres} unit="movies" />
+          <BarList title="Genres (A to Z inside)" group="potato-movies-genres" rows={mv.genres} unit="movies" unitOne="movie" />
         </div>
         <div class="potato__card">
-          <BarList title="When it came out" group="potato-movies-decades" rows={mv.decades} unit="movies" />
+          <BarList title="When it came out" group="potato-movies-decades" rows={mv.decades} unit="movies" unitOne="movie" />
           <SplitBar
             class="potato__split2"
             title="Part of a film series or standalone"
@@ -99,7 +99,7 @@ const tiles =
           />
         </div>
         <div class="potato__card potato__card--wide">
-          <BarList title="Film series (in release order inside)" group="potato-movies-series" rows={mv.seriesList} unit="movies" />
+          <BarList title="Film series (in release order inside)" group="potato-movies-series" rows={mv.seriesList} unit="movies" unitOne="movie" />
         </div>
       </div>
     )

@@ -46,6 +46,14 @@
       ]
     },
     {
+      "name": "Austin Powers",
+      "films": [
+        { "t": "Austin Powers: International Man of Mystery", "y": 1997, "g": ["Adventure", "Comedy"] },
+        { "t": "Austin Powers: The Spy Who Shagged Me", "y": 1999, "g": ["Adventure", "Comedy"] },
+        { "t": "Austin Powers in Goldmember", "y": 2002, "g": ["Adventure", "Comedy"] }
+      ]
+    },
+    {
       "name": "The Avengers (up to Endgame)",
       "films": [
         { "t": "The Avengers", "y": 2012, "g": ["Action", "Adventure", "Sci-Fi"] },
@@ -125,6 +133,15 @@
         { "t": "Mad Max Beyond Thunderdome", "y": 1985, "g": ["Action", "Adventure", "Sci-Fi"] },
         { "t": "Mad Max: Fury Road", "y": 2015, "g": ["Action", "Adventure", "Sci-Fi"] },
         { "t": "Furiosa: A Mad Max Saga", "y": 2024, "g": ["Action", "Adventure", "Sci-Fi"] }
+      ]
+    },
+    {
+      "name": "The Matrix",
+      "films": [
+        { "t": "The Matrix", "y": 1999, "g": ["Action", "Sci-Fi"] },
+        { "t": "The Matrix Reloaded", "y": 2003, "g": ["Action", "Sci-Fi"] },
+        { "t": "The Matrix Revolutions", "y": 2003, "g": ["Action", "Sci-Fi"] },
+        { "t": "The Matrix Resurrections", "y": 2021, "g": ["Action", "Sci-Fi"] }
       ]
     },
     {
@@ -221,7 +238,6 @@
     }
   ],
   "movies": [
-    { "t": "Austin Powers: International Man of Mystery", "y": 1997, "g": ["Adventure", "Comedy"] },
     { "t": "Bicentennial Man", "y": 1999, "g": ["Comedy", "Drama", "Sci-Fi"] },
     { "t": "Catch Me If You Can", "y": 2002, "g": ["Biography", "Crime", "Drama"] },
     { "t": "Ex Machina", "y": 2014, "g": ["Drama", "Sci-Fi", "Thriller"] },
@@ -238,7 +254,6 @@
     { "t": "Spaceballs", "y": 1987, "g": ["Adventure", "Comedy", "Sci-Fi"] },
     { "t": "Sully", "y": 2016, "g": ["Biography", "Drama"] },
     { "t": "The Lion King", "y": 1994, "g": ["Animation", "Adventure", "Drama"], "a": true },
-    { "t": "The Matrix", "y": 1999, "g": ["Action", "Sci-Fi"] },
     { "t": "The Nightmare Before Christmas", "y": 1993, "g": ["Animation", "Family", "Fantasy"], "a": true },
     { "t": "The Thing", "y": 1982, "g": ["Horror", "Mystery", "Sci-Fi"] },
     { "t": "Up", "y": 2009, "g": ["Animation", "Adventure", "Comedy"], "a": true },
