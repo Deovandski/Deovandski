@@ -20,6 +20,7 @@ and a project without translations just shows the English.
 | [OrgChart.astro](OrgChart.astro) | A top-down organization chart. Each row of people or roles is joined to the row above, with optional portraits. | Churrasco tab (The Holy Order) |
 | [RouteMap.astro](RouteMap.astro) | A map that joins places with a curved great-circle line, kept inside the area you choose, with pinch and button zoom. Leaflet plus your own outline file: no API key, no tile server, no tracking. | Family tab (Itaituba → Fargo) |
 | [PhotoGrid.astro](PhotoGrid.astro) | A grid of square photo cards, each captioned with a short description or the date the photo was taken (`--/--/----` when unknown). Photos carry data attributes for one shared lightbox. | Pets, Fishing, Photographer, Family (descriptions), Painting/Drawing (dates), Cooking (inside DayGallery) |
+| [StageKaraoke.astro](StageKaraoke.astro) + [stage-karaoke/songs.ts](stage-karaoke/songs.ts) | Stage Fright Karaoke: pixel Deo sings on a theater stage while bars scroll in on a pitch lane, like the Yakuza karaoke. Steer by dragging (or ↑ ↓), or sing into the microphone (pitch found on the device, nothing recorded or sent). Casual or Passionate. A hype meter runs the show: spotlights, phone lights, confetti and roses when it's high; dim lights, yawns and people leaving when it's low; boos, rude gestures and tomatoes that stick to Deo at the bottom. Five ~30 s 8-bit songs (three public domain with their real words and a subtitle, two originals with stand-in words), synthesized with Web Audio. Saves the best score per song. | Theater & Opera tab (#421) |
 | [ThemeGallery.astro](ThemeGallery.astro) | A photo gallery split into themes: a flat ReelPicker row of theme cards (cover photo, name, photo count) to flip left and right, and the grid below swaps to that theme's photos. Built from ReelPicker and PhotoGrid. | Photographer tab (#316) |
 | [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on BannerGallery. | Cooking tab (#320) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board/Card Games tab (one banner per game, #117); Cooking (through DayGallery) |
@@ -1815,6 +1816,32 @@ so a new slider is one line there plus the drawing code that uses it. The first 
 Theme with `--spud-accent` (gold), `--spud-bg` and `--spud-ink`. Sliders are range inputs, pickers are selects with ‹ ›,
 colors are radio groups, and the tabs are real tabs. A live line describes the spud in words. Reduced motion turns off the
 googly-eye wobble and the fake loading. The download is drawn on a canvas in the browser; nothing is uploaded.
+
+## StageKaraoke
+
+```astro
+---
+import StageKaraoke from './reusable/StageKaraoke.astro';
+---
+<StageKaraoke />
+<StageKaraoke saveKey="stage-karaoke" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `saveKey` | `'stage-karaoke'` | Local storage key for the best score per song, difficulty and control, and the sound setting. `''` saves nothing. |
+| `label` | a short description | What it is, for screen readers. |
+
+The songs are `stage-karaoke/songs.ts` (no DOM): each has a tempo, a language (`'it'` for real Italian words, `''` for none),
+lines of notes (`[MIDI pitch, beats, syllable?, vibrato?]`, pitch 0 is a rest) and the chords the 8-bit band plays. Subtitles
+and titles are hidden `data-k` strings in the component, so they are translated with the page; the sung words are
+`translate="no"`. A new song is one entry in `SONGS` plus its strings (`title-<id>`, `sub-<id>-<line>`) and a line in `INFO`.
+
+Pixel Deo is drawn from `pixel-deo/sprite.ts` with a mic in his hand. Theme with `--sk-accent` (gold) and `--sk-bg`.
+Songs, difficulty and controls are radio groups; ↑ ↓ (or W S) steer and Esc stops; each bar's result and the crowd's mood
+are announced in a live line. Reduced motion turns off confetti, swaying and flying tomatoes (they land as still splats).
+The microphone is asked for only when you pick it and press start, is never connected to the speakers, and is let go when
+the song ends. The song stops when it scrolls out of view or the page is hidden.
 
 ## SplitBar
 

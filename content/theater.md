@@ -24,6 +24,10 @@ the Concert tab (content/concerts.md).
 
 - Giselle: Butler Ballet
 
+## Comedy
+
+- Os Cabuçus no Bar Caboclo {Sold out}: Teatro das Bacabeiras, Macapá
+
 ## Musicals
 
 - Two Strangers (Carry a Cake Across New York)
