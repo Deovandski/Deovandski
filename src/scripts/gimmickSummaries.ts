@@ -48,6 +48,14 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
   'holy-rite': (el) => fromSave(el, 'holy-rite', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
   'macro-guess': (el) => fromSave(el, 'macro-guess', (s) => s.best),
   'deo-vs-crowd': (el) => fromSave(el, 'deo-vs-crowd', (s) => s.best),
+  'create-a-spud': (el) => {
+    try {
+      const name = String(JSON.parse(read('spud-creator') ?? '{}').name ?? '').trim();
+      return name ? word(el, 'summary', 'Last spud: {n}', name) : null;
+    } catch {
+      return null;
+    }
+  },
   'where-was-deo': (el) => fromSave(el, 'where-was-deo', (s) => s.best),
   'ice-fishing': (el) => fromSave(el, 'ice-fishing', (s) => s.total),
   'saturday-night-fever': (el) => fromSave(el, 'saturday-night-fever', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
