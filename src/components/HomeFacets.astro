@@ -244,6 +244,24 @@ const concertLinks: LinkItem[] = [
   { href: 'https://www.songkick.com/home', label: 'Songkick' },
   { href: 'https://philorch.ensembleartsphilly.org/tickets-and-events/2025-26-season/the-four-seasons', label: 'Philadelphia Orchestra: The Four Seasons' },
 ];
+const boardGameLinks: LinkItem[] = [
+  { href: 'https://en.wikipedia.org/wiki/Concentration_(card_game)', label: 'Concentration (Wikipedia)' },
+];
+// The tab's games on Amazon (searches, so they never go stale).
+const amazon = (q: string) => `https://www.amazon.com/s?k=${encodeURIComponent(q).replace(/%20/g, '+')}`;
+const boardGameShop: LinkItem[] = [
+  { href: amazon('Deception Murder in Hong Kong board game'), label: 'Deception: Murder in Hong Kong' },
+  { href: amazon('Firefly The Game board game'), label: 'Firefly: The Game' },
+  { href: amazon('Puerto Rico board game'), label: 'Puerto Rico' },
+  { href: amazon('Return to Dark Tower board game'), label: 'Return to Dark Tower' },
+  { href: amazon('Splendor board game'), label: 'Splendor' },
+  { href: amazon('Twilight Imperium 4th Edition'), label: 'Twilight Imperium (4th Edition)' },
+  { href: amazon('Zombie Dice'), label: 'Zombie Dice' },
+];
+const cardGameShop: LinkItem[] = [
+  { href: amazon('Dominion card game'), label: 'Dominion' },
+  { href: amazon('Magic The Gathering'), label: 'Magic: The Gathering' },
+];
 const theaterLinks: LinkItem[] = [
   { href: 'https://en.wikipedia.org/wiki/Madama_Butterfly', label: 'Madama Butterfly (Wikipedia)' },
   { href: 'https://en.wikipedia.org/wiki/Un_bel_d%C3%AC_vedremo', label: 'Un bel dì vedremo (Wikipedia)' },
@@ -1278,6 +1296,14 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-boardgames" aria-labelledby="tab-boardgames" tabindex="0" data-panel="boardgames" hidden={only !== 'boardgames'}>
       {only === 'boardgames' ? (
       <Fragment>
+    <GimmickPlay tab="boardgames">
+      <p slot="intro">Concentration, with Deo’s travel photos on the cards. Flip two at a time and find every pair.</p>
+    </GimmickPlay>
+    <LinksMenu
+      id="boardgames-links"
+      toggle="external"
+      items={[{ links: boardGameLinks }, { separator: 'Board games on Amazon' }, { links: boardGameShop, style: 'secondary' }, { separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]}
+    />
     <div id="boardgames-board" role="region" aria-labelledby="sub-boardgames-board" data-sub-panel>
       <div class="story"><p>These are some of my fav board games!</p></div>
       <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way.">
