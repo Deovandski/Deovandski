@@ -1,0 +1,176 @@
+---
+// The Potato tab's two sub-tabs (#414), laid out like the Anime tab's Taste DNA: what I've watched in numbers, with every
+// genre, decade and film series opening to its titles. Data: src/lib/potato.ts (content/potato/potato.json, written from
+// memory). `kind` picks the sub-tab: "tv" or "movies".
+import BarList from './reusable/BarList.astro';
+import SplitBar from './reusable/SplitBar.astro';
+import { potato } from '../lib/potato';
+
+interface Props {
+  kind: 'tv' | 'movies';
+}
+const { kind } = Astro.props;
+const tv = potato.tv;
+const mv = potato.movies;
+const id = `potato-${kind}-dna`;
+const tiles =
+  kind === 'tv'
+    ? [
+        { value: String(tv.count), label: 'TV shows' },
+        { value: String(tv.live), label: 'live action' },
+        { value: String(tv.animated), label: 'animated' },
+        { value: `${tv.years.from}–${tv.years.to}`, label: 'first aired, oldest to newest', wide: true },
+      ]
+    : [
+        { value: String(mv.count), label: 'movies' },
+        { value: String(mv.series), label: 'film series' },
+        { value: String(mv.standalone), label: 'standalone movies' },
+        { value: `${mv.years.from}–${mv.years.to}`, label: 'came out, oldest to newest', wide: true },
+      ];
+---
+
+<section class="potato" aria-labelledby={id}>
+  <h2 id={id}>{kind === 'tv' ? 'Taste DNA: TV shows' : 'Taste DNA: movies'}</h2>
+  <p class="potato__lede">
+    What I've watched, written from memory: some of it goes back to when I was 10, long before I used any tracker. Anime
+    isn't counted here, Studio Ghibli included, because anime is big enough to be its own tab.
+    {kind === 'movies' && <Fragment> Film series are broken into their movies, as of November 2026.</Fragment>}
+  </p>
+  <p class="potato__hint">
+    {kind === 'tv' ? "Press a genre or a decade to see what's in it." : "Press a genre, a decade or a film series to see what's in it."}
+  </p>
+
+  <dl class="potato__tiles">
+    {
+      tiles.map((t) => (
+        <div class:list={['potato__tile', { 'potato__tile--wide': 'wide' in t }]}>
+          <dt>{t.label}</dt>
+          <dd translate="no">
+            <span dir="ltr">{t.value}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    kind === 'tv' ? (
+      <div class="potato__grid">
+        <div class="potato__card">
+          <BarList title="Genres (A to Z inside)" group="potato-tv-genres" rows={tv.genres} unit="shows" />
+        </div>
+        <div class="potato__card">
+          <BarList title="When it first aired" group="potato-tv-decades" rows={tv.decades} unit="shows" />
+          <SplitBar
+            class="potato__split2"
+            title="Live action or animated"
+            parts={[
+              { label: 'Live action', value: tv.live },
+              { label: 'Animated', value: tv.animated },
+            ]}
+            unit="shows"
+          />
+        </div>
+      </div>
+    ) : (
+      <div class="potato__grid">
+        <div class="potato__card">
+          <BarList title="Genres (A to Z inside)" group="potato-movies-genres" rows={mv.genres} unit="movies" />
+        </div>
+        <div class="potato__card">
+          <BarList title="When it came out" group="potato-movies-decades" rows={mv.decades} unit="movies" />
+          <SplitBar
+            class="potato__split2"
+            title="Part of a film series or standalone"
+            parts={[
+              { label: 'In a film series', value: mv.inSeries },
+              { label: 'Standalone', value: mv.standalone },
+            ]}
+            unit="movies"
+          />
+          <SplitBar
+            class="potato__split2"
+            title="Live action or animated"
+            parts={[
+              { label: 'Live action', value: mv.live },
+              { label: 'Animated', value: mv.animated },
+            ]}
+            unit="movies"
+          />
+        </div>
+        <div class="potato__card potato__card--wide">
+          <BarList title="Film series (in release order inside)" group="potato-movies-series" rows={mv.seriesList} unit="movies" />
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .potato h2 {
+    margin: 0 0 0.3rem;
+  }
+  .potato__lede {
+    margin: 0 0 0.4rem;
+    color: var(--muted, #9aa8bb);
+  }
+  .potato__hint {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+  }
+  /* The tiles and cards match the Anime tab's Taste DNA (AnimeFacet.astro): change both. */
+  .potato__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+  }
+  .potato__tile {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 0.8rem;
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .potato__tile dt {
+    font-size: 0.8rem;
+    color: var(--muted, #9aa8bb);
+  }
+  .potato__tile dd {
+    margin: 0;
+    font-size: calc(26px * var(--scale, 1));
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .potato__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    align-items: start;
+  }
+  .potato__card {
+    --surface: #10173a;
+    --sb-gap: #10173a;
+    padding: 0.9rem 1rem;
+    border-radius: 0.9rem;
+    background: #10173a;
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .potato__card--wide {
+    grid-column: 1 / -1;
+  }
+  .potato__card :global(.potato__split2) {
+    margin-top: 1.3rem;
+  }
+  @media (max-width: 640px) {
+    .potato__grid {
+      grid-template-columns: 1fr;
+    }
+    .potato__tile--wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
