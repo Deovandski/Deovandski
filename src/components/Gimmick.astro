@@ -33,6 +33,7 @@ import PerfectEgg from './reusable/PerfectEgg.astro';
 import SpudCreator from './reusable/SpudCreator.astro';
 import StageKaraoke from './reusable/StageKaraoke.astro';
 import MemoryMatch from './reusable/MemoryMatch.astro';
+import TempleKeeper from './reusable/TempleKeeper.astro';
 import PlanetLap from './reusable/PlanetLap.astro';
 import PhotoQuiz from './reusable/PhotoQuiz.astro';
 import PhotoShoot from './reusable/PhotoShoot.astro';
@@ -137,6 +138,7 @@ const macroFoods =
 {id === 'mood-phrasebook' && <MoodPhrasebook languages={phrasebook.languages} regions={phrasebook.regions} />}
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
 {/* Create-a-Spud (#416): an RPG character creator for a potato; Deo and #HusbandOutWorld characters as presets. */}
+{id === 'temple-keeper' && <TempleKeeper src={url('/biomarkers.json')} saveKey="temple-keeper" />}
 {id === 'concentration' && <MemoryMatch src={url('/places.json')} saveKey="memory-match" />}
 {id === 'stage-fright-karaoke' && <StageKaraoke saveKey="stage-karaoke" />}
 {id === 'create-a-spud' && <SpudCreator saveKey="spud-creator" site="deovandski.com" credit="Character spuds drawn from the #HusbandOutWorld character sheets." />}

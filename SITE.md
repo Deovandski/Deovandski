@@ -71,6 +71,7 @@ Pages by `.github/workflows/deploy.yml` on every push to `main`.
 | Anime tab: Taste DNA and my top 39 (folded into it, each entry opening to its description) | `src/components/AnimeFacet.astro`, data from `src/lib/anime.ts`; top 39 in `content/anime/top39.md` (numbered list), the series entries linked to their MyAnimeList shows in `content/anime/top39-series.json` |
 | Anime tab ▶ Play, Deo vs. the Crowd | `src/components/reusable/HigherLower.astro`, its shows from `src/pages/anime-duels.json.ts` (`src/lib/anime.ts`); see "Tab ▶ Play gimmicks" |
 | Anime tab, my MyAnimeList list (what its ▶ Play reads, #394) | `content/anime/mal.json`, written by `npm run mal` (`scripts/mal-anime.mjs`; steps in `content/anime/README.md`) |
+| Biomarker Lab tab ▶ Play: Temple Keeper | `src/components/reusable/TempleKeeper.astro` and `temple-keeper/game.ts`; its data is the lab's own `/biomarkers.json` (from `content/biomarkers/daily.json`) |
 | Board/Card Games tab ▶ Play: Concentration | `src/components/reusable/MemoryMatch.astro`; the photos are the Traveler map's (`/places.json`, from `content/travel/`) |
 | Theater & Opera tab ▶ Play: Stage Fright Karaoke | `src/components/reusable/StageKaraoke.astro`; the five songs (notes, words, chords) in `src/components/reusable/stage-karaoke/songs.ts` |
 | Potato tab ▶ Play: Create-a-Spud | `src/components/reusable/SpudCreator.astro`; the drawing, the controls and the presets (generic, Deo, and #HusbandOutWorld characters) in `src/components/reusable/spud/draw.ts` |
