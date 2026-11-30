@@ -56,7 +56,7 @@ Want to reach out? Find me on [LinkedIn](https://www.linkedin.com/in/deovandski)
 | [deo-embercli-guide](https://github.com/Deovandski/deo-embercli-guide) | My guide to Ember CLI | — | 2016 |
 | [deo-embercli-website](https://github.com/Deovandski/deo-embercli-website) | My old personal website, built with Ember CLI | [deovandski.com](https://deovandski.com/) (what replaced it) | 2016 |
 | [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | Vocaloid Radio for Android | [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | 2015 |
-| [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | A Windows Universal online radio app for Vocaloid Radio | [vocaloidradio.com](http://vocaloidradio.com/) · [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | 2015 |
+| [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | A Windows Universal online radio app for Vocaloid Radio | [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | 2015 |
 | [fakktion](https://github.com/Deovandski/fakktion) | The Fakktion Blog: a prototype blogging app built on relational design | — | 2015 |
 
 <sub>This repo also holds the source for my site. See [SITE.md](./SITE.md).</sub>
