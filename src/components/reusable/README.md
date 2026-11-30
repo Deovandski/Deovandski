@@ -12,6 +12,7 @@ and a project without translations just shows the English.
 
 | Component | What it is | Used on |
 |---|---|---|
+| [MemoryMatch.astro](MemoryMatch.astro) | Concentration (Memory, Pairs) with photos: flip two cards at a time and find every pair. Pick the number of cards (12 to 36), a time limit or none, and how many tries before you lose or unlimited. One place per pair, at random each game, fetched from a JSON list when the first game starts; matched cards show the place's name, and the end screen lists the places as links to the big photos. Arrow keys move around the grid. Saves the best tries and time per setting. | Board/Card Games tab (#423) |
 | [SplitFlap.astro](SplitFlap.astro) | Split-flap (Solari board) display for a number or short word. It flips into place the first time it scrolls into view. | Board/Card Games tab, Card Games sub-tab (MTG Win vs Loss) |
 | [LedClock.astro](LedClock.astro) + [fonts/](fonts/) | Countdown in red LED digits: years, days, hours, minutes, seconds. Without a `target` it waits with blinking dashes until a script sends `led-clock:set` (#374). It blinks and shows a message at zero. | Death tab |
 | [DeathClockQuiz.astro](DeathClockQuiz.astro) | Work out your own death clock from a short questionnaire (one question at a time, a progress bar) and see it under someone else's: two LedClocks, yours blinking until you finish, then the verdict, the answers costing the most years and the one buying the most. Life table × hazard ratios, with the lifestyle answers calibrated; all in the browser, nothing sent, opt-in save of the date only. | Death tab ▶ Play, Playground (#374) |
@@ -397,6 +398,30 @@ hidden tabs. Scroll-wheel zoom turns on only after a click, so it never takes ov
 pinch and the +/− buttons always work. Theme it with `--route-map-sea`, `--route-map-land`,
 `--route-map-border`, `--route-map-line`, `--route-map-pin`, `--route-map-label-bg` and
 `--route-map-label-ink`.
+
+## MemoryMatch
+
+```astro
+---
+import MemoryMatch from './reusable/MemoryMatch.astro';
+---
+<MemoryMatch src="/places.json" />
+<MemoryMatch src={url('/places.json')} saveKey="memory-match" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `src` | (required) | URL of a JSON array of places, `[{ name, photos: [{ thumb, full?, date? }] }]` (the shape of the Traveler map's `/places.json`). Each pair is one place, showing one of its photos (`thumb` on the card, `full` behind the end screen's link). |
+| `saveKey` | `'memory-match'` | Local storage key for the best tries and time per setting, the number of wins and the last settings. `''` saves nothing. |
+| `label` | a short description | What it is, for screen readers. |
+
+Options: 12, 16, 20, 24, 30 or 36 cards; no time limit, 30 seconds or 1, 2, 3 or 5 minutes; tries (two flips each) of
+10 to 75, or unlimited. Tries fewer than the pairs are turned off. The photos are fetched once per page, when the first
+game is dealt, and preloaded before the cards appear. The clock pauses while the page is hidden.
+
+Theme with `--mm-accent`, `--mm-back` (the card back) and `--mm-bg`. The cards are buttons with a roving tab stop, so Tab
+reaches the grid once and the arrow keys move inside it; each flip, match and miss is announced. Reduced motion turns
+off the flip animation. On a lost game every card turns up, so you see where the pairs were.
 
 ## PhotoGrid
 
