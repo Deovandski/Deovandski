@@ -26,7 +26,7 @@ the Concert tab (content/concerts.md).
 
 ## Comedy
 
-- Os Cabuçus no Bar Caboclo {Sold out}: Teatro das Bacabeiras, Macapá
+- Os Cabuçus no Bar Caboclo: Teatro das Bacabeiras, Macapá
 
 ## Musicals
 

@@ -1,10 +1,278 @@
 {
+ "0b7a6e081a51": {
+  "en": "New best week!",
+  "t": "สถิติสัปดาห์ใหม่!"
+ },
+ "11af1675e00c": {
+  "en": "The body is the temple. Keep Deo’s for a week: plan each day, then see the real morning that followed a day like it.",
+  "t": "ร่างกายคือวิหาร ดูแลร่างกายของ Deo หนึ่งสัปดาห์: วางแผนแต่ละวัน แล้วดูเช้าจริงที่ตามมาหลังวันแบบนั้น"
+ },
+ "141ce668e151": {
+  "en": "A solid morning.",
+  "t": "เช้าที่ดี"
+ },
+ "1c025176a258": {
+  "en": "Temple score: {n}",
+  "t": "คะแนนวิหาร: {n}"
+ },
+ "21c87b72aadf": {
+  "en": "An ordinary day. Your call.",
+  "t": "วันธรรมดา แล้วแต่คุณ"
+ },
+ "2342e7ea2b5d": {
+  "en": "Only {n} nights like that in the data, so this morning followed a day of “{kind}”, any bedtime.",
+  "t": "มีคืนแบบนั้นในข้อมูลแค่ {n} คืน เช้านี้จึงมาจากหลังวัน “{kind}” ที่เข้านอนเวลาไหนก็ได้"
+ },
+ "2537b9e60525": {
+  "en": "Your best week: {n}",
+  "t": "สัปดาห์ที่ดีที่สุดของคุณ: {n}"
+ },
+ "30347f9a2b8a": {
+  "en": " <span aria-hidden=\"true\">🏃</span> A run ",
+  "t": "<span aria-hidden=\"true\">🏃</span> วิ่ง"
+ },
+ "314d5ef99b2b": {
+  "en": "An early start tomorrow: no staying up past midnight.",
+  "t": "พรุ่งนี้ต้องออกเช้า: ห้ามอยู่ดึกเกินเที่ยงคืน"
+ },
+ "370623b87b3f": {
+  "en": " <span aria-hidden=\"true\">🚶</span> A walk ",
+  "t": "<span aria-hidden=\"true\">🚶</span> เดินเล่น"
+ },
+ "3713cc4d5d38": {
+  "en": "Temple Keeper",
+  "t": "ผู้พิทักษ์วิหาร"
+ },
+ "3fe65d5a89b3": {
+  "en": "A deadline at work: bed after midnight, no way around it.",
+  "t": "งานมีเดดไลน์: นอนหลังเที่ยงคืน เลี่ยงไม่ได้"
+ },
+ "431046d6af8c": {
+  "en": " <span aria-hidden=\"true\">🦉</span> Bed after midnight ",
+  "t": "<span aria-hidden=\"true\">🦉</span> เข้านอนหลังเที่ยงคืน"
+ },
+ "455310f64c6b": {
+  "en": "A bike ride",
+  "t": "ปั่นจักรยาน"
+ },
+ "45f0321ae804": {
+  "en": "Cardio (elliptical, rowing)",
+  "t": "คาร์ดิโอ (เครื่องเดินวงรี, กรรเชียง)"
+ },
+ "49a6fea9eac3": {
+  "en": "HRV",
+  "t": "HRV"
+ },
+ "4c67f14c202f": {
+  "en": "A walk",
+  "t": "เดินเล่น"
+ },
+ "51576fce21f6": {
+  "en": "A run",
+  "t": "วิ่ง"
+ },
+ "51e200c23d4f": {
+  "en": "Needs some dusting",
+  "t": "ต้องปัดฝุ่นหน่อย"
+ },
+ "55ce0ab904d9": {
+  "en": "Next day ▶",
+  "t": "วันถัดไป ▶"
+ },
+ "5742a2548f6c": {
+  "en": "Deo is asleep…",
+  "t": "Deo หลับอยู่…"
+ },
+ "5b1e2907c46f": {
+  "en": "Friends in town: no early night.",
+  "t": "เพื่อนมาเที่ยว: ไม่ได้นอนเร็ว"
+ },
+ "5ba5ed578190": {
+  "en": " <span aria-hidden=\"true\">🌙</span> Bed before 11 pm ",
+  "t": "<span aria-hidden=\"true\">🌙</span> เข้านอนก่อน 23:00 น."
+ },
+ "5c69f268c39e": {
+  "en": " <span aria-hidden=\"true\">🚴</span> A bike ride ",
+  "t": "<span aria-hidden=\"true\">🚴</span> ปั่นจักรยาน"
+ },
+ "5faab4148bb8": {
+  "en": "Day {n} of 7",
+  "t": "วันที่ {n} จาก 7"
+ },
+ "6772b64c378d": {
+  "en": "The body is the temple. Keep Deo’s for a week, and see the real mornings his watch logged after days like the ones you plan.",
+  "t": "ร่างกายคือวิหาร ดูแลร่างกายของ Deo หนึ่งสัปดาห์ แล้วดูเช้าจริงที่นาฬิกาของเขาบันทึกไว้หลังวันที่คล้ายกับที่คุณวางแผน"
+ },
+ "6cceadfb0e14": {
+  "en": "When he goes to bed",
+  "t": "เขาเข้านอนเมื่อไร"
+ },
+ "72b256c54103": {
+  "en": "Ruins",
+  "t": "ซากปรักหักพัง"
+ },
+ "73df7329a33a": {
+  "en": "The data didn’t load. Check the connection and try again.",
+  "t": "โหลดข้อมูลไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+ },
+ "73e58f4eb875": {
+  "en": "↻ Another week",
+  "t": "↻ อีกหนึ่งสัปดาห์"
+ },
+ "7725cdf30f1a": {
+  "en": "The gym is closed: no cardio machines.",
+  "t": "ยิมปิด: ไม่มีเครื่องคาร์ดิโอ"
+ },
+ "780643f5d19e": {
+  "en": "What Deo does today",
+  "t": "วันนี้ Deo ทำอะไร"
+ },
+ "86f95beae922": {
+  "en": "Temple Keeper: plan a week of Deo’s days and see the real mornings that followed days like them.",
+  "t": "ผู้พิทักษ์วิหาร: วางแผนหนึ่งสัปดาห์ของ Deo แล้วดูเช้าจริงที่ตามมาหลังวันแบบนั้น"
+ },
+ "8806ff5c793e": {
+  "en": "Best week: {n}",
+  "t": "สัปดาห์ที่ดีที่สุด: {n}"
+ },
+ "88f03022adc7": {
+  "en": "Cracks in the walls",
+  "t": "ผนังร้าว"
+ },
+ "8c8f4a79dc32": {
+  "en": " <span aria-hidden=\"true\">🕛</span> Bed 11 pm to midnight ",
+  "t": "<span aria-hidden=\"true\">🕛</span> เข้านอน 23:00 น. ถึงเที่ยงคืน"
+ },
+ "8d778aa378b7": {
+  "en": "In all of Deo’s data, his best mornings follow “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "ในข้อมูลทั้งหมดของ Deo เช้าที่ดีที่สุดของเขามาหลัง “{kind}” + “{bed}”: เฉลี่ย {n} จาก {count} เช้า"
+ },
  "90bd0de3c39f": {
   "en": "Biomarker Lab, one of Deo's facets (Hearth): Family, pets, the grill, the kitchen, and the body that carries it all.",
   "t": "ห้องแล็บไบโอมาร์กเกอร์ หนึ่งในด้านของ Deo (บ้าน): ครอบครัว สัตว์เลี้ยง เตาย่าง ห้องครัว และร่างกายที่แบกทุกอย่างไว้"
  },
+ "921d2ab7b82f": {
+  "en": "Bed before 11 pm",
+  "t": "เข้านอนก่อน 23:00 น."
+ },
+ "94c67e51f847": {
+  "en": "Groggy, but alive.",
+  "t": "มึน ๆ แต่ยังไหว"
+ },
+ "9569efd2bc89": {
+  "en": "Wrecked. Coffee, please.",
+  "t": "พังยับ ขอกาแฟหน่อย"
+ },
+ "9c5e90482559": {
+  "en": "Well kept",
+  "t": "ดูแลอย่างดี"
+ },
  "a3cd682346d9": {
   "en": "Biomarker Lab | Deovandski",
   "t": "ห้องแล็บไบโอมาร์กเกอร์ | Deovandski"
+ },
+ "ad59395ba14b": {
+  "en": " <span aria-hidden=\"true\">🏊</span> Something else (a swim, a sport) ",
+  "t": "<span aria-hidden=\"true\">🏊</span> อย่างอื่น (ว่ายน้ำ, กีฬา)"
+ },
+ "afd9308678aa": {
+  "en": "🌙 Sleep on it",
+  "t": "🌙 นอนคิดดูก่อน"
+ },
+ "b19cffda6a7c": {
+  "en": "Rain all day: no bike ride, no run.",
+  "t": "ฝนตกทั้งวัน: ไม่มีปั่นจักรยาน ไม่มีวิ่ง"
+ },
+ "b4d5a98ee5d5": {
+  "en": " <span aria-hidden=\"true\">🏋️</span> Cardio (elliptical, rowing) ",
+  "t": "<span aria-hidden=\"true\">🏋️</span> คาร์ดิโอ (เครื่องเดินวงรี, กรรเชียง)"
+ },
+ "b5c1dc1b9fa7": {
+  "en": "Bed after midnight",
+  "t": "เข้านอนหลังเที่ยงคืน"
+ },
+ "b8545c65fe14": {
+  "en": "{n} ms",
+  "t": "{n} ms"
+ },
+ "b9692bbecea9": {
+  "en": "Asleep",
+  "t": "เวลานอน"
+ },
+ "ba7825220723": {
+  "en": " <span aria-hidden=\"true\">🛋️</span> Rest day ",
+  "t": "<span aria-hidden=\"true\">🛋️</span> วันพัก"
+ },
+ "bce3098fab35": {
+  "en": "D{n}",
+  "t": "ว{n}"
+ },
+ "c74f7486edcd": {
+  "en": "One of {n} real mornings after a day like that.",
+  "t": "หนึ่งใน {n} เช้าจริงหลังวันแบบนั้น"
+ },
+ "cbf4172d0c72": {
+  "en": "Back to Biomarker Lab",
+  "t": "กลับไปที่ห้องแล็บไบโอมาร์กเกอร์"
+ },
+ "cd0779c19cac": {
+  "en": "Temple of gold",
+  "t": "วิหารทองคำ"
+ },
+ "cee5160d123a": {
+  "en": "Temple Keeper: turn your phone sideways",
+  "t": "ผู้พิทักษ์วิหาร: หมุนโทรศัพท์เป็นแนวนอน"
+ },
+ "cf30ecfb1331": {
+  "en": "Opening Deo’s watch data…",
+  "t": "กำลังเปิดข้อมูลนาฬิกาของ Deo…"
+ },
+ "d00445f4b358": {
+  "en": "Fresh as a new temple!",
+  "t": "สดชื่นเหมือนวิหารสร้างใหม่!"
+ },
+ "d2ebde3c7654": {
+  "en": "This morning really happened: {date}",
+  "t": "เช้านี้เกิดขึ้นจริง: {date}"
+ },
+ "d47fcb0701b4": {
+  "en": "Week average: {n}",
+  "t": "ค่าเฉลี่ยของสัปดาห์: {n}"
+ },
+ "d645e1974369": {
+  "en": "better than {n}% of his mornings",
+  "t": "ดีกว่า {n}% ของเช้าทั้งหมดของเขา"
+ },
+ "d95f8f5c1d8e": {
+  "en": "His worst: “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "แย่ที่สุด: “{kind}” + “{bed}”: เฉลี่ย {n} จาก {count} เช้า"
+ },
+ "e3a72d7abd08": {
+  "en": "Rest day",
+  "t": "วันพัก"
+ },
+ "e5cfc5399a33": {
+  "en": "Lazy Sunday mood: rest or a walk, nothing more.",
+  "t": "อารมณ์วันอาทิตย์ขี้เกียจ: พักหรือเดินเล่นเท่านั้น"
+ },
+ "e94429a10955": {
+  "en": "Bed 11 pm to midnight",
+  "t": "เข้านอน 23:00 น. ถึงเที่ยงคืน"
+ },
+ "eaf3cb2963bd": {
+  "en": "See the week ▶",
+  "t": "ดูทั้งสัปดาห์ ▶"
+ },
+ "eb83ed1c1bd3": {
+  "en": "Something else (a swim, a sport)",
+  "t": "อย่างอื่น (ว่ายน้ำ, กีฬา)"
+ },
+ "ff71cab3f208": {
+  "en": "🏛️ Begin the week",
+  "t": "🏛️ เริ่มสัปดาห์"
+ },
+ "ff82795a08b4": {
+  "en": "{n} bpm",
+  "t": "{n} bpm"
  }
 }

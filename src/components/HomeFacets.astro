@@ -260,19 +260,68 @@ const boardGameShop: LinkItem[] = [
 ];
 const cardGameShop: LinkItem[] = [
   { href: amazon('Dominion card game'), label: 'Dominion' },
+  { href: amazon('Exploding Kittens card game'), label: 'Exploding Kittens' },
   { href: amazon('Magic The Gathering'), label: 'Magic: The Gathering' },
 ];
-const theaterLinks: LinkItem[] = [
-  { href: 'https://en.wikipedia.org/wiki/Madama_Butterfly', label: 'Madama Butterfly (Wikipedia)' },
-  { href: 'https://en.wikipedia.org/wiki/Un_bel_d%C3%AC_vedremo', label: 'Un bel dì vedremo (Wikipedia)' },
-  { href: 'https://www.laopera.org/discover/blog/an-inspired-puccini-composes-the-humming-chorus/', label: 'LA Opera: how Puccini wrote the Humming Chorus' },
-  { href: 'https://imslp.org/wiki/Madama_Butterfly_(Puccini,_Giacomo)', label: 'Madama Butterfly score (IMSLP)' },
-  { href: 'https://en.wikipedia.org/wiki/Giselle', label: 'Giselle (Wikipedia)' },
-  { href: 'https://imslp.org/wiki/Giselle_(Adam,_Adolphe)', label: 'Giselle score (IMSLP)' },
-  { href: 'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=897', label: 'Giselle pas de deux (Mutopia Project)' },
-  { href: 'https://www.102fmmacapa.com.br/programa/406058/os-cabucus/', label: 'Os Cabuçus on 102 FM Macapá' },
-  { href: 'http://casteloroger.blogspot.com/2011/05/verdadeira-historia-do-bar-caboclo.html', label: 'The real story of the Bar Caboclo (in Portuguese)' },
-];
+// The Churrasco Links box (#427): the faith's Wikipedia pages, then research that backs up the Scripture
+// (content/churrasco/church.json), where the cows count comes from, and the salts the Church approves.
+const churrascoLinks = {
+  wiki: [
+    { href: 'https://en.wikipedia.org/wiki/Churrasco', label: 'Churrasco (Wikipedia)' },
+    { href: 'https://en.wikipedia.org/wiki/Picanha', label: 'Picanha (Wikipedia)' },
+    { href: 'https://en.wikipedia.org/wiki/Rod%C3%ADzio', label: 'Rodízio and the espeto (Wikipedia)' },
+    { href: 'https://en.wikipedia.org/wiki/Farofa', label: 'Farofa (Wikipedia)' },
+    { href: 'https://pt.wikipedia.org/wiki/Farinha_de_mandioca', label: 'Farinha de mandioca (Wikipedia, in Portuguese)' },
+  ],
+  science: [
+    { href: 'https://www.foodrepublic.com/1978536/simple-seasoning-brazilian-steakhouse', label: 'Coarse salt is all churrasco needs (Food Republic)' },
+    { href: 'https://www.chowhound.com/1498574/salt-msitake-prevent-crust-steak', label: 'Salt right before the fire, not 10 minutes before (Chowhound)' },
+    { href: 'https://amazingribs.com/more-technique-and-science/more-cooking-science/science-of-resting-meat/', label: 'Why resting meat is a myth (AmazingRibs)' },
+    { href: 'https://www.seriouseats.com/meat-resting-science-11776272', label: 'The science of resting meat (Serious Eats)' },
+  ],
+  cows: [
+    { href: 'https://livestock.extension.wisc.edu/articles/how-much-meat-should-a-beef-animal-yield', label: 'How much meat a steer yields (University of Wisconsin Extension)' },
+    { href: 'https://extension.sdstate.edu/how-much-meat-can-you-expect-fed-steer', label: 'How much meat from a fed steer (South Dakota State Extension)' },
+    { href: 'https://beef.unl.edu/beefwatch/2020/how-many-pounds-meat-can-we-expect-beef-animal', label: 'Pounds of meat from a beef animal (Nebraska Extension)' },
+  ],
+  salts: [
+    { href: 'https://sallebre.com.br/', label: 'Sal Lebre' },
+    { href: 'https://www.ajinomoto.com.br/', label: 'AJI-SAL (Ajinomoto do Brasil)' },
+  ],
+} satisfies Record<string, LinkItem[]>;
+// The Pets Links box (#427): what pets do for people, and research on pets and autistic people.
+const petLinks = {
+  health: [
+    { href: 'https://newsinhealth.nih.gov/node/3016', label: 'The Power of Pets (NIH News in Health)' },
+    { href: 'https://magazine.medlineplus.gov/article/ruff-are-pets-good-for-our-health', label: 'Are pets good for our health? (MedlinePlus)' },
+    { href: 'https://www.cdc.gov/healthy-pets/about/index.html', label: 'Pets and your health (CDC)' },
+  ],
+  autism: [
+    { href: 'https://www.nih.gov/node/27761', label: 'Animals may ease social anxiety in kids with autism (NIH)' },
+    { href: 'https://pubmed.ncbi.nlm.nih.gov/25308197/', label: 'Dogs and the social skills of autistic children (2015 study)' },
+    { href: 'https://psychnews.psychiatryonline.org/doi/10.1176/appi.pn.2015.2a7', label: 'Pets of any kind may help autistic children (Psychiatric News)' },
+    { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10313530/', label: '“They ask no questions and pass no criticism”: autistic adults and their pets (2022 study)' },
+    { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8655007/', label: 'Dogs and the well-being of autistic adults (2021 study)' },
+  ],
+} satisfies Record<string, LinkItem[]>;
+// The Theater & Opera Links box: one group per show (#427).
+const theaterLinks = {
+  butterfly: [
+    { href: 'https://en.wikipedia.org/wiki/Madama_Butterfly', label: 'Madama Butterfly (Wikipedia)' },
+    { href: 'https://en.wikipedia.org/wiki/Un_bel_d%C3%AC_vedremo', label: 'Un bel dì vedremo (Wikipedia)' },
+    { href: 'https://www.laopera.org/discover/blog/an-inspired-puccini-composes-the-humming-chorus/', label: 'LA Opera: how Puccini wrote the Humming Chorus' },
+    { href: 'https://imslp.org/wiki/Madama_Butterfly_(Puccini,_Giacomo)', label: 'Madama Butterfly score (IMSLP)' },
+  ],
+  giselle: [
+    { href: 'https://en.wikipedia.org/wiki/Giselle', label: 'Giselle (Wikipedia)' },
+    { href: 'https://imslp.org/wiki/Giselle_(Adam,_Adolphe)', label: 'Giselle score (IMSLP)' },
+    { href: 'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=897', label: 'Giselle pas de deux (Mutopia Project)' },
+  ],
+  caboclo: [
+    { href: 'https://www.102fmmacapa.com.br/programa/406058/os-cabucus/', label: 'Os Cabuçus on 102 FM Macapá' },
+    { href: 'http://casteloroger.blogspot.com/2011/05/verdadeira-historia-do-bar-caboclo.html', label: 'The real story of the Bar Caboclo (in Portuguese)' },
+  ],
+} satisfies Record<string, LinkItem[]>;
 const pmLinks: LinkItem[] = [{ href: 'https://www.onecalendar.nl/', label: 'OneCalendar' }];
 const gymLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
@@ -1216,6 +1265,20 @@ const { only } = Astro.props;
       {only === 'churrasco' ? (
       <Fragment>
     <GimmickPlay tab="churrasco" />
+    <LinksMenu
+      id="churrasco-links"
+      toggle="external"
+      items={[
+        { separator: 'The faith on Wikipedia' },
+        { links: churrascoLinks.wiki },
+        { separator: 'The Scripture, backed by science' },
+        { style: 'secondary', links: churrascoLinks.science },
+        { separator: 'How many cows is that?' },
+        { style: 'secondary', links: churrascoLinks.cows },
+        { separator: 'Salts the Church approves' },
+        { style: 'secondary', links: churrascoLinks.salts },
+      ]}
+    />
     <ChurrascoFacet />
   </Fragment>
       ) : (
@@ -1351,7 +1414,18 @@ const { only } = Astro.props;
     <GimmickPlay tab="theater">
       <p slot="intro">Pixel Deo takes the stage in his king's robe. Steer his pitch onto the bars and keep the crowd on your side, or dodge the tomatoes.</p>
     </GimmickPlay>
-    <LinksMenu id="theater-links" toggle="external" items={[{ links: theaterLinks }]} />
+    <LinksMenu
+      id="theater-links"
+      toggle="external"
+      items={[
+        { separator: 'Madama Butterfly' },
+        { links: theaterLinks.butterfly },
+        { separator: 'Giselle' },
+        { links: theaterLinks.giselle },
+        { separator: 'Os Cabuçus no Bar Caboclo' },
+        { links: theaterLinks.caboclo },
+      ]}
+    />
     <div id="theater-seen" role="region" aria-labelledby="sub-theater-seen" data-sub-panel>
       <Sections data={theater} id="theater" layout="cards" sortAlpha avatarsDir="content/theater/shows" photoAlt={(t) => `At ${t}`} />
     </div>
@@ -1522,6 +1596,11 @@ const { only } = Astro.props;
       {only === 'pets' ? (
       <Fragment>
     <GimmickPlay tab="pets" />
+    <LinksMenu
+      id="pets-links"
+      toggle="external"
+      items={[{ separator: 'How pets help people' }, { links: petLinks.health }, { separator: 'Pets and autism' }, { style: 'secondary', links: petLinks.autism }]}
+    />
     <PetsFacet />
   </Fragment>
       ) : (
@@ -2319,6 +2398,7 @@ const { only } = Astro.props;
   // The panel shows at once (its link, until it has loaded); ▶ Play, Links and the events wait for it to load, so the
   // tab's own scripts are there to hear them. Returns once it has loaded (or failed to).
   let firstUserFacet: string | undefined; // LustFacet's "first facet the visitor opened", kept here: Lust may load later
+  const userOpened: string[] = []; // every facet the visitor opened themselves, in order (LustFacet's "didn't take the bait")
   function openFacetFrom(f: HTMLButtonElement, source: 'user' | 'hash', sub?: HTMLButtonElement): Promise<void> {
     const b = branchOf(f);
     if (openBranch !== b) setBranch(b);
@@ -2329,13 +2409,14 @@ const { only } = Astro.props;
     renderHead();
     if (source === 'user') {
       firstUserFacet ??= f.dataset.tab;
+      if (f.dataset.tab && !userOpened.includes(f.dataset.tab)) userOpened.push(f.dataset.tab);
       rememberFacet(hashNow());
       if (phone.matches) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     const panel = panelOf(f);
     return loadPanel(panel).then(() => {
       // Counted even if the visitor has already moved on (FacetMilestoneEggs counts every tab they picked).
-      document.dispatchEvent(new CustomEvent('facetopen', { detail: { id: f.dataset.tab, source, first: firstUserFacet } }));
+      document.dispatchEvent(new CustomEvent('facetopen', { detail: { id: f.dataset.tab, source, first: firstUserFacet, opened: [...userOpened] } }));
       if (openFacet !== f) return;
       if (openSub && facetOfSub(openSub) === f) setSub(openSub); // the loaded sub-panels match the tree
       renderHead();

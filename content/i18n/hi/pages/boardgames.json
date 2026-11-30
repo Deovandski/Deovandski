@@ -1,10 +1,226 @@
 {
+ "0807a7322a9c": {
+  "en": "Back to Board/Card Games",
+  "t": "बोर्ड गेम/कार्ड गेम पर वापस"
+ },
+ "0db281d513f0": {
+  "en": "Win–loss record: mostly wins",
+  "t": "जीत–हार का रिकॉर्ड: ज़्यादातर जीत"
+ },
+ "0f830bc25e52": {
+  "en": "Cards",
+  "t": "कार्ड"
+ },
+ "160f88889fad": {
+  "en": "Pairs: {n} of {total}",
+  "t": "जोड़ियाँ: {total} में से {n}"
+ },
+ "1dd3e663dfa7": {
+  "en": "2 minutes",
+  "t": "2 मिनट"
+ },
+ "24757135377f": {
+  "en": "{place}",
+  "t": "{place}"
+ },
+ "24e46784cbce": {
+  "en": "3 minutes",
+  "t": "3 मिनट"
+ },
+ "27822fbb2aa6": {
+  "en": "Time’s up!",
+  "t": "समय खत्म!"
+ },
+ "2b10d1cd908e": {
+  "en": " Zombie Dice ",
+  "t": "Zombie Dice"
+ },
+ "2b299f1c8f75": {
+  "en": "Shuffling the photos…",
+  "t": "तस्वीरें फेंटी जा रही हैं…"
+ },
+ "2ea6ffa4bd46": {
+  "en": "Tries: {n}",
+  "t": "कोशिशें: {n}"
+ },
+ "3143426a8c45": {
+  "en": "🃏 Deal the cards",
+  "t": "🃏 कार्ड बाँटो"
+ },
+ "33b05956e627": {
+  "en": "Tries: {n} of {max}",
+  "t": "कोशिशें: {max} में से {n}"
+ },
+ "38d88a36c34b": {
+  "en": "Your best here: {tries} tries, {time}",
+  "t": "यहाँ तुम्हारा सबसे अच्छा: {tries} कोशिशें, {time}"
+ },
+ "38f0461e58ad": {
+  "en": "Tries before you lose",
+  "t": "हारने से पहले की कोशिशें"
+ },
+ "3aa5819ed8a0": {
+  "en": "5 minutes",
+  "t": "5 मिनट"
+ },
+ "3cbf1260a12e": {
+  "en": "{pairs} pairs in {tries} tries, {time}",
+  "t": "{tries} कोशिशों में {pairs} जोड़ियाँ, {time}"
+ },
+ "3d342fd2d28b": {
+  "en": " Return to Dark Tower ",
+  "t": "Return to Dark Tower"
+ },
+ "3d64ebf3c41b": {
+  "en": " Deception: Murder in Hong Kong ",
+  "t": "Deception: Murder in Hong Kong"
+ },
+ "3f39c0165f10": {
+  "en": "⚙ Change the settings",
+  "t": "⚙ सेटिंग्स बदलो"
+ },
+ "4312a2339607": {
+  "en": "↻ Play again",
+  "t": "↻ फिर से खेलो"
+ },
+ "4eea4496108f": {
+  "en": " Firefly: The Game ",
+  "t": "Firefly: The Game"
+ },
+ "588da03d099f": {
+  "en": "Enlarge: Exploding Kittens. The original box and the NSFW deck, Circa 2015",
+  "t": "बड़ा करें: Exploding Kittens. ओरिजिनल डिब्बा और NSFW डेक, लगभग 2015"
+ },
+ "5c20864807f9": {
+  "en": "You found every pair!",
+  "t": "तुमने सारी जोड़ियाँ ढूँढ लीं!"
+ },
+ "5d567b796e10": {
+  "en": "New best for these settings!",
+  "t": "इन सेटिंग्स के लिए नया रिकॉर्ड!"
+ },
+ "619730fd1cb6": {
+  "en": " Exploding Kittens ",
+  "t": "Exploding Kittens"
+ },
+ "62957ecfdc50": {
+  "en": "1 minute",
+  "t": "1 मिनट"
+ },
+ "6c82e6dd8680": {
+  "en": "Time",
+  "t": "समय"
+ },
+ "7e112e21ccea": {
+  "en": "Enlarge: Exploding Kittens. Taking it easy mid-game, 12/26/2015",
+  "t": "बड़ा करें: Exploding Kittens. खेल के बीच में आराम से, 12/26/2015"
+ },
+ "802b9b8e1728": {
+  "en": "Circa 2015",
+  "t": "लगभग 2015"
+ },
+ "80f868a93b79": {
+  "en": " Dominion ",
+  "t": "Dominion"
+ },
+ "8730d5063d99": {
+  "en": "Card {n}, face down",
+  "t": "कार्ड {n}, उल्टा"
+ },
+ "8ba106157bfb": {
+  "en": "No match: {a} and {b}.",
+  "t": "जोड़ी नहीं: {a} और {b}।"
+ },
+ "a66bd9ebe2b9": {
+  "en": "{n} of {total} pairs found.",
+  "t": "{total} में से {n} जोड़ियाँ मिलीं।"
+ },
+ "a8d312c3717f": {
+  "en": " Splendor ",
+  "t": "Splendor"
+ },
  "ae3b1ef29ddb": {
   "en": "Board/Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "बोर्ड गेम/कार्ड गेम, Deo का एक पहलू (खेल): मेज़ पर और स्क्रीन पर खेल, ताश समेत, और वह संगीत और कला जो Deo मज़े के लिए बनाते हैं।"
  },
+ "b0b2bf730b32": {
+  "en": "Match: {place}!",
+  "t": "जोड़ी मिली: {place}!"
+ },
+ "b2cd9d466f95": {
+  "en": "Places you matched",
+  "t": "जिन जगहों की जोड़ी मिलाई"
+ },
+ "b3df4473ef17": {
+  "en": "Concentration, with Deo’s travel photos on the cards. Flip two at a time and find every pair.",
+  "t": "जोड़ी मिलाओ, कार्डों पर Deo की यात्रा की तस्वीरें हैं। एक बार में दो पलटो और सारी जोड़ियाँ ढूँढो।"
+ },
+ "b8bef37b7153": {
+  "en": "Unlimited",
+  "t": "असीमित"
+ },
+ "ba3ffdc5c084": {
+  "en": "No time limit",
+  "t": "कोई समय सीमा नहीं"
+ },
+ "bb7defb138b4": {
+  "en": "30 seconds",
+  "t": "30 सेकंड"
+ },
+ "c270e3bec706": {
+  "en": " Concentration (Wikipedia) ",
+  "t": "जोड़ी मिलाओ (विकिपीडिया)"
+ },
+ "c3bc4cee55ed": {
+  "en": "Concentration",
+  "t": "जोड़ी मिलाओ"
+ },
+ "cc8a9c57a9eb": {
+  "en": "The photos didn’t load. Check the connection and try again.",
+  "t": "तस्वीरें लोड नहीं हुईं। कनेक्शन जाँचकर फिर कोशिश करो।"
+ },
+ "cf0e79a5a6ef": {
+  "en": "Wins: {n}",
+  "t": "जीत: {n}"
+ },
  "cf865d457f8c": {
   "en": "Board/Card Games | Deovandski",
   "t": "बोर्ड गेम/कार्ड गेम | Deovandski"
+ },
+ "d133fa597d17": {
+  "en": "Card games on Amazon",
+  "t": "Amazon पर कार्ड गेम"
+ },
+ "d3bee53656b4": {
+  "en": " Magic: The Gathering ",
+  "t": "Magic: The Gathering"
+ },
+ "e6e39675215f": {
+  "en": "Concentration: flip two cards at a time and find every pair of photos.",
+  "t": "जोड़ी मिलाओ: एक बार में दो कार्ड पलटो और तस्वीरों की सारी जोड़ियाँ ढूँढो।"
+ },
+ "ec630c1debfc": {
+  "en": " Twilight Imperium (4th Edition) ",
+  "t": "Twilight Imperium (4th Edition)"
+ },
+ "f5c8db341ef0": {
+  "en": "Out of tries!",
+  "t": "कोशिशें खत्म!"
+ },
+ "fde43ab71bbc": {
+  "en": "Concentration: turn your phone sideways",
+  "t": "जोड़ी मिलाओ: अपना फ़ोन आड़ा करें"
+ },
+ "fe23c52dc244": {
+  "en": " Puerto Rico ",
+  "t": "Puerto Rico"
+ },
+ "ff16ed70a4ab": {
+  "en": "Board games on Amazon",
+  "t": "Amazon पर बोर्ड गेम"
+ },
+ "ff7ddeeac429": {
+  "en": "Card {n}, {place}",
+  "t": "कार्ड {n}, {place}"
  }
 }

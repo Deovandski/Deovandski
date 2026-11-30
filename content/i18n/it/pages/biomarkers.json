@@ -1,10 +1,278 @@
 {
+ "0b7a6e081a51": {
+  "en": "New best week!",
+  "t": "Nuova settimana migliore!"
+ },
+ "11af1675e00c": {
+  "en": "The body is the temple. Keep Deo’s for a week: plan each day, then see the real morning that followed a day like it.",
+  "t": "Il corpo è il tempio. Custodisci quello di Deo per una settimana: pianifica ogni giorno, poi guarda la mattina vera che è seguita a un giorno simile."
+ },
+ "141ce668e151": {
+  "en": "A solid morning.",
+  "t": "Una mattina solida."
+ },
+ "1c025176a258": {
+  "en": "Temple score: {n}",
+  "t": "Punteggio del Tempio: {n}"
+ },
+ "21c87b72aadf": {
+  "en": "An ordinary day. Your call.",
+  "t": "Una giornata qualunque. Decidi tu."
+ },
+ "2342e7ea2b5d": {
+  "en": "Only {n} nights like that in the data, so this morning followed a day of “{kind}”, any bedtime.",
+  "t": "Solo {n} notti così nei dati, quindi questa mattina è arrivata dopo un giorno di “{kind}”, a qualsiasi ora di andare a letto."
+ },
+ "2537b9e60525": {
+  "en": "Your best week: {n}",
+  "t": "La tua settimana migliore: {n}"
+ },
+ "30347f9a2b8a": {
+  "en": " <span aria-hidden=\"true\">🏃</span> A run ",
+  "t": "<span aria-hidden=\"true\">🏃</span> Una corsa"
+ },
+ "314d5ef99b2b": {
+  "en": "An early start tomorrow: no staying up past midnight.",
+  "t": "Domani si parte presto: niente veglia dopo mezzanotte."
+ },
+ "370623b87b3f": {
+  "en": " <span aria-hidden=\"true\">🚶</span> A walk ",
+  "t": "<span aria-hidden=\"true\">🚶</span> Una passeggiata"
+ },
+ "3713cc4d5d38": {
+  "en": "Temple Keeper",
+  "t": "Custode del Tempio"
+ },
+ "3fe65d5a89b3": {
+  "en": "A deadline at work: bed after midnight, no way around it.",
+  "t": "Una scadenza al lavoro: a letto dopo mezzanotte, non c’è scampo."
+ },
+ "431046d6af8c": {
+  "en": " <span aria-hidden=\"true\">🦉</span> Bed after midnight ",
+  "t": "<span aria-hidden=\"true\">🦉</span> A letto dopo mezzanotte"
+ },
+ "455310f64c6b": {
+  "en": "A bike ride",
+  "t": "Un giro in bici"
+ },
+ "45f0321ae804": {
+  "en": "Cardio (elliptical, rowing)",
+  "t": "Cardio (ellittica, vogatore)"
+ },
+ "49a6fea9eac3": {
+  "en": "HRV",
+  "t": "HRV"
+ },
+ "4c67f14c202f": {
+  "en": "A walk",
+  "t": "Una passeggiata"
+ },
+ "51576fce21f6": {
+  "en": "A run",
+  "t": "Una corsa"
+ },
+ "51e200c23d4f": {
+  "en": "Needs some dusting",
+  "t": "Serve una spolverata"
+ },
+ "55ce0ab904d9": {
+  "en": "Next day ▶",
+  "t": "Giorno dopo ▶"
+ },
+ "5742a2548f6c": {
+  "en": "Deo is asleep…",
+  "t": "Deo dorme…"
+ },
+ "5b1e2907c46f": {
+  "en": "Friends in town: no early night.",
+  "t": "Amici in città: niente nanna presto."
+ },
+ "5ba5ed578190": {
+  "en": " <span aria-hidden=\"true\">🌙</span> Bed before 11 pm ",
+  "t": "<span aria-hidden=\"true\">🌙</span> A letto prima delle 23"
+ },
+ "5c69f268c39e": {
+  "en": " <span aria-hidden=\"true\">🚴</span> A bike ride ",
+  "t": "<span aria-hidden=\"true\">🚴</span> Un giro in bici"
+ },
+ "5faab4148bb8": {
+  "en": "Day {n} of 7",
+  "t": "Giorno {n} di 7"
+ },
+ "6772b64c378d": {
+  "en": "The body is the temple. Keep Deo’s for a week, and see the real mornings his watch logged after days like the ones you plan.",
+  "t": "Il corpo è il tempio. Custodisci quello di Deo per una settimana e guarda le mattine vere che il suo orologio ha registrato dopo giorni come quelli che pianifichi."
+ },
+ "6cceadfb0e14": {
+  "en": "When he goes to bed",
+  "t": "Quando va a letto"
+ },
+ "72b256c54103": {
+  "en": "Ruins",
+  "t": "Rovine"
+ },
+ "73df7329a33a": {
+  "en": "The data didn’t load. Check the connection and try again.",
+  "t": "I dati non si sono caricati. Controlla la connessione e riprova."
+ },
+ "73e58f4eb875": {
+  "en": "↻ Another week",
+  "t": "↻ Un’altra settimana"
+ },
+ "7725cdf30f1a": {
+  "en": "The gym is closed: no cardio machines.",
+  "t": "La palestra è chiusa: niente macchine cardio."
+ },
+ "780643f5d19e": {
+  "en": "What Deo does today",
+  "t": "Cosa fa Deo oggi"
+ },
+ "86f95beae922": {
+  "en": "Temple Keeper: plan a week of Deo’s days and see the real mornings that followed days like them.",
+  "t": "Custode del Tempio: pianifica una settimana di giorni di Deo e guarda le mattine vere arrivate dopo giorni simili."
+ },
+ "8806ff5c793e": {
+  "en": "Best week: {n}",
+  "t": "Settimana migliore: {n}"
+ },
+ "88f03022adc7": {
+  "en": "Cracks in the walls",
+  "t": "Crepe nei muri"
+ },
+ "8c8f4a79dc32": {
+  "en": " <span aria-hidden=\"true\">🕛</span> Bed 11 pm to midnight ",
+  "t": "<span aria-hidden=\"true\">🕛</span> A letto tra le 23 e mezzanotte"
+ },
+ "8d778aa378b7": {
+  "en": "In all of Deo’s data, his best mornings follow “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "In tutti i dati di Deo, le sue mattine migliori seguono “{kind}” + “{bed}”: {n} in media, su {count} mattine."
+ },
  "90bd0de3c39f": {
   "en": "Biomarker Lab, one of Deo's facets (Hearth): Family, pets, the grill, the kitchen, and the body that carries it all.",
   "t": "Laboratorio dei biomarcatori, una delle sfaccettature di Deo (Focolare): la famiglia, gli animali, la griglia, la cucina e il corpo che porta tutto questo."
  },
+ "921d2ab7b82f": {
+  "en": "Bed before 11 pm",
+  "t": "A letto prima delle 23"
+ },
+ "94c67e51f847": {
+  "en": "Groggy, but alive.",
+  "t": "Intontito, ma vivo."
+ },
+ "9569efd2bc89": {
+  "en": "Wrecked. Coffee, please.",
+  "t": "Distrutto. Caffè, per favore."
+ },
+ "9c5e90482559": {
+  "en": "Well kept",
+  "t": "Ben tenuto"
+ },
  "a3cd682346d9": {
   "en": "Biomarker Lab | Deovandski",
   "t": "Laboratorio dei biomarcatori | Deovandski"
+ },
+ "ad59395ba14b": {
+  "en": " <span aria-hidden=\"true\">🏊</span> Something else (a swim, a sport) ",
+  "t": "<span aria-hidden=\"true\">🏊</span> Altro (nuoto, uno sport)"
+ },
+ "afd9308678aa": {
+  "en": "🌙 Sleep on it",
+  "t": "🌙 Dormirci sopra"
+ },
+ "b19cffda6a7c": {
+  "en": "Rain all day: no bike ride, no run.",
+  "t": "Pioggia tutto il giorno: niente bici, niente corsa."
+ },
+ "b4d5a98ee5d5": {
+  "en": " <span aria-hidden=\"true\">🏋️</span> Cardio (elliptical, rowing) ",
+  "t": "<span aria-hidden=\"true\">🏋️</span> Cardio (ellittica, vogatore)"
+ },
+ "b5c1dc1b9fa7": {
+  "en": "Bed after midnight",
+  "t": "A letto dopo mezzanotte"
+ },
+ "b8545c65fe14": {
+  "en": "{n} ms",
+  "t": "{n} ms"
+ },
+ "b9692bbecea9": {
+  "en": "Asleep",
+  "t": "Sonno"
+ },
+ "ba7825220723": {
+  "en": " <span aria-hidden=\"true\">🛋️</span> Rest day ",
+  "t": "<span aria-hidden=\"true\">🛋️</span> Giorno di riposo"
+ },
+ "bce3098fab35": {
+  "en": "D{n}",
+  "t": "G{n}"
+ },
+ "c74f7486edcd": {
+  "en": "One of {n} real mornings after a day like that.",
+  "t": "Una di {n} mattine vere dopo un giorno così."
+ },
+ "cbf4172d0c72": {
+  "en": "Back to Biomarker Lab",
+  "t": "Torna a Laboratorio dei biomarcatori"
+ },
+ "cd0779c19cac": {
+  "en": "Temple of gold",
+  "t": "Tempio d’oro"
+ },
+ "cee5160d123a": {
+  "en": "Temple Keeper: turn your phone sideways",
+  "t": "Custode del Tempio: gira il telefono di lato"
+ },
+ "cf30ecfb1331": {
+  "en": "Opening Deo’s watch data…",
+  "t": "Apertura dei dati dell’orologio di Deo…"
+ },
+ "d00445f4b358": {
+  "en": "Fresh as a new temple!",
+  "t": "Fresco come un tempio nuovo!"
+ },
+ "d2ebde3c7654": {
+  "en": "This morning really happened: {date}",
+  "t": "Questa mattina è successa davvero: {date}"
+ },
+ "d47fcb0701b4": {
+  "en": "Week average: {n}",
+  "t": "Media della settimana: {n}"
+ },
+ "d645e1974369": {
+  "en": "better than {n}% of his mornings",
+  "t": "meglio del {n}% delle sue mattine"
+ },
+ "d95f8f5c1d8e": {
+  "en": "His worst: “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "Le peggiori: “{kind}” + “{bed}”: {n} in media, su {count} mattine."
+ },
+ "e3a72d7abd08": {
+  "en": "Rest day",
+  "t": "Giorno di riposo"
+ },
+ "e5cfc5399a33": {
+  "en": "Lazy Sunday mood: rest or a walk, nothing more.",
+  "t": "Umore da domenica pigra: riposo o una passeggiata, niente di più."
+ },
+ "e94429a10955": {
+  "en": "Bed 11 pm to midnight",
+  "t": "A letto tra le 23 e mezzanotte"
+ },
+ "eaf3cb2963bd": {
+  "en": "See the week ▶",
+  "t": "Guarda la settimana ▶"
+ },
+ "eb83ed1c1bd3": {
+  "en": "Something else (a swim, a sport)",
+  "t": "Altro (nuoto, uno sport)"
+ },
+ "ff71cab3f208": {
+  "en": "🏛️ Begin the week",
+  "t": "🏛️ Inizia la settimana"
+ },
+ "ff82795a08b4": {
+  "en": "{n} bpm",
+  "t": "{n} bpm"
  }
 }
