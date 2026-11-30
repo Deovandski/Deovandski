@@ -1,111 +1,1499 @@
 {
+ "0229e960cf4c": {
+  "en": "Navy",
+  "t": "ネイビー"
+ },
+ "024507195432": {
+  "en": "Kianna",
+  "t": "キアナ"
+ },
+ "02d2f12e6e5d": {
+  "en": "Mohawk",
+  "t": "モヒカン"
+ },
+ "03ea622aa32b": {
+  "en": "Reset Neck",
+  "t": "首元をリセット"
+ },
+ "047072f53ca8": {
+  "en": "Arms",
+  "t": "腕"
+ },
+ "05ffe445f3aa": {
+  "en": "Kitchen counter",
+  "t": "キッチンカウンター"
+ },
+ "067a144125d9": {
+  "en": "the Starchy|the Mashed|the Unpeeled|the Magnificent|the Lumpy|the Baked|of the Fryer|the Sprouting|the Twice-Baked|the Golden",
+  "t": "でんぷん王|つぶされし者|皮つき|偉大なる者|でこぼこ|焼かれし者|フライヤーの|芽吹く者|二度焼き|黄金の"
+ },
+ "077d38a02c6a": {
+  "en": "Tip: turn the camera around. Every potato has a sticker on its back.",
+  "t": "ヒント：カメラを後ろに回してみて。どのジャガイモも背中にシールが貼ってある。"
+ },
+ "078c7657b631": {
+  "en": "Just kidding. Change it whenever you like.",
+  "t": "冗談だよ。いつでも変えてね。"
+ },
+ "081d213b8698": {
+  "en": "Reset Width",
+  "t": "横幅をリセット"
+ },
+ "08271419319f": {
+  "en": "Shield",
+  "t": "盾"
+ },
+ "0978be76b8a6": {
+  "en": "From #HusbandOutWorld",
+  "t": "#HusbandOutWorld から"
+ },
+ "09afc0d6b9ef": {
+  "en": "Previous: Neck",
+  "t": "前へ：首元"
+ },
+ "0a705707888b": {
+  "en": "Ears",
+  "t": "耳"
+ },
+ "0ac111125c7c": {
+  "en": "Clothes",
+  "t": "服"
+ },
+ "0b5ad7f02623": {
+  "en": "Hat",
+  "t": "帽子"
+ },
  "0bff868c1119": {
   "en": "VHS pile (<a href=\"/#botw\" data-astro-cid-5wq3ak55=\"\">BOTW</a> facet)\n",
   "t": "VHS の山（<a href=\"/#botw\" data-astro-cid-5wq3ak55=\"\">BOTW</a>の面）"
+ },
+ "0c30a107d1e3": {
+  "en": "Night sky",
+  "t": "夜空"
+ },
+ "0c31b7d71f37": {
+  "en": "Gamal",
+  "t": "ガマル"
+ },
+ "0ccf90eb09d6": {
+  "en": "Backpack",
+  "t": "リュック"
  },
  "0d1055bfda13": {
   "en": "Playground | Deovandski",
   "t": "プレイグラウンド | Deovandski"
  },
+ "0da3b843def5": {
+  "en": "Reset Tongue",
+  "t": "舌をリセット"
+ },
+ "0f5693aa0c48": {
+  "en": "Next: Face paint",
+  "t": "次へ：フェイスペイント"
+ },
+ "0f926a2f08b0": {
+  "en": "🎲 Surprise me",
+  "t": "🎲 おまかせ"
+ },
+ "0fad6a2d9730": {
+  "en": "Looking",
+  "t": "視線"
+ },
+ "0fe7d82f25a3": {
+  "en": "Short",
+  "t": "ショート"
+ },
+ "1041ab208012": {
+  "en": "Next: Eye patch",
+  "t": "次へ：眼帯"
+ },
+ "10b28a8c1e44": {
+  "en": "Full",
+  "t": "フル"
+ },
+ "10d3e314b776": {
+  "en": "Previous: Background",
+  "t": "前へ：背景"
+ },
+ "10ee1c42fe09": {
+  "en": "Pedestal",
+  "t": "台座"
+ },
+ "1164c5e6a56a": {
+  "en": "Big and sparkly",
+  "t": "キラキラ大きな目"
+ },
+ "11eda67f9b15": {
+  "en": "Long",
+  "t": "ロング"
+ },
+ "127a661b8e2a": {
+  "en": "Wizard",
+  "t": "魔法使い"
+ },
+ "130cd7fe3334": {
+  "en": "Classic",
+  "t": "クラシック"
+ },
+ "1404206c9c09": {
+  "en": "Reset Pupil size",
+  "t": "瞳の大きさをリセット"
+ },
+ "1446b5af7103": {
+  "en": "Brow height",
+  "t": "眉の高さ"
+ },
+ "16d5c0832fef": {
+  "en": "Reset Legs",
+  "t": "脚をリセット"
+ },
+ "16ef96148273": {
+  "en": "Reset Shine",
+  "t": "ツヤをリセット"
+ },
+ "17e3b7cfb4dc": {
+  "en": "In hand",
+  "t": "手に持つもの"
+ },
+ "180b2c59a713": {
+  "en": "Reset Potato eyes (buds)",
+  "t": "ジャガイモの芽（目）をリセット"
+ },
+ "1815e7e9fadc": {
+  "en": "Reset Scar",
+  "t": "傷跡をリセット"
+ },
+ "183d53d1ef37": {
+  "en": "Brow angle",
+  "t": "眉の角度"
+ },
+ "1930044fe898": {
+  "en": "Previous: Ears",
+  "t": "前へ：耳"
+ },
+ "19cf4a301984": {
+  "en": "Tears",
+  "t": "涙"
+ },
+ "1adc09641d11": {
+  "en": "Reset Eye spacing",
+  "t": "目の間隔をリセット"
+ },
+ "1b51e036595b": {
+  "en": "Spatula",
+  "t": "フライ返し"
+ },
+ "1bb772888bc8": {
+  "en": "Tuberius|Spudley|Mashley|Russet|Yukon|Tater|Chip|Hashbrown|Wedge|Gnocchi",
+  "t": "チューベリウス|スパドリー|マッシュリー|ラセット|ユーコン|テイター|チップ|ハッシュブラウン|ウェッジ|ニョッキ"
+ },
+ "1ced325ddd79": {
+  "en": "Grey",
+  "t": "グレー"
+ },
+ "1d88cfb5b294": {
+  "en": "Mouth width",
+  "t": "口の幅"
+ },
+ "1dd66442703c": {
+  "en": "Reset Ears",
+  "t": "耳をリセット"
+ },
+ "1ecd1070e4b2": {
+  "en": "⟲ Reset all",
+  "t": "⟲ すべてリセット"
+ },
+ "1f685db1d518": {
+  "en": "Smile ↔ frown",
+  "t": "笑顔 ↔ しかめ面"
+ },
+ "1fa6483d531f": {
+  "en": "Reset Arms",
+  "t": "腕をリセット"
+ },
+ "1fb27b871983": {
+  "en": "Previous: Shoes",
+  "t": "前へ：靴"
+ },
+ "20185d11cbf7": {
+  "en": "Kilt",
+  "t": "腰布"
+ },
  "206b9793c3b7": {
   "en": "Whack-a-Miku (<a href=\"/#miku\" data-astro-cid-5wq3ak55=\"\">Miku</a> facet)\n",
   "t": "モグラたたきミク（<a href=\"/#miku\" data-astro-cid-5wq3ak55=\"\">ミク</a>の面）"
+ },
+ "220e06ba2fee": {
+  "en": "Out",
+  "t": "出す"
+ },
+ "23c0efad8d13": {
+  "en": "Previous: Stand",
+  "t": "前へ：台"
+ },
+ "2410ed1ee189": {
+  "en": "Reset Eyeliner",
+  "t": "アイライナーをリセット"
+ },
+ "244195529e30": {
+  "en": "Fancy",
+  "t": "おしゃれ"
+ },
+ "26528381ea05": {
+  "en": "Side",
+  "t": "横"
+ },
+ "272af81e8f11": {
+  "en": "Buck teeth",
+  "t": "出っ歯"
+ },
+ "274134322699": {
+  "en": "Goatee",
+  "t": "ヤギひげ"
+ },
+ "27567cb950f1": {
+  "en": "Dirt",
+  "t": "泥"
+ },
+ "27bbcef16995": {
+  "en": "Hiromi",
+  "t": "ヒロミ"
  },
  "286873fddb9f": {
   "en": "Ice fishing (<a href=\"/#fishing\" data-astro-cid-5wq3ak55=\"\">Fishing</a> facet)\n",
   "t": "氷上釣り（<a href=\"/#fishing\" data-astro-cid-5wq3ak55=\"\">釣り</a>の面）"
  },
+ "28a567ccdfcc": {
+  "en": "Reset Background",
+  "t": "背景をリセット"
+ },
+ "29518d0452d7": {
+  "en": "Legs",
+  "t": "脚"
+ },
+ "2af4fc97b86a": {
+  "en": "Wand",
+  "t": "魔法の杖"
+ },
  "2af9d498f852": {
   "en": "Expand all",
   "t": "すべて展開"
+ },
+ "2b815f27f03e": {
+  "en": "Shine",
+  "t": "ツヤ"
+ },
+ "2b8418d9348c": {
+  "en": "Tip: ancestral dirt can’t be washed off. It’s heritage.",
+  "t": "ヒント：先祖代々の泥は洗っても落ちない。伝統だからね。"
+ },
+ "2ba05ad28b4b": {
+  "en": "Aviators",
+  "t": "アビエーター"
  },
  "2ba081c32a72": {
   "en": "KitKot (<a href=\"/#influencer\" data-astro-cid-5wq3ak55=\"\">Influencer</a> facet)\n",
   "t": "KitKot（<a href=\"/#influencer\" data-astro-cid-5wq3ak55=\"\">インフルエンサー</a>の面）"
  },
+ "2bcb85de00bf": {
+  "en": "Spear",
+  "t": "槍"
+ },
+ "2c0af9c54fe5": {
+  "en": "Tongue",
+  "t": "舌"
+ },
  "2c3c1e3292d9": {
   "en": "Deo vs. the Crowd (<a href=\"/#anime\" data-astro-cid-5wq3ak55=\"\">Anime</a> facet)\n",
   "t": "Deo vs. みんな（<a href=\"/#anime\" data-astro-cid-5wq3ak55=\"\">アニメ</a>の一面）"
+ },
+ "2d3eae2d4e22": {
+  "en": "Barefoot",
+  "t": "はだし"
+ },
+ "2db331cefa19": {
+  "en": "Plate",
+  "t": "お皿"
+ },
+ "2e22caf75a9f": {
+  "en": "Yukon Gold",
+  "t": "ユーコンゴールド"
+ },
+ "304fe8a1ce64": {
+  "en": "Next: Beard",
+  "t": "次へ：あごひげ"
+ },
+ "305ac965d154": {
+  "en": "Previous: Style",
+  "t": "前へ：スタイル"
+ },
+ "313024ca58ab": {
+  "en": "Previous: Shape",
+  "t": "前へ：形"
+ },
+ "31a97a700f0b": {
+  "en": "Previous: Eye patch",
+  "t": "前へ：眼帯"
+ },
+ "32576f4fedc0": {
+  "en": "Purple",
+  "t": "紫"
+ },
+ "3269ea1b059f": {
+  "en": "Next: Tongue",
+  "t": "次へ：舌"
+ },
+ "32fb9ee39dbe": {
+  "en": "Reset Mustache",
+  "t": "口ひげをリセット"
+ },
+ "334460037081": {
+  "en": " Scene ",
+  "t": "シーン"
+ },
+ "3380ccf88835": {
+  "en": "Russet",
+  "t": "ラセット"
+ },
+ "33cc275ba3ab": {
+  "en": "Eye height",
+  "t": "目の高さ"
+ },
+ "33ce417454bf": {
+  "en": "Loading…",
+  "t": "ロード中…"
+ },
+ "34118050b206": {
+  "en": "Plain",
+  "t": "無地"
+ },
+ "344e72fd6136": {
+  "en": "Arm length",
+  "t": "腕の長さ"
+ },
+ "34613196f19b": {
+  "en": "Arukia",
+  "t": "アルキア"
+ },
+ "3526f607bcd4": {
+  "en": "Yellow",
+  "t": "黄"
+ },
+ "355ca6683a3d": {
+  "en": "Sweet potato",
+  "t": "サツマイモ"
+ },
+ "35956b23c956": {
+  "en": "Reset Ribbon",
+  "t": "リボンをリセット"
+ },
+ "35a237daa11d": {
+  "en": "Neck",
+  "t": "首元"
+ },
+ "3632f79c304e": {
+  "en": "Toothpicks",
+  "t": "つまようじ"
+ },
+ "36d49b47349c": {
+  "en": "Name your spud first.",
+  "t": "まずジャガイモに名前をつけて。"
+ },
+ "370f525f3991": {
+  "en": "Previous: Arms",
+  "t": "前へ：腕"
+ },
+ "37237962cf75": {
+  "en": "Forks",
+  "t": "フォーク"
+ },
+ "37619fc13053": {
+  "en": "White",
+  "t": "白"
+ },
+ "379e059c52b6": {
+  "en": "Previous: Beard",
+  "t": "前へ：あごひげ"
+ },
+ "37e939e815f1": {
+  "en": "Lashes",
+  "t": "まつげ"
+ },
+ "384b086b436f": {
+  "en": "Handlebar",
+  "t": "カイゼルひげ"
+ },
+ "38cfff2c8e54": {
+  "en": "Brow thickness",
+  "t": "眉の太さ"
+ },
+ "390cec149a9d": {
+  "en": "Bushy",
+  "t": "ぼさぼさ"
+ },
+ "392618f8df18": {
+  "en": "Previous: Variety",
+  "t": "前へ：品種"
+ },
+ "3a47350b7d7c": {
+  "en": "Brown",
+  "t": "茶色"
+ },
+ "3b18e8e33250": {
+  "en": "Volume",
+  "t": "ボリューム"
+ },
+ "3b60020fa891": {
+  "en": "Eyeshadow color",
+  "t": "アイシャドウの色"
+ },
+ "3b7782ff05e2": {
+  "en": " Extras ",
+  "t": "その他"
+ },
+ "3bd3ac3bd375": {
+  "en": "Gold collar",
+  "t": "金の襟飾り"
+ },
+ "3c287827e971": {
+  "en": "Tip: press Surprise me until something cursed shows up.",
+  "t": "ヒント：呪われた何かが出るまで「おまかせ」を押そう。"
  },
  "3c3d1b9cdd0c": {
   "en": "Paper plane (<a href=\"/#aviation\" data-astro-cid-5wq3ak55=\"\">Aviation</a> facet)\n",
   "t": "紙飛行機（<a href=\"/#aviation\" data-astro-cid-5wq3ak55=\"\">航空</a>の面）"
  },
+ "3d48962d5fc5": {
+  "en": "Trim color",
+  "t": "縁取りの色"
+ },
+ "3d51950e8a04": {
+  "en": "Gown",
+  "t": "ドレス"
+ },
+ "3e46643da3d0": {
+  "en": "Mug",
+  "t": "ジョッキ"
+ },
+ "3e66dbae425b": {
+  "en": "Beard",
+  "t": "あごひげ"
+ },
  "3f44315424cd": {
   "en": "GitHub mission control (<a href=\"/#pm\" data-astro-cid-5wq3ak55=\"\">Management</a> facet)\n",
   "t": "GitHub ミッションコントロール（<a href=\"/#pm\" data-astro-cid-5wq3ak55=\"\">マネジメント</a>の面）"
+ },
+ "3f6d7f7ecbe3": {
+  "en": "Reset Hairstyle",
+  "t": "髪型をリセット"
  },
  "3fb79061073f": {
   "en": "Your death clock vs mine (<a href=\"/#death\" data-astro-cid-5wq3ak55=\"\">Death</a> facet)\n",
   "t": "君の死の時計 vs 僕の（<a href=\"/#death\" data-astro-cid-5wq3ak55=\"\">死</a>の面）"
  },
+ "3ff8c2beeae8": {
+  "en": "Next: Arms",
+  "t": "次へ：腕"
+ },
+ "410494f2cf46": {
+  "en": "Crown",
+  "t": "王冠"
+ },
+ "41aa8621dbf9": {
+  "en": "Cutting board",
+  "t": "まな板"
+ },
+ "41ecf6584acd": {
+  "en": "Reset Glasses",
+  "t": "メガネをリセット"
+ },
+ "424840b3a7d3": {
+  "en": "Eye spacing",
+  "t": "目の間隔"
+ },
+ "44e218bf5fde": {
+  "en": "Hair tips",
+  "t": "毛先"
+ },
+ "458144849bd1": {
+  "en": "Create-a-Spud: a character creator for a potato.",
+  "t": "クリエイト・ア・スパッド：ジャガイモ用のキャラクタークリエイト。"
+ },
+ "46de8428aceb": {
+  "en": "Chef",
+  "t": "シェフ"
+ },
+ "471121e27a3e": {
+  "en": "Fork",
+  "t": "フォーク"
+ },
  "478edfa1c338": {
   "en": "The Holy Rite (<a href=\"/#churrasco\" data-astro-cid-5wq3ak55=\"\">Churrasco</a> facet)\n",
   "t": "聖なる儀式（<a href=\"/#churrasco\" data-astro-cid-5wq3ak55=\"\">シュハスコ</a>の一面）"
+ },
+ "499279457f59": {
+  "en": "Previous: Teeth",
+  "t": "前へ：歯"
+ },
+ "4a126f4379ee": {
+  "en": "Sword",
+  "t": "剣"
+ },
+ "4acabbde2222": {
+  "en": "Cowboy hat",
+  "t": "カウボーイハット"
+ },
+ "4b00bd3f2f0c": {
+  "en": "Glasses",
+  "t": "メガネ"
+ },
+ "4b4475f26b43": {
+  "en": "Dots",
+  "t": "ドット"
+ },
+ "4b64cff69132": {
+  "en": "Tip: starch level does nothing you can see. Set it anyway.",
+  "t": "ヒント：でんぷん量は見た目に何も変わらない。それでも設定しよう。"
+ },
+ "4b7e8c694467": {
+  "en": "Maiara",
+  "t": "マイアラ"
+ },
+ "4bbf5a8732d3": {
+  "en": "Maid dress",
+  "t": "メイド服"
+ },
+ "4bc921ee7a85": {
+  "en": "Eye size",
+  "t": "目の大きさ"
+ },
+ "4c2a320b746e": {
+  "en": "Fur collar",
+  "t": "毛皮の襟"
+ },
+ "4cb8249b69e5": {
+  "en": "Reset Sprouts",
+  "t": "芽をリセット"
+ },
+ "4da9c9af9631": {
+  "en": "Camera",
+  "t": "カメラ"
+ },
+ "4ea45b08cb48": {
+  "en": "Reset Eye patch",
+  "t": "眼帯をリセット"
+ },
+ "4f0919dac51a": {
+  "en": "Neferteri",
+  "t": "ネフェルテリ"
+ },
+ "4f3c7b820a7d": {
+  "en": "Next: Variety",
+  "t": "次へ：品種"
+ },
+ "503d46db37b0": {
+  "en": "Buttons",
+  "t": "ボタン"
+ },
+ "505c69e5bcb6": {
+  "en": "Starch level",
+  "t": "でんぷん量"
+ },
+ "5118fd2bc466": {
+  "en": "Next: Clothes",
+  "t": "次へ：服"
+ },
+ "5136ae1b5bfe": {
+  "en": "Pencil",
+  "t": "ペンシル"
+ },
+ "51b17fd35bc0": {
+  "en": "Reset Pose",
+  "t": "ポーズをリセット"
+ },
+ "522796dcb722": {
+  "en": "Dark brown",
+  "t": "こげ茶"
+ },
+ "524b812c35fb": {
+  "en": "Tip: sliders past 1.00 void the warranty.",
+  "t": "ヒント：スライダーを 1.00 より上げると保証対象外。"
  },
  "528fd8186b95": {
   "en": "Tattoo practice skin (<a href=\"/#tattoo\" data-astro-cid-5wq3ak55=\"\">Tattoo</a> facet)\n",
   "t": "タトゥー練習用スキン（<a href=\"/#tattoo\" data-astro-cid-5wq3ak55=\"\">タトゥー</a>の面）"
  },
+ "53035702e7dc": {
+  "en": "Reset Brow angle",
+  "t": "眉の角度をリセット"
+ },
+ "536566d47c82": {
+  "en": "Wait, no",
+  "t": "待って、やめる"
+ },
+ "53b188ec469d": {
+  "en": "Reset Beard",
+  "t": "あごひげをリセット"
+ },
+ "54076359fdc7": {
+  "en": "Pink",
+  "t": "ピンク"
+ },
  "553223727f66": {
   "en": "Bateia: pan for gold (<a href=\"/#family\" data-astro-cid-5wq3ak55=\"\">Family</a> facet)\n",
   "t": "バテイア：砂金採り（<a href=\"/#family\" data-astro-cid-5wq3ak55=\"\">家族</a>の一面）"
+ },
+ "57d4a7ac6339": {
+  "en": "Arched",
+  "t": "アーチ型"
+ },
+ "5856ecee7ba6": {
+  "en": "Chef’s hat",
+  "t": "コック帽"
+ },
+ "59aa2440b334": {
+  "en": "Eiri",
+  "t": "エイリ"
+ },
+ "5a1a0c91272c": {
+  "en": "Bow tie",
+  "t": "蝶ネクタイ"
+ },
+ "5e62989fa7ad": {
+  "en": "Eye color",
+  "t": "目の色"
+ },
+ "5f10b32d103a": {
+  "en": "Character spuds drawn from the #HusbandOutWorld character sheets.",
+  "t": "キャラクターのジャガイモは #HusbandOutWorld の設定画をもとに描いています。"
+ },
+ "5f3d84b818a3": {
+  "en": "My spud",
+  "t": "僕のジャガイモ"
+ },
+ "61291cf32932": {
+  "en": "Sinoi",
+  "t": "シノイ"
+ },
+ "6153deda35a4": {
+  "en": "Lighting",
+  "t": "照明"
+ },
+ "617fec0ebd8f": {
+  "en": "Carrot",
+  "t": "ニンジン"
+ },
+ "61c80cea525b": {
+  "en": "Reset Lashes",
+  "t": "まつげをリセット"
+ },
+ "620d0ed793b2": {
+  "en": "Next: Hat",
+  "t": "次へ：帽子"
+ },
+ "62be7f51429e": {
+  "en": " Eyes ",
+  "t": "目"
+ },
+ "62f083c5a415": {
+  "en": "Reset Shoes",
+  "t": "靴をリセット"
+ },
+ "6300c85cdf9b": {
+  "en": "Tip: a top hat turns any potato into a gentleman. Science.",
+  "t": "ヒント：シルクハットをかぶればどんなジャガイモも紳士。科学です。"
+ },
+ "64bf1d0b8dde": {
+  "en": "Confirm name",
+  "t": "名前を確定"
+ },
+ "650d83b1bb60": {
+  "en": "Tusks",
+  "t": "牙"
+ },
+ "652bed75e220": {
+  "en": "Reset Leg length",
+  "t": "脚の長さをリセット"
+ },
+ "65386257716c": {
+  "en": " Brows ",
+  "t": "眉"
  },
  "65a404c00a90": {
   "en": "Visit the #HusbandOutWorld Playground! (<a href=\"/#author\" data-astro-cid-5wq3ak55=\"\">Author</a> facet)\n",
   "t": "#HusbandOutWorld のプレイグラウンドへようこそ！（<a href=\"/#author\" data-astro-cid-5wq3ak55=\"\">作家</a>の面）"
  },
+ "65fa478cea0d": {
+  "en": "Eyelids",
+  "t": "まぶた"
+ },
+ "66166f022109": {
+  "en": "Reset Skin tone",
+  "t": "肌の色をリセット"
+ },
+ "6643dce8e4d3": {
+  "en": " Race ",
+  "t": "種族"
+ },
+ "664785616853": {
+  "en": "Shoes",
+  "t": "靴"
+ },
+ "6795f0871c62": {
+  "en": "Eyeshadow",
+  "t": "アイシャドウ"
+ },
+ "685b9b550e8b": {
+  "en": "Potato eyes (buds)",
+  "t": "ジャガイモの芽（目）"
+ },
+ "690e8aec1993": {
+  "en": "Next: Mustache",
+  "t": "次へ：口ひげ"
+ },
+ "6b817629a189": {
+  "en": "Tip: a spud in armor is still a spud. A brave one.",
+  "t": "ヒント：鎧を着てもジャガイモはジャガイモ。勇敢なジャガイモ。"
+ },
+ "6bc90498099b": {
+  "en": "Reset Volume",
+  "t": "ボリュームをリセット"
+ },
+ "6c1bcdb48741": {
+  "en": "Big bow",
+  "t": "大きなリボン"
+ },
+ "6c2441bc92f8": {
+  "en": "Tip: googly eyes add +5 charisma.",
+  "t": "ヒント：動く目玉はカリスマ +5。"
+ },
+ "6c472f013cc5": {
+  "en": "Pharaoh headdress",
+  "t": "ファラオの頭巾"
+ },
+ "6e693931e0ab": {
+  "en": "Next: Scar",
+  "t": "次へ：傷跡"
+ },
+ "708374dfb7a6": {
+  "en": " Outfit ",
+  "t": "服装"
+ },
+ "709a3fdff736": {
+  "en": "Reset Size",
+  "t": "サイズをリセット"
+ },
+ "70b581c2bef6": {
+  "en": "King’s robe",
+  "t": "王様のローブ"
+ },
+ "70d8175b5b17": {
+  "en": "Waving",
+  "t": "手を振る"
+ },
  "70f9adf99522": {
   "en": "Open one to play. They save in this browser only, the same saves as on their tabs, and this page works offline once the app is installed.",
   "t": "一つ開いて遊ぼう。データはこのブラウザにだけ保存され、それぞれのタブと同じセーブデータを使う。アプリをインストールすれば、このページはオフラインでも動く。"
+ },
+ "717fac3eeb03": {
+  "en": "Previous: Ribbon",
+  "t": "前へ：リボン"
+ },
+ "718a7e8a582e": {
+  "en": " Body ",
+  "t": "体"
+ },
+ "719acc46ec68": {
+  "en": "Face paint",
+  "t": "フェイスペイント"
+ },
+ "71b583544cde": {
+  "en": "Nose height",
+  "t": "鼻の高さ"
+ },
+ "726cea5bc148": {
+  "en": "Stand",
+  "t": "台"
+ },
+ "72d4d28ebe6d": {
+  "en": "Fishing rod",
+  "t": "釣り竿"
+ },
+ "74278f2d8ea7": {
+  "en": "Twigs",
+  "t": "小枝"
+ },
+ "75f335171903": {
+  "en": "Reset Height",
+  "t": "身長をリセット"
  },
  "7787491f4061": {
   "en": "LED painting (<a href=\"/#painting\" data-astro-cid-5wq3ak55=\"\">Painting</a> facet)\n",
   "t": "LED ペイント（<a href=\"/#painting\" data-astro-cid-5wq3ak55=\"\">絵画</a>の面）"
  },
+ "78590850575f": {
+  "en": "Bonnet",
+  "t": "ボンネット"
+ },
+ "787da2e50c02": {
+  "en": "Previous: Legs",
+  "t": "前へ：脚"
+ },
  "7930c6c3c5e8": {
   "en": "Balls farm (<a href=\"/#mentor\" data-astro-cid-5wq3ak55=\"\">Mentor</a> facet)\n",
   "t": "ボール農場（<a href=\"/#mentor\" data-astro-cid-5wq3ak55=\"\">メンター</a>の面）"
+ },
+ "794145f030ff": {
+  "en": "Button",
+  "t": "ボタン鼻"
+ },
+ "7969b24d16f4": {
+  "en": "Next: Shoes",
+  "t": "次へ：靴"
+ },
+ "79e887b30df9": {
+  "en": "⬇ Download picture",
+  "t": "⬇ 画像をダウンロード"
+ },
+ "7b07dea962f9": {
+  "en": "Big and round",
+  "t": "大きくて丸い"
+ },
+ "7b23ea495120": {
+  "en": "Flexing",
+  "t": "力こぶ"
+ },
+ "7bc3bde35606": {
+  "en": "Reset Looking",
+  "t": "視線をリセット"
+ },
+ "7c24c0b92e1b": {
+  "en": "Reset On the back",
+  "t": "背中をリセット"
+ },
+ "7d075f169d64": {
+  "en": "Tie",
+  "t": "ネクタイ"
+ },
+ "7d44bc449c2a": {
+  "en": "Blue",
+  "t": "青"
+ },
+ "7e0c37d47f0c": {
+  "en": "Reset Lumpiness",
+  "t": "でこぼこ度をリセット"
+ },
+ "80b465c2b898": {
+  "en": "Reset Nose size",
+  "t": "鼻の大きさをリセット"
+ },
+ "81a9c249e4f1": {
+  "en": "Is “{name}” final? Once you confirm, it can never be changed. Ever.",
+  "t": "「{name}」で決定？確定したら二度と変更できません。永遠に。"
+ },
+ "81ccea4506ac": {
+  "en": "Tip: your spud saves itself. It remembers you.",
+  "t": "ヒント：君のジャガイモは自動で保存される。君のことを覚えてるよ。"
+ },
+ "824762c08ee8": {
+  "en": "Nose size",
+  "t": "鼻の大きさ"
+ },
+ "82810cb97184": {
+  "en": "Square",
+  "t": "四角"
+ },
+ "82ad43fc337a": {
+  "en": "Reset Style",
+  "t": "スタイルをリセット"
+ },
+ "831f3d633b0d": {
+  "en": "Blonde",
+  "t": "ブロンド"
+ },
+ "83bae09bb641": {
+  "en": "Reset Starch level",
+  "t": "でんぷん量をリセット"
+ },
+ "83dfe3a27a79": {
+  "en": "Scarf",
+  "t": "マフラー"
+ },
+ "840ed98d7570": {
+  "en": "Couldn’t make the picture. Try again.",
+  "t": "画像を作れませんでした。もう一度試して。"
+ },
+ "846145824034": {
+  "en": "Tip: no potatoes were harmed in the making of this creator. Several were judged.",
+  "t": "ヒント：このクリエイトの制作中、ジャガイモは一つも傷ついていません。いくつかは品定めされました。"
+ },
+ "84eac4af625b": {
+  "en": "Reset Lump pattern",
+  "t": "でこぼこ模様をリセット"
  },
  "85cf88dec8a6": {
   "en": "Cook the perfect egg (<a href=\"/#cooking\" data-astro-cid-5wq3ak55=\"\">Cooking</a> facet)\n",
   "t": "完璧な卵料理（<a href=\"/#cooking\" data-astro-cid-5wq3ak55=\"\">料理</a>の面）"
  },
+ "85e646fbb9f6": {
+  "en": "Variety",
+  "t": "品種"
+ },
+ "85fb65457686": {
+  "en": "Reset Brow height",
+  "t": "眉の高さをリセット"
+ },
+ "86584876d62d": {
+  "en": "Tank top and shorts",
+  "t": "タンクトップと短パン"
+ },
+ "868657e908ac": {
+  "en": "Harry",
+  "t": "ハリー"
+ },
+ "8803dbd5c567": {
+  "en": "Fingerling",
+  "t": "フィンガリング"
+ },
+ "8865f660fb96": {
+  "en": "Lofinghy",
+  "t": "ロフィンギー"
+ },
+ "88abd02f0c76": {
+  "en": "Reset Eye tilt",
+  "t": "目の傾きをリセット"
+ },
+ "896b556f54a6": {
+  "en": "Grumpy",
+  "t": "ぶすっと"
+ },
+ "8a25280ed24c": {
+  "en": "Ponytail",
+  "t": "ポニーテール"
+ },
  "8a2d30e0b219": {
   "en": "Good Mood vs Bad Mood Claude: street phrasebook (<a href=\"/#multilingual\" data-astro-cid-5wq3ak55=\"\">Multilingual</a> facet)\n",
   "t": "ご機嫌 Claude vs 不機嫌 Claude：ストリートフレーズ帳（<a href=\"/#multilingual\" data-astro-cid-5wq3ak55=\"\">多言語</a>の一面）"
+ },
+ "8a6c4f480312": {
+  "en": "Top hat",
+  "t": "シルクハット"
+ },
+ "8ae1c34bd37f": {
+  "en": "Left",
+  "t": "左"
+ },
+ "8b32b7dabb60": {
+  "en": "Next: Glasses",
+  "t": "次へ：メガネ"
+ },
+ "8b3d8d665a76": {
+  "en": "Sign",
+  "t": "プラカード"
+ },
+ "8b4221a992d4": {
+  "en": "Eye symmetry",
+  "t": "目の対称性"
+ },
+ "8b89346ec194": {
+  "en": " Mouth ",
+  "t": "口"
+ },
+ "8bbf704641cc": {
+  "en": "Next: Neck",
+  "t": "次へ：首元"
+ },
+ "8bc5db44ada4": {
+  "en": "Previous: Clothes",
+  "t": "前へ：服"
  },
  "8c1b003d06c3": {
   "en": "Field kit (<a href=\"/#camping\" data-astro-cid-5wq3ak55=\"\">Camping/Hiking</a> facet)\n",
   "t": "フィールドキット（<a href=\"/#camping\" data-astro-cid-5wq3ak55=\"\">キャンプ/ハイキング</a>の面）"
  },
+ "8c733fe48245": {
+  "en": "Create-a-Spud (<a href=\"/#potato\" data-astro-cid-5wq3ak55=\"\">Potato</a> facet)\n",
+  "t": "クリエイト・ア・スパッド（<a href=\"/#potato\" data-astro-cid-5wq3ak55=\"\">ポテト</a>の面）"
+ },
+ "8d2d049481be": {
+  "en": "Beanie",
+  "t": "ニット帽"
+ },
+ "8e1831f94dd8": {
+  "en": "Tip: a potato’s eyes are buds. It still can’t see you.",
+  "t": "ヒント：ジャガイモの「目」は芽。それでも君のことは見えない。"
+ },
+ "8ea4647c1437": {
+  "en": "Previous: Hairstyle",
+  "t": "前へ：髪型"
+ },
+ "8f49e2ae44d7": {
+  "en": "Pupil size",
+  "t": "瞳の大きさ"
+ },
+ "8fa5fb2ab929": {
+  "en": "Reset Mouth height",
+  "t": "口の高さをリセット"
+ },
  "8fac9c1ec790": {
   "en": "Dino Ambush (<a href=\"/#gamer\" data-astro-cid-5wq3ak55=\"\">Gamer</a> facet)\n",
   "t": "ダイノ・アンブッシュ（<a href=\"/#gamer\" data-astro-cid-5wq3ak55=\"\">ゲーマー</a>の面）"
+ },
+ "901f515be068": {
+  "en": "Reset Ancestral dirt",
+  "t": "先祖代々の泥をリセット"
+ },
+ "9062edb563f0": {
+  "en": "Reset Tilt",
+  "t": "傾きをリセット"
+ },
+ "91f4a009a38e": {
+  "en": "Pointy",
+  "t": "とんがり"
+ },
+ "91f77e766a48": {
+  "en": "Reset Face paint",
+  "t": "フェイスペイントをリセット"
+ },
+ "9248d4d85775": {
+  "en": "Drawn on",
+  "t": "描いたもの"
+ },
+ "925ca9570d60": {
+  "en": "Previous: Face paint",
+  "t": "前へ：フェイスペイント"
+ },
+ "92da0287738d": {
+  "en": "Next: Stand",
+  "t": "次へ：台"
+ },
+ "92f6270914b1": {
+  "en": "Thin line",
+  "t": "細い線"
+ },
+ "933bf21afdd5": {
+  "en": "Green",
+  "t": "緑"
+ },
+ "93bee167d819": {
+  "en": "Next: Hairstyle",
+  "t": "次へ：髪型"
+ },
+ "944b61abe715": {
+  "en": "Cheek",
+  "t": "頬"
+ },
+ "95299d74d486": {
+  "en": "Reset Open",
+  "t": "開きをリセット"
+ },
+ "954daa8b0033": {
+  "en": "Right",
+  "t": "右"
+ },
+ "95d528ce4d94": {
+  "en": "General’s cap",
+  "t": "将軍の帽子"
+ },
+ "9686f79cae4d": {
+  "en": "Reset Nose height",
+  "t": "鼻の高さをリセット"
+ },
+ "9786a2ec3e5f": {
+  "en": "Walrus",
+  "t": "セイウチ"
+ },
+ "97b3d4cf0436": {
+  "en": "Full grin",
+  "t": "満面の笑み"
+ },
+ "9861ce541c17": {
+  "en": "Chevron",
+  "t": "シェブロン"
+ },
+ "98fb42c69e3d": {
+  "en": "Lump pattern",
+  "t": "でこぼこ模様"
+ },
+ "997fb7347dfb": {
+  "en": "Next: Ears",
+  "t": "次へ：耳"
+ },
+ "99a0efc6cfd8": {
+  "en": "Style",
+  "t": "スタイル"
+ },
+ "9a75b3b63a77": {
+  "en": "Reset Eye size",
+  "t": "目の大きさをリセット"
+ },
+ "9b5acc32d261": {
+  "en": "Ancestral dirt",
+  "t": "先祖代々の泥"
+ },
+ "9d842adbf822": {
+  "en": "Tip: the Deo preset comes with a fork. For reasons.",
+  "t": "ヒント：Deo のプリセットにはフォーク付き。理由はあります。"
+ },
+ "a0ba2725609a": {
+  "en": "Tip: the Lump pattern slider has 40 settings. All of them are lumpy.",
+  "t": "ヒント：「でこぼこ模様」は 40 段階。全部でこぼこ。"
+ },
+ "a0ba29f6405b": {
+  "en": "Next: Ribbon",
+  "t": "次へ：リボン"
+ },
+ "a44bc285fb9f": {
+  "en": "Deo’s crown hat",
+  "t": "Deo の王冠帽"
+ },
+ "a45fd87be202": {
+  "en": "None (it’s a potato)",
+  "t": "なし（ジャガイモだもの）"
+ },
+ "a48e77a60534": {
+  "en": "Reset Blush",
+  "t": "チークをリセット"
  },
  "a490390a5cee": {
   "en": "Where in the World Was Deo? (<a href=\"/#traveler\" data-astro-cid-5wq3ak55=\"\">Traveler</a> facet)\n",
   "t": "Deoはどこにいた？（<a href=\"/#traveler\" data-astro-cid-5wq3ak55=\"\">旅人</a>の面）"
  },
+ "a56a0145780b": {
+  "en": "Bow and quiver",
+  "t": "弓と矢筒"
+ },
+ "a58ddf50c5ea": {
+  "en": "Width",
+  "t": "横幅"
+ },
+ "a6436c4a7904": {
+  "en": "Overalls",
+  "t": "オーバーオール"
+ },
+ "a6581a0c1d54": {
+  "en": "Previous: On the back",
+  "t": "前へ：背中"
+ },
  "a6a8c15e9c64": {
   "en": "The address keeps track of which ones are open, so you can share a link with the same games open.",
   "t": "開いているゲームはアドレスに記録されるので、同じゲームを開いたままリンクを共有できる。"
+ },
+ "a73f2e845ad5": {
+  "en": "Wizard hat",
+  "t": "魔法使いの帽子"
+ },
+ "a82f212ea832": {
+  "en": "Previous: Pose",
+  "t": "前へ：ポーズ"
+ },
+ "a9946ff3596a": {
+  "en": "War stripes",
+  "t": "戦化粧"
+ },
+ "a9d8670946e9": {
+  "en": "Saved {file}.",
+  "t": "{file} を保存しました。"
+ },
+ "ab53eccadd51": {
+  "en": "Lumpiness",
+  "t": "でこぼこ度"
+ },
+ "ab7b8ea47ead": {
+  "en": "Hammer",
+  "t": "ハンマー"
+ },
+ "abdfb9ee9d8a": {
+  "en": "Sandals",
+  "t": "サンダル"
+ },
+ "abffedd3f3cf": {
+  "en": "Eyeliner",
+  "t": "アイライナー"
+ },
+ "ad6a04135807": {
+  "en": "Long and wavy",
+  "t": "ロングウェーブ"
+ },
+ "ae48c34ae743": {
+  "en": "Ribbon",
+  "t": "リボン"
+ },
+ "ae7e745fbe9c": {
+  "en": "Yes, forever",
+  "t": "はい、永遠に"
+ },
+ "aeb72f8c509e": {
+  "en": "Hair color",
+  "t": "髪の色"
+ },
+ "aef36502d67b": {
+  "en": "In",
+  "t": "しまう"
+ },
+ "b0a2b2b2551d": {
+  "en": "Character creator",
+  "t": "キャラクタークリエイト"
+ },
+ "b11fcae574e0": {
+  "en": "Googly",
+  "t": "動く目玉"
+ },
+ "b157600fe920": {
+  "en": "Reset Smile ↔ frown",
+  "t": "笑顔 ↔ しかめ面をリセット"
+ },
+ "b196d6d0a158": {
+  "en": "Bald with a fringe",
+  "t": "ハゲに残り毛"
+ },
+ "b1fc5d10fc8c": {
+  "en": "Armor",
+  "t": "鎧"
+ },
+ "b2464742da10": {
+  "en": "Gap",
+  "t": "すきっ歯"
  },
  "b3fc6dc6804e": {
   "en": "Ecchi-meter (<a href=\"/#lust\" data-astro-cid-5wq3ak55=\"\">Lust</a> facet)\n",
   "t": "エッチメーター（<a href=\"/#lust\" data-astro-cid-5wq3ak55=\"\">欲望</a>の面）"
  },
+ "b406fb57b29f": {
+  "en": "Black",
+  "t": "黒"
+ },
+ "b43492859d1e": {
+  "en": "Next: Shape",
+  "t": "次へ：形"
+ },
+ "b44b34c8126a": {
+  "en": "Next: Background",
+  "t": "次へ：背景"
+ },
+ "b44f21c2ac7d": {
+  "en": "Reset Freckles",
+  "t": "そばかすをリセット"
+ },
+ "b52b36b7269f": {
+  "en": "Back",
+  "t": "背面"
+ },
+ "b7077fdb6647": {
+  "en": "Last spud: {n}",
+  "t": "最後のジャガイモ：{n}"
+ },
+ "b7675abb35bf": {
+  "en": "Freckles",
+  "t": "そばかす"
+ },
+ "b8561b891aa9": {
+  "en": "Drag the spud to turn it.",
+  "t": "ジャガイモをドラッグして回転。"
+ },
+ "ba198514a84d": {
+  "en": "Vest",
+  "t": "ベスト"
+ },
+ "ba39b94a6099": {
+  "en": "On the back",
+  "t": "背中"
+ },
+ "bacca391addb": {
+  "en": "Sneakers",
+  "t": "スニーカー"
+ },
+ "bba42049d8a9": {
+  "en": "Eye patch",
+  "t": "眼帯"
+ },
+ "bca4b77a5854": {
+  "en": "Next: In hand",
+  "t": "次へ：手に持つもの"
+ },
+ "bcb0c49d1387": {
+  "en": "Reset Eye symmetry",
+  "t": "目の対称性をリセット"
+ },
+ "bce2da7c5dc0": {
+  "en": "Reset Lipstick",
+  "t": "口紅をリセット"
+ },
+ "bf097e75d998": {
+  "en": "Reset Variety",
+  "t": "品種をリセット"
+ },
+ "bfb6680ac35f": {
+  "en": "Apron",
+  "t": "エプロン"
+ },
+ "bfbcb01a1e90": {
+  "en": "Reset Hat",
+  "t": "帽子をリセット"
+ },
  "bfe09ce6c0de": {
   "en": "Type like a hacker (<a href=\"/#dev\" data-astro-cid-5wq3ak55=\"\">Developer</a> facet)\n",
   "t": "ハッカーみたいにタイプ（<a href=\"/#dev\" data-astro-cid-5wq3ak55=\"\">開発者</a>の面）"
+ },
+ "c0b053ca248e": {
+  "en": "Next: Teeth",
+  "t": "次へ：歯"
+ },
+ "c1feb92cbdb7": {
+  "en": "Monocle",
+  "t": "モノクル"
+ },
+ "c3215b790917": {
+  "en": "Farm",
+  "t": "農場"
+ },
+ "c3311cae76f5": {
+  "en": "Hairstyle",
+  "t": "髪型"
+ },
+ "c374c78eceaf": {
+  "en": "Spiky",
+  "t": "ツンツン"
+ },
+ "c3bbe02341f2": {
+  "en": "Cork",
+  "t": "コルク"
+ },
+ "c3f873fa5729": {
+  "en": "Relaxed",
+  "t": "リラックス"
+ },
+ "c57604db5869": {
+  "en": "Gold",
+  "t": "金"
+ },
+ "c6bc84510777": {
+  "en": "Sprouts",
+  "t": "芽"
+ },
+ "c6cfeb1da886": {
+  "en": "Stubble",
+  "t": "無精ひげ"
+ },
+ "c76e06b9372b": {
+  "en": "Tip: a mustache adds 10 years and 20 dignity.",
+  "t": "ヒント：口ひげは年齢 +10、威厳 +20。"
+ },
+ "c7e8a4737356": {
+  "en": "Next: On the back",
+  "t": "次へ：背中"
+ },
+ "c9bedf08e421": {
+  "en": "Previous: Scar",
+  "t": "前へ：傷跡"
+ },
+ "ca6d0e3aaa7d": {
+  "en": "Stage",
+  "t": "ステージ"
  },
  "cad0a7c0ee20": {
   "en": "Drum kit (<a href=\"/#musician\" data-astro-cid-5wq3ak55=\"\">Musician</a> facet)\n",
   "t": "ドラムキット（<a href=\"/#musician\" data-astro-cid-5wq3ak55=\"\">ミュージシャン</a>の面）"
  },
+ "cb138ffbf2e1": {
+  "en": "Leg length",
+  "t": "脚の長さ"
+ },
+ "cb236027a932": {
+  "en": "Reset Teeth",
+  "t": "歯をリセット"
+ },
+ "cc9db3a79557": {
+  "en": "Red",
+  "t": "赤"
+ },
+ "cd569b05b5af": {
+  "en": "Reset Clothes",
+  "t": "服をリセット"
+ },
+ "ce36a956969e": {
+  "en": "Reset Mouth width",
+  "t": "口の幅をリセット"
+ },
+ "ceb9de03052c": {
+  "en": "Reset Lighting",
+  "t": "照明をリセット"
+ },
+ "ceecea26b415": {
+  "en": "Viking helmet",
+  "t": "バイキングのかぶと"
+ },
+ "cf9b77061f7b": {
+  "en": "Open",
+  "t": "開き"
+ },
+ "d0887110b459": {
+  "en": "Main color",
+  "t": "メインカラー"
+ },
+ "d0c2bd83ea63": {
+  "en": "Next: Legs",
+  "t": "次へ：脚"
+ },
+ "d122c540cf33": {
+  "en": "Previous: Mustache",
+  "t": "前へ：口ひげ"
+ },
+ "d1582ac699e9": {
+  "en": "Reset Dirt",
+  "t": "泥をリセット"
+ },
+ "d425274f1252": {
+  "en": "Previous: Hat",
+  "t": "前へ：帽子"
+ },
+ "d4ea5cda2d23": {
+  "en": "Reset Eye height",
+  "t": "目の高さをリセット"
+ },
+ "d5ffb218bcae": {
+  "en": "Cape",
+  "t": "マント"
+ },
  "d9c817293e0f": {
   "en": "Every game and toy from Deovandski's tabs in one place, plus UX prototypes and ideas.",
   "t": "Deovandski のタブにあるゲームとおもちゃが全部一か所に。UX のプロトタイプやアイデアも。"
+ },
+ "da294b72c638": {
+  "en": "Unibrow",
+  "t": "一本眉"
+ },
+ "da6645f6e22b": {
+  "en": "Bob",
+  "t": "ボブ"
+ },
+ "daaf17ba041f": {
+  "en": "Wings",
+  "t": "翼"
+ },
+ "dac7609813a8": {
+  "en": "Blush",
+  "t": "チーク"
+ },
+ "dbfe7362b2b8": {
+  "en": "Cross",
+  "t": "十字"
+ },
+ "dc5bd57db62a": {
+  "en": "Lipstick color",
+  "t": "口紅の色"
+ },
+ "dcab313a8f5f": {
+  "en": "Pipe cleaners",
+  "t": "モール"
+ },
+ "dd19f9887573": {
+  "en": "Front",
+  "t": "正面"
+ },
+ "ddb05f84d98a": {
+  "en": "Mouth height",
+  "t": "口の高さ"
  },
  "de6930887c08": {
   "en": "Photo shoot (<a href=\"/#photographer\" data-astro-cid-5wq3ak55=\"\">Photographer</a> facet)\n",
@@ -115,28 +1503,200 @@
   "en": "Dice tray (<a href=\"/#dnd\" data-astro-cid-5wq3ak55=\"\">D&amp;D</a> facet)\n",
   "t": "ダイストレイ（<a href=\"/#dnd\" data-astro-cid-5wq3ak55=\"\">D&amp;D</a>の面）"
  },
+ "df0ad373b7ff": {
+  "en": "Teal",
+  "t": "ティール"
+ },
+ "dfc5c883863a": {
+  "en": "Tall hat",
+  "t": "背の高い帽子"
+ },
+ "e0a8edc4cfde": {
+  "en": "Facial hair color",
+  "t": "ひげの色"
+ },
+ "e0ab5d1adc65": {
+  "en": "Hands up",
+  "t": "バンザイ"
+ },
+ "e0d1476ad331": {
+  "en": "Reset Eyeshadow",
+  "t": "アイシャドウをリセット"
+ },
  "e107e27263b4": {
   "en": "Around the World in 80 Gears (<a href=\"/#cycling\" data-astro-cid-5wq3ak55=\"\">Cycling</a> facet)\n",
   "t": "80段ギア世界一周（<a href=\"/#cycling\" data-astro-cid-5wq3ak55=\"\">サイクリング</a>の面）"
+ },
+ "e1162d57e7aa": {
+  "en": " Limbs ",
+  "t": "手足"
+ },
+ "e3752d4446e1": {
+  "en": "Hat color",
+  "t": "帽子の色"
+ },
+ "e552ecc1e9b9": {
+  "en": "Teeth",
+  "t": "歯"
+ },
+ "e5be3c10962e": {
+  "en": " Hair ",
+  "t": "髪"
+ },
+ "e603a542be3c": {
+  "en": "Reset In hand",
+  "t": "手に持つものをリセット"
+ },
+ "e60c490613ba": {
+  "en": "Previous: Glasses",
+  "t": "前へ：メガネ"
+ },
+ "e709e76ff542": {
+  "en": "Presets",
+  "t": "プリセット"
  },
  "e716c754135a": {
   "en": "Saturday Night Fever (<a href=\"/#concert\" data-astro-cid-5wq3ak55=\"\">Concert</a> facet)\n",
   "t": "サタデー・ナイト・フィーバー（<a href=\"/#concert\" data-astro-cid-5wq3ak55=\"\">コンサート</a>の面）"
  },
+ "e73f1e94c744": {
+  "en": "Narrowed",
+  "t": "細目"
+ },
+ "e789c30d63e9": {
+  "en": "Reset Eyelids",
+  "t": "まぶたをリセット"
+ },
+ "e7f61791f2d0": {
+  "en": "Tilt",
+  "t": "傾き"
+ },
+ "ea5c1a20b7cf": {
+  "en": "Shape",
+  "t": "形"
+ },
+ "eadb83a60cbe": {
+  "en": "Boots",
+  "t": "ブーツ"
+ },
+ "eb9f9930aed6": {
+  "en": " Nose ",
+  "t": "鼻"
+ },
+ "ec7b59833520": {
+  "en": "Round",
+  "t": "丸"
+ },
  "ec898362fe95": {
   "en": "Collapse all",
   "t": "すべて折りたたむ"
+ },
+ "eca32dd10295": {
+  "en": "Eye tilt",
+  "t": "目の傾き"
+ },
+ "ee0d5a52c71c": {
+  "en": "Shoe color",
+  "t": "靴の色"
+ },
+ "f1086eae19ce": {
+  "en": "Reset Brow thickness",
+  "t": "眉の太さをリセット"
+ },
+ "f31624789802": {
+  "en": "Next: Style",
+  "t": "次へ：スタイル"
+ },
+ "f34b59675305": {
+  "en": "Over the eye",
+  "t": "目の上"
+ },
+ "f36a4cb234b3": {
+  "en": "Sir|Lady|Captain|Lord|Professor|Duchess|Baron|Chef|General|Grandma",
+  "t": "サー|レディ|キャプテン|ロード|教授|公爵夫人|男爵|シェフ|将軍|おばあちゃん"
+ },
+ "f42120154adf": {
+  "en": "Star boxers",
+  "t": "星柄トランクス"
+ },
+ "f4904bf63ad4": {
+  "en": "Nina",
+  "t": "ニナ"
+ },
+ "f4e20b0cb843": {
+  "en": "Big",
+  "t": "大きい"
+ },
+ "f61e33bf74dc": {
+  "en": "Dress",
+  "t": "ワンピース"
+ },
+ "f69f233005f1": {
+  "en": "Book",
+  "t": "本"
+ },
+ "f6c4e7b63424": {
+  "en": "Mustache",
+  "t": "口ひげ"
+ },
+ "f74b7d2b10e3": {
+  "en": "Your spud, {name}: {parts}.",
+  "t": "君のジャガイモ「{name}」：{parts}。"
+ },
+ "f79a70639819": {
+  "en": "Previous: Tongue",
+  "t": "前へ：舌"
+ },
+ "f7a190358ab0": {
+  "en": "Reset Arm length",
+  "t": "腕の長さをリセット"
  },
  "f8d1141c9acb": {
   "en": "If you're just here for the interactive stuff, then you're in the right spot. Deo also uses this page as a dumping ground for UX prototypes, ideas, etc.",
   "t": "インタラクティブなものが目当てなら、ここで正解だ。Deo はこのページを UX のプロトタイプやアイデアなどの置き場にもしている。"
  },
+ "f988d8955026": {
+  "en": "Lipstick",
+  "t": "口紅"
+ },
  "fa19f61abd72": {
   "en": "Guess the macros (<a href=\"/#gym\" data-astro-cid-5wq3ak55=\"\">Gym</a> facet)\n",
   "t": "マクロを当てろ（<a href=\"/#gym\" data-astro-cid-5wq3ak55=\"\">ジム</a>の面）"
  },
+ "fa52d5ee0eb2": {
+  "en": "Hands on hips",
+  "t": "腰に手"
+ },
+ "fb44e641df35": {
+  "en": "Reset Shape",
+  "t": "形をリセット"
+ },
+ "fb98ae280d79": {
+  "en": "Previous: In hand",
+  "t": "前へ：手に持つもの"
+ },
+ "fc3a091ffd2a": {
+  "en": "Next: Pose",
+  "t": "次へ：ポーズ"
+ },
+ "fc70edecb5d9": {
+  "en": "Clodoveu",
+  "t": "クロドヴェウ"
+ },
  "fcab84570e08": {
   "en": "Pixel pets (<a href=\"/#pets\" data-astro-cid-5wq3ak55=\"\">Pets</a> facet)\n",
   "t": "ピクセルペット（<a href=\"/#pets\" data-astro-cid-5wq3ak55=\"\">ペット</a>の面）"
+ },
+ "fd4e87a78028": {
+  "en": "Reset Stand",
+  "t": "台をリセット"
+ },
+ "fd6e1f1c002a": {
+  "en": "By the sea",
+  "t": "海辺"
+ },
+ "fe43a6fe8bb3": {
+  "en": "Scar",
+  "t": "傷跡"
  }
 }
