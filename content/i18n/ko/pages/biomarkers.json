@@ -1,10 +1,278 @@
 {
+ "0b7a6e081a51": {
+  "en": "New best week!",
+  "t": "최고 주 경신!"
+ },
+ "11af1675e00c": {
+  "en": "The body is the temple. Keep Deo’s for a week: plan each day, then see the real morning that followed a day like it.",
+  "t": "몸은 신전이에요. 일주일 동안 Deo의 몸을 지키세요. 하루하루 계획하고, 비슷한 날 뒤에 온 진짜 아침을 보세요."
+ },
+ "141ce668e151": {
+  "en": "A solid morning.",
+  "t": "괜찮은 아침."
+ },
+ "1c025176a258": {
+  "en": "Temple score: {n}",
+  "t": "신전 점수: {n}"
+ },
+ "21c87b72aadf": {
+  "en": "An ordinary day. Your call.",
+  "t": "평범한 하루. 마음대로 하세요."
+ },
+ "2342e7ea2b5d": {
+  "en": "Only {n} nights like that in the data, so this morning followed a day of “{kind}”, any bedtime.",
+  "t": "그런 밤은 데이터에 {n}번뿐이라, 이 아침은 취침 시각과 상관없이 “{kind}” 날 뒤의 아침이에요."
+ },
+ "2537b9e60525": {
+  "en": "Your best week: {n}",
+  "t": "내 최고 주: {n}"
+ },
+ "30347f9a2b8a": {
+  "en": " <span aria-hidden=\"true\">🏃</span> A run ",
+  "t": "<span aria-hidden=\"true\">🏃</span> 달리기"
+ },
+ "314d5ef99b2b": {
+  "en": "An early start tomorrow: no staying up past midnight.",
+  "t": "내일 일찍 출발: 자정 넘어 깨어 있으면 안 돼요."
+ },
+ "370623b87b3f": {
+  "en": " <span aria-hidden=\"true\">🚶</span> A walk ",
+  "t": "<span aria-hidden=\"true\">🚶</span> 산책"
+ },
+ "3713cc4d5d38": {
+  "en": "Temple Keeper",
+  "t": "신전 지킴이"
+ },
+ "3fe65d5a89b3": {
+  "en": "A deadline at work: bed after midnight, no way around it.",
+  "t": "회사 마감: 자정 넘어 자야 해요, 방법이 없어요."
+ },
+ "431046d6af8c": {
+  "en": " <span aria-hidden=\"true\">🦉</span> Bed after midnight ",
+  "t": "<span aria-hidden=\"true\">🦉</span> 자정 넘어 취침"
+ },
+ "455310f64c6b": {
+  "en": "A bike ride",
+  "t": "자전거 타기"
+ },
+ "45f0321ae804": {
+  "en": "Cardio (elliptical, rowing)",
+  "t": "유산소 기구 (일립티컬, 로잉)"
+ },
+ "49a6fea9eac3": {
+  "en": "HRV",
+  "t": "HRV"
+ },
+ "4c67f14c202f": {
+  "en": "A walk",
+  "t": "산책"
+ },
+ "51576fce21f6": {
+  "en": "A run",
+  "t": "달리기"
+ },
+ "51e200c23d4f": {
+  "en": "Needs some dusting",
+  "t": "먼지 좀 털어야 함"
+ },
+ "55ce0ab904d9": {
+  "en": "Next day ▶",
+  "t": "다음 날 ▶"
+ },
+ "5742a2548f6c": {
+  "en": "Deo is asleep…",
+  "t": "Deo는 자고 있어요…"
+ },
+ "5b1e2907c46f": {
+  "en": "Friends in town: no early night.",
+  "t": "친구들이 놀러 왔어요: 일찍 자긴 글렀어요."
+ },
+ "5ba5ed578190": {
+  "en": " <span aria-hidden=\"true\">🌙</span> Bed before 11 pm ",
+  "t": "<span aria-hidden=\"true\">🌙</span> 오후 11시 전에 취침"
+ },
+ "5c69f268c39e": {
+  "en": " <span aria-hidden=\"true\">🚴</span> A bike ride ",
+  "t": "<span aria-hidden=\"true\">🚴</span> 자전거 타기"
+ },
+ "5faab4148bb8": {
+  "en": "Day {n} of 7",
+  "t": "7일 중 {n}일째"
+ },
+ "6772b64c378d": {
+  "en": "The body is the temple. Keep Deo’s for a week, and see the real mornings his watch logged after days like the ones you plan.",
+  "t": "몸은 신전이에요. 일주일 동안 Deo의 몸을 지키고, 계획한 날과 비슷한 날 뒤에 그의 시계가 기록한 진짜 아침을 보세요."
+ },
+ "6cceadfb0e14": {
+  "en": "When he goes to bed",
+  "t": "잠자리에 드는 시간"
+ },
+ "72b256c54103": {
+  "en": "Ruins",
+  "t": "폐허"
+ },
+ "73df7329a33a": {
+  "en": "The data didn’t load. Check the connection and try again.",
+  "t": "데이터를 불러오지 못했어요. 연결을 확인하고 다시 시도하세요."
+ },
+ "73e58f4eb875": {
+  "en": "↻ Another week",
+  "t": "↻ 일주일 더"
+ },
+ "7725cdf30f1a": {
+  "en": "The gym is closed: no cardio machines.",
+  "t": "헬스장 휴무: 유산소 기구는 없어요."
+ },
+ "780643f5d19e": {
+  "en": "What Deo does today",
+  "t": "오늘 Deo가 하는 일"
+ },
+ "86f95beae922": {
+  "en": "Temple Keeper: plan a week of Deo’s days and see the real mornings that followed days like them.",
+  "t": "신전 지킴이: Deo의 일주일을 계획하고, 비슷한 날 뒤에 온 진짜 아침을 보세요."
+ },
+ "8806ff5c793e": {
+  "en": "Best week: {n}",
+  "t": "최고 주: {n}"
+ },
+ "88f03022adc7": {
+  "en": "Cracks in the walls",
+  "t": "벽에 금이 감"
+ },
+ "8c8f4a79dc32": {
+  "en": " <span aria-hidden=\"true\">🕛</span> Bed 11 pm to midnight ",
+  "t": "<span aria-hidden=\"true\">🕛</span> 오후 11시~자정에 취침"
+ },
+ "8d778aa378b7": {
+  "en": "In all of Deo’s data, his best mornings follow “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "Deo의 모든 데이터에서 가장 좋은 아침은 “{kind}” + “{bed}” 뒤: 평균 {n}, 아침 {count}번 기준."
+ },
  "90bd0de3c39f": {
   "en": "Biomarker Lab, one of Deo's facets (Hearth): Family, pets, the grill, the kitchen, and the body that carries it all.",
   "t": "바이오마커 실험실, Deo의 한 면(보금자리): 가족, 반려동물, 그릴, 부엌, 그리고 그 모든 걸 짊어진 몸."
  },
+ "921d2ab7b82f": {
+  "en": "Bed before 11 pm",
+  "t": "오후 11시 전에 취침"
+ },
+ "94c67e51f847": {
+  "en": "Groggy, but alive.",
+  "t": "멍하지만, 살아는 있어요."
+ },
+ "9569efd2bc89": {
+  "en": "Wrecked. Coffee, please.",
+  "t": "완전히 망가짐. 커피 좀요."
+ },
+ "9c5e90482559": {
+  "en": "Well kept",
+  "t": "잘 관리됨"
+ },
  "a3cd682346d9": {
   "en": "Biomarker Lab | Deovandski",
   "t": "바이오마커 실험실 | Deovandski"
+ },
+ "ad59395ba14b": {
+  "en": " <span aria-hidden=\"true\">🏊</span> Something else (a swim, a sport) ",
+  "t": "<span aria-hidden=\"true\">🏊</span> 그 밖의 운동 (수영, 스포츠)"
+ },
+ "afd9308678aa": {
+  "en": "🌙 Sleep on it",
+  "t": "🌙 자고 나서 보기"
+ },
+ "b19cffda6a7c": {
+  "en": "Rain all day: no bike ride, no run.",
+  "t": "하루 종일 비: 자전거도 달리기도 안 돼요."
+ },
+ "b4d5a98ee5d5": {
+  "en": " <span aria-hidden=\"true\">🏋️</span> Cardio (elliptical, rowing) ",
+  "t": "<span aria-hidden=\"true\">🏋️</span> 유산소 기구 (일립티컬, 로잉)"
+ },
+ "b5c1dc1b9fa7": {
+  "en": "Bed after midnight",
+  "t": "자정 넘어 취침"
+ },
+ "b8545c65fe14": {
+  "en": "{n} ms",
+  "t": "{n} ms"
+ },
+ "b9692bbecea9": {
+  "en": "Asleep",
+  "t": "수면 시간"
+ },
+ "ba7825220723": {
+  "en": " <span aria-hidden=\"true\">🛋️</span> Rest day ",
+  "t": "<span aria-hidden=\"true\">🛋️</span> 휴식일"
+ },
+ "bce3098fab35": {
+  "en": "D{n}",
+  "t": "{n}일"
+ },
+ "c74f7486edcd": {
+  "en": "One of {n} real mornings after a day like that.",
+  "t": "비슷한 날 뒤의 진짜 아침 {n}번 중 하나."
+ },
+ "cbf4172d0c72": {
+  "en": "Back to Biomarker Lab",
+  "t": "바이오마커 실험실로 돌아가기"
+ },
+ "cd0779c19cac": {
+  "en": "Temple of gold",
+  "t": "황금 신전"
+ },
+ "cee5160d123a": {
+  "en": "Temple Keeper: turn your phone sideways",
+  "t": "신전 지킴이: 휴대폰을 가로로 돌려 주세요"
+ },
+ "cf30ecfb1331": {
+  "en": "Opening Deo’s watch data…",
+  "t": "Deo의 시계 데이터를 여는 중…"
+ },
+ "d00445f4b358": {
+  "en": "Fresh as a new temple!",
+  "t": "새 신전처럼 상쾌해요!"
+ },
+ "d2ebde3c7654": {
+  "en": "This morning really happened: {date}",
+  "t": "이 아침은 진짜 있었어요: {date}"
+ },
+ "d47fcb0701b4": {
+  "en": "Week average: {n}",
+  "t": "주간 평균: {n}"
+ },
+ "d645e1974369": {
+  "en": "better than {n}% of his mornings",
+  "t": "그의 아침 {n}%보다 좋아요"
+ },
+ "d95f8f5c1d8e": {
+  "en": "His worst: “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "가장 나쁜 아침: “{kind}” + “{bed}”: 평균 {n}, 아침 {count}번 기준."
+ },
+ "e3a72d7abd08": {
+  "en": "Rest day",
+  "t": "휴식일"
+ },
+ "e5cfc5399a33": {
+  "en": "Lazy Sunday mood: rest or a walk, nothing more.",
+  "t": "게으른 일요일 기분: 휴식이나 산책만."
+ },
+ "e94429a10955": {
+  "en": "Bed 11 pm to midnight",
+  "t": "오후 11시~자정에 취침"
+ },
+ "eaf3cb2963bd": {
+  "en": "See the week ▶",
+  "t": "일주일 보기 ▶"
+ },
+ "eb83ed1c1bd3": {
+  "en": "Something else (a swim, a sport)",
+  "t": "그 밖의 운동 (수영, 스포츠)"
+ },
+ "ff71cab3f208": {
+  "en": "🏛️ Begin the week",
+  "t": "🏛️ 일주일 시작하기"
+ },
+ "ff82795a08b4": {
+  "en": "{n} bpm",
+  "t": "{n} bpm"
  }
 }

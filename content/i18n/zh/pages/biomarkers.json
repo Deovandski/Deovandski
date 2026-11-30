@@ -1,10 +1,278 @@
 {
+ "0b7a6e081a51": {
+  "en": "New best week!",
+  "t": "新的最佳一周！"
+ },
+ "11af1675e00c": {
+  "en": "The body is the temple. Keep Deo’s for a week: plan each day, then see the real morning that followed a day like it.",
+  "t": "身体就是神殿。替 Deo 守护一周：计划每一天，然后看看相似日子之后的真实早晨。"
+ },
+ "141ce668e151": {
+  "en": "A solid morning.",
+  "t": "不错的早晨。"
+ },
+ "1c025176a258": {
+  "en": "Temple score: {n}",
+  "t": "神殿分数：{n}"
+ },
+ "21c87b72aadf": {
+  "en": "An ordinary day. Your call.",
+  "t": "普通的一天。你说了算。"
+ },
+ "2342e7ea2b5d": {
+  "en": "Only {n} nights like that in the data, so this morning followed a day of “{kind}”, any bedtime.",
+  "t": "数据里这样的夜晚只有 {n} 个，所以这个早晨来自“{kind}”的一天之后，不限睡觉时间。"
+ },
+ "2537b9e60525": {
+  "en": "Your best week: {n}",
+  "t": "你的最佳一周：{n}"
+ },
+ "30347f9a2b8a": {
+  "en": " <span aria-hidden=\"true\">🏃</span> A run ",
+  "t": "<span aria-hidden=\"true\">🏃</span> 跑步"
+ },
+ "314d5ef99b2b": {
+  "en": "An early start tomorrow: no staying up past midnight.",
+  "t": "明天要早起：不能熬过午夜。"
+ },
+ "370623b87b3f": {
+  "en": " <span aria-hidden=\"true\">🚶</span> A walk ",
+  "t": "<span aria-hidden=\"true\">🚶</span> 散步"
+ },
+ "3713cc4d5d38": {
+  "en": "Temple Keeper",
+  "t": "神殿守护者"
+ },
+ "3fe65d5a89b3": {
+  "en": "A deadline at work: bed after midnight, no way around it.",
+  "t": "工作赶截止日期：午夜后才能睡，没办法。"
+ },
+ "431046d6af8c": {
+  "en": " <span aria-hidden=\"true\">🦉</span> Bed after midnight ",
+  "t": "<span aria-hidden=\"true\">🦉</span> 午夜后睡觉"
+ },
+ "455310f64c6b": {
+  "en": "A bike ride",
+  "t": "骑车"
+ },
+ "45f0321ae804": {
+  "en": "Cardio (elliptical, rowing)",
+  "t": "有氧器械（椭圆机、划船机）"
+ },
+ "49a6fea9eac3": {
+  "en": "HRV",
+  "t": "HRV"
+ },
+ "4c67f14c202f": {
+  "en": "A walk",
+  "t": "散步"
+ },
+ "51576fce21f6": {
+  "en": "A run",
+  "t": "跑步"
+ },
+ "51e200c23d4f": {
+  "en": "Needs some dusting",
+  "t": "需要掸掸灰"
+ },
+ "55ce0ab904d9": {
+  "en": "Next day ▶",
+  "t": "下一天 ▶"
+ },
+ "5742a2548f6c": {
+  "en": "Deo is asleep…",
+  "t": "Deo 睡着了…"
+ },
+ "5b1e2907c46f": {
+  "en": "Friends in town: no early night.",
+  "t": "朋友来访：别想早睡。"
+ },
+ "5ba5ed578190": {
+  "en": " <span aria-hidden=\"true\">🌙</span> Bed before 11 pm ",
+  "t": "<span aria-hidden=\"true\">🌙</span> 23 点前睡觉"
+ },
+ "5c69f268c39e": {
+  "en": " <span aria-hidden=\"true\">🚴</span> A bike ride ",
+  "t": "<span aria-hidden=\"true\">🚴</span> 骑车"
+ },
+ "5faab4148bb8": {
+  "en": "Day {n} of 7",
+  "t": "第 {n} 天，共 7 天"
+ },
+ "6772b64c378d": {
+  "en": "The body is the temple. Keep Deo’s for a week, and see the real mornings his watch logged after days like the ones you plan.",
+  "t": "身体就是神殿。替 Deo 守护一周，看看在和你计划相似的日子之后，他的手表记录下的真实早晨。"
+ },
+ "6cceadfb0e14": {
+  "en": "When he goes to bed",
+  "t": "他几点睡觉"
+ },
+ "72b256c54103": {
+  "en": "Ruins",
+  "t": "废墟"
+ },
+ "73df7329a33a": {
+  "en": "The data didn’t load. Check the connection and try again.",
+  "t": "数据没有加载。请检查网络后重试。"
+ },
+ "73e58f4eb875": {
+  "en": "↻ Another week",
+  "t": "↻ 再来一周"
+ },
+ "7725cdf30f1a": {
+  "en": "The gym is closed: no cardio machines.",
+  "t": "健身房关门：没有有氧器械。"
+ },
+ "780643f5d19e": {
+  "en": "What Deo does today",
+  "t": "Deo 今天做什么"
+ },
+ "86f95beae922": {
+  "en": "Temple Keeper: plan a week of Deo’s days and see the real mornings that followed days like them.",
+  "t": "神殿守护者：计划 Deo 的一周，看看相似日子之后的真实早晨。"
+ },
+ "8806ff5c793e": {
+  "en": "Best week: {n}",
+  "t": "最佳一周：{n}"
+ },
+ "88f03022adc7": {
+  "en": "Cracks in the walls",
+  "t": "墙上有裂缝"
+ },
+ "8c8f4a79dc32": {
+  "en": " <span aria-hidden=\"true\">🕛</span> Bed 11 pm to midnight ",
+  "t": "<span aria-hidden=\"true\">🕛</span> 23 点到午夜睡觉"
+ },
+ "8d778aa378b7": {
+  "en": "In all of Deo’s data, his best mornings follow “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "在 Deo 的全部数据里，他最好的早晨出现在“{kind}”+“{bed}”之后：平均 {n}，共 {count} 个早晨。"
+ },
  "90bd0de3c39f": {
   "en": "Biomarker Lab, one of Deo's facets (Hearth): Family, pets, the grill, the kitchen, and the body that carries it all.",
   "t": "生物指标实验室，Deo 的一个侧面（家）：家人、宠物、烤架、厨房，以及承载这一切的身体。"
  },
+ "921d2ab7b82f": {
+  "en": "Bed before 11 pm",
+  "t": "23 点前睡觉"
+ },
+ "94c67e51f847": {
+  "en": "Groggy, but alive.",
+  "t": "昏昏沉沉，但还活着。"
+ },
+ "9569efd2bc89": {
+  "en": "Wrecked. Coffee, please.",
+  "t": "累垮了。来杯咖啡吧。"
+ },
+ "9c5e90482559": {
+  "en": "Well kept",
+  "t": "保养良好"
+ },
  "a3cd682346d9": {
   "en": "Biomarker Lab | Deovandski",
   "t": "生物指标实验室 | Deovandski"
+ },
+ "ad59395ba14b": {
+  "en": " <span aria-hidden=\"true\">🏊</span> Something else (a swim, a sport) ",
+  "t": "<span aria-hidden=\"true\">🏊</span> 其他（游泳、运动）"
+ },
+ "afd9308678aa": {
+  "en": "🌙 Sleep on it",
+  "t": "🌙 睡一觉再说"
+ },
+ "b19cffda6a7c": {
+  "en": "Rain all day: no bike ride, no run.",
+  "t": "下了一整天雨：不能骑车，不能跑步。"
+ },
+ "b4d5a98ee5d5": {
+  "en": " <span aria-hidden=\"true\">🏋️</span> Cardio (elliptical, rowing) ",
+  "t": "<span aria-hidden=\"true\">🏋️</span> 有氧器械（椭圆机、划船机）"
+ },
+ "b5c1dc1b9fa7": {
+  "en": "Bed after midnight",
+  "t": "午夜后睡觉"
+ },
+ "b8545c65fe14": {
+  "en": "{n} ms",
+  "t": "{n} ms"
+ },
+ "b9692bbecea9": {
+  "en": "Asleep",
+  "t": "睡眠时长"
+ },
+ "ba7825220723": {
+  "en": " <span aria-hidden=\"true\">🛋️</span> Rest day ",
+  "t": "<span aria-hidden=\"true\">🛋️</span> 休息日"
+ },
+ "bce3098fab35": {
+  "en": "D{n}",
+  "t": "第{n}天"
+ },
+ "c74f7486edcd": {
+  "en": "One of {n} real mornings after a day like that.",
+  "t": "相似日子之后的 {n} 个真实早晨之一。"
+ },
+ "cbf4172d0c72": {
+  "en": "Back to Biomarker Lab",
+  "t": "返回生物指标实验室"
+ },
+ "cd0779c19cac": {
+  "en": "Temple of gold",
+  "t": "黄金神殿"
+ },
+ "cee5160d123a": {
+  "en": "Temple Keeper: turn your phone sideways",
+  "t": "神殿守护者：请把手机横过来"
+ },
+ "cf30ecfb1331": {
+  "en": "Opening Deo’s watch data…",
+  "t": "正在打开 Deo 的手表数据…"
+ },
+ "d00445f4b358": {
+  "en": "Fresh as a new temple!",
+  "t": "像新神殿一样神清气爽！"
+ },
+ "d2ebde3c7654": {
+  "en": "This morning really happened: {date}",
+  "t": "这个早晨真实发生过：{date}"
+ },
+ "d47fcb0701b4": {
+  "en": "Week average: {n}",
+  "t": "一周平均：{n}"
+ },
+ "d645e1974369": {
+  "en": "better than {n}% of his mornings",
+  "t": "好过他 {n}% 的早晨"
+ },
+ "d95f8f5c1d8e": {
+  "en": "His worst: “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "最差的：“{kind}”+“{bed}”：平均 {n}，共 {count} 个早晨。"
+ },
+ "e3a72d7abd08": {
+  "en": "Rest day",
+  "t": "休息日"
+ },
+ "e5cfc5399a33": {
+  "en": "Lazy Sunday mood: rest or a walk, nothing more.",
+  "t": "懒散星期天：只能休息或散步。"
+ },
+ "e94429a10955": {
+  "en": "Bed 11 pm to midnight",
+  "t": "23 点到午夜睡觉"
+ },
+ "eaf3cb2963bd": {
+  "en": "See the week ▶",
+  "t": "查看这一周 ▶"
+ },
+ "eb83ed1c1bd3": {
+  "en": "Something else (a swim, a sport)",
+  "t": "其他（游泳、运动）"
+ },
+ "ff71cab3f208": {
+  "en": "🏛️ Begin the week",
+  "t": "🏛️ 开始这一周"
+ },
+ "ff82795a08b4": {
+  "en": "{n} bpm",
+  "t": "{n} bpm"
  }
 }

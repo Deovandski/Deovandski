@@ -1,10 +1,278 @@
 {
+ "0b7a6e081a51": {
+  "en": "New best week!",
+  "t": "नया सबसे अच्छा हफ़्ता!"
+ },
+ "11af1675e00c": {
+  "en": "The body is the temple. Keep Deo’s for a week: plan each day, then see the real morning that followed a day like it.",
+  "t": "शरीर ही मंदिर है। एक हफ़्ते तक Deo के शरीर की रखवाली करो: हर दिन की योजना बनाओ, फिर ऐसे दिन के बाद आई असली सुबह देखो।"
+ },
+ "141ce668e151": {
+  "en": "A solid morning.",
+  "t": "एक अच्छी सुबह।"
+ },
+ "1c025176a258": {
+  "en": "Temple score: {n}",
+  "t": "मंदिर स्कोर: {n}"
+ },
+ "21c87b72aadf": {
+  "en": "An ordinary day. Your call.",
+  "t": "एक आम दिन। तुम्हारी मर्ज़ी।"
+ },
+ "2342e7ea2b5d": {
+  "en": "Only {n} nights like that in the data, so this morning followed a day of “{kind}”, any bedtime.",
+  "t": "डेटा में ऐसी सिर्फ़ {n} रातें हैं, इसलिए यह सुबह “{kind}” वाले दिन के बाद की है, सोने का समय कोई भी।"
+ },
+ "2537b9e60525": {
+  "en": "Your best week: {n}",
+  "t": "तुम्हारा सबसे अच्छा हफ़्ता: {n}"
+ },
+ "30347f9a2b8a": {
+  "en": " <span aria-hidden=\"true\">🏃</span> A run ",
+  "t": "<span aria-hidden=\"true\">🏃</span> दौड़"
+ },
+ "314d5ef99b2b": {
+  "en": "An early start tomorrow: no staying up past midnight.",
+  "t": "कल सुबह जल्दी निकलना है: आधी रात के बाद जागना नहीं।"
+ },
+ "370623b87b3f": {
+  "en": " <span aria-hidden=\"true\">🚶</span> A walk ",
+  "t": "<span aria-hidden=\"true\">🚶</span> टहलना"
+ },
+ "3713cc4d5d38": {
+  "en": "Temple Keeper",
+  "t": "मंदिर का रखवाला"
+ },
+ "3fe65d5a89b3": {
+  "en": "A deadline at work: bed after midnight, no way around it.",
+  "t": "काम की डेडलाइन: आधी रात के बाद ही सोना, कोई रास्ता नहीं।"
+ },
+ "431046d6af8c": {
+  "en": " <span aria-hidden=\"true\">🦉</span> Bed after midnight ",
+  "t": "<span aria-hidden=\"true\">🦉</span> आधी रात के बाद सोना"
+ },
+ "455310f64c6b": {
+  "en": "A bike ride",
+  "t": "साइकिल की सवारी"
+ },
+ "45f0321ae804": {
+  "en": "Cardio (elliptical, rowing)",
+  "t": "कार्डियो (एलिप्टिकल, रोइंग)"
+ },
+ "49a6fea9eac3": {
+  "en": "HRV",
+  "t": "HRV"
+ },
+ "4c67f14c202f": {
+  "en": "A walk",
+  "t": "टहलना"
+ },
+ "51576fce21f6": {
+  "en": "A run",
+  "t": "दौड़"
+ },
+ "51e200c23d4f": {
+  "en": "Needs some dusting",
+  "t": "थोड़ी धूल झाड़नी है"
+ },
+ "55ce0ab904d9": {
+  "en": "Next day ▶",
+  "t": "अगला दिन ▶"
+ },
+ "5742a2548f6c": {
+  "en": "Deo is asleep…",
+  "t": "Deo सो रहा है…"
+ },
+ "5b1e2907c46f": {
+  "en": "Friends in town: no early night.",
+  "t": "दोस्त शहर में हैं: जल्दी सोना नहीं।"
+ },
+ "5ba5ed578190": {
+  "en": " <span aria-hidden=\"true\">🌙</span> Bed before 11 pm ",
+  "t": "<span aria-hidden=\"true\">🌙</span> रात 11 बजे से पहले सोना"
+ },
+ "5c69f268c39e": {
+  "en": " <span aria-hidden=\"true\">🚴</span> A bike ride ",
+  "t": "<span aria-hidden=\"true\">🚴</span> साइकिल की सवारी"
+ },
+ "5faab4148bb8": {
+  "en": "Day {n} of 7",
+  "t": "7 में से दिन {n}"
+ },
+ "6772b64c378d": {
+  "en": "The body is the temple. Keep Deo’s for a week, and see the real mornings his watch logged after days like the ones you plan.",
+  "t": "शरीर ही मंदिर है। एक हफ़्ते तक Deo के शरीर की रखवाली करो, और देखो उसकी घड़ी ने तुम्हारे बनाए दिनों जैसे दिनों के बाद कौन-सी असली सुबहें दर्ज कीं।"
+ },
+ "6cceadfb0e14": {
+  "en": "When he goes to bed",
+  "t": "वह कब सोता है"
+ },
+ "72b256c54103": {
+  "en": "Ruins",
+  "t": "खंडहर"
+ },
+ "73df7329a33a": {
+  "en": "The data didn’t load. Check the connection and try again.",
+  "t": "डेटा लोड नहीं हुआ। कनेक्शन जाँचकर फिर कोशिश करो।"
+ },
+ "73e58f4eb875": {
+  "en": "↻ Another week",
+  "t": "↻ एक और हफ़्ता"
+ },
+ "7725cdf30f1a": {
+  "en": "The gym is closed: no cardio machines.",
+  "t": "जिम बंद है: कार्डियो मशीनें नहीं।"
+ },
+ "780643f5d19e": {
+  "en": "What Deo does today",
+  "t": "आज Deo क्या करता है"
+ },
+ "86f95beae922": {
+  "en": "Temple Keeper: plan a week of Deo’s days and see the real mornings that followed days like them.",
+  "t": "मंदिर का रखवाला: Deo के एक हफ़्ते के दिनों की योजना बनाओ और ऐसे दिनों के बाद आई असली सुबहें देखो।"
+ },
+ "8806ff5c793e": {
+  "en": "Best week: {n}",
+  "t": "सबसे अच्छा हफ़्ता: {n}"
+ },
+ "88f03022adc7": {
+  "en": "Cracks in the walls",
+  "t": "दीवारों में दरारें"
+ },
+ "8c8f4a79dc32": {
+  "en": " <span aria-hidden=\"true\">🕛</span> Bed 11 pm to midnight ",
+  "t": "<span aria-hidden=\"true\">🕛</span> रात 11 बजे से आधी रात के बीच सोना"
+ },
+ "8d778aa378b7": {
+  "en": "In all of Deo’s data, his best mornings follow “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "Deo के पूरे डेटा में, उसकी सबसे अच्छी सुबहें “{kind}” + “{bed}” के बाद आती हैं: औसत {n}, {count} सुबहों में।"
+ },
  "90bd0de3c39f": {
   "en": "Biomarker Lab, one of Deo's facets (Hearth): Family, pets, the grill, the kitchen, and the body that carries it all.",
   "t": "बायोमार्कर लैब, Deo का एक पहलू (घर-आँगन): परिवार, पालतू, ग्रिल, रसोई, और वह शरीर जो यह सब ढोता है।"
  },
+ "921d2ab7b82f": {
+  "en": "Bed before 11 pm",
+  "t": "रात 11 बजे से पहले सोना"
+ },
+ "94c67e51f847": {
+  "en": "Groggy, but alive.",
+  "t": "अलसाया हुआ, पर ज़िंदा।"
+ },
+ "9569efd2bc89": {
+  "en": "Wrecked. Coffee, please.",
+  "t": "बुरा हाल। कॉफ़ी, प्लीज़।"
+ },
+ "9c5e90482559": {
+  "en": "Well kept",
+  "t": "अच्छी तरह सँभाला हुआ"
+ },
  "a3cd682346d9": {
   "en": "Biomarker Lab | Deovandski",
   "t": "बायोमार्कर लैब | Deovandski"
+ },
+ "ad59395ba14b": {
+  "en": " <span aria-hidden=\"true\">🏊</span> Something else (a swim, a sport) ",
+  "t": "<span aria-hidden=\"true\">🏊</span> कुछ और (तैराकी, कोई खेल)"
+ },
+ "afd9308678aa": {
+  "en": "🌙 Sleep on it",
+  "t": "🌙 सोकर सोचो"
+ },
+ "b19cffda6a7c": {
+  "en": "Rain all day: no bike ride, no run.",
+  "t": "पूरे दिन बारिश: न साइकिल, न दौड़।"
+ },
+ "b4d5a98ee5d5": {
+  "en": " <span aria-hidden=\"true\">🏋️</span> Cardio (elliptical, rowing) ",
+  "t": "<span aria-hidden=\"true\">🏋️</span> कार्डियो (एलिप्टिकल, रोइंग)"
+ },
+ "b5c1dc1b9fa7": {
+  "en": "Bed after midnight",
+  "t": "आधी रात के बाद सोना"
+ },
+ "b8545c65fe14": {
+  "en": "{n} ms",
+  "t": "{n} ms"
+ },
+ "b9692bbecea9": {
+  "en": "Asleep",
+  "t": "नींद"
+ },
+ "ba7825220723": {
+  "en": " <span aria-hidden=\"true\">🛋️</span> Rest day ",
+  "t": "<span aria-hidden=\"true\">🛋️</span> आराम का दिन"
+ },
+ "bce3098fab35": {
+  "en": "D{n}",
+  "t": "दि{n}"
+ },
+ "c74f7486edcd": {
+  "en": "One of {n} real mornings after a day like that.",
+  "t": "ऐसे दिन के बाद की {n} असली सुबहों में से एक।"
+ },
+ "cbf4172d0c72": {
+  "en": "Back to Biomarker Lab",
+  "t": "बायोमार्कर लैब पर वापस"
+ },
+ "cd0779c19cac": {
+  "en": "Temple of gold",
+  "t": "सोने का मंदिर"
+ },
+ "cee5160d123a": {
+  "en": "Temple Keeper: turn your phone sideways",
+  "t": "मंदिर का रखवाला: अपना फ़ोन आड़ा करें"
+ },
+ "cf30ecfb1331": {
+  "en": "Opening Deo’s watch data…",
+  "t": "Deo की घड़ी का डेटा खुल रहा है…"
+ },
+ "d00445f4b358": {
+  "en": "Fresh as a new temple!",
+  "t": "नए मंदिर जैसा ताज़ा!"
+ },
+ "d2ebde3c7654": {
+  "en": "This morning really happened: {date}",
+  "t": "यह सुबह सच में हुई थी: {date}"
+ },
+ "d47fcb0701b4": {
+  "en": "Week average: {n}",
+  "t": "हफ़्ते का औसत: {n}"
+ },
+ "d645e1974369": {
+  "en": "better than {n}% of his mornings",
+  "t": "उसकी {n}% सुबहों से बेहतर"
+ },
+ "d95f8f5c1d8e": {
+  "en": "His worst: “{kind}” + “{bed}”: {n} on average, over {count} mornings.",
+  "t": "सबसे बुरी: “{kind}” + “{bed}”: औसत {n}, {count} सुबहों में।"
+ },
+ "e3a72d7abd08": {
+  "en": "Rest day",
+  "t": "आराम का दिन"
+ },
+ "e5cfc5399a33": {
+  "en": "Lazy Sunday mood: rest or a walk, nothing more.",
+  "t": "आलसी रविवार का मूड: सिर्फ़ आराम या टहलना।"
+ },
+ "e94429a10955": {
+  "en": "Bed 11 pm to midnight",
+  "t": "रात 11 बजे से आधी रात के बीच सोना"
+ },
+ "eaf3cb2963bd": {
+  "en": "See the week ▶",
+  "t": "हफ़्ता देखो ▶"
+ },
+ "eb83ed1c1bd3": {
+  "en": "Something else (a swim, a sport)",
+  "t": "कुछ और (तैराकी, कोई खेल)"
+ },
+ "ff71cab3f208": {
+  "en": "🏛️ Begin the week",
+  "t": "🏛️ हफ़्ता शुरू करो"
+ },
+ "ff82795a08b4": {
+  "en": "{n} bpm",
+  "t": "{n} bpm"
  }
 }
