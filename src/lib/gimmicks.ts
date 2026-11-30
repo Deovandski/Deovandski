@@ -21,6 +21,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'deo-vs-crowd', title: 'Deo vs. the Crowd', tab: 'anime', tabName: 'Anime', inline: true, n: 26 },
   { id: 'dice-tray', title: 'Dice tray', tab: 'dnd', tabName: 'D&D', inline: true, n: 3 },
   { id: 'dino-ambush', title: 'Dino Ambush', tab: 'gamer', tabName: 'Gamer', n: 4 },
+  { id: 'mood-phrasebook', title: 'Good Mood vs Bad Mood Claude: street phrasebook', tab: 'multilingual', tabName: 'Multilingual', inline: true, n: 28 },
   { id: 'macro-guess', title: 'Guess the macros', tab: 'gym', tabName: 'Gym', inline: true, n: 23 },
   { id: 'holy-rite', title: 'The Holy Rite', tab: 'churrasco', tabName: 'Churrasco', sideways: 'only', n: 25 },
   { id: 'hoow-playground', title: 'Visit the #HusbandOutWorld Playground!', tab: 'author', tabName: 'Author', inline: true, n: 22 },

@@ -64,6 +64,7 @@ and a project without translations just shows the English.
 | [PerfectEgg.astro](PerfectEgg.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | Cook the perfect egg, a tapping mini-game inspired by Rayman Raving Rabbids: pick Sunny side up, Scrambled, Soft-boiled or Omelette and cook it in 4 steps, each one of six tap mechanics (the beat, mash and hold the heat, hold and release, wait for the big sizzle, stop the swing, tap an exact count). Misses fill one Chaos meter for the whole run: full on a heat step means black smoke and a smoke alarm, otherwise a kaboom. A finished egg gets 0 to 3 stars; pixel Deo reacts beside the pan. Saves the best rating per egg in local storage. | Cooking tab (#142) |
 | [ChurrascoRite.astro](ChurrascoRite.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | The Holy Rite, the Church of Churrasco's grilling game (the Paper plane's flow): pick a path (Bishop of the Thermometer, Cardinal of the Touch with no numbers and a Poke that dents and buzzes, or Picanha on the espeto), then the salt, the cut and thickness, preheat to 350°F, rub the salt on by hand, and endure the fire one minute per press: flip, pull (resting is a trap), cut, dip in the blood, eat, dip in the farinha, eat. Well done or 25 minutes ends in Vegetation Hell. Pixel Pope Deo guides the whole game. Sideways only on phones. Saves the best score and rank per path. | Churrasco tab, Playground (#392) |
 | [GoldPan.astro](GoldPan.astro) | Bateia, realistic gold panning: pick a place (props, each with a history card) and a pan (wooden bateia or riffled), dig a spot, break up the clay and toss the rocks, then shake to settle the layers by density and tilt-and-wash the top off (too steep slumps the bed, gold and all; floating fine gold needs a drop of soap), finish on the black sand with a gentle swirl and a magnet, and snuff each color into a lifetime vial (milligrams, saved; downloadable as a picture). A side view shows the layers. Optional phone motion, asked first. | Family tab, Playground (#399) |
+| [MoodPhrasebook.astro](MoodPhrasebook.astro) + [fonts/](fonts/) | Learn a language from two moods of one critic: pick a language and two buttons crash into each other, breaking the layout down the middle (a jagged crack, the halves knocked out of line, a VS badge on the seam that slides toward the side you lean on). Good Mood (CriticAppraisal's heavenly letter) gives phrases for travelers and learners; Bad Mood (its hazard-tape shouting) gives curses. 10 at a time from banks of 30, each with an explainer that's page text (so translated), optional romaji and region tags, and a 🔊 read-aloud from the browser's voices. Saves nothing. | Multilingual tab ▶ Play and the Playground (#412) |
 | [PhotoShoot.astro](PhotoShoot.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A photo shoot through a camera: chibi pixel Deo holds one of 9 meme poses in front of one of 9 backgrounds. The camera body sets ISO, shutter speed and aperture (an exposure meter; background blur; hand shake), the lens (fisheye to 200mm, aimed with arrows), white balance and a filter. Shots go onto a 24-photo roll: ↓ saves a PNG; sliding the film door latch (a knurled knob, like an old film camera's) all the way downloads them all as a .zip and loads a fresh roll. | Photographer tab (#318) |
 | [SegmentMeter.astro](SegmentMeter.astro) | A column of lit segments like a graphic-equalizer bar: a level lit from the bottom up (fill), or a scale with one lit segment (marker), one colour or one per segment, updated live through `data-value`. Taken from the Multilingual tab's language levels. | Multilingual tab (language levels), ice fishing (the Line gauge, #314) |
 | [PixelPet.astro](PixelPet.astro) | A little virtual pet in an egg-shaped handheld: feed, pet, play and clean up poop. Drawn from shapes on a 32×32 pixel grid; saves in the browser. | Pets tab (Bidu, Fluffy, Peeta) |
@@ -1824,6 +1825,26 @@ import data from '../../content/family/bateia.json';
 | `label` | `'Bateia: pan for gold'` | What it is, for screen readers. |
 
 How it works (sources in #399): each grain has a specific gravity (light sand and gravel 2.65, garnet 4.0, ilmenite 4.7, magnetite 5.18, gold 15–19.3) and a size; gold flakes weigh `1.93 × d³` mg (a flake a tenth as thick as it is wide, `d` in mm), pickers `5.8 × d³`. **Shake** pulls every free grain toward its settled depth (heaviest lowest; flat flakes and flour gold move slower; rocks left in the pan slow it). **Wash** takes grains from the top layer, whose thickness grows with the tilt; heavies resist by `(sg/2.65)^1.6`, more so behind the riffles or in the bateia's cone while the tilt is under 30°. Over 30° the bed slumps now and then, from every layer. Clay balls hold some of everything until broken, and roll out with their gold on a tilt. Half the flour gold floats until soap. The magnet takes the magnetite, 15% of the flour gold and a little of the smallest flakes. The result knows every grain, so it tells where the gold went. Nothing animates at rest; phone motion listens only while panning.
+
+## MoodPhrasebook
+
+```astro
+---
+import MoodPhrasebook from './reusable/MoodPhrasebook.astro';
+import data from '../../content/multilingual/phrasebook.json';
+---
+<MoodPhrasebook languages={data.languages} regions={data.regions} />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `languages` | (required) | `[{ id, name, lang, note?, good: Phrase[], bad: Phrase[] }]`. `name` fills the dropdown (page text, so translated); `lang` tags the phrases (`en-US`, `pt-BR`, `ja`…) for screen readers, fonts and the read-aloud voice; `note` is a line about the variety, shown once picked. Phrase: `{ p, m, r?, w? }`: the phrase (`translate="no"`), its explainer, romaji, and region codes. |
+| `regions` | `{}` | Code -> name for the `w` tags (`{ MX: 'Mexico' }`), shown as small chips. |
+| `count` | `10` | How many phrases one press shows. The deck is shuffled once and dealt in order, so a bank of 30 shows three different sets before it repeats. |
+| `critic` | `'Claude'` | Whose moods: "Good Mood Claude" / "Bad Mood Claude". |
+| `label` | `'Learn a language from two Claudes'` | What it is, for screen readers. |
+
+The whole bank is in the page (hidden, `data-llms-skip`), so every explainer is a translation segment and a translated page explains each phrase in its own language; picking the page's own language works too. The clash's geometry stays left to right on Arabic pages, its words follow the page. Theme with `--mpb-good-gold`, `--mpb-good-paper`, `--mpb-good-ink`, `--mpb-good-sky-top`, `--mpb-good-sky-bottom`, `--mpb-bad-shout`, `--mpb-bad-paper`, `--mpb-bad-ink`, `--mpb-bad-tape` and `--mpb-accent`. Reduced motion keeps the broken layout but drops the slam-in, shake, sliding crack and flicker.
 
 ## FlowChart
 

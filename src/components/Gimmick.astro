@@ -22,6 +22,8 @@ import church from '../../content/churrasco/church.json';
 import PortalCard from './reusable/PortalCard.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
 import HigherLower from './reusable/HigherLower.astro';
+import MoodPhrasebook from './reusable/MoodPhrasebook.astro';
+import phrasebook from '../../content/multilingual/phrasebook.json';
 import { top39 } from '../lib/anime';
 import { url } from '../lib/url';
 import { getImage } from 'astro:assets';
@@ -128,6 +130,8 @@ const macroFoods =
     <ChurrascoRite saveKey="holy-rite" decreeTitle={church.decree.title} decree={church.decree.text} decreeSignature={church.decree.signature} />
   )
 }
+{/* Good Mood vs Bad Mood Claude (#412): 30 travel phrases and 30 curses per language I speak, from content/multilingual/phrasebook.json. */}
+{id === 'mood-phrasebook' && <MoodPhrasebook languages={phrasebook.languages} regions={phrasebook.regions} />}
 {id === 'perfect-egg' && <PerfectEgg saveKey="perfect-egg" />}
 {id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
 {/* Deo vs. the Crowd (#396): my MyAnimeList scores against MAL's averages; my top 39 write-ups show after a guess. Shows come from /anime-duels.json (src/lib/anime.ts). */}

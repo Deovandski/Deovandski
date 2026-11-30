@@ -313,6 +313,29 @@ const influencerLinks: LinkItem[] = [
 ];
 const influencerRefs: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/about/afterwords/#vol-4-afterword-2027', label: '#HusbandOutWorld Vol 4 afterword' }];
 
+// The Multilingual tab's phrasebook (#412): what the Good Mood and Bad Mood banks lean on.
+const multilingualLinks: LinkItem[] = [
+  { href: 'https://en.wikipedia.org/wiki/Profanity', label: 'Wikipedia: Profanity' },
+  { href: 'https://en.wikipedia.org/wiki/Portuguese_profanity', label: 'Wikipedia: Portuguese profanity' },
+  { href: 'https://en.wikipedia.org/wiki/Spanish_profanity', label: 'Wikipedia: Spanish profanity' },
+  { href: 'https://en.wikipedia.org/wiki/Japanese_profanity', label: 'Wikipedia: Japanese profanity' },
+];
+const multilingualResearch: LinkItem[] = [
+  { href: 'https://zenodo.org/records/894512', label: 'Timothy Jay (2009), The Utility and Ubiquity of Taboo Words' },
+  { href: 'https://languagelog.ldc.upenn.edu/nll/?p=14412', label: 'Language Log: The paucity of curse words in Japanese' },
+  { href: 'https://en.wikipedia.org/wiki/Kotobagari', label: 'Wikipedia: Kotobagari (words Japanese media avoid)' },
+];
+const multilingualSlang: LinkItem[] = [
+  { href: 'https://en.wikipedia.org/wiki/American_English', label: 'Wikipedia: American English' },
+  { href: 'https://en.wikipedia.org/wiki/Brazilian_Portuguese', label: 'Wikipedia: Brazilian Portuguese' },
+  { href: 'https://en.wikipedia.org/wiki/Mexican_Spanish', label: 'Wikipedia: Mexican Spanish' },
+  { href: 'https://en.wikipedia.org/wiki/G%C3%BCey', label: 'Wikipedia: Güey' },
+  { href: 'https://en.wikivoyage.org/wiki/Brazilian_Portuguese_phrasebook', label: 'Wikivoyage: Brazilian Portuguese phrasebook' },
+  { href: 'https://en.wikivoyage.org/wiki/Spanish_phrasebook', label: 'Wikivoyage: Spanish phrasebook' },
+  { href: 'https://en.wikivoyage.org/wiki/Japanese_phrasebook', label: 'Wikivoyage: Japanese phrasebook' },
+  { href: 'https://misti.mit.edu/mit-mexico-preparation-and-training/mit-mexico-resource-guide/mexico-slang', label: 'MIT MISTI: Mexico slang' },
+];
+
 import { tree } from '../lib/facets';
 
 const gamer = loadGamer();
@@ -1037,6 +1060,12 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-multilingual" aria-labelledby="tab-multilingual" tabindex="0" data-panel="multilingual" hidden={only !== 'multilingual'}>
       {only === 'multilingual' ? (
       <Fragment>
+    <GimmickPlay tab="multilingual" />
+    <LinksMenu
+      id="multilingual-links"
+      toggle="external"
+      items={[{ links: multilingualLinks }, { separator: 'Research' }, { style: 'secondary', links: multilingualResearch }, { separator: 'Slang and phrasebooks' }, { style: 'secondary', links: multilingualSlang }]}
+    />
     <MultilingualFacet />
   </Fragment>
       ) : (
