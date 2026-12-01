@@ -309,8 +309,10 @@ table and the counts come from their own lists. **When one of those things chang
 rules, a new kind of save), update its spec in the same PR.
 
 **The header menu** is `NavMenu` (`src/components/reusable/NavMenu.astro`; its list is `nav` in `src/layouts/Base.astro`): a
-row of pills on wide screens, and on phones (640px and narrower) one button with the current page's name and a ▾ that
-drops down every link. It's a `<details>`, so it works without JavaScript; Esc, a press outside or following a link closes it.
+row of pills while they all fit, and one button with the current page's name and a ▾ that drops down every link when they
+don't. It measures itself (#434): no fixed breakpoint, so a long language, Vraki mode or a new header link switch it by
+themselves, and the header never wraps onto two rows. It's a `<details>`, so it works without JavaScript (640px and narrower
+get the drop-down then); Esc, a press outside or following a link closes it.
 
 ## Survival guide (/survival/, #344)
 

@@ -38,7 +38,7 @@ and a project without translations just shows the English.
 | [SpudCreator.astro](SpudCreator.astro) + [spud/draw.ts](spud/draw.ts) | Create-a-Spud: a big-budget RPG character creator for a potato. Ten tabs and about 80 sliders and pickers (eye height to two decimals, ancestral dirt, a lump pattern), presets (generic ones, Deo, and #HusbandOutWorld characters), Surprise me, a camera (front, side, back, or drag to turn), a name with a fake "can never change it" pop-up, loading-screen tips between tabs, and a 1080 x 1350 PNG to download with the name on it. All SVG drawn in code. Saves the last spud in local storage. | Potato tab (#416) |
 | [SplitBar.astro](SplitBar.astro) | One bar split into its parts in a fixed, colour-blind-checked colour order, with a legend giving each part's number and share. No script. | Anime tab, Taste DNA (#396) |
 | [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. | Tech Specs page (#401) |
-| [NavMenu.astro](NavMenu.astro) | A site's main menu: a row of pill links on wide screens; on phones one button with the current page's name and a ▾ that drops down every link. Built on `<details>` (works without JavaScript); Esc, a press outside or following a link closes it. | The header on every page (`src/layouts/Base.astro`, #401) |
+| [NavMenu.astro](NavMenu.astro) | A site's main menu: a row of pill links while they all fit; when they don't, one button with the current page's name and a ▾ that drops down every link. It measures itself (no fixed breakpoint, #434). Built on `<details>` (works without JavaScript); Esc, a press outside or following a link closes it. | The header on every page (`src/layouts/Base.astro`, #401) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
@@ -2029,12 +2029,15 @@ import NavMenu from './reusable/NavMenu.astro';
 
 | Prop | Default | |
 |---|---|---|
-| `items` | (required) | `[{ href, label, current? }]`. `current` gets `aria-current="page"`, and on a phone its label is the button's text. |
+| `items` | (required) | `[{ href, label, current? }]`. `current` gets `aria-current="page"`, and in the drop-down its label is the button's text. |
 | `label` | `"Main"` | The menu's name for screen readers. |
 | `menu` | `"Menu"` | The button's text when no item is current (a hidden page like /debug/). |
 | `class` | none | Extra class (style it from the parent with `:global(.that-class)`). |
 
-The switch happens at 640px. Theme with `--nav-accent`, `--nav-on-accent`, `--nav-text`, `--nav-muted`, `--nav-hover`,
+It switches by measuring, not at a fixed width (#434, measuring from HusbandOutWorld#166): the script compares the links'
+own width with the menu's and sets `.navmenu--compact` when they don't fit, re-checking with a `ResizeObserver` (window,
+fonts, Vraki mode, a long language). The row never wraps. Give the menu the room it may use (in a flex row,
+`flex: 1 1 0; min-width: 0`) so it never flickers. Without JavaScript, 640px and narrower get the drop-down. Theme with `--nav-accent`, `--nav-on-accent`, `--nav-text`, `--nav-muted`, `--nav-hover`,
 `--nav-surface` (the drop-down, keep it solid), `--nav-line` and `--nav-font`. Links in the drop-down are 44px tall for
 thumbs; the drop-down slides in unless reduced motion is on, and lines up with the start of the button (the right edge in
 Arabic). Built new here: no other repo had a header drop-down yet.

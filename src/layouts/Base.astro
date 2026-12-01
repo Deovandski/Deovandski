@@ -211,7 +211,6 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     align-items: center;
     gap: 1.5rem;
     padding-block: 0.6rem;
-    flex-wrap: wrap;
   }
   .brand { display: block; line-height: 0; }
   .brand--hidden { display: none; }
@@ -221,8 +220,11 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     border-radius: 8px;
     box-shadow: 0 0 0 1px rgba(57, 197, 187, 0.35), 0 0 18px rgba(57, 197, 187, 0.2);
   }
-  /* The menu (NavMenu, #401): a row of pills on wide screens, a drop-down on phones. */
+  /* The menu (NavMenu, #401): a row of pills while they fit, a drop-down when they don't (#434). It takes all the room
+     between the logo and the gear, whichever copy shows, so it decides by itself and never flickers. */
   :global(.site-nav) {
+    flex: 1 1 0;
+    min-width: 0;
     --nav-font: var(--font-display);
     --nav-accent: var(--teal);
     --nav-on-accent: var(--night);
@@ -276,9 +278,7 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
   .site-footer p { margin: 0; }
 
   @media (max-width: 640px) {
-    /* Logo, menu and gear stay on one row: the menu is one drop-down button here (NavMenu, #401). */
-    .site-header__row { gap: 0.6rem; flex-wrap: nowrap; }
-    :global(.site-nav) { flex: 1 1 auto; min-width: 0; }
+    .site-header__row { gap: 0.6rem; }
     .brand img { width: 68px; }
     .site-main { padding-block: 2rem 3rem; }
   }
