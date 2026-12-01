@@ -40,6 +40,8 @@ import shotSuperbHawk from '../assets/developer/superb-hawk.png';
 import shotGassyDonkey from '../assets/developer/gassy-donkey.png';
 import shotVocaloidRadio from '../assets/developer/vocaloid-radio-legacy.png';
 import shotFakktion from '../assets/developer/fakktion.png';
+import shotDeoScripts from '../assets/developer/deo-scripts.jpg';
+import shotVraki from '../assets/developer/vraki-windows.jpg';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import shotLeague from '../assets/developer/the-league-of-stench.png';
 import shotWds from '../assets/developer/wizard-deo-solutions.jpg';
@@ -111,8 +113,9 @@ const devLinks: LinkItem[] = [
   { href: 'https://github.com/Deovandski', label: 'GitHub' },
   { href: 'https://www.agensi.io/users/deovandski', label: 'Agensi' },
 ];
-// Developer tab's cards (#294): on the Software side, the business, then the "Open Source Software" banner (#439) with the
-// LED Matrix Manager (#298), the Keyboard Tester, Vocaloid Radio Legacy and Fakktion; the games (#431) on the Games side.
+// Developer tab's cards (#294): on the Software side, the business, then the "Open Source Software" banner (#439), newest
+// to oldest by the year each project started (Deo-Scripts, the LED Matrix Manager (#298), the Keyboard Tester, Vraki
+// Language, Fakktion, Vocaloid Radio Legacy); the games (#431) on the Games side.
 const businessCards = [
   {
     title: 'Wizard Deo Solutions',
@@ -123,6 +126,14 @@ const businessCards = [
   },
 ];
 const openSourceCards = [
+  {
+    title: 'Deo-Scripts',
+    date: 'November 2026',
+    image: shotDeoScripts,
+    alt: 'Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls',
+    text: 'My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.',
+    links: [{ href: 'https://github.com/Deovandski/Deo-Scripts', label: 'GitHub' }],
+  },
   {
     title: 'Deo’s Framework 16 LED Matrix Manager',
     date: 'November 2026',
@@ -147,15 +158,15 @@ const openSourceCards = [
     ],
   },
   {
-    title: 'Vocaloid Radio Legacy',
-    date: '2013–2014 · open source in 2026',
-    image: shotVocaloidRadio,
-    alt: 'The Vocaloid Radio Legacy radio page: a big teal Play button, the stream’s status and a volume slider',
-    text: 'In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.',
+    title: 'Vraki Language for Windows',
+    date: '2017 · back in 2026',
+    image: shotVraki,
+    alt: 'The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open',
+    text: 'My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.',
     links: [
-      { href: 'https://deovandski.github.io/Vocaloid-Radio-Legacy/radio/', label: 'Listen now' },
-      { href: 'https://deovandski.github.io/Vocaloid-Radio-Legacy/', label: 'Visit the website' },
-      { href: 'https://github.com/Deovandski/Vocaloid-Radio-Legacy', label: 'GitHub' },
+      { href: 'https://deovandski.github.io/vraki-windows/', label: 'Visit the website' },
+      { href: 'https://apps.microsoft.com/detail/9P41XHS4HMLX', label: 'Microsoft Store' },
+      { href: 'https://github.com/Deovandski/vraki-windows', label: 'GitHub' },
     ],
   },
   {
@@ -167,6 +178,18 @@ const openSourceCards = [
     links: [
       { href: 'https://github.com/Deovandski/fakktion', label: 'GitHub' },
       { href: 'http://www.micsymposium.org/mics2015/ProceedingsMICS_2015/Skibinski_3C1_31.pdf', label: 'Read the paper' },
+    ],
+  },
+  {
+    title: 'Vocaloid Radio Legacy',
+    date: '2013–2014 · open source in 2026',
+    image: shotVocaloidRadio,
+    alt: 'The Vocaloid Radio Legacy radio page: a big teal Play button, the stream’s status and a volume slider',
+    text: 'In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.',
+    links: [
+      { href: 'https://deovandski.github.io/Vocaloid-Radio-Legacy/radio/', label: 'Listen now' },
+      { href: 'https://deovandski.github.io/Vocaloid-Radio-Legacy/', label: 'Visit the website' },
+      { href: 'https://github.com/Deovandski/Vocaloid-Radio-Legacy', label: 'GitHub' },
     ],
   },
 ];
