@@ -366,6 +366,10 @@ also what `/code-review` and Code Review check (they read this file; `REVIEW.md`
   CJK, Thai, Hindi and Arabic pages use the system's fonts (global.css), so they need no font download at all.
 - **The starfield** draws its still stars once and redraws only the twinkling ones. Keep it that way: a full-screen canvas
   redrawn 60 times a second costs a phone a quarter of a CPU core forever.
+  The home page and the tab pages get the lively sky (`livelyStars` on `Base`, #433): more blinking, flares and shooting
+  stars. A tab open (`data-tab-open` on `<html>`, set by HomeFacets) slows it to about an eighth of its speed. A game being
+  played (any open, visible `details[data-gimmick-id]`) and the Survival guide (`stillStars`) stop it, with no loop
+  running at all.
 - **Photos:** nothing in `content/` needs to be over 2400px on its long side (the viewer's biggest copy is 1800px).
   `npm run photos:resize` shrinks the ones that are, keeping the date taken; run `npm run photos:strip-gps` after it.
 - **Raise a budget only on purpose,** in the same PR, saying why. A page over budget is a finding in review.
