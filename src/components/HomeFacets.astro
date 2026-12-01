@@ -193,7 +193,8 @@ const openSourceCards = [
     ],
   },
 ];
-// Developer › Games (#431): the real games under "Actual Games", everything else under "Experiments".
+// Developer › Games (#431): the real games under "Actual Games", everything else under "Experiments", newest to oldest
+// by the year each one started, like Software's Open Source Software (League of Stench 2026, Gassy Donkey 2016, Superb Hawk 2014).
 const gameCards = {
   actual: [
     {
@@ -209,6 +210,17 @@ const gameCards = {
     },
   ],
   experiments: [
+    {
+      title: 'The League of Stench',
+      date: '2026',
+      image: shotLeague,
+      alt: 'The League of Stench website: a team of superheroes whose superpowers are bad smells',
+      text: 'A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.',
+      links: [
+        { href: 'https://deovandski.github.io/The-League-of-Stench/', label: 'Play in your browser' },
+        { href: 'https://github.com/Deovandski/The-League-of-Stench', label: 'GitHub' },
+      ],
+    },
     {
       title: 'Gassy Donkey',
       date: '2016 · finished in 2026',
@@ -229,17 +241,6 @@ const gameCards = {
       links: [
         { href: 'https://deovandski.github.io/Superb-Hawk/', label: 'Play in your browser' },
         { href: 'https://github.com/Deovandski/Superb-Hawk', label: 'GitHub' },
-      ],
-    },
-    {
-      title: 'The League of Stench',
-      date: '2026',
-      image: shotLeague,
-      alt: 'The League of Stench website: a team of superheroes whose superpowers are bad smells',
-      text: 'A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.',
-      links: [
-        { href: 'https://deovandski.github.io/The-League-of-Stench/', label: 'Play in your browser' },
-        { href: 'https://github.com/Deovandski/The-League-of-Stench', label: 'GitHub' },
       ],
     },
   ],
