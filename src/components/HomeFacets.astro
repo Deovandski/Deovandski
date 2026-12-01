@@ -2255,6 +2255,9 @@ const { only } = Astro.props;
     }
     if (openBranch) light(openBranch.wire, f ? openBranch.facets.indexOf(f) : -1);
     openFacet = f;
+    // The starfield slows down a lot while a tab is open (#433).
+    document.documentElement.toggleAttribute('data-tab-open', !!f);
+    document.dispatchEvent(new CustomEvent('facet:state', { detail: { open: !!f } }));
     openSub = null;
   }
 

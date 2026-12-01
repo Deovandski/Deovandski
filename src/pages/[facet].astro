@@ -15,7 +15,7 @@ const f = facets.find((x) => x.id === facet)!;
 const branch = branchOf(f.id);
 ---
 
-<Base title={f.label} description={`${f.label}, one of Deo's facets (${branch.label}): ${branch.blurb}`}>
+<Base livelyStars title={f.label} description={`${f.label}, one of Deo's facets (${branch.label}): ${branch.blurb}`}>
   <h1 class="sr-only">{f.label}</h1>
   <HomeFacets only={f.id} />
 </Base>

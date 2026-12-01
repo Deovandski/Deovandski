@@ -20,11 +20,12 @@ interface Props {
   noindex?: boolean; // hidden pages (like /qr/ and /debug/): kept out of search engines and sitemap.xml
   bodyClass?: string; // a class on <body>, for a page that looks different (the black /debug/ page uses "page-terminal")
   stillStars?: boolean; // the starfield is drawn once and doesn't twinkle (the survival guide, #382)
+  livelyStars?: boolean; // more blinking, flares and shooting stars (the home page and the tab pages, #433)
   bare?: { href: string; label: string }; // a battery-light page (the Field kit's power save, #382): black, no starfield,
   // loader, confetti or footer; the header is one back link (href, label), so the translated pages' banner still has a place
 }
 
-const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, bare } = Astro.props;
+const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, livelyStars = false, bare } = Astro.props;
 const pageTitle = title ? `${title} | Deovandski` : "Deovandski's Blog";
 
 const nav = [
@@ -125,7 +126,7 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
         <Fragment>
           <!-- Covers the page until its scripts have laid it out (#337): Peeta, from the Pets tab's pixel art. -->
           <PixelLoader shapes={PIXEL_PETS.peeta.shapes} text="Please wait a sec" label="Loading" />
-          <Starfield still={stillStars} />
+          <Starfield still={stillStars} lively={livelyStars} />
           <a class="skip" href="#main">Skip to content</a>
           <header class="site-header">
             <div class="wrap site-header__row">
