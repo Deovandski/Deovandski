@@ -34,5 +34,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'field-kit', label: 'Field kit', holds: 'up to three marked spots (their position) and a running timer; shared with the power-save page (/field-kit/)' },
   { key: 'death-clock', label: 'Your death clock', holds: 'the date your clock runs out, only if you ticked "Remember my clock" (never your answers)' },
   { key: 'shooting-deo', label: 'Shooting Deo', holds: 'how many times you have seen Deo ride a shooting star' },
+  { key: 'facet-milestones', label: 'Tab milestones', holds: 'which of the 10- and 20-tab banners were already shown (never which tabs you opened)' },
+  { key: 'lust-banner-seen', label: 'Lust tab', holds: 'that one of its two banners was already shown (not which one)' },
   { key: 'survival-notice', label: 'Survival guide', holds: 'that the installed app already told you the guide works offline' },
 ];

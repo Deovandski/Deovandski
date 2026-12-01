@@ -32,8 +32,11 @@ const siblings = (branches.find((b) => b.facets.includes('lust'))?.facets ?? [])
   // The first time the Lust facet is opened, show a banner: "Ara ara~" if it's the first facet the visitor opened, or the
   // "you didn't take the bait" one if they opened another facet in Philosophy (Lust's own branch) before it. Opened from
   // anywhere else first, it shows neither (Deo's rule). Only facets the visitor opens themselves count ('user'); growing
-  // or folding branches in the tree, other clicks on the page, and links (#lust or #sex on arrival, links between facets)
-  // don't. The tree announces each open with a `facetopen` event, with the facets opened so far (`opened`).
+  // or folding branches in the tree, other clicks on the page, and links between facets don't. One exception (#446): a
+  // visitor who arrives straight on Lust (deovandski.com/#lust, #sex or /lust/, the tree's `arrival`) gets "Ara ara~" too.
+  // The tree announces each open with a `facetopen` event, with the facets opened so far (`opened`).
+  // Once: after either banner has shown, `lust-banner-seen` in local storage keeps both away for good. It records only
+  // that a banner was shown, never which one (src/lib/saves.ts, PRIVACY.md).
   const banners = {
     first: document.querySelector<HTMLElement>('[data-egg="lust-first"]'),
     later: document.querySelector<HTMLElement>('[data-egg="lust-later"]'),
@@ -41,16 +44,24 @@ const siblings = (branches.find((b) => b.facets.includes('lust'))?.facets ?? [])
   const siblings = (document.querySelector<HTMLElement>('[data-lust-siblings]')?.dataset.lustSiblings ?? '').split(' ').filter(Boolean);
   let firstFacet: string | null = null;
   let decided = false;
+  const SEEN = 'lust-banner-seen';
+  const seen = () => {
+    try { return localStorage.getItem(SEEN) !== null; } catch { return false; }
+  };
   // The home page loads this tab only when it opens (#406), after the visitor's first picks: the tree says which facet
   // came first (`first`) and every one opened so far (`opened`).
   document.addEventListener('facetopen', (e) => {
-    const { id, source, first, opened } = (e as CustomEvent<{ id: string; source: 'user' | 'hash'; first?: string; opened?: string[] }>).detail;
-    if (source !== 'user') return;
-    firstFacet ??= first ?? id;
+    const { id, source, arrival, first, opened } = (e as CustomEvent<{ id: string; source: 'user' | 'hash'; arrival?: boolean; first?: string; opened?: string[] }>).detail;
+    const arrived = source === 'hash' && arrival === true && id === 'lust';
+    if (source !== 'user' && !arrived) return;
+    if (source === 'user') firstFacet ??= first ?? id;
     if (id !== 'lust' || decided) return;
     decided = true; // decided on Lust's first open only: opening it again later never shows a banner
+    if (seen()) return; // this browser already got one of the two
     const before = (opened ?? [id]).slice(0, (opened ?? [id]).indexOf('lust'));
-    const banner = firstFacet === 'lust' ? banners.first : before.some((f) => siblings.includes(f)) ? banners.later : null;
-    if (banner) banner.hidden = false; // EasterEggBanner loads the picture and handles Close
+    const banner = arrived || firstFacet === 'lust' ? banners.first : before.some((f) => siblings.includes(f)) ? banners.later : null;
+    if (!banner) return;
+    banner.hidden = false; // EasterEggBanner loads the picture and handles Close
+    try { localStorage.setItem(SEEN, '1'); } catch { /* private mode: it may show again next visit */ }
   });
 </script>
