@@ -28,7 +28,7 @@ const sections: { title: string; rows: Row[] }[] = [
   { title: 'SITE', rows: [
     ['Address', 'siteUrl'], ['This page', 'path'], ['Pages', 'pages'], ['Facet tree', 'tree'], ['Reusable parts', 'reusable'],
     ['Deployed', 'deployed'], ['Biggest types', 'types'], ['Page language', 'pageLang'], ['Ready langs', 'readyLangs'],
-    ['Vraki mode', 'vraki'], ['Settings key', 'storeKey'], ['Saved settings', 'saved'], ['Offline worker', 'sw'],
+    ['Vraki mode', 'vraki'], ['Shooting Deo', 'shootingDeo'], ['Settings key', 'storeKey'], ['Saved settings', 'saved'], ['Offline worker', 'sw'],
     ['Saved copies', 'caches'], ['App mode', 'display'],
   ] },
   { title: 'RUNTIME', rows: [
@@ -90,6 +90,7 @@ const sections: { title: string; rows: Row[] }[] = [
     <span data-k="controlled">active, controlling this page</span><span data-k="notControlled">not controlling this page yet</span>
     <span data-k="noWorker">not supported</span><span data-k="reduce">reduced</span><span data-k="full">full</span>
     <span data-k="indexed">ready</span><span data-k="current">← this page</span>
+    <span data-k="deoSeen">seen {'{n}'} times</span><span data-k="deoSeenOnce">seen once</span><span data-k="deoNotYet">not spotted yet (keep watching the home page's sky)</span>
     <span data-k="vrakiOn">on (English letters in the Vraki script)</span><span data-k="vrakiOff">off</span><span data-k="vrakiNa">off (it only works on the English pages)</span>
   </div>
 </Base>

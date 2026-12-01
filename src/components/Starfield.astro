@@ -6,7 +6,8 @@
 //           the brightest ones flaring into a little cross at their peak, and a shooting star every few seconds.
 //           Easter egg: 1 shooting star in 39 is Miku cyan, with pixel Deo (pixel-deo/sprite.ts, the same character as the
 //           games) riding it like a surfboard. His sprite code is only fetched when that 1 in 39 comes up. Add ?deo-star
-//           to the address to make the first shooting star his, to see it without waiting.
+//           to the address to make the first shooting star his, to see it without waiting. Each sighting adds 1 to a
+//           count in local storage (`shooting-deo`, in src/lib/saves.ts and PRIVACY.md), shown on /debug/.
 // Pace (#433), on every page that moves at all:
 //   - a tab open (HomeFacets sets data-tab-open on <html> and sends `facet:state`) slows the sky down a lot;
 //   - a game being played (any open, visible FastTab with data-gimmick-id: ▶ Play on a tab, or a game opened on the
@@ -198,13 +199,22 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
     });
     return riders;
   }
+  // How many times this browser has seen him ride (a plain number), for /debug/. Private mode: not kept, no harm.
+  function countSighting() {
+    try {
+      localStorage.setItem('shooting-deo', String((Number(localStorage.getItem('shooting-deo')) || 0) + 1));
+    } catch { /* not saved */ }
+  }
   let forceDeo = new URLSearchParams(location.search).has('deo-star');
   function launch(now: number) {
     if (!forceDeo && Math.random() >= 1 / 39) return spawnMeteor(now);
     forceDeo = false;
     // His sprite arrives a moment later; by then the sky may have slowed, so he only rides a sky still going full speed.
     loadRiders().then((r) => {
-      if (pace > 0.6) spawnMeteor(sky, r);
+      if (pace > 0.6) {
+        spawnMeteor(sky, r);
+        countSighting();
+      }
     }, () => spawnMeteor(sky));
   }
 
