@@ -42,6 +42,9 @@ import shotVocaloidRadio from '../assets/developer/vocaloid-radio-legacy.jpg';
 import shotFakktion from '../assets/developer/fakktion.png';
 import shotDeoScripts from '../assets/developer/deo-scripts.jpg';
 import shotVraki from '../assets/developer/vraki-windows.jpg';
+import shotRepoTemplate from '../assets/developer/repo-template.png'; // drawn from repo-template.svg (#444)
+import shotVrakiWestMarch from '../assets/author/vraki-west-march.png';
+import shotHusbandOutWorld from '../assets/author/husbandoutworld-map.jpg';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import shotLeague from '../assets/developer/the-league-of-stench.png';
 import shotWds from '../assets/developer/wizard-deo-solutions.jpg';
@@ -114,7 +117,7 @@ const devLinks: LinkItem[] = [
   { href: 'https://www.agensi.io/users/deovandski', label: 'Agensi' },
 ];
 // Developer tab's cards (#294): on the Software side, the business, then the "Open Source Software" banner (#439), newest
-// to oldest by the year each project started (Deo-Scripts, the LED Matrix Manager (#298), the Keyboard Tester, Vraki
+// to oldest by the year each project started (Deo-Scripts, the repo template (#444), the LED Matrix Manager (#298), the Keyboard Tester, Vraki
 // Language, Fakktion, Vocaloid Radio Legacy); the games (#431) on the Games side.
 const businessCards = [
   {
@@ -133,6 +136,14 @@ const openSourceCards = [
     alt: 'Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls',
     text: 'My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.',
     links: [{ href: 'https://github.com/Deovandski/Deo-Scripts', label: 'GitHub' }],
+  },
+  {
+    title: 'Deovandski-repo-template',
+    date: 'November 2026',
+    image: shotRepoTemplate,
+    alt: 'The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template',
+    text: 'The starting point for my repositories, small or big, carrying what the others settled on: Astro and TypeScript, a website in 15 languages translated ahead of time, files AI tools can read, a Settings gear, Claude rules, honest AI and privacy docs, and workflows that check, build and deploy it.',
+    links: [{ href: 'https://github.com/Deovandski/Deovandski-repo-template', label: 'GitHub' }],
   },
   {
     title: 'Deo’s Framework 16 LED Matrix Manager',
@@ -245,6 +256,32 @@ const gameCards = {
     },
   ],
 };
+// Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's.
+const authorCards = [
+  {
+    title: 'Vraki West March Campaign D&D',
+    date: 'October 2026 – Present',
+    image: shotVrakiWestMarch,
+    alt: 'The Vraki West March Campaign website: "Grab a quest. Sign in blood. Come back alive." with Player and DM cards',
+    text: 'An open-table, West Marches style D&D 5e campaign set in the world of #HusbandOutWorld: a summary of the world’s lore, rules for the open table, travel maps, quests, stat blocks and ready-made adventurers. The website adds a dice tray, a travel planner and trackers, and works offline at the table.',
+    links: [
+      { href: 'https://deovandski.github.io/Vraki-West-March-Campaign-D-D/', label: 'Visit the website' },
+      { href: 'https://github.com/Deovandski/Vraki-West-March-Campaign-D-D', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'A Husband Out of This World',
+    date: 'October 2019 – Present',
+    image: shotHusbandOutWorld,
+    alt: 'The world map of #HusbandOutWorld under the words “#HusbandOutWorld Source Files”',
+    text: 'My light novel series, and everything behind it. The website has the full light novel and the World Lore, in Public mode or with all my Behind The Scenes notes after a spoiler warning. The repo keeps the originals, untouched, from the manuscripts to every illustration.',
+    links: [
+      { href: 'https://www.husbandoutworld.com', label: 'Visit the website' },
+      { href: 'https://www.amazon.com/dp/B0BT5XM4QC', label: 'eBook on Amazon' },
+      { href: 'https://github.com/Deovandski/HusbandOutWorld', label: 'GitHub' },
+    ],
+  },
+];
 const devHistoryLinks: LinkItem[] = [
   { href: 'https://stackoverflow.com/users/4830578/deovandski', label: 'StackOverflow' },
   { href: 'https://stoneridgesoftware.com/author/deovandskis/', label: 'Stoneridge Software posts' },
@@ -843,6 +880,10 @@ const { only } = Astro.props;
         Found an issue or have an idea? Open an issue or send a PR on GitHub!
       </p>
     </div>
+    <section class="dev-games__group" aria-labelledby="author-how">
+      <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
+      <ProjectCards items={authorCards} label="#HusbandOutWorld projects" />
+    </section>
   </Fragment>
       ) : (
         <PanelLink id="author" />
