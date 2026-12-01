@@ -35,9 +35,11 @@ import Breadcrumb from './reusable/Breadcrumb.astro';
 import SourceList from './reusable/SourceList.astro';
 import KitKotHood from './reusable/KitKotHood.astro';
 import ProjectCards from './reusable/ProjectCards.astro';
+import RibbonBanner from './reusable/RibbonBanner.astro';
 import shotSuperbHawk from '../assets/developer/superb-hawk.png';
 import shotGassyDonkey from '../assets/developer/gassy-donkey.png';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
+import shotLeague from '../assets/developer/the-league-of-stench.png';
 import shotWds from '../assets/developer/wizard-deo-solutions.jpg';
 import shotLedMatrix from '../assets/developer/led-matrix-manager.jpg';
 import shotKeyboardTester from '../assets/developer/deo-keyboard-tester.png';
@@ -140,41 +142,57 @@ const softwareCards = [
     ],
   },
 ];
-const gameCards = [
-  {
-    title: 'Sinoi the Fisherman',
-    date: 'Pre-production · production starts Q1 2027',
-    image: shotSinoi,
-    alt: 'The Sinoi the Fisherman website: a touch-first pixel-art fishing game in pre-production',
-    text: 'An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld: fight every fish with taps, slides, flicks and two-finger moves. The prototype already plays in your browser.',
-    links: [
-      { href: 'https://deovandski.github.io/Sinoi-the-fisherman/', label: 'Play the prototype' },
-      { href: 'https://github.com/Deovandski/Sinoi-the-fisherman', label: 'GitHub' },
-    ],
-  },
-  {
-    title: 'Gassy Donkey',
-    date: '2016 · finished in 2026',
-    image: shotGassyDonkey,
-    alt: 'The Gassy Donkey website: a farting donkey runner, started in 2016 and finished in 2026',
-    text: 'A farting donkey runs, jumps, headbutts and farts through the Amazon and the desert. Sketched in 2014, started in Unity in 2016 and finished in Godot in 2026, with my dad’s 2014 BIDU songs as the music.',
-    links: [
-      { href: 'https://deovandski.github.io/gassy-donkey/', label: 'Play in your browser' },
-      { href: 'https://github.com/Deovandski/gassy-donkey', label: 'GitHub' },
-    ],
-  },
-  {
-    title: 'Superb Hawk',
-    date: 'Spring 2014 · back in 2026',
-    image: shotSuperbHawk,
-    alt: 'The Superb Hawk website: a young hawk game from 2014, playable in the browser',
-    text: 'My 2014 college game (XNA for Windows Phone), brought back in Godot. Hold to fly up, let go to glide, eat or starve. Play the 2014 version as it was, or the full game its design document planned.',
-    links: [
-      { href: 'https://deovandski.github.io/Superb-Hawk/', label: 'Play in your browser' },
-      { href: 'https://github.com/Deovandski/Superb-Hawk', label: 'GitHub' },
-    ],
-  },
-];
+// Developer › Games (#431): the real games under "Actual Games", everything else under "Experiments".
+const gameCards = {
+  actual: [
+    {
+      title: 'Sinoi the Fisherman',
+      date: 'Pre-production · production starts Q1 2027',
+      image: shotSinoi,
+      alt: 'The Sinoi the Fisherman website: a touch-first pixel-art fishing game in pre-production',
+      text: 'An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld: fight every fish with taps, slides, flicks and two-finger moves. The prototype already plays in your browser.',
+      links: [
+        { href: 'https://deovandski.github.io/Sinoi-the-fisherman/', label: 'Play the prototype' },
+        { href: 'https://github.com/Deovandski/Sinoi-the-fisherman', label: 'GitHub' },
+      ],
+    },
+  ],
+  experiments: [
+    {
+      title: 'Gassy Donkey',
+      date: '2016 · finished in 2026',
+      image: shotGassyDonkey,
+      alt: 'The Gassy Donkey website: a farting donkey runner, started in 2016 and finished in 2026',
+      text: 'A farting donkey runs, jumps, headbutts and farts through the Amazon and the desert. Sketched in 2014, started in Unity in 2016 and finished in Godot in 2026, with my dad’s 2014 BIDU songs as the music.',
+      links: [
+        { href: 'https://deovandski.github.io/gassy-donkey/', label: 'Play in your browser' },
+        { href: 'https://github.com/Deovandski/gassy-donkey', label: 'GitHub' },
+      ],
+    },
+    {
+      title: 'Superb Hawk',
+      date: 'Spring 2014 · back in 2026',
+      image: shotSuperbHawk,
+      alt: 'The Superb Hawk website: a young hawk game from 2014, playable in the browser',
+      text: 'My 2014 college game (XNA for Windows Phone), brought back in Godot. Hold to fly up, let go to glide, eat or starve. Play the 2014 version as it was, or the full game its design document planned.',
+      links: [
+        { href: 'https://deovandski.github.io/Superb-Hawk/', label: 'Play in your browser' },
+        { href: 'https://github.com/Deovandski/Superb-Hawk', label: 'GitHub' },
+      ],
+    },
+    {
+      title: 'The League of Stench',
+      date: '2026',
+      image: shotLeague,
+      alt: 'The League of Stench website: a team of superheroes whose superpowers are bad smells',
+      text: 'A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.',
+      links: [
+        { href: 'https://deovandski.github.io/The-League-of-Stench/', label: 'Play in your browser' },
+        { href: 'https://github.com/Deovandski/The-League-of-Stench', label: 'GitHub' },
+      ],
+    },
+  ],
+};
 const devHistoryLinks: LinkItem[] = [
   { href: 'https://stackoverflow.com/users/4830578/deovandski', label: 'StackOverflow' },
   { href: 'https://stoneridgesoftware.com/author/deovandskis/', label: 'Stoneridge Software posts' },
@@ -724,7 +742,16 @@ const { only } = Astro.props;
           By no means I consider myself a true game dev, but a guy with too many ideas alongside a brain powered by AuDHD
           meant I kept exploring stuff! Here's what I cooked so far:
         </p>
-        <ProjectCards items={gameCards} label="My games" />
+      </div>
+      <section class="dev-games__group" aria-labelledby="dev-games-actual">
+        <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
+        <ProjectCards items={gameCards.actual} label="Actual games" />
+      </section>
+      <section class="dev-games__group" aria-labelledby="dev-games-experiments">
+        <RibbonBanner id="dev-games-experiments" title="Experiments" count={`${gameCards.experiments.length} games`} />
+        <ProjectCards items={gameCards.experiments} label="Experiments" />
+      </section>
+      <div class="story">
         <!-- Gamer ↔ Developer › Games (#302). -->
         <p class="cross-link">Truth be told, I spent way more time playing games than making my own: the hours are on the <a href="#gamer">Gamer tab</a>.</p>
       </div>
@@ -1790,6 +1817,9 @@ const { only } = Astro.props;
   .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
   /* Camping/Hiking (#360): a small gallery after each part of the story. */
   .panel :global(.camp-gallery) { margin: 1rem 0 1.75rem; --photo-grid-min: 150px; --banner-gallery-measure: var(--measure); }
+  /* Developer › Games (#431): Actual Games and Experiments, each a RibbonBanner over its cards. */
+  .dev-games__group { margin: 1.5rem 0; }
+  .dev-games__group :global(.ribbon-banner) { margin-bottom: 1rem; }
   .pick { margin: 0; max-width: none; padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--muted); border-top: 1px solid rgba(57, 197, 187, 0.2); }
   .pick[hidden] { display: none; }
   .panel:focus-visible { outline-offset: -4px; }

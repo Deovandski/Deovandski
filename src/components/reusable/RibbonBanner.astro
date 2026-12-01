@@ -1,0 +1,85 @@
+---
+/**
+ * RibbonBanner: the site's section banner, a ribbon across the page with its ends cut in like a pennant (#431). Pulled
+ * out of BannerGallery, which now uses it for every group, so the Developer tab's game groups (Actual Games,
+ * Experiments) and the galleries share one look.
+ *
+ *   <RibbonBanner title="Experiments" count="3 games" />
+ *   <RibbonBanner title="Lake Superior" detail="08/16/2025" datetime="2025-08-16" count="12 photos" level={3} id="day-1" />
+ *
+ * Props:
+ *   title           the banner's text (bold, in the accent colour).
+ *   detail          optional small monospace text after the title (a date, a place).
+ *   datetime        makes `detail` a <time datetime="…">.
+ *   count           optional text at the far end ("3 games", "12 photos").
+ *   level           heading level, 2 to 4. Default 3.
+ *   id              the heading's id, so a section can say aria-labelledby.
+ *   translateTitle  false marks the title translate="no" (names). Default true.
+ *
+ * Theming: --ribbon-accent (default #39c5bb, the site's Miku teal), --ribbon-bg (a fading teal), --ribbon-ink.
+ * Text only, so it reads the same to screen readers and in right-to-left pages (the cut ends are symmetric).
+ */
+interface Props {
+  title: string;
+  detail?: string;
+  datetime?: string;
+  count?: string;
+  level?: 2 | 3 | 4;
+  id?: string;
+  translateTitle?: boolean;
+  class?: string;
+}
+const { title, detail, datetime, count, level = 3, id, translateTitle = true, class: className } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+
+<Tag class:list={['ribbon-banner', className]} id={id}>
+  <span class="ribbon-banner__title" translate={translateTitle ? undefined : 'no'}>{title}</span>
+  {
+    detail &&
+      (datetime ? (
+        <time class="ribbon-banner__detail" datetime={datetime} translate="no">
+          {detail}
+        </time>
+      ) : (
+        <span class="ribbon-banner__detail" translate="no">
+          {detail}
+        </span>
+      ))
+  }
+  {count && <span class="ribbon-banner__count">{count}</span>}
+</Tag>
+
+<style>
+  .ribbon-banner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding: 0.55rem 1.4rem;
+    background: var(--ribbon-bg, linear-gradient(90deg, rgb(57 197 187 / 0.22), rgb(57 197 187 / 0.08)));
+    border-top: 2px solid var(--ribbon-accent, #39c5bb);
+    border-bottom: 2px solid var(--ribbon-accent, #39c5bb);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%, 0.8rem 50%);
+    color: var(--ribbon-ink, inherit);
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .ribbon-banner__title {
+    font-weight: 800;
+    color: var(--ribbon-accent, #39c5bb);
+  }
+  .ribbon-banner__detail {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .ribbon-banner__count {
+    margin-inline-start: auto;
+    font-size: 0.85em;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+</style>
