@@ -2529,7 +2529,11 @@ const { only } = Astro.props;
   // tab's own scripts are there to hear them. Returns once it has loaded (or failed to).
   let firstUserFacet: string | undefined; // LustFacet's "first facet the visitor opened", kept here: Lust may load later
   const userOpened: string[] = []; // every facet the visitor opened themselves, in order (LustFacet's "didn't take the bait")
+  // `arriving` is true only while the page's own address opens its tab on load (/#lust, /lust/): that open's `facetopen`
+  // says `arrival: true`, so a tab can tell a visitor who came straight to it from a link followed later (#446).
+  let arriving = false;
   function openFacetFrom(f: HTMLButtonElement, source: 'user' | 'hash', sub?: HTMLButtonElement): Promise<void> {
+    const arrival = arriving;
     const b = branchOf(f);
     if (openBranch !== b) setBranch(b);
     if (openFacet !== f) setFacet(f);
@@ -2546,7 +2550,7 @@ const { only } = Astro.props;
     const panel = panelOf(f);
     return loadPanel(panel).then(() => {
       // Counted even if the visitor has already moved on (FacetMilestoneEggs counts every tab they picked).
-      document.dispatchEvent(new CustomEvent('facetopen', { detail: { id: f.dataset.tab, source, first: firstUserFacet, opened: [...userOpened] } }));
+      document.dispatchEvent(new CustomEvent('facetopen', { detail: { id: f.dataset.tab, source, arrival, first: firstUserFacet, opened: [...userOpened] } }));
       if (openFacet !== f) return;
       if (openSub && facetOfSub(openSub) === f) setSub(openSub); // the loaded sub-panels match the tree
       renderHead();
@@ -2651,10 +2655,12 @@ const { only } = Astro.props;
   // #playground (and the older #gaming) do the same for the Playground page: …/#playground → /playground/.
   if (['#playground', '#gaming'].includes(location.hash.toLowerCase())) location.replace('playground/');
   // A tab's own page (/gamer/) opens its tab, unless its link points somewhere more precise (/dev/#dev-games).
+  arriving = true;
   if (!openFromHash(location.hash) && facetPage) {
     const f = allFacets.find((x) => x.dataset.tab === facetPage);
     if (f) openFacetFrom(f, 'hash');
   }
+  arriving = false;
 
   // Links between facets (e.g. Mentor → "#death") switch facets too, then bring the facet's header into view.
   // A plain link would add a history entry of its own, so it's handled here and shares the tab's one entry.

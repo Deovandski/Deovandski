@@ -29,6 +29,8 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`; the same save wherever the kit opens: Camping/Hiking's ▶ Play, the Playground, the survival guide and its power-save page);
 - the death clock's date, only if you tick "Remember my clock on this device" on the Death tab's ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (`death-clock`);
 - how many times you've seen Deo ride a shooting star across the home page's sky, a number and nothing else (`shooting-deo`);
+- which of the banners for opening 10 and 20 different tabs you've already seen, so each shows only once; never which tabs you opened (`facet-milestones`);
+- that the Lust tab already showed you one of its two banners, so neither shows again; it doesn't say which one (`lust-banner-seen`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of

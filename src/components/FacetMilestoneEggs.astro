@@ -3,8 +3,10 @@ import { url } from '../lib/url';
 import EasterEggBanner from './reusable/EasterEggBanner.astro';
 
 // Easter eggs for curious visitors: when someone has opened this many *different* facets themselves
-// (clicks in the tree, not links), the matching banner pops up at the bottom of the screen, once per
-// page load. A newer banner replaces an older one that's still open. Nothing is stored or sent.
+// (clicks in the tree, not links), the matching banner pops up at the bottom of the screen. Each one shows once ever
+// (#446): the milestones already shown are kept in local storage (`facet-milestones`, a list like [10], in
+// src/lib/saves.ts and PRIVACY.md), never which tabs were opened. A newer banner replaces an older one that's still
+// open. Nothing is sent.
 // To add a milestone: add a banner below with name="facets-<n>" and put <n> in MILESTONES.
 const MILESTONES = [10, 20];
 ---
@@ -28,7 +30,10 @@ const MILESTONES = [10, 20];
 <script define:vars={{ MILESTONES }}>
   // Count the different facets the visitor opens by clicking (the tree's `facetopen` events with source 'user').
   const opened = new Set();
-  const shown = new Set();
+  const KEY = 'facet-milestones';
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { saved = []; }
+  const shown = new Set(Array.isArray(saved) ? saved : []); // milestones this browser has already seen
   document.addEventListener('facetopen', (e) => {
     const { id, source } = e.detail;
     if (source !== 'user') return;
@@ -36,6 +41,7 @@ const MILESTONES = [10, 20];
     const n = opened.size;
     if (!MILESTONES.includes(n) || shown.has(n)) return;
     shown.add(n);
+    try { localStorage.setItem(KEY, JSON.stringify([...shown].sort((a, b) => a - b))); } catch { /* private mode: may show again */ }
     for (const m of MILESTONES) {
       const egg = document.querySelector(`[data-egg="facets-${m}"]`);
       if (egg) egg.hidden = m !== n; // show this milestone, close any earlier one
