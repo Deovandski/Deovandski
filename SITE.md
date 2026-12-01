@@ -83,6 +83,7 @@ Pages by `.github/workflows/deploy.yml` on every push to `main`.
 | Lust tab (and the banner for when it's the first facet opened) | `content/lust.md`, `src/components/LustFacet.astro` |
 | Lust tab ecchi-meter (bellows, fire, phrases) | phrases and levels in `content/lust-meter.json`; `src/components/reusable/FireMeter.astro`, behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |
 | Facet easter eggs (banners after a visitor opens 10 and 20 different facets) | `src/components/FacetMilestoneEggs.astro`, GIFs `public/tea-sip.gif` and `public/aiight.gif` |
+| Shooting Deo (1 home-page shooting star in 39 is cyan, with pixel Deo riding it; `?deo-star` shows it first) | `src/components/Starfield.astro`, sprite `src/components/reusable/pixel-deo/sprite.ts` |
 | Miku Day (3/9) and Miku's birthday (8/31): dates, messages and pictures | `src/components/MikuDay.astro` (`DATES` in the script, pictures in `images` at the top), birthday photo `src/assets/miku-birthday-2016-08-31.jpg` |
 | Miku tab Whack-a-Miku (the game card at the top) | `src/components/reusable/WhackAMole.astro`, sprite `src/assets/whack-a-miku/whack-a-miku.png` (Deo's original in `whack-a-miku-source.png`), behind the tab's ▶ Play button (`src/components/GimmickPlay.astro`; see "Tab ▶ Play gimmicks") |
 | Colors and fonts | `src/styles/global.css` |

@@ -371,7 +371,8 @@ also what `/code-review` and Code Review check (they read this file; `REVIEW.md`
   The home page and the tab pages get the lively sky (`livelyStars` on `Base`, #433): more blinking, flares and shooting
   stars. A tab open (`data-tab-open` on `<html>`, set by HomeFacets) slows it to about an eighth of its speed. A game being
   played (any open, visible `details[data-gimmick-id]`) and the Survival guide (`stillStars`) stop it, with no loop
-  running at all.
+  running at all. One shooting star in 39 is cyan with pixel Deo riding it (an easter egg, `?deo-star` to preview); his
+  sprite code loads only when that comes up.
 - **Photos:** nothing in `content/` needs to be over 2400px on its long side (the viewer's biggest copy is 1800px).
   `npm run photos:resize` shrinks the ones that are, keeping the date taken; run `npm run photos:strip-gps` after it.
 - **Raise a budget only on purpose,** in the same PR, saying why. A page over budget is a finding in review.
