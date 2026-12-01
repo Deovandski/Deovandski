@@ -19,6 +19,7 @@ and a project without translations just shows the English.
 | [EasterEggBanner.astro](EasterEggBanner.astro) | A hidden banner (picture, title, message, Close) that your script shows when a visitor does something. In the page, or floating at the bottom of the screen. | Lust tab (Ara ara~ / didn't take the bait), the 10- and 20-facets easter eggs, Ursu Sintasus in Around the World in 80 Gears |
 | [IconMeter.astro](IconMeter.astro) | A quantity shown as a row of icons, with the last one partly filled (650 lb ÷ 500 lb per cow = 1.3 cows). | Churrasco tab (cow-meter) |
 | [OrgChart.astro](OrgChart.astro) | A top-down organization chart. Each row of people or roles is joined to the row above, with optional portraits. | Churrasco tab (The Holy Order) |
+| [RibbonBanner.astro](RibbonBanner.astro) | The site's section banner: a teal ribbon across the page with its ends cut in like a pennant, a bold title, an optional monospace detail (a date) and a count at the far end. Pulled out of BannerGallery, which now uses it for every group. | Developer › Games (Actual Games, Experiments, #431); every BannerGallery and DayGallery (Board/Card Games, Cooking, Camping…) |
 | [RouteMap.astro](RouteMap.astro) | A map that joins places with a curved great-circle line, kept inside the area you choose, with pinch and button zoom. Leaflet plus your own outline file: no API key, no tile server, no tracking. | Family tab (Itaituba → Fargo) |
 | [PhotoGrid.astro](PhotoGrid.astro) | A grid of square photo cards, each captioned with a short description or the date the photo was taken (`--/--/----` when unknown). Photos carry data attributes for one shared lightbox. | Pets, Fishing, Photographer, Family (descriptions), Painting/Drawing (dates), Cooking (inside DayGallery) |
 | [StageKaraoke.astro](StageKaraoke.astro) + [stage-karaoke/songs.ts](stage-karaoke/songs.ts) | Stage Fright Karaoke: pixel Deo sings on a theater stage while bars scroll in on a pitch lane, like the Yakuza karaoke. Steer by dragging (or ↑ ↓), or sing into the microphone (pitch found on the device, nothing recorded or sent). Casual or Passionate. A hype meter runs the show: spotlights, phone lights, confetti and roses when it's high; dim lights, yawns and people leaving when it's low; boos, rude gestures and tomatoes that stick to Deo at the bottom. Five ~30 s 8-bit songs (three public domain with their real words and a subtitle, two originals with stand-in words), synthesized with Web Audio. Saves the best score per song. | Theater & Opera tab (#421) |
@@ -427,6 +428,30 @@ with 8 mornings or more).
 The game's code loads with `import()` the first time it's on screen, and the data when the first week starts. Theme with
 `--tk-accent` and `--tk-bg`. Reduced motion: no night pause, and the heartbeat line stands still; the line only moves while
 the morning is on screen.
+
+## RibbonBanner
+
+```astro
+---
+import RibbonBanner from './reusable/RibbonBanner.astro';
+---
+<RibbonBanner title="Experiments" count="3 games" />
+<RibbonBanner title="Lake Superior" detail="08/16/2025" datetime="2025-08-16" count="12 photos" level={3} id="day-1" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `title` | (required) | The banner's text, bold, in the accent colour. |
+| `detail` | none | Small monospace text after the title (a date, a place). `translate="no"`. |
+| `datetime` | none | Makes `detail` a `<time datetime>`. |
+| `count` | none | Text at the far end ("3 games", "12 photos"). |
+| `level` | `3` | Heading level, 2 to 4. |
+| `id` | none | The heading's id, for a section's `aria-labelledby`. |
+| `translateTitle` | `true` | `false` marks the title `translate="no"` (game and product names). |
+
+Theme with `--ribbon-accent` (the teal), `--ribbon-bg` (the fading band) and `--ribbon-ink`. BannerGallery maps its old
+`--banner-gallery-accent`, `--banner-gallery-banner-bg` and `--banner-gallery-ink` onto these, so galleries themed the old
+way still look the same. The cut ends are symmetric, so it reads the same in right-to-left pages.
 
 ## MemoryMatch
 
