@@ -160,6 +160,11 @@ async function fromBrowser(): Promise<void> {
   set('storeKey', root.dataset.store ?? NA);
   let savedVraki = false;
   try { savedVraki = !!JSON.parse(localStorage.getItem(root.dataset.store ?? '') || '{}').vraki; } catch { /* private mode */ }
+  // Shooting Deo (the starfield's 1-in-39 easter egg): how many times this browser has seen him ride.
+  try {
+    const seen = Number(localStorage.getItem('shooting-deo')) || 0;
+    set('shootingDeo', seen === 0 ? word('deoNotYet') : seen === 1 ? word('deoSeenOnce') : word('deoSeen').replace('{n}', String(seen)));
+  } catch { set('shootingDeo', NA); }
   set('vraki', root.dataset.lang ? word(savedVraki ? 'vrakiNa' : 'vrakiOff') : word(root.classList.contains('vraki') ? 'vrakiOn' : 'vrakiOff'));
   try { set('saved', localStorage.getItem(root.dataset.store ?? '') ?? word('none')); } catch { set('saved', NA); }
   set('display', word(mq('(display-mode: standalone)') || nav.standalone ? 'standalone' : 'tab'));

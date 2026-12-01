@@ -4,6 +4,10 @@
 //           shouldn't redraw 60 times a second). prefers-reduced-motion does the same.
 //   lively: the home page and each tab's page (#433): more stars, more of them blinking, faster and deeper,
 //           the brightest ones flaring into a little cross at their peak, and a shooting star every few seconds.
+//           Easter egg: 1 shooting star in 39 is Miku cyan, with pixel Deo (pixel-deo/sprite.ts, the same character as the
+//           games) riding it like a surfboard. His sprite code is only fetched when that 1 in 39 comes up. Add ?deo-star
+//           to the address to make the first shooting star his, to see it without waiting. Each sighting adds 1 to a
+//           count in local storage (`shooting-deo`, in src/lib/saves.ts and PRIVACY.md), shown on /debug/.
 // Pace (#433), on every page that moves at all:
 //   - a tab open (HomeFacets sets data-tab-open on <html> and sends `facet:state`) slows the sky down a lot;
 //   - a game being played (any open, visible FastTab with data-gimmick-id: ▶ Play on a tab, or a game opened on the
@@ -41,7 +45,8 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
   const FLARE = 12; // half the length of a flare's cross, in CSS pixels
 
   type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number; color: string; flare: boolean; h: number };
-  type Meteor = { x: number; y: number; vx: number; vy: number; ux: number; uy: number; len: number; born: number; life: number; box?: [number, number, number, number] };
+  type Rider = { img: HTMLCanvasElement; w: number; h: number };
+  type Meteor = { x: number; y: number; vx: number; vy: number; ux: number; uy: number; len: number; born: number; life: number; rider?: Rider; box?: [number, number, number, number] };
   let twinklers: Star[] = [];
   let meteors: Meteor[] = [];
   const sprites = new Map<string, HTMLCanvasElement>();
@@ -116,6 +121,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
     const share = lively ? 0.5 : 0.25; // how many stars twinkle
     twinklers = [];
     meteors = [];
+    riders = null; // Deo's sprite is redrawn for the new pixel ratio when he next rides
     for (let i = 0; i < count; i++) {
       const big = Math.random() >= (lively ? 0.88 : 0.92); // lively: more bright stars
       const twinkles = !still && Math.random() < share;
@@ -138,23 +144,78 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
     }
   }
 
-  function spawnMeteor(now: number) {
+  function spawnMeteor(now: number, rider?: [Rider, Rider]) {
     const angle = (Math.random() * 20 + 20) * (Math.PI / 180); // 20–40° below the horizon
     const dir = Math.random() < 0.5 ? -1 : 1;
-    const speed = (Math.random() * 0.3 + 0.45) * 0.5; // px per ms: half the first speed (Deo), over twice the time, so the same path
+    const slow = rider ? 0.7 : 1; // Deo's ride is a bit slower, so he can be seen
+    const speed = (Math.random() * 0.3 + 0.45) * 0.5 * slow; // px per ms: half the first speed (Deo), over twice the time, so the same path
     const ux = Math.cos(angle) * dir;
     const uy = Math.sin(angle);
     meteors.push({
       x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight * 0.55,
+      y: rider ? innerHeight * (0.15 + Math.random() * 0.35) : Math.random() * innerHeight * 0.55, // he starts below the header
       vx: ux * speed,
       vy: uy * speed,
       ux,
       uy,
-      len: Math.random() * 60 + 80,
+      len: (Math.random() * 60 + 80) * (rider ? 1.4 : 1),
       born: now,
-      life: (Math.random() * 400 + 700) * 2,
+      life: ((Math.random() * 400 + 700) * 2) / slow,
+      rider: rider ? rider[dir > 0 ? 0 : 1] : undefined, // facing the way he's going
     });
+  }
+
+  // ---- the easter egg: pixel Deo riding a cyan shooting star ----
+  const CYAN = '57,197,187'; // Miku teal, as in pickColor()
+  let riders: Promise<[Rider, Rider]> | null = null;
+  // His sprite, drawn once (1 CSS pixel per sprite pixel, cropped to him), plus a mirrored copy for riding leftwards.
+  function loadRiders() {
+    riders ??= import('./reusable/pixel-deo/sprite').then(({ render, DEFAULT_COLORS }) => {
+      // Surfing: legs apart, one arm up front, the other out for balance, grinning.
+      const grid = render({ r: { hand: [10, -9] }, l: { hand: [-10, 1] }, hip: 2, lean: 1, legs: 5, grin: true }, DEFAULT_COLORS);
+      let x0 = Infinity, x1 = -1, y0 = Infinity, y1 = -1;
+      grid.forEach((row, y) => row.forEach((c, x) => {
+        if (!c) return;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }));
+      const w = x1 - x0 + 1;
+      const h = y1 - y0 + 1;
+      const make = (mirror: boolean): Rider => {
+        const img = document.createElement('canvas');
+        img.width = Math.ceil(w * dpr);
+        img.height = Math.ceil(h * dpr);
+        const g = img.getContext('2d')!;
+        g.scale(dpr, dpr);
+        for (let y = y0; y <= y1; y++)
+          for (let x = x0; x <= x1; x++) {
+            const c = grid[y][x];
+            if (!c) continue;
+            g.fillStyle = c;
+            g.fillRect(mirror ? x1 - x : x - x0, y - y0, 1, 1);
+          }
+        return { img, w, h };
+      };
+      return [make(false), make(true)];
+    });
+    return riders;
+  }
+  // How many times this browser has seen him ride (a plain number), for /debug/. Private mode: not kept, no harm.
+  function countSighting() {
+    try {
+      localStorage.setItem('shooting-deo', String((Number(localStorage.getItem('shooting-deo')) || 0) + 1));
+    } catch { /* not saved */ }
+  }
+  let forceDeo = new URLSearchParams(location.search).has('deo-star');
+  function launch(now: number) {
+    if (!forceDeo && Math.random() >= 1 / 39) return spawnMeteor(now);
+    forceDeo = false;
+    // His sprite arrives a moment later; by then the sky may have slowed, so he only rides a sky still going full speed.
+    loadRiders().then((r) => {
+      if (pace > 0.6) {
+        spawnMeteor(sky, r);
+        countSighting();
+      }
+    }, () => spawnMeteor(sky));
   }
 
   // ---- pace and the loop ----
@@ -186,7 +247,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
       }
     }
     if (lively && pace > 0.6 && sky >= nextMeteor) {
-      spawnMeteor(sky);
+      launch(sky);
       nextMeteor = sky + Math.random() * 3500 + 2500;
     }
     const fade = Math.min(1, pace / 0.5); // shooting stars fade away as the sky slows, and are gone when it stops
@@ -198,22 +259,36 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
       const hy = m.y + m.vy * age;
       const tx = hx - m.ux * m.len * env;
       const ty = hy - m.uy * m.len * env;
+      const color = m.rider ? CYAN : '230,237,243';
       const grad = ctx.createLinearGradient(hx, hy, tx, ty);
-      grad.addColorStop(0, `rgba(230,237,243,${0.9 * env})`);
-      grad.addColorStop(1, 'rgba(230,237,243,0)');
+      grad.addColorStop(0, `rgba(${color},${0.9 * env})`);
+      grad.addColorStop(1, `rgba(${color},0)`);
       ctx.globalAlpha = 1;
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = m.rider ? 3 : 1.6;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(hx, hy);
       ctx.lineTo(tx, ty);
       ctx.stroke();
-      ctx.fillStyle = `rgba(255,255,255,${env})`;
+      ctx.fillStyle = m.rider ? `rgba(160,240,234,${env})` : `rgba(255,255,255,${env})`;
       ctx.beginPath();
-      ctx.arc(hx, hy, 1.3, 0, Math.PI * 2);
+      ctx.arc(hx, hy, m.rider ? 2.4 : 1.3, 0, Math.PI * 2);
       ctx.fill();
-      m.box = [Math.min(hx, tx) - 4, Math.min(hy, ty) - 4, Math.abs(hx - tx) + 8, Math.abs(hy - ty) + 8];
+      let [bx0, by0, bx1, by1] = [Math.min(hx, tx) - 4, Math.min(hy, ty) - 4, Math.max(hx, tx) + 4, Math.max(hy, ty) + 4];
+      if (m.rider) {
+        // Deo stands on the star's head, feet on it, upright (a static sprite, no spinning).
+        const { img, w, h } = m.rider;
+        const rx = Math.round(hx - w / 2);
+        const ry = Math.round(hy - h + 2);
+        ctx.globalAlpha = Math.min(1, env * 2);
+        ctx.imageSmoothingEnabled = false; // crisp pixels
+        ctx.drawImage(img, rx, ry, w, h);
+        ctx.imageSmoothingEnabled = true;
+        bx0 = Math.min(bx0, rx - 2); by0 = Math.min(by0, ry - 2);
+        bx1 = Math.max(bx1, rx + w + 2); by1 = Math.max(by1, ry + h + 2);
+      }
+      m.box = [bx0, by0, bx1 - bx0, by1 - by0];
       return true;
     });
   }
