@@ -1138,7 +1138,7 @@ const { only } = Astro.props;
       <CriticAppraisal mood="good" id="photographer-critique" summary="Overly fancy, by request"><PhotoCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="photographer-critique-bad" summary="Zero chill, also by request"><PhotoCritiqueBad /></CriticAppraisal>
     </div>
-    <ThemeGallery themes={[photography.all, ...photography.themes]} name="photographer" label="Pick a theme" empty="Photos are on their way." />
+    <ThemeGallery themes={[photography.all, ...photography.themes]} name="photographer" label="Pick a theme" empty="Photos are on their way." param="theme" />
   </Fragment>
       ) : (
         <PanelLink id="photographer" />

@@ -47,6 +47,7 @@ and a project without translations just shows the English.
 | [PlanetLap.astro](PlanetLap.astro) | How far around a planet a distance goes, Reus-style (the planet cut in half, seen side on), animated like an in-flight map: a little cyclist rides from the start flag, then the map keeps zooming in and out between the nearest places and the far ones, with a next-stop panel and distances to go, fossils under the surface, and an optional chaser that runs after the rider. | Cycling tab (from Fargo, ND), with Ursu Sintasus giving chase |
 | [PhotoQuiz.astro](PhotoQuiz.astro) | Guess where a photo was taken: rounds of photos (10 by default) with multiple-choice answers, a score card, and a helper slot under it who gives one freebie per game (narrows the answers to two), chats now and then, and shares fun facts after some answers. Every word is in the page, so it gets translated. | Traveler tab (Where in the World Was Deo?, #290) |
 | [PixelHammock.astro](PixelHammock.astro) | The chibi pixel character from StageDancer, chilling in a hammock between two palm trees, swaying; opens its eyes while it talks (`data-awake`). Drawn in code, outfit colours as props. | Traveler tab (the game's helper) |
+| [SharePage.astro](SharePage.astro) | A "Share this page" button: the device's share sheet with the page's title and address, or, where there is none, it copies the address and says so. `when="installed"` shows it only inside the installed app (no address bar there). Saves and sends nothing. | Settings menu, in the installed app (#452) |
 | [InstallApp.astro](InstallApp.astro) | An "Install app" button for an installable site (PWA): shown only when the browser can install it right now, otherwise a short line on how (open in Chrome on Android, Share → Add to Home Screen on iPhone), and "You're using the installed app" inside the app. | Settings menu (#292) |
 | [TerminalScreen.astro](TerminalScreen.astro) | An old-school computer terminal (green on black, amber headings, scan lines, blinking cursor) that types its text out one character at a time, fast. Click or any key shows it all; reduced motion shows it all at once. Copied unchanged from Deovandski-repo-template (template#19). | Stats for nerds (`/debug/`, #306) |
 | [TerminalTyper.astro](TerminalTyper.astro) | A terminal-themed typing game: pick 10, 20 or 30 words, type each one as it shows up (the next only appears once it's right), then get words per minute, accuracy, time, your fastest word and a hacker rank. Phone-friendly: letters and spaces only, case and accents don't count, autocorrect off. Saves the best run per length. Grew out of Deo Keyboard Tester, dressed like TerminalScreen. | Developer tab (#330) |
@@ -958,6 +959,7 @@ import ThemeGallery from './reusable/ThemeGallery.astro';
 | `caption` | `"text"` | PhotoGrid's caption: `"text"`, `"date"` or `"none"`. |
 | `count` | `"{n} photos"` | The line under each card's name. |
 | `empty` | none | Shown in a theme with no photos. |
+| `param` | none | Remember the picked theme in the address (#452): `param="theme"` makes Fog and smoke `?theme=fog-and-smoke` (its id), so reloading, Back or a shared link opens that theme. The first theme drops the query. `history.replaceState`, so no extra Back steps. |
 | `class` | none | Extra class. |
 
 A souvenir-viewer take on a gallery (#316): a flat `ReelPicker` row (`orientation="horizontal"`) of theme cards, each with its
@@ -1653,6 +1655,28 @@ button (PhotoQuiz's helper).
 | `awake` | `false` | Start with the eyes open. Scripts set `data-awake="true"` to open them (while it talks). |
 
 Theme with `--hammock-sky`, `--hammock-cloth` and `--hammock-stripe`. Reduced motion: no swaying.
+
+## SharePage
+
+```astro
+---
+import SharePage from './reusable/SharePage.astro';
+---
+<SharePage />                    <!-- always shown -->
+<SharePage when="installed" />   <!-- only inside the installed app -->
+```
+
+| Prop | Default | |
+|---|---|---|
+| `when` | `"always"` | `"installed"` shows it only in the installed app (`display-mode: standalone`, or iOS's home-screen app). |
+| `text` | `{}` | Replace any of its words: `share` ("Share this page"), `copied`, `failed` (with a `{url}` slot). |
+| `class` | none | Extra class. |
+
+Pressing it opens the device's share sheet (`navigator.share`) with the page's title and its address as it is now, query
+and hash included, so a tab or a photo theme goes with it. Where there is no share sheet (most desktop browsers) it copies
+the address and says "Link copied"; if even that is refused, it shows the address. Closing the share sheet says nothing.
+Its words are in the page, so they're translated. Theme with `--share-accent` and `--share-muted`. Built for the Settings
+menu (#452), next to InstallApp.
 
 ## InstallApp
 
