@@ -25,14 +25,6 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 | [Vraki-West-March-Campaign-D-D](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D) | A West Marches style D&D 5e campaign set in the #HusbandOutWorld world | [Website](https://deovandski.github.io/Vraki-West-March-Campaign-D-D/) · [Kanban board](https://github.com/users/Deovandski/projects/5) | 2026 |
 | [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | [Website and play](https://deovandski.github.io/Sinoi-the-fisherman/) · [Kanban board](https://github.com/users/Deovandski/projects/6) | 2026 |
 
-### 🎮 Games
-
-| Repo | What it is | Related | Since |
-|---|---|---|---|
-| [Superb-Hawk](https://github.com/Deovandski/Superb-Hawk) | A horizontal wave defense game: a college project built on XNA, brought back to life in Godot | [Website](https://deovandski.github.io/Superb-Hawk/) · [Play v1](https://deovandski.github.io/Superb-Hawk/v1/) · [Play v2](https://deovandski.github.io/Superb-Hawk/v2/) | 2026 |
-| [The-League-of-Stench](https://github.com/Deovandski/The-League-of-Stench) | A goofball superhero story my mother and I made up when I was a kid, now a minigame party game | [Website](https://deovandski.github.io/The-League-of-Stench/) · [Play](https://deovandski.github.io/The-League-of-Stench/play/) | 2026 |
-| [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
-
 ### 🛠️ Tools
 
 | Repo | What it is | Related | Since |
@@ -41,6 +33,14 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 | [Deo-keyboard-tester](https://github.com/Deovandski/Deo-keyboard-tester) | A keyboard tester in Miku colours, my first project with Claude Code (and a React.js refresher) | [Website](https://deovandski.github.io/Deo-keyboard-tester/) | 2026 |
 | [Deo-Scripts](https://github.com/Deovandski/Deo-Scripts) | My PowerShell, Batch and other scripts: backups, photo clean-up and more | — | 2026 |
 | [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template) | The shared template for all my repos: AI disclosure, 14 languages, website build and more | [Website](https://deovandski.github.io/Deovandski-repo-template/) | 2026 |
+
+### 🎮 Experimental Games
+
+| Repo | What it is | Related | Since |
+|---|---|---|---|
+| [Superb-Hawk](https://github.com/Deovandski/Superb-Hawk) | A horizontal wave defense game: a college project built on XNA, brought back to life in Godot | [Website](https://deovandski.github.io/Superb-Hawk/) · [Play v1](https://deovandski.github.io/Superb-Hawk/v1/) · [Play v2](https://deovandski.github.io/Superb-Hawk/v2/) | 2026 |
+| [The-League-of-Stench](https://github.com/Deovandski/The-League-of-Stench) | A goofball superhero story my mother and I made up when I was a kid, now a minigame party game | [Website](https://deovandski.github.io/The-League-of-Stench/) · [Play](https://deovandski.github.io/The-League-of-Stench/play/) | 2026 |
+| [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
 
 ### 🦕 Real old stuff
 
