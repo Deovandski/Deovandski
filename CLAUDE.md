@@ -214,7 +214,7 @@ storage, never in a cookie, and never sent anywhere (Deo, #142).
 
 The gear (top right of the header, `src/components/SettingsMenu.astro`) opens Settings: **Language**, "Want a language
 added?", **Vraki mode** (the English page in the Vraki script, like husbandoutworld.com; it's off on translated pages,
-because the Vraki script spells English letters), **App** (the Install app button, `src/components/reusable/InstallApp.astro`, #292) and, last, **Stats for nerds**: a black
+because the Vraki script spells English letters), **App** (the Install app button, `src/components/reusable/InstallApp.astro`, #292, and, inside the installed app, **Share this page**, `src/components/reusable/SharePage.astro`, #452) and, last, **Stats for nerds**: a black
 DEBUG button (green text) that opens `/debug/` (see below). The × at the top right closes the menu (there is no Done button),
 and so does Esc. `src/scripts/settings.ts` saves the choices in `localStorage` under
 `deovandski-site` (`lang`, `vraki`); the inline script in `Base.astro` applies them before the page paints. The Multilingual

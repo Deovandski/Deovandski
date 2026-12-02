@@ -24,6 +24,9 @@
  *   caption  PhotoGrid's caption: "text" (default), "date" or "none".
  *   count    the line under each card's name, with {n} for the number of photos. Default "{n} photos".
  *   empty    shown in a theme with no photos.
+ *   param    remember the picked theme in the address (#452): with param="theme", picking Fog and smoke makes it
+ *            ?theme=fog (the theme's id), so reloading, going back or sharing the link opens that theme. The first
+ *            theme drops the query. Uses history.replaceState, so it adds no Back-button steps. Default: off.
  *   class    extra class.
  *
  * Theme it with ReelPicker's and PhotoGrid's custom properties (--reel-card is 150px here).
@@ -54,9 +57,10 @@ interface Props {
   caption?: 'text' | 'date' | 'none';
   count?: string;
   empty?: string;
+  param?: string;
   class?: string;
 }
-const { themes, name, label = 'Pick a theme', caption = 'text', count = '{n} photos', empty, class: className } = Astro.props;
+const { themes, name, label = 'Pick a theme', caption = 'text', count = '{n} photos', empty, param, class: className } = Astro.props;
 const detail = (t: Theme) => count.replace('{n}', String(t.photos.length));
 // Small square-ish covers for the cards (the plate shows them at about 150px).
 const covers = await Promise.all(
@@ -67,7 +71,7 @@ const covers = await Promise.all(
 );
 ---
 
-<div class:list={['theme-gallery', className]} data-theme-gallery>
+<div class:list={['theme-gallery', className]} data-theme-gallery data-param={param}>
   <div class="theme-gallery__picker">
     <ReelPicker orientation="horizontal" label={label} items={themes.map((t) => ({ label: t.label, detail: detail(t) }))} />
   </div>
@@ -80,7 +84,7 @@ const covers = await Promise.all(
   <p class="theme-gallery__status" aria-live="polite"></p>
   {
     themes.map((t, i) => (
-      <div class="theme-gallery__panel" data-index={i} hidden={i !== 0}>
+      <div class="theme-gallery__panel" data-index={i} data-id={t.id} hidden={i !== 0}>
         <PhotoGrid photos={t.photos} name={`${name}-${t.id}`} caption={caption} empty={empty} />
       </div>
     ))
@@ -143,8 +147,20 @@ const covers = await Promise.all(
       copy.src = img.getAttribute('src')!;
       art.append(copy);
     });
+    // The address remembers the theme (#452): ?<param>=<id>, read on load and written on every change.
+    const param = root.dataset.param;
+    const remember = (i: number) => {
+      if (!param) return;
+      try {
+        const u = new URL(location.href);
+        if (i === 0) u.searchParams.delete(param);
+        else u.searchParams.set(param, panels[i]?.dataset.id ?? '');
+        if (u.href !== location.href) history.replaceState(history.state, '', u);
+      } catch { /* a sandboxed frame can refuse; the gallery still works */ }
+    };
     root.addEventListener('reel:change', (e) => {
       const i = (e as CustomEvent<{ index: number }>).detail.index;
+      remember(i);
       panels.forEach((p) => {
         const on = Number(p.dataset.index) === i;
         p.hidden = !on;
@@ -152,5 +168,11 @@ const covers = await Promise.all(
       });
       status.textContent = root.querySelector(`.theme-gallery__strings [data-index="${i}"]`)?.textContent ?? '';
     });
+    if (param) {
+      const want = new URLSearchParams(location.search).get(param);
+      const i = panels.findIndex((p) => p.dataset.id === want);
+      // Turn the plate once its own script has set it up (it may run just after this one).
+      if (i > 0) setTimeout(() => root.querySelector('[data-reel]')?.dispatchEvent(new CustomEvent('reel:select', { detail: { index: i } })), 0);
+    }
   });
 </script>
