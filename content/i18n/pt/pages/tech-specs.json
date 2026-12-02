@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "pontos de GPS, rotas, lugares, glicemia, insulina, pressão arterial, ECG, humores, diário, registros de alimentação, a própria exportação"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "quantas vezes você viu o Deo montado numa estrela cadente"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "De volta à branch"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Copia e adapta"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "que um dos dois banners dela já apareceu (não qual)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "um visualizador de fotos para o site inteiro"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Aba Luxúria"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "A página própria de cada aba"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "O céu da página inicial é o mais agitado, com mais estrelas piscando, algumas brilhando forte no auge e uma estrela cadente de vez em quando. Abra uma aba e ele desacelera bastante, para não tirar seus olhos do que você está lendo. Jogue um jogo, ou leia o Guia de sobrevivência, e ele para de vez, para o jogo ficar com a CPU inteira."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Se um pedaço de interface pode ser útil duas vezes, ele vira um componente reutilizável: um relógio, um painel, uma galeria, um mapa, um jogo. Cada um funciona sozinho, funciona com teclado e leitor de tela, e se acalma para quem desliga as animações. Os meus outros sites (#HusbandOutWorld, a campanha de D&amp;D, Sinoi the Fisherman, o sistema de escrita Vraki e o template de repositório) seguem a mesma regra, então eles pegam emprestado uns dos outros. Os fluxogramas desta página também são um."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "quais dos banners de 10 e 20 abas já apareceram (nunca quais abas você abriu)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Uma importação de dados sou eu copiando números de uma das minhas contas para um arquivo neste repositório. Eu rodo o script na mão, olho o que ele escreveu, e commito. A build nunca chama a Steam nem o Google, então um serviço num dia ruim não consegue quebrar o site, e uma chave nunca vai parar num arquivo. A contrapartida: os números são tão frescos quanto a minha última importação. Cada cartão diz quando foi."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Passo a passo completo"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo cadente"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Uma entrada na lista"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Marcos de abas"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

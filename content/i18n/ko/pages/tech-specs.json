@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "GPS 지점, 경로, 장소, 혈당, 인슐린, 혈압, 심전도, 기분, 일기, 식단 기록, 내보낸 파일 자체"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "Deo가 별똥별을 타고 가는 걸 본 횟수"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "브랜치로 돌아가기"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "복사해서 고쳐 쓰기"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "두 배너 중 하나가 이미 나왔다는 것 (어느 쪽인지는 아님)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "사이트 전체에 사진 뷰어 하나"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "욕망 탭"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "각 탭 전용 페이지"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "홈페이지의 하늘이 제일 바쁩니다. 더 많이 반짝이고, 몇몇 별은 가장 밝을 때 번쩍이고, 가끔 별똥별도 지나갑니다. 탭을 열면 읽는 데 방해가 되지 않게 확 느려집니다. 게임을 하거나 생존 가이드를 읽으면 완전히 멈춰서, 게임이 CPU를 통째로 씁니다."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "UI 조각이 두 번 쓸모 있을 것 같으면, 재사용 컴포넌트가 돼: 시계, 보드, 갤러리, 지도, 게임. 각각 혼자서 돌아가고, 키보드와 스크린 리더로 쓸 수 있고, 움직임을 끈 사람들에겐 차분해져. 내 다른 사이트들(#HusbandOutWorld, D&amp;D 캠페인, Sinoi the Fisherman, 브라키 문자 체계, 저장소 템플릿)도 같은 규칙을 따라서, 서로 빌려 써. 이 페이지의 흐름도도 그중 하나야."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "10개·20개 탭 배너 중 이미 나온 것 (어떤 탭을 열었는지는 절대 기록하지 않음)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "데이터 가져오기는 내 계정 중 하나에서 이 저장소의 파일로 숫자를 옮겨 적는 거야. 스크립트는 손으로 돌리고, 그게 쓴 걸 확인한 다음 커밋해. 빌드는 Steam이나 Google을 절대 호출하지 않으니까, 서비스가 컨디션이 나쁜 날에도 사이트는 안 깨지고, 키가 파일에 섞여 들어갈 일도 없어. 대신 숫자는 내가 마지막으로 가져온 만큼만 최신이야. 카드마다 그게 언제였는지 적혀 있어."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "전체 단계"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "별똥별 Deo"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "목록의 항목 하나"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "탭 이정표"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

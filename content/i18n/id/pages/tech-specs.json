@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "titik GPS, rute, lokasi, glukosa, insulin, tekanan darah, EKG, suasana hati, jurnal, catatan makanan, ekspornya sendiri"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "berapa kali kamu melihat Deo menunggangi bintang jatuh"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "Kembali ke branch"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Salin dan sesuaikan"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "bahwa salah satu dari dua bannernya sudah ditampilkan (bukan yang mana)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "satu penampil foto untuk seluruh situs"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Tab Nafsu"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "Halaman sendiri tiap tab"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "Langit beranda adalah yang paling ramai, dengan lebih banyak bintang berkelip, beberapa memancar saat paling terang, dan sesekali bintang jatuh. Buka sebuah tab dan langitnya melambat jauh, supaya tidak menarik matamu dari bacaan. Main gim, atau baca Panduan bertahan hidup, dan langitnya berhenti total, supaya gimnya dapat seluruh CPU."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Kalau sepotong antarmuka bisa berguna dua kali, ia menjadi komponen yang bisa dipakai ulang: jam, papan, galeri, peta, permainan. Masing-masing berdiri sendiri, bisa dipakai dengan keyboard dan pembaca layar, dan menjadi tenang bagi orang yang mematikan animasi. Situs saya yang lain (#HusbandOutWorld, kampanye D&amp;D, Sinoi the Fisherman, aksara Vraki, dan template repo) mengikuti aturan yang sama, jadi mereka saling meminjam. Diagram di halaman ini juga salah satunya."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "banner 10 dan 20 tab mana yang sudah ditampilkan (tidak pernah tab mana yang kamu buka)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Pengambilan data adalah saat saya menyalin angka dari salah satu akun saya ke file di repo ini. Saya sendiri yang menjalankan skripnya, melihat apa yang ditulisnya, lalu meng-commit-nya. Build tidak pernah memanggil Steam atau Google, jadi layanan yang sedang apes tidak bisa merusak situs, dan kunci rahasia tidak pernah masuk ke file. Konsekuensinya: angka-angkanya hanya sebaru pengambilan terakhir saya. Setiap kartu menyebutkan kapan."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Langkah lengkap"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo bintang jatuh"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Satu baris dalam daftar"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Tonggak tab"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

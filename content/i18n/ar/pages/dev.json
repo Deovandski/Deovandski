@@ -1,7 +1,27 @@
 {
+ "0f5f025676cc": {
+  "en": "The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template",
+  "t": "شعار قالب المستودع: نافذة موقع فيها رمز اللغات وترس الإعدادات، وخلفها نسختان بخط متقطع، فوق كلمة repo-template"
+ },
  "140f2992014f": {
   "en": "Developer | Deovandski",
   "t": "المطوّر | Deovandski"
+ },
+ "236a112e3e9c": {
+  "en": "The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open",
+  "t": "تطبيق Vraki Language من 2017 على Windows 10: جملة إنجليزية في لوحة النص ولوحة الإعدادات مفتوحة"
+ },
+ "23f2f41f15c4": {
+  "en": "The Fakktion logo: the word FAKKTION in black serif letters on a silver marble plaque",
+  "t": "شعار Fakktion: كلمة FAKKTION بحروف سوداء مذيّلة على لوح من الرخام الفضي"
+ },
+ "24e49c1bffef": {
+  "en": " Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span> ",
+  "t": "Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span>"
+ },
+ "32933ed46354": {
+  "en": "In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.",
+  "t": "في 2013 و2014 صنعت تطبيقات Vocaloid Radio، إذاعة إنترنت يديرها المعجبون: لـWindows Phone وWindows 8.1 وAndroid وسطح مكتب Windows 7. المتاجر والهواتف لم تعد موجودة، لذا صار الكود مفتوحًا، ويعيد موقعه بناء التطبيقات في المتصفح لتبقى الإذاعة تبث."
  },
  "37779e291aa0": {
   "en": "3 games",
@@ -11,6 +31,18 @@
   "en": "Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages.",
   "t": "المطوّر، جانب من Deo (الحِرفة): ما يبنيه Deo ويكتبه ويشاركه ويديره."
  },
+ "3eaea8b382ae": {
+  "en": "Open source software",
+  "t": "برمجيات مفتوحة المصدر"
+ },
+ "4f94c7409555": {
+  "en": " Listen now ",
+  "t": "استمع الآن"
+ },
+ "59be48508de5": {
+  "en": " Read the paper ",
+  "t": "اقرأ الورقة"
+ },
  "77a6a720241b": {
   "en": "The League of Stench website: a team of superheroes whose superpowers are bad smells",
   "t": "موقع The League of Stench: فريق من الأبطال الخارقين قواهم الخارقة روائح كريهة"
@@ -19,13 +51,45 @@
   "en": " The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span> ",
   "t": "The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span>"
  },
+ "8257a653f5ad": {
+  "en": "The Fakktion Blog: a prototype blogging app built on relational design, with a Ruby on Rails back end and an Ember front end. The project and its database design are written up in a paper for MICS 2015.",
+  "t": "مدونة Fakktion: نموذج أولي لتطبيق تدوين مبني على التصميم العلائقي، بواجهة خلفية من Ruby on Rails وواجهة أمامية من Ember. والمشروع وتصميم قاعدة بياناته موثّقان في ورقة لمؤتمر MICS 2015."
+ },
  "8bc30da23255": {
   "en": "A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.",
   "t": "قصة سخيفة اخترعتها أنا وأمي، وضحكنا عليها كثيرًا، عندما كنت طفلًا: فريق من الأبطال الخارقين قواهم الخارقة روائح كريهة. اختر بطلك الكريه الرائحة وواجه ست ألعاب صغيرة سخيفة، وكابيتاو فراغرانسيا بنفسه."
  },
+ "8fe8acd2c93e": {
+  "en": " Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · back in 2026</span> ",
+  "t": "Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · عادت في 2026</span>"
+ },
+ "94311489dbba": {
+  "en": " Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · open source in 2026</span> ",
+  "t": "Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · مفتوحة المصدر في 2026</span>"
+ },
+ "97a6fab19aed": {
+  "en": "Open Source Software",
+  "t": "برمجيات مفتوحة المصدر"
+ },
+ "9f4ca33674ff": {
+  "en": "My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.",
+  "t": "تطبيقي على Microsoft Store من 2017، كان يعكس الإنجليزية ويزيحها ويعيد ترتيبها حتى تبدو لغة جديدة. وصارت فراكي بعدها كتابة سلسلة #HusbandOutWorld، بخطها الخاص. ويعيد الموقع محوّل 2017 إلى المتصفح."
+ },
+ "af97792a3b57": {
+  "en": "The Vocaloid Radio banner: the name in glowing cyan letters next to Hatsune Miku wearing a headset",
+  "t": "لافتة Vocaloid Radio: الاسم بحروف سماوية متوهجة بجانب هاتسوني ميكو وهي تضع سماعة رأس"
+ },
  "b276c3dad1f2": {
   "en": "Actual Games",
   "t": "ألعاب حقيقية"
+ },
+ "ca23b0ebda3e": {
+  "en": "The starting point for my repositories, small or big, carrying what the others settled on: Astro and TypeScript, a website in 15 languages translated ahead of time, files AI tools can read, a Settings gear, Claude rules, honest AI and privacy docs, and workflows that check, build and deploy it.",
+  "t": "نقطة البداية لمستودعاتي، صغيرة كانت أو كبيرة، وفيها كل ما استقرت عليه المستودعات الأخرى: Astro وTypeScript، وموقع بـ15 لغة مترجم مسبقًا، وملفات تقرؤها أدوات الذكاء الاصطناعي، وترس للإعدادات، وقواعد لـClaude، ووثائق صريحة عن الذكاء الاصطناعي والخصوصية، وworkflows تفحصه وتبنيه وتنشره."
+ },
+ "cbef5a300cd3": {
+  "en": "My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.",
+  "t": "مجموعتي المتنوعة من سكربتات PowerShell وBatch وغيرها، كل واحد في مجلده مع ملف README يشرح ما يفعله وكيف تغيّره: نسخ احتياطي لحاسوب على NAS وللمستودعات العامة لحساب GitHub، وجلب صور مدونة Blogger، وتصغير الصور وإزالة GPS منها، حتى من سجل المستودع."
  },
  "dc11ab2f1ce2": {
   "en": "Actual games",
@@ -34,5 +98,21 @@
  "e8f296b5904f": {
   "en": "Experiments",
   "t": "تجارب"
+ },
+ "e98142d0ce15": {
+  "en": " Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">نوفمبر 2026</span>"
+ },
+ "e983fa058479": {
+  "en": " Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">نوفمبر 2026</span>"
+ },
+ "f9c23c5badfa": {
+  "en": "Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls",
+  "t": "إمبراطور بفن البكسل على عرش في قاعة قصر، تحيط به لفائف مضيئة من شيفرة PowerShell"
+ },
+ "fc75f0a285f8": {
+  "en": "7 projects",
+  "t": "7 مشاريع"
  }
 }

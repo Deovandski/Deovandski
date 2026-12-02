@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "نقاط GPS، المسارات، المواقع، الغلوكوز، الإنسولين، ضغط الدم، تخطيط القلب، المزاج، اليوميات، سجلات الطعام، التصدير نفسه"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "كم مرة رأيت Deo يركب شهابًا"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "العودة إلى الفرع"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "انسخها وعدّلها"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "أن إحدى لافتتيه ظهرت من قبل (لا أيّهما)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "عارض صور واحد للموقع كله"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "تبويب الشهوة"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "صفحة كل تبويب"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "سماء الصفحة الرئيسية هي الأكثر حركة: نجوم أكثر تومض، وبعضها يتوهج في ذروة لمعانه، وشهاب بين حين وآخر. افتح تبويبًا فتبطئ كثيرًا كي لا تشتت عينك عما تقرأ. العب لعبة، أو اقرأ دليل النجاة، فتتوقف تمامًا ليأخذ اللعب المعالج كله."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "إن كانت قطعة من الواجهة قد تفيد مرتين، تصير مكوّنًا قابلًا لإعادة الاستخدام: ساعة، لوحة، معرض، خريطة، لعبة. كل منها قائم بذاته، ويعمل بلوحة المفاتيح وقارئ الشاشة، ويهدأ لمن يطفئ الحركة. مواقعي الأخرى (#HusbandOutWorld، وحملة D&amp;D، وSinoi the Fisherman، وخط فراكي، وقالب المستودع) تتبع القاعدة نفسها، فتستعير من بعضها. المخططات في هذه الصفحة واحدة منها."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "أيّ لافتتي التبويبات العشرة والعشرين ظهرت من قبل (ولا يُسجَّل أبدًا أيّ التبويبات فتحت)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "سحب البيانات هو حين أنسخ أرقامًا من أحد حساباتي إلى ملف في هذا المستودع. أشغّل السكربت بنفسي، وأرى ما يكتبه، ثم أرسله (commit). البناء لا يستدعي Steam أو Google أبدًا، فلا تستطيع خدمة تمرّ بيوم سيئ أن تعطب الموقع، ولا تدخل المفاتيح السرية أي ملف. المقابل: الأرقام حديثة بقدر آخر سحب قمت به فقط. كل بطاقة تقول متى."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "الخطوات كاملة"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo الشهاب"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "سطر واحد في قائمة"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "محطات التبويبات"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

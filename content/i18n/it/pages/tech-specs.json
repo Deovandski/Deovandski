@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "punti GPS, percorsi, luoghi, glicemia, insulina, pressione, ECG, umori, diario, registri alimentari, l’esportazione stessa"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "quante volte hai visto Deo cavalcare una stella cadente"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "Torna al branch"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Copialo e adattalo"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "che uno dei suoi due banner è già comparso (non quale)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "un solo visualizzatore di foto per tutto il sito"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Scheda Lussuria"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "La pagina di ogni scheda"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "Il cielo della home è il più movimentato, con più stelle che brillano, alcune che sfavillano al massimo della loro luce e qualche stella cadente ogni tanto. Apri una scheda e rallenta parecchio, per non distrarti da quello che leggi. Gioca a un gioco, o leggi la Guida di sopravvivenza, e si ferma del tutto, così il gioco ha tutta la CPU."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Se un pezzo di interfaccia può servire due volte, diventa un componente riutilizzabile: un orologio, una bacheca, una galleria, una mappa, un gioco. Ognuno funziona da solo, funziona con tastiera e lettore di schermo, e si calma per chi disattiva le animazioni. Gli altri miei siti (#HusbandOutWorld, la campagna di D&amp;D, Sinoi the Fisherman, il sistema di scrittura Vraki e il template di repo) seguono la stessa regola, quindi si prestano cose a vicenda. Anche i diagrammi di flusso di questa pagina sono uno di questi."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "quali dei banner da 10 e 20 schede sono già comparsi (mai quali schede hai aperto)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Un’importazione di dati sono io che copio numeri da uno dei miei account in un file di questo repo. Lancio lo script a mano, guardo cosa ha scritto, e committo. La build non chiama mai Steam né Google, quindi un servizio in una brutta giornata non può rompere il sito, e una chiave non finisce mai in un file. Il rovescio della medaglia: i numeri sono freschi solo quanto la mia ultima importazione. Ogni scheda dice quando è stata."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Tutti i passaggi"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo cadente"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Una voce nella lista"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Traguardi delle schede"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

@@ -1,7 +1,27 @@
 {
+ "0f5f025676cc": {
+  "en": "The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template",
+  "t": "โลโก้ของรีโพเทมเพลต: หน้าต่างเว็บไซต์ที่มีสัญลักษณ์ภาษาและเฟืองการตั้งค่า มีสำเนาเส้นประสองชิ้นอยู่ข้างหลัง เหนือคำว่า repo-template"
+ },
  "140f2992014f": {
   "en": "Developer | Deovandski",
   "t": "นักพัฒนา | Deovandski"
+ },
+ "236a112e3e9c": {
+  "en": "The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open",
+  "t": "แอป Vraki Language ปี 2017 บน Windows 10: ประโยคภาษาอังกฤษหนึ่งประโยคในแผงข้อความ และแผงการตั้งค่าเปิดอยู่"
+ },
+ "23f2f41f15c4": {
+  "en": "The Fakktion logo: the word FAKKTION in black serif letters on a silver marble plaque",
+  "t": "โลโก้ Fakktion: คำว่า FAKKTION ตัวอักษรมีเชิงสีดำบนแผ่นหินอ่อนสีเงิน"
+ },
+ "24e49c1bffef": {
+  "en": " Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span> ",
+  "t": "Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span>"
+ },
+ "32933ed46354": {
+  "en": "In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.",
+  "t": "ปี 2013 และ 2014 ผมสร้างแอปให้ Vocaloid Radio วิทยุอินเทอร์เน็ตที่แฟน ๆ ดำเนินการเอง: สำหรับ Windows Phone, Windows 8.1, Android และเดสก์ท็อป Windows 7 ร้านค้าและโทรศัพท์พวกนั้นไม่มีแล้ว โค้ดจึงเปิดเป็นโอเพนซอร์ส และเว็บไซต์สร้างแอปขึ้นใหม่ในเบราว์เซอร์ วิทยุจึงยังเปิดได้"
  },
  "37779e291aa0": {
   "en": "3 games",
@@ -11,6 +31,18 @@
   "en": "Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages.",
   "t": "นักพัฒนา หนึ่งในด้านของ Deo (งานอาชีพ): สิ่งที่ Deo สร้าง เขียน แบ่งปัน และบริหาร"
  },
+ "3eaea8b382ae": {
+  "en": "Open source software",
+  "t": "ซอฟต์แวร์โอเพนซอร์ส"
+ },
+ "4f94c7409555": {
+  "en": " Listen now ",
+  "t": "ฟังเลย"
+ },
+ "59be48508de5": {
+  "en": " Read the paper ",
+  "t": "อ่านบทความ"
+ },
  "77a6a720241b": {
   "en": "The League of Stench website: a team of superheroes whose superpowers are bad smells",
   "t": "เว็บไซต์ The League of Stench: ทีมซูเปอร์ฮีโร่ที่พลังพิเศษคือกลิ่นเหม็น"
@@ -19,13 +51,45 @@
   "en": " The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span> ",
   "t": "The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span>"
  },
+ "8257a653f5ad": {
+  "en": "The Fakktion Blog: a prototype blogging app built on relational design, with a Ruby on Rails back end and an Ember front end. The project and its database design are written up in a paper for MICS 2015.",
+  "t": "Fakktion Blog: แอปบล็อกต้นแบบที่สร้างบนการออกแบบเชิงสัมพันธ์ มีแบ็กเอนด์เป็น Ruby on Rails และฟรอนต์เอนด์เป็น Ember โปรเจกต์นี้และการออกแบบฐานข้อมูลถูกเขียนเป็นบทความสำหรับ MICS 2015"
+ },
  "8bc30da23255": {
   "en": "A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.",
   "t": "เรื่องตลกบ๊อง ๆ ที่ผมกับแม่แต่งขึ้นและหัวเราะด้วยกันตอนผมยังเด็ก: ทีมซูเปอร์ฮีโร่ที่พลังพิเศษคือกลิ่นเหม็น เลือกฮีโร่ตัวเหม็นของคุณ แล้วลุยมินิเกมบ๊อง ๆ หกเกม และกาปิเตา ฟรากรันเซียตัวจริง"
  },
+ "8fe8acd2c93e": {
+  "en": " Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · back in 2026</span> ",
+  "t": "Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · กลับมาในปี 2026</span>"
+ },
+ "94311489dbba": {
+  "en": " Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · open source in 2026</span> ",
+  "t": "Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · โอเพนซอร์สในปี 2026</span>"
+ },
+ "97a6fab19aed": {
+  "en": "Open Source Software",
+  "t": "ซอฟต์แวร์โอเพนซอร์ส"
+ },
+ "9f4ca33674ff": {
+  "en": "My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.",
+  "t": "แอปบน Microsoft Store ปี 2017 ของผม ที่กลับ เลื่อน และเรียงภาษาอังกฤษใหม่จนอ่านเหมือนภาษาใหม่ วรากีกลายเป็นตัวอักษรของซีรีส์ #HusbandOutWorld ในเวลาต่อมา พร้อมแบบอักษรของตัวเอง เว็บไซต์นำตัวแปลงปี 2017 กลับมาในเบราว์เซอร์"
+ },
+ "af97792a3b57": {
+  "en": "The Vocaloid Radio banner: the name in glowing cyan letters next to Hatsune Miku wearing a headset",
+  "t": "แบนเนอร์ Vocaloid Radio: ชื่อเป็นตัวอักษรสีฟ้าอมเขียวเรืองแสงข้างฮัตสึเนะ มิกุที่สวมเฮดเซ็ต"
+ },
  "b276c3dad1f2": {
   "en": "Actual Games",
   "t": "เกมจริงจัง"
+ },
+ "ca23b0ebda3e": {
+  "en": "The starting point for my repositories, small or big, carrying what the others settled on: Astro and TypeScript, a website in 15 languages translated ahead of time, files AI tools can read, a Settings gear, Claude rules, honest AI and privacy docs, and workflows that check, build and deploy it.",
+  "t": "จุดเริ่มต้นของรีโพของผม ไม่ว่าเล็กหรือใหญ่ พกทุกอย่างที่รีโพอื่นลงตัวแล้ว: Astro และ TypeScript เว็บไซต์ 15 ภาษาที่แปลไว้ล่วงหน้า ไฟล์ที่เครื่องมือ AI อ่านได้ เฟืองการตั้งค่า กฎของ Claude เอกสาร AI และความเป็นส่วนตัวที่ตรงไปตรงมา และเวิร์กโฟลว์ที่ตรวจ สร้าง และเผยแพร่ให้"
+ },
+ "cbef5a300cd3": {
+  "en": "My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.",
+  "t": "ชุดรวมสคริปต์ PowerShell, Batch และอื่น ๆ ของผม แต่ละตัวอยู่ในโฟลเดอร์ของตัวเองพร้อม README ว่าทำอะไรและแก้ยังไง: สำรองพีซีไปที่ NAS และรีโพสาธารณะของบัญชี GitHub ดึงรูปจากบล็อก Blogger และย่อรูปพร้อมลบ GPS ออก แม้แต่จากประวัติของรีโพ"
  },
  "dc11ab2f1ce2": {
   "en": "Actual games",
@@ -34,5 +98,21 @@
  "e8f296b5904f": {
   "en": "Experiments",
   "t": "งานทดลอง"
+ },
+ "e98142d0ce15": {
+  "en": " Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">พฤศจิกายน 2026</span>"
+ },
+ "e983fa058479": {
+  "en": " Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">พฤศจิกายน 2026</span>"
+ },
+ "f9c23c5badfa": {
+  "en": "Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls",
+  "t": "จักรพรรดิแบบพิกเซลอาร์ตบนบัลลังก์ในห้องโถงพระราชวัง รายล้อมด้วยม้วนโค้ด PowerShell เรืองแสง"
+ },
+ "fc75f0a285f8": {
+  "en": "7 projects",
+  "t": "7 โปรเจกต์"
  }
 }

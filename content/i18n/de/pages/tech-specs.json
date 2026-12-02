@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "GPS-Punkte, Routen, Orte, Blutzucker, Insulin, Blutdruck, EKG, Stimmungen, Tagebuch, Ernährungsprotokolle, der Export selbst"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "wie oft du Deo auf einer Sternschnuppe reiten gesehen hast"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "Zurück zum Branch"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Kopieren und anpassen"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "dass eins seiner zwei Banner schon gezeigt wurde (nicht welches)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "ein Fotobetrachter für die ganze Seite"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Lust-Tab"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "Die eigene Seite jedes Tabs"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "Der Himmel auf der Startseite ist der lebhafteste: mehr Funkeln, ein paar Sterne, die in ihrem hellsten Moment aufblitzen, und ab und zu eine Sternschnuppe. Öffne einen Tab, und er wird richtig langsam, damit er deinen Blick nicht vom Lesen ablenkt. Spiel ein Spiel oder lies den Survival-Guide, und er bleibt ganz stehen, damit das Spiel die ganze CPU bekommt."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Wenn ein Stück UI zweimal nützlich sein könnte, wird es eine wiederverwendbare Komponente: eine Uhr, ein Board, eine Galerie, eine Karte, ein Spiel. Jede funktioniert für sich, mit Tastatur und Screenreader, und wird ruhiger für Leute, die Bewegung abschalten. Meine anderen Seiten (#HusbandOutWorld, die D&amp;D-Kampagne, Sinoi the Fisherman, das Vraki-Schriftsystem und das Repo-Template) folgen derselben Regel, also leihen sie sich gegenseitig Dinge aus. Die Flussdiagramme auf dieser Seite sind auch eine."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "welche der Banner für 10 und 20 Tabs schon gezeigt wurden (nie, welche Tabs du geöffnet hast)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Ein Datenimport heißt: Ich kopiere Zahlen aus einem meiner Konten in eine Datei in diesem Repo. Ich führe das Skript von Hand aus, schaue mir an, was es geschrieben hat, und committe es. Der Build ruft nie Steam oder Google auf, also kann ein Dienst mit einem schlechten Tag die Seite nicht kaputtmachen, und ein Schlüssel landet nie in einer Datei. Der Haken: Die Zahlen sind nur so frisch wie mein letzter Import. Jede Karte sagt, wann das war."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Alle Schritte"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Sternschnuppen-Deo"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Ein Eintrag in der Liste"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Tab-Meilensteine"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",
