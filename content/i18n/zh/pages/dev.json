@@ -1,7 +1,27 @@
 {
+ "0f5f025676cc": {
+  "en": "The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template",
+  "t": "仓库模板的标志：一个带语言标记和设置齿轮的网站窗口，后面是两个虚线副本，下面写着 repo-template"
+ },
  "140f2992014f": {
   "en": "Developer | Deovandski",
   "t": "开发者 | Deovandski"
+ },
+ "236a112e3e9c": {
+  "en": "The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open",
+  "t": "2017 年的 Vraki Language 应用在 Windows 10 上：文本面板里有一句英文，设置窗格是打开的"
+ },
+ "23f2f41f15c4": {
+  "en": "The Fakktion logo: the word FAKKTION in black serif letters on a silver marble plaque",
+  "t": "Fakktion 的标志：银色大理石牌匾上黑色衬线字体的 FAKKTION"
+ },
+ "24e49c1bffef": {
+  "en": " Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span> ",
+  "t": "Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span>"
+ },
+ "32933ed46354": {
+  "en": "In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.",
+  "t": "2013 和 2014 年，我为粉丝自办的网络电台 Vocaloid Radio 做了应用：Windows Phone、Windows 8.1、Android 和 Windows 7 桌面版。应用商店和那些手机都没了，所以代码现在开源了，它的网站在浏览器里重建了这些应用，电台还能继续播。"
  },
  "37779e291aa0": {
   "en": "3 games",
@@ -11,6 +31,18 @@
   "en": "Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages.",
   "t": "开发者，Deo 的一个侧面（手艺）：Deo 打造、书写、分享和管理的东西。"
  },
+ "3eaea8b382ae": {
+  "en": "Open source software",
+  "t": "开源软件"
+ },
+ "4f94c7409555": {
+  "en": " Listen now ",
+  "t": "立即收听"
+ },
+ "59be48508de5": {
+  "en": " Read the paper ",
+  "t": "阅读论文"
+ },
  "77a6a720241b": {
   "en": "The League of Stench website: a team of superheroes whose superpowers are bad smells",
   "t": "The League of Stench 网站：一支超能力是各种臭味的超级英雄队伍"
@@ -19,13 +51,45 @@
   "en": " The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span> ",
   "t": "The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span>"
  },
+ "8257a653f5ad": {
+  "en": "The Fakktion Blog: a prototype blogging app built on relational design, with a Ruby on Rails back end and an Ember front end. The project and its database design are written up in a paper for MICS 2015.",
+  "t": "Fakktion 博客：一个基于关系型设计的博客应用原型，后端是 Ruby on Rails，前端是 Ember。这个项目和它的数据库设计写成了一篇 MICS 2015 的论文。"
+ },
  "8bc30da23255": {
   "en": "A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.",
   "t": "小时候我和妈妈一起编、一起笑的一个搞笑故事：一支超能力是各种臭味的超级英雄队伍。选出你的“臭将”，挑战六个傻乎乎的小游戏，再对决卡皮唐·弗拉格兰西亚本人。"
  },
+ "8fe8acd2c93e": {
+  "en": " Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · back in 2026</span> ",
+  "t": "Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 年 · 2026 年回归</span>"
+ },
+ "94311489dbba": {
+  "en": " Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · open source in 2026</span> ",
+  "t": "Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 年 · 2026 年开源</span>"
+ },
+ "97a6fab19aed": {
+  "en": "Open Source Software",
+  "t": "开源软件"
+ },
+ "9f4ca33674ff": {
+  "en": "My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.",
+  "t": "我 2017 年的 Microsoft Store 应用，把英文倒过来、移位、重组，直到读起来像一门新语言。弗拉基后来成了 #HusbandOutWorld 系列的文字，有自己的字体。网站把 2017 年的转换器搬回了浏览器里。"
+ },
+ "af97792a3b57": {
+  "en": "The Vocaloid Radio banner: the name in glowing cyan letters next to Hatsune Miku wearing a headset",
+  "t": "Vocaloid Radio 横幅：发光青色字体的名字，旁边是戴着耳麦的初音未来"
+ },
  "b276c3dad1f2": {
   "en": "Actual Games",
   "t": "真正的游戏"
+ },
+ "ca23b0ebda3e": {
+  "en": "The starting point for my repositories, small or big, carrying what the others settled on: Astro and TypeScript, a website in 15 languages translated ahead of time, files AI tools can read, a Settings gear, Claude rules, honest AI and privacy docs, and workflows that check, build and deploy it.",
+  "t": "我所有仓库的起点，不论大小，带着其他仓库定下来的东西：Astro 和 TypeScript、提前翻译成 15 种语言的网站、AI 工具能读的文件、设置齿轮、Claude 规则、坦诚的 AI 和隐私文档，以及检查、构建和部署它的工作流。"
+ },
+ "cbef5a300cd3": {
+  "en": "My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.",
+  "t": "我的 PowerShell、Batch 和其他脚本的大杂烩，每个都有自己的文件夹和 README，写明它做什么、怎么改：把电脑备份到 NAS、备份一个 GitHub 账号的公开仓库、抓取 Blogger 博客的图片、缩小照片并去掉 GPS，连仓库历史里的也能去掉。"
  },
  "dc11ab2f1ce2": {
   "en": "Actual games",
@@ -34,5 +98,21 @@
  "e8f296b5904f": {
   "en": "Experiments",
   "t": "实验作品"
+ },
+ "e98142d0ce15": {
+  "en": " Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026 年 11 月</span>"
+ },
+ "e983fa058479": {
+  "en": " Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026 年 11 月</span>"
+ },
+ "f9c23c5badfa": {
+  "en": "Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls",
+  "t": "像素风的皇帝坐在宫殿大厅的王座上，周围环绕着发光的 PowerShell 代码卷轴"
+ },
+ "fc75f0a285f8": {
+  "en": "7 projects",
+  "t": "7 个项目"
  }
 }

@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "points GPS, itinéraires, lieux, glycémie, insuline, tension, ECG, humeurs, journal, journaux alimentaires, l’export lui-même"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "combien de fois tu as vu Deo chevaucher une étoile filante"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "Retour à la branche"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Le copier et l’adapter"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "que l’une de ses deux bannières a déjà été montrée (pas laquelle)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "une seule visionneuse de photos pour tout le site"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Onglet Luxure"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "La page de chaque onglet"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "Le ciel de la page d’accueil est le plus animé, avec plus d’étoiles qui scintillent, quelques-unes qui flamboient au plus fort de leur éclat et une étoile filante de temps en temps. Ouvre un onglet et il ralentit franchement, pour ne pas détourner ton regard de ce que tu lis. Joue à un jeu, ou lis le Guide de survie, et il s’arrête complètement, pour laisser tout le processeur au jeu."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Si un bout d’interface peut servir deux fois, il devient un composant réutilisable : une horloge, un tableau, une galerie, une carte, un jeu. Chacun fonctionne seul, marche au clavier et avec un lecteur d’écran, et se calme pour les gens qui désactivent les animations. Mes autres sites (#HusbandOutWorld, la campagne D&amp;D, Sinoi the Fisherman, le système d’écriture Vraki et le modèle de repo) suivent la même règle, donc ils s’empruntent des choses les uns aux autres. Les organigrammes de cette page en sont un aussi."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "lesquelles des bannières des 10 et 20 onglets ont déjà été montrées (jamais quels onglets tu as ouverts)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Un import de données, c’est moi qui copie des chiffres d’un de mes comptes vers un fichier de ce repo. Je lance le script à la main, je regarde ce qu’il a écrit, et je commite. Le build n’appelle jamais Steam ni Google, donc un service dans un mauvais jour ne peut pas casser le site, et une clé ne finit jamais dans un fichier. La contrepartie : les chiffres ne sont frais que jusqu’à mon dernier import. Chaque carte dit quand c’était."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Toutes les étapes"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo filant"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Une entrée dans la liste"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Paliers d’onglets"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "GPS 点、路线、地点、血糖、胰岛素、血压、心电图、情绪、日记、饮食记录，以及导出文件本身"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "你看到 Deo 骑着流星飞过的次数"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "回到分支"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "复制过来改一改"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "它的两个横幅之一已经显示过（不记录是哪一个）"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "整个网站共用一个照片查看器"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "欲望标签页"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "每个标签页自己的页面"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "首页的星空最热闹：更多星星在闪，几颗在最亮时闪出光芒，偶尔还有流星。打开一个标签页，它就会大大放慢，免得分散你阅读的注意力。玩游戏或者看求生指南时，它会完全停下，把整个 CPU 留给游戏。"
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "如果一块界面可能用到两次，它就会变成可复用组件：时钟、看板、图库、地图、游戏。每个都能独立运作，能用键盘和屏幕阅读器操作，对关闭了动画的人也会安静下来。我的其他网站（#HusbandOutWorld、D&amp;D 战役、Sinoi the Fisherman、Vraki 文字系统和仓库模板）都遵守同样的规则，所以它们互相借用。这一页上的流程图也是其中之一。"
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "10 个和 20 个标签页的横幅中哪些已经显示过（从不记录你打开了哪些标签页）"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "数据导入就是我把某个账号里的数字复制到这个仓库的一个文件里。我手动运行脚本，看一眼它写了什么，然后提交。构建时从不调用 Steam 或 Google，所以哪个服务状态不好也弄不坏网站，密钥也永远不会出现在文件里。代价是：数字只和我最近一次导入一样新。每张卡片都写着那是什么时候。"
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "完整步骤"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "流星 Deo"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "清单里的一个条目"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "标签页里程碑"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

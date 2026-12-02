@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "GPS बिंदु, रास्ते, लोकेशन, ग्लूकोज़, इंसुलिन, रक्तचाप, ईसीजी, मूड, डायरी, खाने का लॉग, ख़ुद एक्सपोर्ट"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "आपने कितनी बार Deo को टूटते तारे पर सवार देखा"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "वापस branch पर"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "कॉपी करें और ढालें"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "कि उसके दो बैनरों में से एक दिख चुका है (कौन-सा, यह नहीं)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "पूरी साइट के लिए एक फ़ोटो व्यूअर"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "वासना टैब"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "हर टैब का अपना पेज"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "होम पेज का आसमान सबसे ज़्यादा चहल-पहल वाला है: ज़्यादा तारे टिमटिमाते हैं, कुछ अपनी सबसे तेज़ चमक पर कौंधते हैं, और कभी-कभार एक टूटता तारा। कोई टैब खोलिए तो यह काफ़ी धीमा हो जाता है, ताकि आपकी नज़र पढ़ाई से न हटे। कोई गेम खेलिए, या सर्वाइवल गाइड पढ़िए, तो यह पूरी तरह रुक जाता है, ताकि गेम को पूरा CPU मिले।"
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "अगर UI का कोई टुकड़ा दो बार काम आ सकता है, तो वह दोबारा इस्तेमाल होने वाला कंपोनेंट बनता है: घड़ी, बोर्ड, गैलरी, नक़्शा, खेल। हर एक अपने आप में पूरा है, कीबोर्ड और स्क्रीन रीडर के साथ काम करता है, और गति बंद रखने वालों के लिए शांत हो जाता है। मेरी दूसरी साइटें (#HusbandOutWorld, D&amp;D अभियान, Sinoi the Fisherman, व्राकी लिपि और रिपो टेम्पलेट) यही नियम मानती हैं, इसलिए एक-दूसरे से उधार लेती हैं। इस पेज के डायग्राम भी उन्हीं में से एक हैं।"
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "10 और 20 टैब वाले बैनरों में से कौन-से दिख चुके हैं (कभी यह नहीं कि आपने कौन-से टैब खोले)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "डेटा पुल तब होता है जब मैं अपने किसी अकाउंट से आँकड़े इस रिपो की एक फ़ाइल में कॉपी करता हूँ। मैं स्क्रिप्ट ख़ुद चलाता हूँ, देखता हूँ कि उसने क्या लिखा, और उसे commit करता हूँ। बिल्ड कभी Steam या Google को कॉल नहीं करता, इसलिए बुरे दिन से गुज़रती कोई सेवा साइट को तोड़ नहीं सकती, और गुप्त कुंजियाँ कभी किसी फ़ाइल में नहीं जातीं। बदले में: आँकड़े उतने ही ताज़ा हैं जितना मेरा आख़िरी पुल। हर कार्ड बताता है कब।"
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "पूरे चरण"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "टूटता तारा Deo"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "एक सूची में एक पंक्ति"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "टैब के पड़ाव"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

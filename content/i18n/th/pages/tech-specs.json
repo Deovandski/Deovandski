@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "จุด GPS เส้นทาง ตำแหน่ง กลูโคส อินซูลิน ความดันโลหิต คลื่นไฟฟ้าหัวใจ อารมณ์ บันทึกประจำวัน บันทึกอาหาร และตัวไฟล์ส่งออกเอง"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "จำนวนครั้งที่คุณเห็น Deo ขี่ดาวตก"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "กลับไปที่ branch"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "คัดลอกและปรับแต่ง"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "ว่าหนึ่งในสองแบนเนอร์ของมันแสดงไปแล้ว (ไม่ใช่ว่าอันไหน)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "ตัวดูรูปหนึ่งตัวสำหรับทั้งเว็บไซต์"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "แท็บราคะ"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "หน้าของแต่ละแท็บ"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "ท้องฟ้าของหน้าแรกคึกคักที่สุด ดาวกะพริบมากขึ้น บางดวงเปล่งประกายตอนสว่างที่สุด และมีดาวตกเป็นครั้งคราว เปิดแท็บแล้วมันจะช้าลงมาก จะได้ไม่ดึงสายตาจากสิ่งที่คุณอ่าน เล่นเกม หรืออ่านคู่มือเอาตัวรอด แล้วมันจะหยุดสนิท ให้เกมได้ CPU ทั้งหมด"
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "ถ้าส่วนหนึ่งของ UI อาจมีประโยชน์สองครั้ง มันจะกลายเป็นคอมโพเนนต์ที่ใช้ซ้ำได้: นาฬิกา กระดาน แกลเลอรี แผนที่ เกม แต่ละตัวอยู่ได้ด้วยตัวเอง ใช้ได้กับคีย์บอร์ดและโปรแกรมอ่านหน้าจอ และสงบลงสำหรับคนที่ปิดภาพเคลื่อนไหว เว็บไซต์อื่นๆ ของผม (#HusbandOutWorld แคมเปญ D&amp;D Sinoi the Fisherman อักษรวรากี และเทมเพลตรีโป) ทำตามกฎเดียวกัน จึงยืมของกันไปมา แผนภาพในหน้านี้ก็เป็นหนึ่งในนั้น"
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "แบนเนอร์ 10 และ 20 แท็บอันไหนแสดงไปแล้ว (ไม่เคยเก็บว่าคุณเปิดแท็บไหน)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "การดึงข้อมูลคือตอนที่ผมคัดลอกตัวเลขจากบัญชีหนึ่งของผมลงไฟล์ในรีโปนี้ ผมรันสคริปต์เอง ดูว่ามันเขียนอะไร แล้ว commit บิลด์ไม่เคยเรียก Steam หรือ Google บริการที่เจอวันแย่ๆ จึงทำเว็บไซต์พังไม่ได้ และคีย์ลับไม่เคยเข้าไปอยู่ในไฟล์ ข้อแลกเปลี่ยน: ตัวเลขใหม่เท่ากับการดึงครั้งล่าสุดของผมเท่านั้น ทุกการ์ดบอกว่าเมื่อไร"
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "ขั้นตอนทั้งหมด"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo ดาวตก"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "หนึ่งแถวในรายการ"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "หมุดหมายของแท็บ"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

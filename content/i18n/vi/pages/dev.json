@@ -1,7 +1,27 @@
 {
+ "0f5f025676cc": {
+  "en": "The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template",
+  "t": "Logo của repo template: một cửa sổ trang web có biểu tượng ngôn ngữ và bánh răng Cài đặt, phía sau là hai bản sao nét đứt, bên dưới là chữ repo-template"
+ },
  "140f2992014f": {
   "en": "Developer | Deovandski",
   "t": "Lập trình viên | Deovandski"
+ },
+ "236a112e3e9c": {
+  "en": "The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open",
+  "t": "Ứng dụng Vraki Language năm 2017 trên Windows 10: một câu tiếng Anh trong bảng Văn bản và bảng Cài đặt đang mở"
+ },
+ "23f2f41f15c4": {
+  "en": "The Fakktion logo: the word FAKKTION in black serif letters on a silver marble plaque",
+  "t": "Logo Fakktion: chữ FAKKTION có chân màu đen trên một tấm biển đá cẩm thạch bạc"
+ },
+ "24e49c1bffef": {
+  "en": " Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span> ",
+  "t": "Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span>"
+ },
+ "32933ed46354": {
+  "en": "In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.",
+  "t": "Năm 2013 và 2014 tôi làm các ứng dụng cho Vocaloid Radio, một đài phát thanh internet do người hâm mộ vận hành: cho Windows Phone, Windows 8.1, Android và máy tính Windows 7. Các cửa hàng và những chiếc điện thoại đã không còn, nên mã nguồn giờ được mở, và trang web dựng lại các ứng dụng trong trình duyệt để đài vẫn phát."
  },
  "37779e291aa0": {
   "en": "3 games",
@@ -11,6 +31,18 @@
   "en": "Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages.",
   "t": "Lập trình viên, một khía cạnh của Deo (Tay nghề): những gì Deo xây dựng, viết, chia sẻ và quản lý."
  },
+ "3eaea8b382ae": {
+  "en": "Open source software",
+  "t": "Phần mềm mã nguồn mở"
+ },
+ "4f94c7409555": {
+  "en": " Listen now ",
+  "t": "Nghe ngay"
+ },
+ "59be48508de5": {
+  "en": " Read the paper ",
+  "t": "Đọc bài báo"
+ },
  "77a6a720241b": {
   "en": "The League of Stench website: a team of superheroes whose superpowers are bad smells",
   "t": "Trang web The League of Stench: một đội siêu anh hùng có siêu năng lực là mùi hôi"
@@ -19,13 +51,45 @@
   "en": " The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span> ",
   "t": "The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span>"
  },
+ "8257a653f5ad": {
+  "en": "The Fakktion Blog: a prototype blogging app built on relational design, with a Ruby on Rails back end and an Ember front end. The project and its database design are written up in a paper for MICS 2015.",
+  "t": "Fakktion Blog: một ứng dụng blog nguyên mẫu dựng trên thiết kế quan hệ, với back end Ruby on Rails và front end Ember. Dự án và thiết kế cơ sở dữ liệu của nó được viết thành một bài báo cho MICS 2015."
+ },
  "8bc30da23255": {
   "en": "A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.",
   "t": "Một câu chuyện ngớ ngẩn mà mẹ và tôi bịa ra, rồi cười với nhau, hồi tôi còn nhỏ: một đội siêu anh hùng có siêu năng lực là mùi hôi. Chọn anh hùng bốc mùi của bạn và vượt qua sáu trò chơi nhỏ ngớ ngẩn cùng chính Capitão Fragrância."
  },
+ "8fe8acd2c93e": {
+  "en": " Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · back in 2026</span> ",
+  "t": "Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · trở lại năm 2026</span>"
+ },
+ "94311489dbba": {
+  "en": " Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · open source in 2026</span> ",
+  "t": "Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · mã nguồn mở năm 2026</span>"
+ },
+ "97a6fab19aed": {
+  "en": "Open Source Software",
+  "t": "Phần mềm mã nguồn mở"
+ },
+ "9f4ca33674ff": {
+  "en": "My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.",
+  "t": "Ứng dụng Microsoft Store năm 2017 của tôi, đảo ngược, dịch chuyển và sắp xếp lại tiếng Anh cho đến khi nó đọc như một ngôn ngữ mới. Vraki sau đó trở thành chữ viết của bộ truyện #HusbandOutWorld, với phông chữ riêng. Trang web đưa bộ chuyển đổi năm 2017 trở lại trong trình duyệt."
+ },
+ "af97792a3b57": {
+  "en": "The Vocaloid Radio banner: the name in glowing cyan letters next to Hatsune Miku wearing a headset",
+  "t": "Banner Vocaloid Radio: cái tên bằng chữ xanh lơ phát sáng cạnh Hatsune Miku đeo tai nghe"
+ },
  "b276c3dad1f2": {
   "en": "Actual Games",
   "t": "Trò chơi thật sự"
+ },
+ "ca23b0ebda3e": {
+  "en": "The starting point for my repositories, small or big, carrying what the others settled on: Astro and TypeScript, a website in 15 languages translated ahead of time, files AI tools can read, a Settings gear, Claude rules, honest AI and privacy docs, and workflows that check, build and deploy it.",
+  "t": "Điểm khởi đầu cho các kho mã của tôi, nhỏ hay lớn, mang theo những gì các kho khác đã chốt: Astro và TypeScript, một trang web 15 ngôn ngữ được dịch sẵn, các tệp mà công cụ AI đọc được, một bánh răng Cài đặt, quy tắc cho Claude, tài liệu trung thực về AI và quyền riêng tư, và các workflow kiểm tra, dựng và triển khai nó."
+ },
+ "cbef5a300cd3": {
+  "en": "My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.",
+  "t": "Túi thập cẩm các script PowerShell, Batch và khác của tôi, mỗi cái nằm trong thư mục riêng với một README nói nó làm gì và sửa thế nào: sao lưu một PC lên NAS và các kho công khai của một tài khoản GitHub, lấy ảnh từ một blog Blogger, và thu nhỏ ảnh rồi xóa GPS của chúng, kể cả khỏi lịch sử của một kho mã."
  },
  "dc11ab2f1ce2": {
   "en": "Actual games",
@@ -34,5 +98,21 @@
  "e8f296b5904f": {
   "en": "Experiments",
   "t": "Thử nghiệm"
+ },
+ "e98142d0ce15": {
+  "en": " Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">Tháng 11 năm 2026</span>"
+ },
+ "e983fa058479": {
+  "en": " Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">Tháng 11 năm 2026</span>"
+ },
+ "f9c23c5badfa": {
+  "en": "Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls",
+  "t": "Hoàng đế pixel art trên ngai vàng trong sảnh cung điện, xung quanh là những cuộn giấy mã PowerShell phát sáng"
+ },
+ "fc75f0a285f8": {
+  "en": "7 projects",
+  "t": "7 dự án"
  }
 }

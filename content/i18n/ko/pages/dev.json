@@ -1,7 +1,27 @@
 {
+ "0f5f025676cc": {
+  "en": "The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template",
+  "t": "저장소 템플릿 로고: 언어 표시와 설정 톱니바퀴가 있는 웹사이트 창, 뒤에 점선 사본 두 개, 아래에 repo-template 글자"
+ },
  "140f2992014f": {
   "en": "Developer | Deovandski",
   "t": "개발자 | Deovandski"
+ },
+ "236a112e3e9c": {
+  "en": "The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open",
+  "t": "Windows 10에서 돌아가는 2017년 Vraki Language 앱: 텍스트 패널에 영어 문장 하나, 설정 창이 열려 있다"
+ },
+ "23f2f41f15c4": {
+  "en": "The Fakktion logo: the word FAKKTION in black serif letters on a silver marble plaque",
+  "t": "Fakktion 로고: 은색 대리석 판 위에 검은 세리프체로 쓴 FAKKTION"
+ },
+ "24e49c1bffef": {
+  "en": " Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span> ",
+  "t": "Fakktion <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2015</span>"
+ },
+ "32933ed46354": {
+  "en": "In 2013 and 2014 I built the apps for Vocaloid Radio, a fan-run internet radio: for Windows Phone, Windows 8.1, Android and the Windows 7 desktop. The stores and the phones are gone, so the code is now open, and its website rebuilds the apps in the browser so the radio still plays.",
+  "t": "2013년과 2014년에 팬이 운영하는 인터넷 라디오 Vocaloid Radio의 앱을 만들었습니다: Windows Phone, Windows 8.1, Android, Windows 7 데스크톱용. 스토어도 그 폰들도 사라져서 코드를 이제 공개했고, 웹사이트가 앱을 브라우저에서 다시 만들어 라디오는 여전히 나옵니다."
  },
  "37779e291aa0": {
   "en": "3 games",
@@ -11,6 +31,18 @@
   "en": "Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages.",
   "t": "개발자, Deo의 한 면(직업): Deo가 만들고, 쓰고, 나누고, 관리하는 것."
  },
+ "3eaea8b382ae": {
+  "en": "Open source software",
+  "t": "오픈 소스 소프트웨어"
+ },
+ "4f94c7409555": {
+  "en": " Listen now ",
+  "t": "지금 듣기"
+ },
+ "59be48508de5": {
+  "en": " Read the paper ",
+  "t": "논문 읽기"
+ },
  "77a6a720241b": {
   "en": "The League of Stench website: a team of superheroes whose superpowers are bad smells",
   "t": "The League of Stench 웹사이트: 초능력이 고약한 냄새인 슈퍼히어로 팀"
@@ -19,13 +51,45 @@
   "en": " The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span> ",
   "t": "The League of Stench <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026</span>"
  },
+ "8257a653f5ad": {
+  "en": "The Fakktion Blog: a prototype blogging app built on relational design, with a Ruby on Rails back end and an Ember front end. The project and its database design are written up in a paper for MICS 2015.",
+  "t": "Fakktion 블로그: 관계형 설계로 만든 블로그 앱 프로토타입으로, 백엔드는 Ruby on Rails, 프런트엔드는 Ember입니다. 프로젝트와 데이터베이스 설계는 MICS 2015 논문에 정리되어 있습니다."
+ },
  "8bc30da23255": {
   "en": "A goofball story my mother and I made up, and laughed over, when I was a kid: a team of superheroes whose superpowers are bad smells. Pick your stinker and take on six silly minigames and Capitão Fragrância himself.",
   "t": "어릴 때 엄마와 함께 지어내고 깔깔 웃었던 엉뚱한 이야기: 초능력이 고약한 냄새인 슈퍼히어로 팀. 마음에 드는 냄새 대장을 골라 엉뚱한 미니게임 6개와 카피탕 프라그란시아에게 도전하세요."
  },
+ "8fe8acd2c93e": {
+  "en": " Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017 · back in 2026</span> ",
+  "t": "Vraki Language for Windows <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2017년 · 2026년 부활</span>"
+ },
+ "94311489dbba": {
+  "en": " Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014 · open source in 2026</span> ",
+  "t": "Vocaloid Radio Legacy <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2013–2014년 · 2026년 오픈 소스</span>"
+ },
+ "97a6fab19aed": {
+  "en": "Open Source Software",
+  "t": "오픈 소스 소프트웨어"
+ },
+ "9f4ca33674ff": {
+  "en": "My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.",
+  "t": "영어를 뒤집고, 밀고, 재구성해서 새 언어처럼 읽히게 만든 제 2017년 Microsoft Store 앱. 브라키는 이후 #HusbandOutWorld 시리즈의 문자가 되었고, 전용 서체도 생겼습니다. 웹사이트는 2017년 변환기를 브라우저로 되살립니다."
+ },
+ "af97792a3b57": {
+  "en": "The Vocaloid Radio banner: the name in glowing cyan letters next to Hatsune Miku wearing a headset",
+  "t": "Vocaloid Radio 배너: 빛나는 청록색 글자의 이름 옆에 헤드셋을 쓴 하츠네 미쿠"
+ },
  "b276c3dad1f2": {
   "en": "Actual Games",
   "t": "진짜 게임"
+ },
+ "ca23b0ebda3e": {
+  "en": "The starting point for my repositories, small or big, carrying what the others settled on: Astro and TypeScript, a website in 15 languages translated ahead of time, files AI tools can read, a Settings gear, Claude rules, honest AI and privacy docs, and workflows that check, build and deploy it.",
+  "t": "크든 작든 제 저장소의 출발점으로, 다른 저장소에서 자리 잡은 것을 모두 담았습니다: Astro와 TypeScript, 미리 15개 언어로 번역된 웹사이트, AI 도구가 읽을 수 있는 파일, 설정 톱니바퀴, Claude 규칙, 솔직한 AI·개인정보 문서, 그리고 검사·빌드·배포하는 워크플로."
+ },
+ "cbef5a300cd3": {
+  "en": "My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.",
+  "t": "제 PowerShell, Batch 등의 스크립트 모음. 하나하나 자기 폴더에 무엇을 하고 어떻게 바꾸는지 적은 README가 있습니다: PC를 NAS에 백업하고 GitHub 계정의 공개 저장소를 백업하기, Blogger 블로그 사진 가져오기, 사진 줄이고 GPS 지우기(저장소 기록에서까지)."
  },
  "dc11ab2f1ce2": {
   "en": "Actual games",
@@ -34,5 +98,21 @@
  "e8f296b5904f": {
   "en": "Experiments",
   "t": "실험작"
+ },
+ "e98142d0ce15": {
+  "en": " Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deovandski-repo-template <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026년 11월</span>"
+ },
+ "e983fa058479": {
+  "en": " Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
+  "t": "Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">2026년 11월</span>"
+ },
+ "f9c23c5badfa": {
+  "en": "Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls",
+  "t": "궁전 홀의 왕좌에 앉은 픽셀 아트 황제, 빛나는 PowerShell 코드 두루마리에 둘러싸여 있다"
+ },
+ "fc75f0a285f8": {
+  "en": "7 projects",
+  "t": "프로젝트 7개"
  }
 }

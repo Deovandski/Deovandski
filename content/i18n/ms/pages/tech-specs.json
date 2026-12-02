@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "titik GPS, laluan, lokasi, glukosa, insulin, tekanan darah, ECG, mood, jurnal, log makanan, eksport itu sendiri"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "berapa kali anda melihat Deo menunggang tahi bintang"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "Kembali ke cabang"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Salin dan ubah suai"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "bahawa salah satu daripada dua sepanduknya sudah ditunjukkan (bukan yang mana)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "satu pemapar gambar untuk seluruh laman"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Tab Nafsu"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "Halaman sendiri setiap tab"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "Langit laman utama paling sibuk, dengan lebih banyak bintang berkelip, beberapa bintang memancar pada paling terangnya dan sesekali tahi bintang. Buka tab dan ia jadi sangat perlahan supaya tidak mengalih mata anda daripada bacaan. Main permainan, atau baca Panduan kelangsungan hidup, dan ia berhenti terus, supaya permainan dapat seluruh CPU."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Jika sekeping antara muka boleh berguna dua kali, ia menjadi komponen boleh guna semula: jam, papan, galeri, peta, permainan. Setiap satu berdiri sendiri, berfungsi dengan papan kekunci dan pembaca skrin, dan bertenang untuk orang yang mematikan gerakan. Laman saya yang lain (#HusbandOutWorld, kempen D&amp;D, Sinoi the Fisherman, tulisan Vraki dan templat repo) mengikut peraturan yang sama, jadi mereka saling meminjam. Rajah di halaman ini juga salah satunya."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "sepanduk 10 dan 20 tab yang mana sudah ditunjukkan (tidak pernah tab mana yang anda buka)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Pengambilan data ialah apabila saya menyalin angka daripada salah satu akaun saya ke dalam fail dalam repo ini. Saya sendiri menjalankan skrip, melihat apa yang ditulisnya, dan meng-commit-nya. Binaan tidak pernah memanggil Steam atau Google, jadi perkhidmatan yang mengalami hari buruk tidak boleh merosakkan laman, dan kunci rahsia tidak pernah masuk ke dalam fail. Pertukarannya: angka hanya sebaharu pengambilan terakhir saya. Setiap kad menyatakan bila."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Langkah penuh"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo tahi bintang"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Satu baris dalam senarai"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Pencapaian tab"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",

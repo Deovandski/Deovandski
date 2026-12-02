@@ -119,6 +119,10 @@
   "en": "GPS points, routes, places, blood glucose, insulin, blood pressure, ECG, moods, journal, food logs, the export itself",
   "t": "điểm GPS, lộ trình, địa điểm, đường huyết, insulin, huyết áp, điện tâm đồ, tâm trạng, nhật ký, nhật ký ăn uống, chính bản xuất"
  },
+ "140546932f60": {
+  "en": "how many times you have seen Deo ride a shooting star",
+  "t": "số lần bạn thấy Deo cưỡi sao băng"
+ },
  "158a49a36638": {
   "en": "Back to the branch",
   "t": "Quay lại nhánh"
@@ -130,6 +134,10 @@
  "16a65137ff63": {
   "en": "Copy it and adapt it",
   "t": "Sao chép và chỉnh sửa"
+ },
+ "1a8f417d3eba": {
+  "en": "that one of its two banners was already shown (not which one)",
+  "t": "rằng một trong hai banner của nó đã hiện rồi (không ghi cái nào)"
  },
  "1ab33765a42b": {
   "en": "How my numbers get here",
@@ -170,6 +178,10 @@
  "22c5653bfe57": {
   "en": "one photo viewer for the whole site",
   "t": "một trình xem ảnh cho toàn bộ trang web"
+ },
+ "251081fbd8b8": {
+  "en": "Lust tab",
+  "t": "Tab Dục vọng"
  },
  "25754fe3a4ea": {
   "en": "GitHub's REST API, every public repo I own (forks left out)",
@@ -230,6 +242,10 @@
  "2f01fbdb1e69": {
   "en": "Each tab's own page",
   "t": "Trang riêng của mỗi tab"
+ },
+ "2fc97207e2d9": {
+  "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
+  "t": "Bầu trời ở trang chủ là nơi náo nhiệt nhất, sao nhấp nháy nhiều hơn, vài ngôi lóe sáng lúc rực nhất và thỉnh thoảng có sao băng. Mở một tab là nó chậm hẳn lại, để khỏi kéo mắt bạn khỏi thứ đang đọc. Chơi một trò chơi, hoặc đọc Cẩm nang sinh tồn, là nó dừng hẳn, để trò chơi được dùng trọn CPU."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -531,6 +547,10 @@
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Nếu một mảnh giao diện có thể hữu ích hai lần, nó trở thành thành phần tái sử dụng: một đồng hồ, một bảng, một thư viện ảnh, một bản đồ, một trò chơi. Mỗi cái tự chạy được, dùng được bằng bàn phím và trình đọc màn hình, và dịu lại với những người tắt chuyển động. Các trang web khác của tôi (#HusbandOutWorld, chiến dịch D&amp;D, Sinoi the Fisherman, hệ chữ Vraki và mẫu repo) theo cùng quy tắc, nên chúng mượn đồ của nhau. Các sơ đồ trên trang này cũng là một thành phần như vậy."
  },
+ "6ae3480330f4": {
+  "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
+  "t": "banner 10 tab và 20 tab nào đã hiện rồi (không bao giờ ghi bạn đã mở tab nào)"
+ },
  "6ba66b29338e": {
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Lấy dữ liệu là việc tôi chép các con số từ một trong các tài khoản của mình vào một tệp trong repo này. Tôi tự tay chạy script, xem nó viết gì, rồi commit. Bản build không bao giờ gọi Steam hay Google, nên một dịch vụ gặp ngày xui cũng không làm hỏng được trang web, và khóa bí mật không bao giờ lọt vào tệp nào. Đổi lại: các con số chỉ mới bằng lần lấy dữ liệu gần nhất của tôi. Mỗi thẻ đều ghi đó là khi nào."
@@ -750,6 +770,10 @@
  "9aa7348246a0": {
   "en": "Full steps",
   "t": "Các bước đầy đủ"
+ },
+ "9aa8106e82cf": {
+  "en": "Shooting Deo",
+  "t": "Deo sao băng"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1066,6 +1090,10 @@
  "d52916fc660e": {
   "en": "One entry in the list",
   "t": "Một mục trong danh sách"
+ },
+ "d654eeacbddd": {
+  "en": "Tab milestones",
+  "t": "Cột mốc tab"
  },
  "d69e30fc20f3": {
   "en": "Ask the network first",
