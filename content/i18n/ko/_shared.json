@@ -1,4 +1,8 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "이 페이지 공유"
+ },
  "0763cd5dd950": {
   "en": "Open the Concert tab",
   "t": "콘서트 탭 열기"
@@ -30,6 +34,10 @@
  "19adde0612fc": {
   "en": "Open the Cooking tab",
   "t": "요리 탭 열기"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "링크를 복사했어요. 어디든 붙여 넣으세요."
  },
  "26977ed662b2": {
   "en": "Open the Churrasco tab",
@@ -178,6 +186,10 @@
  "bec8dcc394fd": {
   "en": "Open the Anime tab",
   "t": "애니메이션 탭 열기"
+ },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "여기서는 공유할 수 없어요. 주소는 {url}"
  },
  "c3850bab87fc": {
   "en": "Vraki mode <small data-astro-cid-pajorjl7=\"\">(read everything in the Vraki script)</small> <small class=\"vraki-note\" data-astro-cid-pajorjl7=\"\">Vraki mode works with the English text only.</small>",
