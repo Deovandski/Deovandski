@@ -39,17 +39,21 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "链接已复制，随处粘贴即可。"
  },
+ "255f5652a5ea": {
+  "en": "Open the Foodie tab",
+  "t": "打开“美食家”标签页"
+ },
  "26977ed662b2": {
   "en": "Open the Churrasco tab",
   "t": "打开“巴西烤肉”标签页"
  },
- "341f7e200bc4": {
-  "en": "Open the Developer tab",
-  "t": "打开“开发者”标签页"
- },
  "3af184b6a3e5": {
   "en": "Open the Biomarker Lab tab",
   "t": "打开“生物指标实验室”标签页"
+ },
+ "44b1c793d177": {
+  "en": "Software Developer",
+  "t": "软件开发者"
  },
  "57f5f5efbc59": {
   "en": "Menu",
@@ -95,6 +99,10 @@
   "en": " Home ",
   "t": "首页"
  },
+ "731cb9a7794e": {
+  "en": "Open the Software Developer tab",
+  "t": "打开“软件开发者”标签页"
+ },
  "75033ab910fa": {
   "en": "Open the BOTW tab",
   "t": "打开“BOTW”标签页"
@@ -111,9 +119,17 @@
   "en": "Open the Gym tab",
   "t": "打开“健身房”标签页"
  },
+ "815748e50a94": {
+  "en": "Open the Life Architect tab",
+  "t": "打开“人生架构师”标签页"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "语言"
+ },
+ "8d00d600a122": {
+  "en": "Life Architect",
+  "t": "人生架构师"
  },
  "8d54c4f20353": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-f4ki7b2k=\"\"><i data-astro-cid-f4ki7b2k=\"\">.</i><i data-astro-cid-f4ki7b2k=\"\">.</i><i data-astro-cid-f4ki7b2k=\"\">.</i></span>",
@@ -143,13 +159,25 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "没有安装按钮？用 Chrome 打开此页面（⋮ → 在 Chrome 中打开），然后 ⋮ → 安装应用。"
  },
+ "a026a8036fb6": {
+  "en": "Game Developer",
+  "t": "游戏开发者"
+ },
  "a0d643e0f2de": {
   "en": "Open the Camping/Hiking tab",
   "t": "打开“露营/徒步”标签页"
  },
+ "a192eecfe4f3": {
+  "en": "Open the Project Management tab",
+  "t": "打开“项目管理”标签页"
+ },
  "a1fd326574a0": {
   "en": "Open the Lust tab",
   "t": "打开“欲望”标签页"
+ },
+ "a59f7d0d0142": {
+  "en": "Open the Game Developer tab",
+  "t": "打开“游戏开发者”标签页"
  },
  "a659eb5dbc93": {
   "en": "Open the Theater &amp; Opera tab",
@@ -162,10 +190,6 @@
  "a6bc0773b28b": {
   "en": "Open the 初音ミク tab",
   "t": "打开“初音ミク”标签页"
- },
- "ad6620e2b5c7": {
-  "en": "Open the Management tab",
-  "t": "打开“管理”标签页"
  },
  "b37456c4530b": {
   "en": " Contact ",
@@ -230,6 +254,10 @@
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "安装应用"
+ },
+ "e7eefb693e65": {
+  "en": "Foodie",
+  "t": "美食家"
  },
  "e802c598deb3": {
   "en": "Open the Potato tab",

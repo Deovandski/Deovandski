@@ -2020,7 +2020,7 @@ import PlateRings from './reusable/PlateRings.astro';
 | `max` | `5` | A full ring. |
 | `center`, `centerLabel` | none | The big text in the middle and the small line under it. |
 | `digits` | `2` | Decimals in the legend. |
-| `label` | every ring in words | What screen readers call the picture. |
+| `label` | none | An extra line for screen readers. The plate is hidden from them; the legend reads every value, and the middle number and its label are HTML, so the site's translations reach them (SVG text is never translated). |
 | `cutlery` | `true` | Draw the fork and knife. |
 | `class` | none | Extra class. |
 

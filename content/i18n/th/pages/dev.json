@@ -3,10 +3,6 @@
   "en": "The repo template’s logo: a website window with a language mark and a Settings gear, two dashed copies behind it, over the words repo-template",
   "t": "โลโก้ของรีโพเทมเพลต: หน้าต่างเว็บไซต์ที่มีสัญลักษณ์ภาษาและเฟืองการตั้งค่า มีสำเนาเส้นประสองชิ้นอยู่ข้างหลัง เหนือคำว่า repo-template"
  },
- "140f2992014f": {
-  "en": "Developer | Deovandski",
-  "t": "นักพัฒนา | Deovandski"
- },
  "236a112e3e9c": {
   "en": "The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open",
   "t": "แอป Vraki Language ปี 2017 บน Windows 10: ประโยคภาษาอังกฤษหนึ่งประโยคในแผงข้อความ และแผงการตั้งค่าเปิดอยู่"
@@ -26,10 +22,6 @@
  "37779e291aa0": {
   "en": "3 games",
   "t": "3 เกม"
- },
- "3bdc07a0049c": {
-  "en": "Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages.",
-  "t": "นักพัฒนา หนึ่งในด้านของ Deo (งานอาชีพ): สิ่งที่ Deo สร้าง เขียน แบ่งปัน และบริหาร"
  },
  "3eaea8b382ae": {
   "en": "Open source software",
@@ -79,6 +71,10 @@
   "en": "The Vocaloid Radio banner: the name in glowing cyan letters next to Hatsune Miku wearing a headset",
   "t": "แบนเนอร์ Vocaloid Radio: ชื่อเป็นตัวอักษรสีฟ้าอมเขียวเรืองแสงข้างฮัตสึเนะ มิกุที่สวมเฮดเซ็ต"
  },
+ "b1858dbb7413": {
+  "en": "Back to Software Developer",
+  "t": "กลับไปที่นักพัฒนาซอฟต์แวร์"
+ },
  "b276c3dad1f2": {
   "en": "Actual Games",
   "t": "เกมจริงจัง"
@@ -90,6 +86,10 @@
  "cbef5a300cd3": {
   "en": "My grab bag of PowerShell, Batch and other scripts, each in its own folder with a README on what it does and how to change it: backing up a PC to a NAS and a GitHub account’s public repos, pulling a Blogger blog’s pictures, and shrinking photos and stripping their GPS, even out of a repo’s history.",
   "t": "ชุดรวมสคริปต์ PowerShell, Batch และอื่น ๆ ของผม แต่ละตัวอยู่ในโฟลเดอร์ของตัวเองพร้อม README ว่าทำอะไรและแก้ยังไง: สำรองพีซีไปที่ NAS และรีโพสาธารณะของบัญชี GitHub ดึงรูปจากบล็อก Blogger และย่อรูปพร้อมลบ GPS ออก แม้แต่จากประวัติของรีโพ"
+ },
+ "d93491e3c467": {
+  "en": "Software Developer | Deovandski",
+  "t": "นักพัฒนาซอฟต์แวร์ | Deovandski"
  },
  "dc11ab2f1ce2": {
   "en": "Actual games",
@@ -106,6 +106,10 @@
  "e983fa058479": {
   "en": " Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">November 2026</span> ",
   "t": "Deo-Scripts <span class=\"project-cards__date\" data-astro-cid-kzrzjzyp=\"\">พฤศจิกายน 2026</span>"
+ },
+ "ec78c857ab6b": {
+  "en": "Software Developer, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
+  "t": "นักพัฒนาซอฟต์แวร์ หนึ่งในด้านของ Deo (งานอาชีพ): สิ่งที่ Deo สร้าง เขียน แบ่งปัน และบริหาร รวมถึงเกมและชีวิต"
  },
  "f9c23c5badfa": {
   "en": "Pixel-art emperor on a throne in a palace hall, surrounded by glowing PowerShell code scrolls",
