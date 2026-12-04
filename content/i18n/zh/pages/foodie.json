@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "英国"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "我吃过的地方"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "美食家 | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "答对了！{who} 不吃。"
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "台湾"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "方式"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> 他会吃"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "国外（R$、¥、RM、₫…）"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "韩式生拌牛肉（Yukhoe）"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "炸鱼薯条"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "Google 地图评价"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "烤蚱蜢（Chapulines）"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "氛围"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo 什么都吃，除了臭豆腐、生的动物肉，以及气味太冲、像腐烂味道的东西。"
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "越南河粉"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "早午餐"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "返回美食家"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "服务"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "土耳其烤肉"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "答错了：{who} 不吃。"
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "乔洛夫饭"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "提示：答案几乎总是“会”。"
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "答对 {n}/{total}"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "美食评价"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "榴莲"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "气味太冲，像腐烂的味道：坚决不吃。"
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "德国香肠"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "韩国"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "再来一轮"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "生的动物肉：坚决不吃。"
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "那不勒斯披萨"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "午餐"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "Omega-3 vs Omega-6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "人均价格"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "巴西牛臀尖"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "Google 地图数据，截至 2026 年 12 月 4 日"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "<span data-who=\"\">Deo</span> 会吃吗？"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "波兰"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "Omega-3 说明：提高 EPA 和 DHA 比比例更重要（NIH）"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "谢谢惠顾，欢迎再来！"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "2017 年 195 个国家中有 1100 万人死于不良饮食（Lancet，2019）"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "拌饭"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "Deo 会吃吗？一道一道猜"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "肉类的安全烹饪温度（FoodSafety.gov）"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "瑞典"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "答错了：{who} 会吃。"
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "世界各地的名菜，一道一道来：Deo 会吃，还是坚决不吃？"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "波兰饺子"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "西班牙海鲜饭"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "西方饮食的 Omega-6 与 Omega-3 比例约 16:1，而人类进化时约 1:1（Simopoulos，2008）"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "臭豆腐（维基百科）"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "美食家，Deo 的一个侧面（探险家）：Deo 去过的地方、他在那里吃什么，以及他说的语言。"
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "日本和地中海饮食 vs 西方饮食"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "土耳其"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "发酵鲨鱼肉（Hákarl）"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "加橄榄油或坚果的地中海饮食：心脏病发作、中风和心源性死亡少约 30%（PREDIMED，NEJM，2018）"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "这一单，逐项列出"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "墨西哥烤肉卷饼"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "晚餐"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "Deo 会吃吗？"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "法式蜗牛"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "我的全部评价"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "另一方观点：美国心脏协会认为 Omega-6 有益心脏（2009）"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "印度"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "看看我在 Google 地图上发布的内容"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "答对 {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "臭豆腐"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "日本饮食指南与 15 年内低 15% 的死亡率（BMJ，2016）"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "鞑靼牛肉"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "答对了！{who} 会吃。"
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "吃得怎么样"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "拉面"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "黄油鸡"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED 撤稿后重新发表：还可信吗？（BMJ，2019）"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "外带"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "冰岛"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "生牛肉片"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "北京烤鸭"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "Google 在饭后问的三件事，取平均值，围绕我的平均星级展示。"
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "平均星级"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "世界各地的名菜一道一道上桌。Deo 会吃，还是坚决不吃？"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "你比他自己还懂他的胃。"
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "7 个国家的 Omega-3 指数：日本和韩国高，美国低（2022）"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "下一道"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "来自{place}"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "哈吉斯"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "本地向导 · 7 级"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "东南亚"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "Deo 会吃吗？：把手机横过来"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "鸭仔蛋"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "臭豆腐是他不吃清单上的第一名。"
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "美食评价"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "肉汁奶酪薯条"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "泰式炒河粉"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "苏格兰"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "第 {n}/{total} 道"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "菲律宾"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "西非"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "不错。有几道菜骗到你了。"
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "椰浆饭"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "最佳 {n}/10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "116 条美食评价，遍布 6 个国家，2021–2026。每个地方一个点，附近评价不止一家的地方点更大。这里不写店名：只有我的前 10 名才有名字。"
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "尸胺和腐胺：腐烂的气味（维基百科）"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "“Deo 会吃吗？”背后的研究"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "鲱鱼罐头（Surströmming）"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> 坚决不吃"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "巴西黑豆炖肉"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "上第一道菜"
  }
 }

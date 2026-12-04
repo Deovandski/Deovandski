@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "ब्रिटेन"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "जहाँ मैंने खाया है"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "फ़ूडी | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "सही! {who} नहीं खाएँगे।"
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "ताइवान"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "कैसे"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> खाएँगे"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "विदेश में (R$, ¥, RM, ₫…)"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "युखे (कच्चा बीफ़)"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "फ़िश एंड चिप्स"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "Google Maps रिव्यू"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "चापुलिनेस (भुने टिड्डे)"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "माहौल"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo सब कुछ खाते हैं, सिवाय स्टिंकी टोफ़ू, कच्चे पशु मांस, या ऐसी किसी चीज़ के जिसकी गंध बहुत तेज़ हो, सड़े जैसी।"
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "फ़ो"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "ब्रंच"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "फ़ूडी पर वापस"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "सर्विस"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "डोनर कबाब"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "ग़लत: {who} नहीं खाएँगे।"
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "जोलोफ़ राइस"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "संकेत: जवाब लगभग हमेशा हाँ है।"
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "{total} में से {n} सही"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "खाने के रिव्यू"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "डूरियन"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "बहुत तेज़ गंध, सड़े जैसी: बिलकुल नहीं।"
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "ब्राटवुर्स्ट"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "कोरिया"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "एक और राउंड"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "कच्चा पशु मांस: बिलकुल नहीं।"
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "नेपोलिटन पिज़्ज़ा"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "दोपहर का खाना"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "ओमेगा-3 बनाम ओमेगा-6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "प्रति व्यक्ति कीमत"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "पिकान्या"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "Google Maps पर, 4 दिसंबर 2026 तक"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "क्या <span data-who=\"\">Deo</span> इसे खाएँगे?"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "पोलैंड"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "ओमेगा-3 फ़ैक्ट शीट: अनुपात से ज़्यादा EPA और DHA बढ़ाना मायने रखता है (NIH)"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "धन्यवाद, फिर आइएगा!"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "2017 में 195 देशों में 1.1 करोड़ मौतों के पीछे ख़राब आहार (Lancet, 2019)"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "बिबिमबाप"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "क्या Deo इसे खाएँगे? एक-एक पकवान का अंदाज़ा लगाओ"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "मांस पकाने का सुरक्षित तापमान (FoodSafety.gov)"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "स्वीडन"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "ग़लत: {who} इसे खाएँगे।"
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "दुनिया भर के मशहूर पकवान, एक-एक करके: Deo खाएँगे या बिलकुल नहीं?"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "पिएरोगी"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "पाएया"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "पश्चिमी आहार में ओमेगा-6 और ओमेगा-3 का अनुपात लगभग 16:1, जबकि इंसान के विकास के समय लगभग 1:1 (Simopoulos, 2008)"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "स्टिंकी टोफ़ू (विकिपीडिया)"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "फ़ूडी, Deo का एक पहलू (खोजी): Deo कहाँ जाते हैं, वहाँ क्या खाते हैं, और कौन-सी भाषाएँ बोलते हैं।"
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "जापानी और भूमध्यसागरीय आहार बनाम पश्चिमी आहार"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "तुर्किये"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "हाकार्ल (ख़मीर उठी शार्क)"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "जैतून के तेल या मेवों वाला भूमध्यसागरीय आहार: लगभग 30% कम दिल के दौरे, स्ट्रोक और हृदय से मौतें (PREDIMED, NEJM, 2018)"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "बिल, एक-एक चीज़ के साथ"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "टाको अल पास्टोर"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "रात का खाना"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "क्या Deo इसे खाएँगे?"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "एस्कारगो"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "मेरे सारे रिव्यू"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "दूसरा पक्ष: अमेरिकन हार्ट एसोसिएशन के अनुसार ओमेगा-6 दिल के लिए अच्छा है (2009)"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "भारत"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "देखो मैंने Google Maps पर क्या पोस्ट किया है"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "सही {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "स्टिंकी टोफ़ू"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "जापान के आहार दिशानिर्देश और 15 साल में 15% कम मृत्यु दर (BMJ, 2016)"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "स्टेक टार्टार"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "सही! {who} इसे खाएँगे।"
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "कैसा रहा"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "रामेन"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "बटर चिकन"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED, वापस लिया और दोबारा छपा: अब भी भरोसेमंद? (BMJ, 2019)"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "पैक करवाकर"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "आइसलैंड"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "बीफ़ कार्पाच्चो"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "पेकिंग डक"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "खाने के बाद Google जो तीन चीज़ें पूछता है, उनका औसत, मेरे औसत स्टार के आस-पास।"
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "औसत स्टार"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "दुनिया भर के मशहूर पकवान एक-एक करके आते हैं। Deo खाएँगे या बिलकुल नहीं?"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "तुम उनके पेट को उनसे बेहतर जानते हो।"
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "7 देशों में ओमेगा-3 इंडेक्स: जापान और कोरिया ऊँचे, अमेरिका नीचा (2022)"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "अगला पकवान"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "{place} से"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "हैगिस"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "लोकल गाइड · लेवल 7"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "दक्षिण-पूर्व एशिया"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "क्या Deo इसे खाएँगे?: अपना फ़ोन आड़ा करो"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "बलूत"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "स्टिंकी टोफ़ू उनकी ना वाली सूची में सबसे ऊपर है।"
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "खाने के रिव्यू"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "पूटीन"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "पैड थाई"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "स्कॉटलैंड"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "पकवान {n}/{total}"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "फ़िलीपींस"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "पश्चिम अफ़्रीका"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "बुरा नहीं। कुछ पकवानों ने चकमा दे दिया।"
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "नासी लेमक"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "बेस्ट {n}/10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "6 देशों में खाने के 116 रिव्यू, 2021–2026। हर जगह के लिए एक बिंदु, जहाँ आस-पास एक से ज़्यादा जगहों का रिव्यू किया वहाँ बड़ा। यहाँ नाम नहीं हैं: नाम सिर्फ़ मेरे टॉप 10 के हैं।"
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "कैडावरीन और प्यूट्रेसीन: सड़न की गंध (विकिपीडिया)"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "“क्या Deo इसे खाएँगे?” के पीछे"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "सुरस्ट्रोमिंग (ख़मीर उठी हेरिंग)"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> बिलकुल नहीं"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "फ़ेइजोआडा"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "पहला पकवान लाओ"
  }
 }

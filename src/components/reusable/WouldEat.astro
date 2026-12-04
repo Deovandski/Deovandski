@@ -1,0 +1,397 @@
+---
+/**
+ * WouldEat: "Would Deo eat it?" (#464), the Foodie tab's ▶ Play. A famous dish from somewhere in the world comes out on
+ * a plate; guess whether the person would eat it. The answer and the reason show after each guess. A round is `perRound`
+ * dishes with at least `minNo` of the no's in it, so it's never all yes. The best round is saved in this browser.
+ *
+ * Reusable on purpose: no imports; safe to use several times on a page. Nothing runs until a round starts, and a dish's
+ * picture is only fetched when it comes out. Its styles are inline (every class starts with we__), so only a page that
+ * shows the game downloads them, not every tab.
+ *
+ *   <WouldEat dishes={dishes} who="Deo" saveKey="would-eat" />
+ *
+ * Props:
+ *   dishes     [{ name, from, img, eats, why? }]: `from` is where it's from ("Italy"), `img` a square picture URL,
+ *              `eats` the answer, and `why` a key of `reasons` for the no's.
+ *   reasons    { key: text } for the no's (default: stinky, raw and smell, in Deo's words).
+ *   rule       the whole rule in a sentence, shown at the end of a round.
+ *   who        the name in the question (default "Deo").
+ *   perRound   dishes per round (default 10); minNo  no's per round at least (default 3).
+ *   saveKey    local storage key for the best round ('' saves nothing).
+ *   label      what it is, for screen readers.
+ *
+ * Theming: --we-cloth (the table), --we-ink, --we-yes, --we-no, --we-accent.
+ *
+ * Accessible: the two answers are buttons (Y and N work too); the verdict is announced politely, in words.
+ * Reduced motion turns the plate's slide off.
+ */
+interface Dish {
+  name: string;
+  from: string;
+  img: string;
+  eats: boolean;
+  why?: string;
+}
+interface Props {
+  dishes: Dish[];
+  reasons?: Record<string, string>;
+  rule?: string;
+  who?: string;
+  perRound?: number;
+  minNo?: number;
+  saveKey?: string;
+  label?: string;
+}
+const {
+  dishes,
+  reasons = {
+    stinky: 'Stinky tofu is the first thing on his no list.',
+    raw: 'Raw animal flesh is a hard pass.',
+    smell: 'Too strong a smell, like rotten: a hard pass.',
+  },
+  rule = 'Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.',
+  who = 'Deo',
+  perRound = 10,
+  minNo = 3,
+  saveKey = '',
+  label = 'Would Deo eat it? Guess, dish by dish',
+} = Astro.props;
+const round = Math.min(perRound, dishes.length);
+const strings: Record<string, string> = {
+  summary: `Best {n} of ${round}`,
+  count: 'Dish {n} of {total}',
+  score: 'Right {n}',
+  from: 'From {place}',
+  yesRight: 'Right! {who} would eat it.',
+  yesWrong: 'Wrong: {who} would eat it.',
+  noRight: 'Right! {who} passes.',
+  noWrong: 'Wrong: {who} passes.',
+  done: '{n} of {total} right',
+  rank3: 'You know his stomach better than he does.',
+  rank2: 'Not bad. A few dishes fooled you.',
+  rank1: 'Hint: the answer is almost always yes.',
+  best: 'Best: {n} of {total}',
+  newBest: 'New best!',
+  next: 'Next dish',
+  finish: 'See my score',
+  ...Object.fromEntries(Object.entries(reasons).map(([k, v]) => [`why-${k}`, v])),
+};
+---
+
+<section class="we" data-would-eat data-save-key={saveKey} data-per-round={round} data-min-no={minNo} aria-label={label}>
+  <div class="we__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+    <span data-k="who">{who}</span>
+  </div>
+  <ul class="we__dishes" hidden data-llms-skip>
+    {
+      dishes.map((d) => (
+        <li data-dish data-img={d.img} data-eats={d.eats ? '1' : ''} data-why={d.why ?? ''}>
+          <span data-name>{d.name}</span>
+          <span data-from>{d.from}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="we__table" data-no-zoom>
+    <div class="we__top" data-top hidden>
+      <span data-count></span>
+      <span class="we__score" data-score></span>
+    </div>
+    <div class="we__stage" data-stage hidden>
+      <img class="we__img" data-plate alt="" width="200" height="200" data-no-zoom />
+      <p class="we__name" data-name-view></p>
+      <p class="we__from" data-from-view></p>
+      <p class="we__q">
+        Would <span data-who>{who}</span> eat it?
+      </p>
+      <div class="we__answers" data-answers>
+        <button type="button" class="we__btn we__btn--yes" data-pick="yes"><span aria-hidden="true">😋</span> He’d eat it</button>
+        <button type="button" class="we__btn we__btn--no" data-pick="no"><span aria-hidden="true">🙅</span> Hard pass</button>
+      </div>
+      <div class="we__result" data-result role="status" aria-live="polite" hidden>
+        <p class="we__verdict" data-verdict></p>
+        <p class="we__why" data-reason></p>
+        <button type="button" class="we__btn we__btn--next" data-next>Next dish</button>
+      </div>
+    </div>
+    <div class="we__intro" data-intro>
+      <p>Famous dishes from around the world come out one at a time. Would {who} eat it, or is it a hard pass?</p>
+      <button type="button" class="we__btn we__btn--next" data-start>Bring out the first dish</button>
+    </div>
+    <div class="we__end" data-end role="status" aria-live="polite" hidden>
+      <p class="we__big" data-end-score></p>
+      <p data-end-rank></p>
+      <p class="we__rule">{rule}</p>
+      <p data-end-best></p>
+      <button type="button" class="we__btn we__btn--next" data-again>Another round</button>
+    </div>
+  </div>
+</section>
+
+<style is:inline>
+  .we {
+    --_cloth: var(--we-cloth, #b91c1c);
+    --_ink: var(--we-ink, #1b1f2a);
+    --_yes: var(--we-yes, #22c55e);
+    --_no: var(--we-no, #ef4444);
+    --_accent: var(--we-accent, #f5c518);
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+  .we [hidden] {
+    display: none !important;
+  }
+  .we__table {
+    padding: 12px 14px 16px;
+    border-radius: 20px;
+    border: 4px solid var(--_ink);
+    color: var(--_ink);
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 14px, transparent 14px 28px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 14px, transparent 14px 28px),
+      var(--_cloth);
+    text-align: center;
+  }
+  .we__top {
+    display: flex;
+    justify-content: space-between;
+    font: 700 0.85rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: #fffdf7;
+    border: 2px solid var(--_ink);
+  }
+  .we__stage,
+  .we__intro,
+  .we__end {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fffdf7;
+    border: 3px solid var(--_ink);
+  }
+  .we__img {
+    display: block;
+    width: min(12.5rem, 70%);
+    height: auto;
+    margin: 0 auto;
+    animation: we-slide 0.35s ease-out;
+  }
+  .we__name {
+    margin: 0.4rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+  .we__from {
+    margin: 0.1rem 0 0.6rem;
+    opacity: 0.75;
+  }
+  .we__q {
+    margin: 0 0 0.6rem;
+    font-weight: 700;
+  }
+  .we__answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .we__btn {
+    font: inherit;
+    font-weight: 800;
+    padding: 0.6rem 0.8rem;
+    border-radius: 14px;
+    border: 3px solid var(--_ink);
+    color: var(--_ink);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--_ink);
+  }
+  .we__btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--_ink);
+  }
+  .we__btn--yes {
+    background: color-mix(in srgb, var(--_yes), #fff 45%);
+  }
+  .we__btn--no {
+    background: color-mix(in srgb, var(--_no), #fff 45%);
+  }
+  .we__btn--next {
+    background: var(--_accent);
+  }
+  .we__verdict {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .we__verdict.is-right {
+    color: #15803d;
+  }
+  .we__verdict.is-wrong {
+    color: #b91c1c;
+  }
+  .we__why {
+    margin: 0 0 0.7rem;
+  }
+  .we__intro p,
+  .we__end p {
+    margin: 0 0 0.6rem;
+    line-height: 1.45;
+  }
+  .we__big {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .we__rule {
+    font-style: italic;
+  }
+  @keyframes we-slide {
+    from {
+      transform: translateY(-20%) scale(0.85);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .we__img {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type Dish = { name: string; from: string; img: string; eats: boolean; why: string };
+  const shuffle = <T,>(a: T[]) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-would-eat]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const words: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>('.we__strings [data-k]').forEach((el) => (words[el.dataset.k!] = el.textContent ?? ''));
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const who = words.who ?? 'Deo';
+    const dishes: Dish[] = [...root.querySelectorAll<HTMLElement>('[data-dish]')].map((li) => ({
+      name: li.querySelector('[data-name]')?.textContent ?? '',
+      from: li.querySelector('[data-from]')?.textContent ?? '',
+      img: li.dataset.img ?? '',
+      eats: li.dataset.eats === '1',
+      why: li.dataset.why ?? '',
+    }));
+    const total = Math.min(Number(root.dataset.perRound) || 10, dishes.length);
+    const minNo = Number(root.dataset.minNo) || 3;
+    const saveKey = root.dataset.saveKey ?? '';
+    const load = (): { best?: number; rounds?: number } => {
+      if (!saveKey) return {};
+      try {
+        return JSON.parse(localStorage.getItem(saveKey) ?? '{}') ?? {};
+      } catch {
+        return {};
+      }
+    };
+    const store = (s: object) => {
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(s));
+      } catch {
+        /* private mode: play on without saving */
+      }
+    };
+
+    const img = $<HTMLImageElement>("[data-plate]");
+    let order: Dish[] = [];
+    let at = 0;
+    let right = 0;
+    let answered = false;
+
+    const header = () => {
+      $('[data-count]').textContent = msg('count', { n: at + 1, total });
+      $('[data-score]').textContent = msg('score', { n: right });
+    };
+
+    const show = () => {
+      const d = order[at];
+      answered = false;
+      img.alt = d.name;
+      img.src = d.img;
+      img.style.animation = 'none';
+      void img.offsetWidth;
+      img.style.animation = '';
+      $('[data-name-view]').textContent = d.name;
+      $('[data-from-view]').textContent = msg('from', { place: d.from });
+      $('[data-answers]').hidden = false;
+      $('[data-result]').hidden = true;
+      header();
+      $<HTMLButtonElement>('[data-pick="yes"]').focus({ preventScroll: true });
+    };
+
+    const pick = (yes: boolean) => {
+      if (answered || !order.length) return;
+      answered = true;
+      const d = order[at];
+      const ok = yes === d.eats;
+      if (ok) right += 1;
+      const v = $('[data-verdict]');
+      v.textContent = msg(d.eats ? (ok ? 'yesRight' : 'yesWrong') : ok ? 'noRight' : 'noWrong', { who });
+      v.className = `we__verdict ${ok ? 'is-right' : 'is-wrong'}`;
+      $("[data-reason]").textContent = d.eats ? '' : msg(`why-${d.why}`);
+      $('[data-answers]').hidden = true;
+      $('[data-result]').hidden = false;
+      $('[data-next]').textContent = at + 1 < total ? msg('next') : msg('finish');
+      header();
+      $<HTMLButtonElement>('[data-next]').focus({ preventScroll: true });
+    };
+
+    const end = () => {
+      const save = load();
+      const isBest = right > (save.best ?? -1);
+      const best = Math.max(right, save.best ?? 0);
+      store({ best, rounds: (save.rounds ?? 0) + 1 });
+      $('[data-stage]').hidden = true;
+      $('[data-top]').hidden = true;
+      $('[data-end-score]').textContent = msg('done', { n: right, total });
+      $('[data-end-rank]').textContent = msg(right >= total * 0.9 ? 'rank3' : right >= total * 0.6 ? 'rank2' : 'rank1');
+      $('[data-end-best]').textContent = isBest && right > 0 ? msg('newBest') : msg('best', { n: best, total });
+      $('[data-end]').hidden = false;
+      $<HTMLButtonElement>('[data-again]').focus({ preventScroll: true });
+    };
+
+    const next = () => {
+      at += 1;
+      if (at < total) show();
+      else end();
+    };
+
+    const start = () => {
+      // At least minNo of the no's, the rest at random.
+      const no = shuffle(dishes.filter((d) => !d.eats));
+      const takeNo = no.slice(0, Math.min(minNo, no.length));
+      const rest = shuffle(dishes.filter((d) => !takeNo.includes(d))).slice(0, total - takeNo.length);
+      order = shuffle([...takeNo, ...rest]);
+      at = 0;
+      right = 0;
+      $('[data-intro]').hidden = true;
+      $('[data-end]').hidden = true;
+      $('[data-stage]').hidden = false;
+      $('[data-top]').hidden = false;
+      show();
+    };
+
+    $('[data-start]').addEventListener('click', start);
+    $('[data-again]').addEventListener('click', start);
+    $('[data-next]').addEventListener('click', next);
+    root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.pick === 'yes')));
+    root.addEventListener('keydown', (e) => {
+      if ($('[data-stage]').hidden || answered) return;
+      if (e.key === 'y' || e.key === 'Y') pick(true);
+      else if (e.key === 'n' || e.key === 'N') pick(false);
+    });
+  });
+</script>

@@ -28,6 +28,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'shisa-kanko', label: 'Point and call', holds: 'best shift and shifts played' },
   { key: 'macro-guess', label: 'Guess the macros', holds: 'best round and rounds played' },
   { key: 'deo-vs-crowd', label: 'Deo vs. the Crowd', holds: 'best streak and runs played' },
+  { key: 'would-eat', label: 'Would Deo eat it?', holds: 'best round and rounds played' },
   { key: 'where-was-deo', label: 'Where was Deo?', holds: 'best score' },
   { key: 'ice-fishing', label: 'Ice fishing', holds: 'fish caught, the biggest, sound and reverse scroll' },
   { key: 'saturday-night-fever', label: 'Night Fever', holds: 'best on-beat streak per routine, music on or off' },

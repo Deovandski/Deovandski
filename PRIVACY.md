@@ -23,6 +23,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Point and call's best shift and how many shifts you've played (`shisa-kanko`);
 - Guess the macros' best round and how many rounds you've played (`macro-guess`);
 - Deo vs. the Crowd's best streak and how many runs you've played (`deo-vs-crowd`);
+- Would Deo eat it?'s best round and how many rounds you've played (`would-eat`);
 - Where in the World Was Deo?'s best score (`where-was-deo`);
 - Ice fishing's count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (`ice-fishing`);
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);

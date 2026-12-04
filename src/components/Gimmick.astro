@@ -23,6 +23,9 @@ import PortalCard from './reusable/PortalCard.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
 import ShisaKanko from './reusable/ShisaKanko.astro';
 import BombDeck from './reusable/BombDeck.astro';
+import WouldEat from './reusable/WouldEat.astro';
+import wouldEat from '../../content/foodie/would-eat.json';
+import { existsSync } from 'node:fs';
 import HigherLower from './reusable/HigherLower.astro';
 import MoodPhrasebook from './reusable/MoodPhrasebook.astro';
 import phrasebook from '../../content/multilingual/phrasebook.json';
@@ -77,6 +80,15 @@ const macroFoods =
           return { ...f, img: (await getImage({ src: pic, width: 256, format: 'webp' })).src };
         }),
       )
+    : [];
+// Would Deo eat it? (#464): the dishes from content/foodie/would-eat.json, each drawn in public/foodie-dishes/<id>.svg
+// (served as files, so a picture is only fetched when its dish comes out; imported, Vite would inline them all as data).
+const dishes =
+  id === 'would-eat'
+    ? wouldEat.dishes.map((d) => {
+        if (!existsSync(`public/foodie-dishes/${d.id}.svg`)) throw new Error(`public/foodie-dishes/${d.id}.svg is missing (Would Deo eat it?).`);
+        return { name: d.name, from: d.from, img: url(`/foodie-dishes/${d.id}.svg`), eats: d.eats, why: 'why' in d ? d.why : undefined };
+      })
     : [];
 ---
 
@@ -149,6 +161,8 @@ const macroFoods =
 {id === 'shisa-kanko' && <ShisaKanko saveKey="shisa-kanko" />}
 {/* Card Games' ▶ Play (#463): a draw-until-it-blows-up card game, every card made up and drawn in code. */}
 {id === 'bomb-deck' && <BombDeck saveKey="bomb-deck" />}
+{/* Foodie's ▶ Play (#464): famous dishes, and whether Deo would eat them (his rule, in content/foodie/would-eat.json). */}
+{id === 'would-eat' && <WouldEat dishes={dishes} saveKey="would-eat" />}
 {/* Deo vs. the Crowd (#396): my MyAnimeList scores against MAL's averages; my top 39 write-ups show after a guess. Shows come from /anime-duels.json (src/lib/anime.ts). */}
 {id === 'deo-vs-crowd' && <HigherLower src={url('/anime-duels.json')} notes={top39.filter((t) => t.description).map((t) => ({ key: t.rank, text: t.description! }))} saveKey="deo-vs-crowd" label="Deo vs. the Crowd: guess if Deo scored each anime higher or lower than MyAnimeList's average" />}
 {/* Game Developer's ▶ Play (#459): like Author's, a card that sends you to the game itself, Sinoi the Fisherman. */}
