@@ -7,6 +7,10 @@
   "en": "Where I've eaten",
   "t": "ที่ที่ผมเคยไปกิน"
  },
+ "058e337fe12f": {
+  "en": "Same style as steak tartare: a no.",
+  "t": "สไตล์เดียวกับสเต๊กทาร์ทาร์: ไม่กิน"
+ },
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "สายกิน | Deovandski"
@@ -114,10 +118,6 @@
  "466fba24b125": {
   "en": "Wrong: it’s a meh from {who}.",
   "t": "ผิด: {who} บอกว่าเฉย ๆ"
- },
- "478d69dd7d55": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
-  "t": "Deo กินทุกอย่าง ยกเว้นเต้าหู้เหม็น เนื้อสัตว์ดิบ (ยกเว้นซูชิกับซาชิมิ) หรืออะไรก็ตามที่กลิ่นแรงเกินไป เหมือนของเน่า บางอย่างก็แค่เฉย ๆ"
  },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
@@ -335,9 +335,9 @@
   "en": "12M",
   "t": "12M"
  },
- "a141d6567b33": {
-  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
-  "t": "เนื้อสัตว์ดิบ: ผ่านเด็ดขาด (ยกเว้นซูชิกับซาชิมิ: เขาชอบมาก)"
+ "a22fb19f0223": {
+  "en": "Deo eats everything except stinky tofu, natto, raw meat the steak tartare way (sushi, sashimi and carpaccio are fine), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo กินทุกอย่าง ยกเว้นเต้าหู้เหม็น นัตโตะ เนื้อดิบแบบสเต๊กทาร์ทาร์ (ซูชิ ซาชิมิ และคาร์ปาชโชไม่มีปัญหา) หรืออะไรก็ตามที่กลิ่นแรงเกินไป เหมือนของเน่า บางอย่างก็แค่เฉย ๆ"
  },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
@@ -458,6 +458,10 @@
  "e3ab6096d533": {
   "en": "Dish {n} of {total}",
   "t": "จานที่ {n} จาก {total}"
+ },
+ "e875bc2c649d": {
+  "en": "He tried it once and just couldn’t eat it (he was young and pickier back then).",
+  "t": "เขาเคยลองครั้งหนึ่งแล้วกินไม่ลงจริง ๆ (ตอนนั้นยังเด็กและเลือกกินกว่านี้)"
  },
  "eb607d098a90": {
   "en": "the Philippines",

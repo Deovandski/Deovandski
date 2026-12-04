@@ -7,6 +7,10 @@
   "en": "Where I've eaten",
   "t": "Wo ich gegessen habe"
  },
+ "058e337fe12f": {
+  "en": "Same style as steak tartare: a no.",
+  "t": "Gleiche Art wie Steak Tartar: ein Nein."
+ },
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "Foodie | Deovandski"
@@ -114,10 +118,6 @@
  "466fba24b125": {
   "en": "Wrong: it’s a meh from {who}.",
   "t": "Falsch: Das ist ein „Meh“ von {who}."
- },
- "478d69dd7d55": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
-  "t": "Deo isst alles außer stinkendem Tofu, rohem tierischem Fleisch (Sushi und Sashimi ausgenommen) oder allem mit zu starkem Geruch, wie verdorben. Ein paar Sachen sind einfach meh."
  },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
@@ -335,9 +335,9 @@
   "en": "12M",
   "t": "12M"
  },
- "a141d6567b33": {
-  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
-  "t": "Rohes tierisches Fleisch: auf keinen Fall (außer Sushi und Sashimi: die liebt er)."
+ "a22fb19f0223": {
+  "en": "Deo eats everything except stinky tofu, natto, raw meat the steak tartare way (sushi, sashimi and carpaccio are fine), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo isst alles außer stinkendem Tofu, Natto, rohem Fleisch nach Art von Steak Tartar (Sushi, Sashimi und Carpaccio sind okay) oder allem mit zu starkem Geruch, wie verdorben. Ein paar Sachen sind einfach meh."
  },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
@@ -458,6 +458,10 @@
  "e3ab6096d533": {
   "en": "Dish {n} of {total}",
   "t": "Gericht {n} von {total}"
+ },
+ "e875bc2c649d": {
+  "en": "He tried it once and just couldn’t eat it (he was young and pickier back then).",
+  "t": "Er hat es einmal probiert und konnte es einfach nicht essen (er war jung und wählerischer damals)."
  },
  "eb607d098a90": {
   "en": "the Philippines",

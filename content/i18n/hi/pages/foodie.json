@@ -7,6 +7,10 @@
   "en": "Where I've eaten",
   "t": "जहाँ मैंने खाया है"
  },
+ "058e337fe12f": {
+  "en": "Same style as steak tartare: a no.",
+  "t": "स्टेक टार्टार जैसा ही: ना।"
+ },
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "फ़ूडी | Deovandski"
@@ -114,10 +118,6 @@
  "466fba24b125": {
   "en": "Wrong: it’s a meh from {who}.",
   "t": "ग़लत: {who} के लिए ठीक-ठाक।"
- },
- "478d69dd7d55": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
-  "t": "Deo सब कुछ खाते हैं, सिवाय स्टिंकी टोफ़ू, कच्चे पशु मांस (सुशी और साशिमी छोड़कर), या ऐसी किसी चीज़ के जिसकी गंध बहुत तेज़ हो, सड़े जैसी। कुछ चीज़ें बस ठीक-ठाक हैं।"
  },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
@@ -335,9 +335,9 @@
   "en": "12M",
   "t": "12M"
  },
- "a141d6567b33": {
-  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
-  "t": "कच्चा पशु मांस: बिलकुल नहीं (सुशी और साशिमी छोड़कर: वे उन्हें बहुत पसंद हैं)।"
+ "a22fb19f0223": {
+  "en": "Deo eats everything except stinky tofu, natto, raw meat the steak tartare way (sushi, sashimi and carpaccio are fine), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo सब कुछ खाते हैं, सिवाय स्टिंकी टोफ़ू, नातो, स्टेक टार्टार जैसे कच्चे मांस (सुशी, साशिमी और कार्पाच्चो ठीक हैं), या ऐसी किसी चीज़ के जिसकी गंध बहुत तेज़ हो, सड़े जैसी। कुछ चीज़ें बस ठीक-ठाक हैं।"
  },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
@@ -458,6 +458,10 @@
  "e3ab6096d533": {
   "en": "Dish {n} of {total}",
   "t": "पकवान {n}/{total}"
+ },
+ "e875bc2c649d": {
+  "en": "He tried it once and just couldn’t eat it (he was young and pickier back then).",
+  "t": "उन्होंने एक बार चखा था और बिलकुल नहीं खा पाए (तब वे छोटे थे और खाने में ज़्यादा नख़रेबाज़)।"
  },
  "eb607d098a90": {
   "en": "the Philippines",

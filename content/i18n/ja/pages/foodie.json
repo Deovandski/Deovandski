@@ -7,6 +7,10 @@
   "en": "Where I've eaten",
   "t": "食べてきた場所"
  },
+ "058e337fe12f": {
+  "en": "Same style as steak tartare: a no.",
+  "t": "タルタルステーキと同じタイプ：ナシ。"
+ },
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "フーディー | Deovandski"
@@ -114,10 +118,6 @@
  "466fba24b125": {
   "en": "Wrong: it’s a meh from {who}.",
   "t": "不正解：{who} は「微妙」。"
- },
- "478d69dd7d55": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
-  "t": "Deo は何でも食べる。ただし臭豆腐、生の動物の肉（寿司と刺身は別）、腐ったような強すぎるにおいのものは別。いくつかは「微妙」なだけ。"
  },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
@@ -335,9 +335,9 @@
   "en": "12M",
   "t": "12M"
  },
- "a141d6567b33": {
-  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
-  "t": "生の動物の肉は絶対パス（寿司と刺身は別：大好物）。"
+ "a22fb19f0223": {
+  "en": "Deo eats everything except stinky tofu, natto, raw meat the steak tartare way (sushi, sashimi and carpaccio are fine), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo は何でも食べる。ただし臭豆腐、納豆、タルタルステーキ風の生肉（寿司、刺身、カルパッチョは OK）、腐ったような強すぎるにおいのものは別。いくつかは「微妙」なだけ。"
  },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
@@ -458,6 +458,10 @@
  "e3ab6096d533": {
   "en": "Dish {n} of {total}",
   "t": "{n}/{total} 皿目"
+ },
+ "e875bc2c649d": {
+  "en": "He tried it once and just couldn’t eat it (he was young and pickier back then).",
+  "t": "一度食べてみたけど、どうしても無理だった（まだ若くて好き嫌いが多かった頃）。"
  },
  "eb607d098a90": {
   "en": "the Philippines",

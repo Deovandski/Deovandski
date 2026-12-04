@@ -7,6 +7,10 @@
   "en": "Where I've eaten",
   "t": "Tempat aku pernah makan"
  },
+ "058e337fe12f": {
+  "en": "Same style as steak tartare: a no.",
+  "t": "Gayanya sama dengan steak tartare: tidak."
+ },
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "Foodie | Deovandski"
@@ -114,10 +118,6 @@
  "466fba24b125": {
   "en": "Wrong: it’s a meh from {who}.",
   "t": "Salah: buat {who}, biasa saja."
- },
- "478d69dd7d55": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
-  "t": "Deo makan apa saja kecuali tahu busuk, daging hewan mentah (kecuali sushi dan sashimi), atau apa pun yang baunya terlalu menyengat, seperti busuk. Beberapa hal cuma biasa saja."
  },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
@@ -335,9 +335,9 @@
   "en": "12M",
   "t": "12M"
  },
- "a141d6567b33": {
-  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
-  "t": "Daging hewan mentah: ogah (kecuali sushi dan sashimi: dia suka banget)."
+ "a22fb19f0223": {
+  "en": "Deo eats everything except stinky tofu, natto, raw meat the steak tartare way (sushi, sashimi and carpaccio are fine), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo makan apa saja kecuali tahu busuk, natto, daging mentah ala steak tartare (sushi, sashimi, dan carpaccio aman), atau apa pun yang baunya terlalu menyengat, seperti busuk. Beberapa hal cuma biasa saja."
  },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
@@ -458,6 +458,10 @@
  "e3ab6096d533": {
   "en": "Dish {n} of {total}",
   "t": "Hidangan {n} dari {total}"
+ },
+ "e875bc2c649d": {
+  "en": "He tried it once and just couldn’t eat it (he was young and pickier back then).",
+  "t": "Dia pernah mencobanya sekali dan sama sekali tak bisa memakannya (waktu itu dia masih muda dan lebih pilih-pilih)."
  },
  "eb607d098a90": {
   "en": "the Philippines",

@@ -7,6 +7,10 @@
   "en": "Where I've eaten",
   "t": "내가 먹어 본 곳"
  },
+ "058e337fe12f": {
+  "en": "Same style as steak tartare: a no.",
+  "t": "스테이크 타르타르랑 같은 스타일: 노."
+ },
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "푸디 | Deovandski"
@@ -114,10 +118,6 @@
  "466fba24b125": {
   "en": "Wrong: it’s a meh from {who}.",
   "t": "오답: {who}에겐 그저 그래."
- },
- "478d69dd7d55": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
-  "t": "Deo는 다 먹어. 취두부, 날것인 동물 고기(초밥과 회는 예외), 썩은 것 같은 너무 강한 냄새가 나는 것만 빼고. 몇 가지는 그저 그래."
  },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
@@ -335,9 +335,9 @@
   "en": "12M",
   "t": "12M"
  },
- "a141d6567b33": {
-  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
-  "t": "날것인 동물 고기는 절대 패스(초밥과 회는 예외: 엄청 좋아해)."
+ "a22fb19f0223": {
+  "en": "Deo eats everything except stinky tofu, natto, raw meat the steak tartare way (sushi, sashimi and carpaccio are fine), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo는 다 먹어. 취두부, 낫토, 스테이크 타르타르식 생고기(초밥, 회, 카르파초는 괜찮아), 썩은 것 같은 너무 강한 냄새가 나는 것만 빼고. 몇 가지는 그저 그래."
  },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
@@ -458,6 +458,10 @@
  "e3ab6096d533": {
   "en": "Dish {n} of {total}",
   "t": "{n}/{total}번째 요리"
+ },
+ "e875bc2c649d": {
+  "en": "He tried it once and just couldn’t eat it (he was young and pickier back then).",
+  "t": "한 번 먹어 봤는데 도저히 못 먹었어(그땐 어리고 더 까다로웠지만)."
  },
  "eb607d098a90": {
   "en": "the Philippines",

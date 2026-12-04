@@ -1,11 +1,11 @@
 {
-  "_about": "Would Deo eat it? (#464, #469), the Foodie tab's ▶ Play. Deo's rule: he eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside: he loves them), or anything with too strong a smell, like rotten. `answer` is yes, meh or no. `why` gives the reason for a meh or a no: stinky (stinky tofu, named in his rule), raw, smell, natto, uni or grasshoppers (his words, #469). Each dish's picture is public/foodie-dishes/<id>.svg, drawn by hand in code (no photos).",
+  "_about": "Would Deo eat it? (#464, #469), the Foodie tab's ▶ Play. Deo's rule: he eats everything except stinky tofu, raw animal flesh the steak tartare way (sushi, sashimi and carpaccio are fine: he loves them), or anything with too strong a smell, like rotten. `answer` is yes, meh or no. `why` gives the reason for a meh or a no: stinky (stinky tofu, named in his rule), smell, natto, tartare, yukhoe, uni or grasshoppers (his words, #469). Each dish's picture is public/foodie-dishes/<id>.svg, drawn by hand in code (no photos).",
   "dishes": [
     { "id": "balut", "name": "Balut", "from": "the Philippines", "answer": "yes" },
     { "id": "bibimbap", "name": "Bibimbap", "from": "Korea", "answer": "yes" },
     { "id": "bratwurst", "name": "Bratwurst", "from": "Germany", "answer": "yes" },
     { "id": "butterchicken", "name": "Butter chicken", "from": "India", "answer": "yes" },
-    { "id": "carpaccio", "name": "Beef carpaccio", "from": "Italy", "answer": "no", "why": "raw" },
+    { "id": "carpaccio", "name": "Beef carpaccio", "from": "Italy", "answer": "yes" },
     { "id": "chapulines", "name": "Chapulines (toasted grasshoppers)", "from": "Mexico", "answer": "meh", "why": "grasshoppers" },
     { "id": "croissant", "name": "Croissant", "from": "France", "answer": "yes" },
     { "id": "doner", "name": "Döner kebab", "from": "Türkiye", "answer": "yes" },
@@ -32,8 +32,8 @@
     { "id": "surstromming", "name": "Surströmming (fermented herring)", "from": "Sweden", "answer": "no", "why": "smell" },
     { "id": "sushi", "name": "Sushi", "from": "Japan", "answer": "yes" },
     { "id": "tacos", "name": "Tacos al pastor", "from": "Mexico", "answer": "yes" },
-    { "id": "tartare", "name": "Steak tartare", "from": "France", "answer": "no", "why": "raw" },
+    { "id": "tartare", "name": "Steak tartare", "from": "France", "answer": "no", "why": "tartare" },
     { "id": "uni", "name": "Uni (sea urchin)", "from": "Japan", "answer": "meh", "why": "uni" },
-    { "id": "yukhoe", "name": "Yukhoe (raw beef)", "from": "Korea", "answer": "no", "why": "raw" }
+    { "id": "yukhoe", "name": "Yukhoe (raw beef)", "from": "Korea", "answer": "no", "why": "yukhoe" }
   ]
 }

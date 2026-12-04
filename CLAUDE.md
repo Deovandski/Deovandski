@@ -274,9 +274,9 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
 - **Views:** the tab shows his profile's number (`profile.json`), not the export's photo-view sum, which runs a bit lower.
 - Cooking and Foodie link to each other (a `.see-also` line on each).
 - **▶ Play: Would Deo eat it?** (#464, `content/foodie/would-eat.json`): famous dishes and Deo's answer, yes, meh or no
-  (#469). His rule: he eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside: he loves them), or
-  anything with too strong a smell, like rotten. Durian is a yes, natto a no, sea urchin and toasted grasshoppers a meh
-  (#469). A new dish follows the rule; one it doesn't settle is Deo's call. The pictures are drawn in code (`public/foodie-dishes/`), never photos.
+  (#469). His rule: he eats everything except stinky tofu, raw animal flesh the steak tartare way (sushi, sashimi and
+  carpaccio are fine: he loves them), or anything with too strong a smell, like rotten. Durian and beef carpaccio are a yes,
+  natto, steak tartare and yukhoe a no, sea urchin and toasted grasshoppers a meh (#469). A new dish follows the rule; one it doesn't settle is Deo's call. The pictures are drawn in code (`public/foodie-dishes/`), never photos.
 - **Links** (#464): his Google Maps profile, then the research: why the Japanese and Mediterranean diets come out healthier
   than the Western one, omega-3 vs omega-6 with both sides of the debate, and the science behind the game's no's.
 - Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459).
