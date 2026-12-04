@@ -1,8 +1,4 @@
 {
- "0807a7322a9c": {
-  "en": "Back to Board/Card Games",
-  "t": "보드/카드 게임으로 돌아가기"
- },
  "0db281d513f0": {
   "en": "Win–loss record: mostly wins",
   "t": "승패 기록: 대부분 승리"
@@ -87,6 +83,10 @@
   "en": " Firefly: The Game ",
   "t": "Firefly: The Game"
  },
+ "4fe513a43d1c": {
+  "en": "Board Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
+  "t": "보드게임, Deo의 한 면(놀이): 테이블과 화면 위의 게임, 카드 포함. 그리고 Deo가 재미로 만드는 음악과 그림."
+ },
  "588da03d099f": {
   "en": "Enlarge: Exploding Kittens. The original box and the NSFW deck, Circa 2015",
   "t": "확대: Exploding Kittens. 오리지널 상자와 NSFW 덱, 2015년경"
@@ -139,10 +139,6 @@
   "en": " Splendor ",
   "t": "Splendor"
  },
- "ae3b1ef29ddb": {
-  "en": "Board/Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
-  "t": "보드/카드 게임, Deo의 한 면(놀이): 테이블과 화면 위의 게임, 카드 포함. 그리고 Deo가 재미로 만드는 음악과 그림."
- },
  "b0b2bf730b32": {
   "en": "Match: {place}!",
   "t": "짝 맞춤: {place}!"
@@ -175,6 +171,10 @@
   "en": "Concentration",
   "t": "짝 맞추기"
  },
+ "cbbc9c6fec55": {
+  "en": "Back to Board Games",
+  "t": "보드게임로 돌아가기"
+ },
  "cc8a9c57a9eb": {
   "en": "The photos didn’t load. Check the connection and try again.",
   "t": "사진을 불러오지 못했어요. 연결을 확인하고 다시 시도하세요."
@@ -183,13 +183,13 @@
   "en": "Wins: {n}",
   "t": "승리: {n}"
  },
- "cf865d457f8c": {
-  "en": "Board/Card Games | Deovandski",
-  "t": "보드/카드 게임 | Deovandski"
- },
  "d133fa597d17": {
   "en": "Card games on Amazon",
   "t": "아마존의 카드 게임"
+ },
+ "d1eac84097c2": {
+  "en": "Board Games | Deovandski",
+  "t": "보드게임 | Deovandski"
  },
  "d3bee53656b4": {
   "en": " Magic: The Gathering ",

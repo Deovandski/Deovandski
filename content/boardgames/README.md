@@ -1,6 +1,6 @@
 # Board Games pictures
 
-Board/Card Games › Board Games (#117). One folder per game, named after the game with dashes for spaces
+The Board Games tab (#117, its own tab since #461). One folder per game, named after the game with dashes for spaces
 (`Ticket-to-Ride/`, `Catan/`; a double dash keeps a real hyphen). Each folder becomes a banner with the game's name and
 its pictures under it, like the Cooking tab. Games are shown A to Z.
 

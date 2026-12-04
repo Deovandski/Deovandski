@@ -155,13 +155,13 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
-- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its ▶ Play (#462). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board Games, Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its ▶ Play (#462). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Sub-tabs (the tree's third level)
 
-A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Board Games |
-Card Games on Board/Card Games, Seen live | Wishlist on Concert and Theater & Opera, Movies | TV shows
-on Potato.
+A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Seen live | Wishlist on Concert and
+Theater & Opera, Movies | TV shows on Potato. (Board/Card Games, Developer and Management were split into tabs instead in
+#459 and #461, so every branch has 6.)
 
 - **Data:** list them in the tab's entry in `facets` (`src/lib/facets.ts`) as `subs: [{ id, icon, label, hash }]`, 2 to
   6 of them. `hash` is the link that opens one (`#potato-movies`). Exactly one uses the tab's own link (`#potato`): it opens

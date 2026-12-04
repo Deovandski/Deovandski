@@ -1,8 +1,4 @@
 {
- "0807a7322a9c": {
-  "en": "Back to Board/Card Games",
-  "t": "กลับไปที่บอร์ดเกม/เกมการ์ด"
- },
  "0db281d513f0": {
   "en": "Win–loss record: mostly wins",
   "t": "สถิติแพ้–ชนะ: ชนะเป็นส่วนใหญ่"
@@ -87,6 +83,10 @@
   "en": " Firefly: The Game ",
   "t": "Firefly: The Game"
  },
+ "4fe513a43d1c": {
+  "en": "Board Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
+  "t": "บอร์ดเกม หนึ่งในด้านของ Deo (เล่น): เกมบนโต๊ะและบนจอ รวมถึงการ์ด กับดนตรีและงานศิลปะที่ Deo ทำเล่นๆ"
+ },
  "588da03d099f": {
   "en": "Enlarge: Exploding Kittens. The original box and the NSFW deck, Circa 2015",
   "t": "ขยาย: Exploding Kittens กล่องรุ่นแรกกับสำรับ NSFW, ราวปี 2015"
@@ -139,10 +139,6 @@
   "en": " Splendor ",
   "t": "Splendor"
  },
- "ae3b1ef29ddb": {
-  "en": "Board/Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
-  "t": "บอร์ดเกม/เกมการ์ด หนึ่งในด้านของ Deo (เล่น): เกมบนโต๊ะและบนจอ รวมถึงการ์ด กับดนตรีและงานศิลปะที่ Deo ทำเล่นๆ"
- },
  "b0b2bf730b32": {
   "en": "Match: {place}!",
   "t": "จับคู่ได้: {place}!"
@@ -175,6 +171,10 @@
   "en": "Concentration",
   "t": "เกมจับคู่ภาพ"
  },
+ "cbbc9c6fec55": {
+  "en": "Back to Board Games",
+  "t": "กลับไปที่บอร์ดเกม"
+ },
  "cc8a9c57a9eb": {
   "en": "The photos didn’t load. Check the connection and try again.",
   "t": "โหลดรูปไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
@@ -183,13 +183,13 @@
   "en": "Wins: {n}",
   "t": "ชนะ: {n}"
  },
- "cf865d457f8c": {
-  "en": "Board/Card Games | Deovandski",
-  "t": "บอร์ดเกม/เกมการ์ด | Deovandski"
- },
  "d133fa597d17": {
   "en": "Card games on Amazon",
   "t": "เกมการ์ดบน Amazon"
+ },
+ "d1eac84097c2": {
+  "en": "Board Games | Deovandski",
+  "t": "บอร์ดเกม | Deovandski"
  },
  "d3bee53656b4": {
   "en": " Magic: The Gathering ",
