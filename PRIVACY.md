@@ -14,6 +14,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Bateia's gold vial (the milligrams, pans and colors you've panned), your best recovery and whether you let it use your phone's motion (`bateia`; the motion sensors are read only while you pan, and nothing is sent);
 - Cook the perfect egg's best rating per egg and its sound setting (`perfect-egg`);
 - Temple Keeper's best week score and how many weeks you've played (`temple-keeper`; it reads the Biomarker Lab's own numbers and saves nothing about your body);
+- Defuse the deck's best run, how many decks you've cleared and how many games you've played (`bomb-deck`);
 - Concentration's best tries and time for each setting, how many games you've won, and the last settings you picked (`memory-match`);
 - Stage Fright Karaoke's best score per song, difficulty and control, and its sound setting (`stage-karaoke`; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);
 - Create-a-Spud's last spud (every slider and pick) and its name (`spud-creator`; the picture you download is made in your browser and never uploaded);

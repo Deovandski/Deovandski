@@ -1,0 +1,570 @@
+---
+/**
+ * BombDeck: "Defuse the deck" (#463), the Card Games tab's ▶ Play. A push-your-luck card game in the spirit of the
+ * draw-until-it-blows-up party games, with every card made up and drawn here. Draw one card a turn. Safe cards score;
+ * Peek, Shuffle and Skip go to your hand and help; a Defuse saves you from a bomb once and lets you hide the bomb back in
+ * the deck (top, middle, bottom or anywhere). Draw a bomb with no Defuse and it's over. Clear the whole deck to win.
+ * A meter shows the odds that the next card is a bomb (bombs left over cards left), so the maths is in plain sight.
+ * The best run and the wins are saved in this browser (saveKey).
+ *
+ * Reusable on purpose: no imports; safe to use several times on a page. Nothing runs until a game starts. Its styles
+ * are inline (every class starts with bd__), so only a page that shows the game downloads them, not every tab.
+ *
+ *   <BombDeck saveKey="bomb-deck" />
+ *
+ * Props:
+ *   bombs      bombs in the deck (default 3).
+ *   safe       safe cards (default 20).
+ *   saveKey    local storage key for the best run and wins ('' saves nothing).
+ *   label      what it is, for screen readers.
+ *
+ * Theming: --bd-felt (the table), --bd-card, --bd-ink, --bd-accent, --bd-bomb, --bd-good.
+ *
+ * Accessible: every card in the hand is a button named after what it does; each draw is announced politely in words;
+ * the odds are text, not only a bar. Reduced motion turns the flips and the blast off.
+ */
+interface Props {
+  bombs?: number;
+  safe?: number;
+  saveKey?: string;
+  label?: string;
+}
+const { bombs = 3, safe = 20, saveKey = '', label = 'Defuse the deck: draw cards and dodge the bombs' } = Astro.props;
+const strings: Record<string, string> = {
+  summary: 'Best run {n}',
+  left: '{n} cards left',
+  turns: 'Turns {n}',
+  odds: 'Next card is a bomb: {p}% ({b} in {n})',
+  'name-bomb': 'Bomb',
+  'name-defuse': 'Defuse',
+  'name-peek': 'Peek',
+  'name-shuffle': 'Shuffle',
+  'name-skip': 'Skip',
+  'name-sock': 'Lost sock',
+  'name-yarn': 'Yarn ball',
+  'name-nap': 'Power nap',
+  'name-fish': 'Fish snack',
+  'do-peek': 'Peek: see the top 3 cards',
+  'do-shuffle': 'Shuffle the deck',
+  'do-skip': 'Skip: end your turn without drawing',
+  'do-defuse': 'Defuse: saves you from one bomb',
+  drewSafe: 'You drew {card}. Safe!',
+  drewKeep: 'You drew {card}. It goes in your hand.',
+  drewBomb: 'BOMB! Your Defuse saves you. Where do you hide it?',
+  boom: 'BOOM! A bomb, and no Defuse left.',
+  peeked: 'Top of the deck: {cards}.',
+  peekEmpty: 'The deck is empty.',
+  shuffled: 'Shuffled. Whatever you peeked is gone.',
+  skipped: 'Skipped. Turn over, no card drawn.',
+  hidden: 'The bomb is back in the deck. Good luck.',
+  top: 'On top',
+  middle: 'In the middle',
+  bottom: 'At the bottom',
+  random: 'Anywhere',
+  cleared: 'You cleared the deck! Every bomb dodged.',
+  runOver: 'Run over after {n} turns.',
+  best: 'Best run: {n} turns · wins: {w}',
+  newBest: 'New best!',
+  hand: 'Your hand',
+  handEmpty: 'Nothing in your hand.',
+  draw: 'Draw a card',
+  start: 'Deal me in',
+  again: 'Deal again',
+};
+---
+
+<section class="bd" data-bomb-deck data-save-key={saveKey} data-bombs={bombs} data-safe={safe} aria-label={label}>
+  <div class="bd__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+  </div>
+  <div class="bd__table" data-no-zoom>
+    <div class="bd__top">
+      <span data-left></span>
+      <span data-turns></span>
+    </div>
+    <div class="bd__odds" data-odds-box hidden>
+      <span class="bd__odds-bar" aria-hidden="true"><span data-odds-fill></span></span>
+      <span class="bd__odds-text" data-odds></span>
+    </div>
+
+    <div class="bd__middle">
+      <div class="bd__deck" aria-hidden="true">
+        <span class="bd__back"></span><span class="bd__back"></span><span class="bd__back"></span>
+      </div>
+      <div class="bd__drawn" data-drawn aria-hidden="true"></div>
+    </div>
+    <div class="bd__peek" data-peek aria-hidden="true" hidden></div>
+
+    <p class="bd__live" data-live aria-live="polite"></p>
+
+    <div class="bd__hide" data-hide hidden>
+      <button type="button" class="bd__btn" data-place="top">On top</button>
+      <button type="button" class="bd__btn" data-place="middle">In the middle</button>
+      <button type="button" class="bd__btn" data-place="bottom">At the bottom</button>
+      <button type="button" class="bd__btn" data-place="random">Anywhere</button>
+    </div>
+
+    <div class="bd__actions" data-actions hidden>
+      <button type="button" class="bd__btn bd__btn--draw" data-draw>Draw a card</button>
+    </div>
+
+    <div class="bd__intro" data-intro>
+      <p>
+        Draw one card a turn. Safe cards score. <strong>Peek</strong>, <strong>Shuffle</strong> and <strong>Skip</strong> help;
+        a <strong>Defuse</strong> saves you from one bomb. Draw a bomb with no Defuse and it's over. Clear the deck to win.
+      </p>
+      <button type="button" class="bd__btn bd__btn--draw" data-start>Deal me in</button>
+    </div>
+    <div class="bd__end" data-end hidden>
+      <p class="bd__big" data-end-title></p>
+      <p data-end-best></p>
+      <button type="button" class="bd__btn bd__btn--draw" data-again>Deal again</button>
+    </div>
+  </div>
+  <div class="bd__hand-box" data-hand-box hidden>
+    <p class="bd__hand-title" data-hand-title>Your hand</p>
+    <div class="bd__hand" data-hand role="group"></div>
+  </div>
+</section>
+
+<style is:inline>
+  .bd {
+    --_felt: var(--bd-felt, #1f5e45);
+    --_card: var(--bd-card, #fffaf0);
+    --_ink: var(--bd-ink, #1b1f2a);
+    --_accent: var(--bd-accent, #f5c518);
+    --_bomb: var(--bd-bomb, #ef4444);
+    --_good: var(--bd-good, #34d399);
+    max-width: 34rem;
+    margin: 0 auto;
+    color: #f4f6fa;
+  }
+  .bd [hidden] {
+    display: none !important;
+  }
+  .bd__table {
+    position: relative;
+    padding: 12px 14px 14px;
+    border-radius: 22px;
+    background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--_felt), #fff 12%), var(--_felt) 70%);
+    border: 6px solid #5a3a22;
+    box-shadow: inset 0 0 0 3px #3e2715, 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+  .bd__top {
+    display: flex;
+    justify-content: space-between;
+    font: 700 0.85rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .bd__odds {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .bd__odds-bar {
+    display: block;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .bd__odds-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--_accent), var(--_bomb));
+    transition: width 0.3s;
+  }
+  .bd__middle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 10.5rem;
+    margin: 6px 0;
+  }
+  .bd__deck {
+    position: relative;
+    width: 5.6rem;
+    height: 8rem;
+  }
+  .bd__back {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    border: 3px solid var(--_ink);
+    background: repeating-linear-gradient(45deg, #b91c1c 0 6px, #7f1d1d 6px 12px);
+  }
+  .bd__back:nth-child(2) {
+    transform: translate(3px, -3px);
+  }
+  .bd__back:nth-child(3) {
+    transform: translate(6px, -6px);
+  }
+  .bd__drawn {
+    width: 5.6rem;
+    height: 8rem;
+  }
+  .bd__card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    border-radius: 10px;
+    border: 3px solid var(--_ink);
+    background: var(--_card);
+    color: var(--_ink);
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    animation: bd-flip 0.3s ease-out;
+  }
+  .bd__card svg {
+    width: 100%;
+    height: 100%;
+  }
+  .bd__card--bomb {
+    background: #fee2e2;
+  }
+  .bd__card--defuse {
+    background: #dcfce7;
+  }
+  .bd__card--action {
+    background: #e0f2fe;
+  }
+  .bd__peek {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 6px;
+  }
+  .bd__peek .bd__card {
+    width: 3.8rem;
+    height: 5.4rem;
+    font-size: 0.6rem;
+  }
+  .bd__live {
+    min-height: 1.4em;
+    margin: 4px 0 8px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .bd__btn {
+    font: inherit;
+    font-weight: 800;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 3px solid var(--_ink);
+    background: #f4f6fa;
+    color: var(--_ink);
+    cursor: pointer;
+  }
+  .bd__btn--draw {
+    background: var(--_accent);
+    font-size: 1.05rem;
+  }
+  .bd__hide,
+  .bd__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .bd__intro,
+  .bd__end {
+    text-align: center;
+  }
+  .bd__intro p {
+    line-height: 1.45;
+    margin: 0 0 0.8rem;
+  }
+  .bd__big {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0 0 0.3rem;
+  }
+  .bd__hand-box {
+    margin-top: 10px;
+  }
+  .bd__hand-title {
+    margin: 0 0 6px;
+    font-weight: 800;
+    color: var(--bd-hand-title, inherit);
+  }
+  .bd__hand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bd__hand-card {
+    width: 4.6rem;
+    height: 6.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .bd__hand-card:disabled {
+    cursor: default;
+    opacity: 0.85;
+  }
+  .bd__hand-card:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 3px;
+  }
+  .bd__hand-card .bd__card {
+    font-size: 0.62rem;
+  }
+  .bd.is-boom .bd__table {
+    animation: bd-shake 0.45s;
+    background: radial-gradient(circle at 50% 45%, #fde68a, #f97316 30%, #7f1d1d 75%);
+  }
+  @keyframes bd-flip {
+    from {
+      transform: rotateY(90deg);
+    }
+  }
+  @keyframes bd-shake {
+    20% {
+      transform: translate(-6px, 2px);
+    }
+    40% {
+      transform: translate(6px, -2px);
+    }
+    60% {
+      transform: translate(-4px, 1px);
+    }
+    80% {
+      transform: translate(3px, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bd__card,
+    .bd.is-boom .bd__table {
+      animation: none;
+    }
+    .bd__odds-bar span {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Kind = 'bomb' | 'defuse' | 'peek' | 'shuffle' | 'skip' | 'sock' | 'yarn' | 'nap' | 'fish';
+  const SAFE: Kind[] = ['sock', 'yarn', 'nap', 'fish'];
+  const ACTIONS: Kind[] = ['peek', 'shuffle', 'skip'];
+  const ink = '#1b1f2a';
+  // Each card's picture, drawn in a 60 x 60 box.
+  const ART: Record<Kind, string> = {
+    bomb: `<circle cx="28" cy="36" r="18" fill="${ink}"/><rect x="34" y="12" width="9" height="9" rx="2" fill="#555" transform="rotate(35 38 16)"/><path d="M42 12q6-8 12-2" fill="none" stroke="#a16207" stroke-width="2.5"/><path d="M54 6l2-4M56 10l4 0M53 3l-1-3" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="29" r="4" fill="#fff" opacity=".5"/>`,
+    defuse: `<path d="M14 50l14-18M46 50L32 32" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="28" r="4" fill="${ink}"/><path d="M26 26L18 8M34 26l8-18" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>`,
+    peek: `<path d="M6 30q24-22 48 0q-24 22-48 0z" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="30" cy="30" r="9" fill="#0ea5e9" stroke="${ink}" stroke-width="3"/><circle cx="30" cy="30" r="4" fill="${ink}"/>`,
+    shuffle: `<path d="M8 20h12c10 0 14 20 24 20h8M8 40h12c10 0 14-20 24-20h8" fill="none" stroke="${ink}" stroke-width="4"/><path d="M48 14l8 6-8 6M48 34l8 6-8 6" fill="none" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`,
+    skip: `<path d="M10 44q6-28 34-26" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><path d="M38 8l10 10-12 6" fill="none" stroke="${ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="8" y="46" width="44" height="6" rx="3" fill="#94a3b8"/>`,
+    sock: `<path d="M22 6h16v26l10 10q4 8-4 12l-6 2q-6 2-10-4L20 40q-2-4 2-8z" fill="#a78bfa" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M22 14h16" stroke="#fff" stroke-width="4"/>`,
+    yarn: `<circle cx="30" cy="30" r="18" fill="#f472b6" stroke="${ink}" stroke-width="3"/><path d="M16 22q14 6 28-2M14 32q16 8 32-2M20 44q10-14 22-26" fill="none" stroke="#9d174d" stroke-width="2.5"/><path d="M46 40q8 6 10 14" fill="none" stroke="#f472b6" stroke-width="3"/>`,
+    nap: `<path d="M8 44q22-16 44 0z" fill="#fde68a" stroke="${ink}" stroke-width="3"/><text x="30" y="26" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="${ink}">Z</text><text x="42" y="14" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="${ink}">z</text>`,
+    fish: `<path d="M8 30q16-16 34 0q-18 16-34 0z" fill="#38bdf8" stroke="${ink}" stroke-width="3"/><path d="M42 30l12-10v20z" fill="#38bdf8" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="27" r="2.5" fill="${ink}"/>`,
+  };
+  const tone = (k: Kind) => (k === 'bomb' ? 'bomb' : k === 'defuse' ? 'defuse' : ACTIONS.includes(k) ? 'action' : 'safe');
+  const shuffle = <T,>(a: T[]) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-bomb-deck]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const words: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>('.bd__strings [data-k]').forEach((el) => (words[el.dataset.k!] = el.textContent ?? ''));
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const name = (k: Kind) => msg(`name-${k}`);
+    const bombs = Number(root.dataset.bombs) || 3;
+    const safe = Number(root.dataset.safe) || 20;
+    const saveKey = root.dataset.saveKey ?? '';
+    const loc = document.documentElement.lang || 'en';
+    const load = (): { best?: number; wins?: number; games?: number } => {
+      if (!saveKey) return {};
+      try {
+        return JSON.parse(localStorage.getItem(saveKey) ?? '{}') ?? {};
+      } catch {
+        return {};
+      }
+    };
+    const store = (s: object) => {
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(s));
+      } catch {
+        /* private mode: play on without saving */
+      }
+    };
+
+    let deck: Kind[] = [];
+    let hand: Kind[] = [];
+    let turns = 0;
+    let playing = false;
+    let hiding = false;
+
+    const card = (k: Kind) => `<span class="bd__card bd__card--${tone(k)}"><span>${name(k)}</span><svg viewBox="0 0 60 60" aria-hidden="true">${ART[k]}</svg></span>`;
+    const say = (t: string) => ($('[data-live]').textContent = t);
+
+    const paint = () => {
+      $('[data-left]').textContent = msg('left', { n: deck.length });
+      $('[data-turns]').textContent = msg('turns', { n: turns });
+      const b = deck.filter((k) => k === 'bomb').length;
+      const p = deck.length ? (b / deck.length) * 100 : 0;
+      $('[data-odds]').textContent = msg('odds', { p: p.toLocaleString(loc, { maximumFractionDigits: 1 }), b, n: deck.length });
+      $('[data-odds-fill]').style.width = `${p}%`;
+      const box = $('[data-hand]');
+      box.replaceChildren();
+      const order: Kind[] = ['defuse', 'peek', 'shuffle', 'skip'];
+      hand
+        .slice()
+        .sort((a, b2) => order.indexOf(a) - order.indexOf(b2))
+        .forEach((k) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bd__hand-card';
+          btn.dataset.kind = k;
+          btn.innerHTML = card(k);
+          btn.setAttribute('aria-label', msg(`do-${k}`));
+          btn.title = msg(`do-${k}`);
+          btn.disabled = !playing || hiding || k === 'defuse';
+          box.append(btn);
+        });
+      $('[data-hand-title]').textContent = hand.length ? msg('hand') : msg('handEmpty');
+      $<HTMLButtonElement>('[data-draw]').disabled = !playing || hiding;
+    };
+
+    const showDrawn = (k: Kind | null) => {
+      $('[data-drawn]').innerHTML = k ? card(k) : '';
+    };
+    const hidePeek = () => {
+      $('[data-peek]').hidden = true;
+      $('[data-peek]').replaceChildren();
+    };
+
+    const finish = (won: boolean) => {
+      playing = false;
+      const save = load();
+      const isBest = turns > (save.best ?? 0);
+      const best = Math.max(turns, save.best ?? 0);
+      const wins = (save.wins ?? 0) + (won ? 1 : 0);
+      store({ best, wins, games: (save.games ?? 0) + 1 });
+      $('[data-actions]').hidden = true;
+      $('[data-end-title]').textContent = won ? msg('cleared') : msg('runOver', { n: turns });
+      $('[data-end-best]').textContent = (isBest ? `${msg('newBest')} ` : '') + msg('best', { n: best, w: wins });
+      $('[data-end]').hidden = false;
+      paint();
+      $<HTMLButtonElement>('[data-again]').focus({ preventScroll: true });
+    };
+
+    const draw = () => {
+      if (!playing || hiding || !deck.length) return;
+      hidePeek();
+      const k = deck.shift()!;
+      showDrawn(k);
+      if (k === 'bomb') {
+        const d = hand.indexOf('defuse');
+        if (d < 0) {
+          say(msg('boom'));
+          root.classList.add('is-boom');
+          return finish(false);
+        }
+        hand.splice(d, 1);
+        hiding = true;
+        say(msg('drewBomb'));
+        $('[data-actions]').hidden = true;
+        $('[data-hide]').hidden = false;
+        paint();
+        $<HTMLButtonElement>('[data-place="random"]').focus({ preventScroll: true });
+        return;
+      }
+      turns += 1;
+      if (SAFE.includes(k)) say(msg('drewSafe', { card: name(k) }));
+      else {
+        hand.push(k);
+        say(msg('drewKeep', { card: name(k) }));
+      }
+      if (!deck.length) return finish(true);
+      paint();
+    };
+
+    const place = (where: string) => {
+      if (!hiding) return;
+      const n = deck.length;
+      const at = where === 'top' ? 0 : where === 'bottom' ? n : where === 'middle' ? Math.floor(n / 2) : Math.floor(Math.random() * (n + 1));
+      deck.splice(at, 0, 'bomb');
+      hiding = false;
+      turns += 1;
+      $('[data-hide]').hidden = true;
+      $('[data-actions]').hidden = false;
+      say(msg('hidden'));
+      paint();
+    };
+
+    const play = (k: Kind) => {
+      if (!playing || hiding) return;
+      const i = hand.indexOf(k);
+      if (i < 0 || k === 'defuse') return;
+      hand.splice(i, 1);
+      if (k === 'peek') {
+        const top = deck.slice(0, 3);
+        const box = $('[data-peek]');
+        box.innerHTML = top.map(card).join('');
+        box.hidden = !top.length;
+        say(top.length ? msg('peeked', { cards: top.map(name).join(', ') }) : msg('peekEmpty'));
+      } else if (k === 'shuffle') {
+        deck = shuffle(deck);
+        hidePeek();
+        say(msg('shuffled'));
+      } else if (k === 'skip') {
+        hidePeek();
+        turns += 1;
+        showDrawn(null);
+        say(msg('skipped'));
+      }
+      paint();
+    };
+
+    const start = () => {
+      root.classList.remove('is-boom');
+      const safes = Array.from({ length: safe }, (_, i) => SAFE[i % SAFE.length]);
+      deck = shuffle([...Array(bombs).fill('bomb'), 'defuse', 'peek', 'peek', 'shuffle', 'shuffle', 'skip', 'skip', ...safes] as Kind[]);
+      hand = ['defuse', ...shuffle(ACTIONS).slice(0, 2)];
+      turns = 0;
+      playing = true;
+      hiding = false;
+      hidePeek();
+      showDrawn(null);
+      $('[data-intro]').hidden = true;
+      $('[data-end]').hidden = true;
+      $('[data-hide]').hidden = true;
+      $('[data-actions]').hidden = false;
+      $('[data-odds-box]').hidden = false;
+      $('[data-hand-box]').hidden = false;
+      say('');
+      paint();
+      $<HTMLButtonElement>('[data-draw]').focus({ preventScroll: true });
+    };
+
+    $('[data-start]').addEventListener('click', start);
+    $('[data-again]').addEventListener('click', start);
+    $('[data-draw]').addEventListener('click', draw);
+    root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach((b) => b.addEventListener('click', () => place(b.dataset.place!)));
+    $('[data-hand]').addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-kind]');
+      if (btn && !btn.disabled) play(btn.dataset.kind as Kind);
+    });
+  });
+</script>

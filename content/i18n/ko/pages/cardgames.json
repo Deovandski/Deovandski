@@ -1,10 +1,198 @@
 {
+ "0446f2cd2b6c": {
+  "en": "BOMB! Your Defuse saves you. Where do you hide it?",
+  "t": "폭탄! 해체가 구해 줬어. 어디에 숨길래?"
+ },
+ "0c453e0fe0fd": {
+  "en": "Nothing in your hand.",
+  "t": "손패가 없어."
+ },
+ "120c1a194213": {
+  "en": "Deal again",
+  "t": "다시 돌리기"
+ },
+ "1773597843b8": {
+  "en": "At the bottom",
+  "t": "맨 아래"
+ },
+ "237a5e36bc64": {
+  "en": " Shuffling, and why seven riffles mix a deck (Wikipedia) ",
+  "t": "카드 섞기, 그리고 리플 셔플 일곱 번이면 섞이는 이유(위키백과)"
+ },
+ "2a3572e9cc52": {
+  "en": "You cleared the deck! Every bomb dodged.",
+  "t": "덱을 다 비웠어! 폭탄을 전부 피했어."
+ },
+ "2eb97859dddf": {
+  "en": "Your hand",
+  "t": "내 손패"
+ },
+ "39ed6229493a": {
+  "en": "Fish snack",
+  "t": "생선 간식"
+ },
+ "41c60d9422e7": {
+  "en": "Defuse the deck",
+  "t": "덱 해체"
+ },
+ "438dc7d5b6b7": {
+  "en": "The bomb is back in the deck. Good luck.",
+  "t": "폭탄이 덱으로 돌아갔어. 행운을 빌어."
+ },
+ "53dfa6cc6eaf": {
+  "en": "Best run {n}",
+  "t": "최고 {n}턴"
+ },
+ "548d1a62d2ff": {
+  "en": " Hypergeometric distribution: the odds of drawing without putting back (Wikipedia) ",
+  "t": "초기하 분포: 되돌려 놓지 않고 뽑을 때의 확률(위키백과)"
+ },
  "5b1139dc5613": {
   "en": "Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "카드 게임, Deo의 한 면(놀이): 테이블과 화면 위의 게임, 카드 포함. 그리고 Deo가 재미로 만드는 음악과 그림."
  },
+ "5b772b7bfd0a": {
+  "en": "Shuffle",
+  "t": "섞기"
+ },
+ "5e470422cee0": {
+  "en": "BOOM! A bomb, and no Defuse left.",
+  "t": "쾅! 폭탄인데 해체가 없어."
+ },
+ "605737e763b3": {
+  "en": "Lost sock",
+  "t": "잃어버린 양말"
+ },
+ "614c56dd2be2": {
+  "en": "Skip: end your turn without drawing",
+  "t": "건너뛰기: 뽑지 않고 턴 종료"
+ },
+ "62b2eeaa6581": {
+  "en": "Skipped. Turn over, no card drawn.",
+  "t": "건너뛰었어. 카드 없이 턴 종료."
+ },
+ "636f64f7fba5": {
+  "en": "Draw a card a turn and dodge the bombs. The meter shows the odds that the next card blows up.",
+  "t": "한 턴에 한 장씩 뽑고 폭탄을 피해. 게이지는 다음 카드가 터질 확률이야."
+ },
+ "65f4a64e7ebd": {
+  "en": "Peek: see the top 3 cards",
+  "t": "엿보기: 맨 위 3장을 봐"
+ },
+ "669ba013f465": {
+  "en": "Draw a card",
+  "t": "카드 뽑기"
+ },
+ "677bb40bb225": {
+  "en": "Deal me in",
+  "t": "패 돌려"
+ },
+ "6ddb08949e42": {
+  "en": "In the middle",
+  "t": "가운데"
+ },
+ "7904e933610a": {
+  "en": "You drew {card}. Safe!",
+  "t": "{card}을(를) 뽑았어. 안전!"
+ },
+ "7cdf109cf66c": {
+  "en": "Back to Card Games",
+  "t": "카드 게임로 돌아가기"
+ },
+ "899c1444562e": {
+  "en": "{n} cards left",
+  "t": "{n}장 남음"
+ },
+ "8ac8460310e2": {
+  "en": "Run over after {n} turns.",
+  "t": "{n}턴 만에 끝."
+ },
  "8d619c95acf3": {
   "en": "Card Games | Deovandski",
   "t": "카드 게임 | Deovandski"
+ },
+ "8e75bb0f1b3e": {
+  "en": "Turns {n}",
+  "t": "턴 {n}"
+ },
+ "9a8fe7e2bcfe": {
+  "en": "Defuse the deck: turn your phone sideways",
+  "t": "덱 해체: 휴대폰을 가로로 돌려 줘"
+ },
+ "9f5e2311a8b8": {
+  "en": "Power nap",
+  "t": "낮잠"
+ },
+ "a56f90d604c7": {
+  "en": "Yarn ball",
+  "t": "털실 뭉치"
+ },
+ "a8ba7574e0e2": {
+  "en": "Defuse",
+  "t": "해체"
+ },
+ "a908674060b4": {
+  "en": "Next card is a bomb: {p}% ({b} in {n})",
+  "t": "다음 카드가 폭탄일 확률: {p}% ({n}장 중 {b}장)"
+ },
+ "ac0b5b87f254": {
+  "en": "Defuse: saves you from one bomb",
+  "t": "해체: 폭탄에서 한 번 구해 줘"
+ },
+ "b0bd4f41351a": {
+  "en": " Gambler’s fallacy: a safe streak doesn’t make a bomb “due” (Wikipedia) ",
+  "t": "도박사의 오류: 안전이 이어져도 폭탄이 “나올 차례”가 되진 않아(위키백과)"
+ },
+ "b4068697aef2": {
+  "en": "Peek",
+  "t": "엿보기"
+ },
+ "bf024f9eeb2e": {
+  "en": "Shuffled. Whatever you peeked is gone.",
+  "t": "섞었어. 엿본 건 무효야."
+ },
+ "c1c836445f2a": {
+  "en": "On top",
+  "t": "맨 위"
+ },
+ "c5b61a847cb5": {
+  "en": "Shuffle the deck",
+  "t": "덱 섞기"
+ },
+ "cb5fc0532bb8": {
+  "en": "Defuse the deck: draw cards and dodge the bombs",
+  "t": "덱 해체: 카드를 뽑고 폭탄을 피해"
+ },
+ "cdf9bbefc769": {
+  "en": "Anywhere",
+  "t": "아무 데나"
+ },
+ "d5bf9d845ab9": {
+  "en": "Bomb",
+  "t": "폭탄"
+ },
+ "deb033d7e104": {
+  "en": "Best run: {n} turns · wins: {w}",
+  "t": "최고: {n}턴 · 승리: {w}"
+ },
+ "dfd972aba623": {
+  "en": "The deck is empty.",
+  "t": "덱이 비었어."
+ },
+ "e4392e79fc8e": {
+  "en": "You drew {card}. It goes in your hand.",
+  "t": "{card}을(를) 뽑았어. 손패로 가."
+ },
+ "e8dd9b535227": {
+  "en": " Exploding Kittens, the game that inspired it (Wikipedia) ",
+  "t": "Exploding Kittens, 영감을 준 게임(위키백과)"
+ },
+ "ed3334028c8d": {
+  "en": "Top of the deck: {cards}.",
+  "t": "덱 맨 위: {cards}."
+ },
+ "edff8fea4feb": {
+  "en": "\nDraw one card a turn. Safe cards score. <strong>Peek</strong>, <strong>Shuffle</strong> and <strong>Skip</strong> help;\n        a <strong>Defuse</strong> saves you from one bomb. Draw a bomb with no Defuse and it's over. Clear the deck to win.\n",
+  "t": "한 턴에 한 장씩 뽑아. 안전한 카드는 점수야. <strong>엿보기</strong>, <strong>섞기</strong>, <strong>건너뛰기</strong>가 도움이 되고, <strong>해체</strong>는 폭탄에서 한 번 구해 줘. 해체 없이 폭탄을 뽑으면 끝. 덱을 다 비우면 승리."
  }
 }
