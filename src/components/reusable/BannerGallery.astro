@@ -2,7 +2,7 @@
 /**
  * BannerGallery: photos in groups, each group under its own pennant-shaped banner (a title, an optional detail such as
  * a date, and how many photos), with the group's photos in a PhotoGrid below it. Pulled out of DayGallery (#320) for
- * the Board/Card Games tab (#117), where each banner names a game; DayGallery is now a BannerGallery grouped by day.
+ * the Board Games and Card Games tabs (#117), where each banner names a game; DayGallery is now a BannerGallery grouped by day.
  *
  * Usage:
  *   ---
@@ -18,7 +18,7 @@
  *   groups     { id, title, detail?, datetime?, text?, photos }, shown in the order given; groups with no photos are left out.
  *              `text` is a list of plain paragraphs shown under the banner, above the photos (Camping/Hiking's story, #360).
  *   children   optional: a function of the group, whose result shows under that group's banner, after its text and above
- *              its photos (Board/Card Games: the MTG score card and each game's WinLossMeter, #364):
+ *              its photos (Card Games: the MTG score card and each game's WinLossMeter, #364):
  *                <BannerGallery groups={games} name="games">{(g) => g.id === 'catan' && <WinLossMeter value={0.5} />}</BannerGallery>
  *              `detail` is shown in a monospace face after the title and marked translate="no" (a date, a score);
  *              with `datetime` it's a <time>. Photos are PhotoGrid photos ({ src, alt, date?, dateLabel? }).

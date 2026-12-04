@@ -613,7 +613,7 @@ const campTrips = [
   },
 ];
 const dnd = loadSections('content/dnd.md', 'content/dnd');
-// Board/Card Games (#117): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
+// Board Games and Card Games (#117; one tab with two sub-tabs until #461): one folder per game (content/boardgames/<Game-Name>/, content/cardgames/<Game-Name>/), each
 // under a banner with its name, games A to Z; photos named YYYY-MM-DD-HHMMSS-<anything>.jpg, captioned with the date.
 // An optional games.json in the folder gives each game folder its real name where a folder can't (colons) and its
 // win/loss record for the WinLossMeter under its banner (#364): { "Firefly-The-Game": { "name": "Firefly: The Game",
@@ -698,7 +698,6 @@ const { only } = Astro.props;
               >
                 <span class="tree__disc" aria-hidden="true">{b.icon}</span>
                 <span class="tree__label">{b.label}</span>
-                <span class="tree__count" data-count>{b.items.length === 1 ? '1 facet' : `${b.items.length} facets`}</span>
                 <svg class="tree__chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
               </button>
             </div>
@@ -793,7 +792,6 @@ const { only } = Astro.props;
   <p class="pick" id="pick-hint">Pick a branch above to grow the tree.</p>
   <!-- Read by the tree script when a branch ends up with one facet; in the page so it gets translated (#87).
        i18n-shared keeps its translation in _shared.json. -->
-  <span hidden class="i18n-shared" data-count-one>1 facet</span>
   <!-- ▶ Play's two labels, read by the script so they get translated too. -->
   <span hidden data-play-label="play">Play</span><span hidden data-play-label="hide">Hide</span>
 
@@ -1103,6 +1101,11 @@ const { only } = Astro.props;
       share YouTube Shorts/videos on RCS.
     </p>
     </div>
+    <p class="see-also">
+      🍽️ The one leftover from my influencer days: <a href="#foodie">Foodie</a>. It stayed because it’s useful, not me
+      monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human
+      going about his day. No triangulating, no snooping, no bothering me.
+    </p>
   </Fragment>
       ) : (
         <PanelLink id="influencer" />
@@ -1521,24 +1524,30 @@ const { only } = Astro.props;
     <LinksMenu
       id="boardgames-links"
       toggle="external"
-      items={[{ links: boardGameLinks }, { separator: 'Board games on Amazon' }, { links: boardGameShop, style: 'secondary' }, { separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]}
+      items={[{ links: boardGameLinks }, { separator: 'Board games on Amazon' }, { links: boardGameShop, style: 'secondary' }]}
     />
-    <div id="boardgames-board" role="region" aria-labelledby="sub-boardgames-board" data-sub-panel>
-      <div class="story"><p>These are some of my fav board games!</p></div>
-      <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way.">
-        {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
-      </BannerGallery>
-    </div>
-    <div id="boardgames-cards" role="region" aria-labelledby="sub-boardgames-cards" data-sub-panel hidden>
-      <div class="story"><p>These are some of my fav card games!</p></div>
-      <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way.">
-        {(g: { id: string; record?: number | 'off' }) =>
-          g.id === 'magic-the-gathering' ? <MtgScore /> : g.record !== undefined && <WinLossMeter value={g.record} />}
-      </BannerGallery>
-    </div>
+    <div class="story"><p>These are some of my fav board games!</p></div>
+    <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way.">
+      {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
+    </BannerGallery>
   </Fragment>
       ) : (
         <PanelLink id="boardgames" />
+      )}
+    </section>
+
+  <section class="panel" role="region" id="panel-cardgames" aria-labelledby="tab-cardgames" tabindex="0" data-panel="cardgames" hidden={only !== 'cardgames'}>
+      {only === 'cardgames' ? (
+      <Fragment>
+    <LinksMenu id="cardgames-links" toggle="external" items={[{ separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]} />
+    <div class="story"><p>These are some of my fav card games!</p></div>
+    <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way.">
+      {(g: { id: string; record?: number | 'off' }) =>
+        g.id === 'magic-the-gathering' ? <MtgScore /> : g.record !== undefined && <WinLossMeter value={g.record} />}
+    </BannerGallery>
+  </Fragment>
+      ) : (
+        <PanelLink id="cardgames" />
       )}
     </section>
 
@@ -2312,10 +2321,6 @@ const { only } = Astro.props;
       group.remove();
       continue;
     }
-    // Only the number changes, so the built (and translated, #87) word stays. "1 facet" comes from the page too.
-    const count = button.querySelector<HTMLElement>('[data-count]')!;
-    if (facets.length === 1) count.textContent = document.querySelector('[data-count-one]')?.textContent ?? '1 facet';
-    else count.textContent = count.textContent!.replace(/\d+/, String(facets.length));
     branches.push({ id: button.dataset.branch!, button, cell, group, facets, wire: null! });
   }
   const branchLayout = rowLayout(branches.length);
@@ -2637,7 +2642,7 @@ const { only } = Astro.props;
   });
 
   // Old links: #weeb is now #anime, #drummer is now #musician, #biomarkers-rides is now #biomarkers-exercise; #sex is now #lust; #developer (the tab's new name) opens #dev; #dev-games and #life-hacks (sub-tabs until #459) open #gamedev and #hacks; #tv and #movie (the old TV/Movie Potato tabs) open the Potato switch.
-  const renamed: Record<string, string> = { '#weeb': '#anime', '#tv': '#potato', '#movie': '#potato-movies', '#cat': '#pets-peeta', '#sex': '#lust', '#drummer': '#musician', '#biomarkers-rides': '#biomarkers-exercise', '#developer': '#dev', '#dev-games': '#gamedev', '#life-hacks': '#hacks' };
+  const renamed: Record<string, string> = { '#weeb': '#anime', '#tv': '#potato', '#movie': '#potato-movies', '#cat': '#pets-peeta', '#sex': '#lust', '#drummer': '#musician', '#biomarkers-rides': '#biomarkers-exercise', '#developer': '#dev', '#dev-games': '#gamedev', '#life-hacks': '#hacks', '#mtg': '#cardgames' };
   // Opens the facet a link like #death points to, growing its branch. Returns false if the hash isn't a facet.
   function openFromHash(rawHash: string): boolean {
     const hash = renamed[rawHash] ?? rawHash;

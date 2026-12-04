@@ -1,8 +1,4 @@
 {
- "0807a7322a9c": {
-  "en": "Back to Board/Card Games",
-  "t": "العودة إلى ألعاب اللوح/ألعاب الورق"
- },
  "0db281d513f0": {
   "en": "Win–loss record: mostly wins",
   "t": "سجل الفوز والخسارة: فوز في الغالب"
@@ -87,6 +83,10 @@
   "en": " Firefly: The Game ",
   "t": "Firefly: The Game"
  },
+ "4fe513a43d1c": {
+  "en": "Board Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
+  "t": "ألعاب الطاولة، جانب من Deo (اللعب): الألعاب على الطاولة وعلى الشاشة، بما فيها الورق، والموسيقى والفن الذي يصنعه Deo للمتعة."
+ },
  "588da03d099f": {
   "en": "Enlarge: Exploding Kittens. The original box and the NSFW deck, Circa 2015",
   "t": "تكبير: Exploding Kittens. العلبة الأصلية ورزمة NSFW، نحو 2015"
@@ -139,10 +139,6 @@
   "en": " Splendor ",
   "t": "Splendor"
  },
- "ae3b1ef29ddb": {
-  "en": "Board/Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
-  "t": "ألعاب اللوح/ألعاب الورق، جانب من Deo (اللعب): الألعاب على الطاولة وعلى الشاشة، بما فيها الورق، والموسيقى والفن الذي يصنعه Deo للمتعة."
- },
  "b0b2bf730b32": {
   "en": "Match: {place}!",
   "t": "تطابق: {place}!"
@@ -175,6 +171,10 @@
   "en": "Concentration",
   "t": "لعبة الذاكرة"
  },
+ "cbbc9c6fec55": {
+  "en": "Back to Board Games",
+  "t": "العودة إلى ألعاب الطاولة"
+ },
  "cc8a9c57a9eb": {
   "en": "The photos didn’t load. Check the connection and try again.",
   "t": "لم يتم تحميل الصور. تحقّق من الاتصال وحاول مرة أخرى."
@@ -183,13 +183,13 @@
   "en": "Wins: {n}",
   "t": "الانتصارات: {n}"
  },
- "cf865d457f8c": {
-  "en": "Board/Card Games | Deovandski",
-  "t": "ألعاب اللوح/ألعاب الورق | Deovandski"
- },
  "d133fa597d17": {
   "en": "Card games on Amazon",
   "t": "ألعاب الورق على أمازون"
+ },
+ "d1eac84097c2": {
+  "en": "Board Games | Deovandski",
+  "t": "ألعاب الطاولة | Deovandski"
  },
  "d3bee53656b4": {
   "en": " Magic: The Gathering ",

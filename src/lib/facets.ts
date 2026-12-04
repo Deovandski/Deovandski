@@ -10,12 +10,10 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
   { id: 'author', icon: '✍️', label: 'Author' },
   { id: 'aviation', icon: '✈️', label: 'Aviation' },
   { id: 'biomarkers', icon: '🫀', label: 'Biomarker Lab' },
-  { id: 'boardgames', icon: '♟️', label: 'Board/Card Games', subs: [
-    { id: 'board', icon: '♟️', label: 'Board Games', hash: '#boardgames' },
-    { id: 'cards', icon: '🃏', label: 'Card Games', hash: '#mtg' },
-  ] },
+  { id: 'boardgames', icon: '♟️', label: 'Board Games' },
   { id: 'botw', icon: '📼', label: 'BOTW' },
   { id: 'camping', icon: '⛺', label: 'Camping/Hiking' },
+  { id: 'cardgames', icon: '🃏', label: 'Card Games' },
   { id: 'churrasco', icon: '🥩', label: 'Churrasco' },
   { id: 'concert', icon: '🤘', label: 'Concert', subs: [
     { id: 'seen', icon: '🤘', label: 'Seen live', hash: '#concert' },
@@ -65,7 +63,7 @@ export const branches = [
   { id: 'frontrow', icon: '🎟️', label: 'Front Row', blurb: 'What Deo watches: live shows, the diva herself, anime, and the movies and TV worth (or not worth) the time.', facets: ['anime', 'botw', 'concert', 'miku', 'potato', 'theater'] },
   { id: 'hearth', icon: '🏡', label: 'Hearth', blurb: 'Family, pets, flying, the grill, the kitchen, and the body that carries it all.', facets: ['aviation', 'biomarkers', 'churrasco', 'cooking', 'family', 'pets'] },
   { id: 'philosophy', icon: '🧭', label: 'Philosophy', blurb: 'How Deo thinks: mortality, mentoring, discipline, desire and ink.', facets: ['cycling', 'death', 'gym', 'lust', 'mentor', 'tattoo'] },
-  { id: 'play', icon: '🕹️', label: 'Play', blurb: 'Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.', facets: ['boardgames', 'dnd', 'gamer', 'musician', 'painting'] },
+  { id: 'play', icon: '🕹️', label: 'Play', blurb: 'Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.', facets: ['boardgames', 'cardgames', 'dnd', 'gamer', 'musician', 'painting'] },
 ];
 
 // Every facet must sit in exactly one branch, and a branch holds at most 6 (one row of the tree).
