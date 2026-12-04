@@ -967,6 +967,7 @@ const { only } = Astro.props;
       {only === 'hacks' ? (
       <Fragment>
     <LifeHacksFacet />
+    <p class="see-also">🧭 The mindset behind these tools: <a href="#mentor">Mentor</a></p>
   </Fragment>
       ) : (
         <PanelLink id="hacks" />
@@ -1032,6 +1033,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
     <MentorFacet />
+    <p class="see-also">📐 The tools that put it into practice: <a href="#hacks">Life Architect</a></p>
   </Fragment>
       ) : (
         <PanelLink id="mentor" />

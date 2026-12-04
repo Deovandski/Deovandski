@@ -273,6 +273,7 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
   1 km, drawn as a nameless dot. Nothing on the map can be pressed.
 - **Views:** the tab shows his profile's number (`profile.json`), not the export's photo-view sum, which runs a bit lower.
 - Cooking and Foodie link to each other (a `.see-also` line on each).
+- Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459).
 
 ## GitHub stats (Project Management ▶ Play)
 
