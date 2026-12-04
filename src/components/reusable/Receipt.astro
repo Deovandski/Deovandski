@@ -1,0 +1,253 @@
+---
+/**
+ * Receipt: numbers laid out as a thermal-paper till receipt. A shop name, itemized sections with dot leaders, a TOTAL,
+ * footer lines and a (decorative) barcode, on torn zigzag edges. Made for the Foodie tab (#456): his food reviews
+ * "itemized" by stars, meal, dine in or take out and price per person. Plain HTML and CSS: no script.
+ *
+ *   ---
+ *   import Receipt from './reusable/Receipt.astro';
+ *   ---
+ *   <Receipt
+ *     shop="Deo's food tab"
+ *     lines={['Google Maps reviews', '2021–2026']}
+ *     sections={[{ heading: 'Stars', items: [{ label: '★★★★★', value: '×100' }] }]}
+ *     total={{ label: 'Food reviews', value: '116' }}
+ *     footer={['Thank you, come again!']}
+ *     barcode="DEO-LG7"
+ *   />
+ *
+ * Props:
+ *   shop      the name across the top. Required.
+ *   lines     smaller lines under the name (an address, a date).
+ *   sections  [{ heading?, items: [{ label, value, note? }] }]: each item is "label ........ value", note under it.
+ *   total     { label, value }: the big line after a rule.
+ *   extra     more { label, value } lines after the total (tax, tip, change…).
+ *   footer    lines at the bottom, centred.
+ *   barcode   any text: draws a barcode from it (decorative, aria-hidden) with the text under it.
+ *   label     what screen readers call it (default: the shop's name). The items are real text, read in order.
+ *   class     extra class.
+ *
+ * Theming: --receipt-paper (#f4f1e8), --receipt-ink (#2b2b2b), --receipt-faint (#8a857a), --receipt-width (22rem),
+ * --receipt-font (a monospace stack). On pages in Arabic, Hindi, Thai, Chinese, Japanese or Korean it drops the
+ * monospace font (no good glyphs there), like FieldKit. Its words are in the page, so they're translated.
+ * Reusable on purpose: no imports, works several times on a page, nothing moves.
+ */
+interface Item {
+  label: string;
+  value: string;
+  note?: string;
+}
+interface Props {
+  shop: string;
+  lines?: string[];
+  sections?: { heading?: string; items: Item[] }[];
+  total?: { label: string; value: string };
+  extra?: { label: string; value: string }[];
+  footer?: string[];
+  barcode?: string;
+  label?: string;
+  class?: string;
+}
+const { shop, lines = [], sections = [], total, extra = [], footer = [], barcode, label, class: className } = Astro.props;
+
+// A Code-39-ish look: thin and thick bars from each character's code, purely decorative.
+const bars = barcode
+  ? [...barcode].flatMap((ch) => {
+      const c = ch.charCodeAt(0);
+      return [1, 2, 4, 8, 16, 32].map((bit) => (c & bit ? 3 : 1));
+    })
+  : [];
+let x = 0;
+const rects = bars.map((w, i) => {
+  const r = { x, w, fill: i % 2 === 0 };
+  x += w;
+  return r;
+});
+---
+
+<article class:list={['receipt', className]} aria-label={label ?? shop}>
+  <div class="receipt__paper">
+    <header class="receipt__head">
+      <p class="receipt__shop">{shop}</p>
+      {lines.map((l) => <p class="receipt__line">{l}</p>)}
+    </header>
+    {
+      sections.map((s) => (
+        <section class="receipt__section">
+          {s.heading && <h4 class="receipt__heading">{s.heading}</h4>}
+          <ul class="receipt__items">
+            {s.items.map((it) => (
+              <li class="receipt__item">
+                <span class="receipt__label">{it.label}</span>
+                <span class="receipt__dots" aria-hidden="true" />
+                <span class="receipt__value">{it.value}</span>
+                {it.note && <span class="receipt__note">{it.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    {
+      total && (
+        <p class="receipt__total">
+          <span>{total.label}</span>
+          <span>{total.value}</span>
+        </p>
+      )
+    }
+    {
+      extra.length > 0 && (
+        <ul class="receipt__items receipt__extra">
+          {extra.map((it) => (
+            <li class="receipt__item">
+              <span class="receipt__label">{it.label}</span>
+              <span class="receipt__dots" aria-hidden="true" />
+              <span class="receipt__value">{it.value}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {footer.length > 0 && <footer class="receipt__footer">{footer.map((f) => <p>{f}</p>)}</footer>}
+    {
+      barcode && (
+        <div class="receipt__barcode" aria-hidden="true" data-llms-skip>
+          <svg viewBox={`0 0 ${x} 30`} preserveAspectRatio="none">
+            {rects.filter((r) => r.fill).map((r) => <rect x={r.x} y="0" width={r.w} height="30" />)}
+          </svg>
+          <span translate="no">*{barcode}*</span>
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .receipt {
+    --_paper: var(--receipt-paper, #f4f1e8);
+    --_ink: var(--receipt-ink, #2b2b2b);
+    --_faint: var(--receipt-faint, #8a857a);
+    width: min(100%, var(--receipt-width, 22rem));
+    margin-inline: auto;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+  }
+  .receipt__paper {
+    background: var(--_paper);
+    color: var(--_ink);
+    font-family: var(--receipt-font, ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    padding: 1.6rem 1.25rem 1.8rem;
+    /* torn zigzag top and bottom edges */
+    --_zig: 8px;
+    -webkit-mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--_zig) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--_zig) 51% repeat-x;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--_zig) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--_zig) 51% repeat-x;
+  }
+  .receipt p {
+    margin: 0;
+  }
+  .receipt__head {
+    text-align: center;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px dashed var(--_faint);
+    margin-bottom: 0.6rem;
+  }
+  .receipt__shop {
+    font-weight: 800;
+    font-size: 1.15em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .receipt__line {
+    color: var(--_faint);
+  }
+  .receipt__section + .receipt__section {
+    margin-top: 0.55rem;
+  }
+  .receipt__heading {
+    margin: 0 0 0.15rem;
+    font: inherit;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .receipt__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .receipt__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.35rem;
+  }
+  .receipt__dots {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted var(--_faint);
+    transform: translateY(-0.25em);
+  }
+  .receipt__value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .receipt__note {
+    flex-basis: 100%;
+    color: var(--_faint);
+    font-size: 0.9em;
+    padding-inline-start: 1ch;
+  }
+  .receipt__total {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.7rem !important;
+    padding-top: 0.5rem;
+    border-top: 2px dashed var(--_faint);
+    font-weight: 800;
+    font-size: 1.15em;
+    text-transform: uppercase;
+  }
+  .receipt__extra {
+    margin-top: 0.2rem;
+  }
+  .receipt__footer {
+    text-align: center;
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 2px dashed var(--_faint);
+  }
+  .receipt__barcode {
+    margin-top: 0.8rem;
+    text-align: center;
+  }
+  .receipt__barcode svg {
+    display: block;
+    width: 80%;
+    height: 2.6rem;
+    margin: 0 auto 0.2rem;
+    fill: var(--_ink);
+  }
+  .receipt__barcode span {
+    letter-spacing: 0.3em;
+    font-size: 0.8em;
+  }
+  :global(:lang(ar)) .receipt__paper,
+  :global(:lang(hi)) .receipt__paper,
+  :global(:lang(th)) .receipt__paper,
+  :global(:lang(zh)) .receipt__paper,
+  :global(:lang(ja)) .receipt__paper,
+  :global(:lang(ko)) .receipt__paper {
+    font-family: inherit;
+  }
+  :global(:lang(ar)) .receipt__shop,
+  :global(:lang(ar)) .receipt__heading {
+    letter-spacing: 0;
+  }
+</style>

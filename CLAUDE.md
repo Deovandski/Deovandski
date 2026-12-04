@@ -155,7 +155,7 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
-- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Photographer, Cooking, Family, Gym, Concert, Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets and 初音ミク: every tab. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets and 初音ミク: every tab. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Sub-tabs (the tree's third level)
 
@@ -256,6 +256,24 @@ The health numbers come from Deo's Google Health export, refreshed about once a 
   out, even if a future export makes them easy. Adding any metric is Deo's call.
 - **The privacy check must pass** (`npm run takeout -- --check`) before those files are committed.
 
+## Google Maps reviews (Foodie tab, #456)
+
+The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm run foodie -- <Takeout folder>`
+(`scripts/foodie.mjs`) reads a Takeout with **Maps** and **Maps (your places)** and writes `content/foodie/reviews.json`;
+`content/foodie/profile.json` (his Local Guide level, points, contributions and views, and his profile link) and
+`content/foodie/top10.json` (his top 10 places) are written by hand. `src/lib/foodie.ts` is the one source for the tab
+(`FoodieFacet.astro`, with the reusable `DotMap`, `Receipt` and `PlateRings`).
+
+- **Food only:** a review counts as food when Google's restaurant questions came with it (a Food rating, a Meal type or an
+  Order type); hotels answer "Rooms" instead.
+- **No names but the top 10:** the pull never keeps place names, review text, addresses, links, the photos or where they
+  were taken, the Saved lists or "My labeled places" (home). Only `top10.json` names places, and its section stays
+  hidden while it's empty.
+- **The map's one exception to "no places"** (Deo, #456): each food review keeps its place's position rounded to about
+  1 km, drawn as a nameless dot. Nothing on the map can be pressed.
+- **Views:** the tab shows his profile's number (`profile.json`), not the export's photo-view sum, which runs a bit lower.
+- Cooking and Foodie link to each other (a `.see-also` line on each).
+
 ## GitHub stats (Management ▶ Play)
 
 The Management tab's GitHub mission control (`RepoPulse`, #334) reads `content/pm/github-stats.json`, a data pull like
@@ -292,7 +310,7 @@ shows served from `/anime-duels.json`). Every top 39 title must match a show in 
 
 ## Data pulls (one list)
 
-Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history) is listed once, in
+Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history, the Google Maps reviews) is listed once, in
 `content/data-pulls.json` (#401): where it comes from, the command, what it keeps, what it never keeps, the files it writes,
 which field holds the day it was pulled, and the file with the full steps. The Tech Specs page shows a card per pull
 (through `src/lib/pulls.ts`), `scripts/stats.mjs` reads the dates for `/debug/`, and [DATA-PULLS.md](DATA-PULLS.md) points

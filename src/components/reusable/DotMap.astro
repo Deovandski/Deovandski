@@ -1,0 +1,122 @@
+---
+/**
+ * DotMap: a still world map drawn as a halftone of small dots, with your own points glowing on top, bigger where several
+ * fall close together. Made for the Foodie tab (#456): "where I've eaten", nothing clickable, no names, no pop-ups.
+ * Everything is worked out when the site builds: no script, no tiles, no library in the browser. The land is one SVG
+ * path of zero-length strokes (round caps make the dots), about 7 KB gzipped at the default 2° grid.
+ *
+ *   ---
+ *   import DotMap from './reusable/DotMap.astro';
+ *   ---
+ *   <DotMap points={[{ lat: 46.88, lon: -96.79 }, { lat: 35.68, lon: 139.77 }]} label="Places I've reviewed" />
+ *
+ * Props:
+ *   points   [{ lat, lon }]: what to mark. Points within `cluster` degrees of each other become one bigger dot.
+ *   label    what the map shows, read out by screen readers (role="img"). Required.
+ *   step     the land grid, in degrees (default 2). Smaller is finer and heavier.
+ *   cluster  degrees that merge nearby points into one dot (default 1).
+ *   class    extra class.
+ *
+ * Theming: --dot-map-land (land dots, default rgba(140,160,200,.35)), --dot-map-point (#39c5bb), --dot-map-glow
+ * (the glow around points, defaults to the point colour). The map is equirectangular from 84°N to 58°S (no Antarctica).
+ * Reusable on purpose: it imports only world-atlas and topojson-client (already in the site), and works several times on
+ * one page. It doesn't move, so prefers-reduced-motion has nothing to stop.
+ */
+import { feature } from 'topojson-client';
+import land from 'world-atlas/land-110m.json';
+
+interface Props {
+  points: { lat: number; lon: number }[];
+  label: string;
+  step?: number;
+  cluster?: number;
+  class?: string;
+}
+const { points, label, step = 2, cluster = 1, class: className } = Astro.props;
+
+const TOP = 84;
+const BOTTOM = -58;
+const W = 360;
+const H = TOP - BOTTOM;
+
+// Land rings (longitude, latitude), once per build.
+type Ring = number[][];
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const geo = feature(land as any, (land as any).objects.land) as any;
+const rings: Ring[] = [];
+for (const f of geo.features) {
+  const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+  for (const poly of polys) rings.push(...(poly as Ring[]));
+}
+// Even-odd ray casting over every ring: inside an odd number of rings means land (holes are lakes).
+const isLand = (lon: number, lat: number) => {
+  let inside = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+};
+let d = '';
+for (let lat = TOP - step / 2; lat > BOTTOM; lat -= step) {
+  for (let lon = -180 + step / 2; lon < 180; lon += step) {
+    if (isLand(lon, lat)) d += `M${+(lon + 180).toFixed(1)} ${+(TOP - lat).toFixed(1)}h0`;
+  }
+}
+
+// Points, merged into clusters.
+const groups: { lat: number; lon: number; n: number }[] = [];
+for (const p of points) {
+  const g = groups.find((g) => Math.abs(g.lat - p.lat) <= cluster && Math.abs(g.lon - p.lon) <= cluster);
+  if (g) {
+    g.lat = (g.lat * g.n + p.lat) / (g.n + 1);
+    g.lon = (g.lon * g.n + p.lon) / (g.n + 1);
+    g.n += 1;
+  } else groups.push({ lat: p.lat, lon: p.lon, n: 1 });
+}
+groups.sort((a, b) => b.n - a.n);
+const r = (n: number) => +(1.1 + Math.sqrt(n) * 0.55).toFixed(2);
+---
+
+<figure class:list={['dot-map', className]}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
+    <path class="dot-map__land" d={d} stroke-width={step * 0.55} />
+    <g class="dot-map__points">
+      {groups.map((g) => (
+        <g transform={`translate(${+(g.lon + 180).toFixed(2)} ${+(TOP - g.lat).toFixed(2)})`}>
+          <circle class="dot-map__halo" r={r(g.n) * 2.4} />
+          <circle class="dot-map__dot" r={r(g.n)} />
+        </g>
+      ))}
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .dot-map {
+    margin: 0;
+    width: 100%;
+  }
+  .dot-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .dot-map__land {
+    fill: none;
+    stroke: var(--dot-map-land, rgba(140, 160, 200, 0.35));
+    stroke-linecap: round;
+  }
+  .dot-map__halo {
+    fill: var(--dot-map-glow, var(--dot-map-point, #39c5bb));
+    opacity: 0.18;
+  }
+  .dot-map__dot {
+    fill: var(--dot-map-point, #39c5bb);
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 0.35;
+  }
+</style>

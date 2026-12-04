@@ -1,0 +1,194 @@
+---
+/**
+ * PlateRings: up to four scores drawn as rings on a dinner plate, each ring filled to its share of the maximum, with a
+ * fork and knife either side and one number in the middle. Made for the Foodie tab (#456): the average Food, Service and
+ * Atmosphere ratings Google asks for, around the average stars. A legend under it gives every value as text. No script:
+ * the rings fill with a CSS animation when the plate first shows (none with prefers-reduced-motion).
+ *
+ *   ---
+ *   import PlateRings from './reusable/PlateRings.astro';
+ *   ---
+ *   <PlateRings
+ *     rings={[{ label: 'Food', value: 4.71 }, { label: 'Service', value: 4.89 }, { label: 'Atmosphere', value: 4.92 }]}
+ *     center="4.73" centerLabel="average stars" max={5}
+ *   />
+ *
+ * Props:
+ *   rings        [{ label, value }], outermost first (1 to 4).
+ *   max          the full ring (default 5).
+ *   center       the big text in the middle; centerLabel the small line under it.
+ *   digits       decimals shown in the legend (default 2).
+ *   label        what screen readers call the picture (default: every ring and its value, in words).
+ *   cutlery      draw the fork and knife (default true).
+ *   class        extra class.
+ *
+ * Theming: --plate-rim (#e9eef5), --plate-well (#f8fafc), --plate-track (rgba(15,23,42,.08)), --plate-ink (#0f172a),
+ * --plate-1 … --plate-4 (the ring colours: teal, pink, gold, violet), --plate-cutlery (#cbd5e1). Reusable on purpose:
+ * no imports, works several times on a page.
+ */
+interface Props {
+  rings: { label: string; value: number }[];
+  max?: number;
+  center?: string;
+  centerLabel?: string;
+  digits?: number;
+  label?: string;
+  cutlery?: boolean;
+  class?: string;
+}
+const { rings, max = 5, center, centerLabel, digits = 2, label, cutlery = true, class: className } = Astro.props;
+const fmt = (n: number) => n.toFixed(digits);
+const said = label ?? rings.map((r) => `${r.label} ${fmt(r.value)} / ${max}`).join(', ');
+const R0 = 78; // outermost ring radius
+const GAP = 13;
+const C = (r: number) => 2 * Math.PI * r;
+---
+
+<figure class:list={['plate-rings', className]}>
+  <svg viewBox="0 0 300 220" role="img" aria-label={said}>
+    {
+      cutlery && (
+        <g class="plate-rings__cutlery" aria-hidden="true">
+          <path d="M28 40v46c0 6 4 10 9 11v86a4 4 0 0 0 8 0V97c5-1 9-5 9-11V40h-4v40h-4V40h-4v40h-3V40h-4v40h-3V40z" />
+          <path d="M262 40c-10 8-14 30-12 56 1 6 4 9 8 10v77a4 4 0 0 0 8 0V40z" />
+        </g>
+      )
+    }
+    <g transform="translate(150 110)">
+      <circle class="plate-rings__rim" r="104" />
+      <circle class="plate-rings__well" r="92" />
+      {
+        rings.slice(0, 4).map((ring, i) => {
+          const r = R0 - i * GAP;
+          const c = C(r);
+          const share = Math.max(0, Math.min(1, ring.value / max));
+          return (
+            <g class={`plate-rings__ring plate-rings__ring--${i + 1}`}>
+              <circle class="plate-rings__track" r={r} />
+              <circle
+                class="plate-rings__fill"
+                r={r}
+                transform="rotate(-90)"
+                style={`--_c:${c.toFixed(1)};--_off:${(c * (1 - share)).toFixed(1)}`}
+              />
+            </g>
+          );
+        })
+      }
+      {center && <text class="plate-rings__center" y={centerLabel ? 6 : 10}>{center}</text>}
+      {centerLabel && <text class="plate-rings__center-label" y="24">{centerLabel}</text>}
+    </g>
+  </svg>
+  <figcaption>
+    <ul class="plate-rings__legend">
+      {
+        rings.slice(0, 4).map((ring, i) => (
+          <li>
+            <span class={`plate-rings__swatch plate-rings__swatch--${i + 1}`} aria-hidden="true" />
+            <span class="plate-rings__name">{ring.label}</span>
+            <strong>{fmt(ring.value)}</strong>
+            <span class="plate-rings__max">/ {max}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .plate-rings {
+    margin: 0;
+    --_1: var(--plate-1, #39c5bb);
+    --_2: var(--plate-2, #e12885);
+    --_3: var(--plate-3, #f5c518);
+    --_4: var(--plate-4, #8b5cf6);
+  }
+  .plate-rings svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .plate-rings__cutlery {
+    fill: var(--plate-cutlery, #cbd5e1);
+    opacity: 0.85;
+  }
+  .plate-rings__rim {
+    fill: var(--plate-rim, #e9eef5);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  }
+  .plate-rings__well {
+    fill: var(--plate-well, #f8fafc);
+    stroke: rgba(15, 23, 42, 0.06);
+    stroke-width: 2;
+  }
+  .plate-rings__track {
+    fill: none;
+    stroke: var(--plate-track, rgba(15, 23, 42, 0.08));
+    stroke-width: 9;
+  }
+  .plate-rings__fill {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: var(--_c);
+    stroke-dashoffset: var(--_off);
+  }
+  .plate-rings__ring--1 .plate-rings__fill { stroke: var(--_1); }
+  .plate-rings__ring--2 .plate-rings__fill { stroke: var(--_2); }
+  .plate-rings__ring--3 .plate-rings__fill { stroke: var(--_3); }
+  .plate-rings__ring--4 .plate-rings__fill { stroke: var(--_4); }
+  @media (prefers-reduced-motion: no-preference) {
+    .plate-rings__fill {
+      animation: plate-rings-fill 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .plate-rings__ring--2 .plate-rings__fill { animation-delay: 0.12s; }
+    .plate-rings__ring--3 .plate-rings__fill { animation-delay: 0.24s; }
+    .plate-rings__ring--4 .plate-rings__fill { animation-delay: 0.36s; }
+  }
+  @keyframes plate-rings-fill {
+    from { stroke-dashoffset: var(--_c); }
+  }
+  .plate-rings__center {
+    text-anchor: middle;
+    font-size: 26px;
+    font-weight: 800;
+    fill: var(--plate-ink, #0f172a);
+  }
+  .plate-rings__center-label {
+    text-anchor: middle;
+    font-size: 10px;
+    fill: var(--plate-ink, #0f172a);
+    opacity: 0.6;
+  }
+  .plate-rings__legend {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.1rem;
+  }
+  .plate-rings__legend li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  .plate-rings__swatch {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    align-self: center;
+  }
+  .plate-rings__swatch--1 { background: var(--_1); }
+  .plate-rings__swatch--2 { background: var(--_2); }
+  .plate-rings__swatch--3 { background: var(--_3); }
+  .plate-rings__swatch--4 { background: var(--_4); }
+  .plate-rings__max {
+    opacity: 0.6;
+    font-size: 0.85em;
+  }
+</style>

@@ -37,6 +37,9 @@ and a project without translations just shows the English.
 | [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". A row can be a drawer that opens to its list (a genre to its titles). No script. | Anime tab, Taste DNA (#396); Potato tab, both sub-tabs (#414) |
 | [SpudCreator.astro](SpudCreator.astro) + [spud/draw.ts](spud/draw.ts) | Create-a-Spud: a big-budget RPG character creator for a potato. Ten tabs and about 80 sliders and pickers (eye height to two decimals, ancestral dirt, a lump pattern), presets (generic ones, Deo, and #HusbandOutWorld characters), Surprise me, a camera (front, side, back, or drag to turn), a name with a fake "can never change it" pop-up, loading-screen tips between tabs, and a 1080 x 1350 PNG to download with the name on it. All SVG drawn in code. Saves the last spud in local storage. | Potato tab (#416) |
 | [SplitBar.astro](SplitBar.astro) | One bar split into its parts in a fixed, colour-blind-checked colour order, with a legend giving each part's number and share. No script. | Anime tab, Taste DNA (#396) |
+| [DotMap.astro](DotMap.astro) | A still world map drawn as a halftone of small dots, with your own points glowing on top (bigger where several fall close together). Worked out when the site builds: no script, no tiles, nothing to press, about 7 KB gzipped. | Foodie tab, "Where I've eaten" (#456) |
+| [Receipt.astro](Receipt.astro) | Numbers laid out as a thermal-paper till receipt: a shop name, itemized sections with dot leaders, a TOTAL, footer lines and a decorative barcode, on torn zigzag edges. Plain HTML and CSS. | Foodie tab, "The tab, itemized" (#456) |
+| [PlateRings.astro](PlateRings.astro) | Up to four scores as rings on a dinner plate, each filled to its share of the maximum, with a fork and knife and one number in the middle, plus a legend with every value. The rings fill with CSS when shown (none with reduced motion). | Foodie tab, "How it went" (#456) |
 | [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. | Tech Specs page (#401) |
 | [NavMenu.astro](NavMenu.astro) | A site's main menu: a row of pill links while they all fit; when they don't, one button with the current page's name and a ▾ that drops down every link. It measures itself (no fixed breakpoint, #434). Built on `<details>` (works without JavaScript); Esc, a press outside or following a link closes it. | The header on every page (`src/layouts/Base.astro`, #401) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
@@ -1945,6 +1948,85 @@ Songs, difficulty and controls are radio groups; ↑ ↓ (or W S) steer and Esc 
 are announced in a live line. Reduced motion turns off confetti, swaying and flying tomatoes (they land as still splats).
 The microphone is asked for only when you pick it and press start, is never connected to the speakers, and is let go when
 the song ends. The song stops when it scrolls out of view or the page is hidden.
+
+## DotMap
+
+```astro
+---
+import DotMap from './reusable/DotMap.astro';
+---
+<DotMap points={[{ lat: 46.88, lon: -96.79 }, { lat: 35.68, lon: 139.77 }]} label="Places I've reviewed" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `points` | (required) | `[{ lat, lon }]` to mark. Points within `cluster` degrees of each other become one bigger dot. |
+| `label` | (required) | What the map shows, for screen readers (the SVG is `role="img"`). |
+| `step` | `2` | The land grid in degrees. Smaller is finer and heavier. |
+| `cluster` | `1` | Degrees that merge nearby points into one dot. |
+| `class` | none | Extra class. |
+
+The land is one SVG path of zero-length strokes with round caps (the dots), from `world-atlas`'s 1:110m land shapes, tested
+cell by cell when the site builds. Equirectangular, 84°N to 58°S (no Antarctica). Nothing moves and nothing can be pressed.
+Theme with `--dot-map-land`, `--dot-map-point` and `--dot-map-glow`.
+
+## Receipt
+
+```astro
+---
+import Receipt from './reusable/Receipt.astro';
+---
+<Receipt
+  shop="Deo's food tab"
+  lines={['Google Maps reviews', '2021–2026']}
+  sections={[{ heading: 'Stars', items: [{ label: '★★★★★', value: '×99' }] }]}
+  total={{ label: 'Food reviews', value: '116' }}
+  footer={['Thank you, come again!']}
+  barcode="DEO-LG7"
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `shop` | (required) | The name across the top. |
+| `lines` | `[]` | Smaller lines under the name. |
+| `sections` | `[]` | `[{ heading?, items: [{ label, value, note? }] }]`: each item is "label ........ value". |
+| `total` | none | `{ label, value }`, the big line after a rule. |
+| `extra` | `[]` | More `{ label, value }` lines after the total. |
+| `footer` | `[]` | Centred lines at the bottom. |
+| `barcode` | none | Draws a decorative barcode from any text (`aria-hidden`), with the text under it. |
+| `label` | `shop` | What screen readers call it. |
+| `class` | none | Extra class. |
+
+Plain HTML and CSS; the torn edges are a CSS mask. Theme with `--receipt-paper`, `--receipt-ink`, `--receipt-faint`,
+`--receipt-width` and `--receipt-font`. On Arabic, Hindi, Thai, Chinese, Japanese and Korean pages it drops the monospace
+font, like FieldKit. Its words are in the page, so they're translated.
+
+## PlateRings
+
+```astro
+---
+import PlateRings from './reusable/PlateRings.astro';
+---
+<PlateRings
+  rings={[{ label: 'Food', value: 4.71 }, { label: 'Service', value: 4.89 }, { label: 'Atmosphere', value: 4.92 }]}
+  center="4.73★" centerLabel="average stars"
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `rings` | (required) | `[{ label, value }]`, outermost first, 1 to 4. |
+| `max` | `5` | A full ring. |
+| `center`, `centerLabel` | none | The big text in the middle and the small line under it. |
+| `digits` | `2` | Decimals in the legend. |
+| `label` | every ring in words | What screen readers call the picture. |
+| `cutlery` | `true` | Draw the fork and knife. |
+| `class` | none | Extra class. |
+
+The legend under the plate gives every value as text. The rings fill with a CSS animation when the plate first shows, and
+not at all with `prefers-reduced-motion`. Theme with `--plate-rim`, `--plate-well`, `--plate-track`, `--plate-ink`,
+`--plate-cutlery` and `--plate-1` … `--plate-4`.
 
 ## SplitBar
 

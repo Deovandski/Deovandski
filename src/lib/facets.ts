@@ -31,6 +31,7 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
   ] },
   { id: 'family', icon: '👨‍👩‍👦', label: 'Family' },
   { id: 'fishing', icon: '🎣', label: 'Fishing' },
+  { id: 'foodie', icon: '🍽️', label: 'Foodie' },
   { id: 'gamer', icon: '🎮', label: 'Gamer' },
   { id: 'gym', icon: '🏋️', label: 'Gym' },
   { id: 'miku', icon: '🎤', label: '初音ミク', sortAs: 'Hatsune Miku' },
@@ -64,9 +65,9 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
 // No facet opens by default: visitors grow a branch, then pick a facet.
 export const branches = [
   { id: 'craft', icon: '💼', label: 'Craft', blurb: 'What Deo builds, writes, shares and manages.', facets: ['author', 'dev', 'influencer', 'pm'] },
-  { id: 'explorer', icon: '🌏', label: 'Explorer', blurb: 'Where Deo goes and the languages he speaks there.', facets: ['aviation', 'camping', 'fishing', 'multilingual', 'photographer', 'traveler'] },
+  { id: 'explorer', icon: '🌏', label: 'Explorer', blurb: 'Where Deo goes, what he eats there, and the languages he speaks.', facets: ['camping', 'fishing', 'foodie', 'multilingual', 'photographer', 'traveler'] },
   { id: 'frontrow', icon: '🎟️', label: 'Front Row', blurb: 'What Deo watches: live shows, the diva herself, anime, and the movies and TV worth (or not worth) the time.', facets: ['anime', 'botw', 'concert', 'miku', 'potato', 'theater'] },
-  { id: 'hearth', icon: '🏡', label: 'Hearth', blurb: 'Family, pets, the grill, the kitchen, and the body that carries it all.', facets: ['biomarkers', 'churrasco', 'cooking', 'family', 'pets'] },
+  { id: 'hearth', icon: '🏡', label: 'Hearth', blurb: 'Family, pets, flying, the grill, the kitchen, and the body that carries it all.', facets: ['aviation', 'biomarkers', 'churrasco', 'cooking', 'family', 'pets'] },
   { id: 'philosophy', icon: '🧭', label: 'Philosophy', blurb: 'How Deo thinks: mortality, mentoring, discipline, desire and ink.', facets: ['cycling', 'death', 'gym', 'lust', 'mentor', 'tattoo'] },
   { id: 'play', icon: '🕹️', label: 'Play', blurb: 'Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.', facets: ['boardgames', 'dnd', 'gamer', 'musician', 'painting'] },
 ];
