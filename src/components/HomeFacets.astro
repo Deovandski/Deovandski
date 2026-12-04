@@ -345,6 +345,26 @@ const campingLinks: LinkItem[] = [
 const cookingLinks: LinkItem[] = [{ href: 'https://www.youtube.com/@calebhammer', label: 'Caleb Hammer on YouTube' }];
 // Foodie tab (#456): his Google Maps profile (the link lives once, in content/foodie/profile.json).
 const foodieLinks: LinkItem[] = [{ href: foodieProfile.url, label: 'See what I’ve posted to Google Maps' }];
+// Foodie's research (#464): why the Japanese and Mediterranean diets come out healthier than the Western one, the
+// omega-3 vs omega-6 debate (both sides), and the science behind Would Deo eat it?'s two no's: smell and raw meat.
+const foodieDiets: LinkItem[] = [
+  { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4804125/', label: 'Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016)' },
+  { href: 'https://doi.org/10.1056/NEJMoa1800389', label: 'Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018)' },
+  { href: 'https://www.bmj.com/content/364/bmj.l341', label: 'PREDIMED, retracted and republished: still trusted? (BMJ, 2019)' },
+  { href: 'https://doi.org/10.1016/S0140-6736(19)30041-8', label: 'Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019)' },
+];
+const foodieOmega: LinkItem[] = [
+  { href: 'https://pubmed.ncbi.nlm.nih.gov/18408140/', label: 'Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008)' },
+  { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10440636/', label: 'Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022)' },
+  { href: 'https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.108.191627', label: 'The other side: omega-6 is heart-healthy, says the American Heart Association (2009)' },
+  { href: 'https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/', label: 'Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH)' },
+];
+const foodieGame: LinkItem[] = [
+  { href: 'https://en.wikipedia.org/wiki/Stinky_tofu', label: 'Stinky tofu (Wikipedia)' },
+  { href: 'https://en.wikipedia.org/wiki/Cadaverine', label: 'Cadaverine and putrescine: the smell of rotting (Wikipedia)' },
+  { href: 'https://pubmed.ncbi.nlm.nih.gov/28371743/', label: 'Sensory hypersensitivity in adult ADHD' },
+  { href: 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', label: 'Safe cooking temperatures for meat (FoodSafety.gov)' },
+];
 const cookingResearch: LinkItem[] = [
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7543022/', label: 'ADHD and loose, unstructured creativity' },
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4407326/', label: 'Autistic adults and smell' },
@@ -1186,7 +1206,22 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-foodie" aria-labelledby="tab-foodie" tabindex="0" data-panel="foodie" hidden={only !== 'foodie'}>
       {only === 'foodie' ? (
       <Fragment>
-    <LinksMenu id="foodie-links" toggle="external" items={[{ links: foodieLinks }]} />
+    <GimmickPlay tab="foodie">
+      <p slot="intro">Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?</p>
+    </GimmickPlay>
+    <LinksMenu
+      id="foodie-links"
+      toggle="external"
+      items={[
+        { links: foodieLinks },
+        { separator: 'Japanese and Mediterranean diets vs the Western one' },
+        { style: 'secondary', links: foodieDiets },
+        { separator: 'Omega-3 vs omega-6' },
+        { style: 'secondary', links: foodieOmega },
+        { separator: 'Behind Would Deo eat it?' },
+        { style: 'secondary', links: foodieGame },
+      ]}
+    />
     <FoodieFacet />
   </Fragment>
       ) : (

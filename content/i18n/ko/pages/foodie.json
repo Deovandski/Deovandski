@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "영국"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "내가 먹어 본 곳"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "푸디 | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "정답! {who}는 패스."
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "대만"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "방식"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> 먹어"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "해외 (R$, ¥, RM, ₫…)"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "육회(생소고기)"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "피시 앤드 칩스"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "Google 지도 리뷰"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "차풀리네스(구운 메뚜기)"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "분위기"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo는 다 먹어. 취두부, 날것인 동물 고기, 썩은 것 같은 너무 강한 냄새가 나는 것만 빼고."
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "쌀국수"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "브런치"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "푸디로 돌아가기"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "서비스"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "되네르 케밥"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "오답: {who}는 패스."
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "졸로프 라이스"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "힌트: 답은 거의 항상 먹는다야."
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "{total}개 중 {n}개 정답"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "음식 리뷰"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "두리안"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "썩은 것 같은 너무 강한 냄새: 절대 패스."
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "브라트부어스트"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "한국"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "한 판 더"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "날것인 동물 고기: 절대 패스."
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "나폴리 피자"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "점심"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "오메가-3 vs 오메가-6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "1인당 가격"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "피카냐"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "Google 지도 기준, 2026년 12월 4일"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "<span data-who=\"\">Deo</span>는 먹을까?"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "폴란드"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "오메가-3 팩트시트: 비율보다 EPA와 DHA를 올리는 게 더 중요(NIH)"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "감사합니다, 또 오세요!"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "2017년 195개국에서 1,100만 명의 사망이 나쁜 식단 탓(Lancet, 2019)"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "비빔밥"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "Deo는 먹을까? 한 접시씩 맞혀 봐"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "고기의 안전한 조리 온도(FoodSafety.gov)"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "스웨덴"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "오답: {who}는 먹어."
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "세계의 유명 요리가 하나씩 나와: Deo는 먹을까, 아니면 절대 패스?"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "피에로기"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "파에야"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "서구식 식단의 오메가-6 대 오메가-3 비율은 약 16:1, 인류가 진화할 때는 약 1:1(Simopoulos, 2008)"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "취두부(위키백과)"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "푸디, Deo의 한 면(탐험가): Deo가 가는 곳, 그곳에서 먹는 것, 그리고 쓰는 언어."
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "일본식·지중해식 식단 vs 서구식"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "튀르키예"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "하우카르틀(삭힌 상어)"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "올리브유나 견과류를 더한 지중해식: 심장마비, 뇌졸중, 심장 관련 사망 약 30% 감소(PREDIMED, NEJM, 2018)"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "이번 계산서, 항목별로"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "타코 알 파스토르"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "저녁"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "Deo는 먹을까?"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "에스카르고"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "내 전체 리뷰"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "반대 의견: 오메가-6는 심장에 좋다고 미국심장협회(2009)"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "인도"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "Google 지도에 올린 것 보기"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "정답 {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "취두부"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "일본 식생활 지침과 15년간 15% 낮은 사망률(BMJ, 2016)"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "스테이크 타르타르"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "정답! {who}는 먹어."
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "어땠는지"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "라멘"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "버터 치킨"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED, 철회 후 재게재: 여전히 믿을 만할까?(BMJ, 2019)"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "포장"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "아이슬란드"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "소고기 카르파초"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "베이징 덕"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "식사 후 Google이 묻는 세 가지의 평균을, 내 평균 별점을 중심으로 보여 줘."
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "평균 별점"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "세계의 유명 요리가 하나씩 나와. Deo는 먹을까, 아니면 절대 패스?"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "넌 그의 위장을 그보다 더 잘 알아."
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "7개국의 오메가-3 지수: 일본과 한국은 높고 미국은 낮음(2022)"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "다음 요리"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "{place}에서"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "해기스"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "지역 가이드 · 레벨 7"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "동남아시아"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "Deo는 먹을까?: 휴대폰을 가로로 돌려 줘"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "발롯"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "취두부는 그의 안 먹는 목록 1순위야."
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "음식 리뷰"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "푸틴"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "팟타이"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "스코틀랜드"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "{n}/{total}번째 요리"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "필리핀"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "서아프리카"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "나쁘지 않아. 몇 가지 요리에 속았네."
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "나시 르막"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "최고 {n}/10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "6개국에서 음식 리뷰 116개, 2021–2026. 한 곳에 점 하나, 근처에서 여러 곳을 리뷰했으면 더 크게. 여기엔 이름이 없어: 이름은 내 톱 10에만 붙어."
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "카다베린과 푸트레신: 썩는 냄새(위키백과)"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "“Deo는 먹을까?”의 뒷이야기"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "수르스트뢰밍(삭힌 청어)"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> 절대 패스"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "페이조아다"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "첫 번째 요리 내오기"
  }
 }

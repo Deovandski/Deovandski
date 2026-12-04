@@ -47,6 +47,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'temple-keeper', title: 'Temple Keeper', tab: 'biomarkers', tabName: 'Biomarker Lab', n: 32 },
   { id: 'terminal-typer', title: 'Type like a hacker', tab: 'dev', tabName: 'Software Developer', inline: true, n: 19 },
   { id: 'vhs-pile', title: 'VHS pile', tab: 'botw', tabName: 'BOTW', inline: true, n: 14 },
+  { id: 'would-eat', title: 'Would Deo eat it?', tab: 'foodie', tabName: 'Foodie', inline: true, n: 36 },
   { id: 'where-was-deo', title: 'Where in the World Was Deo?', tab: 'traveler', tabName: 'Traveler', inline: true, n: 15 },
   { id: 'whack-a-miku', title: 'Whack-a-Miku', tab: 'miku', tabName: 'Miku', inline: true, n: 16 },
 ];

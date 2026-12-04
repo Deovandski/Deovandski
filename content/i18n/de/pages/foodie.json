@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "Großbritannien"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "Wo ich gegessen habe"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "Foodie | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "Richtig! {who} lehnt ab."
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "Taiwan"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "Wie"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> Würde er essen"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "Im Ausland (R$, ¥, RM, ₫…)"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "Yukhoe (rohes Rind)"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "Fish and Chips"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "Google-Maps-Bewertungen"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "Chapulines (geröstete Heuschrecken)"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "Ambiente"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo isst alles außer stinkendem Tofu, rohem tierischem Fleisch oder allem mit zu starkem Geruch, wie verdorben."
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "Phở"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "Brunch"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "Zurück zu Foodie"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "Service"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "Döner Kebab"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "Falsch: {who} lehnt ab."
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "Jollof-Reis"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "Tipp: Die Antwort ist fast immer Ja."
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "{n} von {total} richtig"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "Essensbewertungen"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "Durian"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "Zu starker Geruch, wie verdorben: auf keinen Fall."
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "Bratwurst"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "Korea"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "Noch eine Runde"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "Rohes tierisches Fleisch: auf keinen Fall."
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "Pizza Napoletana"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "Mittagessen"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "Omega-3 gegen Omega-6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "Preis pro Person"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "Picanha"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "Auf Google Maps, Stand 4. Dezember 2026"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "Würde <span data-who=\"\">Deo</span> das essen?"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "Polen"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "Omega-3-Datenblatt: EPA und DHA zu erhöhen zählt mehr als das Verhältnis (NIH)"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "Danke, beehren Sie uns bald wieder!"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "Schlechte Ernährung hinter 11 Millionen Todesfällen 2017 in 195 Ländern (Lancet, 2019)"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "Bibimbap"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "Würde Deo das essen? Rate Gericht für Gericht"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "Sichere Gartemperaturen für Fleisch (FoodSafety.gov)"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "Schweden"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "Falsch: {who} würde es essen."
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "Berühmte Gerichte aus aller Welt, eins nach dem anderen: Würde Deo es essen, oder auf keinen Fall?"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "Piroggen"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "Paella"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "Westliche Ernährung liegt bei etwa 16:1 Omega-6 zu Omega-3, gegenüber etwa 1:1 in der Evolution des Menschen (Simopoulos, 2008)"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "Stinkender Tofu (Wikipedia)"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "Foodie, eine von Deos Facetten (Entdecker): Wohin Deo reist, was er dort isst und welche Sprachen er spricht."
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "Japanische und mediterrane Ernährung gegen die westliche"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "der Türkei"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "Hákarl (fermentierter Hai)"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "Mittelmeerkost mit Olivenöl oder Nüssen: etwa 30 % weniger Herzinfarkte, Schlaganfälle und Herztode (PREDIMED, NEJM, 2018)"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "Die Rechnung, aufgeschlüsselt"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "Tacos al Pastor"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "Abendessen"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "Würde Deo das essen?"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "Escargots"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "Alle meine Bewertungen"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "Die andere Seite: Omega-6 ist gut fürs Herz, sagt die American Heart Association (2009)"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "Indien"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "Sieh dir an, was ich auf Google Maps gepostet habe"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "Richtig {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "Stinkender Tofu"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "Japans Ernährungsrichtlinien und 15 % weniger Todesfälle in 15 Jahren (BMJ, 2016)"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "Steak Tartar"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "Richtig! {who} würde es essen."
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "Wie es war"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "Ramen"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "Butter Chicken"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED, zurückgezogen und neu veröffentlicht: noch vertrauenswürdig? (BMJ, 2019)"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "Zum Mitnehmen"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "Island"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "Rindercarpaccio"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "Pekingente"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "Die drei Dinge, die Google nach dem Essen fragt, gemittelt, rund um meinen Sterne-Durchschnitt."
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "Sterne im Schnitt"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "Berühmte Gerichte aus aller Welt kommen eins nach dem anderen. Würde Deo es essen, oder auf keinen Fall?"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "Du kennst seinen Magen besser als er selbst."
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "Omega-3-Index in 7 Ländern: Japan und Korea hoch, die USA niedrig (2022)"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "Nächstes Gericht"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "Aus {place}"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "Haggis"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "Local Guide · Level 7"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "Südostasien"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "Würde Deo das essen?: Dreh dein Handy quer"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "Balut"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "Stinkender Tofu steht ganz oben auf seiner Nein-Liste."
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "Essensbewertungen"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "Poutine"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "Pad Thai"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "Schottland"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "Gericht {n} von {total}"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "den Philippinen"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "Westafrika"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "Nicht schlecht. Ein paar Gerichte haben dich reingelegt."
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "Nasi Lemak"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "Bestwert {n} von 10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "116 Essensbewertungen in 6 Ländern, 2021–2026. Ein Punkt pro Ort, größer, wo ich mehr als einen in der Nähe bewertet habe. Keine Namen hier: die gibt es nur für meine Top 10."
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "Cadaverin und Putrescin: der Geruch von Verwesung (Wikipedia)"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "Hinter Würde Deo das essen?"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "Surströmming (fermentierter Hering)"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> Auf keinen Fall"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "Feijoada"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "Erstes Gericht bringen"
  }
 }

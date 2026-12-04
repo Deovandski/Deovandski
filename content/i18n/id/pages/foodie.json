@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "Inggris"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "Tempat aku pernah makan"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "Foodie | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "Benar! {who} menolak."
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "Taiwan"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "Cara"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> Dia mau makan"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "Luar negeri (R$, ¥, RM, ₫…)"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "Yukhoe (daging sapi mentah)"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "Fish and chips"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "Ulasan Google Maps"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "Chapulines (belalang panggang)"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "Suasana"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo makan apa saja kecuali tahu busuk, daging hewan mentah, atau apa pun yang baunya terlalu menyengat, seperti busuk."
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "Phở"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "Brunch"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "Kembali ke Foodie"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "Pelayanan"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "Döner kebab"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "Salah: {who} menolak."
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "Nasi jollof"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "Petunjuk: jawabannya hampir selalu ya."
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "{n} dari {total} benar"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "ulasan makanan"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "Durian"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "Bau terlalu menyengat, seperti busuk: ogah."
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "Bratwurst"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "Korea"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "Satu ronde lagi"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "Daging hewan mentah: ogah."
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "Pizza napoletana"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "Makan siang"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "Omega-3 vs omega-6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "Harga per orang"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "Picanha"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "Di Google Maps, per 4 Desember 2026"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "Apakah <span data-who=\"\">Deo</span> mau makan?"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "Polandia"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "Lembar fakta omega-3: menaikkan EPA dan DHA lebih penting daripada rasionya (NIH)"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "Terima kasih, datang lagi ya!"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "Pola makan buruk di balik 11 juta kematian pada 2017, di 195 negara (Lancet, 2019)"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "Bibimbap"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "Apakah Deo mau makan? Tebak hidangan demi hidangan"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "Suhu memasak yang aman untuk daging (FoodSafety.gov)"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "Swedia"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "Salah: {who} mau makan."
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "Hidangan terkenal dari seluruh dunia, satu per satu: Deo mau makan, atau ogah?"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "Pierogi"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "Paella"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "Pola makan Barat sekitar 16:1 omega-6 banding omega-3, dibanding sekitar 1:1 saat manusia berevolusi (Simopoulos, 2008)"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "Tahu busuk (Wikipedia)"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "Foodie, satu sisi Deo (Penjelajah): ke mana Deo pergi, apa yang ia makan di sana, dan bahasa yang ia gunakan."
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "Pola makan Jepang dan Mediterania vs pola makan Barat"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "Turki"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "Hákarl (hiu fermentasi)"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "Diet Mediterania dengan minyak zaitun atau kacang: sekitar 30% lebih sedikit serangan jantung, stroke, dan kematian karena jantung (PREDIMED, NEJM, 2018)"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "Tagihannya, dirinci"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "Taco al pastor"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "Makan malam"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "Apakah Deo mau makan?"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "Escargot"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "Semua ulasanku"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "Sisi lain: omega-6 baik untuk jantung, kata American Heart Association (2009)"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "India"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "Lihat apa yang kuunggah ke Google Maps"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "Benar {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "Tahu busuk"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "Pedoman makan Jepang dan angka kematian 15% lebih rendah dalam 15 tahun (BMJ, 2016)"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "Steak tartare"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "Benar! {who} mau makan."
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "Bagaimana rasanya"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "Ramen"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "Ayam mentega"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED, ditarik lalu diterbitkan ulang: masih bisa dipercaya? (BMJ, 2019)"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "Bawa pulang"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "Islandia"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "Carpaccio sapi"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "Bebek Peking"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "Tiga hal yang ditanyakan Google setelah makan, dirata-rata, di sekitar rata-rata bintangku."
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "rata-rata bintang"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "Hidangan terkenal dari seluruh dunia keluar satu per satu. Deo mau makan, atau ogah?"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "Kamu lebih kenal perutnya daripada dia sendiri."
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "Indeks Omega-3 di 7 negara: Jepang dan Korea tinggi, AS rendah (2022)"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "Hidangan berikutnya"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "Dari {place}"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "Haggis"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "Local Guide · Level 7"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "Asia Tenggara"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "Apakah Deo mau makan?: putar ponselmu ke posisi menyamping"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "Balut"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "Tahu busuk ada di urutan pertama daftar tidaknya."
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "Ulasan makanan"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "Poutine"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "Pad thai"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "Skotlandia"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "Hidangan {n} dari {total}"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "Filipina"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "Afrika Barat"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "Lumayan. Beberapa hidangan berhasil menipumu."
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "Nasi lemak"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "Terbaik {n} dari 10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "116 ulasan makanan di 6 negara, 2021–2026. Satu titik per tempat, lebih besar di tempat aku mengulas lebih dari satu yang berdekatan. Tak ada nama di sini: nama hanya untuk 10 teratasku."
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "Kadaverin dan putresin: bau pembusukan (Wikipedia)"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "Di balik Apakah Deo mau makan?"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "Surströmming (ikan haring fermentasi)"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> Ogah"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "Feijoada"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "Keluarkan hidangan pertama"
  }
 }

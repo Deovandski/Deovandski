@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "สหราชอาณาจักร"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "ที่ที่ผมเคยไปกิน"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "สายกิน | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "ถูก! {who} ผ่าน"
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "ไต้หวัน"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "แบบไหน"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> เขากิน"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "ต่างประเทศ (R$, ¥, RM, ₫…)"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "ยุกเฮ (เนื้อวัวดิบ)"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "ฟิชแอนด์ชิปส์"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "รีวิวบน Google Maps"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "ชาปูลีเนส (ตั๊กแตนคั่ว)"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "บรรยากาศ"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo กินทุกอย่าง ยกเว้นเต้าหู้เหม็น เนื้อสัตว์ดิบ หรืออะไรก็ตามที่กลิ่นแรงเกินไป เหมือนของเน่า"
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "เฝอ"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "มื้อสาย"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "กลับไปที่สายกิน"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "บริการ"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "โดเนอร์เคบับ"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "ผิด: {who} ผ่าน"
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "ข้าวโจลอฟ"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "คำใบ้: คำตอบแทบจะเป็น “กิน” เสมอ"
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "ถูก {n} จาก {total}"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "รีวิวอาหาร"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "ทุเรียน"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "กลิ่นแรงเกินไป เหมือนของเน่า: ผ่านเด็ดขาด"
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "บราทเวิร์สต์"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "เกาหลี"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "อีกรอบ"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "เนื้อสัตว์ดิบ: ผ่านเด็ดขาด"
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "พิซซ่านาโปลี"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "มื้อกลางวัน"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "โอเมก้า 3 vs โอเมก้า 6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "ราคาต่อคน"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "ปีกาญา"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "บน Google Maps ณ วันที่ 4 ธันวาคม 2026"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "<span data-who=\"\">Deo</span> จะกินไหม?"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "โปแลนด์"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "เอกสารข้อมูลโอเมก้า 3: การเพิ่ม EPA และ DHA สำคัญกว่าสัดส่วน (NIH)"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "ขอบคุณครับ แวะมาใหม่นะ!"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "อาหารแย่ ๆ อยู่เบื้องหลังการตาย 11 ล้านรายในปี 2017 ใน 195 ประเทศ (Lancet, 2019)"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "บิบิมบับ"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "Deo จะกินไหม? ทายทีละจาน"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "อุณหภูมิปรุงเนื้อที่ปลอดภัย (FoodSafety.gov)"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "สวีเดน"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "ผิด: {who} กิน"
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "อาหารชื่อดังจากทั่วโลก ทีละจาน: Deo จะกิน หรือผ่านเด็ดขาด?"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "ปิเอโรกี"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "ปาเอยา"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "อาหารตะวันตกมีโอเมก้า 6 ต่อโอเมก้า 3 ราว 16:1 เทียบกับราว 1:1 ตอนมนุษย์วิวัฒนาการ (Simopoulos, 2008)"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "เต้าหู้เหม็น (วิกิพีเดีย)"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "สายกิน หนึ่งในด้านของ Deo (นักสำรวจ): ที่ที่ Deo ไป สิ่งที่เขากินที่นั่น และภาษาที่เขาพูด"
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "อาหารญี่ปุ่นและเมดิเตอร์เรเนียน vs อาหารตะวันตก"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "ตุรกี"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "เฮาคาร์ล (ฉลามหมัก)"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "อาหารเมดิเตอร์เรเนียนกับน้ำมันมะกอกหรือถั่ว: หัวใจวาย อัมพาต และการตายจากโรคหัวใจลดลงราว 30% (PREDIMED, NEJM, 2018)"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "บิลนี้ แจกแจงทีละรายการ"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "ทาโก้อัลปาสตอร์"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "มื้อเย็น"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "Deo จะกินไหม?"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "หอยทากเอสการ์โก"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "รีวิวทั้งหมดของผม"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "อีกมุมหนึ่ง: โอเมก้า 6 ดีต่อหัวใจ ตามสมาคมโรคหัวใจอเมริกัน (2009)"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "อินเดีย"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "ดูสิ่งที่ผมโพสต์บน Google Maps"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "ถูก {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "เต้าหู้เหม็น"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "แนวทางโภชนาการญี่ปุ่นกับอัตราการตายต่ำลง 15% ใน 15 ปี (BMJ, 2016)"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "สเต๊กทาร์ทาร์"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "ถูก! {who} กิน"
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "เป็นยังไงบ้าง"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "ราเมน"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "ไก่เนย"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED ถูกถอนแล้วตีพิมพ์ใหม่: ยังเชื่อถือได้ไหม? (BMJ, 2019)"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "สั่งกลับบ้าน"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "ไอซ์แลนด์"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "คาร์ปาชโชเนื้อวัว"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "เป็ดปักกิ่ง"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "สามเรื่องที่ Google ถามหลังมื้ออาหาร เฉลี่ยแล้ว แสดงรอบค่าเฉลี่ยดาวของผม"
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "ดาวเฉลี่ย"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "อาหารชื่อดังจากทั่วโลกจะออกมาทีละจาน Deo จะกิน หรือผ่านเด็ดขาด?"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "คุณรู้จักกระเพาะเขาดีกว่าตัวเขาเองอีก"
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "ดัชนีโอเมก้า 3 ใน 7 ประเทศ: ญี่ปุ่นและเกาหลีสูง สหรัฐฯ ต่ำ (2022)"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "จานต่อไป"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "จาก{place}"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "แฮกกิส"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "Local Guide · เลเวล 7"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "เอเชียตะวันออกเฉียงใต้"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "Deo จะกินไหม?: หมุนมือถือเป็นแนวนอน"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "บาลุต"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "เต้าหู้เหม็นคืออันดับหนึ่งในลิสต์ไม่กินของเขา"
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "รีวิวอาหาร"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "ปูทีน"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "ผัดไทย"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "สกอตแลนด์"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "จานที่ {n} จาก {total}"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "ฟิลิปปินส์"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "แอฟริกาตะวันตก"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "ไม่เลว มีบางจานหลอกคุณได้"
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "นาซิเลอมัก"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "ดีที่สุด {n} จาก 10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "รีวิวอาหาร 116 รายการใน 6 ประเทศ 2021–2026 จุดละหนึ่งที่ ใหญ่ขึ้นตรงที่ผมรีวิวหลายร้านใกล้ ๆ กัน ไม่มีชื่อร้านตรงนี้: ชื่อมีแค่ท็อป 10 ของผม"
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "คาดาเวอรีนและพิวเทรสซีน: กลิ่นของการเน่า (วิกิพีเดีย)"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "เบื้องหลัง Deo จะกินไหม?"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "ซูร์สเตรอมมิง (ปลาเฮร์ริงหมัก)"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> ผ่านเด็ดขาด"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "เฟย์ชัวดา"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "ยกจานแรกมาเลย"
  }
 }

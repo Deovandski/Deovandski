@@ -1,4 +1,8 @@
 {
+ "0102d21cc5e3": {
+  "en": "the UK",
+  "t": "Vương quốc Anh"
+ },
  "041643de9897": {
   "en": "Where I've eaten",
   "t": "Những nơi tôi đã ăn"
@@ -6,6 +10,14 @@
  "06e3b2409cdc": {
   "en": "Foodie | Deovandski",
   "t": "Tín đồ ẩm thực | Deovandski"
+ },
+ "087317774251": {
+  "en": "Right! {who} passes.",
+  "t": "Đúng! {who} không ăn."
+ },
+ "094d515b3608": {
+  "en": "Taiwan",
+  "t": "Đài Loan"
  },
  "0c0b3ce402fa": {
   "en": "Meal",
@@ -15,17 +27,41 @@
   "en": "How",
   "t": "Hình thức"
  },
+ "0e25385f9b35": {
+  "en": "<span aria-hidden=\"true\">😋</span> He’d eat it",
+  "t": "<span aria-hidden=\"true\">😋</span> Anh ấy sẽ ăn"
+ },
  "1107e51a586c": {
   "en": "Abroad (R$, ¥, RM, ₫…)",
   "t": "Ở nước ngoài (R$, ¥, RM, ₫…)"
+ },
+ "16198ac41db5": {
+  "en": "Yukhoe (raw beef)",
+  "t": "Yukhoe (bò sống)"
+ },
+ "19e400d36300": {
+  "en": "Fish and chips",
+  "t": "Cá và khoai tây chiên"
  },
  "1bca63f09374": {
   "en": "Google Maps reviews",
   "t": "Đánh giá trên Google Maps"
  },
+ "1d312b76a604": {
+  "en": "Chapulines (toasted grasshoppers)",
+  "t": "Chapulines (châu chấu rang)"
+ },
  "221026370f53": {
   "en": "Atmosphere",
   "t": "Không khí"
+ },
+ "23bb531f0b3a": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
+  "t": "Deo ăn mọi thứ trừ đậu phụ thối, thịt động vật sống, hoặc bất cứ thứ gì có mùi quá nồng, như đồ thối."
+ },
+ "26c9bc48f1a1": {
+  "en": "Phở",
+  "t": "Phở"
  },
  "2a12abcf2f23": {
   "en": "10K",
@@ -35,13 +71,65 @@
   "en": "Brunch",
   "t": "Bữa nửa buổi"
  },
+ "30ae4f502e63": {
+  "en": "Back to Foodie",
+  "t": "Quay lại Tín đồ ẩm thực"
+ },
  "329cb8b6ba8c": {
   "en": "Service",
   "t": "Phục vụ"
  },
+ "35b8db45fe89": {
+  "en": "Döner kebab",
+  "t": "Döner kebab"
+ },
+ "380a36dd3c75": {
+  "en": "Wrong: {who} passes.",
+  "t": "Sai: {who} không ăn."
+ },
+ "3be81ccda900": {
+  "en": "Jollof rice",
+  "t": "Cơm jollof"
+ },
+ "3c9d95f9f639": {
+  "en": "Hint: the answer is almost always yes.",
+  "t": "Gợi ý: câu trả lời gần như luôn là có."
+ },
+ "3d87f7e16386": {
+  "en": "{n} of {total} right",
+  "t": "Đúng {n}/{total}"
+ },
  "3def0b889145": {
   "en": "food reviews",
   "t": "bài đánh giá ẩm thực"
+ },
+ "465852ba7238": {
+  "en": "Durian",
+  "t": "Sầu riêng"
+ },
+ "495bb377c80d": {
+  "en": "Too strong a smell, like rotten: a hard pass.",
+  "t": "Mùi quá nồng, như đồ thối: nhất quyết không."
+ },
+ "4bf31ea84c3a": {
+  "en": "Bratwurst",
+  "t": "Xúc xích Bratwurst"
+ },
+ "4e8bd0474cd8": {
+  "en": "Korea",
+  "t": "Hàn Quốc"
+ },
+ "5082f0e9e3d9": {
+  "en": "Another round",
+  "t": "Thêm một vòng"
+ },
+ "52b1407a4a9a": {
+  "en": "Raw animal flesh is a hard pass.",
+  "t": "Thịt động vật sống: nhất quyết không."
+ },
+ "538f801a15f1": {
+  "en": "Pizza napoletana",
+  "t": "Pizza Napoli"
  },
  "548baf574921": {
   "en": "Deo's food tab",
@@ -51,17 +139,81 @@
   "en": "Lunch",
   "t": "Bữa trưa"
  },
+ "588f4ea10160": {
+  "en": "Omega-3 vs omega-6",
+  "t": "Omega-3 và omega-6"
+ },
  "59050c775333": {
   "en": "Price per person",
   "t": "Giá mỗi người"
+ },
+ "59137a560d02": {
+  "en": "Picanha",
+  "t": "Picanha"
  },
  "5a05cf5c7f8e": {
   "en": "On Google Maps, as of December 4, 2026",
   "t": "Trên Google Maps, tính đến ngày 4 tháng 12 năm 2026"
  },
+ "5c4064bcf669": {
+  "en": "\nWould <span data-who=\"\">Deo</span> eat it?\n",
+  "t": "<span data-who=\"\">Deo</span> có ăn không?"
+ },
+ "5ff03b7273b1": {
+  "en": "Poland",
+  "t": "Ba Lan"
+ },
+ "603bfa53609f": {
+  "en": " Omega-3 fact sheet: raising EPA and DHA matters more than the ratio (NIH) ",
+  "t": "Tờ thông tin omega-3: tăng EPA và DHA quan trọng hơn tỉ lệ (NIH)"
+ },
  "6b0c9a91fbc6": {
   "en": "Thank you, come again!",
   "t": "Cảm ơn quý khách, hẹn gặp lại!"
+ },
+ "6de628bae838": {
+  "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
+  "t": "Ăn uống kém đứng sau 11 triệu ca tử vong năm 2017, ở 195 quốc gia (Lancet, 2019)"
+ },
+ "705a3cd115e2": {
+  "en": "Bibimbap",
+  "t": "Bibimbap"
+ },
+ "72b48d865edb": {
+  "en": "Would Deo eat it? Guess, dish by dish",
+  "t": "Deo có ăn không? Đoán từng món"
+ },
+ "72c30586719b": {
+  "en": " Safe cooking temperatures for meat (FoodSafety.gov) ",
+  "t": "Nhiệt độ nấu an toàn cho thịt (FoodSafety.gov)"
+ },
+ "72ddd2b619af": {
+  "en": "Sweden",
+  "t": "Thụy Điển"
+ },
+ "73c24351ee89": {
+  "en": "Wrong: {who} would eat it.",
+  "t": "Sai: {who} sẽ ăn."
+ },
+ "757752c8a113": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
+  "t": "Món ăn nổi tiếng khắp thế giới, từng món một: Deo sẽ ăn hay nhất quyết không?"
+ },
+ "75ec1f73d64e": {
+  "en": "Pierogi",
+  "t": "Pierogi"
+ },
+ "766b872331ef": {
+  "en": "Paella",
+  "t": "Paella"
+ },
+ "767c6c88c46c": {
+  "en": " Western diets run about 16:1 omega-6 to omega-3, against about 1:1 as humans evolved (Simopoulos, 2008) ",
+  "t": "Chế độ ăn phương Tây có tỉ lệ omega-6 so với omega-3 khoảng 16:1, so với khoảng 1:1 khi loài người tiến hóa (Simopoulos, 2008)"
+ },
+ "7782d3dabc47": {
+  "en": " Stinky tofu (Wikipedia) ",
+  "t": "Đậu phụ thối (Wikipedia)"
  },
  "819f41f05837": {
   "en": "points",
@@ -75,21 +227,73 @@
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "Tín đồ ẩm thực, một khía cạnh của Deo (Nhà thám hiểm): nơi Deo đến, những gì anh ấy ăn ở đó, và những ngôn ngữ anh ấy nói."
  },
+ "86dd256c7be6": {
+  "en": "Japanese and Mediterranean diets vs the Western one",
+  "t": "Chế độ ăn Nhật và Địa Trung Hải so với phương Tây"
+ },
+ "88f5f1ee27ee": {
+  "en": "Türkiye",
+  "t": "Thổ Nhĩ Kỳ"
+ },
+ "896f11d06901": {
+  "en": "Hákarl (fermented shark)",
+  "t": "Hákarl (cá mập lên men)"
+ },
+ "8a9442313663": {
+  "en": " Mediterranean diet with olive oil or nuts: about 30% fewer heart attacks, strokes and heart deaths (PREDIMED, NEJM, 2018) ",
+  "t": "Chế độ ăn Địa Trung Hải với dầu ô liu hoặc hạt: ít hơn khoảng 30% cơn đau tim, đột quỵ và tử vong do tim (PREDIMED, NEJM, 2018)"
+ },
  "8abf090e6316": {
   "en": "The tab, itemized",
   "t": "Hóa đơn, liệt kê từng món"
+ },
+ "8c9ea814ed05": {
+  "en": "Tacos al pastor",
+  "t": "Tacos al pastor"
  },
  "8cf98a54654a": {
   "en": "Dinner",
   "t": "Bữa tối"
  },
+ "8e23cca628c7": {
+  "en": "Would Deo eat it?",
+  "t": "Deo có ăn không?"
+ },
+ "9209aaadb970": {
+  "en": "Escargots",
+  "t": "Ốc sên Escargot"
+ },
  "928793f1603b": {
   "en": "All my reviews",
   "t": "Tất cả đánh giá của tôi"
  },
+ "964fa9c0060d": {
+  "en": " The other side: omega-6 is heart-healthy, says the American Heart Association (2009) ",
+  "t": "Phía bên kia: omega-6 tốt cho tim, theo Hiệp hội Tim mạch Hoa Kỳ (2009)"
+ },
+ "967ce367d89d": {
+  "en": "India",
+  "t": "Ấn Độ"
+ },
  "969a7888e834": {
   "en": " See what I’ve posted to Google Maps ",
   "t": "Xem những gì tôi đã đăng lên Google Maps"
+ },
+ "973be54bd59d": {
+  "en": "Right {n}",
+  "t": "Đúng {n}"
+ },
+ "989a1f4b9ac3": {
+  "en": "Stinky tofu",
+  "t": "Đậu phụ thối"
+ },
+ "9b370081f37e": {
+  "en": " Japanese diet guidelines and a 15% lower death rate over 15 years (BMJ, 2016) ",
+  "t": "Hướng dẫn ăn uống của Nhật và tỉ lệ tử vong thấp hơn 15% trong 15 năm (BMJ, 2016)"
+ },
+ "9c75e67e3e53": {
+  "en": "Steak tartare",
+  "t": "Bò tartare"
  },
  "9d5b6e5e1759": {
   "en": "contributions",
@@ -103,9 +307,25 @@
   "en": "12M",
   "t": "12M"
  },
+ "a3ca2b20660a": {
+  "en": "Right! {who} would eat it.",
+  "t": "Đúng! {who} sẽ ăn."
+ },
  "a517e5b7f74b": {
   "en": "How it went",
   "t": "Thế nào"
+ },
+ "a742dcdcd0fc": {
+  "en": "Ramen",
+  "t": "Ramen"
+ },
+ "a8968f64f566": {
+  "en": "Butter chicken",
+  "t": "Gà bơ"
+ },
+ "abdc26aaa7a1": {
+  "en": " PREDIMED, retracted and republished: still trusted? (BMJ, 2019) ",
+  "t": "PREDIMED, bị rút rồi đăng lại: còn đáng tin không? (BMJ, 2019)"
  },
  "adb03812b4ef": {
   "en": "Stars",
@@ -115,6 +335,18 @@
   "en": "Take out",
   "t": "Mang đi"
  },
+ "b3c92eecf0aa": {
+  "en": "Iceland",
+  "t": "Iceland"
+ },
+ "b47c5186a182": {
+  "en": "Beef carpaccio",
+  "t": "Carpaccio bò"
+ },
+ "b609eca14cab": {
+  "en": "Peking duck",
+  "t": "Vịt quay Bắc Kinh"
+ },
  "b9960665cd41": {
   "en": "The three things Google asks after a meal, averaged, around my average stars.",
   "t": "Ba điều Google hỏi sau bữa ăn, tính trung bình, quanh số sao trung bình của tôi."
@@ -123,13 +355,53 @@
   "en": "average stars",
   "t": "số sao trung bình"
  },
+ "bfeb54f02db9": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
+  "t": "Món ăn nổi tiếng khắp thế giới được mang ra từng món một. Deo sẽ ăn hay nhất quyết không?"
+ },
+ "c1e8f162c006": {
+  "en": "You know his stomach better than he does.",
+  "t": "Bạn hiểu dạ dày anh ấy hơn cả anh ấy."
+ },
+ "c486f3743536": {
+  "en": " Omega-3 Index in 7 countries: Japan and Korea high, the US low (2022) ",
+  "t": "Chỉ số Omega-3 ở 7 quốc gia: Nhật và Hàn cao, Mỹ thấp (2022)"
+ },
+ "c92f35a898fd": {
+  "en": "Next dish",
+  "t": "Món tiếp theo"
+ },
+ "cc69c4cd5a88": {
+  "en": "From {place}",
+  "t": "Từ {place}"
+ },
+ "ccfac94af262": {
+  "en": "Haggis",
+  "t": "Haggis"
+ },
  "cddc9cfcca4d": {
   "en": "Local Guide · Level 7",
   "t": "Local Guide · Cấp 7"
  },
+ "d1ba5116b680": {
+  "en": "Southeast Asia",
+  "t": "Đông Nam Á"
+ },
+ "d232531895f8": {
+  "en": "Would Deo eat it?: turn your phone sideways",
+  "t": "Deo có ăn không?: xoay ngang điện thoại"
+ },
  "d64a2ced217b": {
   "en": "2.8K",
   "t": "2.8K"
+ },
+ "d6e996e48a20": {
+  "en": "Balut",
+  "t": "Hột vịt lộn"
+ },
+ "d8cb3c24a3b1": {
+  "en": "Stinky tofu is the first thing on his no list.",
+  "t": "Đậu phụ thối đứng đầu danh sách không ăn của anh ấy."
  },
  "d92534d75a4a": {
   "en": "🍳 Making it at home instead? <a href=\"#cooking\" data-astro-cid-avkyjbzq=\"\">Cooking</a>",
@@ -139,8 +411,68 @@
   "en": "Food reviews",
   "t": "Bài đánh giá ẩm thực"
  },
+ "df96bb6feb3d": {
+  "en": "Poutine",
+  "t": "Poutine"
+ },
+ "e2b9978f6878": {
+  "en": "Pad thai",
+  "t": "Pad thai"
+ },
+ "e2ff49d5209a": {
+  "en": "Scotland",
+  "t": "Scotland"
+ },
+ "e3ab6096d533": {
+  "en": "Dish {n} of {total}",
+  "t": "Món {n}/{total}"
+ },
+ "eb607d098a90": {
+  "en": "the Philippines",
+  "t": "Philippines"
+ },
+ "ed324557c52b": {
+  "en": "West Africa",
+  "t": "Tây Phi"
+ },
+ "edaa7a899ac6": {
+  "en": "Not bad. A few dishes fooled you.",
+  "t": "Không tệ. Vài món đã lừa được bạn."
+ },
+ "ef5eedb890ca": {
+  "en": "Nasi lemak",
+  "t": "Nasi lemak"
+ },
+ "f3c68f756b62": {
+  "en": "Best {n} of 10",
+  "t": "Cao nhất {n}/10"
+ },
  "f56dcf86184b": {
   "en": " 116 food reviews in 6 countries, 2021–2026. A dot per place, bigger where I've reviewed more than one\n      nearby. No names here: those are only for my top 10.\n",
   "t": "116 bài đánh giá ẩm thực ở 6 quốc gia, 2021–2026. Mỗi nơi một chấm, to hơn ở chỗ tôi đánh giá nhiều quán gần nhau. Không có tên ở đây: chỉ top 10 của tôi mới có tên."
+ },
+ "f6ad892fcc59": {
+  "en": " Cadaverine and putrescine: the smell of rotting (Wikipedia) ",
+  "t": "Cadaverine và putrescine: mùi của sự thối rữa (Wikipedia)"
+ },
+ "fa7980416c75": {
+  "en": "Behind Would Deo eat it?",
+  "t": "Đằng sau Deo có ăn không?"
+ },
+ "fd5e20dbb9b5": {
+  "en": "Surströmming (fermented herring)",
+  "t": "Surströmming (cá trích lên men)"
+ },
+ "fdd6bf22cfbf": {
+  "en": "<span aria-hidden=\"true\">🙅</span> Hard pass",
+  "t": "<span aria-hidden=\"true\">🙅</span> Nhất quyết không"
+ },
+ "fde856de3a03": {
+  "en": "Feijoada",
+  "t": "Feijoada"
+ },
+ "ff6e5c4cc5d7": {
+  "en": "Bring out the first dish",
+  "t": "Mang món đầu tiên ra"
  }
 }
