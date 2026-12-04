@@ -39,17 +39,21 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "링크를 복사했어요. 어디든 붙여 넣으세요."
  },
+ "255f5652a5ea": {
+  "en": "Open the Foodie tab",
+  "t": "푸디 탭 열기"
+ },
  "26977ed662b2": {
   "en": "Open the Churrasco tab",
   "t": "슈하스코 탭 열기"
  },
- "341f7e200bc4": {
-  "en": "Open the Developer tab",
-  "t": "개발자 탭 열기"
- },
  "3af184b6a3e5": {
   "en": "Open the Biomarker Lab tab",
   "t": "바이오마커 실험실 탭 열기"
+ },
+ "44b1c793d177": {
+  "en": "Software Developer",
+  "t": "소프트웨어 개발자"
  },
  "57f5f5efbc59": {
   "en": "Menu",
@@ -95,6 +99,10 @@
   "en": " Home ",
   "t": "홈"
  },
+ "731cb9a7794e": {
+  "en": "Open the Software Developer tab",
+  "t": "소프트웨어 개발자 탭 열기"
+ },
  "75033ab910fa": {
   "en": "Open the BOTW tab",
   "t": "BOTW 탭 열기"
@@ -111,9 +119,17 @@
   "en": "Open the Gym tab",
   "t": "헬스장 탭 열기"
  },
+ "815748e50a94": {
+  "en": "Open the Life Architect tab",
+  "t": "라이프 아키텍트 탭 열기"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "언어"
+ },
+ "8d00d600a122": {
+  "en": "Life Architect",
+  "t": "라이프 아키텍트"
  },
  "8d54c4f20353": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-f4ki7b2k=\"\"><i data-astro-cid-f4ki7b2k=\"\">.</i><i data-astro-cid-f4ki7b2k=\"\">.</i><i data-astro-cid-f4ki7b2k=\"\">.</i></span>",
@@ -143,13 +159,25 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "설치 버튼이 없나요? 이 페이지를 Chrome에서 열고(⋮ → Chrome에서 열기), ⋮ → 앱 설치."
  },
+ "a026a8036fb6": {
+  "en": "Game Developer",
+  "t": "게임 개발자"
+ },
  "a0d643e0f2de": {
   "en": "Open the Camping/Hiking tab",
   "t": "캠핑/하이킹 탭 열기"
  },
+ "a192eecfe4f3": {
+  "en": "Open the Project Management tab",
+  "t": "프로젝트 관리 탭 열기"
+ },
  "a1fd326574a0": {
   "en": "Open the Lust tab",
   "t": "욕망 탭 열기"
+ },
+ "a59f7d0d0142": {
+  "en": "Open the Game Developer tab",
+  "t": "게임 개발자 탭 열기"
  },
  "a659eb5dbc93": {
   "en": "Open the Theater &amp; Opera tab",
@@ -162,10 +190,6 @@
  "a6bc0773b28b": {
   "en": "Open the 初音ミク tab",
   "t": "初音ミク 탭 열기"
- },
- "ad6620e2b5c7": {
-  "en": "Open the Management tab",
-  "t": "매니지먼트 탭 열기"
  },
  "b37456c4530b": {
   "en": " Contact ",
@@ -230,6 +254,10 @@
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "앱 설치"
+ },
+ "e7eefb693e65": {
+  "en": "Foodie",
+  "t": "푸디"
  },
  "e802c598deb3": {
   "en": "Open the Potato tab",

@@ -75,6 +75,10 @@
   "en": "what each page costs a visitor",
   "t": "quanto cada página custa a um visitante"
  },
+ "0ef97ac5d994": {
+  "en": "for each food review: the month, the stars, the Food / Service / Atmosphere ratings, price per person, dine in or take out, the meal, the country and the place's position rounded to about 1 km (for the map); how many reviews and photos, and the photos' total views",
+  "t": "para cada avaliação de comida: o mês, as estrelas, as notas de Comida / Atendimento / Ambiente, o preço por pessoa, no local ou para viagem, a refeição, o país e a posição do lugar arredondada para cerca de 1 km (para o mapa); quantas avaliações e fotos, e o total de visualizações das fotos"
+ },
  "0f8c4a481a88": {
   "en": "Download it",
   "t": "Baixa"
@@ -663,6 +667,10 @@
   "en": "A script trims it",
   "t": "Um script enxuga"
  },
+ "851aea270011": {
+  "en": "place names (only my hand-picked top 10 are named), review text, addresses, links, the photos or where they were taken, my saved lists, my home",
+  "t": "nomes dos lugares (só o meu top 10, escolhido a dedo, tem nome), o texto das avaliações, endereços, links, as fotos ou onde foram tiradas, minhas listas salvas, minha casa"
+ },
  "86d6109d4607": {
   "en": "Listed in the folder README",
   "t": "Listado no README da pasta"
@@ -746,6 +754,10 @@
  "942e303889e5": {
   "en": "Is the page 90% translated?",
   "t": "A página está 90% traduzida?"
+ },
+ "9630dd8694fe": {
+  "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
+  "t": "minhas avaliações e fotos do Google Maps, do takeout.google.com (Maps + Maps (your places))"
  },
  "97211a888812": {
   "en": "What",
@@ -839,6 +851,10 @@
   "en": "\nPages always try the network first, so the first visit after a deploy shows the new version. That's a lesson learned: the worker used to serve\n        its saved copy first, and the Playground showed an old game after a deploy. It never saves gallery photos or anything from other websites,\n        so it can't eat your phone's storage.\n",
   "t": "As páginas sempre tentam a rede primeiro, então a primeira visita depois de uma publicação mostra a versão nova. Lição aprendida: o worker servia a cópia salva primeiro, e o Playground mostrou um jogo antigo depois de uma publicação. Ele nunca salva fotos das galerias nem nada de outros sites, então não consegue lotar o armazenamento do seu celular."
  },
+ "aa07cb4f590d": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🍽️</span> Google Maps reviews ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🍽️</span> Avaliações no Google Maps"
+ },
  "ab563cc042c8": {
   "en": "GitHub Pages refuses sites over 1 GB",
   "t": "O GitHub Pages recusa sites com mais de 1 GB"
@@ -858,6 +874,10 @@
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
   "t": "uma pasta de país coloca um pino no mapa de viagens"
+ },
+ "b144e8ac18f1": {
+  "en": "\nFeeds  <a href=\"/#foodie\" data-astro-cid-vqhy6gur=\"\">Foodie</a>  ",
+  "t": "Alimenta <a href=\"/#foodie\" data-astro-cid-vqhy6gur=\"\">Foodie</a>"
  },
  "b1b392607dea": {
   "en": "Run",
@@ -914,6 +934,10 @@
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "desktop e celular, inglês e árabe"
+ },
+ "be6347a36e24": {
+  "en": "\nFeeds  <a href=\"/#pm\" data-astro-cid-vqhy6gur=\"\">Project Management</a>  ",
+  "t": "Alimenta <a href=\"/#pm\" data-astro-cid-vqhy6gur=\"\">Gestão de Projetos</a>"
  },
  "bec58c83ce2a": {
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
@@ -1042,10 +1066,6 @@
  "cf0c8716e9ab": {
   "en": "Astro components",
   "t": "Componentes Astro"
- },
- "d01fe737f65d": {
-  "en": "\nFeeds  <a href=\"/#pm\" data-astro-cid-vqhy6gur=\"\">Management</a>  ",
-  "t": "Alimenta <a href=\"/#pm\" data-astro-cid-vqhy6gur=\"\">Gestão</a>"
  },
  "d061af2f1aca": {
   "en": "\nThe starfield behind every page is the one thing that always runs, so it got the most care: the still stars are painted once, and only the\n        ones that twinkle get redrawn. In my tests that took the idle home page from about 29% of a CPU core to under 9%. Your phone's battery says\n        thanks.\n",

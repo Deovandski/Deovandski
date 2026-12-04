@@ -39,17 +39,21 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "คัดลอกลิงก์แล้ว วางได้ทุกที่"
  },
+ "255f5652a5ea": {
+  "en": "Open the Foodie tab",
+  "t": "เปิดแท็บสายกิน"
+ },
  "26977ed662b2": {
   "en": "Open the Churrasco tab",
   "t": "เปิดแท็บชูฮัสกู"
  },
- "341f7e200bc4": {
-  "en": "Open the Developer tab",
-  "t": "เปิดแท็บนักพัฒนา"
- },
  "3af184b6a3e5": {
   "en": "Open the Biomarker Lab tab",
   "t": "เปิดแท็บห้องแล็บไบโอมาร์กเกอร์"
+ },
+ "44b1c793d177": {
+  "en": "Software Developer",
+  "t": "นักพัฒนาซอฟต์แวร์"
  },
  "57f5f5efbc59": {
   "en": "Menu",
@@ -95,6 +99,10 @@
   "en": " Home ",
   "t": "หน้าแรก"
  },
+ "731cb9a7794e": {
+  "en": "Open the Software Developer tab",
+  "t": "เปิดแท็บนักพัฒนาซอฟต์แวร์"
+ },
  "75033ab910fa": {
   "en": "Open the BOTW tab",
   "t": "เปิดแท็บ BOTW"
@@ -111,9 +119,17 @@
   "en": "Open the Gym tab",
   "t": "เปิดแท็บยิม"
  },
+ "815748e50a94": {
+  "en": "Open the Life Architect tab",
+  "t": "เปิดแท็บสถาปนิกชีวิต"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "ภาษา"
+ },
+ "8d00d600a122": {
+  "en": "Life Architect",
+  "t": "สถาปนิกชีวิต"
  },
  "8d54c4f20353": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-f4ki7b2k=\"\"><i data-astro-cid-f4ki7b2k=\"\">.</i><i data-astro-cid-f4ki7b2k=\"\">.</i><i data-astro-cid-f4ki7b2k=\"\">.</i></span>",
@@ -143,13 +159,25 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
  },
+ "a026a8036fb6": {
+  "en": "Game Developer",
+  "t": "นักพัฒนาเกม"
+ },
  "a0d643e0f2de": {
   "en": "Open the Camping/Hiking tab",
   "t": "เปิดแท็บแคมป์ปิง/เดินป่า"
  },
+ "a192eecfe4f3": {
+  "en": "Open the Project Management tab",
+  "t": "เปิดแท็บการบริหารโครงการ"
+ },
  "a1fd326574a0": {
   "en": "Open the Lust tab",
   "t": "เปิดแท็บราคะ"
+ },
+ "a59f7d0d0142": {
+  "en": "Open the Game Developer tab",
+  "t": "เปิดแท็บนักพัฒนาเกม"
  },
  "a659eb5dbc93": {
   "en": "Open the Theater &amp; Opera tab",
@@ -162,10 +190,6 @@
  "a6bc0773b28b": {
   "en": "Open the 初音ミク tab",
   "t": "เปิดแท็บ 初音ミク"
- },
- "ad6620e2b5c7": {
-  "en": "Open the Management tab",
-  "t": "เปิดแท็บการจัดการ"
  },
  "b37456c4530b": {
   "en": " Contact ",
@@ -230,6 +254,10 @@
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "ติดตั้งแอป"
+ },
+ "e7eefb693e65": {
+  "en": "Foodie",
+  "t": "สายกิน"
  },
  "e802c598deb3": {
   "en": "Open the Potato tab",

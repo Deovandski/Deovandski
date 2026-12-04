@@ -25,22 +25,18 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
   { id: 'cycling', icon: '🚴', label: 'Cycling' },
   { id: 'dnd', icon: '🎲', label: 'D&D' },
   { id: 'death', icon: '💀', label: 'Death' },
-  { id: 'dev', icon: '💻', label: 'Developer', subs: [
-    { id: 'games', icon: '🎮', label: 'Games', hash: '#dev-games' },
-    { id: 'software', icon: '💻', label: 'Software', hash: '#dev' },
-  ] },
+  { id: 'dev', icon: '💻', label: 'Software Developer' },
   { id: 'family', icon: '👨‍👩‍👦', label: 'Family' },
   { id: 'fishing', icon: '🎣', label: 'Fishing' },
   { id: 'foodie', icon: '🍽️', label: 'Foodie' },
+  { id: 'gamedev', icon: '👾', label: 'Game Developer' },
   { id: 'gamer', icon: '🎮', label: 'Gamer' },
   { id: 'gym', icon: '🏋️', label: 'Gym' },
+  { id: 'hacks', icon: '📐', label: 'Life Architect' },
   { id: 'miku', icon: '🎤', label: '初音ミク', sortAs: 'Hatsune Miku' },
   { id: 'influencer', icon: '📣', label: 'Influencer' },
   { id: 'lust', icon: '❤️‍🔥', label: 'Lust' },
-  { id: 'pm', icon: '📋', label: 'Management', subs: [
-    { id: 'hacks', icon: '💡', label: 'Life hacks', hash: '#life-hacks' },
-    { id: 'pm', icon: '📋', label: 'Project Management', hash: '#pm' },
-  ] },
+  { id: 'pm', icon: '📋', label: 'Project Management' },
   { id: 'mentor', icon: '🔥', label: 'Mentor' },
   { id: 'multilingual', icon: '🗣️', label: 'Multilingual' },
   { id: 'musician', icon: '🎶', label: 'Musician' },
@@ -64,7 +60,7 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
 // below sorts them, so the order of these lists doesn't matter; they're kept A to Z anyway so they read the same.
 // No facet opens by default: visitors grow a branch, then pick a facet.
 export const branches = [
-  { id: 'craft', icon: '💼', label: 'Craft', blurb: 'What Deo builds, writes, shares and manages.', facets: ['author', 'dev', 'influencer', 'pm'] },
+  { id: 'craft', icon: '💼', label: 'Craft', blurb: 'What Deo builds, writes, shares and manages, games and life included.', facets: ['author', 'dev', 'gamedev', 'hacks', 'influencer', 'pm'] },
   { id: 'explorer', icon: '🌏', label: 'Explorer', blurb: 'Where Deo goes, what he eats there, and the languages he speaks.', facets: ['camping', 'fishing', 'foodie', 'multilingual', 'photographer', 'traveler'] },
   { id: 'frontrow', icon: '🎟️', label: 'Front Row', blurb: 'What Deo watches: live shows, the diva herself, anime, and the movies and TV worth (or not worth) the time.', facets: ['anime', 'botw', 'concert', 'miku', 'potato', 'theater'] },
   { id: 'hearth', icon: '🏡', label: 'Hearth', blurb: 'Family, pets, flying, the grill, the kitchen, and the body that carries it all.', facets: ['aviation', 'biomarkers', 'churrasco', 'cooking', 'family', 'pets'] },

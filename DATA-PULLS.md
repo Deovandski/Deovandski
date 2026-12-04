@@ -13,7 +13,7 @@ and on `/debug/` (the day it was last pulled).
 | Steam | Gamer | [content/gaming/README.md](content/gaming/README.md) |
 | Xbox (reference only) | Gamer | [content/gaming/README.md](content/gaming/README.md#xbox-hours-reference-only) |
 | Google Takeout (health) | Cycling, Biomarker Lab, Gym | [TAKEOUT.md](TAKEOUT.md) |
-| GitHub | Management | the top of [scripts/github-stats.mjs](scripts/github-stats.mjs) |
+| GitHub | Project Management | the top of [scripts/github-stats.mjs](scripts/github-stats.mjs) |
 | MyAnimeList | Anime | [content/anime/README.md](content/anime/README.md) |
 | YouTube watch history | BOTW | the top of [scripts/botw-from-history.mjs](scripts/botw-from-history.mjs) |
 | Google Maps reviews | Foodie | the top of [scripts/foodie.mjs](scripts/foodie.mjs) |

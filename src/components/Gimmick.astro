@@ -145,6 +145,16 @@ const macroFoods =
 {id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
 {/* Deo vs. the Crowd (#396): my MyAnimeList scores against MAL's averages; my top 39 write-ups show after a guess. Shows come from /anime-duels.json (src/lib/anime.ts). */}
 {id === 'deo-vs-crowd' && <HigherLower src={url('/anime-duels.json')} notes={top39.filter((t) => t.description).map((t) => ({ key: t.rank, text: t.description! }))} saveKey="deo-vs-crowd" label="Deo vs. the Crowd: guess if Deo scored each anime higher or lower than MyAnimeList's average" />}
+{/* Game Developer's ▶ Play (#459): like Author's, a card that sends you to the game itself, Sinoi the Fisherman. */}
+{
+  id === 'sinoi-play' && (
+    <PortalCard
+      href="https://deovandski.github.io/Sinoi-the-fisherman/"
+      text="An active, touch-first pixel-art fishing game set in the world of #HusbandOutWorld. The prototype already plays in your browser."
+      cta="Play Sinoi the Fisherman"
+    />
+  )
+}
 {
   id === 'hoow-playground' && (
     <PortalCard

@@ -18,7 +18,8 @@
  *   max          the full ring (default 5).
  *   center       the big text in the middle; centerLabel the small line under it.
  *   digits       decimals shown in the legend (default 2).
- *   label        what screen readers call the picture (default: every ring and its value, in words).
+ *   label        an extra line for screen readers (optional). The plate itself is hidden from them; the legend reads
+ *                every value, and the middle is plain HTML, so translations reach it.
  *   cutlery      draw the fork and knife (default true).
  *   class        extra class.
  *
@@ -38,14 +39,14 @@ interface Props {
 }
 const { rings, max = 5, center, centerLabel, digits = 2, label, cutlery = true, class: className } = Astro.props;
 const fmt = (n: number) => n.toFixed(digits);
-const said = label ?? rings.map((r) => `${r.label} ${fmt(r.value)} / ${max}`).join(', ');
 const R0 = 78; // outermost ring radius
 const GAP = 13;
 const C = (r: number) => 2 * Math.PI * r;
 ---
 
 <figure class:list={['plate-rings', className]}>
-  <svg viewBox="0 0 300 220" role="img" aria-label={said}>
+  <div class="plate-rings__art">
+  <svg viewBox="0 0 300 220" aria-hidden="true">
     {
       cutlery && (
         <g class="plate-rings__cutlery" aria-hidden="true">
@@ -75,11 +76,19 @@ const C = (r: number) => 2 * Math.PI * r;
           );
         })
       }
-      {center && <text class="plate-rings__center" y={centerLabel ? 6 : 10}>{center}</text>}
-      {centerLabel && <text class="plate-rings__center-label" y="24">{centerLabel}</text>}
     </g>
   </svg>
+  {
+    (center || centerLabel) && (
+      <p class="plate-rings__middle">
+        {center && <span class="plate-rings__center">{center}</span>}
+        {centerLabel && <span class="plate-rings__center-label">{centerLabel}</span>}
+      </p>
+    )
+  }
+  </div>
   <figcaption>
+    {label && <span class="plate-rings__sr">{label}</span>}
     <ul class="plate-rings__legend">
       {
         rings.slice(0, 4).map((ring, i) => (
@@ -103,13 +112,31 @@ const C = (r: number) => 2 * Math.PI * r;
     --_3: var(--plate-3, #f5c518);
     --_4: var(--plate-4, #8b5cf6);
   }
+  .plate-rings__art {
+    position: relative;
+    max-width: 26rem;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
   .plate-rings svg {
     display: block;
     width: 100%;
-    max-width: 26rem;
     height: auto;
-    margin-inline: auto;
     overflow: visible;
+  }
+  /* HTML, not SVG text, so the page's translations reach the label. Sizes follow the plate (100cqi = 300 SVG units). */
+  .plate-rings__middle {
+    position: absolute;
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    margin: 0 auto;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.1;
+    color: var(--plate-ink, #0f172a);
   }
   .plate-rings__cutlery {
     fill: var(--plate-cutlery, #cbd5e1);
@@ -152,16 +179,20 @@ const C = (r: number) => 2 * Math.PI * r;
     from { stroke-dashoffset: var(--_c); }
   }
   .plate-rings__center {
-    text-anchor: middle;
-    font-size: 26px;
+    font-size: 8.7cqi;
     font-weight: 800;
-    fill: var(--plate-ink, #0f172a);
   }
   .plate-rings__center-label {
-    text-anchor: middle;
-    font-size: 10px;
-    fill: var(--plate-ink, #0f172a);
+    font-size: 3.4cqi;
     opacity: 0.6;
+  }
+  .plate-rings__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .plate-rings__legend {
     list-style: none;

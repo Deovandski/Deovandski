@@ -155,12 +155,12 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
-- Today: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets and 初音ミク: every tab. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets and 初音ミク: every tab but Game Developer and Life Architect (split out of Developer and Management in #459), whose Links button is faded for now. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Sub-tabs (the tree's third level)
 
 A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Board Games |
-Card Games on Board/Card Games, Games | Software on Developer, Life hacks | Project Management on Management, Seen live | Wishlist on Concert and Theater & Opera, Movies | TV shows
+Card Games on Board/Card Games, Seen live | Wishlist on Concert and Theater & Opera, Movies | TV shows
 on Potato.
 
 - **Data:** list them in the tab's entry in `facets` (`src/lib/facets.ts`) as `subs: [{ id, icon, label, hash }]`, 2 to
@@ -185,7 +185,7 @@ only a link to its page (`PanelLink`), and fetches the panel from there the firs
 - **One source:** the tree and every panel live in `src/components/HomeFacets.astro`; `index.astro` adds the hero photo
   and renders it with every panel empty, a tab's page renders it with `only` set to that tab. Facets and branches are in
   `src/lib/facets.ts`.
-- **Links:** `/#gamer`, `/#dev-games`, `/#aviation-play` and a link to something inside a tab (`#biomarkers-exercise`,
+- **Links:** `/#gamer`, `/#gamedev`, `/#aviation-play` and a link to something inside a tab (`#biomarkers-exercise`,
   `#gamer-roguelites`) still work on the home page: the tab loads first, then the option is picked or the heading
   scrolled to. On a tab's page, opening another tab moves the address to the home page's (`/#cooking`).
 - **Scripts come with the panel** (Astro writes each component's `<script>` where the component is used) and run once it's
@@ -273,10 +273,11 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
   1 km, drawn as a nameless dot. Nothing on the map can be pressed.
 - **Views:** the tab shows his profile's number (`profile.json`), not the export's photo-view sum, which runs a bit lower.
 - Cooking and Foodie link to each other (a `.see-also` line on each).
+- Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459).
 
-## GitHub stats (Management ▶ Play)
+## GitHub stats (Project Management ▶ Play)
 
-The Management tab's GitHub mission control (`RepoPulse`, #334) reads `content/pm/github-stats.json`, a data pull like
+The Project Management tab's GitHub mission control (`RepoPulse`, #334) reads `content/pm/github-stats.json`, a data pull like
 Steam, Xbox and Takeout: run `npm run github` (it uses `$GITHUB_TOKEN`, or your `gh` login) and commit the file. Nothing
 calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows when it was pulled.
 

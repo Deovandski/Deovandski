@@ -63,7 +63,7 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
         total={{ label: 'Food reviews', value: String(foodie.reviews.food) }}
         extra={[
           { label: 'All my reviews', value: String(foodie.reviews.all) },
-          { label: 'Paid in views', value: full(p.views) },
+          { label: 'Views', value: full(p.views) },
         ]}
         footer={[`Local Guide · Level ${p.level}`, 'Thank you, come again!']}
         barcode={`DEO-LG${p.level}`}
