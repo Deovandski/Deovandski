@@ -808,7 +808,6 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: devLinks }, { separator: 'Dev History' }, { style: 'secondary', links: devHistoryLinks }]}
     />
-    <div id="dev-software" role="region" aria-labelledby="sub-dev-software" data-sub-panel>
     <div class="story">
       <p class="dev-headline">
         Senior Software Engineer, Dynamics 365 F&amp;O Architect, and Founder &amp; CEO of Wizard Deo Solutions.
@@ -832,8 +831,16 @@ const { only } = Astro.props;
       <RibbonBanner id="dev-software-oss" title="Open Source Software" count={`${openSourceCards.length} projects`} />
       <ProjectCards items={openSourceCards} label="Open source software" />
     </section>
-    </div>
-    <div id="dev-games" role="region" aria-labelledby="sub-dev-games" data-sub-panel hidden>
+  </Fragment>
+      ) : (
+        <PanelLink id="dev" />
+      )}
+    </section>
+
+  <section class="panel" role="region" id="panel-gamedev" aria-labelledby="tab-gamedev" tabindex="0" data-panel="gamedev" hidden={only !== 'gamedev'}>
+      {only === 'gamedev' ? (
+      <Fragment>
+    <GimmickPlay tab="gamedev" />
       <div class="story">
         <p>
           By no means I consider myself a true game dev, but a guy with too many ideas alongside a brain powered by AuDHD
@@ -849,13 +856,12 @@ const { only } = Astro.props;
         <ProjectCards items={gameCards.experiments} label="Experiments" />
       </section>
       <div class="story">
-        <!-- Gamer ↔ Developer › Games (#302). -->
+        <!-- Gamer ↔ Game Developer (#302). -->
         <p class="cross-link">Truth be told, I spent way more time playing games than making my own: the hours are on the <a href="#gamer">Gamer tab</a>.</p>
       </div>
-    </div>
   </Fragment>
       ) : (
-        <PanelLink id="dev" />
+        <PanelLink id="gamedev" />
       )}
     </section>
 
@@ -901,7 +907,6 @@ const { only } = Astro.props;
       <p slot="intro">Mission control for my GitHub: commits, issues, pull requests, languages and when I code, for every repo, pulled from GitHub.</p>
     </GimmickPlay>
     <LinksMenu id="pm-links" toggle="external" items={[{ links: pmLinks }]} />
-    <div id="pm-pm" role="region" aria-labelledby="sub-pm-pm" data-sub-panel>
     <div class="story">
       <p>
         Project management isn't my job title, yet it shows up in almost every facet of my life: work, a light novel series, a
@@ -915,7 +920,7 @@ const { only } = Astro.props;
       <h3 class="pm-subhead">How I track my own life</h3>
       <p>
         At home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on
-        the calendar; how I keep 5+ calendars in one place is <a href="#life-hacks">Life hack #2: Calendar bound</a>.
+        the calendar; how I keep 5+ calendars in one place is <a href="#hacks">Life hack #2: Calendar bound</a>.
       </p>
       <p>
         I also use sticky notes, but I'm actively trying to get away from them. My rule now: it goes on the calendar, on the
@@ -952,13 +957,19 @@ const { only } = Astro.props;
         ))
       }
     </ul>
-    </div>
-    <div id="pm-hacks" role="region" aria-labelledby="sub-pm-hacks" data-sub-panel hidden>
-      <LifeHacksFacet />
-    </div>
   </Fragment>
       ) : (
         <PanelLink id="pm" />
+      )}
+    </section>
+
+  <section class="panel" role="region" id="panel-hacks" aria-labelledby="tab-hacks" tabindex="0" data-panel="hacks" hidden={only !== 'hacks'}>
+      {only === 'hacks' ? (
+      <Fragment>
+    <LifeHacksFacet />
+  </Fragment>
+      ) : (
+        <PanelLink id="hacks" />
       )}
     </section>
 
@@ -1609,7 +1620,7 @@ const { only } = Astro.props;
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
         <!-- Gamer ↔ Developer › Games (#302). -->
-        <p class="ranking-lede cross-link">I make games too, now and then: see what I've cooked so far on <a href="#dev-games">Developer › Games</a>.</p>
+        <p class="ranking-lede cross-link">I make games too, now and then: see what I've cooked so far on the <a href="#gamedev">Game Developer tab</a>.</p>
       </div>
     </div>
     <HoursByCategory
@@ -2623,8 +2634,8 @@ const { only } = Astro.props;
     if (source === 'user' && hash) history.replaceState(history.state, '', hash); // keeps the tab's back entry
   });
 
-  // Old links: #weeb is now #anime, #drummer is now #musician, #biomarkers-rides is now #biomarkers-exercise; #sex is now #lust; #developer (the tab's new name) opens #dev; #tv and #movie (the old TV/Movie Potato tabs) open the Potato switch.
-  const renamed: Record<string, string> = { '#weeb': '#anime', '#tv': '#potato', '#movie': '#potato-movies', '#cat': '#pets-peeta', '#sex': '#lust', '#drummer': '#musician', '#biomarkers-rides': '#biomarkers-exercise', '#developer': '#dev' };
+  // Old links: #weeb is now #anime, #drummer is now #musician, #biomarkers-rides is now #biomarkers-exercise; #sex is now #lust; #developer (the tab's new name) opens #dev; #dev-games and #life-hacks (sub-tabs until #459) open #gamedev and #hacks; #tv and #movie (the old TV/Movie Potato tabs) open the Potato switch.
+  const renamed: Record<string, string> = { '#weeb': '#anime', '#tv': '#potato', '#movie': '#potato-movies', '#cat': '#pets-peeta', '#sex': '#lust', '#drummer': '#musician', '#biomarkers-rides': '#biomarkers-exercise', '#developer': '#dev', '#dev-games': '#gamedev', '#life-hacks': '#hacks' };
   // Opens the facet a link like #death points to, growing its branch. Returns false if the hash isn't a facet.
   function openFromHash(rawHash: string): boolean {
     const hash = renamed[rawHash] ?? rawHash;
