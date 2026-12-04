@@ -1,8 +1,4 @@
 {
- "0807a7322a9c": {
-  "en": "Back to Board/Card Games",
-  "t": "Quay lại Board game/Trò chơi bài"
- },
  "0db281d513f0": {
   "en": "Win–loss record: mostly wins",
   "t": "Thành tích thắng–thua: thắng là chính"
@@ -87,6 +83,10 @@
   "en": " Firefly: The Game ",
   "t": "Firefly: The Game"
  },
+ "4fe513a43d1c": {
+  "en": "Board Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
+  "t": "Board game, một khía cạnh của Deo (Chơi): trò chơi trên bàn và trên màn hình, kể cả bài, cùng âm nhạc và nghệ thuật Deo làm cho vui."
+ },
  "588da03d099f": {
   "en": "Enlarge: Exploding Kittens. The original box and the NSFW deck, Circa 2015",
   "t": "Phóng to: Exploding Kittens. Hộp bản gốc và bộ bài NSFW, Khoảng năm 2015"
@@ -139,10 +139,6 @@
   "en": " Splendor ",
   "t": "Splendor"
  },
- "ae3b1ef29ddb": {
-  "en": "Board/Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
-  "t": "Board game/Trò chơi bài, một khía cạnh của Deo (Chơi): trò chơi trên bàn và trên màn hình, kể cả bài, cùng âm nhạc và nghệ thuật Deo làm cho vui."
- },
  "b0b2bf730b32": {
   "en": "Match: {place}!",
   "t": "Khớp: {place}!"
@@ -175,6 +171,10 @@
   "en": "Concentration",
   "t": "Lật thẻ ghép đôi"
  },
+ "cbbc9c6fec55": {
+  "en": "Back to Board Games",
+  "t": "Quay lại Board game"
+ },
  "cc8a9c57a9eb": {
   "en": "The photos didn’t load. Check the connection and try again.",
   "t": "Không tải được ảnh. Kiểm tra kết nối rồi thử lại."
@@ -183,13 +183,13 @@
   "en": "Wins: {n}",
   "t": "Thắng: {n}"
  },
- "cf865d457f8c": {
-  "en": "Board/Card Games | Deovandski",
-  "t": "Board game/Trò chơi bài | Deovandski"
- },
  "d133fa597d17": {
   "en": "Card games on Amazon",
   "t": "Trò chơi bài trên Amazon"
+ },
+ "d1eac84097c2": {
+  "en": "Board Games | Deovandski",
+  "t": "Board game | Deovandski"
  },
  "d3bee53656b4": {
   "en": " Magic: The Gathering ",

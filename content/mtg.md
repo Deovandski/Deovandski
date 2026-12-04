@@ -1,6 +1,6 @@
 # MTG (Magic: The Gathering)
 
-Edit and push; the Win vs Loss score card on Board/Card Games › Card Games rebuilds from this file.
+Edit and push; the Win vs Loss score card on Card Games tab rebuilds from this file.
 
 Wins: 1
 Losses: 5
