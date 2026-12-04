@@ -35,6 +35,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'kitkot', title: 'KitKot', tab: 'influencer', tabName: 'Influencer', inline: true, n: 8 },
   { id: 'led-painting', title: 'LED painting', tab: 'painting', tabName: 'Painting', n: 9 },
   { id: 'paper-plane', title: 'Paper plane', tab: 'aviation', tabName: 'Aviation', n: 10 },
+  { id: 'shisa-kanko', title: 'Point and call (Shisa Kanko)', tab: 'hacks', tabName: 'Life Architect', inline: true, n: 34 },
   { id: 'perfect-egg', title: 'Cook the perfect egg', tab: 'cooking', tabName: 'Cooking', inline: true, n: 18 },
   { id: 'photo-shoot', title: 'Photo shoot', tab: 'photographer', tabName: 'Photographer', n: 17 },
   { id: 'pixel-pets', title: 'Pixel pets', tab: 'pets', tabName: 'Pets', n: 11 },

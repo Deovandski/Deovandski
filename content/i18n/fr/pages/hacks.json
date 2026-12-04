@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "L’astuce #3 en service de conducteur de train : pointe chaque signal, panneau, aiguillage ou porte, puis annonce-le à voix haute avant la fin du chrono."
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "Signal. Pointe-le."
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "{n} contrôles nets sur {total}"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "Aiguillage à gauche !"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "Panneau de vitesse. Pointe-le."
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "Journal des presque-accidents"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "Bon service. Quelques presque-accidents à retenir."
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "Traite ta vie comme un projet : découpe les grands objectifs en petites étapes, sois honnête sur le périmètre et les délais, et suis ce qui est vraiment fait. C’est comme ça que je mène tout, du travail client à ce site, et l’<a href=\"#pm\" data-astro-cid-xtzphevd=\"\">onglet Gestion de projet</a> a les détails."
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "Architecte de vie, une des facettes de Deo (Métier) : ce que Deo construit, écrit, partage et gère, jeux et vie compris."
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "Service agité. Ralentis : d’abord pointer, puis annoncer."
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "Pointé. Maintenant annonce-le !"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "Enseigner le pointer-annoncer pour réduire les erreurs (Medical Teacher, 2025)"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "Record {n} sur 15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "Pointer et annoncer : une habitude de sécurité des conducteurs de train, en jeu"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "Vert, voie libre !"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "Aiguillage à droite !"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "Architecte de vie | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "Aiguillage tout droit !"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "Nets {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "Aiguillage. Pointe-le."
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "Pointer et annoncer (Wikipédia)"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "Retour à Architecte de vie"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "Trop lent : c’était « {real} »."
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "Presque-accidents {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "Un signal, un panneau de vitesse, l’aiguillage ou les portes apparaissent. <strong>Pointe</strong>-le d’abord (touche-le, ou Espace), puis <strong>annonce</strong>-le à voix haute (un bouton en dessous, ou 1, 2, 3) avant la fin du chrono."
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "Record : {n} sur {total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "Annoncé « {call} » sans pointer d’abord."
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "Contrôle net."
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "Pourquoi les cheminots japonais pointent et annoncent (99% Invisible)"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "Portes ouvertes !"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "Aucun presque-accident. La compagnie te recruterait."
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "Annoncé « {call} », mais c’était « {real} »."
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "Contrôle {n} sur {total}"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "Encore un service"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "Jaune, attention !"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "Comme dans le manuel. Pointer, annoncer, continuer."
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "Portes. Pointe-les."
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "Pointer et annoncer : l’étude aux 85 % d’erreurs en moins (IEEE Pulse)"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 L’état d’esprit derrière ces outils : <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "Pointer et annoncer (Shisa Kanko)"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "Prendre son service"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "Portes fermées !"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "Vitesse {n} !"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "Pointer et annoncer (Shisa Kanko) : tourne ton téléphone à l’horizontale"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "Rouge, stop !"
  }
 }

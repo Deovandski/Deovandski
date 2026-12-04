@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "把生活妙招 #3 变成列车司机的一班：每个信号灯、标志、道岔或车门都先指着，再在计时结束前喊出来。"
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "信号灯。指着它。"
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "{n}/{total} 项无误"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "道岔向左！"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "限速标志。指着它。"
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "险情记录"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "这一班不错。有几次险情可以学习。"
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "把人生当成一个项目：把大目标拆成小步骤，诚实面对范围和期限，追踪真正完成了什么。从客户工作到这个网站，我都是这么运作的，详细说明在<a href=\"#pm\" data-astro-cid-xtzphevd=\"\">项目管理标签页</a>。"
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "人生架构师，Deo 的一个侧面（手艺）：Deo 打造、书写、分享和管理的东西，游戏和生活也算在内。"
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "这一班不太顺。慢一点：先指，再喊。"
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "指好了。现在喊出来！"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "教指差确认来减少失误（Medical Teacher，2025）"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "最佳 {n}/15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "指差确认：列车司机的安全习惯，做成了游戏"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "绿灯，通行！"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "道岔向右！"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "人生架构师 | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "道岔直行！"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "无误 {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "道岔。指着它。"
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "指差确认（维基百科）"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "返回人生架构师"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "太慢了：其实是“{real}”。"
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "险情 {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "信号灯、限速标志、道岔或车门会出现。先<strong>指</strong>着它（点它，或按空格），再在计时结束前把它<strong>喊</strong>出来（点下面的按钮，或按 1、2、3）。"
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "最佳：{n}/{total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "没指就喊了“{call}”。"
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "无误。"
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "日本铁路员工为什么要指差确认（99% Invisible）"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "车门开着！"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "零险情。铁路公司会雇你的。"
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "喊了“{call}”，其实是“{real}”。"
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "第 {n}/{total} 项"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "再来一班"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "黄灯，注意！"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "教科书级别。指、喊、继续。"
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "车门。指着它。"
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "指差确认：错误减少 85% 的研究（IEEE Pulse）"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 这些工具背后的思维方式：<a href=\"#mentor\" data-astro-cid-escwsosw=\"\">导师</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "指差确认（Shisa Kanko）"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "开始当班"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "车门已关！"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "限速 {n}！"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "指差确认（Shisa Kanko）：把手机横过来"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "红灯，停车！"
  }
 }

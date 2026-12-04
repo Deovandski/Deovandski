@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "ไลฟ์แฮ็ก #3 ในแบบกะทำงานของคนขับรถไฟ: ชี้ไปที่สัญญาณ ป้าย ประแจ หรือประตูทีละอย่าง แล้วขานออกเสียงก่อนหมดเวลา"
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "สัญญาณ ชี้ไปที่มัน"
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "ตรวจไม่พลาด {n} จาก {total}"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "ประแจซ้าย!"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "ป้ายจำกัดความเร็ว ชี้ไปที่มัน"
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "บันทึกเกือบพลาด"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "กะนี้ดี มีเกือบพลาดให้เรียนรู้นิดหน่อย"
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "ปฏิบัติต่อชีวิตเหมือนโปรเจกต์: แบ่งเป้าหมายใหญ่เป็นขั้นเล็ก ๆ ซื่อตรงเรื่องขอบเขตและกำหนดส่ง และติดตามว่าอะไรเสร็จจริง ผมบริหารทุกอย่างแบบนี้ ตั้งแต่งานลูกค้าจนถึงเว็บไซต์นี้ รายละเอียดอยู่ใน<a href=\"#pm\" data-astro-cid-xtzphevd=\"\">แท็บการบริหารโครงการ</a>"
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "สถาปนิกชีวิต หนึ่งในด้านของ Deo (งานอาชีพ): สิ่งที่ Deo สร้าง เขียน แบ่งปัน และบริหาร รวมถึงเกมและชีวิต"
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "กะนี้หนัก ใจเย็น: ชี้ก่อน แล้วค่อยขาน"
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "ชี้แล้ว ทีนี้ขานเลย!"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "สอนชี้แล้วขานเพื่อลดความผิดพลาด (Medical Teacher, 2025)"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "ดีที่สุด {n} จาก 15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "ชี้แล้วขาน: นิสัยด้านความปลอดภัยของคนขับรถไฟ ในรูปแบบเกม"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "เขียว ไปได้!"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "ประแจขวา!"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "สถาปนิกชีวิต | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "ประแจตรง!"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "ไม่พลาด {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "ประแจ ชี้ไปที่มัน"
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "ชี้แล้วขาน (วิกิพีเดีย)"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "กลับไปที่สถาปนิกชีวิต"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "ช้าเกินไป: ที่ถูกคือ “{real}”"
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "เกือบพลาด {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "จะมีสัญญาณ ป้ายความเร็ว ประแจ หรือประตูโผล่มา <strong>ชี้</strong>ไปที่มันก่อน (แตะ หรือกด Space) แล้ว<strong>ขาน</strong>ออกเสียง (ปุ่มด้านล่าง หรือ 1, 2, 3) ก่อนหมดเวลา"
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "ดีที่สุด: {n} จาก {total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "ขาน “{call}” โดยไม่ได้ชี้ก่อน"
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "ตรวจไม่พลาด"
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "ทำไมพนักงานรถไฟญี่ปุ่นถึงชี้แล้วขาน (99% Invisible)"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "ประตูเปิด!"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "ไม่มีเกือบพลาดเลย การรถไฟจ้างคุณแน่"
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "ขาน “{call}” แต่ที่ถูกคือ “{real}”"
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "ตรวจ {n} จาก {total}"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "อีกกะ"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "เหลือง ระวัง!"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "ตามตำรา ชี้ ขาน ไปต่อ"
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "ประตู ชี้ไปที่มัน"
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "ชี้แล้วขาน: งานวิจัยที่ความผิดพลาดลดลง 85% (IEEE Pulse)"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 แนวคิดเบื้องหลังเครื่องมือเหล่านี้: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">เมนเทอร์</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "ชี้แล้วขาน (ชิซะคังโกะ)"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "เริ่มกะ"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "ประตูปิด!"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "ความเร็ว {n}!"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "ชี้แล้วขาน (ชิซะคังโกะ): หมุนมือถือเป็นแนวนอน"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "แดง หยุด!"
  }
 }

@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "Il life hack #3 come il turno di un macchinista: indica ogni segnale, cartello, scambio o porta e chiamalo ad alta voce prima che scada il tempo."
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "Segnale. Indicalo."
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "{n} controlli puliti su {total}"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "Scambio a sinistra!"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "Cartello di velocità. Indicalo."
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "Registro dei quasi incidenti"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "Buon turno. Qualche quasi incidente da cui imparare."
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "Tratta la tua vita come un progetto: spezza i grandi obiettivi in piccoli passi, sii onesto su perimetro e scadenze e tieni traccia di cosa è davvero fatto. È così che porto avanti tutto, dal lavoro per i clienti a questo sito, e la <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">scheda Gestione dei progetti</a> ha i dettagli."
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "Architetto di vita, una delle sfaccettature di Deo (Mestiere): ciò che Deo costruisce, scrive, condivide e gestisce, giochi e vita compresi."
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "Turno difficile. Rallenta: prima indica, poi chiama."
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "Indicato. Ora chiamalo!"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "Insegnare a indicare e chiamare per ridurre gli errori (Medical Teacher, 2025)"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "Record {n} su 15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "Indica e chiama: un’abitudine di sicurezza dei macchinisti, in un gioco"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "Verde, via libera!"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "Scambio a destra!"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "Architetto di vita | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "Scambio dritto!"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "Puliti {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "Scambio. Indicalo."
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "Indicare e chiamare (Wikipedia)"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "Torna a Architetto di vita"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "Troppo lento: era “{real}”."
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "Quasi incidenti {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "Compare un segnale, un cartello di velocità, lo scambio o le porte. Prima <strong>indicalo</strong> (toccalo, o Spazio), poi <strong>chiamalo</strong> ad alta voce (un pulsante qui sotto, o 1, 2, 3) prima che scada il tempo."
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "Record: {n} su {total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "Hai chiamato “{call}” senza indicare prima."
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "Controllo pulito."
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "Perché i ferrovieri giapponesi indicano e chiamano (99% Invisible)"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "Porte aperte!"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "Nessun quasi incidente. Le ferrovie ti assumerebbero."
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "Hai chiamato “{call}”, ma era “{real}”."
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "Controllo {n} di {total}"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "Un altro turno"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "Giallo, attenzione!"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "Da manuale. Indica, chiama, avanti."
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "Porte. Indicale."
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "Indicare e chiamare: lo studio con l’85% di errori in meno (IEEE Pulse)"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 La mentalità dietro questi strumenti: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentore</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "Indica e chiama (Shisa Kanko)"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "Inizia il turno"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "Porte chiuse!"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "Velocità {n}!"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "Indica e chiama (Shisa Kanko): gira il telefono in orizzontale"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "Rosso, stop!"
  }
 }
