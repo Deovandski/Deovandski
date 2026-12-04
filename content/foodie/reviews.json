@@ -1,0 +1,1751 @@
+{
+ "pulled": "2026-12-04",
+ "source": "Google Takeout: Maps (your places) › Reviews.json, Maps › Photos and videos",
+ "reviews": {
+  "all": 200,
+  "food": 116
+ },
+ "photos": {
+  "count": 1074,
+  "views": 10874742
+ },
+ "food": [
+  {
+   "month": "2021-12",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": null,
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": null,
+   "at": null
+  },
+  {
+   "month": "2022-07",
+   "stars": 1,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    41.97,
+    -87.91
+   ]
+  },
+  {
+   "month": "2022-08",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "RM 100–120",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "MY",
+   "at": [
+    6.29,
+    99.73
+   ]
+  },
+  {
+   "month": "2022-08",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "RM 200+",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "MY",
+   "at": [
+    6.29,
+    99.73
+   ]
+  },
+  {
+   "month": "2022-08",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "RM 100–120",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "MY",
+   "at": [
+    6.28,
+    99.73
+   ]
+  },
+  {
+   "month": "2022-08",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "RM 100–120",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "MY",
+   "at": [
+    3.14,
+    101.69
+   ]
+  },
+  {
+   "month": "2022-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    40.71,
+    -74.01
+   ]
+  },
+  {
+   "month": "2022-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    40.73,
+    -73.99
+   ]
+  },
+  {
+   "month": "2022-10",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "$10–20",
+   "order": "Take out",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    39.86,
+    -104.67
+   ]
+  },
+  {
+   "month": "2022-10",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "$100+",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    47.62,
+    -122.35
+   ]
+  },
+  {
+   "month": "2023-01",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    46.83,
+    -96.81
+   ]
+  },
+  {
+   "month": "2023-02",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    48.41,
+    -97.43
+   ]
+  },
+  {
+   "month": "2023-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    35.22,
+    -80.85
+   ]
+  },
+  {
+   "month": "2023-11",
+   "stars": 1,
+   "food": 1,
+   "service": 3,
+   "atmosphere": 3,
+   "price": "R$20–40",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "BR",
+   "at": [
+    -15.87,
+    -47.92
+   ]
+  },
+  {
+   "month": "2023-11",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–50",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    37.67,
+    -122.08
+   ]
+  },
+  {
+   "month": "2023-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "BR",
+   "at": [
+    0.02,
+    -51.06
+   ]
+  },
+  {
+   "month": "2023-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 4,
+   "price": "R$40–60",
+   "order": "Take out",
+   "meal": "Lunch",
+   "country": "BR",
+   "at": [
+    0.02,
+    -51.07
+   ]
+  },
+  {
+   "month": "2023-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "BR",
+   "at": [
+    -5.87,
+    -35.18
+   ]
+  },
+  {
+   "month": "2023-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "BR",
+   "at": [
+    -30,
+    -51.2
+   ]
+  },
+  {
+   "month": "2023-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "BR",
+   "at": [
+    -1.39,
+    -48.48
+   ]
+  },
+  {
+   "month": "2024-01",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–50",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    26.54,
+    -81.87
+   ]
+  },
+  {
+   "month": "2024-01",
+   "stars": 4,
+   "food": 5,
+   "service": 3,
+   "atmosphere": 4,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    26.55,
+    -81.87
+   ]
+  },
+  {
+   "month": "2024-01",
+   "stars": 3,
+   "food": 4,
+   "service": 2,
+   "atmosphere": 3,
+   "price": "R$40–60",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "BR",
+   "at": [
+    0.04,
+    -51.06
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    41.26,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    41.26,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 3,
+   "food": 3,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    41.26,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    41.26,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–50",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    41.26,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    41.28,
+    -96.23
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    41.25,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    41.25,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 4,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    41.24,
+    -96.18
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 4,
+   "food": 3,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    41.25,
+    -96.02
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    41.26,
+    -95.93
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    43.53,
+    -96.78
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    41.3,
+    -95.94
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    46.86,
+    -96.82
+   ]
+  },
+  {
+   "month": "2024-03",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    46.65,
+    -96.42
+   ]
+  },
+  {
+   "month": "2024-05",
+   "stars": 1,
+   "food": 1,
+   "service": 2,
+   "atmosphere": null,
+   "price": "$20–30",
+   "order": "Take out",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    42.36,
+    -71.05
+   ]
+  },
+  {
+   "month": "2024-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$1–10",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    42.35,
+    -71.08
+   ]
+  },
+  {
+   "month": "2024-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–50",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    42.35,
+    -71.08
+   ]
+  },
+  {
+   "month": "2024-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    42.35,
+    -71.07
+   ]
+  },
+  {
+   "month": "2024-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    42.35,
+    -71.06
+   ]
+  },
+  {
+   "month": "2024-07",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Take out",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    46.84,
+    -96.8
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": null,
+   "meal": null,
+   "country": "JP",
+   "at": [
+    35.71,
+    139.79
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥1,000–2,000",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "JP",
+   "at": [
+    35.71,
+    139.79
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥1,000–2,000",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "JP",
+   "at": [
+    35.71,
+    139.8
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥10,000+",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "JP",
+   "at": [
+    35.7,
+    139.77
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥1,000–2,000",
+   "order": "Dine in",
+   "meal": null,
+   "country": "JP",
+   "at": [
+    35.67,
+    139.77
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥2,000–3,000",
+   "order": "Take out",
+   "meal": null,
+   "country": "JP",
+   "at": [
+    35.67,
+    139.77
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥2,000–3,000",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "JP",
+   "at": [
+    35.67,
+    139.77
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "¥4,000–5,000",
+   "order": "Dine in",
+   "meal": null,
+   "country": "JP",
+   "at": [
+    33.6,
+    130.41
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Take out",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    46.86,
+    -96.85
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    43.04,
+    -87.92
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 4,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Take out",
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    43.04,
+    -87.92
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 3,
+   "food": 3,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Take out",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    43.04,
+    -87.91
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    43.04,
+    -87.92
+   ]
+  },
+  {
+   "month": "2024-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    44.79,
+    -91.52
+   ]
+  },
+  {
+   "month": "2024-09",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    44.86,
+    -93.24
+   ]
+  },
+  {
+   "month": "2024-09",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    44.18,
+    -93.96
+   ]
+  },
+  {
+   "month": "2024-09",
+   "stars": 4,
+   "food": 5,
+   "service": 4,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    36.11,
+    -115.16
+   ]
+  },
+  {
+   "month": "2024-09",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    36.11,
+    -115.18
+   ]
+  },
+  {
+   "month": "2024-09",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    46.87,
+    -96.79
+   ]
+  },
+  {
+   "month": "2024-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    46.85,
+    -96.86
+   ]
+  },
+  {
+   "month": "2024-11",
+   "stars": 4,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "R$20–40",
+   "order": "Take out",
+   "meal": "Dinner",
+   "country": "BR",
+   "at": [
+    -15.87,
+    -47.92
+   ]
+  },
+  {
+   "month": "2024-11",
+   "stars": 2,
+   "food": 1,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–50",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    29.99,
+    -95.34
+   ]
+  },
+  {
+   "month": "2024-11",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    25.76,
+    -80.29
+   ]
+  },
+  {
+   "month": "2024-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "R$40–60",
+   "order": "Take out",
+   "meal": "Lunch",
+   "country": "BR",
+   "at": [
+    0.03,
+    -51.06
+   ]
+  },
+  {
+   "month": "2024-12",
+   "stars": 4,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "R$60–80",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "BR",
+   "at": [
+    0.03,
+    -51.06
+   ]
+  },
+  {
+   "month": "2024-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "R$60–80",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "BR",
+   "at": [
+    0.02,
+    -51.07
+   ]
+  },
+  {
+   "month": "2024-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "R$40–60",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "BR",
+   "at": [
+    -1.44,
+    -48.47
+   ]
+  },
+  {
+   "month": "2025-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    42.35,
+    -71.05
+   ]
+  },
+  {
+   "month": "2025-05",
+   "stars": 4,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    42.35,
+    -71.05
+   ]
+  },
+  {
+   "month": "2025-07",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    46.91,
+    -103.54
+   ]
+  },
+  {
+   "month": "2025-07",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    48.55,
+    -109.68
+   ]
+  },
+  {
+   "month": "2025-07",
+   "stars": 5,
+   "food": 5,
+   "service": 4,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    48.44,
+    -113.22
+   ]
+  },
+  {
+   "month": "2025-07",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    48.5,
+    -113.98
+   ]
+  },
+  {
+   "month": "2025-07",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    48.55,
+    -109.66
+   ]
+  },
+  {
+   "month": "2025-07",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    46.86,
+    -100.77
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Brunch",
+   "country": "US",
+   "at": [
+    46.81,
+    -92.08
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    46.78,
+    -92.09
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    46.79,
+    -92.1
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    46.79,
+    -92.09
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Take out",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    41.98,
+    -87.91
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    37.37,
+    -122.03
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 4,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    37.55,
+    -122.05
+   ]
+  },
+  {
+   "month": "2025-08",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$50–100",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    37.45,
+    -122.16
+   ]
+  },
+  {
+   "month": "2025-09",
+   "stars": 5,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    44.95,
+    -93.1
+   ]
+  },
+  {
+   "month": "2025-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    46.87,
+    -96.86
+   ]
+  },
+  {
+   "month": "2025-11",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    39.94,
+    -75.15
+   ]
+  },
+  {
+   "month": "2025-11",
+   "stars": 4,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    40.03,
+    -75.1
+   ]
+  },
+  {
+   "month": "2026-04",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$40–50",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    39.87,
+    -86.15
+   ]
+  },
+  {
+   "month": "2026-04",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    39.86,
+    -86.15
+   ]
+  },
+  {
+   "month": "2026-04",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    39.77,
+    -86.16
+   ]
+  },
+  {
+   "month": "2026-04",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$60–70",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    39.92,
+    -86.23
+   ]
+  },
+  {
+   "month": "2026-04",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–40",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    41.88,
+    -87.63
+   ]
+  },
+  {
+   "month": "2026-04",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–40",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    41.87,
+    -87.63
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 4,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$60–70",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    35.19,
+    -101.75
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    35.46,
+    -97.6
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": null,
+   "country": "US",
+   "at": [
+    35.12,
+    -92.94
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$10–20",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    35.2,
+    -89.87
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    35.13,
+    -89.99
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    28.47,
+    -81.45
+   ]
+  },
+  {
+   "month": "2026-05",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$30–40",
+   "order": null,
+   "meal": "Dinner",
+   "country": "US",
+   "at": [
+    28.4,
+    -80.61
+   ]
+  },
+  {
+   "month": "2026-06",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": "$20–30",
+   "order": null,
+   "meal": "Breakfast",
+   "country": "US",
+   "at": [
+    44.97,
+    -93.27
+   ]
+  },
+  {
+   "month": "2026-07",
+   "stars": 5,
+   "food": null,
+   "service": null,
+   "atmosphere": null,
+   "price": null,
+   "order": "Dine in",
+   "meal": "Lunch",
+   "country": "US",
+   "at": [
+    42.49,
+    -92.34
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "฿1,200–1,400",
+   "order": null,
+   "meal": "Dinner",
+   "country": "TH",
+   "at": [
+    13.73,
+    100.56
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "₫1,000,000+",
+   "order": null,
+   "meal": "Lunch",
+   "country": "VN",
+   "at": [
+    16.26,
+    108.03
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "₫500–600K",
+   "order": null,
+   "meal": null,
+   "country": "VN",
+   "at": [
+    16.07,
+    108.22
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "₫500–600K",
+   "order": null,
+   "meal": "Lunch",
+   "country": "VN",
+   "at": [
+    16.06,
+    108.22
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": null,
+   "order": null,
+   "meal": "Brunch",
+   "country": "VN",
+   "at": [
+    16.07,
+    108.22
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "₫200–300K",
+   "order": null,
+   "meal": "Lunch",
+   "country": "VN",
+   "at": [
+    16.05,
+    108.2
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "฿1,000–1,200",
+   "order": null,
+   "meal": "Dinner",
+   "country": "TH",
+   "at": [
+    12.93,
+    100.88
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "฿600–800",
+   "order": null,
+   "meal": "Dinner",
+   "country": "TH",
+   "at": [
+    12.93,
+    100.88
+   ]
+  },
+  {
+   "month": "2026-10",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 3,
+   "price": "฿400–600",
+   "order": "Dine in",
+   "meal": "Breakfast",
+   "country": "TH",
+   "at": [
+    13.74,
+    100.56
+   ]
+  },
+  {
+   "month": "2026-12",
+   "stars": 5,
+   "food": 5,
+   "service": 5,
+   "atmosphere": 5,
+   "price": "$20–30",
+   "order": "Dine in",
+   "meal": null,
+   "country": "US",
+   "at": [
+    46.88,
+    -96.79
+   ]
+  }
+ ]
+}

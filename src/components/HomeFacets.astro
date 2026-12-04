@@ -7,6 +7,8 @@ import BannerGallery from './reusable/BannerGallery.astro';
 import WinLossMeter from './reusable/WinLossMeter.astro';
 import '@fontsource/im-fell-english/400-italic.css';
 import TravelerFacet from './TravelerFacet.astro';
+import FoodieFacet from './FoodieFacet.astro';
+import foodieProfile from '../../content/foodie/profile.json';
 import MentorFacet from './MentorFacet.astro';
 import MultilingualFacet from './MultilingualFacet.astro';
 import Sections from './Sections.astro';
@@ -341,6 +343,8 @@ const campingLinks: LinkItem[] = [
   { href: 'https://en.wikipedia.org/wiki/Boundary_Waters', label: 'Boundary Waters' },
 ];
 const cookingLinks: LinkItem[] = [{ href: 'https://www.youtube.com/@calebhammer', label: 'Caleb Hammer on YouTube' }];
+// Foodie tab (#456): his Google Maps profile (the link lives once, in content/foodie/profile.json).
+const foodieLinks: LinkItem[] = [{ href: foodieProfile.url, label: 'See what I’ve posted to Google Maps' }];
 const cookingResearch: LinkItem[] = [
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7543022/', label: 'ADHD and loose, unstructured creativity' },
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4407326/', label: 'Autistic adults and smell' },
@@ -1145,6 +1149,17 @@ const { only } = Astro.props;
       )}
     </section>
 
+  <section class="panel" role="region" id="panel-foodie" aria-labelledby="tab-foodie" tabindex="0" data-panel="foodie" hidden={only !== 'foodie'}>
+      {only === 'foodie' ? (
+      <Fragment>
+    <LinksMenu id="foodie-links" toggle="external" items={[{ links: foodieLinks }]} />
+    <FoodieFacet />
+  </Fragment>
+      ) : (
+        <PanelLink id="foodie" />
+      )}
+    </section>
+
   <section class="panel" role="region" id="panel-fishing" aria-labelledby="tab-fishing" tabindex="0" data-panel="fishing" hidden={only !== 'fishing'}>
       {only === 'fishing' ? (
       <Fragment>
@@ -1424,6 +1439,7 @@ const { only } = Astro.props;
     <div class="story">
       <CookingStory />
     </div>
+    <p class="see-also">🍽️ Eating out instead? <a href="#foodie">Foodie</a></p>
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1923,6 +1939,8 @@ const { only } = Astro.props;
   .panel > :last-child { margin-bottom: 0; }
 
   .story { max-width: var(--measure); }
+  /* A line pointing to a sister tab (Cooking ↔ Foodie, #456). */
+  .see-also { max-width: var(--measure); margin: 0 0 1.5rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1px dashed rgba(57, 197, 187, 0.5); text-align: center; }
   /* Miku: the Influencer facet's two Shorts, side by side when there's room. */
   .miku-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(190, 200, 209, 0.12); }
   .miku-gift h3 { margin: 0 0 0.5rem; font-size: var(--step-1); }
