@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "라이프 핵 #3을 기관사의 근무로: 신호, 표지, 선로전환기, 문을 하나씩 손가락으로 가리키고, 시간이 끝나기 전에 소리 내어 외쳐."
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "신호. 가리켜."
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "{total}개 중 {n}개 완벽한 확인"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "선로 왼쪽!"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "속도 표지. 가리켜."
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "아차 사고 기록"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "괜찮은 근무. 배울 만한 아차 사고가 몇 개 있어."
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "네 삶을 프로젝트처럼 다뤄: 큰 목표를 작은 단계로 나누고, 범위와 마감에 정직하고, 실제로 끝낸 걸 추적해. 고객 일부터 이 웹사이트까지 난 모든 걸 이렇게 운영하고, 자세한 건 <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">프로젝트 관리 탭</a>에 있어."
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "라이프 아키텍트, Deo의 한 면(직업): Deo가 만들고, 쓰고, 나누고, 관리하는 것. 게임과 삶까지 포함해서."
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "험한 근무. 천천히: 먼저 가리키고, 그다음 외쳐."
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "가리켰어. 이제 외쳐!"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "지적 확인을 가르쳐 실수 줄이기(Medical Teacher, 2025)"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "최고 {n}/15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "지적 확인: 기관사의 안전 습관을 게임으로"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "초록, 진행!"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "선로 오른쪽!"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "라이프 아키텍트 | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "선로 직진!"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "완벽 {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "선로전환기. 가리켜."
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "지적 확인(위키백과)"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "라이프 아키텍트로 돌아가기"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "너무 느림: “{real}”였음."
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "아차 사고 {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "신호, 속도 표지, 선로전환기나 문이 나와. 먼저 <strong>가리키고</strong>(탭, 또는 스페이스), 시간이 끝나기 전에 <strong>외쳐</strong>(아래 버튼, 또는 1, 2, 3)."
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "최고: {n}/{total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "가리키지 않고 “{call}”라고 외침."
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "완벽한 확인."
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "일본 철도원이 지적 확인을 하는 이유(99% Invisible)"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "문 열림!"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "아차 사고 제로. 철도 회사가 널 뽑겠어."
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "“{call}”라고 외쳤지만 “{real}”였음."
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "확인 {n}/{total}"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "한 번 더 근무"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "노랑, 주의!"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "교과서 그대로. 가리키고, 외치고, 다음."
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "문. 가리켜."
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "지적 확인: 실수가 85% 줄어든 연구(IEEE Pulse)"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 이 도구들 뒤에 있는 사고방식: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">멘토</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "지적 확인(시사칸코)"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "근무 시작"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "문 닫힘!"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "속도 {n}!"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "지적 확인(시사칸코): 휴대폰을 가로로 돌려 줘"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "빨강, 정지!"
  }
 }

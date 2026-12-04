@@ -155,7 +155,7 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
-- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets and 初音ミク: every tab but Game Developer and Life Architect (split out of Developer and Management in #459), whose Links button is faded for now. Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board/Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its ▶ Play (#462). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Sub-tabs (the tree's third level)
 

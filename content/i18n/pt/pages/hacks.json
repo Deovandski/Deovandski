@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "O life hack #3 como o turno de um maquinista: aponte para cada sinal, placa, desvio ou porta e diga em voz alta antes que o tempo acabe."
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "Sinal. Aponte para ele."
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "{n} de {total} checagens limpas"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "Desvio à esquerda!"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "Placa de velocidade. Aponte para ela."
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "Registro de quase-acidentes"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "Bom turno. Alguns quase-acidentes para aprender."
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "Trate a sua vida como um projeto: quebre objetivos grandes em passos pequenos, seja honesto sobre escopo e prazos e acompanhe o que está realmente feito. É assim que eu toco tudo, do trabalho com clientes a este site, e a <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">aba Gestão de Projetos</a> tem os detalhes."
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "Arquiteto da Vida, uma das facetas do Deo (Ofício): o que o Deo constrói, escreve, compartilha e gerencia, jogos e vida inclusos."
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "Turno difícil. Vá com calma: primeiro aponte, depois fale."
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "Apontado. Agora fale!"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "Ensinar a apontar e chamar para reduzir erros (Medical Teacher, 2025)"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "Melhor {n} de 15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "Apontar e chamar: um hábito de segurança de maquinista, em forma de jogo"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "Verde, livre!"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "Desvio à direita!"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "Arquiteto da Vida | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "Desvio em frente!"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "Limpas {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "Desvio. Aponte para ele."
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "Apontar e chamar (Wikipedia)"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "Voltar para Arquiteto da Vida"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "Lento demais: era “{real}”."
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "Quase-acidentes {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "Aparece um sinal, uma placa de velocidade, o desvio ou as portas. Primeiro <strong>aponte</strong> (toque nele, ou Espaço), depois <strong>fale</strong> em voz alta (um botão abaixo, ou 1, 2, 3) antes que o tempo acabe."
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "Melhor: {n} de {total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "Falou “{call}” sem apontar antes."
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "Checagem limpa."
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "Por que os ferroviários japoneses apontam e chamam (99% Invisible)"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "Portas abertas!"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "Nenhum quase-acidente. A ferrovia contrataria você."
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "Falou “{call}”, mas era “{real}”."
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "Checagem {n} de {total}"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "Outro turno"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "Amarelo, atenção!"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "De manual. Aponte, fale, siga em frente."
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "Portas. Aponte para elas."
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "Apontar e chamar: o estudo dos 85% menos erros (IEEE Pulse)"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 A mentalidade por trás dessas ferramentas: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "Apontar e chamar (Shisa Kanko)"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "Começar o turno"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "Portas fechadas!"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "Velocidade {n}!"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "Apontar e chamar (Shisa Kanko): vire o celular de lado"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "Vermelho, pare!"
  }
 }

@@ -1,0 +1,635 @@
+---
+/**
+ * ShisaKanko: "Point and call" (#462), the Life Architect tab's ▶ Play. Shisa kanko (指差喚呼) is the Japanese railway
+ * habit of pointing at a thing and saying its state out loud. A shift is `perShift` checks: a signal, a speed sign, a
+ * set of points or the doors comes up in the cab window. Point at it first (tap it, or Space), then call it (one of
+ * three buttons, or 1, 2, 3) before the timer runs out. A clean check scores. Calling before pointing, calling the wrong
+ * thing or running out of time goes in the near-miss log, which the end screen reads back. The timer gets shorter as
+ * the shift goes on. The best shift is saved in this browser (saveKey).
+ *
+ * Reusable on purpose: no imports; safe to use several times on a page. Nothing runs until Start is pressed. Its styles
+ * are inline (every class starts with sk__), so only a page that shows the game downloads them, not every tab.
+ *
+ *   <ShisaKanko saveKey="shisa-kanko" />
+ *
+ * Props:
+ *   perShift   checks per shift (default 15).
+ *   slowest    seconds for the first check (default 4.5); fastest  seconds for the last (default 2.2).
+ *   saveKey    local storage key for the best shift ('' saves nothing).
+ *   label      what it is, for screen readers.
+ *
+ * Theming: --sk-cab (the cab), --sk-glass (the window), --sk-ink, --sk-accent, --sk-good, --sk-bad.
+ *
+ * Accessible: the thing to point at is a real button named after what it shows; the calls are buttons too; results
+ * are announced politely and written out in words. Reduced motion turns the animations off (the timer still runs).
+ */
+interface Props {
+  perShift?: number;
+  slowest?: number;
+  fastest?: number;
+  saveKey?: string;
+  label?: string;
+}
+const { perShift = 15, slowest = 4.5, fastest = 2.2, saveKey = '', label = 'Point and call: a train driver’s safety habit, as a game' } = Astro.props;
+const strings: Record<string, string> = {
+  summary: 'Best {n} of ' + perShift,
+  count: 'Check {n} of {total}',
+  score: 'Clean {n}',
+  misses: 'Near misses {n}',
+  'signal-green': 'Green, clear!',
+  'signal-yellow': 'Yellow, caution!',
+  'signal-red': 'Red, stop!',
+  'points-left': 'Points left!',
+  'points-straight': 'Points straight!',
+  'points-right': 'Points right!',
+  'doors-closed': 'Doors closed!',
+  'doors-open': 'Doors open!',
+  speed: 'Speed {n}!',
+  'a-signal': 'Signal. Point at it.',
+  'a-points': 'Points. Point at them.',
+  'a-doors': 'Doors. Point at them.',
+  'a-speed': 'Speed sign. Point at it.',
+  pointed: 'Pointed. Now call it!',
+  clean: 'Clean check.',
+  logNoPoint: 'Called “{call}” without pointing first.',
+  logWrong: 'Called “{call}”, but it was “{real}”.',
+  logLate: 'Too slow: it was “{real}”.',
+  done: '{n} of {total} clean checks',
+  noMisses: 'No near misses. The railway would hire you.',
+  log: 'Near-miss log',
+  rank3: 'Textbook. Point, call, move on.',
+  rank2: 'Solid shift. A few near misses to learn from.',
+  rank1: 'Rough shift. Slow down: point first, then call.',
+  best: 'Best: {n} of {total}',
+  newBest: 'New best!',
+  start: 'Start the shift',
+  again: 'Another shift',
+};
+---
+
+<section class="sk" data-shisa-kanko data-save-key={saveKey} data-per-shift={perShift} data-slowest={slowest} data-fastest={fastest} aria-label={label}>
+  <div class="sk__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+  </div>
+
+  <div class="sk__cab">
+    <div class="sk__bar">
+      <span class="sk__plate" aria-hidden="true" translate="no">指差喚呼</span>
+      <span data-count></span>
+      <span class="sk__score" data-score></span>
+      <span class="sk__misses" data-misses></span>
+    </div>
+
+    <div class="sk__glass" data-no-zoom>
+      <div class="sk__rails" aria-hidden="true"></div>
+      <div class="sk__stage">
+      <button type="button" class="sk__thing" data-thing hidden></button>
+      <span class="sk__hand" data-hand aria-hidden="true" hidden><svg viewBox="0 0 72 44">
+        <rect x="1" y="9" width="11" height="28" rx="3" fill="#23324a" stroke="#1b1f2a" stroke-width="2.5" />
+        <rect x="30" y="13" width="40" height="10" rx="5" fill="#fff" stroke="#1b1f2a" stroke-width="2.5" />
+        <rect x="9" y="11" width="29" height="28" rx="10" fill="#fff" stroke="#1b1f2a" stroke-width="2.5" />
+        <rect x="15" y="5" width="17" height="10" rx="5" fill="#fff" stroke="#1b1f2a" stroke-width="2.5" />
+        <path d="M24 26h12M24 32h11" stroke="#9aa6b8" stroke-width="2.2" stroke-linecap="round" />
+      </svg></span>
+      </div>
+      <div class="sk__intro" data-intro>
+        <p class="sk__how">
+          A signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then
+          <strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.
+        </p>
+        <button type="button" class="sk__go" data-start>Start the shift</button>
+      </div>
+      <div class="sk__end" data-end role="status" aria-live="polite" hidden>
+        <p class="sk__big" data-end-score></p>
+        <p class="sk__rank" data-end-rank></p>
+        <p class="sk__best" data-end-best></p>
+        <div data-end-log></div>
+        <button type="button" class="sk__go" data-again>Another shift</button>
+      </div>
+    </div>
+
+    <div class="sk__timer" data-timer-box aria-hidden="true" hidden><span data-timer></span></div>
+    <div class="sk__calls" data-calls hidden>
+      <button type="button" class="sk__call" data-call="0" disabled><kbd aria-hidden="true">1</kbd> <span></span></button>
+      <button type="button" class="sk__call" data-call="1" disabled><kbd aria-hidden="true">2</kbd> <span></span></button>
+      <button type="button" class="sk__call" data-call="2" disabled><kbd aria-hidden="true">3</kbd> <span></span></button>
+    </div>
+    <p class="sk__live" data-live aria-live="polite"></p>
+  </div>
+</section>
+
+<style is:inline>
+  .sk {
+    --_cab: var(--sk-cab, #23324a);
+    --_glass: var(--sk-glass, #0d1a2d);
+    --_ink: var(--sk-ink, #eef2f7);
+    --_accent: var(--sk-accent, #f5c518);
+    --_good: var(--sk-good, #34d399);
+    --_bad: var(--sk-bad, #f87171);
+    max-width: 34rem;
+    margin: 0 auto;
+    color: var(--_ink);
+  }
+  .sk [hidden] {
+    display: none !important;
+  }
+  .sk__cab {
+    padding: 12px;
+    border-radius: 22px 22px 14px 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--_cab), #fff 10%), var(--_cab));
+    border: 4px solid #121a28;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+  .sk__bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font: 700 0.85rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin-bottom: 8px;
+  }
+  .sk__plate {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--_accent);
+    color: #1b1f2a;
+    letter-spacing: 0.1em;
+  }
+  .sk__score {
+    color: var(--_good);
+    margin-inline-start: auto;
+  }
+  .sk__misses {
+    color: var(--_bad);
+  }
+  .sk__glass {
+    position: relative;
+    min-height: 15rem;
+    border-radius: 40% 40% 10px 10px / 18% 18% 10px 10px;
+    background: radial-gradient(ellipse at 50% 110%, #2c3d22 0 38%, transparent 39%), linear-gradient(180deg, #2a4a7a, var(--_glass) 70%);
+    border: 6px solid #121a28;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .sk__rails {
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    background:
+      linear-gradient(to right, transparent 46%, #9aa6b8 46% 47.5%, transparent 47.5% 52.5%, #9aa6b8 52.5% 54%, transparent 54%),
+      repeating-linear-gradient(180deg, transparent 0 14px, rgba(120, 90, 60, 0.6) 14px 18px);
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  }
+  .sk__stage {
+    position: relative;
+    z-index: 1;
+  }
+  .sk__thing {
+    position: relative;
+    z-index: 1;
+    width: 9.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 16px;
+    animation: sk-in 0.25s ease-out;
+  }
+  .sk__thing svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .sk__thing:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 4px;
+  }
+  .sk__thing.is-pointed {
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--_accent), transparent 30%));
+  }
+  .sk__hand {
+    position: absolute;
+    z-index: 2;
+    width: 4.5rem;
+    inset-inline-end: calc(100% - 0.8rem);
+    top: calc(50% - 1.4rem);
+    animation: sk-point 0.2s ease-out;
+  }
+  .sk__hand svg {
+    display: block;
+    width: 100%;
+  }
+  [dir='rtl'] .sk__hand {
+    transform: scaleX(-1);
+  }
+  .sk__intro,
+  .sk__end {
+    position: relative;
+    z-index: 3;
+    width: min(92%, 26rem);
+    margin: 1rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: rgba(8, 14, 26, 0.88);
+    text-align: center;
+  }
+  .sk__how {
+    margin: 0 0 0.75rem;
+    line-height: 1.45;
+  }
+  .sk__go {
+    font: inherit;
+    font-weight: 800;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    border: 3px solid #121a28;
+    background: var(--_accent);
+    color: #1b1f2a;
+    cursor: pointer;
+  }
+  .sk__big {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+  }
+  .sk__rank,
+  .sk__best {
+    margin: 0.4rem 0;
+  }
+  .sk__log {
+    text-align: start;
+    margin: 0.5rem 0 0.9rem;
+    padding-inline-start: 1.2rem;
+    font-size: 0.9rem;
+    color: #fecaca;
+  }
+  .sk__log-title {
+    margin: 0.6rem 0 0;
+    font-weight: 700;
+    text-align: start;
+  }
+  .sk__timer {
+    height: 8px;
+    margin: 10px 2px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .sk__timer span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--_bad), var(--_accent), var(--_good));
+  }
+  [dir='rtl'] .sk__timer span {
+    transform-origin: right center;
+  }
+  .sk__calls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 8px;
+  }
+  .sk__call {
+    font: inherit;
+    font-weight: 700;
+    min-height: 2.9rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 12px;
+    border: 3px solid #121a28;
+    background: #e8edf5;
+    color: #1b1f2a;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #121a28;
+  }
+  .sk__call:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #121a28;
+  }
+  .sk__call:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .sk__call.is-good {
+    background: var(--_good);
+  }
+  .sk__call.is-bad {
+    background: var(--_bad);
+  }
+  .sk__call kbd {
+    font: 700 0.75rem ui-monospace, monospace;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: #1b1f2a;
+    color: #fff;
+  }
+  .sk__live {
+    min-height: 1.4em;
+    margin: 8px 0 0;
+    text-align: center;
+    font-weight: 700;
+  }
+  .sk__live.is-good {
+    color: var(--_good);
+  }
+  .sk__live.is-bad {
+    color: var(--_bad);
+  }
+  @keyframes sk-in {
+    from {
+      transform: scale(0.4) translateY(30%);
+      opacity: 0;
+    }
+  }
+  @keyframes sk-point {
+    from {
+      transform: translateX(-30%);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 30rem) {
+    .sk__hand {
+      width: 3.6rem;
+    }
+    .sk__thing {
+      width: 8rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sk__thing,
+    .sk__hand {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type Kind = 'signal' | 'points' | 'doors' | 'speed';
+  type Check = { kind: Kind; state: string; call: string; svg: string };
+  const SPEEDS = ['25', '45', '60', '80'];
+  const STATES: Record<Kind, string[]> = {
+    signal: ['green', 'yellow', 'red'],
+    points: ['left', 'straight', 'right'],
+    doors: ['closed', 'open'],
+    speed: SPEEDS,
+  };
+  const ink = '#1b1f2a';
+
+  // The four things to check, drawn in a 120 x 120 box.
+  const draw = (kind: Kind, state: string) => {
+    if (kind === 'signal') {
+      const lamp = (cy: number, on: boolean, color: string) =>
+        `<circle cx="60" cy="${cy}" r="13" fill="${on ? color : '#2b2f38'}" stroke="${ink}" stroke-width="3"/>` +
+        (on ? `<circle cx="60" cy="${cy}" r="20" fill="${color}" opacity=".25"/>` : '');
+      return `<rect x="56" y="96" width="8" height="22" fill="#5b6475" stroke="${ink}" stroke-width="2"/>
+        <rect x="38" y="6" width="44" height="92" rx="14" fill="#151922" stroke="${ink}" stroke-width="3"/>
+        ${lamp(26, state === 'red', '#ff4d4d')}${lamp(52, state === 'yellow', '#ffc83d')}${lamp(78, state === 'green', '#3ee07a')}`;
+    }
+    if (kind === 'speed') {
+      return `<rect x="56" y="92" width="8" height="26" fill="#5b6475" stroke="${ink}" stroke-width="2"/>
+        <circle cx="60" cy="52" r="44" fill="#fff" stroke="${ink}" stroke-width="3"/>
+        <circle cx="60" cy="52" r="37" fill="none" stroke="#e23b3b" stroke-width="9"/>
+        <text x="60" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="38" fill="${ink}">${state}</text>`;
+    }
+    if (kind === 'points') {
+      const arm = (d: string, on: boolean) => `<path d="${d}" fill="none" stroke="${on ? '#ffc83d' : '#6b7486'}" stroke-width="${on ? 11 : 8}" stroke-linecap="round"/>`;
+      return `<rect x="8" y="8" width="104" height="104" rx="18" fill="#151922" stroke="${ink}" stroke-width="3"/>
+        ${arm('M60 100 L60 62 L28 26', state === 'left')}${arm('M60 100 L60 22', state === 'straight')}${arm('M60 100 L60 62 L92 26', state === 'right')}
+        <circle cx="60" cy="62" r="6" fill="#fff"/>`;
+    }
+    const open = state === 'open';
+    return `<rect x="10" y="10" width="100" height="92" rx="10" fill="#c9d2df" stroke="${ink}" stroke-width="3"/>
+      <rect x="${open ? 14 : 22}" y="18" width="36" height="80" rx="4" fill="#8fa0b6" stroke="${ink}" stroke-width="3"/>
+      <rect x="${open ? 70 : 62}" y="18" width="36" height="80" rx="4" fill="#8fa0b6" stroke="${ink}" stroke-width="3"/>
+      <rect x="${open ? 20 : 28}" y="28" width="24" height="26" rx="3" fill="#bfe3ff"/><rect x="${open ? 76 : 68}" y="28" width="24" height="26" rx="3" fill="#bfe3ff"/>
+      ${open ? '<rect x="50" y="18" width="20" height="80" fill="#1b2433"/>' : ''}
+      <circle cx="60" cy="110" r="7" fill="${open ? '#ffb020' : '#3ee07a'}" stroke="${ink}" stroke-width="2.5"/>`;
+  };
+  const shuffle = <T,>(a: T[]) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+
+  document.querySelectorAll<HTMLElement>('[data-shisa-kanko]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const words: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>('.sk__strings [data-k]').forEach((el) => (words[el.dataset.k!] = el.textContent ?? ''));
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const callFor = (kind: Kind, state: string) => (kind === 'speed' ? msg('speed', { n: state }) : msg(`${kind}-${state}`));
+    const total = Number(root.dataset.perShift) || 15;
+    const slow = Number(root.dataset.slowest) || 4.5;
+    const fast = Number(root.dataset.fastest) || 2.2;
+    const saveKey = root.dataset.saveKey ?? '';
+    const load = (): { best?: number; shifts?: number } => {
+      if (!saveKey) return {};
+      try {
+        return JSON.parse(localStorage.getItem(saveKey) ?? '{}') ?? {};
+      } catch {
+        return {};
+      }
+    };
+    const store = (s: object) => {
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(s));
+      } catch {
+        /* private mode: play on without saving */
+      }
+    };
+
+    const thing = $<HTMLButtonElement>('[data-thing]');
+    const hand = $('[data-hand]');
+    const calls = [...root.querySelectorAll<HTMLButtonElement>('[data-call]')];
+    const live = $('[data-live]');
+    const timerBar = $('[data-timer]');
+    let at = 0;
+    let clean = 0;
+    let log: string[] = [];
+    let current: Check | null = null;
+    let options: string[] = [];
+    let pointed = false;
+    let busy = false;
+    let deadline = 0;
+    let span = 1;
+    let raf = 0;
+    let wait = 0;
+
+    const header = () => {
+      $('[data-count]').textContent = current ? msg('count', { n: at + 1, total }) : '';
+      $('[data-score]').textContent = msg('score', { n: clean });
+      $('[data-misses]').textContent = msg('misses', { n: log.length });
+    };
+    const say = (text: string, tone = '') => {
+      live.textContent = text;
+      live.className = `sk__live${tone ? ` is-${tone}` : ''}`;
+    };
+
+    const deal = () => {
+      const kind = pick(Object.keys(STATES) as Kind[]);
+      const state = pick(STATES[kind]);
+      const call = callFor(kind, state);
+      current = { kind, state, call, svg: draw(kind, state) };
+      // The right call, then up to two wrong ones of the same kind, topped up from the others.
+      const same = STATES[kind].filter((s) => s !== state).map((s) => callFor(kind, s));
+      const other = (Object.keys(STATES) as Kind[]).filter((k) => k !== kind).flatMap((k) => STATES[k].map((s) => callFor(k, s)));
+      options = shuffle([call, ...shuffle(same).slice(0, 2), ...shuffle(other)].slice(0, 3));
+      pointed = false;
+      busy = false;
+      thing.innerHTML = `<svg viewBox="0 0 120 120">${current.svg}</svg>`;
+      thing.setAttribute('aria-label', msg(`a-${kind}`));
+      thing.classList.remove('is-pointed');
+      thing.hidden = false;
+      // Restart the pop-in.
+      thing.style.animation = 'none';
+      void thing.offsetWidth;
+      thing.style.animation = '';
+      hand.hidden = true;
+      calls.forEach((b, i) => {
+        b.disabled = false;
+        b.className = 'sk__call';
+        b.querySelector('span')!.textContent = options[i];
+      });
+      say('');
+      span = (slow - ((slow - fast) * at) / Math.max(1, total - 1)) * 1000;
+      deadline = performance.now() + span;
+      header();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const tick = (now: number) => {
+      if (!current || busy) return;
+      // Nothing ticks while the game is off screen (a closed FastTab, another tab).
+      if (!root.offsetParent) {
+        deadline += 16;
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      const left = Math.max(0, deadline - now);
+      timerBar.style.transform = `scaleX(${left / span})`;
+      if (left <= 0) return settle(null);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const settle = (chosen: number | null) => {
+      if (!current || busy) return;
+      busy = true;
+      cancelAnimationFrame(raf);
+      const real = current.call;
+      let good = false;
+      if (chosen === null) log.push(msg('logLate', { real }));
+      else if (!pointed) log.push(msg('logNoPoint', { call: options[chosen] }));
+      else if (options[chosen] !== real) log.push(msg('logWrong', { call: options[chosen], real }));
+      else good = true;
+      if (good) clean += 1;
+      calls.forEach((b, i) => {
+        b.disabled = true;
+        if (options[i] === real) b.classList.add('is-good');
+        else if (i === chosen) b.classList.add('is-bad');
+      });
+      say(good ? msg('clean') : log[log.length - 1], good ? 'good' : 'bad');
+      header();
+      wait = window.setTimeout(next, good ? 650 : 1500);
+    };
+
+    const next = () => {
+      at += 1;
+      if (at < total) return deal();
+      end();
+    };
+
+    const point = () => {
+      if (!current || busy || pointed) return;
+      pointed = true;
+      thing.classList.add('is-pointed');
+      hand.hidden = false;
+      say(msg('pointed'));
+    };
+
+    const end = () => {
+      current = null;
+      thing.hidden = true;
+      hand.hidden = true;
+      calls.forEach((b) => {
+        b.disabled = true;
+        b.className = 'sk__call';
+        b.querySelector('span')!.textContent = '';
+      });
+      $('[data-calls]').hidden = true;
+      $('[data-timer-box]').hidden = true;
+      say('');
+      const save = load();
+      const isBest = clean > (save.best ?? -1);
+      const best = Math.max(clean, save.best ?? 0);
+      store({ best, shifts: (save.shifts ?? 0) + 1 });
+      $('[data-end-score]').textContent = msg('done', { n: clean, total });
+      $('[data-end-rank]').textContent = msg(clean >= total * 0.9 ? 'rank3' : clean >= total * 0.6 ? 'rank2' : 'rank1');
+      $('[data-end-best]').textContent = isBest && clean > 0 ? msg('newBest') : msg('best', { n: best, total });
+      const box = $('[data-end-log]');
+      box.replaceChildren();
+      if (log.length) {
+        const title = document.createElement('p');
+        title.className = 'sk__log-title';
+        title.textContent = msg('log');
+        const ol = document.createElement('ol');
+        ol.className = 'sk__log';
+        log.forEach((line) => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          ol.append(li);
+        });
+        box.append(title, ol);
+      } else {
+        const p = document.createElement('p');
+        p.textContent = msg('noMisses');
+        box.append(p);
+      }
+      header();
+      $('[data-end]').hidden = false;
+      $<HTMLButtonElement>('[data-again]').focus({ preventScroll: true });
+    };
+
+    const start = () => {
+      clearTimeout(wait);
+      at = 0;
+      clean = 0;
+      log = [];
+      $('[data-intro]').hidden = true;
+      $('[data-end]').hidden = true;
+      $('[data-calls]').hidden = false;
+      $('[data-timer-box]').hidden = false;
+      deal();
+      thing.focus({ preventScroll: true });
+    };
+
+    thing.addEventListener('click', point);
+    calls.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        settle(i);
+      }),
+    );
+    $('[data-start]').addEventListener('click', start);
+    $('[data-again]').addEventListener('click', start);
+    root.addEventListener('keydown', (e) => {
+      if (!current || busy) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        if (e.target instanceof HTMLButtonElement && e.target !== thing) return;
+        e.preventDefault();
+        point();
+      } else if (['1', '2', '3'].includes(e.key)) {
+        e.preventDefault();
+        settle(Number(e.key) - 1);
+      }
+    });
+    header();
+  });
+</script>

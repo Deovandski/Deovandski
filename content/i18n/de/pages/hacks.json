@@ -1,4 +1,32 @@
 {
+ "01119b7c0cf0": {
+  "en": "Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.",
+  "t": "Lifehack #3 als Schicht eines Lokführers: Zeig auf jedes Signal, Schild, jede Weiche oder Tür und ruf es laut aus, bevor die Zeit abläuft."
+ },
+ "032fc45b3839": {
+  "en": "Signal. Point at it.",
+  "t": "Signal. Zeig drauf."
+ },
+ "08082d84c080": {
+  "en": "{n} of {total} clean checks",
+  "t": "{n} von {total} sauberen Prüfungen"
+ },
+ "091d4f00502e": {
+  "en": "Points left!",
+  "t": "Weiche links!"
+ },
+ "0b2aa3c85466": {
+  "en": "Speed sign. Point at it.",
+  "t": "Tempo-Schild. Zeig drauf."
+ },
+ "1a9312822c65": {
+  "en": "Near-miss log",
+  "t": "Beinahe-Unfall-Protokoll"
+ },
+ "1adc4508fc5f": {
+  "en": "Solid shift. A few near misses to learn from.",
+  "t": "Solide Schicht. Ein paar Beinahe-Unfälle zum Lernen."
+ },
  "1ecfc658f964": {
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
   "t": "Behandle dein Leben wie ein Projekt: Zerleg große Ziele in kleine Schritte, sei ehrlich mit Umfang und Fristen und verfolge, was wirklich erledigt ist. So führe ich alles, von Kundenarbeit bis zu dieser Website, und der <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Tab Projektmanagement</a> hat die Details."
@@ -7,12 +35,148 @@
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "Lebensarchitekt, eine von Deos Facetten (Handwerk): Was Deo baut, schreibt, teilt und managt, Spiele und Leben inklusive."
  },
+ "2200c068981e": {
+  "en": "Rough shift. Slow down: point first, then call.",
+  "t": "Holprige Schicht. Langsamer: erst zeigen, dann rufen."
+ },
+ "2aeae795333f": {
+  "en": "Pointed. Now call it!",
+  "t": "Gezeigt. Jetzt ruf es aus!"
+ },
+ "2bd22212169a": {
+  "en": " Teaching pointing and calling to reduce error (Medical Teacher, 2025) ",
+  "t": "Zeigen und Rufen lehren, um Fehler zu senken (Medical Teacher, 2025)"
+ },
+ "2df7b284e5b5": {
+  "en": "Best {n} of 15",
+  "t": "Bestwert {n} von 15"
+ },
+ "2ea902e8b01e": {
+  "en": "Point and call: a train driver’s safety habit, as a game",
+  "t": "Zeigen und Rufen: eine Sicherheitsgewohnheit von Lokführern, als Spiel"
+ },
+ "3b1d6d18026c": {
+  "en": "Green, clear!",
+  "t": "Grün, frei!"
+ },
+ "426ae078e748": {
+  "en": "Points right!",
+  "t": "Weiche rechts!"
+ },
  "45fc19e80435": {
   "en": "Life Architect | Deovandski",
   "t": "Lebensarchitekt | Deovandski"
  },
+ "4daa27dc580c": {
+  "en": "Points straight!",
+  "t": "Weiche gerade!"
+ },
+ "4e7b37256dcd": {
+  "en": "Clean {n}",
+  "t": "Sauber {n}"
+ },
+ "5cbe6b78bfeb": {
+  "en": "Points. Point at them.",
+  "t": "Weiche. Zeig drauf."
+ },
+ "66dff8219dfa": {
+  "en": " Pointing and calling (Wikipedia) ",
+  "t": "Zeigen und Rufen (Wikipedia)"
+ },
+ "705aa5de1129": {
+  "en": "Back to Life Architect",
+  "t": "Zurück zu Lebensarchitekt"
+ },
+ "749b37c30108": {
+  "en": "Too slow: it was “{real}”.",
+  "t": "Zu langsam: Es war „{real}“."
+ },
+ "74f200cb13b5": {
+  "en": "Near misses {n}",
+  "t": "Beinahe-Unfälle {n}"
+ },
+ "82e8a03e52ae": {
+  "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
+  "t": "Ein Signal, ein Tempo-Schild, die Weiche oder die Türen tauchen auf. Erst <strong>zeigen</strong> (antippen oder Leertaste), dann laut <strong>rufen</strong> (ein Knopf unten oder 1, 2, 3), bevor die Zeit abläuft."
+ },
+ "8c77586e2c30": {
+  "en": "Best: {n} of {total}",
+  "t": "Bestwert: {n} von {total}"
+ },
+ "9418d3e53236": {
+  "en": "Called “{call}” without pointing first.",
+  "t": "„{call}“ gerufen, ohne vorher zu zeigen."
+ },
+ "988b69ff7355": {
+  "en": "Clean check.",
+  "t": "Saubere Prüfung."
+ },
+ "99023d3da0a5": {
+  "en": " Why Japanese rail workers point and call (99% Invisible) ",
+  "t": "Warum japanische Bahnmitarbeiter zeigen und rufen (99% Invisible)"
+ },
+ "9a8b4a0a757d": {
+  "en": "Doors open!",
+  "t": "Türen offen!"
+ },
+ "a38ba8daaa80": {
+  "en": "No near misses. The railway would hire you.",
+  "t": "Kein Beinahe-Unfall. Die Bahn würde dich einstellen."
+ },
+ "b26a338d03ca": {
+  "en": "Called “{call}”, but it was “{real}”.",
+  "t": "„{call}“ gerufen, aber es war „{real}“."
+ },
+ "b3e3bb568563": {
+  "en": "Check {n} of {total}",
+  "t": "Prüfung {n} von {total}"
+ },
+ "b4ce8cb420e5": {
+  "en": "Another shift",
+  "t": "Noch eine Schicht"
+ },
+ "b8bc4801bba7": {
+  "en": "Yellow, caution!",
+  "t": "Gelb, Achtung!"
+ },
+ "b97365ce32a1": {
+  "en": "Textbook. Point, call, move on.",
+  "t": "Wie aus dem Lehrbuch. Zeigen, rufen, weiter."
+ },
+ "c29e1a4bd713": {
+  "en": "Doors. Point at them.",
+  "t": "Türen. Zeig drauf."
+ },
+ "c7a85096bf89": {
+  "en": " Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse) ",
+  "t": "Zeigen und Rufen: die Studie mit 85 % weniger Fehlern (IEEE Pulse)"
+ },
  "c8b2cc331c13": {
   "en": "🧭 The mindset behind these tools: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>",
   "t": "🧭 Die Denkweise hinter diesen Werkzeugen: <a href=\"#mentor\" data-astro-cid-escwsosw=\"\">Mentor</a>"
+ },
+ "ca3938347bb7": {
+  "en": "Point and call (Shisa Kanko)",
+  "t": "Zeigen und Rufen (Shisa Kanko)"
+ },
+ "d72944dd15e4": {
+  "en": "Start the shift",
+  "t": "Schicht starten"
+ },
+ "de0f6528f4b7": {
+  "en": "Doors closed!",
+  "t": "Türen zu!"
+ },
+ "e3b7d1e2f2c6": {
+  "en": "Speed {n}!",
+  "t": "Tempo {n}!"
+ },
+ "e5c0aae994a3": {
+  "en": "Point and call (Shisa Kanko): turn your phone sideways",
+  "t": "Zeigen und Rufen (Shisa Kanko): Dreh dein Handy quer"
+ },
+ "f375bcd8bf2f": {
+  "en": "Red, stop!",
+  "t": "Rot, halt!"
  }
 }

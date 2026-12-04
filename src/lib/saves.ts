@@ -24,6 +24,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'spud-creator', label: 'Create-a-Spud', holds: 'your last spud (every slider and pick) and its name' },
   { key: 'perfect-egg', label: 'Perfect egg', holds: 'best rating per egg, sound on or off' },
   { key: 'whack-a-miku', label: 'Whack-a-Miku', holds: 'best score' },
+  { key: 'shisa-kanko', label: 'Point and call', holds: 'best shift and shifts played' },
   { key: 'macro-guess', label: 'Guess the macros', holds: 'best round and rounds played' },
   { key: 'deo-vs-crowd', label: 'Deo vs. the Crowd', holds: 'best streak and runs played' },
   { key: 'where-was-deo', label: 'Where was Deo?', holds: 'best score' },
