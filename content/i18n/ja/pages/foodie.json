@@ -19,6 +19,10 @@
   "en": "Taiwan",
   "t": "台湾"
  },
+ "0b9dd7980a9a": {
+  "en": "Toasted grasshoppers are a meh for him.",
+  "t": "バッタの素焼きは彼には微妙。"
+ },
  "0c0b3ce402fa": {
   "en": "Meal",
   "t": "食事"
@@ -55,9 +59,9 @@
   "en": "Atmosphere",
   "t": "雰囲気"
  },
- "23bb531f0b3a": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
-  "t": "Deo は何でも食べる。ただし臭豆腐、生の動物の肉、腐ったような強すぎるにおいのものは別。"
+ "25e2d663550b": {
+  "en": "Sushi",
+  "t": "寿司"
  },
  "26c9bc48f1a1": {
   "en": "Phở",
@@ -107,6 +111,14 @@
   "en": "Durian",
   "t": "ドリアン"
  },
+ "466fba24b125": {
+  "en": "Wrong: it’s a meh from {who}.",
+  "t": "不正解：{who} は「微妙」。"
+ },
+ "478d69dd7d55": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo は何でも食べる。ただし臭豆腐、生の動物の肉（寿司と刺身は別）、腐ったような強すぎるにおいのものは別。いくつかは「微妙」なだけ。"
+ },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
   "t": "腐ったような強すぎるにおい：絶対パス。"
@@ -123,10 +135,6 @@
   "en": "Another round",
   "t": "もう一ラウンド"
  },
- "52b1407a4a9a": {
-  "en": "Raw animal flesh is a hard pass.",
-  "t": "生の動物の肉は絶対パス。"
- },
  "538f801a15f1": {
   "en": "Pizza napoletana",
   "t": "ナポリピッツァ"
@@ -134,6 +142,10 @@
  "548baf574921": {
   "en": "Deo's food tab",
   "t": "Deo の飯代伝票"
+ },
+ "54b537fba50d": {
+  "en": "Nattō (fermented soybeans)",
+  "t": "納豆"
  },
  "585ecb76103a": {
   "en": "Lunch",
@@ -171,13 +183,25 @@
   "en": "Thank you, come again!",
   "t": "ありがとうございました、またお越しください！"
  },
+ "6c4548cd87b1": {
+  "en": "<span aria-hidden=\"true\">😐</span> Meh",
+  "t": "<span aria-hidden=\"true\">😐</span> 微妙"
+ },
  "6de628bae838": {
   "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
   "t": "2017 年、195 か国で 1100 万人の死が悪い食事のせい（Lancet、2019 年）"
  },
+ "6fc6958162a1": {
+  "en": "Natto is a no for him.",
+  "t": "納豆は彼にはナシ。"
+ },
  "705a3cd115e2": {
   "en": "Bibimbap",
   "t": "ビビンバ"
+ },
+ "727b37741ddb": {
+  "en": "Right! A meh from {who}.",
+  "t": "正解！{who} は「微妙」。"
  },
  "72b48d865edb": {
   "en": "Would Deo eat it? Guess, dish by dish",
@@ -195,10 +219,6 @@
   "en": "Wrong: {who} would eat it.",
   "t": "不正解：{who} は食べる。"
  },
- "757752c8a113": {
-  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
-  "t": "世界の名物料理が一皿ずつ登場：Deo は食べる？それとも絶対パス？"
- },
  "75ec1f73d64e": {
   "en": "Pierogi",
   "t": "ピエロギ"
@@ -215,6 +235,10 @@
   "en": " Stinky tofu (Wikipedia) ",
   "t": "臭豆腐（Wikipedia）"
  },
+ "7ec9f34f4c12": {
+  "en": "Uni (sea urchin)",
+  "t": "ウニ"
+ },
  "819f41f05837": {
   "en": "points",
   "t": "ポイント"
@@ -222,6 +246,10 @@
  "81f331871472": {
   "en": "views",
   "t": "閲覧数"
+ },
+ "85225abf7877": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, is it a meh, or is it a hard pass?",
+  "t": "世界の名物料理が一皿ずつ登場：Deo は食べる？微妙？それとも絶対パス？"
  },
  "8650dcddcfee": {
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
@@ -307,6 +335,10 @@
   "en": "12M",
   "t": "12M"
  },
+ "a141d6567b33": {
+  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
+  "t": "生の動物の肉は絶対パス（寿司と刺身は別：大好物）。"
+ },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
   "t": "正解！{who} は食べる。"
@@ -343,6 +375,10 @@
   "en": "Beef carpaccio",
   "t": "牛肉のカルパッチョ"
  },
+ "b5aa4acf9b49": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, shrug it off as meh, or is it a hard pass?",
+  "t": "世界の名物料理が一皿ずつ出てくる。Deo は食べる？微妙？それとも絶対パス？"
+ },
  "b609eca14cab": {
   "en": "Peking duck",
   "t": "北京ダック"
@@ -354,10 +390,6 @@
  "ba1b6a4875fa": {
   "en": "average stars",
   "t": "平均の星"
- },
- "bfeb54f02db9": {
-  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
-  "t": "世界の名物料理が一皿ずつ出てくる。Deo は食べる？それとも絶対パス？"
  },
  "c1e8f162c006": {
   "en": "You know his stomach better than he does.",
@@ -470,6 +502,10 @@
  "fde856de3a03": {
   "en": "Feijoada",
   "t": "フェイジョアーダ"
+ },
+ "fe07173c06fd": {
+  "en": "Sea urchin is too much: a meh.",
+  "t": "ウニは濃すぎる：微妙。"
  },
  "ff6e5c4cc5d7": {
   "en": "Bring out the first dish",

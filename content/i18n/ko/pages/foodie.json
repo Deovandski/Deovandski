@@ -19,6 +19,10 @@
   "en": "Taiwan",
   "t": "대만"
  },
+ "0b9dd7980a9a": {
+  "en": "Toasted grasshoppers are a meh for him.",
+  "t": "구운 메뚜기는 그에게 그저 그래."
+ },
  "0c0b3ce402fa": {
   "en": "Meal",
   "t": "식사"
@@ -55,9 +59,9 @@
   "en": "Atmosphere",
   "t": "분위기"
  },
- "23bb531f0b3a": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
-  "t": "Deo는 다 먹어. 취두부, 날것인 동물 고기, 썩은 것 같은 너무 강한 냄새가 나는 것만 빼고."
+ "25e2d663550b": {
+  "en": "Sushi",
+  "t": "초밥"
  },
  "26c9bc48f1a1": {
   "en": "Phở",
@@ -107,6 +111,14 @@
   "en": "Durian",
   "t": "두리안"
  },
+ "466fba24b125": {
+  "en": "Wrong: it’s a meh from {who}.",
+  "t": "오답: {who}에겐 그저 그래."
+ },
+ "478d69dd7d55": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo는 다 먹어. 취두부, 날것인 동물 고기(초밥과 회는 예외), 썩은 것 같은 너무 강한 냄새가 나는 것만 빼고. 몇 가지는 그저 그래."
+ },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
   "t": "썩은 것 같은 너무 강한 냄새: 절대 패스."
@@ -123,10 +135,6 @@
   "en": "Another round",
   "t": "한 판 더"
  },
- "52b1407a4a9a": {
-  "en": "Raw animal flesh is a hard pass.",
-  "t": "날것인 동물 고기: 절대 패스."
- },
  "538f801a15f1": {
   "en": "Pizza napoletana",
   "t": "나폴리 피자"
@@ -134,6 +142,10 @@
  "548baf574921": {
   "en": "Deo's food tab",
   "t": "Deo의 밥값 계산서"
+ },
+ "54b537fba50d": {
+  "en": "Nattō (fermented soybeans)",
+  "t": "낫토(발효 콩)"
  },
  "585ecb76103a": {
   "en": "Lunch",
@@ -171,13 +183,25 @@
   "en": "Thank you, come again!",
   "t": "감사합니다, 또 오세요!"
  },
+ "6c4548cd87b1": {
+  "en": "<span aria-hidden=\"true\">😐</span> Meh",
+  "t": "<span aria-hidden=\"true\">😐</span> 그저 그래"
+ },
  "6de628bae838": {
   "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
   "t": "2017년 195개국에서 1,100만 명의 사망이 나쁜 식단 탓(Lancet, 2019)"
  },
+ "6fc6958162a1": {
+  "en": "Natto is a no for him.",
+  "t": "낫토는 그에게 노."
+ },
  "705a3cd115e2": {
   "en": "Bibimbap",
   "t": "비빔밥"
+ },
+ "727b37741ddb": {
+  "en": "Right! A meh from {who}.",
+  "t": "정답! {who}에겐 그저 그래."
  },
  "72b48d865edb": {
   "en": "Would Deo eat it? Guess, dish by dish",
@@ -195,10 +219,6 @@
   "en": "Wrong: {who} would eat it.",
   "t": "오답: {who}는 먹어."
  },
- "757752c8a113": {
-  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
-  "t": "세계의 유명 요리가 하나씩 나와: Deo는 먹을까, 아니면 절대 패스?"
- },
  "75ec1f73d64e": {
   "en": "Pierogi",
   "t": "피에로기"
@@ -215,6 +235,10 @@
   "en": " Stinky tofu (Wikipedia) ",
   "t": "취두부(위키백과)"
  },
+ "7ec9f34f4c12": {
+  "en": "Uni (sea urchin)",
+  "t": "우니(성게)"
+ },
  "819f41f05837": {
   "en": "points",
   "t": "포인트"
@@ -222,6 +246,10 @@
  "81f331871472": {
   "en": "views",
   "t": "조회수"
+ },
+ "85225abf7877": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, is it a meh, or is it a hard pass?",
+  "t": "세계의 유명 요리가 하나씩 나와: Deo는 먹을까, 그저 그럴까, 아니면 절대 패스?"
  },
  "8650dcddcfee": {
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
@@ -307,6 +335,10 @@
   "en": "12M",
   "t": "12M"
  },
+ "a141d6567b33": {
+  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
+  "t": "날것인 동물 고기는 절대 패스(초밥과 회는 예외: 엄청 좋아해)."
+ },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
   "t": "정답! {who}는 먹어."
@@ -343,6 +375,10 @@
   "en": "Beef carpaccio",
   "t": "소고기 카르파초"
  },
+ "b5aa4acf9b49": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, shrug it off as meh, or is it a hard pass?",
+  "t": "세계의 유명 요리가 하나씩 나와. Deo는 먹을까, 그저 그럴까, 아니면 절대 패스?"
+ },
  "b609eca14cab": {
   "en": "Peking duck",
   "t": "베이징 덕"
@@ -354,10 +390,6 @@
  "ba1b6a4875fa": {
   "en": "average stars",
   "t": "평균 별점"
- },
- "bfeb54f02db9": {
-  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
-  "t": "세계의 유명 요리가 하나씩 나와. Deo는 먹을까, 아니면 절대 패스?"
  },
  "c1e8f162c006": {
   "en": "You know his stomach better than he does.",
@@ -470,6 +502,10 @@
  "fde856de3a03": {
   "en": "Feijoada",
   "t": "페이조아다"
+ },
+ "fe07173c06fd": {
+  "en": "Sea urchin is too much: a meh.",
+  "t": "성게는 너무 진해: 그저 그래."
  },
  "ff6e5c4cc5d7": {
   "en": "Bring out the first dish",

@@ -19,6 +19,10 @@
   "en": "Taiwan",
   "t": "台湾"
  },
+ "0b9dd7980a9a": {
+  "en": "Toasted grasshoppers are a meh for him.",
+  "t": "烤蚱蜢他觉得一般般。"
+ },
  "0c0b3ce402fa": {
   "en": "Meal",
   "t": "餐次"
@@ -55,9 +59,9 @@
   "en": "Atmosphere",
   "t": "氛围"
  },
- "23bb531f0b3a": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
-  "t": "Deo 什么都吃，除了臭豆腐、生的动物肉，以及气味太冲、像腐烂味道的东西。"
+ "25e2d663550b": {
+  "en": "Sushi",
+  "t": "寿司"
  },
  "26c9bc48f1a1": {
   "en": "Phở",
@@ -107,6 +111,14 @@
   "en": "Durian",
   "t": "榴莲"
  },
+ "466fba24b125": {
+  "en": "Wrong: it’s a meh from {who}.",
+  "t": "答错了：{who} 觉得一般般。"
+ },
+ "478d69dd7d55": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo 什么都吃，除了臭豆腐、生的动物肉（寿司和刺身除外），以及气味太冲、像腐烂味道的东西。有几样只是一般般。"
+ },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
   "t": "气味太冲，像腐烂的味道：坚决不吃。"
@@ -123,10 +135,6 @@
   "en": "Another round",
   "t": "再来一轮"
  },
- "52b1407a4a9a": {
-  "en": "Raw animal flesh is a hard pass.",
-  "t": "生的动物肉：坚决不吃。"
- },
  "538f801a15f1": {
   "en": "Pizza napoletana",
   "t": "那不勒斯披萨"
@@ -134,6 +142,10 @@
  "548baf574921": {
   "en": "Deo's food tab",
   "t": "Deo 的饭钱单"
+ },
+ "54b537fba50d": {
+  "en": "Nattō (fermented soybeans)",
+  "t": "纳豆（发酵大豆）"
  },
  "585ecb76103a": {
   "en": "Lunch",
@@ -171,13 +183,25 @@
   "en": "Thank you, come again!",
   "t": "谢谢惠顾，欢迎再来！"
  },
+ "6c4548cd87b1": {
+  "en": "<span aria-hidden=\"true\">😐</span> Meh",
+  "t": "<span aria-hidden=\"true\">😐</span> 一般般"
+ },
  "6de628bae838": {
   "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
   "t": "2017 年 195 个国家中有 1100 万人死于不良饮食（Lancet，2019）"
  },
+ "6fc6958162a1": {
+  "en": "Natto is a no for him.",
+  "t": "纳豆他不吃。"
+ },
  "705a3cd115e2": {
   "en": "Bibimbap",
   "t": "拌饭"
+ },
+ "727b37741ddb": {
+  "en": "Right! A meh from {who}.",
+  "t": "答对了！{who} 觉得一般般。"
  },
  "72b48d865edb": {
   "en": "Would Deo eat it? Guess, dish by dish",
@@ -195,10 +219,6 @@
   "en": "Wrong: {who} would eat it.",
   "t": "答错了：{who} 会吃。"
  },
- "757752c8a113": {
-  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
-  "t": "世界各地的名菜，一道一道来：Deo 会吃，还是坚决不吃？"
- },
  "75ec1f73d64e": {
   "en": "Pierogi",
   "t": "波兰饺子"
@@ -215,6 +235,10 @@
   "en": " Stinky tofu (Wikipedia) ",
   "t": "臭豆腐（维基百科）"
  },
+ "7ec9f34f4c12": {
+  "en": "Uni (sea urchin)",
+  "t": "海胆（Uni）"
+ },
  "819f41f05837": {
   "en": "points",
   "t": "积分"
@@ -222,6 +246,10 @@
  "81f331871472": {
   "en": "views",
   "t": "浏览量"
+ },
+ "85225abf7877": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, is it a meh, or is it a hard pass?",
+  "t": "世界各地的名菜，一道一道来：Deo 会吃、觉得一般般，还是坚决不吃？"
  },
  "8650dcddcfee": {
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
@@ -307,6 +335,10 @@
   "en": "12M",
   "t": "12M"
  },
+ "a141d6567b33": {
+  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
+  "t": "生的动物肉：坚决不吃（寿司和刺身除外：他超爱）。"
+ },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
   "t": "答对了！{who} 会吃。"
@@ -343,6 +375,10 @@
   "en": "Beef carpaccio",
   "t": "生牛肉片"
  },
+ "b5aa4acf9b49": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, shrug it off as meh, or is it a hard pass?",
+  "t": "世界各地的名菜一道一道上桌。Deo 会吃、觉得一般般，还是坚决不吃？"
+ },
  "b609eca14cab": {
   "en": "Peking duck",
   "t": "北京烤鸭"
@@ -354,10 +390,6 @@
  "ba1b6a4875fa": {
   "en": "average stars",
   "t": "平均星级"
- },
- "bfeb54f02db9": {
-  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
-  "t": "世界各地的名菜一道一道上桌。Deo 会吃，还是坚决不吃？"
  },
  "c1e8f162c006": {
   "en": "You know his stomach better than he does.",
@@ -470,6 +502,10 @@
  "fde856de3a03": {
   "en": "Feijoada",
   "t": "巴西黑豆炖肉"
+ },
+ "fe07173c06fd": {
+  "en": "Sea urchin is too much: a meh.",
+  "t": "海胆太过了：一般般。"
  },
  "ff6e5c4cc5d7": {
   "en": "Bring out the first dish",

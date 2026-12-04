@@ -19,6 +19,10 @@
   "en": "Taiwan",
   "t": "تايوان"
  },
+ "0b9dd7980a9a": {
+  "en": "Toasted grasshoppers are a meh for him.",
+  "t": "الجراد المحمّص «عادي» عنده."
+ },
  "0c0b3ce402fa": {
   "en": "Meal",
   "t": "الوجبة"
@@ -55,9 +59,9 @@
   "en": "Atmosphere",
   "t": "الأجواء"
  },
- "23bb531f0b3a": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
-  "t": "يأكل Deo كل شيء ما عدا التوفو النتن ولحم الحيوان النيء وأي شيء رائحته قوية جدًا، كرائحة العفن."
+ "25e2d663550b": {
+  "en": "Sushi",
+  "t": "سوشي"
  },
  "26c9bc48f1a1": {
   "en": "Phở",
@@ -107,6 +111,14 @@
   "en": "Durian",
   "t": "دوريان"
  },
+ "466fba24b125": {
+  "en": "Wrong: it’s a meh from {who}.",
+  "t": "خطأ: {who} يقول «عادي»."
+ },
+ "478d69dd7d55": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "يأكل Deo كل شيء ما عدا التوفو النتن ولحم الحيوان النيء (عدا السوشي والساشيمي) وأي شيء رائحته قوية جدًا، كرائحة العفن. وبعض الأشياء «عادي» فقط."
+ },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
   "t": "رائحة قوية جدًا، كرائحة العفن: رفض تام."
@@ -123,10 +135,6 @@
   "en": "Another round",
   "t": "جولة أخرى"
  },
- "52b1407a4a9a": {
-  "en": "Raw animal flesh is a hard pass.",
-  "t": "لحم الحيوان النيء: رفض تام."
- },
  "538f801a15f1": {
   "en": "Pizza napoletana",
   "t": "بيتزا نابوليتانا"
@@ -134,6 +142,10 @@
  "548baf574921": {
   "en": "Deo's food tab",
   "t": "فاتورة طعام Deo"
+ },
+ "54b537fba50d": {
+  "en": "Nattō (fermented soybeans)",
+  "t": "ناتو (فول صويا مخمّر)"
  },
  "585ecb76103a": {
   "en": "Lunch",
@@ -171,13 +183,25 @@
   "en": "Thank you, come again!",
   "t": "شكرًا لك، تعال مجددًا!"
  },
+ "6c4548cd87b1": {
+  "en": "<span aria-hidden=\"true\">😐</span> Meh",
+  "t": "<span aria-hidden=\"true\">😐</span> عادي"
+ },
  "6de628bae838": {
   "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
   "t": "سوء التغذية وراء 11 مليون وفاة في 2017 في 195 دولة (Lancet، 2019)"
  },
+ "6fc6958162a1": {
+  "en": "Natto is a no for him.",
+  "t": "الناتو مرفوض عنده."
+ },
  "705a3cd115e2": {
   "en": "Bibimbap",
   "t": "بيبيمباب"
+ },
+ "727b37741ddb": {
+  "en": "Right! A meh from {who}.",
+  "t": "صحيح! {who} يقول «عادي»."
  },
  "72b48d865edb": {
   "en": "Would Deo eat it? Guess, dish by dish",
@@ -195,10 +219,6 @@
   "en": "Wrong: {who} would eat it.",
   "t": "خطأ: {who} سيأكله."
  },
- "757752c8a113": {
-  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
-  "t": "أطباق شهيرة من حول العالم، طبقًا تلو الآخر: هل يأكلها Deo أم يرفضها تمامًا؟"
- },
  "75ec1f73d64e": {
   "en": "Pierogi",
   "t": "بيروغي"
@@ -215,6 +235,10 @@
   "en": " Stinky tofu (Wikipedia) ",
   "t": "التوفو النتن (ويكيبيديا)"
  },
+ "7ec9f34f4c12": {
+  "en": "Uni (sea urchin)",
+  "t": "أوني (قنفذ البحر)"
+ },
  "819f41f05837": {
   "en": "points",
   "t": "نقطة"
@@ -222,6 +246,10 @@
  "81f331871472": {
   "en": "views",
   "t": "مشاهدة"
+ },
+ "85225abf7877": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, is it a meh, or is it a hard pass?",
+  "t": "أطباق شهيرة من حول العالم، طبقًا تلو الآخر: هل يأكلها Deo، أم يراها «عادي»، أم يرفضها تمامًا؟"
  },
  "8650dcddcfee": {
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
@@ -307,6 +335,10 @@
   "en": "12M",
   "t": "12M"
  },
+ "a141d6567b33": {
+  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
+  "t": "لحم الحيوان النيء: رفض تام (عدا السوشي والساشيمي: يحبهما)."
+ },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
   "t": "صحيح! {who} سيأكله."
@@ -343,6 +375,10 @@
   "en": "Beef carpaccio",
   "t": "كارباتشيو لحم البقر"
  },
+ "b5aa4acf9b49": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, shrug it off as meh, or is it a hard pass?",
+  "t": "أطباق شهيرة من حول العالم تأتي واحدًا تلو الآخر. هل يأكلها Deo، أم يراها «عادي»، أم يرفضها تمامًا؟"
+ },
  "b609eca14cab": {
   "en": "Peking duck",
   "t": "بط بكين"
@@ -354,10 +390,6 @@
  "ba1b6a4875fa": {
   "en": "average stars",
   "t": "متوسط النجوم"
- },
- "bfeb54f02db9": {
-  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
-  "t": "أطباق شهيرة من حول العالم تأتي واحدًا تلو الآخر. هل يأكلها Deo أم يرفضها تمامًا؟"
  },
  "c1e8f162c006": {
   "en": "You know his stomach better than he does.",
@@ -470,6 +502,10 @@
  "fde856de3a03": {
   "en": "Feijoada",
   "t": "فيجوادا"
+ },
+ "fe07173c06fd": {
+  "en": "Sea urchin is too much: a meh.",
+  "t": "قنفذ البحر أكثر من اللازم: عادي."
  },
  "ff6e5c4cc5d7": {
   "en": "Bring out the first dish",

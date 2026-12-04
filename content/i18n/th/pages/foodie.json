@@ -19,6 +19,10 @@
   "en": "Taiwan",
   "t": "ไต้หวัน"
  },
+ "0b9dd7980a9a": {
+  "en": "Toasted grasshoppers are a meh for him.",
+  "t": "ตั๊กแตนคั่วสำหรับเขาก็เฉย ๆ"
+ },
  "0c0b3ce402fa": {
   "en": "Meal",
   "t": "มื้อ"
@@ -55,9 +59,9 @@
   "en": "Atmosphere",
   "t": "บรรยากาศ"
  },
- "23bb531f0b3a": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
-  "t": "Deo กินทุกอย่าง ยกเว้นเต้าหู้เหม็น เนื้อสัตว์ดิบ หรืออะไรก็ตามที่กลิ่นแรงเกินไป เหมือนของเน่า"
+ "25e2d663550b": {
+  "en": "Sushi",
+  "t": "ซูชิ"
  },
  "26c9bc48f1a1": {
   "en": "Phở",
@@ -107,6 +111,14 @@
   "en": "Durian",
   "t": "ทุเรียน"
  },
+ "466fba24b125": {
+  "en": "Wrong: it’s a meh from {who}.",
+  "t": "ผิด: {who} บอกว่าเฉย ๆ"
+ },
+ "478d69dd7d55": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "Deo กินทุกอย่าง ยกเว้นเต้าหู้เหม็น เนื้อสัตว์ดิบ (ยกเว้นซูชิกับซาชิมิ) หรืออะไรก็ตามที่กลิ่นแรงเกินไป เหมือนของเน่า บางอย่างก็แค่เฉย ๆ"
+ },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
   "t": "กลิ่นแรงเกินไป เหมือนของเน่า: ผ่านเด็ดขาด"
@@ -123,10 +135,6 @@
   "en": "Another round",
   "t": "อีกรอบ"
  },
- "52b1407a4a9a": {
-  "en": "Raw animal flesh is a hard pass.",
-  "t": "เนื้อสัตว์ดิบ: ผ่านเด็ดขาด"
- },
  "538f801a15f1": {
   "en": "Pizza napoletana",
   "t": "พิซซ่านาโปลี"
@@ -134,6 +142,10 @@
  "548baf574921": {
   "en": "Deo's food tab",
   "t": "บิลค่าอาหารของ Deo"
+ },
+ "54b537fba50d": {
+  "en": "Nattō (fermented soybeans)",
+  "t": "นัตโตะ (ถั่วเหลืองหมัก)"
  },
  "585ecb76103a": {
   "en": "Lunch",
@@ -171,13 +183,25 @@
   "en": "Thank you, come again!",
   "t": "ขอบคุณครับ แวะมาใหม่นะ!"
  },
+ "6c4548cd87b1": {
+  "en": "<span aria-hidden=\"true\">😐</span> Meh",
+  "t": "<span aria-hidden=\"true\">😐</span> เฉย ๆ"
+ },
  "6de628bae838": {
   "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
   "t": "อาหารแย่ ๆ อยู่เบื้องหลังการตาย 11 ล้านรายในปี 2017 ใน 195 ประเทศ (Lancet, 2019)"
  },
+ "6fc6958162a1": {
+  "en": "Natto is a no for him.",
+  "t": "นัตโตะคือไม่กินสำหรับเขา"
+ },
  "705a3cd115e2": {
   "en": "Bibimbap",
   "t": "บิบิมบับ"
+ },
+ "727b37741ddb": {
+  "en": "Right! A meh from {who}.",
+  "t": "ถูก! {who} บอกว่าเฉย ๆ"
  },
  "72b48d865edb": {
   "en": "Would Deo eat it? Guess, dish by dish",
@@ -195,10 +219,6 @@
   "en": "Wrong: {who} would eat it.",
   "t": "ผิด: {who} กิน"
  },
- "757752c8a113": {
-  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
-  "t": "อาหารชื่อดังจากทั่วโลก ทีละจาน: Deo จะกิน หรือผ่านเด็ดขาด?"
- },
  "75ec1f73d64e": {
   "en": "Pierogi",
   "t": "ปิเอโรกี"
@@ -215,6 +235,10 @@
   "en": " Stinky tofu (Wikipedia) ",
   "t": "เต้าหู้เหม็น (วิกิพีเดีย)"
  },
+ "7ec9f34f4c12": {
+  "en": "Uni (sea urchin)",
+  "t": "อูนิ (หอยเม่น)"
+ },
  "819f41f05837": {
   "en": "points",
   "t": "คะแนน"
@@ -222,6 +246,10 @@
  "81f331871472": {
   "en": "views",
   "t": "ยอดเข้าชม"
+ },
+ "85225abf7877": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, is it a meh, or is it a hard pass?",
+  "t": "อาหารชื่อดังจากทั่วโลก ทีละจาน: Deo จะกิน เฉย ๆ หรือผ่านเด็ดขาด?"
  },
  "8650dcddcfee": {
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
@@ -307,6 +335,10 @@
   "en": "12M",
   "t": "12M"
  },
+ "a141d6567b33": {
+  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
+  "t": "เนื้อสัตว์ดิบ: ผ่านเด็ดขาด (ยกเว้นซูชิกับซาชิมิ: เขาชอบมาก)"
+ },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
   "t": "ถูก! {who} กิน"
@@ -343,6 +375,10 @@
   "en": "Beef carpaccio",
   "t": "คาร์ปาชโชเนื้อวัว"
  },
+ "b5aa4acf9b49": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, shrug it off as meh, or is it a hard pass?",
+  "t": "อาหารชื่อดังจากทั่วโลกจะออกมาทีละจาน Deo จะกิน เฉย ๆ หรือผ่านเด็ดขาด?"
+ },
  "b609eca14cab": {
   "en": "Peking duck",
   "t": "เป็ดปักกิ่ง"
@@ -354,10 +390,6 @@
  "ba1b6a4875fa": {
   "en": "average stars",
   "t": "ดาวเฉลี่ย"
- },
- "bfeb54f02db9": {
-  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
-  "t": "อาหารชื่อดังจากทั่วโลกจะออกมาทีละจาน Deo จะกิน หรือผ่านเด็ดขาด?"
  },
  "c1e8f162c006": {
   "en": "You know his stomach better than he does.",
@@ -470,6 +502,10 @@
  "fde856de3a03": {
   "en": "Feijoada",
   "t": "เฟย์ชัวดา"
+ },
+ "fe07173c06fd": {
+  "en": "Sea urchin is too much: a meh.",
+  "t": "หอยเม่นมันเยอะไป: เฉย ๆ"
  },
  "ff6e5c4cc5d7": {
   "en": "Bring out the first dish",

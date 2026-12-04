@@ -19,6 +19,10 @@
   "en": "Taiwan",
   "t": "Taiwan"
  },
+ "0b9dd7980a9a": {
+  "en": "Toasted grasshoppers are a meh for him.",
+  "t": "Gafanhotos tostados são um meh para ele."
+ },
  "0c0b3ce402fa": {
   "en": "Meal",
   "t": "Refeição"
@@ -55,9 +59,9 @@
   "en": "Atmosphere",
   "t": "Ambiente"
  },
- "23bb531f0b3a": {
-  "en": "Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.",
-  "t": "O Deo come de tudo, menos tofu fedido, carne animal crua ou qualquer coisa com cheiro forte demais, de podre."
+ "25e2d663550b": {
+  "en": "Sushi",
+  "t": "Sushi"
  },
  "26c9bc48f1a1": {
   "en": "Phở",
@@ -107,6 +111,14 @@
   "en": "Durian",
   "t": "Durião"
  },
+ "466fba24b125": {
+  "en": "Wrong: it’s a meh from {who}.",
+  "t": "Errado: é um “meh” do {who}."
+ },
+ "478d69dd7d55": {
+  "en": "Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.",
+  "t": "O Deo come de tudo, menos tofu fedido, carne animal crua (sushi e sashimi à parte) ou qualquer coisa com cheiro forte demais, de podre. Algumas coisas são só meh."
+ },
  "495bb377c80d": {
   "en": "Too strong a smell, like rotten: a hard pass.",
   "t": "Cheiro forte demais, de podre: passa longe."
@@ -123,10 +135,6 @@
   "en": "Another round",
   "t": "Mais uma rodada"
  },
- "52b1407a4a9a": {
-  "en": "Raw animal flesh is a hard pass.",
-  "t": "Carne animal crua: passa longe."
- },
  "538f801a15f1": {
   "en": "Pizza napoletana",
   "t": "Pizza napolitana"
@@ -134,6 +142,10 @@
  "548baf574921": {
   "en": "Deo's food tab",
   "t": "A conta do Deo"
+ },
+ "54b537fba50d": {
+  "en": "Nattō (fermented soybeans)",
+  "t": "Nattō (soja fermentada)"
  },
  "585ecb76103a": {
   "en": "Lunch",
@@ -171,13 +183,25 @@
   "en": "Thank you, come again!",
   "t": "Obrigado, volte sempre!"
  },
+ "6c4548cd87b1": {
+  "en": "<span aria-hidden=\"true\">😐</span> Meh",
+  "t": "<span aria-hidden=\"true\">😐</span> Meh"
+ },
  "6de628bae838": {
   "en": " Poor diet behind 11 million deaths in 2017, across 195 countries (Lancet, 2019) ",
   "t": "Má alimentação por trás de 11 milhões de mortes em 2017, em 195 países (Lancet, 2019)"
  },
+ "6fc6958162a1": {
+  "en": "Natto is a no for him.",
+  "t": "Natto é um não para ele."
+ },
  "705a3cd115e2": {
   "en": "Bibimbap",
   "t": "Bibimbap"
+ },
+ "727b37741ddb": {
+  "en": "Right! A meh from {who}.",
+  "t": "Certo! Um “meh” do {who}."
  },
  "72b48d865edb": {
   "en": "Would Deo eat it? Guess, dish by dish",
@@ -195,10 +219,6 @@
   "en": "Wrong: {who} would eat it.",
   "t": "Errado: {who} comeria."
  },
- "757752c8a113": {
-  "en": "Famous dishes from around the world, one at a time: would Deo eat it, or is it a hard pass?",
-  "t": "Pratos famosos do mundo todo, um de cada vez: o Deo comeria ou passa longe?"
- },
  "75ec1f73d64e": {
   "en": "Pierogi",
   "t": "Pierogi"
@@ -215,6 +235,10 @@
   "en": " Stinky tofu (Wikipedia) ",
   "t": "Tofu fedido (Wikipedia)"
  },
+ "7ec9f34f4c12": {
+  "en": "Uni (sea urchin)",
+  "t": "Uni (ouriço-do-mar)"
+ },
  "819f41f05837": {
   "en": "points",
   "t": "pontos"
@@ -222,6 +246,10 @@
  "81f331871472": {
   "en": "views",
   "t": "visualizações"
+ },
+ "85225abf7877": {
+  "en": "Famous dishes from around the world, one at a time: would Deo eat it, is it a meh, or is it a hard pass?",
+  "t": "Pratos famosos do mundo todo, um de cada vez: o Deo comeria, acharia meh ou passa longe?"
  },
  "8650dcddcfee": {
   "en": "Foodie, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
@@ -307,6 +335,10 @@
   "en": "12M",
   "t": "12M"
  },
+ "a141d6567b33": {
+  "en": "Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).",
+  "t": "Carne animal crua: passa longe (menos sushi e sashimi: ele ama)."
+ },
  "a3ca2b20660a": {
   "en": "Right! {who} would eat it.",
   "t": "Certo! {who} comeria."
@@ -343,6 +375,10 @@
   "en": "Beef carpaccio",
   "t": "Carpaccio de carne"
  },
+ "b5aa4acf9b49": {
+  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, shrug it off as meh, or is it a hard pass?",
+  "t": "Pratos famosos do mundo todo saem um de cada vez. O Deo comeria, acharia meh ou passa longe?"
+ },
  "b609eca14cab": {
   "en": "Peking duck",
   "t": "Pato de Pequim"
@@ -354,10 +390,6 @@
  "ba1b6a4875fa": {
   "en": "average stars",
   "t": "média de estrelas"
- },
- "bfeb54f02db9": {
-  "en": "Famous dishes from around the world come out one at a time. Would Deo eat it, or is it a hard pass?",
-  "t": "Pratos famosos do mundo todo saem um de cada vez. O Deo comeria ou passa longe?"
  },
  "c1e8f162c006": {
   "en": "You know his stomach better than he does.",
@@ -470,6 +502,10 @@
  "fde856de3a03": {
   "en": "Feijoada",
   "t": "Feijoada"
+ },
+ "fe07173c06fd": {
+  "en": "Sea urchin is too much: a meh.",
+  "t": "Ouriço-do-mar é demais: meh."
  },
  "ff6e5c4cc5d7": {
   "en": "Bring out the first dish",

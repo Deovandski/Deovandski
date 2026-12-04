@@ -87,7 +87,7 @@ const dishes =
   id === 'would-eat'
     ? wouldEat.dishes.map((d) => {
         if (!existsSync(`public/foodie-dishes/${d.id}.svg`)) throw new Error(`public/foodie-dishes/${d.id}.svg is missing (Would Deo eat it?).`);
-        return { name: d.name, from: d.from, img: url(`/foodie-dishes/${d.id}.svg`), eats: d.eats, why: 'why' in d ? d.why : undefined };
+        return { name: d.name, from: d.from, img: url(`/foodie-dishes/${d.id}.svg`), answer: d.answer as 'yes' | 'meh' | 'no', why: 'why' in d ? d.why : undefined };
       })
     : [];
 ---

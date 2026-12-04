@@ -1,8 +1,9 @@
 ---
 /**
  * WouldEat: "Would Deo eat it?" (#464), the Foodie tab's ▶ Play. A famous dish from somewhere in the world comes out on
- * a plate; guess whether the person would eat it. The answer and the reason show after each guess. A round is `perRound`
- * dishes with at least `minNo` of the no's in it, so it's never all yes. The best round is saved in this browser.
+ * a plate; guess whether the person would eat it, says meh, or passes (the Meh answer came in #469). The answer and the
+ * reason show after each guess. A round is `perRound` dishes with at least `minNo` that aren't a yes, so it's never all
+ * yes. The best round is saved in this browser.
  *
  * Reusable on purpose: no imports; safe to use several times on a page. Nothing runs until a round starts, and a dish's
  * picture is only fetched when it comes out. Its styles are inline (every class starts with we__), so only a page that
@@ -11,25 +12,25 @@
  *   <WouldEat dishes={dishes} who="Deo" saveKey="would-eat" />
  *
  * Props:
- *   dishes     [{ name, from, img, eats, why? }]: `from` is where it's from ("Italy"), `img` a square picture URL,
- *              `eats` the answer, and `why` a key of `reasons` for the no's.
- *   reasons    { key: text } for the no's (default: stinky, raw and smell, in Deo's words).
+ *   dishes     [{ name, from, img, answer, why? }]: `from` is where it's from ("Italy"), `img` a square picture URL,
+ *              `answer` 'yes', 'meh' or 'no', and `why` a key of `reasons` for a meh or a no.
+ *   reasons    { key: text } for the meh's and no's (default: Deo's, in his words).
  *   rule       the whole rule in a sentence, shown at the end of a round.
  *   who        the name in the question (default "Deo").
- *   perRound   dishes per round (default 10); minNo  no's per round at least (default 3).
+ *   perRound   dishes per round (default 10); minNo  meh's and no's per round at least (default 3).
  *   saveKey    local storage key for the best round ('' saves nothing).
  *   label      what it is, for screen readers.
  *
  * Theming: --we-cloth (the table), --we-ink, --we-yes, --we-no, --we-accent.
  *
- * Accessible: the two answers are buttons (Y and N work too); the verdict is announced politely, in words.
+ * Accessible: the three answers are buttons (Y, M and N work too); the verdict is announced politely, in words.
  * Reduced motion turns the plate's slide off.
  */
 interface Dish {
   name: string;
   from: string;
   img: string;
-  eats: boolean;
+  answer: 'yes' | 'meh' | 'no';
   why?: string;
 }
 interface Props {
@@ -46,10 +47,13 @@ const {
   dishes,
   reasons = {
     stinky: 'Stinky tofu is the first thing on his no list.',
-    raw: 'Raw animal flesh is a hard pass.',
+    raw: 'Raw animal flesh is a hard pass (sushi and sashimi aside: he loves those).',
     smell: 'Too strong a smell, like rotten: a hard pass.',
+    natto: 'Natto is a no for him.',
+    uni: 'Sea urchin is too much: a meh.',
+    grasshoppers: 'Toasted grasshoppers are a meh for him.',
   },
-  rule = 'Deo eats everything except stinky tofu, raw animal flesh, or anything with too strong a smell, like rotten.',
+  rule = 'Deo eats everything except stinky tofu, raw animal flesh (sushi and sashimi aside), or anything with too strong a smell, like rotten. A few things are just meh.',
   who = 'Deo',
   perRound = 10,
   minNo = 3,
@@ -66,6 +70,8 @@ const strings: Record<string, string> = {
   yesWrong: 'Wrong: {who} would eat it.',
   noRight: 'Right! {who} passes.',
   noWrong: 'Wrong: {who} passes.',
+  mehRight: 'Right! A meh from {who}.',
+  mehWrong: 'Wrong: it’s a meh from {who}.',
   done: '{n} of {total} right',
   rank3: 'You know his stomach better than he does.',
   rank2: 'Not bad. A few dishes fooled you.',
@@ -86,7 +92,7 @@ const strings: Record<string, string> = {
   <ul class="we__dishes" hidden data-llms-skip>
     {
       dishes.map((d) => (
-        <li data-dish data-img={d.img} data-eats={d.eats ? '1' : ''} data-why={d.why ?? ''}>
+        <li data-dish data-img={d.img} data-answer={d.answer} data-why={d.why ?? ''}>
           <span data-name>{d.name}</span>
           <span data-from>{d.from}</span>
         </li>
@@ -108,6 +114,7 @@ const strings: Record<string, string> = {
       </p>
       <div class="we__answers" data-answers>
         <button type="button" class="we__btn we__btn--yes" data-pick="yes"><span aria-hidden="true">😋</span> He’d eat it</button>
+        <button type="button" class="we__btn we__btn--meh" data-pick="meh"><span aria-hidden="true">😐</span> Meh</button>
         <button type="button" class="we__btn we__btn--no" data-pick="no"><span aria-hidden="true">🙅</span> Hard pass</button>
       </div>
       <div class="we__result" data-result role="status" aria-live="polite" hidden>
@@ -117,7 +124,7 @@ const strings: Record<string, string> = {
       </div>
     </div>
     <div class="we__intro" data-intro>
-      <p>Famous dishes from around the world come out one at a time. Would {who} eat it, or is it a hard pass?</p>
+      <p>Famous dishes from around the world come out one at a time. Would {who} eat it, shrug it off as meh, or is it a hard pass?</p>
       <button type="button" class="we__btn we__btn--next" data-start>Bring out the first dish</button>
     </div>
     <div class="we__end" data-end role="status" aria-live="polite" hidden>
@@ -194,8 +201,8 @@ const strings: Record<string, string> = {
   }
   .we__answers {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 8px;
   }
   .we__btn {
     font: inherit;
@@ -213,6 +220,9 @@ const strings: Record<string, string> = {
   }
   .we__btn--yes {
     background: color-mix(in srgb, var(--_yes), #fff 45%);
+  }
+  .we__btn--meh {
+    background: #e2e8f0;
   }
   .we__btn--no {
     background: color-mix(in srgb, var(--_no), #fff 45%);
@@ -260,7 +270,8 @@ const strings: Record<string, string> = {
 </style>
 
 <script>
-  type Dish = { name: string; from: string; img: string; eats: boolean; why: string };
+  type Answer = 'yes' | 'meh' | 'no';
+  type Dish = { name: string; from: string; img: string; answer: Answer; why: string };
   const shuffle = <T,>(a: T[]) => {
     const b = a.slice();
     for (let i = b.length - 1; i > 0; i--) {
@@ -282,7 +293,7 @@ const strings: Record<string, string> = {
       name: li.querySelector('[data-name]')?.textContent ?? '',
       from: li.querySelector('[data-from]')?.textContent ?? '',
       img: li.dataset.img ?? '',
-      eats: li.dataset.eats === '1',
+      answer: (li.dataset.answer as Answer) || 'yes',
       why: li.dataset.why ?? '',
     }));
     const total = Math.min(Number(root.dataset.perRound) || 10, dishes.length);
@@ -332,16 +343,16 @@ const strings: Record<string, string> = {
       $<HTMLButtonElement>('[data-pick="yes"]').focus({ preventScroll: true });
     };
 
-    const pick = (yes: boolean) => {
+    const pick = (guess: Answer) => {
       if (answered || !order.length) return;
       answered = true;
       const d = order[at];
-      const ok = yes === d.eats;
+      const ok = guess === d.answer;
       if (ok) right += 1;
       const v = $('[data-verdict]');
-      v.textContent = msg(d.eats ? (ok ? 'yesRight' : 'yesWrong') : ok ? 'noRight' : 'noWrong', { who });
+      v.textContent = msg(`${d.answer}${ok ? 'Right' : 'Wrong'}`, { who });
       v.className = `we__verdict ${ok ? 'is-right' : 'is-wrong'}`;
-      $("[data-reason]").textContent = d.eats ? '' : msg(`why-${d.why}`);
+      $("[data-reason]").textContent = d.answer === 'yes' || !d.why ? '' : msg(`why-${d.why}`);
       $('[data-answers]').hidden = true;
       $('[data-result]').hidden = false;
       $('[data-next]').textContent = at + 1 < total ? msg('next') : msg('finish');
@@ -370,8 +381,8 @@ const strings: Record<string, string> = {
     };
 
     const start = () => {
-      // At least minNo of the no's, the rest at random.
-      const no = shuffle(dishes.filter((d) => !d.eats));
+      // At least minNo meh's and no's, the rest at random.
+      const no = shuffle(dishes.filter((d) => d.answer !== 'yes'));
       const takeNo = no.slice(0, Math.min(minNo, no.length));
       const rest = shuffle(dishes.filter((d) => !takeNo.includes(d))).slice(0, total - takeNo.length);
       order = shuffle([...takeNo, ...rest]);
@@ -387,11 +398,13 @@ const strings: Record<string, string> = {
     $('[data-start]').addEventListener('click', start);
     $('[data-again]').addEventListener('click', start);
     $('[data-next]').addEventListener('click', next);
-    root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.pick === 'yes')));
+    root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.pick as Answer)));
     root.addEventListener('keydown', (e) => {
       if ($('[data-stage]').hidden || answered) return;
-      if (e.key === 'y' || e.key === 'Y') pick(true);
-      else if (e.key === 'n' || e.key === 'N') pick(false);
+      const key = e.key.toLowerCase();
+      if (key === 'y') pick('yes');
+      else if (key === 'm') pick('meh');
+      else if (key === 'n') pick('no');
     });
   });
 </script>
