@@ -369,6 +369,13 @@ const boardGameShop: LinkItem[] = [
   { href: amazon('Twilight Imperium 4th Edition'), label: 'Twilight Imperium (4th Edition)' },
   { href: amazon('Zombie Dice'), label: 'Zombie Dice' },
 ];
+// Card Games' Links (#463): the research behind Defuse the deck, the tab's ▶ Play: the odds of drawing a bomb.
+const cardGameResearch: LinkItem[] = [
+  { href: 'https://en.wikipedia.org/wiki/Exploding_Kittens', label: 'Exploding Kittens, the game that inspired it (Wikipedia)' },
+  { href: 'https://en.wikipedia.org/wiki/Hypergeometric_distribution', label: 'Hypergeometric distribution: the odds of drawing without putting back (Wikipedia)' },
+  { href: 'https://en.wikipedia.org/wiki/Gambler%27s_fallacy', label: 'Gambler’s fallacy: a safe streak doesn’t make a bomb “due” (Wikipedia)' },
+  { href: 'https://en.wikipedia.org/wiki/Shuffling', label: 'Shuffling, and why seven riffles mix a deck (Wikipedia)' },
+];
 const cardGameShop: LinkItem[] = [
   { href: amazon('Dominion card game'), label: 'Dominion' },
   { href: amazon('Exploding Kittens card game'), label: 'Exploding Kittens' },
@@ -1550,7 +1557,10 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-cardgames" aria-labelledby="tab-cardgames" tabindex="0" data-panel="cardgames" hidden={only !== 'cardgames'}>
       {only === 'cardgames' ? (
       <Fragment>
-    <LinksMenu id="cardgames-links" toggle="external" items={[{ separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]} />
+    <GimmickPlay tab="cardgames">
+      <p slot="intro">Draw a card a turn and dodge the bombs. The meter shows the odds that the next card blows up.</p>
+    </GimmickPlay>
+    <LinksMenu id="cardgames-links" toggle="external" items={[{ separator: 'Research' }, { style: 'secondary', links: cardGameResearch }, { separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]} />
     <div class="story"><p>These are some of my fav card games!</p></div>
     <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way.">
       {(g: { id: string; record?: number | 'off' }) =>

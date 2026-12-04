@@ -34,6 +34,7 @@ and a project without translations just shows the English.
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
 | [ShisaKanko.astro](ShisaKanko.astro) | Point and call (shisa kanko, 指差喚呼), the Japanese railway safety habit, as a game: a signal, a speed sign, a set of points or the doors comes up in a train cab's window. Point at it (tap, or Space), then call it out (one of three buttons, or 1, 2, 3) before the timer runs out; the timer shortens as the shift goes on. Calling before pointing, the wrong call or running out of time goes in a near-miss log read back at the end. Saved best shift. Everything drawn in code. | Life Architect tab ▶ Play and the Playground (#462) |
+| [BombDeck.astro](BombDeck.astro) | Defuse the deck: a push-your-luck card game in the spirit of the draw-until-it-blows-up party games, every card made up and drawn in code. Draw a card a turn; safe cards score, Peek, Shuffle and Skip go to your hand, a Defuse saves you from one bomb and lets you hide it back in the deck. A meter shows the odds that the next card is a bomb. Saved best run and wins. | Card Games tab ▶ Play and the Playground (#463) |
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
 | [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". A row can be a drawer that opens to its list (a genre to its titles). No script. | Anime tab, Taste DNA (#396); Potato tab, both sub-tabs (#414) |
 | [SpudCreator.astro](SpudCreator.astro) + [spud/draw.ts](spud/draw.ts) | Create-a-Spud: a big-budget RPG character creator for a potato. Ten tabs and about 80 sliders and pickers (eye height to two decimals, ancestral dirt, a lump pattern), presets (generic ones, Deo, and #HusbandOutWorld characters), Surprise me, a camera (front, side, back, or drag to turn), a name with a fake "can never change it" pop-up, loading-screen tips between tabs, and a 1080 x 1350 PNG to download with the name on it. All SVG drawn in code. Saves the last spud in local storage. | Potato tab (#416) |
@@ -1826,6 +1827,28 @@ Nothing runs until Start is pressed, and the timer only counts while the game is
 | `label` | (a description) | What it is, for screen readers. |
 
 Theming: `--sk-cab`, `--sk-glass`, `--sk-ink`, `--sk-accent`, `--sk-good`, `--sk-bad`.
+
+## BombDeck
+
+```astro
+---
+import BombDeck from './reusable/BombDeck.astro';
+---
+<BombDeck saveKey="bomb-deck" />
+```
+
+The deck: the bombs, one Defuse, two each of Peek, Shuffle and Skip, and the safe cards; the hand starts with a Defuse and
+two of the actions. Nothing runs until "Deal me in". Its styles are inline (`bd__` classes), so only pages that show it pay
+for them.
+
+| Prop | Default | |
+|---|---|---|
+| `bombs` | `3` | Bombs in the deck. |
+| `safe` | `20` | Safe cards in the deck. |
+| `saveKey` | `''` | Local storage key for the best run, wins and games played (`''` saves nothing). |
+| `label` | (a description) | What it is, for screen readers. |
+
+Theming: `--bd-felt`, `--bd-card`, `--bd-ink`, `--bd-accent`, `--bd-bomb`, `--bd-good`.
 
 ## PortalCard
 

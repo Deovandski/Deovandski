@@ -1,10 +1,198 @@
 {
+ "0446f2cd2b6c": {
+  "en": "BOMB! Your Defuse saves you. Where do you hide it?",
+  "t": "قنبلة! التفكيك أنقذك. أين تخفيها؟"
+ },
+ "0c453e0fe0fd": {
+  "en": "Nothing in your hand.",
+  "t": "لا شيء في يدك."
+ },
+ "120c1a194213": {
+  "en": "Deal again",
+  "t": "وزّع من جديد"
+ },
+ "1773597843b8": {
+  "en": "At the bottom",
+  "t": "في الأسفل"
+ },
+ "237a5e36bc64": {
+  "en": " Shuffling, and why seven riffles mix a deck (Wikipedia) ",
+  "t": "خلط الأوراق، ولماذا تكفي سبع خلطات لمزج الرزمة (ويكيبيديا)"
+ },
+ "2a3572e9cc52": {
+  "en": "You cleared the deck! Every bomb dodged.",
+  "t": "أفرغت الرزمة! تفاديت كل القنابل."
+ },
+ "2eb97859dddf": {
+  "en": "Your hand",
+  "t": "يدك"
+ },
+ "39ed6229493a": {
+  "en": "Fish snack",
+  "t": "وجبة سمك"
+ },
+ "41c60d9422e7": {
+  "en": "Defuse the deck",
+  "t": "فكّك الرزمة"
+ },
+ "438dc7d5b6b7": {
+  "en": "The bomb is back in the deck. Good luck.",
+  "t": "عادت القنبلة إلى الرزمة. حظًا موفقًا."
+ },
+ "53dfa6cc6eaf": {
+  "en": "Best run {n}",
+  "t": "أفضل جولة {n}"
+ },
+ "548d1a62d2ff": {
+  "en": " Hypergeometric distribution: the odds of drawing without putting back (Wikipedia) ",
+  "t": "التوزيع فوق الهندسي: احتمالات السحب دون إرجاع (ويكيبيديا)"
+ },
  "5b1139dc5613": {
   "en": "Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "ألعاب الورق، جانب من Deo (اللعب): الألعاب على الطاولة وعلى الشاشة، بما فيها الورق، والموسيقى والفن الذي يصنعه Deo للمتعة."
  },
+ "5b772b7bfd0a": {
+  "en": "Shuffle",
+  "t": "خلط"
+ },
+ "5e470422cee0": {
+  "en": "BOOM! A bomb, and no Defuse left.",
+  "t": "بوم! قنبلة، ولم يبقَ لديك تفكيك."
+ },
+ "605737e763b3": {
+  "en": "Lost sock",
+  "t": "جورب ضائع"
+ },
+ "614c56dd2be2": {
+  "en": "Skip: end your turn without drawing",
+  "t": "تخطٍّ: أنهِ دورك دون سحب"
+ },
+ "62b2eeaa6581": {
+  "en": "Skipped. Turn over, no card drawn.",
+  "t": "تخطّيت. انتهى الدور دون سحب ورقة."
+ },
+ "636f64f7fba5": {
+  "en": "Draw a card a turn and dodge the bombs. The meter shows the odds that the next card blows up.",
+  "t": "اسحب ورقة كل دور وتفادَ القنابل. يُظهر المؤشر احتمال أن تنفجر الورقة التالية."
+ },
+ "65f4a64e7ebd": {
+  "en": "Peek: see the top 3 cards",
+  "t": "نظرة خاطفة: شاهد أعلى 3 أوراق"
+ },
+ "669ba013f465": {
+  "en": "Draw a card",
+  "t": "اسحب ورقة"
+ },
+ "677bb40bb225": {
+  "en": "Deal me in",
+  "t": "وزّع لي"
+ },
+ "6ddb08949e42": {
+  "en": "In the middle",
+  "t": "في المنتصف"
+ },
+ "7904e933610a": {
+  "en": "You drew {card}. Safe!",
+  "t": "سحبت {card}. آمن!"
+ },
+ "7cdf109cf66c": {
+  "en": "Back to Card Games",
+  "t": "العودة إلى ألعاب الورق"
+ },
+ "899c1444562e": {
+  "en": "{n} cards left",
+  "t": "بقي {n} ورقة"
+ },
+ "8ac8460310e2": {
+  "en": "Run over after {n} turns.",
+  "t": "انتهت الجولة بعد {n} أدوار."
+ },
  "8d619c95acf3": {
   "en": "Card Games | Deovandski",
   "t": "ألعاب الورق | Deovandski"
+ },
+ "8e75bb0f1b3e": {
+  "en": "Turns {n}",
+  "t": "الأدوار {n}"
+ },
+ "9a8fe7e2bcfe": {
+  "en": "Defuse the deck: turn your phone sideways",
+  "t": "فكّك الرزمة: أدِر هاتفك جانبيًا"
+ },
+ "9f5e2311a8b8": {
+  "en": "Power nap",
+  "t": "قيلولة"
+ },
+ "a56f90d604c7": {
+  "en": "Yarn ball",
+  "t": "كرة صوف"
+ },
+ "a8ba7574e0e2": {
+  "en": "Defuse",
+  "t": "تفكيك"
+ },
+ "a908674060b4": {
+  "en": "Next card is a bomb: {p}% ({b} in {n})",
+  "t": "الورقة التالية قنبلة: {p}% ({b} من {n})"
+ },
+ "ac0b5b87f254": {
+  "en": "Defuse: saves you from one bomb",
+  "t": "تفكيك: ينقذك من قنبلة واحدة"
+ },
+ "b0bd4f41351a": {
+  "en": " Gambler’s fallacy: a safe streak doesn’t make a bomb “due” (Wikipedia) ",
+  "t": "مغالطة المقامر: سلسلة آمنة لا تجعل القنبلة «مستحقة» (ويكيبيديا)"
+ },
+ "b4068697aef2": {
+  "en": "Peek",
+  "t": "نظرة خاطفة"
+ },
+ "bf024f9eeb2e": {
+  "en": "Shuffled. Whatever you peeked is gone.",
+  "t": "تم الخلط. ما رأيته ذهب."
+ },
+ "c1c836445f2a": {
+  "en": "On top",
+  "t": "في الأعلى"
+ },
+ "c5b61a847cb5": {
+  "en": "Shuffle the deck",
+  "t": "اخلط الرزمة"
+ },
+ "cb5fc0532bb8": {
+  "en": "Defuse the deck: draw cards and dodge the bombs",
+  "t": "فكّك الرزمة: اسحب الأوراق وتفادَ القنابل"
+ },
+ "cdf9bbefc769": {
+  "en": "Anywhere",
+  "t": "في أي مكان"
+ },
+ "d5bf9d845ab9": {
+  "en": "Bomb",
+  "t": "قنبلة"
+ },
+ "deb033d7e104": {
+  "en": "Best run: {n} turns · wins: {w}",
+  "t": "أفضل جولة: {n} أدوار · مرات الفوز: {w}"
+ },
+ "dfd972aba623": {
+  "en": "The deck is empty.",
+  "t": "الرزمة فارغة."
+ },
+ "e4392e79fc8e": {
+  "en": "You drew {card}. It goes in your hand.",
+  "t": "سحبت {card}. تذهب إلى يدك."
+ },
+ "e8dd9b535227": {
+  "en": " Exploding Kittens, the game that inspired it (Wikipedia) ",
+  "t": "Exploding Kittens، اللعبة التي ألهمتها (ويكيبيديا)"
+ },
+ "ed3334028c8d": {
+  "en": "Top of the deck: {cards}.",
+  "t": "أعلى الرزمة: {cards}."
+ },
+ "edff8fea4feb": {
+  "en": "\nDraw one card a turn. Safe cards score. <strong>Peek</strong>, <strong>Shuffle</strong> and <strong>Skip</strong> help;\n        a <strong>Defuse</strong> saves you from one bomb. Draw a bomb with no Defuse and it's over. Clear the deck to win.\n",
+  "t": "اسحب ورقة واحدة كل دور. الأوراق الآمنة تحتسب نقاطًا. <strong>النظرة الخاطفة</strong> و<strong>الخلط</strong> و<strong>التخطي</strong> تساعدك؛ و<strong>التفكيك</strong> ينقذك من قنبلة واحدة. إن سحبت قنبلة بلا تفكيك انتهت اللعبة. أفرغ الرزمة لتفوز."
  }
 }

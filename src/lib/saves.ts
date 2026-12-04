@@ -19,6 +19,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'holy-rite', label: 'The Holy Rite', holds: 'best score and rank per path, sound on or off' },
   { key: 'bateia', label: 'Bateia (gold panning)', holds: 'the gold vial (milligrams, pans, colors), best recovery, phone motion on or off' },
   { key: 'temple-keeper', label: 'Temple Keeper', holds: 'best week score and weeks played' },
+  { key: 'bomb-deck', label: 'Defuse the deck', holds: 'best run, wins and games played' },
   { key: 'memory-match', label: 'Concentration', holds: 'best tries and time per setting, wins, and the last settings used' },
   { key: 'stage-karaoke', label: 'Stage Fright Karaoke', holds: 'best score per song, difficulty and control, and the sound setting' },
   { key: 'spud-creator', label: 'Create-a-Spud', holds: 'your last spud (every slider and pick) and its name' },

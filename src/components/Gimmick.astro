@@ -22,6 +22,7 @@ import church from '../../content/churrasco/church.json';
 import PortalCard from './reusable/PortalCard.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
 import ShisaKanko from './reusable/ShisaKanko.astro';
+import BombDeck from './reusable/BombDeck.astro';
 import HigherLower from './reusable/HigherLower.astro';
 import MoodPhrasebook from './reusable/MoodPhrasebook.astro';
 import phrasebook from '../../content/multilingual/phrasebook.json';
@@ -146,6 +147,8 @@ const macroFoods =
 {id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
 {/* Life Architect's ▶ Play (#462): Life hack #3, pointing and calling, as a train driver's shift. */}
 {id === 'shisa-kanko' && <ShisaKanko saveKey="shisa-kanko" />}
+{/* Card Games' ▶ Play (#463): a draw-until-it-blows-up card game, every card made up and drawn in code. */}
+{id === 'bomb-deck' && <BombDeck saveKey="bomb-deck" />}
 {/* Deo vs. the Crowd (#396): my MyAnimeList scores against MAL's averages; my top 39 write-ups show after a guess. Shows come from /anime-duels.json (src/lib/anime.ts). */}
 {id === 'deo-vs-crowd' && <HigherLower src={url('/anime-duels.json')} notes={top39.filter((t) => t.description).map((t) => ({ key: t.rank, text: t.description! }))} saveKey="deo-vs-crowd" label="Deo vs. the Crowd: guess if Deo scored each anime higher or lower than MyAnimeList's average" />}
 {/* Game Developer's ▶ Play (#459): like Author's, a card that sends you to the game itself, Sinoi the Fisherman. */}

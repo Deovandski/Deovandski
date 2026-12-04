@@ -1,10 +1,198 @@
 {
+ "0446f2cd2b6c": {
+  "en": "BOMB! Your Defuse saves you. Where do you hide it?",
+  "t": "爆弾！解除で助かった。どこに隠す？"
+ },
+ "0c453e0fe0fd": {
+  "en": "Nothing in your hand.",
+  "t": "手札はない。"
+ },
+ "120c1a194213": {
+  "en": "Deal again",
+  "t": "もう一度配る"
+ },
+ "1773597843b8": {
+  "en": "At the bottom",
+  "t": "いちばん下"
+ },
+ "237a5e36bc64": {
+  "en": " Shuffling, and why seven riffles mix a deck (Wikipedia) ",
+  "t": "シャッフルと、リフル 7 回で混ざる理由（Wikipedia）"
+ },
+ "2a3572e9cc52": {
+  "en": "You cleared the deck! Every bomb dodged.",
+  "t": "山札を引き切った！爆弾は全部かわした。"
+ },
+ "2eb97859dddf": {
+  "en": "Your hand",
+  "t": "手札"
+ },
+ "39ed6229493a": {
+  "en": "Fish snack",
+  "t": "おさかなスナック"
+ },
+ "41c60d9422e7": {
+  "en": "Defuse the deck",
+  "t": "デッキ解除"
+ },
+ "438dc7d5b6b7": {
+  "en": "The bomb is back in the deck. Good luck.",
+  "t": "爆弾は山札に戻った。幸運を。"
+ },
+ "53dfa6cc6eaf": {
+  "en": "Best run {n}",
+  "t": "ベスト {n} ターン"
+ },
+ "548d1a62d2ff": {
+  "en": " Hypergeometric distribution: the odds of drawing without putting back (Wikipedia) ",
+  "t": "超幾何分布：戻さずに引くときの確率（Wikipedia）"
+ },
  "5b1139dc5613": {
   "en": "Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "カードゲーム、Deo の一面（遊び）：テーブルと画面のゲーム、カードも含めて。それに Deo が趣味で作る音楽とアート。"
  },
+ "5b772b7bfd0a": {
+  "en": "Shuffle",
+  "t": "シャッフル"
+ },
+ "5e470422cee0": {
+  "en": "BOOM! A bomb, and no Defuse left.",
+  "t": "ドカン！爆弾、しかも解除はもうない。"
+ },
+ "605737e763b3": {
+  "en": "Lost sock",
+  "t": "片方の靴下"
+ },
+ "614c56dd2be2": {
+  "en": "Skip: end your turn without drawing",
+  "t": "スキップ：引かずにターン終了"
+ },
+ "62b2eeaa6581": {
+  "en": "Skipped. Turn over, no card drawn.",
+  "t": "スキップ。カードを引かずにターン終了。"
+ },
+ "636f64f7fba5": {
+  "en": "Draw a card a turn and dodge the bombs. The meter shows the odds that the next card blows up.",
+  "t": "1 ターンに 1 枚引いて、爆弾をかわせ。メーターは次のカードが爆発する確率だ。"
+ },
+ "65f4a64e7ebd": {
+  "en": "Peek: see the top 3 cards",
+  "t": "のぞき見：上から 3 枚を見る"
+ },
+ "669ba013f465": {
+  "en": "Draw a card",
+  "t": "カードを引く"
+ },
+ "677bb40bb225": {
+  "en": "Deal me in",
+  "t": "配って"
+ },
+ "6ddb08949e42": {
+  "en": "In the middle",
+  "t": "真ん中"
+ },
+ "7904e933610a": {
+  "en": "You drew {card}. Safe!",
+  "t": "{card}を引いた。セーフ！"
+ },
+ "7cdf109cf66c": {
+  "en": "Back to Card Games",
+  "t": "カードゲームに戻る"
+ },
+ "899c1444562e": {
+  "en": "{n} cards left",
+  "t": "残り {n} 枚"
+ },
+ "8ac8460310e2": {
+  "en": "Run over after {n} turns.",
+  "t": "{n} ターンで終了。"
+ },
  "8d619c95acf3": {
   "en": "Card Games | Deovandski",
   "t": "カードゲーム | Deovandski"
+ },
+ "8e75bb0f1b3e": {
+  "en": "Turns {n}",
+  "t": "ターン {n}"
+ },
+ "9a8fe7e2bcfe": {
+  "en": "Defuse the deck: turn your phone sideways",
+  "t": "デッキ解除：スマホを横向きに"
+ },
+ "9f5e2311a8b8": {
+  "en": "Power nap",
+  "t": "昼寝"
+ },
+ "a56f90d604c7": {
+  "en": "Yarn ball",
+  "t": "毛糸玉"
+ },
+ "a8ba7574e0e2": {
+  "en": "Defuse",
+  "t": "解除"
+ },
+ "a908674060b4": {
+  "en": "Next card is a bomb: {p}% ({b} in {n})",
+  "t": "次が爆弾の確率：{p}%（{n} 枚中 {b} 枚）"
+ },
+ "ac0b5b87f254": {
+  "en": "Defuse: saves you from one bomb",
+  "t": "解除：爆弾から 1 回守ってくれる"
+ },
+ "b0bd4f41351a": {
+  "en": " Gambler’s fallacy: a safe streak doesn’t make a bomb “due” (Wikipedia) ",
+  "t": "ギャンブラーの誤謬：セーフが続いても爆弾が「そろそろ」になるわけじゃない（Wikipedia）"
+ },
+ "b4068697aef2": {
+  "en": "Peek",
+  "t": "のぞき見"
+ },
+ "bf024f9eeb2e": {
+  "en": "Shuffled. Whatever you peeked is gone.",
+  "t": "シャッフルした。のぞいた分はもう無効。"
+ },
+ "c1c836445f2a": {
+  "en": "On top",
+  "t": "いちばん上"
+ },
+ "c5b61a847cb5": {
+  "en": "Shuffle the deck",
+  "t": "山札をシャッフル"
+ },
+ "cb5fc0532bb8": {
+  "en": "Defuse the deck: draw cards and dodge the bombs",
+  "t": "デッキ解除：カードを引いて爆弾をかわせ"
+ },
+ "cdf9bbefc769": {
+  "en": "Anywhere",
+  "t": "どこでも"
+ },
+ "d5bf9d845ab9": {
+  "en": "Bomb",
+  "t": "爆弾"
+ },
+ "deb033d7e104": {
+  "en": "Best run: {n} turns · wins: {w}",
+  "t": "ベスト：{n} ターン · 勝ち：{w}"
+ },
+ "dfd972aba623": {
+  "en": "The deck is empty.",
+  "t": "山札は空だ。"
+ },
+ "e4392e79fc8e": {
+  "en": "You drew {card}. It goes in your hand.",
+  "t": "{card}を引いた。手札に入れる。"
+ },
+ "e8dd9b535227": {
+  "en": " Exploding Kittens, the game that inspired it (Wikipedia) ",
+  "t": "Exploding Kittens、ヒントになったゲーム（Wikipedia）"
+ },
+ "ed3334028c8d": {
+  "en": "Top of the deck: {cards}.",
+  "t": "山札の上：{cards}。"
+ },
+ "edff8fea4feb": {
+  "en": "\nDraw one card a turn. Safe cards score. <strong>Peek</strong>, <strong>Shuffle</strong> and <strong>Skip</strong> help;\n        a <strong>Defuse</strong> saves you from one bomb. Draw a bomb with no Defuse and it's over. Clear the deck to win.\n",
+  "t": "1 ターンに 1 枚引く。セーフのカードは得点。<strong>のぞき見</strong>、<strong>シャッフル</strong>、<strong>スキップ</strong>が助けになり、<strong>解除</strong>は爆弾から 1 回守ってくれる。解除なしで爆弾を引いたら終わり。山札を引き切れば勝ち。"
  }
 }
