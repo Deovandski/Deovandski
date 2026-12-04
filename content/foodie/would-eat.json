@@ -1,5 +1,5 @@
 {
-  "_about": "Would Deo eat it? (#464, #469), the Foodie tab's ▶ Play. Deo's rule: he eats everything except stinky tofu, raw animal flesh the steak tartare way (sushi, sashimi and carpaccio are fine: he loves them), or anything with too strong a smell, like rotten. `answer` is yes, meh or no. `why` gives the reason for a meh or a no: stinky (stinky tofu, named in his rule), smell, natto, tartare, yukhoe, uni or grasshoppers (his words, #469). Each dish's picture is public/foodie-dishes/<id>.svg, drawn by hand in code (no photos).",
+  "_about": "Would Deo eat it? (#464, #469), the Foodie tab's ▶ Play. Deo's rule: he eats everything except stinky tofu, raw animal flesh the steak tartare way (sushi, sashimi and carpaccio are fine: he loves them), or anything with too strong a smell, like rotten. `answer` is yes, meh or no. `why` gives the reason for a meh or a no: stinky (stinky tofu, named in his rule), smell, natto, tartare, yukhoe, uni or grasshoppers (his words, #469; natto: \"as if you were to suck on your socks after a long multi-day international trip... Pass.\"). Each dish's picture is public/foodie-dishes/<id>.svg, drawn by hand in code (no photos).",
   "dishes": [
     { "id": "balut", "name": "Balut", "from": "the Philippines", "answer": "yes" },
     { "id": "bibimbap", "name": "Bibimbap", "from": "Korea", "answer": "yes" },
