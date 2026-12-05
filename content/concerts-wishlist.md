@@ -17,6 +17,7 @@ move its line to content/concerts.md.
 - Bassnectar
 - DJ_Dave
 - Edward Maya
+- MEUTE
 - Savlonic
 - The Glitch Mob
 
@@ -67,3 +68,4 @@ move its line to content/concerts.md.
 - Dead Can Dance
 - Wookiefoot
 - Hamaki
+- Wintergatan
