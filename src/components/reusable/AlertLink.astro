@@ -1,0 +1,105 @@
+---
+/**
+ * AlertLink: a loud, warning-style banner that is one big link (#507). Hazard tape top and bottom, an icon, a short
+ * message and an arrow; the whole strip is pressable. For "go look at this" notices that shouldn't be missed, like the
+ * home page's Sinoi the Fisherman call to play.
+ *
+ *   <AlertLink href="https://example.com/play/">Go play my game! It's in active pre-production!</AlertLink>
+ *
+ * Props:
+ *   href    where it goes.
+ *   icon    shown first, hidden from screen readers. Default "⚠️".
+ *   class   extra class.
+ * The default slot is the message (keep it to a line or two). It's an ordinary link, so it works without JavaScript and
+ * with the keyboard; the focus ring is drawn around the whole strip.
+ *
+ * Reusable: no imports, no script, its style inline (prefixed classes, so it adds nothing to the page's shared
+ * stylesheet). Theming: --alert-link-tape (default #f5c518), --alert-link-ink (#111),
+ * --alert-link-bg (rgba(245, 197, 24, 0.12)), --alert-link-text (inherit). No motion beyond a hover lift, and none of
+ * that with reduced motion. Works several times on a page.
+ */
+interface Props {
+  href: string;
+  icon?: string;
+  class?: string;
+}
+const { href, icon = '⚠️', class: className } = Astro.props;
+---
+
+<a class:list={['alert-link', className]} href={href}>
+  <span class="alert-link__icon" aria-hidden="true">{icon}</span>
+  <span class="alert-link__text"><slot /></span>
+  <span class="alert-link__go" aria-hidden="true">→</span>
+</a>
+
+<style is:inline>
+  /* Inline (#507): it sits on the home page, whose shared stylesheet is at its budget; class names are prefixed instead
+     of scoped. Used several times, the same small block repeats. */
+  .alert-link {
+    --_tape: var(--alert-link-tape, #f5c518);
+    --_ink: var(--alert-link-ink, #111);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.15rem 1.2rem;
+    border-radius: 12px;
+    background: var(--alert-link-bg, rgba(245, 197, 24, 0.12));
+    color: var(--alert-link-text, inherit);
+    text-decoration: none;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--_tape) 60%, transparent);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  /* Hazard tape along the top and bottom edges. */
+  .alert-link::before,
+  .alert-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 7px;
+    background: repeating-linear-gradient(-45deg, var(--_tape) 0 10px, var(--_ink) 10px 20px);
+  }
+  .alert-link::before {
+    top: 0;
+  }
+  .alert-link::after {
+    bottom: 0;
+  }
+  .alert-link__icon {
+    font-size: 1.5em;
+    flex: none;
+  }
+  .alert-link__text {
+    flex: 1;
+    min-width: 0;
+  }
+  .alert-link__go {
+    flex: none;
+    font-size: 1.4em;
+    color: var(--_tape);
+  }
+  [dir='rtl'] .alert-link__go {
+    transform: scaleX(-1);
+  }
+  .alert-link:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px var(--_tape),
+      0 0 24px color-mix(in srgb, var(--_tape) 35%, transparent);
+  }
+  .alert-link:focus-visible {
+    outline: 3px solid var(--_tape);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .alert-link {
+      transition: none;
+    }
+    .alert-link:hover {
+      transform: none;
+    }
+  }
+</style>
