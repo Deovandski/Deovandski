@@ -1,6 +1,6 @@
 <!-- Gym Facet story. Plain Markdown; edit and push. -->
 
-2016 nearly took everything I had worked so hard for, all because of someone else's screw-up. It felt like being a kid building a sandcastle while some asshole walks by and kicks it, then watching everything you built turn to nothing. It sucked. It nearly drove me to end it all (as I talk about on the [Death tab](#death)). Yet I survived the worst, pulled myself out of the misery, and rebuilt.
+2016 nearly took everything I had worked so hard for, all because of someone else's screw-up. It felt like being a kid building a sandcastle while some asshole walks by and kicks it, then watching everything you built turn to nothing. It sucked. It nearly drove me to end it all (as I talk about on the Death tab). Yet I survived the worst, pulled myself out of the misery, and rebuilt.
 
 <div class="gym-photos">
 <figure>

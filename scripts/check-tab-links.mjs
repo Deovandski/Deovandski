@@ -73,15 +73,24 @@ for (const tab of tabs.keys()) {
     const text = box.textContent.replace(/\s+/g, ' ').trim();
     const where = `${tab}: see-also "${text.slice(0, 60)}…"`;
     if (links.length !== 1) { problems.push(`${where} has ${links.length} links; it needs exactly one.`); continue; }
-    const target = (links[0].getAttribute('href') ?? '').replace(/^.*#/, '');
+    const href = (links[0].getAttribute('href') ?? '').replace(/^.*#/, '');
+    // The tab it points to: data-to (TabSeeAlso), else the link itself; a spot inside a tab (#pets-peeta) must exist.
+    const target = box.getAttribute('data-to') ?? href;
     const t = tabs.get(target);
     if (!t) { problems.push(`${where} points to "#${target}", which isn't a tab.`); continue; }
+    if (href !== target && (!href.startsWith(`${target}-`) || !resolves(href))) problems.push(`${where} opens #${href}, which isn't in ${target}.`);
+    if (box.getAttribute('data-from') !== tab) problems.push(`${where} isn't a TabSeeAlso from this tab (src/lib/tabLinks.ts).`);
     if (links[0].textContent.trim() !== t.label) problems.push(`${where}: the link should read "${t.label}", the tab's name.`);
     if (!text.startsWith(t.icon)) problems.push(`${where}: it should start with ${t.icon}, ${t.label}'s icon.`);
     if (target === tab) problems.push(`${where} points to its own tab.`);
     seeAlso.push({ from: tab, to: target, pair: box.hasAttribute('data-pair') });
     // Never after a banner section or a numbered list (#489): the line belongs with the tab's opening text.
-    const before = (sel) => [...panel.querySelectorAll(sel)].some((b) => !b.closest('.see-also') && b.compareDocumentPosition(box) & 4);
+    // Document order by position in the panel's element list (linkedom's compareDocumentPosition is unreliable here).
+    const order = [...panel.querySelectorAll('*')];
+    const at = order.indexOf(box);
+    // ▶ Play's box and the Links box sit above everything and don't count.
+    const before = (sel) =>
+      [...panel.querySelectorAll(sel)].some((b) => !b.closest('.see-also, .gimmick-play, [data-links-panel]') && order.indexOf(b) < at);
     if (before('.ribbon-banner')) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
     if (before('ol')) problems.push(`${where} comes after a numbered list (like Life Architect's hacks); move it up, above the list.`);
   }
@@ -95,11 +104,17 @@ for (const tab of tabs.keys()) {
   }
 }
 
-// Pairs (#491): two tabs that point at each other both show ⇄ (TabSeeAlso's `pair`); a ⇄ needs the line back.
+// The list (#499): every line in src/lib/tabLinks.ts shows exactly once, in its own tab, and nothing else does.
+const listed = [...fs.readFileSync(path.join(ROOT, 'src/lib/tabLinks.ts'), 'utf8').matchAll(/\{\s*from: '([a-z]+)',\s*to: '([a-z]+)'/g)].map((m) => ({ from: m[1], to: m[2] }));
+for (const l of listed) {
+  const n = seeAlso.filter((o) => o.from === l.from && o.to === l.to).length;
+  if (n !== 1) problems.push(`${l.from} → ${l.to} is in src/lib/tabLinks.ts but shows ${n} times on the ${l.from} tab; place <TabSeeAlso from="${l.from}" to="${l.to}" /> once.`);
+}
+for (const o of seeAlso) if (!listed.some((l) => l.from === o.from && l.to === o.to)) problems.push(`${o.from} → ${o.to} shows on the tab but isn't in src/lib/tabLinks.ts.`);
+// Pairs (#491): ⇄ shows exactly when the other tab has a line back (TabSeeAlso works it out from the list).
 for (const l of seeAlso) {
   const back = seeAlso.some((o) => o.from === l.to && o.to === l.from);
-  if (back && !l.pair) problems.push(`${l.from} → ${l.to}: ${l.to} links back, so mark this line \`pair\` (⇄).`);
-  if (!back && l.pair) problems.push(`${l.from} → ${l.to}: marked \`pair\`, but ${l.to} has no line back to ${l.from}. Add it, or drop \`pair\`.`);
+  if (back !== l.pair) problems.push(`${l.from} → ${l.to}: ⇄ is ${l.pair ? 'on' : 'off'}, but ${l.to} ${back ? 'has' : 'has no'} line back.`);
 }
 
 if (problems.length) {

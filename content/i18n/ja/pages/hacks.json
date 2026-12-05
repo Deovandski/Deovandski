@@ -35,10 +35,6 @@
   "en": "Solid shift. A few near misses to learn from.",
   "t": "いい乗務だ。ヒヤリハットからいくつか学ぼう。"
  },
- "1ecfc658f964": {
-  "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
-  "t": "人生をプロジェクトとして扱おう：大きな目標を小さなステップに分け、スコープと期限に正直になり、実際に終わったことを追う。クライアントの仕事からこのサイトまで、俺は全部こうやって回している。詳しくは<a href=\"#pm\" data-astro-cid-xtzphevd=\"\">プロジェクトマネジメントタブ</a>にある。"
- },
  "212a8a9693cd": {
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "ライフアーキテクト、Deo の一面（クラフト）：Deo が作り、書き、共有し、管理するもの。ゲームも人生も含めて。"
@@ -123,6 +119,10 @@
   "en": "Near misses {n}",
   "t": "ヒヤリハット {n}"
  },
+ "7ca87f5178f8": {
+  "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the Project Management tab\n        has the details.\n",
+  "t": "人生をプロジェクトとして扱おう：大きな目標を小さなステップに分け、スコープと期限に正直になり、実際に終わったことを追う。クライアントの仕事からこのサイトまで、俺は全部こうやって回している。詳しくはプロジェクトマネジメントタブにある。"
+ },
  "7fc1b6a724fa": {
   "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized, so you\n        sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
   "t": "ツール：寝る直前の棚卸し。紙に書くか、せめて頭の中で。行動できることは全部外に出して、心配せずに眠れるようにする。エネルギーを足したもの、奪ったものはメモしておく。週末にはその週のパターンを読む。それがエネルギーの流入と流出だ。これで管理できる。"
@@ -154,6 +154,10 @@
  "9a8b4a0a757d": {
   "en": "Doors open!",
   "t": "ドア開！"
+ },
+ "a0facaefb11c": {
+  "en": "Life hack #1 is how I run everything, from client work to this website.",
+  "t": "ライフハック #1 は、クライアントの仕事からこのサイトまで、俺が全部を回すやり方だ。"
  },
  "a38ba8daaa80": {
   "en": "No near misses. The railway would hire you.",

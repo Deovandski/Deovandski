@@ -35,10 +35,6 @@
   "en": "Solid shift. A few near misses to learn from.",
   "t": "وردية جيدة. بعض الحوادث الوشيكة للتعلّم منها."
  },
- "1ecfc658f964": {
-  "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the <a href=\"#pm\" data-astro-cid-xtzphevd=\"\">Project Management tab</a>\nhas the details.\n",
-  "t": "عامل حياتك كمشروع: قسّم الأهداف الكبيرة إلى خطوات صغيرة، وكن صادقًا بشأن النطاق والمواعيد، وتتبّع ما أُنجز فعلًا. هكذا أدير كل شيء، من عمل العملاء إلى هذا الموقع، و<a href=\"#pm\" data-astro-cid-xtzphevd=\"\">تبويب إدارة المشاريع</a> فيه التفاصيل."
- },
  "212a8a9693cd": {
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
   "t": "مهندس الحياة، جانب من Deo (الحِرفة): ما يبنيه Deo ويكتبه ويشاركه ويديره، بما في ذلك الألعاب والحياة."
@@ -123,6 +119,10 @@
   "en": "Near misses {n}",
   "t": "حوادث وشيكة {n}"
  },
+ "7ca87f5178f8": {
+  "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the Project Management tab\n        has the details.\n",
+  "t": "عامل حياتك كمشروع: قسّم الأهداف الكبيرة إلى خطوات صغيرة، وكن صادقًا بشأن النطاق والمواعيد، وتتبّع ما أُنجز فعلًا. هكذا أدير كل شيء، من عمل العملاء إلى هذا الموقع، وتبويب إدارة المشاريع فيه التفاصيل."
+ },
  "7fc1b6a724fa": {
   "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized, so you\n        sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
   "t": "الأداة: مراجعة قبيل النوم، مكتوبة أو في رأسك على الأقل. كل ما يمكن العمل عليه يُخرَج من رأسك، فتنام بلا قلق، وكل ما أضاف طاقة أو استنزفها يُدوَّن. وفي نهاية الأسبوع، اقرأ نمط الأسبوع: هذا هو تدفّق طاقتك داخلًا وخارجًا، والآن يمكنك إدارته."
@@ -154,6 +154,10 @@
  "9a8b4a0a757d": {
   "en": "Doors open!",
   "t": "الأبواب مفتوحة!"
+ },
+ "a0facaefb11c": {
+  "en": "Life hack #1 is how I run everything, from client work to this website.",
+  "t": "حيلة الحياة رقم 1 هي طريقتي في إدارة كل شيء، من عمل العملاء إلى هذا الموقع."
  },
  "a38ba8daaa80": {
   "en": "No near misses. The railway would hire you.",

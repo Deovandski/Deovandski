@@ -1,0 +1,34 @@
+---
+// Facet Charts (/facet-charts/, #499): how the tabs link to each other, many to many. Every tab is on the left (where a
+// see-also line starts) and on the right (where it lands), grouped by branch like the facet tree. The links come from
+// src/lib/tabLinks.ts, the same list every see-also line reads, so this page can't drift from the tabs.
+import Base from '../layouts/Base.astro';
+import LinkMap from '../components/reusable/LinkMap.astro';
+import { tree } from '../lib/facets';
+import { TAB_LINKS } from '../lib/tabLinks';
+import { url } from '../lib/url';
+
+const groups = tree.map((b) => ({ id: b.id, label: `${b.icon} ${b.label}` }));
+const items = tree.flatMap((b) => b.items.map((f) => ({ id: f.id, label: f.label, icon: f.icon, group: b.id, href: url(`/#${f.id}`) })));
+const links = TAB_LINKS.map(({ from, to }) => ({ from, to }));
+---
+
+<Base title="Facet Charts" description="How the tabs on Deovandski's site link to each other: every tab on both sides, every link between them.">
+  <h1>Facet Charts</h1>
+  <p class="lede">
+    Every tab that points to another one. Pick a tab on the left to see where it leads, or one on the right to see what leads
+    to it. Faded tabs don't link anywhere yet.
+  </p>
+  <LinkMap items={items} groups={groups} links={links} words={{ all: '{links} links, {pairs} pairs of them both ways, touching {items} tabs.' }} class="facet-charts" />
+</Base>
+
+<style>
+  .lede {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    max-width: 44rem;
+  }
+  .facet-charts {
+    margin-top: 1.5rem;
+  }
+</style>

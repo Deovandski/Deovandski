@@ -16,12 +16,14 @@
  *   pair       true when the target has a line back to here: shows ⇄ after the name (#491).
  *   pairLabel  what screen readers hear for ⇄. Default "(links both ways)".
  *   more       the button's text. Default "More".
+ *   data-*     passed on to the box (TabSeeAlso marks data-from and data-to).
  * Slots: the default slot is the lead-in ("Eating out instead?", "Where the hours actually went:"); a closing ":" becomes
  * "." once it stands on its own. `after` is anything more, shown after the lead-in. Without JavaScript the context simply
  * shows under the line and the button is gone.
  *
  * Reusable: no imports. One small script, a single click listener for every box on the page, including boxes added later.
- * Theming: --see-also-border, --see-also-measure, --see-also-accent. Works several times on a page.
+ * Theming: --see-also-border, --see-also-measure, --see-also-accent. Works several times on a page. Several boxes inside a
+ * `<div class="see-also-group">` share one dashed box, a row each.
  * (Deovandski/Deovandski uses it through TabSeeAlso.astro, which fills icon, href and label from the facet tree.)
  */
 interface Props {
@@ -31,8 +33,9 @@ interface Props {
   pair?: boolean;
   pairLabel?: string;
   more?: string;
+  [attr: `data-${string}`]: string | undefined;
 }
-const { icon, href, label, pair = false, pairLabel = '(links both ways)', more = 'More' } = Astro.props;
+const { icon, href, label, pair = false, pairLabel = '(links both ways)', more = 'More', ...rest } = Astro.props;
 // The lead-in stands on its own inside More, so "…went:" reads "…went."
 const lead = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim().replace(/:$/, '.') : '';
 const after = Astro.slots.has('after') ? (await Astro.slots.render('after')).trim() : '';
@@ -40,7 +43,7 @@ const context = [lead, after].filter(Boolean).join(' ');
 const id = `see-also-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<div class="see-also" data-pair={pair ? '' : undefined}>
+<div class="see-also" data-pair={pair ? '' : undefined} {...rest}>
   <p class="see-also__line">
     <span aria-hidden="true">{icon}</span>
     <a href={href}>{label}</a>{
@@ -81,6 +84,23 @@ const id = `see-also-${Math.random().toString(36).slice(2, 8)}`;
     border-radius: 12px;
     border: 1px dashed var(--see-also-border, rgba(57, 197, 187, 0.5));
     text-align: center;
+  }
+  /* Several lines in a .see-also-group share one dashed box, a row each (#499). */
+  :global(.see-also-group) {
+    max-width: var(--see-also-measure, var(--measure, 65ch));
+    margin: 0 0 1.5rem;
+    padding: 0.25rem 0;
+    border-radius: 12px;
+    border: 1px dashed var(--see-also-border, rgba(57, 197, 187, 0.5));
+  }
+  :global(.see-also-group) > .see-also {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-block: 0.45rem;
+  }
+  :global(.see-also-group) > .see-also + .see-also {
+    border-top: 1px dashed var(--see-also-border, rgba(57, 197, 187, 0.3));
   }
   .see-also__line {
     display: flex;

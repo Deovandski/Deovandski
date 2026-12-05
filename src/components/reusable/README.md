@@ -33,7 +33,7 @@ and a project without translations just shows the English.
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
-| [SeeAlso.astro](SeeAlso.astro) | A compact pointer to somewhere else on the site, in a dashed box: the target's icon and name as the link, ⇄ when the target links back, and a More button right of it that opens the context. The standard for links between tabs (#475, #491, #497). | Every see-also line, through `TabSeeAlso.astro` (Cooking, Foodie, Gamer, Game Developer, Influencer, Life Architect, Mentor) |
+| [SeeAlso.astro](SeeAlso.astro) | A compact pointer to somewhere else on the site, in a dashed box: the target's icon and name as the link, ⇄ when the target links back, and a More button right of it that opens the context. Several inside a `.see-also-group` share one box, a row each. The standard for links between tabs (#475, #491, #497, #499). | Every see-also line, through `TabSeeAlso.astro` (Cooking, Foodie, Gamer, Game Developer, Influencer, Life Architect, Mentor) |
 | [ShisaKanko.astro](ShisaKanko.astro) | Point and call (shisa kanko, 指差喚呼), the Japanese railway safety habit, as a game: a signal, a speed sign, a set of points or the doors comes up in a train cab's window. Point at it (tap, or Space), then call it out (one of three buttons, or 1, 2, 3) before the timer runs out; the timer shortens as the shift goes on. Calling before pointing, the wrong call or running out of time goes in a near-miss log read back at the end. Saved best shift. Everything drawn in code. | Life Architect tab ▶ Play and the Playground (#462) |
 | [BombDeck.astro](BombDeck.astro) | Defuse the deck: a push-your-luck card game in the spirit of the draw-until-it-blows-up party games, every card made up and drawn in code. Draw a card a turn; safe cards score, Peek, Shuffle and Skip go to your hand, a Defuse saves you from one bomb and lets you hide it back in the deck. A meter shows the odds that the next card is a bomb. Saved best run and wins. | Card Games tab ▶ Play and the Playground (#463) |
 | [WouldEat.astro](WouldEat.astro) | "Would Deo eat it?": famous dishes come out on a plate one at a time; guess whether the person would eat each one, say meh or pass (#469), then see the answer and, for a meh or a no, the reason. Rounds of 10 with at least 3 that aren't a yes, a saved best. Pictures are fetched only when their dish comes out. | Foodie tab ▶ Play and the Playground (#464) |
@@ -70,6 +70,7 @@ and a project without translations just shows the English.
 | [HoursOrbits.astro](HoursOrbits.astro) | Hours as a solar system: the total is the sun, each category a planet sized by its hours with its top items as moons; press a planet to fly in and see every item as a moon. | Gamer tab (a view of Hours by category) |
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
+| [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
 | [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481) |
 | [Breadcrumb.astro](Breadcrumb.astro) | A one-line breadcrumb trail that fits its width: the text shrinks to fit, and below a smallest size (11px) the items are cut with "…" instead (full text on hover). Drawn from `items`, or filled by a script. | The home page tab header (#266) |
 | [DinoAmbush.astro](DinoAmbush.astro) | The endless-runner dino, reversed: the dino dodges on its own, you spend mana throwing cactus, birds, rocks and dinos at it. Win or get flipped off. | Gamer tab |
@@ -280,6 +281,31 @@ never be the only cue: each view has a list or caption with every name and numbe
 The runtime ones read every word from the page (their lists and a hidden strings block), so
 translated pages need nothing extra. Theming: `--pie-*`, `--sphere-*`, `--orbits-*`, `--days-*`,
 `--shelf-*` (see the comment at the top of each file).
+
+## LinkMap
+
+```astro
+---
+import LinkMap from './reusable/LinkMap.astro';
+---
+<LinkMap
+  groups={[{ id: 'play', label: '🕹️ Play' }]}
+  items={[{ id: 'gamer', label: 'Gamer', icon: '🎮', group: 'play', href: '/#gamer' }, …]}
+  links={[{ from: 'gamer', to: 'gamedev' }, …]}
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `items` | required | `{ id, label, icon?, group?, href? }`, in the order shown. `href` links the item in the text list. |
+| `groups` | `[]` | `{ id, label }` headings, in order. |
+| `links` | required | `{ from, to }` item ids. Two items pointing at each other are a pair (⇄ in the text list). |
+| `words` | English | `{ left, right, pick, from, to, none, pair, all }`; `from`/`to` hold `{name}`, `all` holds `{links}`, `{pairs}`, `{items}`. |
+| `class` | | Extra class. |
+
+Items are buttons (Enter or Space picks, Esc clears), the summary is a live region and the curves are decoration. It
+redraws only when its size changes (a ResizeObserver), respects reduced motion, and works right to left. Theming:
+`--link-map-line`, `--link-map-hot`, `--link-map-ink`, `--link-map-muted`, `--link-map-gap`.
 
 ## LinksMenu
 

@@ -39,7 +39,7 @@ Resilience is built, not born, and even the worst moments can be fuel for growth
 
 You're human, like me. We have different capabilities, yes, but nothing stops you from picturing your own death clock and starting to work on your life today. **You can't change the past, but you can do something right now to build a better future.**
 
-I'm not a nihilist, and I don't indulge in the self-masturbatory idea that nothing matters. I reverse-engineered my way of life on the **[🔥 Mentor tab](#mentor)** from one core fact, that I will perish, to build a foundation that brings me the most fulfillment, so that in the end there are no regrets.
+I'm not a nihilist, and I don't indulge in the self-masturbatory idea that nothing matters. I reverse-engineered my way of life on the **🔥 Mentor tab** from one core fact, that I will perish, to build a foundation that brings me the most fulfillment, so that in the end there are no regrets.
 
 <figure class="verse">
 <p lang="non">Deyr fé, deyja frændr, deyr sjalfr it sama;<br>en orðstírr deyr aldregi, hveim er sér góðan getr.</p>

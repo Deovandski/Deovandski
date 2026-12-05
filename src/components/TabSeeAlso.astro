@@ -1,36 +1,48 @@
 ---
 /**
- * TabSeeAlso: a see-also line that points to another tab (#475). The tab's icon, its name (the link's text) and its
- * link all come from the facet tree (src/lib/facets.ts), so a renamed tab or a new icon changes every line at once.
- * The lead-in is the default slot; the `after` slot is the context behind the line's More toggle (#491). `pair` shows
- * ⇄ when the target tab has a line back to this one; scripts/check-tab-links.mjs makes sure both lines say it. The rules
- * are in CLAUDE.md ("Links between tabs").
+ * TabSeeAlso: see-also lines from one tab to others (#475, #499). Everything comes from one list,
+ * src/lib/tabLinks.ts: the words behind More (`lead`, `after`) and the spot it opens (`hash`); the target's icon and name
+ * come from the facet tree (src/lib/facets.ts), and ⇄ shows when the target has a line back (a pair). The tab only says
+ * where the lines sit. Several targets share one dashed box, a row each. The rules are in CLAUDE.md ("Links between tabs").
  *
- *   <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>             → 🍽️ Eating out instead? Foodie
- *   <TabSeeAlso tab="mentor" pair>The mindset behind these tools:</TabSeeAlso> → 🔥 The mindset behind these tools: Mentor ⇄
+ *   <TabSeeAlso from="cooking" to="foodie" />                       → 🍽️ Foodie ⇄ [More ▾]
+ *   <TabSeeAlso from="cycling" to={['gym', 'mentor', 'pets']} />    → one box, three rows
  */
 import SeeAlso from './reusable/SeeAlso.astro';
 import { facetById } from '../lib/facets';
+import { isPair, tabLink } from '../lib/tabLinks';
 
 interface Props {
-  tab: string;
-  pair?: boolean;
+  from: string;
+  to: string | string[];
 }
-const { tab, pair = false } = Astro.props;
-const facet = facetById.get(tab);
-if (!facet) throw new Error(`TabSeeAlso: "${tab}" isn't a tab in src/lib/facets.ts.`);
-const after = Astro.slots.has('after');
+const { from, to } = Astro.props;
+const lines = (Array.isArray(to) ? to : [to]).map((id) => {
+  const facet = facetById.get(id);
+  if (!facet) throw new Error(`TabSeeAlso: "${id}" isn't a tab in src/lib/facets.ts.`);
+  const link = tabLink(from, id);
+  if (!link) throw new Error(`TabSeeAlso: no line from "${from}" to "${id}" in src/lib/tabLinks.ts.`);
+  return { facet, link };
+});
+const group = lines.length > 1;
 ---
 
 {
-  after ? (
-    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label} pair={pair}>
-      <slot />
-      <slot name="after" slot="after" />
-    </SeeAlso>
+  group ? (
+    <div class="see-also-group">
+      {lines.map(({ facet, link }) => (
+        <SeeAlso icon={facet.icon} href={link.hash ?? `#${facet.id}`} label={facet.label} pair={isPair(from, facet.id)} data-from={from} data-to={facet.id}>
+          <Fragment set:html={link.lead} />
+          {link.after && <Fragment slot="after" set:html={link.after} />}
+        </SeeAlso>
+      ))}
+    </div>
   ) : (
-    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label} pair={pair}>
-      <slot />
-    </SeeAlso>
+    lines.map(({ facet, link }) => (
+      <SeeAlso icon={facet.icon} href={link.hash ?? `#${facet.id}`} label={facet.label} pair={isPair(from, facet.id)} data-from={from} data-to={facet.id}>
+        <Fragment set:html={link.lead} />
+        {link.after && <Fragment slot="after" set:html={link.after} />}
+      </SeeAlso>
+    ))
   )
 }
