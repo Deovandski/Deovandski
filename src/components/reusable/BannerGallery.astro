@@ -28,10 +28,14 @@
  *   empty      shown when no group has photos.
  *   one / many the photo count: "1 photo" and "{n} photos" by default.
  *   translateTitles  false marks the titles translate="no" (game names, product names). Default true.
+ *   asideInBanner    true puts each group's children inside its banner, at the far end, when the group is at least
+ *                    44rem wide (a container query, so it follows the room the gallery has, not the window); narrower,
+ *                    they stay under the banner. Made for the game WinLossMeters (#487). Default false.
  *   class      extra class.
  *
  * Theming (CSS custom properties): --banner-gallery-accent (default #39c5bb), --banner-gallery-banner-bg,
- * --banner-gallery-ink, --banner-gallery-measure (the text's width, default 70ch), plus PhotoGrid's own. (DayGallery passes its --day-gallery-* ones through.)
+ * --banner-gallery-ink, --banner-gallery-measure (the text's width, default 70ch), --banner-gallery-aside-width (the
+ * room asideInBanner keeps at the banner's end, default 17rem), plus PhotoGrid's own. (DayGallery passes its --day-gallery-* ones through.)
  *
  * Accessible: each group is a section named by its banner (a heading), so screen readers can jump group to group.
  */
@@ -61,6 +65,7 @@ interface Props {
   one?: string;
   many?: string;
   translateTitles?: boolean;
+  asideInBanner?: boolean;
   class?: string;
 }
 const {
@@ -71,6 +76,7 @@ const {
   one = '1 photo',
   many = '{n} photos',
   translateTitles = true,
+  asideInBanner = false,
   class: className,
 } = Astro.props;
 
@@ -90,14 +96,18 @@ const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
     <div class:list={['banner-gallery', className]}>
       {shown.map((g, i) => (
         <section class="banner-gallery__group" aria-labelledby={`${uid}-${i}`}>
-          <RibbonBanner
-            id={`${uid}-${i}`}
-            title={g.title}
-            detail={g.detail}
-            datetime={g.datetime}
-            count={g.count}
-            translateTitle={translateTitles}
-          />
+          <div class:list={['banner-gallery__head', { 'banner-gallery__head--aside': asideInBanner && extras[i]?.trim() }]}>
+            <RibbonBanner
+              id={`${uid}-${i}`}
+              title={g.title}
+              detail={g.detail}
+              datetime={g.datetime}
+              count={g.count}
+              translateTitle={translateTitles}
+              class="banner-gallery__banner"
+            />
+            {asideInBanner && extras[i]?.trim() && <div class="banner-gallery__aside" set:html={extras[i]} />}
+          </div>
           {g.text?.length ? (
             <div class="banner-gallery__text">
               {g.text.map((t) => (
@@ -105,7 +115,7 @@ const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
               ))}
             </div>
           ) : null}
-          {extras[i] && <Fragment set:html={extras[i]} />}
+          {!asideInBanner && extras[i] && <Fragment set:html={extras[i]} />}
           <PhotoGrid photos={g.photos} name={`${name}-${slug(g.id)}`} caption={caption} class="banner-gallery__grid" />
         </section>
       ))}
@@ -139,5 +149,33 @@ const uid = `banner-${slug(name)}-${Math.random().toString(36).slice(2, 7)}`;
   }
   .banner-gallery__group :global(.banner-gallery__grid) {
     margin-top: 0.85rem;
+  }
+  /* asideInBanner (#487): under the banner while the group is narrow; inside its far end once there's room. */
+  .banner-gallery__group {
+    container-type: inline-size;
+  }
+  @container (min-width: 44rem) {
+    .banner-gallery__head--aside {
+      --_aside: var(--banner-gallery-aside-width, 17rem);
+      display: grid;
+      align-items: center;
+    }
+    .banner-gallery__head--aside > :global(.banner-gallery__banner) {
+      grid-area: 1 / 1;
+      /* Room at the end for the aside, so the count stays just before it. */
+      padding-inline-end: calc(var(--_aside) + 2.4rem);
+    }
+    .banner-gallery__head--aside > .banner-gallery__aside {
+      grid-area: 1 / 1;
+      justify-self: end;
+      width: var(--_aside);
+      margin-inline-end: 1.6rem;
+      /* Whatever sits in it drops its own top margin (WinLossMeter has one, for under the banner). */
+      --wlm-width: 100%;
+    }
+    .banner-gallery__aside > :global(*) {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
   }
 </style>

@@ -10,6 +10,8 @@ its pictures under it, like the Cooking tab. Games are shown A to Z.
 - `games.json` holds, per game folder, a name the folder can't (a colon) and its win/loss record for the glass
   `WinLossMeter` under its banner (#364): `{ "Firefly-The-Game": { "name": "Firefly: The Game", "record": 0.5 } }`.
   `record` runs from -1 (all wins) through 0 (even, the middle) to 1 (all losses); "½ into loss" is 0.5, counted from
-  the middle. `"off"` shows the meter turned off; leave `record` out for no meter.
+  the middle. `"off"` shows the meter turned off; leave `record` out for no meter. Or give the tally instead,
+  `"wins": 1, "losses": 5`, and the record is worked out from it (Magic: The Gathering does, #487). On a wide screen
+  the meter sits inside the banner, at its far end; on a phone it stays under it.
 - Card games go in `content/cardgames/` the same way.
 - Drop pictures in and push; the tab rebuilds.

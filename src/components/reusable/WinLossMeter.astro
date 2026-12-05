@@ -22,6 +22,7 @@
  *              { allWins, mostlyWins, moreWins, even, moreLosses, mostlyLosses, allLosses, off }. Defaults in English.
  *   class      extra class.
  *
+ * Right-to-left pages show it left to right too (Win on the left), so the words match the colours and the LED.
  * Accessible: role="meter" (-100 to 100) named by a visually hidden sentence ("Win–loss record: mostly losses"), so a
  * translated page translates it; "off" is a plain image with its own sentence. The glow's slow breathing stops under
  * prefers-reduced-motion.
@@ -130,6 +131,8 @@ const uid = `wlm-${Math.random().toString(36).slice(2, 8)}`;
     gap: 0.65rem;
     max-width: var(--wlm-width, 26rem);
     margin: 0.85rem 0 0;
+    /* The spectrum and the LED are drawn left to right, so the words stay that way too on right-to-left pages (#487). */
+    direction: ltr;
   }
   .wlm__sr {
     position: absolute;
