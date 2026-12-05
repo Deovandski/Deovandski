@@ -1,13 +1,13 @@
 ---
 /**
- * SeeAlso: one short line that sends the reader to another part of the site, in a dashed box (#475). The standard for
- * every link whose only job is to point somewhere else: the target's icon, a short lead-in ending with ":" or "?", the
- * target's name as the link. Any more context sits behind a small "More" toggle, so the line stays short (#491).
+ * SeeAlso: a compact pointer to another part of the site, in a dashed box (#475). The line is just the target's icon and
+ * name (the link), ⇄ when the target links back, and a small "More" button right of it. More opens the context: the
+ * lead-in, then any sentences after it (#491, #497).
  *
  *   <SeeAlso icon="🍽️" href="#foodie" label="Foodie" pair>The one leftover from my influencer days:<Fragment slot="after">
  *     It stayed because it's useful.</Fragment></SeeAlso>
- *   → 🍽️ The one leftover from my influencer days: Foodie ⇄
- *                         [More ▾]   (pressed: It stayed because it's useful.)
+ *   → 🍽️ Foodie ⇄ [More ▾]
+ *     (pressed:) The one leftover from my influencer days. It stayed because it's useful.
  *
  * Props:
  *   icon       the target's icon (an emoji), shown first. Hidden from screen readers.
@@ -15,12 +15,13 @@
  *   label      the target's name: the link's text.
  *   pair       true when the target has a line back to here: shows ⇄ after the name (#491).
  *   pairLabel  what screen readers hear for ⇄. Default "(links both ways)".
- *   more       the toggle's text. Default "More".
- * Slots: the default slot is the lead-in, before the link; `after` is the context behind the toggle (a <details>, so it
- * needs no script and works with the keyboard and screen readers as is).
+ *   more       the button's text. Default "More".
+ * Slots: the default slot is the lead-in ("Eating out instead?", "Where the hours actually went:"); a closing ":" becomes
+ * "." once it stands on its own. `after` is anything more, shown after the lead-in. Without JavaScript the context simply
+ * shows under the line and the button is gone.
  *
- * Reusable: no imports, no script. Theming: --see-also-border, --see-also-measure, --see-also-accent. Works several
- * times on a page.
+ * Reusable: no imports. One small script, a single click listener for every box on the page, including boxes added later.
+ * Theming: --see-also-border, --see-also-measure, --see-also-accent. Works several times on a page.
  * (Deovandski/Deovandski uses it through TabSeeAlso.astro, which fills icon, href and label from the facet tree.)
  */
 interface Props {
@@ -32,72 +33,64 @@ interface Props {
   more?: string;
 }
 const { icon, href, label, pair = false, pairLabel = '(links both ways)', more = 'More' } = Astro.props;
-const after = Astro.slots.has('after');
+// The lead-in stands on its own inside More, so "…went:" reads "…went."
+const lead = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim().replace(/:$/, '.') : '';
+const after = Astro.slots.has('after') ? (await Astro.slots.render('after')).trim() : '';
+const context = [lead, after].filter(Boolean).join(' ');
+const id = `see-also-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class="see-also" data-pair={pair ? '' : undefined}>
   <p class="see-also__line">
-    {icon} <slot /> <a href={href}>{label}</a>{
+    <span aria-hidden="true">{icon}</span>
+    <a href={href}>{label}</a>{
       pair && (
         <span class="see-also__pair">
           <span aria-hidden="true">⇄</span>
           <span class="see-also__sr">{pairLabel}</span>
         </span>
       )
+    }{
+      context && (
+        <button type="button" class="see-also__toggle" aria-expanded="false" aria-controls={id} data-see-also-toggle>
+          {more}
+        </button>
+      )
     }
   </p>
-  {
-    after && (
-      <details class="see-also__more">
-        <summary>{more}</summary>
-        <p>
-          <slot name="after" />
-        </p>
-      </details>
-    )
-  }
+  {context && <p class="see-also__more" id={id} hidden set:html={context} />}
 </div>
+<noscript><style>.see-also__more[hidden] { display: block !important; } .see-also__toggle { display: none !important; }</style></noscript>
+
+<script>
+  // One listener for every More button, so boxes in tabs loaded later work too.
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-see-also-toggle]');
+    if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')!)?.toggleAttribute('hidden', !open);
+  });
+</script>
 
 <style>
   .see-also {
     max-width: var(--see-also-measure, var(--measure, 65ch));
     margin: 0 0 1.5rem;
-    padding: 0.8rem 1rem;
+    padding: 0.7rem 1rem;
     border-radius: 12px;
     border: 1px dashed var(--see-also-border, rgba(57, 197, 187, 0.5));
     text-align: center;
   }
   .see-also__line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
     margin: 0;
   }
-  .see-also__more {
-    margin-top: 0.35rem;
-  }
-  .see-also__more summary {
-    display: inline-block;
-    padding: 0.05em 0.7em;
-    border: 1px solid var(--see-also-border, rgba(57, 197, 187, 0.5));
-    border-radius: 999px;
-    color: var(--see-also-accent, #39c5bb);
-    font-size: 0.8em;
-    cursor: pointer;
-    list-style: none;
-  }
-  .see-also__more summary::-webkit-details-marker {
-    display: none;
-  }
-  .see-also__more summary::after {
-    content: ' ▾';
-  }
-  .see-also__more[open] summary::after {
-    content: ' ▴';
-  }
-  .see-also__more p {
-    margin: 0.5rem 0 0;
-    font-size: 0.92em;
-  }
   .see-also__pair {
-    margin-inline-start: 0.35em;
     color: var(--see-also-accent, #39c5bb);
   }
   .see-also__sr {
@@ -107,5 +100,29 @@ const after = Astro.slots.has('after');
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+  .see-also__toggle {
+    margin-inline-start: 0.35rem;
+    padding: 0.1em 0.7em;
+    border: 1px solid var(--see-also-border, rgba(57, 197, 187, 0.5));
+    border-radius: 999px;
+    background: none;
+    color: var(--see-also-accent, #39c5bb);
+    font: inherit;
+    font-size: 0.8em;
+    cursor: pointer;
+  }
+  .see-also__toggle::after {
+    content: ' ▾';
+  }
+  .see-also__toggle[aria-expanded='true']::after {
+    content: ' ▴';
+  }
+  .see-also__more {
+    margin: 0.55rem 0 0;
+    font-size: 0.92em;
+  }
+  .see-also__more[hidden] {
+    display: none;
   }
 </style>
