@@ -2518,7 +2518,26 @@ const { only } = Astro.props;
   }
 
   // The header above the panel: breadcrumb, title, and (with only a branch open) its blurb and a chip per facet.
+  // While the chip says "Back to Game Developer", the tab's own see-also line to Game Developer is hidden: the chip already
+  // does its job (#495). It comes back as soon as the chip goes.
+  let hiddenLines: HTMLElement[] = [];
+  function syncBack() {
+    if (back && openFacet !== back.to) back = null; // they went somewhere else
+    backButton.hidden = !back;
+    if (back) backLabel.textContent = backWords.replace('{tab}', `${iconOf(back.from)} ${labelOf(back.from)}`);
+    for (const el of hiddenLines) el.hidden = false;
+    hiddenLines = [];
+    if (!back) return;
+    const href = `#${back.from.dataset.tab}`;
+    for (const line of panelOf(back.to).querySelectorAll<HTMLElement>('.see-also')) {
+      if (line.querySelector(`a[href="${href}"]`)) {
+        line.hidden = true;
+        hiddenLines.push(line);
+      }
+    }
+  }
   function renderHead() {
+    syncBack();
     hint.hidden = !!openBranch;
     head.hidden = !openBranch;
     if (!openBranch) return;
@@ -2535,9 +2554,7 @@ const { only } = Astro.props;
         crumb(`${iconOf(openSub)} ${labelOf(openSub)}`);
       } else crumb(facetText);
     } else crumb(branchText);
-    if (back && openFacet !== back.to) back = null; // they went somewhere else
-    backButton.hidden = !back;
-    if (back) backLabel.textContent = backWords.replace('{tab}', `${iconOf(back.from)} ${labelOf(back.from)}`);
+    syncBack();
     const node = openFacet ?? b.button;
     headIcon.textContent = iconOf(node);
     headLabel.textContent = labelOf(node);
