@@ -70,7 +70,7 @@ and a project without translations just shows the English.
 | [HoursOrbits.astro](HoursOrbits.astro) | Hours as a solar system: the total is the sun, each category a planet sized by its hours with its top items as moons; press a planet to fly in and see every item as a moon. | Gamer tab (a view of Hours by category) |
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
-| [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation |
+| [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481) |
 | [Breadcrumb.astro](Breadcrumb.astro) | A one-line breadcrumb trail that fits its width: the text shrinks to fit, and below a smallest size (11px) the items are cut with "…" instead (full text on hover). Drawn from `items`, or filled by a script. | The home page tab header (#266) |
 | [DinoAmbush.astro](DinoAmbush.astro) | The endless-runner dino, reversed: the dino dodges on its own, you spend mana throwing cactus, birds, rocks and dinos at it. Win or get flipped off. | Gamer tab |
 | [IceFlasher.astro](IceFlasher.astro) | Ice fishing with a working three-colour flasher (based on the Vexilar FL-18): the spinning-LED dial (red, orange, green), working Range, Mode and Gain knobs (press Gain for the 10 IR steps), the motor's whir and ping ticks (Web Audio), and a first-person view of the hole with your rod and a beer on the ice. Scroll or swipe to jig, flick hard when the rod tip flashes (phones buzz), then reel, keeping the Line gauge (SegmentMeter) in the green. | Fishing tab (#310) |
@@ -302,13 +302,15 @@ separators. On this site it's the standard for every tab's links ("Tab links" in
 |---|---|---|
 | `id` | `"links"` | The box's id is `<id>-panel`. |
 | `label` | `"Links"` | Its own button's text (`toggle="own"`), and the box's name for screen readers. |
-| `items` | `[]` | In order: `{ links: [{ href, label }], style?: 'primary' \| 'secondary' }` for a row of buttons (primary filled, secondary outlined), and `{ separator: 'Heading' }` or `{ separator: true }` for a line between rows, with or without a centred heading. |
+| `items` | `[]` | In order: `{ links: [{ href, label }], style?: 'primary' \| 'secondary' }` for a row of buttons (primary filled, secondary outlined), `{ separator: 'Heading' }` or `{ separator: true }` for a line between rows, with or without a centred heading, and `{ slot: 'name' }` for whatever the page puts in `<… slot="name">`, in that place (#481). |
 | `toggle` | `"own"` | `"own"`: it draws its own Links button, sitting in the parent's flex row with the box on a line of its own under it (the root is `display: contents`). `"external"`: no button; any button with `data-links-toggle="<id>-panel"` opens it. |
 
 With `toggle="external"` the box announces `links:state` (`{ id, open, returnFocus }`) on `document`, so
 the page's button can follow it, and `links:close` (`{}` for all, `{ id }` for one) closes it. Esc
 closes it from inside. Anything in its slot goes in the box after the items, for links that need a
-layout of their own (the Death and Mentor tabs put a `SourceList` there). Without JavaScript the box shows, open. Theme with `--links-accent`,
+layout of their own (the Death and Mentor tabs put a `SourceList` there). To put such a layout between
+the items instead, under its own divider, name a slot in `items` (Life Architect: one reading list per
+life hack, `{ separator: '#3 - Shisa Kanko' }, { slot: 'shisa' }`). Without JavaScript the box shows, open. Theme with `--links-accent`,
 `--links-surface`, `--links-text`, `--links-muted` and `--links-line`.
 
 ## Breadcrumb
