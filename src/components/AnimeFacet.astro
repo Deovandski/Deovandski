@@ -24,6 +24,8 @@ const tiles = [
     <p class="anime__lede">
       My whole MyAnimeList list in numbers: {n0.format(taste.total)} shows, as of <time datetime={malExported} translate="no">{malExported}</time>.
     </p>
+    <!-- See-also lines (#501), right under the intro. -->
+    <slot />
 
     <dl class="anime__tiles">
       {

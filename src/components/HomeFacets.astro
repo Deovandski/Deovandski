@@ -881,7 +881,7 @@ const { only } = Astro.props;
         </p>
       </div>
       <!-- Gamer ↔ Game Developer (#302), a see-also line since #475: after the story, never after the banners. -->
-      <TabSeeAlso from="gamedev" to="gamer" />
+      <TabSeeAlso from="gamedev" to={['author', 'gamer']} />
       <section class="dev-games__group" aria-labelledby="dev-games-actual">
         <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
         <ProjectCards items={gameCards.actual} label="Actual games" />
@@ -922,7 +922,7 @@ const { only } = Astro.props;
       </p>
       <p>Found an issue or have an idea? Open an issue on the related GitHub project!</p>
     </div>
-    <TabSeeAlso from="author" to="gamedev" />
+    <TabSeeAlso from="author" to={['dnd', 'gamedev', 'multilingual']} />
     <section class="dev-games__group" aria-labelledby="author-how">
       <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
       <ProjectCards items={authorCards} label="#HusbandOutWorld projects" />
@@ -1026,7 +1026,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="death" />
     <!-- Links box: first the research behind the death clock (#374), then "Shoulders I stand on" (#268). -->
     <LinksMenu id="death-links" toggle="external" items={[{ links: deathClockLinks }, { separator: 'Shoulders I stand on' }]}><SourceList><DeathSources /></SourceList></LinksMenu>
-    <DeathFacet><TabSeeAlso from="death" to="mentor" /></DeathFacet>
+    <DeathFacet><TabSeeAlso from="death" to={['gym', 'mentor']} /></DeathFacet>
   </Fragment>
       ) : (
         <PanelLink id="death" />
@@ -1039,7 +1039,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="family" />
     <LinksMenu id="family-links" toggle="external" items={[{ links: familyLinks }]} />
     <div class="story">
-      <FamilyFacet />
+      <FamilyFacet><TabSeeAlso from="family" to="cooking" /></FamilyFacet>
     </div>
   </Fragment>
       ) : (
@@ -1067,6 +1067,7 @@ const { only } = Astro.props;
       <AviationText />
       <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
     </div>
+    <TabSeeAlso from="aviation" to={['family', 'traveler']} />
   </Fragment>
       ) : (
         <PanelLink id="aviation" />
@@ -1161,7 +1162,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="traveler" />
     <LinksMenu id="traveler-links" toggle="external" items={travelerLinks} />
-    <TravelerFacet />
+    <TravelerFacet><TabSeeAlso from="traveler" to={['foodie', 'photographer']} /></TravelerFacet>
   </Fragment>
       ) : (
         <PanelLink id="traveler" />
@@ -1198,6 +1199,7 @@ const { only } = Astro.props;
     <div class="story">
       <PhotoStory />
     </div>
+    <TabSeeAlso from="photographer" to="traveler" />
     <div class="critics">
       <CriticAppraisal mood="good" id="photographer-critique" summary="Overly fancy, by request"><PhotoCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="photographer-critique-bad" summary="Zero chill, also by request"><PhotoCritiqueBad /></CriticAppraisal>
@@ -1260,6 +1262,7 @@ const { only } = Astro.props;
       <div class="story__side"><YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short /></div>
       <div class="story__b"><FishingMore /></div>
     </div>
+    <TabSeeAlso from="fishing" to={['camping', 'influencer', 'traveler']} />
     <div class="critics">
       <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="fishing-critique-bad" summary="Zero chill, also by request"><FishCritiqueBad /></CriticAppraisal>
@@ -1276,7 +1279,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="dnd" />
     <LinksMenu id="dnd-links" toggle="external" items={[{ links: dndLinks }]} />
-    <Sections data={dnd} id="dnd" slots={1} empty="D&D adventures are on their way." photoAlt={(t) => `Party art for D&D ${t}`} />
+    <Sections data={dnd} id="dnd" slots={1} empty="D&D adventures are on their way." photoAlt={(t) => `Party art for D&D ${t}`}><TabSeeAlso from="dnd" to={['author', 'boardgames']} /></Sections>
   </Fragment>
       ) : (
         <PanelLink id="dnd" />
@@ -1337,6 +1340,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="camping" />
     <LinksMenu id="camping-links" toggle="external" items={[{ links: campingLinks }]} />
     <!-- Each part of the story sits under its trip's banner, above its photos (#360). -->
+    <TabSeeAlso from="camping" to={['family', 'fishing']} />
     <BannerGallery groups={campTrips} name="camping" class="camp-gallery" />
     <div class="story">
       <p>I still have a lot more places to hit up, including the Boundary Waters!</p>
@@ -1362,7 +1366,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: multilingualLinks }, { separator: 'Research' }, { style: 'secondary', links: multilingualResearch }, { separator: 'Slang and phrasebooks' }, { style: 'secondary', links: multilingualSlang }]}
     />
-    <MultilingualFacet />
+    <MultilingualFacet><TabSeeAlso from="multilingual" to="author" /></MultilingualFacet>
   </Fragment>
       ) : (
         <PanelLink id="multilingual" />
@@ -1392,7 +1396,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="gym" />
     <LinksMenu id="gym-links" toggle="external" items={[{ separator: 'From my afterwords' }, { links: gymLinks }]} />
-    <GymFacet><TabSeeAlso from="gym" to="death" /></GymFacet>
+    <GymFacet><TabSeeAlso from="gym" to={['biomarkers', 'cycling', 'death']} /></GymFacet>
   </Fragment>
       ) : (
         <PanelLink id="gym" />
@@ -1424,7 +1428,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ separator: 'Where the averages come from' }, { links: normLinks }, { separator: 'Why HRV matters' }, { style: 'secondary', links: hrvLinks }, { separator: 'How cardio fitness is estimated' }, { style: 'secondary', links: vo2Links }]}
     />
-    <BiomarkersFacet />
+    <BiomarkersFacet><TabSeeAlso from="biomarkers" to="gym" /></BiomarkersFacet>
   </Fragment>
       ) : (
         <PanelLink id="biomarkers" />
@@ -1459,7 +1463,9 @@ const { only } = Astro.props;
       titleAbove
       noDescription="Description coming soon."
       photoAlt={(t, f) => (/^\d+-[A-Za-z]/.test(f) ? f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '').replace(/-/g, ' ') : `Me at ${t}`)}
-    />
+    >
+      <TabSeeAlso from="miku" to={['anime', 'concert', 'influencer']} />
+    </Sections>
     <section class="miku-gift" aria-labelledby="miku-gift-title">
       <h3 id="miku-gift-title">A gift from “Influencer Deo”</h3>
       <div class="story"><MikuGift /></div>
@@ -1496,7 +1502,7 @@ const { only } = Astro.props;
         { style: 'secondary', links: churrascoLinks.salts },
       ]}
     />
-    <ChurrascoFacet />
+    <ChurrascoFacet><TabSeeAlso from="churrasco" to="cooking" /></ChurrascoFacet>
   </Fragment>
       ) : (
         <PanelLink id="churrasco" />
@@ -1517,7 +1523,7 @@ const { only } = Astro.props;
     <div class="story">
       <CookingStory />
     </div>
-    <TabSeeAlso from="cooking" to={['churrasco', 'foodie']} />
+    <TabSeeAlso from="cooking" to={['churrasco', 'family', 'foodie']} />
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1549,6 +1555,7 @@ const { only } = Astro.props;
       </p>
       <p>Meanwhile, I can use AI to turn random, interesting ideas into fun songs! Just like anyone else! 🥳</p>
     </div>
+    <TabSeeAlso from="musician" to={['concert', 'miku']} />
   </Fragment>
       ) : (
         <PanelLink id="musician" />
@@ -1589,6 +1596,7 @@ const { only } = Astro.props;
       items={[{ links: boardGameLinks }, { separator: 'Board games on Amazon' }, { links: boardGameShop, style: 'secondary' }]}
     />
     <div class="story"><p>These are some of my fav board games!</p></div>
+    <TabSeeAlso from="boardgames" to={['cardgames', 'dnd']} />
     <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} asideInBanner empty="Board game nights are on their way.">
       {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
     </BannerGallery>
@@ -1606,6 +1614,7 @@ const { only } = Astro.props;
     </GimmickPlay>
     <LinksMenu id="cardgames-links" toggle="external" items={[{ separator: 'Research' }, { style: 'secondary', links: cardGameResearch }, { separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]} />
     <div class="story"><p>These are some of my fav card games!</p></div>
+    <TabSeeAlso from="cardgames" to="boardgames" />
     <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} asideInBanner empty="Card game nights are on their way.">
       {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
     </BannerGallery>
@@ -1622,6 +1631,7 @@ const { only } = Astro.props;
       <p slot="intro">Saturday Night Fever, King of Hues edition.</p>
     </GimmickPlay>
     <LinksMenu id="concert-links" toggle="external" items={[{ links: concertLinks }]} />
+    <TabSeeAlso from="concert" to={['miku', 'musician']} />
     <div id="concert-seen" role="region" aria-labelledby="sub-concert-seen" data-sub-panel>
       <Sections data={concerts} id="concert" layout="cards" sortAlpha avatarsDir="content/concerts/bands" photoAlt={(t) => `At ${t}`} />
     </div>
@@ -1794,7 +1804,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="anime" />
     <LinksMenu id="anime-links" toggle="external" items={[{ links: [{ href: MAL, label: 'My full list on MyAnimeList' }] }]} />
-    <AnimeFacet />
+    <AnimeFacet><TabSeeAlso from="anime" to="miku" /></AnimeFacet>
   </Fragment>
       ) : (
         <PanelLink id="anime" />
@@ -1827,6 +1837,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ separator: 'How pets help people' }, { links: petLinks.health }, { separator: 'Pets and autism' }, { style: 'secondary', links: petLinks.autism }]}
     />
+    <TabSeeAlso from="pets" to="cycling" />
     <PetsFacet />
   </Fragment>
       ) : (

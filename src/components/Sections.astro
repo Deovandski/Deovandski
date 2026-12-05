@@ -53,6 +53,8 @@ const areas = await Promise.all(
 ---
 
 {intro.map((para) => <p class="intro" set:html={inline(para)} />)}
+<!-- See-also lines (#501), right under the intro. -->
+<slot />
 
 {areas.length === 0 && empty && <p class="empty">{empty}</p>}
 

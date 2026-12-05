@@ -7,10 +7,6 @@
   "en": "🕹️ Play",
   "t": "🕹️ اللعب"
  },
- "02006dd753ad": {
-  "en": " 20 links, 5 pairs of them both ways, touching 17 tabs. ",
-  "t": "20 رابطًا، منها 5 أزواج في الاتجاهين، تشمل 17 تبويبًا."
- },
  "0259b5f66e8d": {
   "en": "👾 Game Developer",
   "t": "👾 مطوّر الألعاب"
@@ -23,13 +19,29 @@
   "en": "🚴 Cycling links to:",
   "t": "🚴 ركوب الدراجات يرتبط بـ:"
  },
+ "11b795919cf5": {
+  "en": "🎶 Musician links to:",
+  "t": "🎶 موسيقي يرتبط بـ:"
+ },
  "17c06cf4cb01": {
   "en": "\nEvery tab that points to another one. Pick a tab on the left to see where it leads, or one on the right to see what leads\n    to it. Faded tabs don't link anywhere yet.\n",
   "t": "كل تبويب يشير إلى تبويب آخر. اختر تبويبًا من جهة البداية لترى إلى أين يقود، أو من الجهة الأخرى لترى ما يقود إليه. التبويبات الباهتة لا ترتبط بشيء بعد."
  },
+ "1dd5bf31e440": {
+  "en": "🎣 Fishing",
+  "t": "🎣 صيد السمك"
+ },
  "212e29e7bb34": {
   "en": "🍽️ Foodie links to:",
   "t": "🍽️ الذوّاقة يرتبط بـ:"
+ },
+ "2146e2029471": {
+  "en": "🍥 Anime",
+  "t": "🍥 الأنمي"
+ },
+ "254010315bb4": {
+  "en": "🃏 Card Games",
+  "t": "🃏 ألعاب الورق"
  },
  "284ff96f2b1d": {
   "en": "🏋️ Gym",
@@ -47,6 +59,14 @@
   "en": "{name} links to",
   "t": "{name} يرتبط بـ"
  },
+ "3670f78eaadf": {
+  "en": "✈️ Aviation links to:",
+  "t": "✈️ الطيران يرتبط بـ:"
+ },
+ "3c1d32631aeb": {
+  "en": "🗺️ Traveler",
+  "t": "🗺️ مسافر"
+ },
  "444b5c6feb22": {
   "en": "Facet Charts | Deovandski",
   "t": "خرائط الأوجه | Deovandski"
@@ -55,9 +75,33 @@
   "en": "🌏 Explorer",
   "t": "🌏 مستكشف"
  },
+ "497ddae01012": {
+  "en": "👨‍👩‍👦 Family",
+  "t": "👨‍👩‍👦 العائلة"
+ },
  "520b50477ec8": {
   "en": "📣 Influencer links to:",
   "t": "📣 مؤثّر يرتبط بـ:"
+ },
+ "54e496c88352": {
+  "en": "✍️ Author",
+  "t": "✍️ كاتب"
+ },
+ "5b165147ec89": {
+  "en": "🗺️ Traveler links to:",
+  "t": "🗺️ مسافر يرتبط بـ:"
+ },
+ "5ba4ae9883d3": {
+  "en": "🗣️ Multilingual links to:",
+  "t": "🗣️ متعدد اللغات يرتبط بـ:"
+ },
+ "64a153f7cc93": {
+  "en": "🎤 初音ミク",
+  "t": "🎤 初音ミク"
+ },
+ "65b7cc160b4a": {
+  "en": "🐾 Pets links to:",
+  "t": "🐾 الحيوانات الأليفة يرتبط بـ:"
  },
  "65fc98d6beb5": {
   "en": "💼 Craft",
@@ -83,9 +127,29 @@
   "en": "No links yet.",
   "t": "لا روابط بعد."
  },
+ "74c5e6472e2a": {
+  "en": "🎶 Musician",
+  "t": "🎶 موسيقي"
+ },
+ "773a2084ae17": {
+  "en": "👨‍👩‍👦 Family links to:",
+  "t": "👨‍👩‍👦 العائلة يرتبط بـ:"
+ },
+ "7750899732d8": {
+  "en": "📷 Photographer",
+  "t": "📷 مصوّر"
+ },
+ "83ab96cb8c24": {
+  "en": "🎣 Fishing links to:",
+  "t": "🎣 صيد السمك يرتبط بـ:"
+ },
  "84cf98f438ab": {
   "en": "💀 Death",
   "t": "💀 الموت"
+ },
+ "85ca0f442354": {
+  "en": "🤘 Concert",
+  "t": "🤘 حفلات موسيقية"
  },
  "86354ee3c71a": {
   "en": "🎮 Gamer",
@@ -99,6 +163,14 @@
   "en": "Pick one on either side to light up its links.",
   "t": "اختر واحدًا من أي جهة لتضيء روابطه."
  },
+ "8d7aae9524a9": {
+  "en": "🤘 Concert links to:",
+  "t": "🤘 حفلات موسيقية يرتبط بـ:"
+ },
+ "8f7ce944832d": {
+  "en": "🗣️ Multilingual",
+  "t": "🗣️ متعدد اللغات"
+ },
  "916e3113dc27": {
   "en": "🐾 Pets",
   "t": "🐾 الحيوانات الأليفة"
@@ -110,6 +182,14 @@
  "95447367f5f0": {
   "en": "Camping/<wbr>Hiking",
   "t": "التخييم/<wbr>المشي في الطبيعة"
+ },
+ "9763eb29c29a": {
+  "en": "♟️ Board Games links to:",
+  "t": "♟️ ألعاب الطاولة يرتبط بـ:"
+ },
+ "98e79046b484": {
+  "en": "♟️ Board Games",
+  "t": "♟️ ألعاب الطاولة"
  },
  "9a5173d69b24": {
   "en": "Links to",
@@ -126,6 +206,10 @@
  "a162a8f2f3f8": {
   "en": "👾 Game Developer links to:",
   "t": "👾 مطوّر الألعاب يرتبط بـ:"
+ },
+ "a253965d5e44": {
+  "en": "📷 Photographer links to:",
+  "t": "📷 مصوّر يرتبط بـ:"
  },
  "a901d4682fd9": {
   "en": "🔥 Mentor links to:",
@@ -147,9 +231,37 @@
   "en": "🍳 Cooking links to:",
   "t": "🍳 الطبخ يرتبط بـ:"
  },
+ "baaead9c4c81": {
+  "en": "🃏 Card Games links to:",
+  "t": "🃏 ألعاب الورق يرتبط بـ:"
+ },
+ "c49bcd455809": {
+  "en": "📣 Influencer",
+  "t": "📣 مؤثّر"
+ },
+ "c571b831c52c": {
+  "en": "⛺ Camping/Hiking",
+  "t": "⛺ التخييم/المشي في الطبيعة"
+ },
+ "c8e1f4451f1f": {
+  "en": "🎲 D&amp;D links to:",
+  "t": "🎲 D&amp;D يرتبط بـ:"
+ },
  "cd5a14299179": {
   "en": "🥩 Churrasco",
   "t": "🥩 الشوراسكو"
+ },
+ "cf77da639a5f": {
+  "en": " 56 links, 22 pairs of them both ways, touching 31 tabs. ",
+  "t": "56 رابطًا، منها 22 زوجًا في الاتجاهين، تشمل 31 تبويبًا."
+ },
+ "d04b4b32595b": {
+  "en": "🎲 D&amp;D",
+  "t": "🎲 D&amp;D"
+ },
+ "d287918c3574": {
+  "en": "🚴 Cycling",
+  "t": "🚴 ركوب الدراجات"
  },
  "d51303602305": {
   "en": "🖌️ Painting/Drawing",
@@ -163,6 +275,10 @@
   "en": "{name} is linked from",
   "t": "يرتبط بـ {name}"
  },
+ "e79c6cf9a88b": {
+  "en": "🍥 Anime links to:",
+  "t": "🍥 الأنمي يرتبط بـ:"
+ },
  "ec5830b37e4d": {
   "en": "🏡 Hearth",
   "t": "🏡 الدار"
@@ -171,12 +287,28 @@
   "en": "Painting/<wbr>Drawing",
   "t": "رسم/<wbr>تخطيط"
  },
+ "ef880c17c22f": {
+  "en": "⛺ Camping/Hiking links to:",
+  "t": "⛺ التخييم/المشي في الطبيعة يرتبط بـ:"
+ },
  "efece024293b": {
   "en": "📋 Project Management links to:",
   "t": "📋 إدارة المشاريع يرتبط بـ:"
  },
+ "f0b34f5a21e3": {
+  "en": "🥩 Churrasco links to:",
+  "t": "🥩 الشوراسكو يرتبط بـ:"
+ },
+ "f97eca31cf04": {
+  "en": "🎤 初音ミク links to:",
+  "t": "🎤 初音ミク يرتبط بـ:"
+ },
  "fbec90d6101a": {
   "en": "📋 Project Management",
   "t": "📋 إدارة المشاريع"
+ },
+ "feedf6a349df": {
+  "en": "🫀 Biomarker Lab links to:",
+  "t": "🫀 مختبر المؤشرات الحيوية يرتبط بـ:"
  }
 }

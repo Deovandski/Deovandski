@@ -35,7 +35,7 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
   </section>
 
   <!-- A see-also line (#475): after the tab's opening section, before the big ones. -->
-  <TabSeeAlso from="foodie" to="cooking" />
+  <TabSeeAlso from="foodie" to={['cooking', 'traveler']} />
 
   <section class="foodie-map" aria-labelledby="foodie-map-title">
     <h3 id="foodie-map-title">Where I've eaten</h3>

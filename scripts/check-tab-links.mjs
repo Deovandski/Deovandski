@@ -105,7 +105,7 @@ for (const tab of tabs.keys()) {
 }
 
 // The list (#499): every line in src/lib/tabLinks.ts shows exactly once, in its own tab, and nothing else does.
-const listed = [...fs.readFileSync(path.join(ROOT, 'src/lib/tabLinks.ts'), 'utf8').matchAll(/\{\s*from: '([a-z]+)',\s*to: '([a-z]+)'/g)].map((m) => ({ from: m[1], to: m[2] }));
+const listed = [...fs.readFileSync(path.join(ROOT, 'src/lib/tabLinks.ts'), 'utf8').matchAll(/\{\s*from: ['"]([a-z]+)['"],\s*to: ['"]([a-z]+)['"]/g)].map((m) => ({ from: m[1], to: m[2] }));
 for (const l of listed) {
   const n = seeAlso.filter((o) => o.from === l.from && o.to === l.to).length;
   if (n !== 1) problems.push(`${l.from} → ${l.to} is in src/lib/tabLinks.ts but shows ${n} times on the ${l.from} tab; place <TabSeeAlso from="${l.from}" to="${l.to}" /> once.`);
