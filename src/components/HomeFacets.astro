@@ -120,8 +120,8 @@ const devLinks: LinkItem[] = [
   { href: 'https://www.agensi.io/users/deovandski', label: 'Agensi' },
 ];
 // Developer tab's cards (#294): on the Software side, the business, then the "Open Source Software" banner (#439), newest
-// to oldest by the year each project started (Deo-Scripts, the repo template (#444), the LED Matrix Manager (#298), the Keyboard Tester, Vraki
-// Language, Fakktion, Vocaloid Radio Legacy); the games (#431) on the Games side.
+// to oldest by the year each project started (Deo-Scripts, the repo template (#444), the LED Matrix Manager (#298), the Keyboard Tester,
+// Fakktion, Vocaloid Radio Legacy; Vraki Language moved to Author in #477); the games (#431) on the Games side.
 const businessCards = [
   {
     title: 'Wizard Deo Solutions',
@@ -169,18 +169,6 @@ const openSourceCards = [
     links: [
       { href: 'https://deovandski.github.io/Deo-keyboard-tester/', label: 'Visit the website' },
       { href: 'https://github.com/Deovandski/Deo-keyboard-tester', label: 'GitHub' },
-    ],
-  },
-  {
-    title: 'Vraki Language for Windows',
-    date: '2017 · back in 2026',
-    image: shotVraki,
-    alt: 'The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open',
-    text: 'My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.',
-    links: [
-      { href: 'https://deovandski.github.io/vraki-windows/', label: 'Visit the website' },
-      { href: 'https://apps.microsoft.com/detail/9P41XHS4HMLX', label: 'Microsoft Store' },
-      { href: 'https://github.com/Deovandski/vraki-windows', label: 'GitHub' },
     ],
   },
   {
@@ -259,7 +247,8 @@ const gameCards = {
     },
   ],
 };
-// Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's.
+// Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's. Vraki Language for
+// Windows (2017) joined from Software Developer in #477.
 const authorCards = [
   {
     title: 'Vraki West March Campaign D&D',
@@ -284,6 +273,19 @@ const authorCards = [
       { href: 'https://github.com/Deovandski/HusbandOutWorld', label: 'GitHub' },
     ],
   },
+  // Moved here from Software Developer's Open Source Software (#477): Vraki is the writing of #HusbandOutWorld.
+  {
+    title: 'Vraki Language for Windows',
+    date: '2017 · back in 2026',
+    image: shotVraki,
+    alt: 'The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open',
+    text: 'My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.',
+    links: [
+      { href: 'https://deovandski.github.io/vraki-windows/', label: 'Visit the website' },
+      { href: 'https://apps.microsoft.com/detail/9P41XHS4HMLX', label: 'Microsoft Store' },
+      { href: 'https://github.com/Deovandski/vraki-windows', label: 'GitHub' },
+    ],
+  },
 ];
 const devHistoryLinks: LinkItem[] = [
   { href: 'https://stackoverflow.com/users/4830578/deovandski', label: 'StackOverflow' },
@@ -299,15 +301,9 @@ const musicianTools: LinkItem[] = [
   { href: 'https://www.audacityteam.org/', label: 'Audacity' },
 ];
 
-// Author tab's Links box: the main links, then "Vraki Related".
-const authorLinks: LinkItem[] = [
-  { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld Series' },
-  { href: 'https://www.husbandoutworld.com/blog/', label: 'Blog' },
-];
-const vrakiLinks: LinkItem[] = [
-  { href: 'https://deovandski.github.io/Vraki-West-March-Campaign-D-D/', label: 'West March D&D Campaign' },
-  { href: 'https://deovandski.github.io/vraki-windows/', label: 'Writing System' },
-];
+// Author tab's Links box: only the series' final blog post (#477). The series, the campaign and Vraki are cards in the
+// #HusbandOutWorld banner instead.
+const authorLinks: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/blog/', label: '#HusbandOutWorld Final Blog Post' }];
 
 // Biomarker Lab's Links box: where the dashed "men my age" lines come from (each line's link in
 // content/biomarkers/norms.json), then reading on why heart rate variability matters.
@@ -903,7 +899,7 @@ const { only } = Astro.props;
     <LinksMenu
       id="author-links"
       toggle="external"
-      items={[{ links: authorLinks }, { separator: 'Vraki Related' }, { style: 'secondary', links: vrakiLinks }]}
+      items={[{ links: authorLinks }]}
     />
     <div class="story">
       <p>
@@ -916,10 +912,12 @@ const { only } = Astro.props;
         myself. If you're curious, you can see my evolution through the Light Novel Afterwords.
       </p>
       <p>
-        And given how much world lore I created, and that I'm also a technical architect, I put the peanut butter and
-        raspberry jelly together and created a West March D&amp;D campaign with Claude so people can party in my world.
-        Found an issue or have an idea? Open an issue or send a PR on GitHub!
+        And with all the world lore I've created, plus being a technical architect, I put the peanut butter and raspberry
+        jelly together: a West Marches D&amp;D campaign, built with Claude doing the admin work while I did the creative side,
+        so people can party in my world.
       </p>
+      <p>But there's more! Check out the <a href="#gamedev">Sinoi the Fisherman</a> game!</p>
+      <p>Found an issue or have an idea? Open an issue on the related GitHub project!</p>
     </div>
     <section class="dev-games__group" aria-labelledby="author-how">
       <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
