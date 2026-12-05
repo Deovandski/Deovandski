@@ -34,6 +34,10 @@
  *
  *   <LinksMenu id="death-links" toggle="external"><SourceList title="Shoulders I stand on">…</SourceList></LinksMenu>
  *
+ * To put such a layout between the items instead (under a divider, #481), name a slot in `items`:
+ *
+ *   <LinksMenu items={[{ separator: '#3 - Shisa Kanko' }, { slot: 'shisa' }]}><div slot="shisa">…</div></LinksMenu>
+ *
  * Reusable on purpose: no imports, safe to use several times on a page. Theming: --links-accent,
  * --links-surface, --links-text, --links-muted, --links-line.
  */
@@ -41,7 +45,7 @@ interface Link {
   href: string;
   label: string;
 }
-type Item = { links: Link[]; style?: 'primary' | 'secondary' } | { separator: string | true };
+type Item = { links: Link[]; style?: 'primary' | 'secondary' } | { separator: string | true } | { slot: string };
 interface Props {
   id?: string;
   label?: string;
@@ -51,6 +55,9 @@ interface Props {
 }
 const { id = 'links', label = 'Links', items = [], toggle = 'own', class: className } = Astro.props;
 const panelId = `${id}-panel`;
+// Named slots placed between the items ({ slot: 'name' }), rendered up front.
+const slotted: Record<string, string> = {};
+for (const item of items) if ('slot' in item && Astro.slots.has(item.slot)) slotted[item.slot] = await Astro.slots.render(item.slot);
 ---
 
 <div class:list={['links', { 'links--external': toggle === 'external' }, className]} data-links-menu data-toggle={toggle}>
@@ -70,7 +77,9 @@ const panelId = `${id}-panel`;
   <div class="links__panel" id={panelId} role="group" aria-label={label} data-links-panel>
     {
       items.map((item) =>
-        'separator' in item ? (
+        'slot' in item ? (
+          <Fragment set:html={slotted[item.slot] ?? ''} />
+        ) : 'separator' in item ? (
           item.separator === true ? (
             <hr class="links__line" />
           ) : (

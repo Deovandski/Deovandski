@@ -1,0 +1,4 @@
+- **Wikipedia**, *Pointing and calling*: what shisa kanko is and where it comes from. [Read it](https://en.wikipedia.org/wiki/Pointing_and_calling)
+- **IEEE Pulse**, *Finger pointing and calling*: the Japanese railway study where pointing and calling cut mistakes by about 85%. [Read it](https://www.embs.org/pulse/?p=476)
+- **Medical Teacher** (2025), *Teaching pointing and calling to reduce error and improve performance*: the same habit, taught in health care. [Paper](https://www.tandfonline.com/doi/10.1080/0142159X.2025.2508281)
+- **99% Invisible**, *Why Japanese rail workers point and call*: the habit, explained for everyone. [Article](https://99percentinvisible.org/article/motions-japanese-rail-workers-point-call-promote-safety/)

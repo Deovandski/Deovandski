@@ -71,6 +71,9 @@ import { Content as MikuCritiqueBad } from '../../content/miku/critique-bad.md';
 import CriticAppraisal from './reusable/CriticAppraisal.astro';
 import { Content as TattooSources } from '../../content/tattoo-sources.md';
 import { Content as MentorSources } from '../../content/mentor-sources.md';
+// Life Architect's Links (#462, #481): the research behind each life hack, as text under a divider per hack.
+import { Content as ShisaKankoSources } from '../../content/hacks/shisa-kanko-sources.md';
+import { Content as EnergyBandwidthSources } from '../../content/hacks/energy-bandwidth-sources.md';
 import YouTube from './reusable/YouTube.astro';
 import { Content as AviationText } from '../../content/aviation.md';
 import stickyNotes from '../../content/pm/2023-03-20-sticky-note-madness.jpg';
@@ -464,13 +467,6 @@ const pmLinks: LinkItem[] = [{ href: 'https://www.onecalendar.nl/', label: 'OneC
 const gymLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-1-afterword-2022', label: 'Vol. 1 afterword' },
-];
-// Life Architect's Links (#462): the research behind pointing and calling (Life hack #3 and the tab's ▶ Play).
-const hacksResearch: LinkItem[] = [
-  { href: 'https://en.wikipedia.org/wiki/Pointing_and_calling', label: 'Pointing and calling (Wikipedia)' },
-  { href: 'https://www.embs.org/pulse/?p=476', label: 'Finger pointing and calling: the 85% fewer mistakes study (IEEE Pulse)' },
-  { href: 'https://www.tandfonline.com/doi/10.1080/0142159X.2025.2508281', label: 'Teaching pointing and calling to reduce error (Medical Teacher, 2025)' },
-  { href: 'https://99percentinvisible.org/article/motions-japanese-rail-workers-point-call-promote-safety/', label: 'Why Japanese rail workers point and call (99% Invisible)' },
 ];
 const mentorLinks: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/about/afterwords/', label: 'The light novel afterwords' }];
 const botwLinks: LinkItem[] = [
@@ -1001,7 +997,14 @@ const { only } = Astro.props;
     <GimmickPlay tab="hacks">
       <p slot="intro">Life hack #3 as a train driver’s shift: point at each signal, sign, set of points or door, then call it out before the timer runs out.</p>
     </GimmickPlay>
-    <LinksMenu id="hacks-links" toggle="external" items={[{ separator: 'Research' }, { style: 'secondary', links: hacksResearch }]} />
+    <LinksMenu
+      id="hacks-links"
+      toggle="external"
+      items={[{ separator: '#3 - Shisa Kanko' }, { slot: 'shisa' }, { separator: '#5 - Energy Bandwidth' }, { slot: 'energy' }]}
+    >
+      <SourceList slot="shisa"><ShisaKankoSources /></SourceList>
+      <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
+    </LinksMenu>
     <LifeHacksFacet />
     <p class="see-also">🧭 The mindset behind these tools: <a href="#mentor">Mentor</a></p>
   </Fragment>
