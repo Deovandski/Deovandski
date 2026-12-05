@@ -179,7 +179,8 @@ A link from one tab to another is one of two kinds, and each has one look.
     which shows ⇄ after the name (#491); the build stops if a pair isn't marked, or a marked line's way back is gone.
 - **← Back to …:** a tab opened from a link in another tab (a see-also line or an inline mention) shows a "← Back to 📣
   Influencer" chip under its header, until the visitor goes elsewhere. It goes back to that tab and puts the link they
-  clicked in the middle of the screen. Nothing is saved (HomeFacets' script, `back`; its words are `data-back-label`, #491).
+  clicked in the middle of the screen. While it shows, the tab's own see-also line back to that tab is hidden (the chip
+  does its job, #495). Nothing is saved (HomeFacets' script, `back`; its words are `data-back-label`, #491).
 - **Inline mention:** a tab named inside a sentence of the tab's own story ("as I talk about on the Death tab", Cycling's
   "paintings", Project Management's "Life hack #2"). It stays a plain link in the sentence: `#tab` (or `#tab-option`), with
   words that read naturally. Don't make a story sentence into a see-also line, and don't write a sentence just to hold a
