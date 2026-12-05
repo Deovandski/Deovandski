@@ -7,10 +7,6 @@
   "en": "🕹️ Play",
   "t": "🕹️ Main"
  },
- "02006dd753ad": {
-  "en": " 20 links, 5 pairs of them both ways, touching 17 tabs. ",
-  "t": "20 tautan, 5 pasang di antaranya dua arah, menyentuh 17 tab."
- },
  "0259b5f66e8d": {
   "en": "👾 Game Developer",
   "t": "👾 Pengembang Game"
@@ -23,13 +19,29 @@
   "en": "🚴 Cycling links to:",
   "t": "🚴 Bersepeda menaut ke:"
  },
+ "11b795919cf5": {
+  "en": "🎶 Musician links to:",
+  "t": "🎶 Musisi menaut ke:"
+ },
  "17c06cf4cb01": {
   "en": "\nEvery tab that points to another one. Pick a tab on the left to see where it leads, or one on the right to see what leads\n    to it. Faded tabs don't link anywhere yet.\n",
   "t": "Setiap tab yang menunjuk ke tab lain. Pilih tab di kiri untuk melihat ke mana ia mengarah, atau di kanan untuk melihat apa yang mengarah ke sana. Tab yang pudar belum terhubung ke mana pun."
  },
+ "1dd5bf31e440": {
+  "en": "🎣 Fishing",
+  "t": "🎣 Memancing"
+ },
  "212e29e7bb34": {
   "en": "🍽️ Foodie links to:",
   "t": "🍽️ Foodie menaut ke:"
+ },
+ "2146e2029471": {
+  "en": "🍥 Anime",
+  "t": "🍥 Anime"
+ },
+ "254010315bb4": {
+  "en": "🃏 Card Games",
+  "t": "🃏 Permainan Kartu"
  },
  "284ff96f2b1d": {
   "en": "🏋️ Gym",
@@ -47,6 +59,14 @@
   "en": "{name} links to",
   "t": "{name} menaut ke"
  },
+ "3670f78eaadf": {
+  "en": "✈️ Aviation links to:",
+  "t": "✈️ Penerbangan menaut ke:"
+ },
+ "3c1d32631aeb": {
+  "en": "🗺️ Traveler",
+  "t": "🗺️ Pelancong"
+ },
  "444b5c6feb22": {
   "en": "Facet Charts | Deovandski",
   "t": "Bagan Faset | Deovandski"
@@ -55,9 +75,33 @@
   "en": "🌏 Explorer",
   "t": "🌏 Penjelajah"
  },
+ "497ddae01012": {
+  "en": "👨‍👩‍👦 Family",
+  "t": "👨‍👩‍👦 Keluarga"
+ },
  "520b50477ec8": {
   "en": "📣 Influencer links to:",
   "t": "📣 Influencer menaut ke:"
+ },
+ "54e496c88352": {
+  "en": "✍️ Author",
+  "t": "✍️ Penulis"
+ },
+ "5b165147ec89": {
+  "en": "🗺️ Traveler links to:",
+  "t": "🗺️ Pelancong menaut ke:"
+ },
+ "5ba4ae9883d3": {
+  "en": "🗣️ Multilingual links to:",
+  "t": "🗣️ Multibahasa menaut ke:"
+ },
+ "64a153f7cc93": {
+  "en": "🎤 初音ミク",
+  "t": "🎤 初音ミク"
+ },
+ "65b7cc160b4a": {
+  "en": "🐾 Pets links to:",
+  "t": "🐾 Hewan Peliharaan menaut ke:"
  },
  "65fc98d6beb5": {
   "en": "💼 Craft",
@@ -83,9 +127,29 @@
   "en": "No links yet.",
   "t": "Belum ada tautan."
  },
+ "74c5e6472e2a": {
+  "en": "🎶 Musician",
+  "t": "🎶 Musisi"
+ },
+ "773a2084ae17": {
+  "en": "👨‍👩‍👦 Family links to:",
+  "t": "👨‍👩‍👦 Keluarga menaut ke:"
+ },
+ "7750899732d8": {
+  "en": "📷 Photographer",
+  "t": "📷 Fotografer"
+ },
+ "83ab96cb8c24": {
+  "en": "🎣 Fishing links to:",
+  "t": "🎣 Memancing menaut ke:"
+ },
  "84cf98f438ab": {
   "en": "💀 Death",
   "t": "💀 Kematian"
+ },
+ "85ca0f442354": {
+  "en": "🤘 Concert",
+  "t": "🤘 Konser"
  },
  "86354ee3c71a": {
   "en": "🎮 Gamer",
@@ -99,6 +163,14 @@
   "en": "Pick one on either side to light up its links.",
   "t": "Pilih satu di sisi mana pun untuk menyalakan tautannya."
  },
+ "8d7aae9524a9": {
+  "en": "🤘 Concert links to:",
+  "t": "🤘 Konser menaut ke:"
+ },
+ "8f7ce944832d": {
+  "en": "🗣️ Multilingual",
+  "t": "🗣️ Multibahasa"
+ },
  "916e3113dc27": {
   "en": "🐾 Pets",
   "t": "🐾 Hewan Peliharaan"
@@ -110,6 +182,14 @@
  "95447367f5f0": {
   "en": "Camping/<wbr>Hiking",
   "t": "Berkemah/<wbr>Mendaki"
+ },
+ "9763eb29c29a": {
+  "en": "♟️ Board Games links to:",
+  "t": "♟️ Board Game menaut ke:"
+ },
+ "98e79046b484": {
+  "en": "♟️ Board Games",
+  "t": "♟️ Board Game"
  },
  "9a5173d69b24": {
   "en": "Links to",
@@ -126,6 +206,10 @@
  "a162a8f2f3f8": {
   "en": "👾 Game Developer links to:",
   "t": "👾 Pengembang Game menaut ke:"
+ },
+ "a253965d5e44": {
+  "en": "📷 Photographer links to:",
+  "t": "📷 Fotografer menaut ke:"
  },
  "a901d4682fd9": {
   "en": "🔥 Mentor links to:",
@@ -147,9 +231,37 @@
   "en": "🍳 Cooking links to:",
   "t": "🍳 Memasak menaut ke:"
  },
+ "baaead9c4c81": {
+  "en": "🃏 Card Games links to:",
+  "t": "🃏 Permainan Kartu menaut ke:"
+ },
+ "c49bcd455809": {
+  "en": "📣 Influencer",
+  "t": "📣 Influencer"
+ },
+ "c571b831c52c": {
+  "en": "⛺ Camping/Hiking",
+  "t": "⛺ Berkemah/Mendaki"
+ },
+ "c8e1f4451f1f": {
+  "en": "🎲 D&amp;D links to:",
+  "t": "🎲 D&amp;D menaut ke:"
+ },
  "cd5a14299179": {
   "en": "🥩 Churrasco",
   "t": "🥩 Churrasco"
+ },
+ "cf77da639a5f": {
+  "en": " 56 links, 22 pairs of them both ways, touching 31 tabs. ",
+  "t": "56 tautan, 22 pasang di antaranya dua arah, menyentuh 31 tab."
+ },
+ "d04b4b32595b": {
+  "en": "🎲 D&amp;D",
+  "t": "🎲 D&amp;D"
+ },
+ "d287918c3574": {
+  "en": "🚴 Cycling",
+  "t": "🚴 Bersepeda"
  },
  "d51303602305": {
   "en": "🖌️ Painting/Drawing",
@@ -163,6 +275,10 @@
   "en": "{name} is linked from",
   "t": "Menaut ke {name}"
  },
+ "e79c6cf9a88b": {
+  "en": "🍥 Anime links to:",
+  "t": "🍥 Anime menaut ke:"
+ },
  "ec5830b37e4d": {
   "en": "🏡 Hearth",
   "t": "🏡 Rumah"
@@ -171,12 +287,28 @@
   "en": "Painting/<wbr>Drawing",
   "t": "Lukisan/<wbr>Gambar"
  },
+ "ef880c17c22f": {
+  "en": "⛺ Camping/Hiking links to:",
+  "t": "⛺ Berkemah/Mendaki menaut ke:"
+ },
  "efece024293b": {
   "en": "📋 Project Management links to:",
   "t": "📋 Manajemen Proyek menaut ke:"
  },
+ "f0b34f5a21e3": {
+  "en": "🥩 Churrasco links to:",
+  "t": "🥩 Churrasco menaut ke:"
+ },
+ "f97eca31cf04": {
+  "en": "🎤 初音ミク links to:",
+  "t": "🎤 初音ミク menaut ke:"
+ },
  "fbec90d6101a": {
   "en": "📋 Project Management",
   "t": "📋 Manajemen Proyek"
+ },
+ "feedf6a349df": {
+  "en": "🫀 Biomarker Lab links to:",
+  "t": "🫀 Lab Biomarker menaut ke:"
  }
 }

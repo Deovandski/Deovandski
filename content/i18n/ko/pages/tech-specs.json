@@ -923,6 +923,10 @@
   "en": "never a cookie, never sent anywhere",
   "t": "쿠키가 아니고, 어디로도 전송되지 않아"
  },
+ "b752b2a4af77": {
+  "en": "\nThe links between tabs come from one list, so the build can check them and draw them: every tab and every link between them\n        is on the <a href=\"/facet-charts/\" data-astro-cid-vqhy6gur=\"\">Facet Charts</a>.\n",
+  "t": "탭 사이의 링크는 하나의 목록에서 나와서, 빌드가 확인하고 그릴 수 있어: 모든 탭과 그 사이의 모든 링크는 <a href=\"/facet-charts/\" data-astro-cid-vqhy6gur=\"\">패싯 차트</a>에 있어."
+ },
  "b7b5ba228b09": {
   "en": "code, file names, anybody else's details, the token",
   "t": "코드, 파일 이름, 다른 사람의 정보, 토큰"

@@ -923,6 +923,10 @@
   "en": "never a cookie, never sent anywhere",
   "t": "ليس ملف تعريف ارتباط أبدًا، ولا يُرسل إلى أي مكان"
  },
+ "b752b2a4af77": {
+  "en": "\nThe links between tabs come from one list, so the build can check them and draw them: every tab and every link between them\n        is on the <a href=\"/facet-charts/\" data-astro-cid-vqhy6gur=\"\">Facet Charts</a>.\n",
+  "t": "الروابط بين التبويبات تأتي من قائمة واحدة، فيستطيع البناء فحصها ورسمها: كل تبويب وكل رابط بينها موجود في <a href=\"/facet-charts/\" data-astro-cid-vqhy6gur=\"\">خرائط الأوجه</a>."
+ },
  "b7b5ba228b09": {
   "en": "code, file names, anybody else's details, the token",
   "t": "الكود، أسماء الملفات، بيانات أي شخص آخر، الرموز المميّزة"

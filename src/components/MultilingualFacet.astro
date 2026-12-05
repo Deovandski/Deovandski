@@ -23,6 +23,8 @@ const hrefFor = (c: string) => (c === 'en' ? `${base}/#multilingual` : `${base}/
 
 <p>Fully bilingual in English and Portuguese, and working on the rest.</p>
 <p class="eq__hint">Pick a language to read this site in it.</p>
+<!-- See-also lines (#501), right under the intro. -->
+<slot />
 
 <ul class="eq" aria-label="Language levels">
   {

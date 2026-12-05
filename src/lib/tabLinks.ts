@@ -13,28 +13,168 @@
  * in its tab is up to the tab (`<TabSeeAlso from="cycling" to="gym" />`); the rules are in CLAUDE.md, "Links between
  * tabs". Keep the list grouped by `from`, A to Z.
  */
-export type TabLink = { from: string; to: string; hash?: string; lead: string; after?: string };
+export type TabLink = {
+  from: string;
+  to: string;
+  hash?: string;
+  lead: string;
+  after?: string;
+};
 
 export const TAB_LINKS: TabLink[] = [
-  { from: 'author', to: 'gamedev', lead: 'But there’s more! Check out the Sinoi the Fisherman game!' },
-  { from: 'botw', to: 'churrasco', lead: 'I can even make Churrasco in exchange for Spotted Cow!' },
-  { from: 'cooking', to: 'churrasco', lead: 'Churrasco warrants a facet of its own!' },
+  { from: 'anime', to: 'miku', lead: 'From anime to the diva herself.' },
+  {
+    from: 'author',
+    to: 'dnd',
+    lead: 'With all the world lore I’ve created, I put the peanut butter and raspberry jelly together: a West Marches D&amp;D campaign, so people can party in my world.',
+  },
+  {
+    from: 'author',
+    to: 'gamedev',
+    lead: 'But there’s more! Check out the Sinoi the Fisherman game!',
+  },
+  {
+    from: 'author',
+    to: 'multilingual',
+    lead: 'It all started with the Vraki Writing System, such a cornerstone of who I am.',
+  },
+  {
+    from: 'aviation',
+    to: 'family',
+    lead: 'My parents worked in the industry. I even helped my mom on the SABRE system.',
+  },
+  {
+    from: 'aviation',
+    to: 'traveler',
+    lead: 'I may not fly the plane yet, but I sure ride a lot of them.',
+  },
+  { from: 'biomarkers', to: 'gym', lead: 'Where the training happens.' },
+  { from: 'boardgames', to: 'cardgames', lead: 'Same table, fewer pieces.' },
+  {
+    from: 'boardgames',
+    to: 'dnd',
+    lead: 'The longest board game of them all.',
+  },
+  {
+    from: 'botw',
+    to: 'churrasco',
+    lead: 'I can even make Churrasco in exchange for Spotted Cow!',
+  },
+  {
+    from: 'camping',
+    to: 'family',
+    lead: 'Working with my father in the middle of the Amazon. It’s not really camping when it’s work.',
+  },
+  {
+    from: 'camping',
+    to: 'fishing',
+    lead: 'Ice fishing: a dear friend got me hooked.',
+  },
+  { from: 'cardgames', to: 'boardgames', lead: 'Same table, more pieces.' },
+  {
+    from: 'churrasco',
+    to: 'cooking',
+    lead: 'The Pope cooks off the altar too.',
+  },
+  {
+    from: 'concert',
+    to: 'miku',
+    lead: 'The diva gets a tab of her own: every Miku concert since Mikunopolis 2011.',
+  },
+  {
+    from: 'concert',
+    to: 'musician',
+    lead: 'Tone deaf, but I can keep a beat: drums are on my backlog.',
+  },
+  {
+    from: 'cooking',
+    to: 'churrasco',
+    lead: 'Churrasco warrants a facet of its own!',
+  },
+  {
+    from: 'cooking',
+    to: 'family',
+    lead: 'Like my mom, I don’t follow recipes and I don’t write stuff down.',
+  },
   { from: 'cooking', to: 'foodie', lead: 'Eating out instead?' },
-  { from: 'cycling', to: 'biomarkers', hash: '#biomarkers-exercise', lead: 'How my nights after exercise, rides included, compare with rest days.' },
+  {
+    from: 'cycling',
+    to: 'biomarkers',
+    hash: '#biomarkers-exercise',
+    lead: 'How my nights after exercise, rides included, compare with rest days.',
+  },
   {
     from: 'cycling',
     to: 'gym',
     lead: 'Cycling is here for the same reason as the Gym:',
     after: 'AuDHD people tend to get stuck inside their own homes and fall behind socially.',
   },
-  { from: 'cycling', to: 'mentor', lead: 'Cycling is my Mentor tab, applied to myself: comfort may visit me, but it will never become my god.' },
-  { from: 'cycling', to: 'painting', lead: 'I was not born with high dexterity, as you can clearly see in my paintings.' },
-  { from: 'cycling', to: 'pets', hash: '#pets-peeta', lead: 'Most of my watch’s other “rides” were me pushing Peeta in his stroller.' },
-  { from: 'death', to: 'mentor', lead: 'I reverse-engineered my way of life from one core fact: that I will perish.' },
+  {
+    from: 'cycling',
+    to: 'mentor',
+    lead: 'Cycling is my Mentor tab, applied to myself: comfort may visit me, but it will never become my god.',
+  },
+  {
+    from: 'cycling',
+    to: 'painting',
+    lead: 'I was not born with high dexterity, as you can clearly see in my paintings.',
+  },
+  {
+    from: 'cycling',
+    to: 'pets',
+    hash: '#pets-peeta',
+    lead: 'Most of my watch’s other “rides” were me pushing Peeta in his stroller.',
+  },
+  {
+    from: 'death',
+    to: 'gym',
+    lead: '2016 nearly took everything I had worked so hard for. The gym is how I rebuilt.',
+  },
+  {
+    from: 'death',
+    to: 'mentor',
+    lead: 'I reverse-engineered my way of life from one core fact: that I will perish.',
+  },
+  {
+    from: 'dnd',
+    to: 'author',
+    lead: 'The world behind my campaigns is #HusbandOutWorld.',
+  },
+  {
+    from: 'dnd',
+    to: 'boardgames',
+    lead: 'When the party isn’t rolling for initiative.',
+  },
+  {
+    from: 'family',
+    to: 'cooking',
+    lead: 'No recipes means more potential out of things, and failures too. Also discovering new things, and using up more stuff from the fridge: we keep a lean fridge to prevent clutter and spoilage.',
+  },
+  { from: 'fishing', to: 'camping', lead: 'Camping and hiking, since 2025.' },
+  {
+    from: 'fishing',
+    to: 'influencer',
+    lead: 'This was made by my social influencer facet, but it’s something all my sides treasure: having fun!',
+  },
+  {
+    from: 'fishing',
+    to: 'traveler',
+    lead: 'I’ve fished in 3 countries so far: Brazil, the United States and Malaysia.',
+  },
   {
     from: 'foodie',
     to: 'cooking',
     lead: 'Making it at home instead?',
+  },
+  {
+    from: 'foodie',
+    to: 'traveler',
+    lead: 'Where I’ve been, and how I plan a trip.',
+  },
+  {
+    from: 'gamedev',
+    to: 'author',
+    lead: 'Sinoi the Fisherman is set in the world of #HusbandOutWorld.',
   },
   {
     from: 'gamedev',
@@ -42,10 +182,33 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Where the hours actually went:',
     after: 'Truth be told, I spent way more time playing games than making my own.',
   },
-  { from: 'gamer', to: 'gamedev', lead: 'I make games too, now and then:', after: 'See what I’ve cooked so far.' },
-  { from: 'gym', to: 'death', lead: '2016 nearly drove me to end it all, as I talk about on the Death tab.' },
+  {
+    from: 'gamer',
+    to: 'gamedev',
+    lead: 'I make games too, now and then:',
+    after: 'See what I’ve cooked so far.',
+  },
+  {
+    from: 'gym',
+    to: 'biomarkers',
+    lead: 'What the training does to my sleep and heart, in numbers.',
+  },
+  {
+    from: 'gym',
+    to: 'cycling',
+    lead: 'Same reason, on two wheels: AuDHD people tend to get stuck inside their own homes.',
+  },
+  {
+    from: 'gym',
+    to: 'death',
+    lead: '2016 nearly drove me to end it all, as I talk about on the Death tab.',
+  },
   { from: 'hacks', to: 'mentor', lead: 'The mindset behind these tools:' },
-  { from: 'hacks', to: 'pm', lead: 'Life hack #1 is how I run everything, from client work to this website.' },
+  {
+    from: 'hacks',
+    to: 'pm',
+    lead: 'Life hack #1 is how I run everything, from client work to this website.',
+  },
   {
     from: 'influencer',
     to: 'foodie',
@@ -53,9 +216,64 @@ export const TAB_LINKS: TabLink[] = [
     after:
       'It stayed because it’s useful, not me monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human going about his day. No triangulating, no snooping, no bothering me.',
   },
-  { from: 'mentor', to: 'death', lead: 'Everything on this page runs on one fact: I’m going to die, and so are you.' },
+  {
+    from: 'mentor',
+    to: 'death',
+    lead: 'Everything on this page runs on one fact: I’m going to die, and so are you.',
+  },
   { from: 'mentor', to: 'hacks', lead: 'The tools that put it into practice:' },
-  { from: 'pm', to: 'hacks', hash: '#hacks-calendar-bound', lead: 'How I keep 5+ calendars in one place: Life hack #2, Calendar bound.' },
+  { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
+  {
+    from: 'miku',
+    to: 'concert',
+    lead: 'Every other show I’ve seen live, and the ones I want to see.',
+  },
+  {
+    from: 'miku',
+    to: 'influencer',
+    lead: 'That very facet later became the Influencer and Author sides of me.',
+  },
+  {
+    from: 'multilingual',
+    to: 'author',
+    lead: 'Vraki: I created it. Its story is on the Author tab.',
+  },
+  {
+    from: 'musician',
+    to: 'concert',
+    lead: 'I can’t make music, but I sure go see it.',
+  },
+  {
+    from: 'musician',
+    to: 'miku',
+    lead: 'I want to play World’s End Dancehall, Two-Faced Lovers and Sweet Devil on drums!',
+  },
+  {
+    from: 'pets',
+    to: 'cycling',
+    lead: 'Ridin’ with Peeta: most of my watch’s other “bike rides” were me pushing him in his stroller.',
+  },
+  {
+    from: 'photographer',
+    to: 'traveler',
+    lead: 'Where most of these were taken.',
+  },
+  {
+    from: 'pm',
+    to: 'hacks',
+    hash: '#hacks-calendar-bound',
+    lead: 'How I keep 5+ calendars in one place: Life hack #2, Calendar bound.',
+  },
+  {
+    from: 'traveler',
+    to: 'foodie',
+    lead: 'Every trip gets eaten. Here’s where.',
+  },
+  {
+    from: 'traveler',
+    to: 'photographer',
+    lead: 'I shoot to freeze the exact moment, from the exact angle I saw it.',
+  },
 ];
 
 /** The line from one tab to another, or undefined. */

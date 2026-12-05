@@ -178,7 +178,9 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
     section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld"), **numbered items**
     (an `<ol>`, like Life Architect's hacks, #489), a gallery, cards or a list. A tab that opens with a map or chart instead
-    of a story puts its lines first (Cycling); Death's sit under its clock, above the story's numbered list.
+    of a story puts its lines first (Cycling, Camping/Hiking, Concert, D&D, Pets); one whose intro is a single line puts them
+    right under it (Board Games, Card Games, Anime, Traveler, Multilingual, #501); Death's sit under its clock, above the
+    story's numbered list. Components with an intro take the lines in their default slot (`Sections`, `AnimeFacet`, …).
 - **No links inside the text** (#499): a sentence in a tab's story that names another tab keeps its words, unlinked, and the
   link becomes a see-also line whose lead borrows those words. The only exceptions: links inside a game (the Ursu Sintasus
   easter egg's "More of my games on the Gamer tab", which also shows on the Playground), the Links box and the breadcrumb.
@@ -193,8 +195,7 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   it, named and iconned like the tree), ⇄ doesn't match the list, a line comes after a banner section or a numbered list
   (▶ Play's and the Links box don't count), or any link inside a tab goes to a tab, option or heading that doesn't exist.
   Old links in the `renamed` map in HomeFacets count as existing.
-- Today: 20 lines, 5 pairs (Cooking ⇄ Foodie, Death ⇄ Mentor, Gamer ⇄ Game Developer, Life Architect ⇄ Mentor, Life Architect
-  ⇄ Project Management); the full map is on `/facet-charts/`.
+- Today: 56 lines, 22 pairs; the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 

@@ -31,6 +31,8 @@ const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', year: 
 
 <div class="biomarkers">
   <div class="biomarkers__story"><Story /></div>
+  <!-- See-also lines (#501), right under the story. -->
+  <slot />
 
   <MetricLab
     id="bio"

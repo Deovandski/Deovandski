@@ -923,6 +923,10 @@
   "en": "never a cookie, never sent anywhere",
   "t": "nie ein Cookie, nie irgendwohin geschickt"
  },
+ "b752b2a4af77": {
+  "en": "\nThe links between tabs come from one list, so the build can check them and draw them: every tab and every link between them\n        is on the <a href=\"/facet-charts/\" data-astro-cid-vqhy6gur=\"\">Facet Charts</a>.\n",
+  "t": "Die Links zwischen den Tabs kommen aus einer Liste, darum kann der Build sie prüfen und zeichnen: Jeder Tab und jeder Link dazwischen ist in den <a href=\"/facet-charts/\" data-astro-cid-vqhy6gur=\"\">Facetten-Karten</a>."
+ },
  "b7b5ba228b09": {
   "en": "code, file names, anybody else's details, the token",
   "t": "Code, Dateinamen, Daten anderer Leute, das Token"

@@ -64,6 +64,8 @@ const headerFull = await Promise.all(headers.map((h) => fullOf(h.src)));
 }
 
 {firstBlock?.kind === 'p' && <p set:html={firstBlock.html} />}
+<!-- See-also lines (#501), right under the intro. -->
+<slot />
 
 <div class="family-map">
 <RouteMap
