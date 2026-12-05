@@ -1,0 +1,28 @@
+---
+/**
+ * TabSeeAlso: a see-also line that points to another tab (#475). The tab's icon, its name (the link's text) and its
+ * link all come from the facet tree (src/lib/facets.ts), so a renamed tab or a new icon changes every line at once.
+ * The lead-in is the default slot; anything after the link goes in the `after` slot. The rules are in CLAUDE.md
+ * ("Links between tabs").
+ *
+ *   <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>      → 🍽️ Eating out instead? Foodie
+ */
+import SeeAlso from './reusable/SeeAlso.astro';
+import { facetById } from '../lib/facets';
+
+interface Props {
+  tab: string;
+}
+const { tab } = Astro.props;
+const facet = facetById.get(tab);
+if (!facet) throw new Error(`TabSeeAlso: "${tab}" isn't a tab in src/lib/facets.ts.`);
+const after = Astro.slots.has('after');
+---
+
+{
+  after ? (
+    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label}><slot /><slot name="after" slot="after" /></SeeAlso>
+  ) : (
+    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label}><slot /></SeeAlso>
+  )
+}
