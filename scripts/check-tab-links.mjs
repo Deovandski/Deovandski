@@ -7,6 +7,8 @@
  *     or a numbered list (an <ol>: Life Architect's hacks; #489);
  *   - a link inside a tab points to another tab, or to something inside one, that doesn't exist (a typo, a renamed tab
  *     whose old link has no alias, a removed heading);
+ *   - two tabs point at each other but their lines don't both say so (`pair`, the ⇄), or a line says `pair` and the
+ *     other tab's line back has gone missing (#491);
  *   - an old cross-link style (class="cross-link", "foodie-see-also") is back.
  * The rules are in CLAUDE.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
  */
@@ -55,6 +57,7 @@ const resolves = (hash) => {
 };
 
 let lines = 0;
+const seeAlso = []; // { from, to, pair } for the pair check (#491)
 for (const tab of tabs.keys()) {
   const file = path.join(DIST, tab, 'index.html');
   if (!fs.existsSync(file)) continue;
@@ -76,6 +79,7 @@ for (const tab of tabs.keys()) {
     if (links[0].textContent.trim() !== t.label) problems.push(`${where}: the link should read "${t.label}", the tab's name.`);
     if (!text.startsWith(t.icon)) problems.push(`${where}: it should start with ${t.icon}, ${t.label}'s icon.`);
     if (target === tab) problems.push(`${where} points to its own tab.`);
+    seeAlso.push({ from: tab, to: target, pair: box.hasAttribute('data-pair') });
     // Never after a banner section or a numbered list (#489): the line belongs with the tab's opening text.
     const before = (sel) => [...panel.querySelectorAll(sel)].some((b) => !b.closest('.see-also') && b.compareDocumentPosition(box) & 4);
     if (before('.ribbon-banner')) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
@@ -91,9 +95,16 @@ for (const tab of tabs.keys()) {
   }
 }
 
+// Pairs (#491): two tabs that point at each other both show ⇄ (TabSeeAlso's `pair`); a ⇄ needs the line back.
+for (const l of seeAlso) {
+  const back = seeAlso.some((o) => o.from === l.to && o.to === l.from);
+  if (back && !l.pair) problems.push(`${l.from} → ${l.to}: ${l.to} links back, so mark this line \`pair\` (⇄).`);
+  if (!back && l.pair) problems.push(`${l.from} → ${l.to}: marked \`pair\`, but ${l.to} has no line back to ${l.from}. Add it, or drop \`pair\`.`);
+}
+
 if (problems.length) {
   console.error(`check-tab-links: ${problems.length} problem(s) with the links between tabs (CLAUDE.md, "Links between tabs"):`);
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`check-tab-links: ${lines} see-also lines, every link between tabs leads somewhere.`);
+console.log(`check-tab-links: ${lines} see-also lines (${seeAlso.filter((l) => l.pair).length / 2} pairs), every link between tabs leads somewhere.`);

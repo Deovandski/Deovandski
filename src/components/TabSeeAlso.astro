@@ -2,18 +2,21 @@
 /**
  * TabSeeAlso: a see-also line that points to another tab (#475). The tab's icon, its name (the link's text) and its
  * link all come from the facet tree (src/lib/facets.ts), so a renamed tab or a new icon changes every line at once.
- * The lead-in is the default slot; anything after the link goes in the `after` slot. The rules are in CLAUDE.md
- * ("Links between tabs").
+ * The lead-in is the default slot; the `after` slot is the context behind the line's More toggle (#491). `pair` shows
+ * ⇄ when the target tab has a line back to this one; scripts/check-tab-links.mjs makes sure both lines say it. The rules
+ * are in CLAUDE.md ("Links between tabs").
  *
- *   <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>      → 🍽️ Eating out instead? Foodie
+ *   <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>             → 🍽️ Eating out instead? Foodie
+ *   <TabSeeAlso tab="mentor" pair>The mindset behind these tools:</TabSeeAlso> → 🔥 The mindset behind these tools: Mentor ⇄
  */
 import SeeAlso from './reusable/SeeAlso.astro';
 import { facetById } from '../lib/facets';
 
 interface Props {
   tab: string;
+  pair?: boolean;
 }
-const { tab } = Astro.props;
+const { tab, pair = false } = Astro.props;
 const facet = facetById.get(tab);
 if (!facet) throw new Error(`TabSeeAlso: "${tab}" isn't a tab in src/lib/facets.ts.`);
 const after = Astro.slots.has('after');
@@ -21,8 +24,13 @@ const after = Astro.slots.has('after');
 
 {
   after ? (
-    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label}><slot /><slot name="after" slot="after" /></SeeAlso>
+    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label} pair={pair}>
+      <slot />
+      <slot name="after" slot="after" />
+    </SeeAlso>
   ) : (
-    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label}><slot /></SeeAlso>
+    <SeeAlso icon={facet.icon} href={`#${facet.id}`} label={facet.label} pair={pair}>
+      <slot />
+    </SeeAlso>
   )
 }

@@ -163,18 +163,23 @@ A link from one tab to another is one of two kinds, and each has one look.
 
 - **See-also line:** a line whose only job is to send the reader to another tab. Always
   `<TabSeeAlso tab="…">` (`src/components/TabSeeAlso.astro`, over the reusable `SeeAlso`): a dashed box, centred. It reads
-  *icon · lead-in · tab name*, then optionally more: `🍽️ The one leftover from my influencer days: Foodie. It stayed because…`
+  *icon · lead-in · tab name*, kept to one short line: `🍽️ The one leftover from my influencer days: Foodie`. Any context
+  ("why") sits behind a small **More** under it, opened with a click (#491).
   - The **icon and the name come from the facet tree** (`src/lib/facets.ts`): the target's own icon, and its name exactly as
     the tree shows it, as the link. Never "Gamer tab", never a full URL; a renamed tab updates every line by itself.
   - The **lead-in** (the default slot) is short, in Deo's voice, and ends with ":" or "?". Anything after the name goes in
-    the `after` slot (a full stop is added before it): a sentence or three at most, never a second link.
+    the `after` slot, which is what More opens (a `<details>`, no script): a sentence or three at most, never a second link.
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
     section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld") **or numbered items**
     (an `<ol>`, like Life Architect's hacks: its line sits between the opening line and hack #1, #489), and never after a
     gallery, cards or a list. A tab with no story puts it after its first section (Foodie: under the Local Guide card). One line per target
     per tab.
   - **Both ways when both make sense** (Cooking ↔ Foodie, Mentor ↔ Life Architect, Gamer ↔ Game Developer); one way is fine
-    when the other would be forced (Influencer → Foodie).
+    when the other would be forced (Influencer → Foodie). Both lines of a pair say `pair` (`<TabSeeAlso tab="mentor" pair>`),
+    which shows ⇄ after the name (#491); the build stops if a pair isn't marked, or a marked line's way back is gone.
+- **← Back to …:** a tab opened from a link in another tab (a see-also line or an inline mention) shows a "← Back to 📣
+  Influencer" chip under its header, until the visitor goes elsewhere. It goes back to that tab and puts the link they
+  clicked in the middle of the screen. Nothing is saved (HomeFacets' script, `back`; its words are `data-back-label`, #491).
 - **Inline mention:** a tab named inside a sentence of the tab's own story ("as I talk about on the Death tab", Cycling's
   "paintings", Project Management's "Life hack #2"). It stays a plain link in the sentence: `#tab` (or `#tab-option`), with
   words that read naturally. Don't make a story sentence into a see-also line, and don't write a sentence just to hold a
@@ -182,7 +187,8 @@ A link from one tab to another is one of two kinds, and each has one look.
 - **Not covered:** cards and banners (Cooking's Churrasco card, the Ursu Sintasus easter egg), the Links box and the
   breadcrumb keep their own look.
 - **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a see-also line breaks the
-  shape (one link, to a tab, named and iconned like the tree), comes after a banner section or a numbered list, or a link inside a tab goes to
+  shape (one link, to a tab, named and iconned like the tree), comes after a banner section or a numbered list, a pair isn't
+  marked both ways, or a link inside a tab goes to
   a tab, option or heading that doesn't exist. Old links in the `renamed` map in HomeFacets count as existing.
 - Today: Cooking ↔ Foodie, Gamer ↔ Game Developer, Mentor ↔ Life Architect, Influencer → Foodie.
 
