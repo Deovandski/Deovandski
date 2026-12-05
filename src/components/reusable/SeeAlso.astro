@@ -1,32 +1,62 @@
 ---
 /**
- * SeeAlso: one line that sends the reader to another part of the site, in a dashed box (#475). The standard for every
- * link whose only job is to point somewhere else: the target's icon, a short lead-in ending with ":" or "?", the
- * target's name as the link, then (optionally) a sentence or two more.
+ * SeeAlso: one short line that sends the reader to another part of the site, in a dashed box (#475). The standard for
+ * every link whose only job is to point somewhere else: the target's icon, a short lead-in ending with ":" or "?", the
+ * target's name as the link. Any more context sits behind a small "More" toggle, so the line stays short (#491).
  *
- *   <SeeAlso icon="🍽️" href="#foodie" label="Foodie">The one leftover from my influencer days:<Fragment slot="after">
+ *   <SeeAlso icon="🍽️" href="#foodie" label="Foodie" pair>The one leftover from my influencer days:<Fragment slot="after">
  *     It stayed because it's useful.</Fragment></SeeAlso>
- *   → 🍽️ The one leftover from my influencer days: Foodie. It stayed because it's useful.
+ *   → 🍽️ The one leftover from my influencer days: Foodie ⇄
+ *                         [More ▾]   (pressed: It stayed because it's useful.)
  *
  * Props:
- *   icon    the target's icon (an emoji), shown first. Hidden from screen readers.
- *   href    where the link goes.
- *   label   the target's name: the link's text.
- * Slots: the default slot is the lead-in, before the link; `after` is anything after it (a full stop is added between).
+ *   icon       the target's icon (an emoji), shown first. Hidden from screen readers.
+ *   href       where the link goes.
+ *   label      the target's name: the link's text.
+ *   pair       true when the target has a line back to here: shows ⇄ after the name (#491).
+ *   pairLabel  what screen readers hear for ⇄. Default "(links both ways)".
+ *   more       the toggle's text. Default "More".
+ * Slots: the default slot is the lead-in, before the link; `after` is the context behind the toggle (a <details>, so it
+ * needs no script and works with the keyboard and screen readers as is).
  *
- * Reusable: no imports. Theming: --see-also-border, --see-also-measure. Works several times on a page.
+ * Reusable: no imports, no script. Theming: --see-also-border, --see-also-measure, --see-also-accent. Works several
+ * times on a page.
  * (Deovandski/Deovandski uses it through TabSeeAlso.astro, which fills icon, href and label from the facet tree.)
  */
 interface Props {
   icon: string;
   href: string;
   label: string;
+  pair?: boolean;
+  pairLabel?: string;
+  more?: string;
 }
-const { icon, href, label } = Astro.props;
+const { icon, href, label, pair = false, pairLabel = '(links both ways)', more = 'More' } = Astro.props;
 const after = Astro.slots.has('after');
 ---
 
-<p class="see-also">{icon} <slot /> <a href={href}>{label}</a>{after ? <Fragment>. <slot name="after" /></Fragment> : null}</p>
+<div class="see-also" data-pair={pair ? '' : undefined}>
+  <p class="see-also__line">
+    {icon} <slot /> <a href={href}>{label}</a>{
+      pair && (
+        <span class="see-also__pair">
+          <span aria-hidden="true">⇄</span>
+          <span class="see-also__sr">{pairLabel}</span>
+        </span>
+      )
+    }
+  </p>
+  {
+    after && (
+      <details class="see-also__more">
+        <summary>{more}</summary>
+        <p>
+          <slot name="after" />
+        </p>
+      </details>
+    )
+  }
+</div>
 
 <style>
   .see-also {
@@ -36,5 +66,46 @@ const after = Astro.slots.has('after');
     border-radius: 12px;
     border: 1px dashed var(--see-also-border, rgba(57, 197, 187, 0.5));
     text-align: center;
+  }
+  .see-also__line {
+    margin: 0;
+  }
+  .see-also__more {
+    margin-top: 0.35rem;
+  }
+  .see-also__more summary {
+    display: inline-block;
+    padding: 0.05em 0.7em;
+    border: 1px solid var(--see-also-border, rgba(57, 197, 187, 0.5));
+    border-radius: 999px;
+    color: var(--see-also-accent, #39c5bb);
+    font-size: 0.8em;
+    cursor: pointer;
+    list-style: none;
+  }
+  .see-also__more summary::-webkit-details-marker {
+    display: none;
+  }
+  .see-also__more summary::after {
+    content: ' ▾';
+  }
+  .see-also__more[open] summary::after {
+    content: ' ▴';
+  }
+  .see-also__more p {
+    margin: 0.5rem 0 0;
+    font-size: 0.92em;
+  }
+  .see-also__pair {
+    margin-inline-start: 0.35em;
+    color: var(--see-also-accent, #39c5bb);
+  }
+  .see-also__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 </style>

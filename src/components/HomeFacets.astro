@@ -815,6 +815,9 @@ const { only } = Astro.props;
       </button>
       </div>
     </div>
+    <!-- ← Back to …: shown on a tab opened from a link in another tab (a see-also line, an inline mention), until the
+         visitor goes somewhere else (#491). It returns to that tab, at the link they clicked. Nothing is saved. -->
+    <button type="button" class="facet-head__back" hidden><span aria-hidden="true">←</span> <span class="facet-head__back-label"></span></button>
     <p class="facet-head__blurb" hidden></p>
     <div class="facet-head__chips" hidden></div>
   </div>
@@ -824,6 +827,8 @@ const { only } = Astro.props;
        i18n-shared keeps its translation in _shared.json. -->
   <!-- ▶ Play's two labels, read by the script so they get translated too. -->
   <span hidden data-play-label="play">Play</span><span hidden data-play-label="hide">Hide</span>
+  <!-- The back chip's words (#491); {tab} is the tab's icon and name. -->
+  <span hidden data-back-label>Back to {'{tab}'}</span>
 
   <section class="panel" role="region" id="panel-dev" aria-labelledby="tab-dev" tabindex="0" data-panel="dev" hidden={only !== 'dev'}>
       {only === 'dev' ? (
@@ -876,7 +881,7 @@ const { only } = Astro.props;
         </p>
       </div>
       <!-- Gamer ↔ Game Developer (#302), a see-also line since #475: after the story, never after the banners. -->
-      <TabSeeAlso tab="gamer">Where the hours actually went:<Fragment slot="after">Truth be told, I spent way more time playing games than making my own.</Fragment></TabSeeAlso>
+      <TabSeeAlso tab="gamer" pair>Where the hours actually went:<Fragment slot="after">Truth be told, I spent way more time playing games than making my own.</Fragment></TabSeeAlso>
       <section class="dev-games__group" aria-labelledby="dev-games-actual">
         <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
         <ProjectCards items={gameCards.actual} label="Actual games" />
@@ -1006,7 +1011,7 @@ const { only } = Astro.props;
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
     </LinksMenu>
     <LifeHacksFacet>
-      <TabSeeAlso tab="mentor">The mindset behind these tools:</TabSeeAlso>
+      <TabSeeAlso tab="mentor" pair>The mindset behind these tools:</TabSeeAlso>
     </LifeHacksFacet>
   </Fragment>
       ) : (
@@ -1073,7 +1078,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
     <MentorFacet />
-    <TabSeeAlso tab="hacks">The tools that put it into practice:</TabSeeAlso>
+    <TabSeeAlso tab="hacks" pair>The tools that put it into practice:</TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="mentor" />
@@ -1510,7 +1515,7 @@ const { only } = Astro.props;
     <div class="story">
       <CookingStory />
     </div>
-    <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>
+    <TabSeeAlso tab="foodie" pair>Eating out instead?</TabSeeAlso>
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1688,7 +1693,7 @@ const { only } = Astro.props;
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
         <!-- Gamer ↔ Game Developer (#302), a see-also line since #475. -->
-        <TabSeeAlso tab="gamedev">I make games too, now and then:<Fragment slot="after">See what I’ve cooked so far.</Fragment></TabSeeAlso>
+        <TabSeeAlso tab="gamedev" pair>I make games too, now and then:<Fragment slot="after">See what I’ve cooked so far.</Fragment></TabSeeAlso>
       </div>
     </div>
     <HoursByCategory
@@ -1988,6 +1993,12 @@ const { only } = Astro.props;
   .facet-head__links[aria-expanded='true'] .facet-head__links-chevron { transform: rotate(180deg); }
   @media (prefers-reduced-motion: reduce) { .facet-head__links-chevron { transition: none; } }
   .facet-head__blurb { margin: 0.5rem 0 0; color: var(--muted); max-width: var(--measure); }
+  .facet-head__back {
+    margin-top: 0.6rem; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid rgba(57, 197, 187, 0.55);
+    background: rgba(57, 197, 187, 0.08); color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer;
+  }
+  .facet-head__back:hover { background: rgba(57, 197, 187, 0.16); }
+  .facet-head__back[hidden] { display: none; }
   .facet-head__chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; padding-bottom: clamp(1.25rem, 3vw, 2.25rem); }
   .facet-head__chips :global(button) {
     display: inline-flex;
@@ -2233,6 +2244,11 @@ const { only } = Astro.props;
   const headLabel = head.querySelector('.facet-head__label')!;
   const headBlurb = head.querySelector<HTMLElement>('.facet-head__blurb')!;
   const headChips = head.querySelector<HTMLElement>('.facet-head__chips')!;
+  // ← Back to … (#491): where a link between tabs came from, and the link itself, until the visitor goes elsewhere.
+  const backButton = head.querySelector<HTMLButtonElement>('.facet-head__back')!;
+  const backLabel = backButton.querySelector<HTMLElement>('.facet-head__back-label')!;
+  const backWords = document.querySelector<HTMLElement>('[data-back-label]')?.textContent ?? 'Back to {tab}';
+  let back: { from: HTMLButtonElement; to: HTMLButtonElement; link: HTMLAnchorElement } | null = null;
   const playButton = head.querySelector<HTMLButtonElement>('.facet-head__play')!;
   const playLabel = playButton.querySelector('.facet-head__play-label')!;
   const linksButton = head.querySelector<HTMLButtonElement>('.facet-head__links')!;
@@ -2519,6 +2535,9 @@ const { only } = Astro.props;
         crumb(`${iconOf(openSub)} ${labelOf(openSub)}`);
       } else crumb(facetText);
     } else crumb(branchText);
+    if (back && openFacet !== back.to) back = null; // they went somewhere else
+    backButton.hidden = !back;
+    if (back) backLabel.textContent = backWords.replace('{tab}', `${iconOf(back.from)} ${labelOf(back.from)}`);
     const node = openFacet ?? b.button;
     headIcon.textContent = iconOf(node);
     headLabel.textContent = labelOf(node);
@@ -2759,10 +2778,27 @@ const { only } = Astro.props;
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const hash = a.getAttribute('href')!;
+    const from = a.closest('.panel') ? openFacet : null;
     if (hash.length < 2 || !openFromHash(hash)) return;
     e.preventDefault();
     rememberFacet(renamed[hash] ?? hash);
+    if (from && openFacet && openFacet !== from) {
+      back = { from, to: openFacet, link: a };
+      renderHead();
+    }
     head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  backButton.addEventListener('click', () => {
+    if (!back) return;
+    const { from, link } = back;
+    back = null;
+    openFacetFrom(from, 'user').then(() => {
+      // Back where they were: the link they clicked, in the middle of the screen.
+      if (openFacet !== from || !link.isConnected) return;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      link.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      link.focus({ preventScroll: true });
+    });
   });
   window.addEventListener('hashchange', () => {
     if (openFromHash(location.hash)) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
