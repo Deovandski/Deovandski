@@ -1005,8 +1005,9 @@ const { only } = Astro.props;
       <SourceList slot="shisa"><ShisaKankoSources /></SourceList>
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
     </LinksMenu>
-    <LifeHacksFacet />
-    <TabSeeAlso tab="mentor">The mindset behind these tools:</TabSeeAlso>
+    <LifeHacksFacet>
+      <TabSeeAlso tab="mentor">The mindset behind these tools:</TabSeeAlso>
+    </LifeHacksFacet>
   </Fragment>
       ) : (
         <PanelLink id="hacks" />
