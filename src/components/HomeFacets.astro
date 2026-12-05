@@ -13,7 +13,6 @@ import foodieProfile from '../../content/foodie/profile.json';
 import MentorFacet from './MentorFacet.astro';
 import MultilingualFacet from './MultilingualFacet.astro';
 import Sections from './Sections.astro';
-import MtgScore from './MtgScore.astro';
 import ChurrascoFacet from './ChurrascoFacet.astro';
 import LifeHacksFacet from './LifeHacksFacet.astro';
 import FamilyFacet from './FamilyFacet.astro';
@@ -645,7 +644,10 @@ const dnd = loadSections('content/dnd.md', 'content/dnd');
 // An optional games.json in the folder gives each game folder its real name where a folder can't (colons) and its
 // win/loss record for the WinLossMeter under its banner (#364): { "Firefly-The-Game": { "name": "Firefly: The Game",
 // "record": 0.5 } }. record runs from -1 (all wins) through 0 (even) to 1 (all losses), or "off"; leave it out for none.
-type GameInfo = { name?: string; record?: number | 'off' };
+// A game can give its tally instead, "wins": 1, "losses": 5, and the record is worked out from it (MTG, #487).
+type GameInfo = { name?: string; record?: number | 'off'; wins?: number; losses?: number };
+const recordOf = ({ record, wins, losses }: GameInfo): number | 'off' | undefined =>
+  record ?? (wins !== undefined && losses !== undefined && wins + losses > 0 ? (losses - wins) / (wins + losses) : undefined);
 const gameGroups = (dir: string) => {
   const infoFile = resolve(dir, 'games.json');
   const info: Record<string, GameInfo> = existsSync(infoFile) ? JSON.parse(readFileSync(infoFile, 'utf8')) : {};
@@ -653,8 +655,9 @@ const gameGroups = (dir: string) => {
   const infoFor = (id: string): GameInfo => info[Object.keys(info).find((k) => k.toLowerCase() === id) ?? ''] ?? {};
   return loadThemes(dir, 'Game night')
     .themes.map((t) => {
-      const { name, record } = infoFor(t.id);
-      const title = name ?? t.label;
+      const game = infoFor(t.id);
+      const title = game.name ?? t.label;
+      const record = recordOf(game);
       return {
         id: t.id,
         title,
@@ -1578,7 +1581,7 @@ const { only } = Astro.props;
       items={[{ links: boardGameLinks }, { separator: 'Board games on Amazon' }, { links: boardGameShop, style: 'secondary' }]}
     />
     <div class="story"><p>These are some of my fav board games!</p></div>
-    <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} empty="Board game nights are on their way.">
+    <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} asideInBanner empty="Board game nights are on their way.">
       {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
     </BannerGallery>
   </Fragment>
@@ -1595,9 +1598,8 @@ const { only } = Astro.props;
     </GimmickPlay>
     <LinksMenu id="cardgames-links" toggle="external" items={[{ separator: 'Research' }, { style: 'secondary', links: cardGameResearch }, { separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]} />
     <div class="story"><p>These are some of my fav card games!</p></div>
-    <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} empty="Card game nights are on their way.">
-      {(g: { id: string; record?: number | 'off' }) =>
-        g.id === 'magic-the-gathering' ? <MtgScore /> : g.record !== undefined && <WinLossMeter value={g.record} />}
+    <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} asideInBanner empty="Card game nights are on their way.">
+      {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
     </BannerGallery>
   </Fragment>
       ) : (
