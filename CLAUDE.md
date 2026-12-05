@@ -188,7 +188,7 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   visitor goes elsewhere. It goes back to that tab and puts the link they clicked in the middle of the screen. While it
   shows, the tab's own line back to that tab is hidden (and a shared box, once all its lines are, #495). Nothing is saved
   (HomeFacets' script, `back`; its words are `data-back-label`, #491).
-- **Facet Charts** (`/facet-charts/`, `src/pages/facet-charts.astro`, #499): every tab on the left and on the right, a curve
+- **Facet Charts** (`/facet-charts/`, `src/pages/facet-charts.astro`, #499; in the header after Tech Specs, #505): every tab on the left and on the right, a curve
   for each line in `TAB_LINKS`; pick a tab to light up where it leads or what leads to it. Drawn by the reusable `LinkMap`.
 - **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a line in `TAB_LINKS` isn't
   on its tab exactly once (or a line on a tab isn't in the list), a line breaks the shape (one link, to a tab or a spot in
@@ -381,7 +381,7 @@ get the drop-down then); Esc, a press outside or following a link closes it.
 
 ## Survival guide (/survival/, #344)
 
-The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs; #360, #401): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
+The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs, Facet Charts; #360, #401, #505): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
 FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalScene` of pixel Deo in survival mode.
 
 - **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual

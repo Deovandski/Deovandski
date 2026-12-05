@@ -158,6 +158,7 @@ const index = [
   '## Other pages',
   '',
   `- [Tech Specs](${root}/tech-specs/): how the site is built and why, with flowcharts: the build, the stack, every data pull, translations, what's saved in the browser, the offline app and the workflow`,
+  `- [Facet Charts](${root}/facet-charts/): how the tabs link to each other, every tab on both sides and every link between them`,
   `- [Playground](${root}/playground/): every game and toy from the tabs in one place`,
   `- [Survival guide](${root}/survival/): short chapters summarized from the U.S. Army survival manual, works offline`,
   '',

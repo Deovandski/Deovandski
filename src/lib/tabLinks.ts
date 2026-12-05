@@ -138,7 +138,7 @@ export const TAB_LINKS: TabLink[] = [
   {
     from: 'dnd',
     to: 'author',
-    lead: 'The world behind my campaigns is #HusbandOutWorld.',
+    lead: 'Want to play a D&amp;D West Marches set on #HusbandOutWorld? I got you!',
   },
   {
     from: 'dnd',

@@ -22,7 +22,7 @@
  *
  * Accessible: the items are buttons (aria-pressed), the summary is a live region, the curves are decoration, and the
  * text list holds every link. Keyboard: Tab to an item, Enter or Space to pick it, Esc to show all again.
- * Respects prefers-reduced-motion. Redraws only when its size changes (a ResizeObserver), never in a loop.
+ * A picked item's curves glow (pulsing twice when picked), drawn on top of the rest. Respects prefers-reduced-motion (no pulse). Redraws only when its size changes (a ResizeObserver), never in a loop.
  * Theming: --link-map-line (default rgba(57,197,187,.35)), --link-map-hot (#e12885), --link-map-ink, --link-map-muted,
  * --link-map-gap (the room for the curves, default clamp(2.5rem, 16vw, 14rem)). Works several times on a page.
  */
@@ -176,7 +176,11 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
       const id = picked?.dataset.id;
       const hot = (from: string, to: string) => !!picked && (side === 'left' ? from === id : to === id);
       root.classList.toggle('link-map--picking', !!picked);
-      for (const p of paths) p.el.classList.toggle('is-hot', hot(p.from, p.to));
+      for (const p of paths) {
+        const on = hot(p.from, p.to);
+        p.el.classList.toggle('is-hot', on);
+        if (on) svg.append(p.el); // drawn last, so the lit curves sit on top of the faded ones
+      }
       const ends = new Set(links.filter(([f, t]) => hot(f, t)).map(([f, t]) => (side === 'left' ? t : f)));
       for (const b of items) {
         const me = b === picked;
@@ -304,13 +308,15 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   }
   .link-map__item[aria-pressed='true'] {
     border-color: var(--_hot);
-    background: color-mix(in srgb, var(--_hot) 18%, transparent);
+    background: color-mix(in srgb, var(--_hot) 22%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--_hot) 55%, transparent);
   }
   .link-map--picking .link-map__item:not([aria-pressed='true']):not(.is-end) {
     opacity: 0.3;
   }
   .link-map__item.is-end {
     border-color: var(--_hot);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--_hot) 40%, transparent);
   }
   .link-map__lines {
     position: absolute;
@@ -327,12 +333,21 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     transition: stroke 0.2s, opacity 0.2s;
   }
   .link-map--picking .link-map__lines :global(path) {
-    opacity: 0.12;
+    opacity: 0.06;
   }
-  .link-map__lines :global(path.is-hot) {
+  /* A picked item's links glow (#505): a bright core in the accent colour with a soft halo, pulsing twice when picked (no loop: nothing ticks once it settles). */
+  .link-map--picking .link-map__lines :global(path.is-hot) {
     stroke: var(--_hot);
-    stroke-width: 2.5;
+    stroke-width: 3.5;
+    stroke-linecap: round;
     opacity: 1;
+    filter: drop-shadow(0 0 3px var(--_hot)) drop-shadow(0 0 9px var(--_hot));
+    animation: link-map-glow 1.2s ease-in-out 2;
+  }
+  @keyframes link-map-glow {
+    50% {
+      filter: drop-shadow(0 0 2px var(--_hot)) drop-shadow(0 0 5px var(--_hot));
+    }
   }
   .link-map__list {
     margin: 2rem 0 0;
@@ -356,6 +371,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     .link-map__item,
     .link-map__lines :global(path) {
       transition: none;
+      animation: none;
     }
   }
 </style>
