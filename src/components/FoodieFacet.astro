@@ -6,6 +6,7 @@ import DotMap from './reusable/DotMap.astro';
 import Receipt from './reusable/Receipt.astro';
 import PlateRings from './reusable/PlateRings.astro';
 import { foodie } from '../lib/foodie';
+import TabSeeAlso from './TabSeeAlso.astro';
 
 const compact = (n: number) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 const full = (n: number) => new Intl.NumberFormat('en-US').format(n);
@@ -32,6 +33,9 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
       <div><dt>food reviews</dt><dd>{foodie.reviews.food}</dd></div>
     </dl>
   </section>
+
+  <!-- A see-also line (#475): after the tab's opening section, before the big ones. -->
+  <TabSeeAlso tab="cooking">Making it at home instead?</TabSeeAlso>
 
   <section class="foodie-map" aria-labelledby="foodie-map-title">
     <h3 id="foodie-map-title">Where I've eaten</h3>
@@ -101,7 +105,6 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
     )
   }
 
-  <p class="foodie-see-also">🍳 Making it at home instead? <a href="#cooking">Cooking</a></p>
 </div>
 
 <style>
@@ -206,13 +209,6 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
   }
   .foodie-top__city {
     color: var(--muted, #9aa6b8);
-  }
-  .foodie-see-also {
-    margin: 0;
-    padding: 0.8rem 1rem;
-    border-radius: 12px;
-    border: 1px dashed rgba(57, 197, 187, 0.5);
-    text-align: center;
   }
   @media (max-width: 760px) {
     .foodie-pair {

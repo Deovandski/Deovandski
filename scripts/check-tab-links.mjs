@@ -1,0 +1,97 @@
+/**
+ * Checks the links between tabs in the built site (#475). Runs in npm's postbuild, before the translations, on the
+ * English tab pages (dist/<tab>/index.html). Stops the build when:
+ *   - a see-also line (.see-also) doesn't follow the standard: exactly one link, to a tab, whose text is that tab's
+ *     name and whose line starts with that tab's icon (TabSeeAlso does all of this; a hand-written box usually doesn't),
+ *     or that comes after a banner section (a RibbonBanner: Game Developer's "Actual Games", Author's "#HusbandOutWorld");
+ *   - a link inside a tab points to another tab, or to something inside one, that doesn't exist (a typo, a renamed tab
+ *     whose old link has no alias, a removed heading);
+ *   - an old cross-link style (class="cross-link", "foodie-see-also") is back.
+ * The rules are in CLAUDE.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseHTML } from 'linkedom';
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const DIST = path.join(ROOT, 'dist');
+const facetsSrc = fs.readFileSync(path.join(ROOT, 'src/lib/facets.ts'), 'utf8');
+const homeSrc = fs.readFileSync(path.join(ROOT, 'src/components/HomeFacets.astro'), 'utf8');
+
+// The tabs (id, icon, label) and every sub-tab's link, read from the facet tree.
+const tabs = new Map();
+for (const m of facetsSrc.matchAll(/^ {2}\{ id: '([a-z]+)', icon: '([^']+)', label: '([^']+)'/gm)) tabs.set(m[1], { icon: m[2], label: m[3] });
+const subHashes = new Set([...facetsSrc.matchAll(/hash: '#([a-z-]+)'/g)].map((m) => m[1]));
+// Old links that still work: the `renamed` map in HomeFacets.astro.
+const renamedBlock = homeSrc.match(/const renamed[^=]*=\s*\{([^}]*)\}/)?.[1] ?? '';
+const aliases = new Set([...renamedBlock.matchAll(/'#([a-z-]+)'\s*:/g)].map((m) => m[1]));
+
+const problems = [];
+const idsOf = new Map();
+const pageIds = (tab) => {
+  if (!idsOf.has(tab)) {
+    const file = path.join(DIST, tab, 'index.html');
+    const ids = new Set();
+    if (fs.existsSync(file)) {
+      const html = fs.readFileSync(file, 'utf8');
+      // What HomeFacets' link handler opens inside a tab: a heading or element (id), a switch option
+      // (data-switch-hash="#biomarkers-exercise") or a pet (data-pet="peeta", opened by #pets-peeta).
+      for (const m of html.matchAll(/\sid="([^"]+)"/g)) ids.add(m[1]);
+      for (const m of html.matchAll(/data-switch-hash="#([^"]+)"/g)) ids.add(m[1]);
+      for (const m of html.matchAll(/data-pet="([^"]+)"/g)) ids.add(`${tab}-${m[1]}`);
+    }
+    idsOf.set(tab, ids);
+  }
+  return idsOf.get(tab);
+};
+// "#gamer", "#concert-wishlist", "#biomarkers-exercise", "#aviation-play": does it lead somewhere?
+const resolves = (hash) => {
+  if (tabs.has(hash) || subHashes.has(hash) || aliases.has(hash)) return true;
+  const tab = [...tabs.keys()].find((id) => hash.startsWith(`${id}-`));
+  if (!tab) return null; // not a tab link at all (a heading on the same page, a gimmick)
+  return hash === `${tab}-play` || hash === `${tab}-links` || pageIds(tab).has(hash);
+};
+
+let lines = 0;
+for (const tab of tabs.keys()) {
+  const file = path.join(DIST, tab, 'index.html');
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8');
+  const { document } = parseHTML(html);
+  const panel = document.querySelector(`#panel-${tab}`);
+  if (!panel) continue;
+  if (panel.querySelector('.cross-link, .foodie-see-also')) problems.push(`${tab}: an old cross-link style is back (use TabSeeAlso).`);
+
+  for (const box of panel.querySelectorAll('.see-also')) {
+    lines += 1;
+    const links = box.querySelectorAll('a');
+    const text = box.textContent.replace(/\s+/g, ' ').trim();
+    const where = `${tab}: see-also "${text.slice(0, 60)}…"`;
+    if (links.length !== 1) { problems.push(`${where} has ${links.length} links; it needs exactly one.`); continue; }
+    const target = (links[0].getAttribute('href') ?? '').replace(/^.*#/, '');
+    const t = tabs.get(target);
+    if (!t) { problems.push(`${where} points to "#${target}", which isn't a tab.`); continue; }
+    if (links[0].textContent.trim() !== t.label) problems.push(`${where}: the link should read "${t.label}", the tab's name.`);
+    if (!text.startsWith(t.icon)) problems.push(`${where}: it should start with ${t.icon}, ${t.label}'s icon.`);
+    if (target === tab) problems.push(`${where} points to its own tab.`);
+    // Never after a banner section: the line belongs with the tab's opening text.
+    const banners = [...panel.querySelectorAll('.ribbon-banner')];
+    if (banners.some((b) => b.compareDocumentPosition(box) & 4)) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
+  }
+
+  for (const a of panel.querySelectorAll('a[href*="#"]')) {
+    const href = a.getAttribute('href') ?? '';
+    if (/^https?:/.test(href) && !/deovandski\.com/.test(href)) continue;
+    const hash = href.replace(/^.*#/, '');
+    const ok = resolves(hash);
+    if (ok === false || (ok === null && tabs.has(hash.split('-')[0]))) problems.push(`${tab}: the link "${a.textContent.trim().slice(0, 40)}" goes to #${hash}, which doesn't exist.`);
+  }
+}
+
+if (problems.length) {
+  console.error(`check-tab-links: ${problems.length} problem(s) with the links between tabs (CLAUDE.md, "Links between tabs"):`);
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+}
+console.log(`check-tab-links: ${lines} see-also lines, every link between tabs leads somewhere.`);

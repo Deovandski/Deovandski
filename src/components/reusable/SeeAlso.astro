@@ -1,0 +1,40 @@
+---
+/**
+ * SeeAlso: one line that sends the reader to another part of the site, in a dashed box (#475). The standard for every
+ * link whose only job is to point somewhere else: the target's icon, a short lead-in ending with ":" or "?", the
+ * target's name as the link, then (optionally) a sentence or two more.
+ *
+ *   <SeeAlso icon="🍽️" href="#foodie" label="Foodie">The one leftover from my influencer days:<Fragment slot="after">
+ *     It stayed because it's useful.</Fragment></SeeAlso>
+ *   → 🍽️ The one leftover from my influencer days: Foodie. It stayed because it's useful.
+ *
+ * Props:
+ *   icon    the target's icon (an emoji), shown first. Hidden from screen readers.
+ *   href    where the link goes.
+ *   label   the target's name: the link's text.
+ * Slots: the default slot is the lead-in, before the link; `after` is anything after it (a full stop is added between).
+ *
+ * Reusable: no imports. Theming: --see-also-border, --see-also-measure. Works several times on a page.
+ * (Deovandski/Deovandski uses it through TabSeeAlso.astro, which fills icon, href and label from the facet tree.)
+ */
+interface Props {
+  icon: string;
+  href: string;
+  label: string;
+}
+const { icon, href, label } = Astro.props;
+const after = Astro.slots.has('after');
+---
+
+<p class="see-also">{icon} <slot /> <a href={href}>{label}</a>{after ? <Fragment>. <slot name="after" /></Fragment> : null}</p>
+
+<style>
+  .see-also {
+    max-width: var(--see-also-measure, var(--measure, 65ch));
+    margin: 0 0 1.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px dashed var(--see-also-border, rgba(57, 197, 187, 0.5));
+    text-align: center;
+  }
+</style>
