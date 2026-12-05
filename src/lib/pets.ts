@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { ImageMetadata } from 'astro';
-import { loadGallery, type Gallery } from './gallery';
+import { loadGallery, loadThemes, type Gallery, type GalleryPhoto } from './gallery';
 
 /** The pet shown when the Pets tab opens (plain #pets link). */
 export const DEFAULT_PET = 'peeta';
@@ -14,8 +14,11 @@ export const DEFAULT_PET = 'peeta';
  * `hero` (optional) is a picture shown large above the grid, under the intro as a centered title.
  * It's picked the same way as `cover`; name it with a leading "_" to keep it out of the grid.
  * An optional `_outro.md` in the pet's folder is shown centered after the photos.
+ * `banners` (Others, #493): the folder holds one subfolder per pet instead of photos, each shown under its own banner,
+ * so many pets fit in one sub-tab. A `pets.json` there gives a pet the name its folder can't:
+ * { "Caesar": { "name": "Caesar a.k.a Big Poppa" } }.
  */
-export const PETS: { id: string; name: string; cover?: string; coverPosition?: string; hero?: string; heroAlt?: string }[] = [
+export const PETS: { id: string; name: string; cover?: string; coverPosition?: string; hero?: string; heroAlt?: string; banners?: boolean }[] = [
   {
     id: 'bidu',
     name: 'Bidu',
@@ -40,10 +43,12 @@ export const PETS: { id: string; name: string; cover?: string; coverPosition?: s
     hero: 'lord-peeta-of-tuxford',
     heroAlt: 'Lord Peeta of Tuxford: Peeta as a king in a royal red, blue and gold robe with an ermine-trimmed cape (AI-generated)',
   },
+  // Other people's pets Deo has met (#493): one banner per pet, from content/pets/others/<Pet>/.
+  { id: 'others', name: 'Others', cover: 'cover', banners: true },
 ];
 
 // Every picture in the pet folders, including "_" files (which the grid skips).
-const files = import.meta.glob<ImageMetadata>('/content/pets/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
+const files = import.meta.glob<ImageMetadata>('/content/pets/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
   eager: true,
   import: 'default',
 });
@@ -67,7 +72,23 @@ export type Pet = {
   hero?: ImageMetadata;
   heroAlt?: string;
   outro: string[];
+  /** Others: one group per pet, each under its own banner. */
+  groups?: { id: string; title: string; photos: GalleryPhoto[] }[];
 };
+
+/** The pets in a `banners` folder, A to Z by name; each photo's alt starts with the pet's name. */
+function petGroups(id: string) {
+  const dir = `content/pets/${id}`;
+  const namesFile = resolve(dir, 'pets.json');
+  const names: Record<string, { name?: string }> = existsSync(namesFile) ? JSON.parse(readFileSync(namesFile, 'utf8')) : {};
+  const nameFor = (folder: string) => names[Object.keys(names).find((k) => k.toLowerCase() === folder) ?? '']?.name;
+  return loadThemes(dir, 'A pet Deo met')
+    .themes.map((t) => {
+      const title = nameFor(t.id) ?? t.label;
+      return { id: t.id, title, photos: t.photos.map((p) => ({ ...p, alt: p.alt.startsWith(t.label) ? p.alt : `${title}. ${p.alt}` })) };
+    })
+    .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+}
 
 /** Paragraphs of content/pets/<id>/_outro.md (comments dropped), or none. */
 function readOutro(id: string): string[] {
@@ -85,7 +106,13 @@ function readOutro(id: string): string[] {
  * else _cover.* if present, else the first photo.
  */
 export function loadPets(): Pet[] {
-  return PETS.map(({ id, name, cover: coverName, coverPosition, hero: heroName, heroAlt }) => {
+  return PETS.map(({ id, name, cover: coverName, coverPosition, hero: heroName, heroAlt, banners }) => {
+    if (banners) {
+      const groups = petGroups(id);
+      const photos = groups.flatMap((g) => g.photos);
+      const cover = byName(id, coverName) ?? photos[0]?.src;
+      return { id, name, gallery: { photos, intro: loadGallery(`content/pets/${id}`, name).intro }, cover, coverPosition, heroAlt: name, outro: readOutro(id), groups };
+    }
     const gallery = loadGallery(`content/pets/${id}`, name);
     const cover = byName(id, coverName) ?? byName(id, '_cover.') ?? gallery.photos[0]?.src;
     const hero = byName(id, heroName);
