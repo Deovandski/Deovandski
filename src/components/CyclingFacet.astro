@@ -34,6 +34,8 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
 ---
 
 <div class="cycling">
+  <!-- See-also lines (#499): first, since the tab opens with its map, not a story. -->
+  <slot />
   <section class="cycling__world" aria-labelledby="cycling-world">
     <h2 id="cycling-world">Around the World in 80 Gears</h2>
     <p class="cycling__lap">
@@ -89,7 +91,7 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
         <h2 id="cycling-peeta">Ridin' with Peeta</h2>
         <p>
           My watch logged {n0.format(caught.length)} more "bike rides" on its own ({n0.format(caughtHours)} hours of them). Most of those
-          were me pushing my cat, <a href="#pets-peeta">Peeta</a>, in his stroller, or me on the elliptical when it's too cold outside, so
+          were me pushing my cat, Peeta, in his stroller, or me on the elliptical when it's too cold outside, so
           they don't count toward the miles above.
         </p>
         <YouTube id="Ez7ppSYdJmI" title="Ridin' with Peeta" short ratio="1:1" />

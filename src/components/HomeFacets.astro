@@ -881,7 +881,7 @@ const { only } = Astro.props;
         </p>
       </div>
       <!-- Gamer ↔ Game Developer (#302), a see-also line since #475: after the story, never after the banners. -->
-      <TabSeeAlso tab="gamer" pair>Where the hours actually went:<Fragment slot="after">Truth be told, I spent way more time playing games than making my own.</Fragment></TabSeeAlso>
+      <TabSeeAlso from="gamedev" to="gamer" />
       <section class="dev-games__group" aria-labelledby="dev-games-actual">
         <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
         <ProjectCards items={gameCards.actual} label="Actual games" />
@@ -920,9 +920,9 @@ const { only } = Astro.props;
         jelly together: a West Marches D&amp;D campaign, built with Claude doing the admin work while I did the creative side,
         so people can party in my world.
       </p>
-      <p>But there's more! Check out the <a href="#gamedev">Sinoi the Fisherman</a> game!</p>
       <p>Found an issue or have an idea? Open an issue on the related GitHub project!</p>
     </div>
+    <TabSeeAlso from="author" to="gamedev" />
     <section class="dev-games__group" aria-labelledby="author-how">
       <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
       <ProjectCards items={authorCards} label="#HusbandOutWorld projects" />
@@ -953,7 +953,7 @@ const { only } = Astro.props;
       <h3 class="pm-subhead">How I track my own life</h3>
       <p>
         At home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on
-        the calendar; how I keep 5+ calendars in one place is <a href="#hacks">Life hack #2: Calendar bound</a>.
+        the calendar; how I keep 5+ calendars in one place is Life hack #2: Calendar bound.
       </p>
       <p>
         I also use sticky notes, but I'm actively trying to get away from them. My rule now: it goes on the calendar, on the
@@ -975,6 +975,7 @@ const { only } = Astro.props;
         else in life, including rest.
       </p>
     </div>
+    <TabSeeAlso from="pm" to="hacks" />
     <p class="ranking-lede pm-boards-lede">I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped.</p>
     <ul class="boards">
       {
@@ -1011,7 +1012,7 @@ const { only } = Astro.props;
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
     </LinksMenu>
     <LifeHacksFacet>
-      <TabSeeAlso tab="mentor" pair>The mindset behind these tools:</TabSeeAlso>
+      <TabSeeAlso from="hacks" to={['mentor', 'pm']} />
     </LifeHacksFacet>
   </Fragment>
       ) : (
@@ -1025,7 +1026,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="death" />
     <!-- Links box: first the research behind the death clock (#374), then "Shoulders I stand on" (#268). -->
     <LinksMenu id="death-links" toggle="external" items={[{ links: deathClockLinks }, { separator: 'Shoulders I stand on' }]}><SourceList><DeathSources /></SourceList></LinksMenu>
-    <DeathFacet />
+    <DeathFacet><TabSeeAlso from="death" to="mentor" /></DeathFacet>
   </Fragment>
       ) : (
         <PanelLink id="death" />
@@ -1078,7 +1079,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
     <MentorFacet />
-    <TabSeeAlso tab="hacks" pair>The tools that put it into practice:</TabSeeAlso>
+    <TabSeeAlso from="mentor" to={['death', 'hacks']} />
   </Fragment>
       ) : (
         <PanelLink id="mentor" />
@@ -1148,9 +1149,7 @@ const { only } = Astro.props;
       share YouTube Shorts/videos on RCS.
     </p>
     </div>
-    <TabSeeAlso tab="foodie">The one leftover from my influencer days:<Fragment slot="after">It stayed because it’s useful, not me
-      monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human
-      going about his day. No triangulating, no snooping, no bothering me.</Fragment></TabSeeAlso>
+    <TabSeeAlso from="influencer" to="foodie" />
   </Fragment>
       ) : (
         <PanelLink id="influencer" />
@@ -1290,6 +1289,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="botw" />
     <LinksMenu id="botw-links" toggle="external" items={[{ links: botwLinks }]} />
     <div class="botw-intro">{botw.intro.map((para) => <p class="ranking-lede" set:html={linkify(para)} />)}</div>
+    <TabSeeAlso from="botw" to="churrasco" />
     {
       botw.episodes.length === 0 ? (
         <p class="empty">My 39 favorite Best of the Worst episodes are on their way.</p>
@@ -1392,7 +1392,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="gym" />
     <LinksMenu id="gym-links" toggle="external" items={[{ separator: 'From my afterwords' }, { links: gymLinks }]} />
-    <GymFacet />
+    <GymFacet><TabSeeAlso from="gym" to="death" /></GymFacet>
   </Fragment>
       ) : (
         <PanelLink id="gym" />
@@ -1404,7 +1404,9 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="cycling" />
     <LinksMenu id="cycling-links" toggle="external"><SourceList title="Shoulders I stand on"><CyclingSources /></SourceList></LinksMenu>
-    <CyclingFacet />
+    <CyclingFacet>
+      <TabSeeAlso from="cycling" to={['biomarkers', 'gym', 'mentor', 'painting', 'pets']} />
+    </CyclingFacet>
   </Fragment>
       ) : (
         <PanelLink id="cycling" />
@@ -1515,7 +1517,7 @@ const { only } = Astro.props;
     <div class="story">
       <CookingStory />
     </div>
-    <TabSeeAlso tab="foodie" pair>Eating out instead?</TabSeeAlso>
+    <TabSeeAlso from="cooking" to={['churrasco', 'foodie']} />
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1693,7 +1695,7 @@ const { only } = Astro.props;
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
         <!-- Gamer ↔ Game Developer (#302), a see-also line since #475. -->
-        <TabSeeAlso tab="gamedev" pair>I make games too, now and then:<Fragment slot="after">See what I’ve cooked so far.</Fragment></TabSeeAlso>
+        <TabSeeAlso from="gamer" to="gamedev" />
       </div>
     </div>
     <HoursByCategory
@@ -2533,6 +2535,12 @@ const { only } = Astro.props;
       if (line.querySelector(`a[href="${href}"]`)) {
         line.hidden = true;
         hiddenLines.push(line);
+        // A shared box (several lines, #499) goes too once all its lines are hidden.
+        const group = line.closest<HTMLElement>('.see-also-group');
+        if (group && [...group.children].every((c) => (c as HTMLElement).hidden)) {
+          group.hidden = true;
+          hiddenLines.push(group);
+        }
       }
     }
   }

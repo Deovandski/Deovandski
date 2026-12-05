@@ -203,6 +203,8 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
   <div class="story">
     <Story />
   </div>
+  <!-- See-also lines (#499), after the story. -->
+  <slot />
 </div>
 
 <style>

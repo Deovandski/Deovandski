@@ -15,7 +15,7 @@ Edit and push; the BOTW tab rebuilds from this file.
 - Optional: lines under a pick (until the next number) are a short note about it.
 - Up to 39 picks; until there are any, the tab says they're on their way.
 
-> These RedLetterMedia hacks always brings me joy with the BOTWs! If one of them ever stumbles here, fucking invite me to the show to commiserate watching horrible VHS videos! I'd love that! I can even make [Churrasco](#churrasco) in exchange for Spotted Cow.
+> These RedLetterMedia hacks always brings me joy with the BOTWs! If one of them ever stumbles here, fucking invite me to the show to commiserate watching horrible VHS videos! I'd love that! I can even make Churrasco in exchange for Spotted Cow.
 
 > Having these guys on in the background while I code is rather soothing. A strange thing for my autism to get hooked on, but it clearly works. Same thing with the Skyrim soundtrack and rain in the background whenever I focus on #HusbandOutWorld stuff.
 

@@ -33,5 +33,5 @@
 
 <figure class="verse">
 <p>Everything on this page runs on one fact: I'm going to die, and so are you.</p>
-<p><strong><a href="#death">The clock is ticking on my 💀 Death tab.</a></strong></p>
+<p><strong>The clock is ticking on my 💀 Death tab.</strong></p>
 </figure>

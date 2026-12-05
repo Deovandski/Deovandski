@@ -1,0 +1,361 @@
+---
+/**
+ * LinkMap: who links to whom, many to many (#499). Every item sits in a column on the left (where a link starts) and
+ * again on the right (where it lands), with a curve for each link between them. Press an item on the left and its links
+ * light up, with the items they land on; press one on the right to see what leads to it. Items with no links are dimmed.
+ * Under the chart, the same links as plain text, so it reads without JavaScript and for screen readers.
+ * Built for the Facet Charts page, for the links between tabs.
+ *
+ *   <LinkMap
+ *     groups={[{ id: 'play', label: '🕹️ Play' }]}
+ *     items={[{ id: 'gamer', label: 'Gamer', icon: '🎮', group: 'play', href: '/#gamer' }, …]}
+ *     links={[{ from: 'gamer', to: 'gamedev' }, …]}
+ *   />
+ *
+ * Props:
+ *   items    { id, label, icon?, group?, href? }, in the order shown; `href` makes the item a link in the text list.
+ *   groups   optional { id, label } headings, in order; items are listed under their group.
+ *   links    { from, to } item ids. Two items pointing at each other are a pair, drawn with ⇄ in the text.
+ *   words    the text it shows (for translation): { left, right, pick, from, to, none, pair, all }. `from` and `to`
+ *            hold {name}; `all` holds {links}, {pairs} and {items}.
+ *   class    extra class.
+ *
+ * Accessible: the items are buttons (aria-pressed), the summary is a live region, the curves are decoration, and the
+ * text list holds every link. Keyboard: Tab to an item, Enter or Space to pick it, Esc to show all again.
+ * Respects prefers-reduced-motion. Redraws only when its size changes (a ResizeObserver), never in a loop.
+ * Theming: --link-map-line (default rgba(57,197,187,.35)), --link-map-hot (#e12885), --link-map-ink, --link-map-muted,
+ * --link-map-gap (the room for the curves, default clamp(2.5rem, 16vw, 14rem)). Works several times on a page.
+ */
+interface Item {
+  id: string;
+  label: string;
+  icon?: string;
+  group?: string;
+  href?: string;
+}
+interface Props {
+  items: Item[];
+  groups?: { id: string; label: string }[];
+  links: { from: string; to: string }[];
+  words?: Partial<Record<'left' | 'right' | 'pick' | 'from' | 'to' | 'none' | 'pair' | 'all', string>>;
+  class?: string;
+}
+const { items, groups = [], links, words: w = {}, class: className } = Astro.props;
+const words = {
+  left: 'Links from',
+  right: 'Links to',
+  pick: 'Pick one on either side to light up its links.',
+  from: '{name} links to',
+  to: '{name} is linked from',
+  none: 'No links yet.',
+  pair: '(links both ways)',
+  all: '{links} links, {pairs} of them both ways, between {items}.',
+  ...w,
+};
+const byId = new Map(items.map((i) => [i.id, i]));
+const known = links.filter((l) => byId.has(l.from) && byId.has(l.to));
+const isPair = (a: string, b: string) => known.some((l) => l.from === b && l.to === a);
+const linked = new Set(known.flatMap((l) => [l.from, l.to]));
+const pairs = known.filter((l) => isPair(l.from, l.to)).length / 2;
+// Items in group order (items without a group last), each column the same.
+const sections = [
+  ...groups.map((g) => ({ ...g, items: items.filter((i) => i.group === g.id) })),
+  { id: '', label: '', items: items.filter((i) => !groups.some((g) => g.id === i.group)) },
+].filter((s) => s.items.length);
+const name = (i: Item) => `${i.icon ? `${i.icon} ` : ''}${i.label}`;
+const uid = `link-map-${Math.random().toString(36).slice(2, 8)}`;
+const outOf = (id: string) => known.filter((l) => l.from === id);
+// "Camping/Hiking" may break after its slash on a narrow screen, never mid-word.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+---
+
+<div class:list={['link-map', className]} id={uid} data-links={JSON.stringify(known.map((l) => [l.from, l.to]))}>
+  <p class="link-map__total">
+    {words.all.replace('{links}', String(known.length)).replace('{pairs}', String(pairs)).replace('{items}', String(linked.size))}
+  </p>
+  <p class="link-map__status" aria-live="polite" data-pick={words.pick}>{words.pick}</p>
+  <div class="link-map__chart">
+    {
+      (['left', 'right'] as const).map((side) => (
+        <div class:list={['link-map__col', `link-map__col--${side}`]} role="group" aria-label={words[side]}>
+          <p class="link-map__head" aria-hidden="true">{words[side]}</p>
+          {sections.map((s) => (
+            <div class="link-map__group">
+              {s.label && <p class="link-map__group-label" aria-hidden="true">{s.label}</p>}
+              {s.items.map((i) => (
+                <button
+                  type="button"
+                  class="link-map__item"
+                  data-id={i.id}
+                  data-side={side}
+                  data-lonely={linked.has(i.id) ? undefined : ''}
+                  aria-pressed="false"
+                >
+                  {i.icon && <span aria-hidden="true">{i.icon}</span>}
+                  <span class="link-map__label" set:html={esc(i.label).replace(/\//g, '/<wbr>')} />
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))
+    }
+    <svg class="link-map__lines" aria-hidden="true" focusable="false"></svg>
+  </div>
+
+  <ul class="link-map__list">
+    {
+      sections.flatMap((s) =>
+        s.items
+          .filter((i) => outOf(i.id).length)
+          .map((i) => (
+            <li>
+              <span>{words.from.replace('{name}', name(i))}:</span>{' '}
+              {outOf(i.id).map((l, n) => {
+                const t = byId.get(l.to)!;
+                return (
+                  <>
+                    {n > 0 && ', '}
+                    {t.href ? <a href={t.href}>{name(t)}</a> : name(t)}
+                    {isPair(l.from, l.to) && <span class="link-map__pair"> ⇄<span class="link-map__sr"> {words.pair}</span></span>}
+                  </>
+                );
+              })}
+            </li>
+          )),
+      )
+    }
+  </ul>
+  <div class="link-map__words" hidden data-llms-skip>
+    <span data-k="from">{words.from}</span><span data-k="to">{words.to}</span><span data-k="none">{words.none}</span>
+  </div>
+</div>
+
+<script>
+  const SVG = 'http://www.w3.org/2000/svg';
+  for (const root of document.querySelectorAll<HTMLElement>('.link-map:not([data-ready])')) {
+    root.dataset.ready = '';
+    const links: [string, string][] = JSON.parse(root.dataset.links ?? '[]');
+    const chart = root.querySelector<HTMLElement>('.link-map__chart')!;
+    const svg = root.querySelector<SVGSVGElement>('.link-map__lines')!;
+    const status = root.querySelector<HTMLElement>('.link-map__status')!;
+    const word = (k: string) => root.querySelector<HTMLElement>(`.link-map__words [data-k="${k}"]`)?.textContent ?? '';
+    const items = [...root.querySelectorAll<HTMLButtonElement>('.link-map__item')];
+    const item = (side: string, id: string) => items.find((b) => b.dataset.side === side && b.dataset.id === id)!;
+    const nameOf = (b: HTMLButtonElement) => b.textContent!.replace(/\s+/g, ' ').trim();
+    let picked: HTMLButtonElement | null = null;
+    const paths: { from: string; to: string; el: SVGPathElement }[] = [];
+
+    // One curve per link, from the right edge of its left item to the left edge of its right item.
+    function draw() {
+      const box = chart.getBoundingClientRect();
+      const lc = root.querySelector<HTMLElement>('.link-map__col--left')!.getBoundingClientRect();
+      const rc = root.querySelector<HTMLElement>('.link-map__col--right')!.getBoundingClientRect();
+      // Right-to-left pages swap the columns; the curves still run from the "from" column to the "to" column.
+      const x1 = (lc.left < rc.left ? lc.right : lc.left) - box.left;
+      const x2 = (lc.left < rc.left ? rc.left : rc.right) - box.left;
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.replaceChildren();
+      paths.length = 0;
+      for (const [from, to] of links) {
+        const a = item('left', from).getBoundingClientRect();
+        const b = item('right', to).getBoundingClientRect();
+        const y1 = a.top + a.height / 2 - box.top;
+        const y2 = b.top + b.height / 2 - box.top;
+        const mid = (x1 + x2) / 2;
+        const el = document.createElementNS(SVG, 'path');
+        el.setAttribute('d', `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`);
+        svg.append(el);
+        paths.push({ from, to, el });
+      }
+      paint();
+    }
+    // Lights up what the picked item touches; with nothing picked, every link shows faintly.
+    function paint() {
+      const side = picked?.dataset.side;
+      const id = picked?.dataset.id;
+      const hot = (from: string, to: string) => !!picked && (side === 'left' ? from === id : to === id);
+      root.classList.toggle('link-map--picking', !!picked);
+      for (const p of paths) p.el.classList.toggle('is-hot', hot(p.from, p.to));
+      const ends = new Set(links.filter(([f, t]) => hot(f, t)).map(([f, t]) => (side === 'left' ? t : f)));
+      for (const b of items) {
+        const me = b === picked;
+        b.setAttribute('aria-pressed', String(me));
+        b.classList.toggle('is-end', !!picked && b.dataset.side !== side && ends.has(b.dataset.id!));
+      }
+      if (!picked) {
+        status.textContent = status.dataset.pick ?? '';
+        return;
+      }
+      const names = [...ends].map((e) => nameOf(item(side === 'left' ? 'right' : 'left', e)));
+      status.textContent = `${word(side === 'left' ? 'from' : 'to').replace('{name}', nameOf(picked))}: ${names.length ? names.join(', ') : word('none')}`;
+    }
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.link-map__item');
+      if (!b) return;
+      picked = picked === b ? null : b;
+      paint();
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && picked) {
+        picked = null;
+        paint();
+      }
+    });
+    let last = '';
+    new ResizeObserver(() => {
+      const size = `${chart.clientWidth}x${chart.clientHeight}`;
+      if (size !== last) {
+        last = size;
+        draw();
+      }
+    }).observe(chart);
+    document.fonts?.ready.then(draw);
+  }
+</script>
+
+<style>
+  .link-map {
+    --_line: var(--link-map-line, rgba(57, 197, 187, 0.35));
+    --_hot: var(--link-map-hot, #e12885);
+    --_ink: var(--link-map-ink, inherit);
+    --_muted: var(--link-map-muted, #8a96aa);
+    color: var(--_ink);
+  }
+  .link-map__total {
+    margin: 0 0 0.3rem;
+    color: var(--_muted);
+  }
+  .link-map__status {
+    min-height: 1.5em;
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+  .link-map__chart {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--link-map-gap, clamp(2.5rem, 16vw, 14rem)) minmax(0, 1fr);
+  }
+  .link-map__col--left {
+    grid-column: 1;
+  }
+  .link-map__col--right {
+    grid-column: 3;
+  }
+  .link-map__head {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--_muted);
+  }
+  .link-map__col--left .link-map__head,
+  .link-map__col--left .link-map__group-label {
+    text-align: end;
+  }
+  .link-map__group + .link-map__group {
+    margin-top: 0.8rem;
+  }
+  .link-map__group-label {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--_muted);
+  }
+  .link-map__item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    min-height: 2rem;
+    margin: 0.1rem 0;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.88rem;
+    line-height: 1.2;
+    text-align: start;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .link-map__col--left .link-map__item {
+    flex-direction: row-reverse;
+    text-align: end;
+  }
+  .link-map__label {
+    min-width: 0;
+  }
+  @media (max-width: 480px) {
+    .link-map__item {
+      font-size: 0.8rem;
+      padding-inline: 0.35rem;
+    }
+  }
+  .link-map__item[data-lonely] {
+    opacity: 0.4;
+  }
+  .link-map__item:hover,
+  .link-map__item:focus-visible {
+    border-color: var(--_line);
+  }
+  .link-map__item[aria-pressed='true'] {
+    border-color: var(--_hot);
+    background: color-mix(in srgb, var(--_hot) 18%, transparent);
+  }
+  .link-map--picking .link-map__item:not([aria-pressed='true']):not(.is-end) {
+    opacity: 0.3;
+  }
+  .link-map__item.is-end {
+    border-color: var(--_hot);
+  }
+  .link-map__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .link-map__lines :global(path) {
+    fill: none;
+    stroke: var(--_line);
+    stroke-width: 1.5;
+    transition: stroke 0.2s, opacity 0.2s;
+  }
+  .link-map--picking .link-map__lines :global(path) {
+    opacity: 0.12;
+  }
+  .link-map__lines :global(path.is-hot) {
+    stroke: var(--_hot);
+    stroke-width: 2.5;
+    opacity: 1;
+  }
+  .link-map__list {
+    margin: 2rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+  .link-map__list li {
+    margin: 0.35rem 0;
+  }
+  .link-map__pair {
+    color: var(--_line);
+  }
+  .link-map__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link-map__item,
+    .link-map__lines :global(path) {
+      transition: none;
+    }
+  }
+</style>

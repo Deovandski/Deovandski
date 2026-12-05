@@ -153,45 +153,48 @@ loose buttons in the tab (#260).
 - A box can also hold its own layout in `LinksMenu`'s slot instead of button groups: Death and Mentor put their
   "Shoulders I stand on" reading list there, as a `SourceList` (#268); Aviation and Tattoo put one after their buttons.
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
-  box, and the text keeps the words. Cards, buttons and links to other tabs stay where they are (Cooking's Churrasco),
+  box, and the text keeps the words. Cards and buttons stay where they are; links to other tabs become see-also lines (#499),
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
 - Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board Games, Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its life hacks as text lists (`SourceList`), one under a divider per hack ("#3 - Shisa Kanko", "#5 - Energy Bandwidth"), from `content/hacks/<hack>-sources.md` (#462, #481). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
-## Links between tabs (#475)
+## Links between tabs (#475, #499)
 
-A link from one tab to another is one of two kinds, and each has one look.
+Every link from one tab to another is a **see-also line**, with one look, from one list.
 
-- **See-also line:** a line whose only job is to send the reader to another tab. Always
-  `<TabSeeAlso tab="…">` (`src/components/TabSeeAlso.astro`, over the reusable `SeeAlso`): a dashed box, centred, compact:
-  just *icon · tab name* (⇄ for a pair) and a small **More** button right of it (#497): `🍽️ Foodie [More ▾]`. More opens the
-  context: the lead-in, then anything after it ("The one leftover from my influencer days. It stayed because…").
-  - The **icon and the name come from the facet tree** (`src/lib/facets.ts`): the target's own icon, and its name exactly as
-    the tree shows it, as the link. Never "Gamer tab", never a full URL; a renamed tab updates every line by itself.
-  - The **lead-in** (the default slot) is short, in Deo's voice, and ends with ":" or "?" (a closing ":" shows as "." inside
-    More). Anything more goes in the `after` slot, shown after it: a sentence or three at most, never a second link.
+- **One list:** `src/lib/tabLinks.ts` (`TAB_LINKS`): `{ from, to, hash?, lead, after? }`, grouped by `from`, A to Z. Every
+  see-also line, the Facet Charts page and the build check read it. A tab can point to as many tabs as it likes, one line
+  per target.
+- **The look:** `<TabSeeAlso from="cycling" to="gym" />` (`src/components/TabSeeAlso.astro`, over the reusable `SeeAlso`):
+  a dashed box, centred, compact: just *icon · tab name* (⇄ for a pair) and a small **More** button right of it (#497):
+  `🍽️ Foodie [More ▾]`. More opens `lead`, then `after`. Several targets from the same spot share one box, a row each:
+  `<TabSeeAlso from="cycling" to={['biomarkers', 'gym', 'mentor']} />`.
+  - The **icon and the name come from the facet tree** (`src/lib/facets.ts`): the target's own icon, and its name exactly
+    as the tree shows it, as the link. Never "Gamer tab", never a full URL; a renamed tab updates every line by itself.
+  - **`hash`** opens a spot inside the target instead of its top: a pet (`#pets-peeta`), a view (`#biomarkers-exercise`),
+    a life hack (`#hacks-calendar-bound`).
+  - The **lead** is short, in Deo's voice, taken from his own words on the tab, and ends with ":", "?", "!" or "." (a closing
+    ":" shows as "."). `after` is a sentence or three more, never a second link.
+  - **Pairs** (two tabs pointing at each other) are worked out from the list and show ⇄ on both lines (#491).
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
-    section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld") **or numbered items**
-    (an `<ol>`, like Life Architect's hacks: its line sits between the opening line and hack #1, #489), and never after a
-    gallery, cards or a list. A tab with no story puts it after its first section (Foodie: under the Local Guide card). One line per target
-    per tab.
-  - **Both ways when both make sense** (Cooking ↔ Foodie, Mentor ↔ Life Architect, Gamer ↔ Game Developer); one way is fine
-    when the other would be forced (Influencer → Foodie). Both lines of a pair say `pair` (`<TabSeeAlso tab="mentor" pair>`),
-    which shows ⇄ after the name (#491); the build stops if a pair isn't marked, or a marked line's way back is gone.
-- **← Back to …:** a tab opened from a link in another tab (a see-also line or an inline mention) shows a "← Back to 📣
-  Influencer" chip under its header, until the visitor goes elsewhere. It goes back to that tab and puts the link they
-  clicked in the middle of the screen. While it shows, the tab's own see-also line back to that tab is hidden (the chip
-  does its job, #495). Nothing is saved (HomeFacets' script, `back`; its words are `data-back-label`, #491).
-- **Inline mention:** a tab named inside a sentence of the tab's own story ("as I talk about on the Death tab", Cycling's
-  "paintings", Project Management's "Life hack #2"). It stays a plain link in the sentence: `#tab` (or `#tab-option`), with
-  words that read naturally. Don't make a story sentence into a see-also line, and don't write a sentence just to hold a
-  link: that's a see-also line.
-- **Not covered:** cards and banners (Cooking's Churrasco card, the Ursu Sintasus easter egg), the Links box and the
-  breadcrumb keep their own look.
-- **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a see-also line breaks the
-  shape (one link, to a tab, named and iconned like the tree), comes after a banner section or a numbered list, a pair isn't
-  marked both ways, or a link inside a tab goes to
-  a tab, option or heading that doesn't exist. Old links in the `renamed` map in HomeFacets count as existing.
-- Today: Cooking ↔ Foodie, Gamer ↔ Game Developer, Mentor ↔ Life Architect, Influencer → Foodie.
+    section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld"), **numbered items**
+    (an `<ol>`, like Life Architect's hacks, #489), a gallery, cards or a list. A tab that opens with a map or chart instead
+    of a story puts its lines first (Cycling); Death's sit under its clock, above the story's numbered list.
+- **No links inside the text** (#499): a sentence in a tab's story that names another tab keeps its words, unlinked, and the
+  link becomes a see-also line whose lead borrows those words. The only exceptions: links inside a game (the Ursu Sintasus
+  easter egg's "More of my games on the Gamer tab", which also shows on the Playground), the Links box and the breadcrumb.
+- **← Back to …:** a tab opened from a see-also line shows a "← Back to 📣 Influencer" chip under its header, until the
+  visitor goes elsewhere. It goes back to that tab and puts the link they clicked in the middle of the screen. While it
+  shows, the tab's own line back to that tab is hidden (and a shared box, once all its lines are, #495). Nothing is saved
+  (HomeFacets' script, `back`; its words are `data-back-label`, #491).
+- **Facet Charts** (`/facet-charts/`, `src/pages/facet-charts.astro`, #499): every tab on the left and on the right, a curve
+  for each line in `TAB_LINKS`; pick a tab to light up where it leads or what leads to it. Drawn by the reusable `LinkMap`.
+- **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a line in `TAB_LINKS` isn't
+  on its tab exactly once (or a line on a tab isn't in the list), a line breaks the shape (one link, to a tab or a spot in
+  it, named and iconned like the tree), ⇄ doesn't match the list, a line comes after a banner section or a numbered list
+  (▶ Play's and the Links box don't count), or any link inside a tab goes to a tab, option or heading that doesn't exist.
+  Old links in the `renamed` map in HomeFacets count as existing.
+- Today: 20 lines, 5 pairs (Cooking ⇄ Foodie, Death ⇄ Mentor, Gamer ⇄ Game Developer, Life Architect ⇄ Mentor, Life Architect
+  ⇄ Project Management); the full map is on `/facet-charts/`.
 
 ## Sub-tabs (the tree's third level)
 
