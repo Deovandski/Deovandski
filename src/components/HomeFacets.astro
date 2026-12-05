@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import GimmickPlay from './GimmickPlay.astro';
+import TabSeeAlso from './TabSeeAlso.astro';
 import ThemeGallery from './reusable/ThemeGallery.astro';
 import DayGallery from './reusable/DayGallery.astro';
 import BannerGallery from './reusable/BannerGallery.astro';
@@ -879,6 +880,8 @@ const { only } = Astro.props;
           meant I kept exploring stuff! Here's what I cooked so far:
         </p>
       </div>
+      <!-- Gamer ↔ Game Developer (#302), a see-also line since #475: after the story, never after the banners. -->
+      <TabSeeAlso tab="gamer">Where the hours actually went:<Fragment slot="after">Truth be told, I spent way more time playing games than making my own.</Fragment></TabSeeAlso>
       <section class="dev-games__group" aria-labelledby="dev-games-actual">
         <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
         <ProjectCards items={gameCards.actual} label="Actual games" />
@@ -887,10 +890,6 @@ const { only } = Astro.props;
         <RibbonBanner id="dev-games-experiments" title="Experiments" count={`${gameCards.experiments.length} games`} />
         <ProjectCards items={gameCards.experiments} label="Experiments" />
       </section>
-      <div class="story">
-        <!-- Gamer ↔ Game Developer (#302). -->
-        <p class="cross-link">Truth be told, I spent way more time playing games than making my own: the hours are on the <a href="#gamer">Gamer tab</a>.</p>
-      </div>
   </Fragment>
       ) : (
         <PanelLink id="gamedev" />
@@ -1003,7 +1002,7 @@ const { only } = Astro.props;
     </GimmickPlay>
     <LinksMenu id="hacks-links" toggle="external" items={[{ separator: 'Research' }, { style: 'secondary', links: hacksResearch }]} />
     <LifeHacksFacet />
-    <p class="see-also">🧭 The mindset behind these tools: <a href="#mentor">Mentor</a></p>
+    <TabSeeAlso tab="mentor">The mindset behind these tools:</TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="hacks" />
@@ -1069,7 +1068,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
     <MentorFacet />
-    <p class="see-also">📐 The tools that put it into practice: <a href="#hacks">Life Architect</a></p>
+    <TabSeeAlso tab="hacks">The tools that put it into practice:</TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="mentor" />
@@ -1139,11 +1138,9 @@ const { only } = Astro.props;
       share YouTube Shorts/videos on RCS.
     </p>
     </div>
-    <p class="see-also">
-      🍽️ The one leftover from my influencer days: <a href="#foodie">Foodie</a>. It stayed because it’s useful, not me
+    <TabSeeAlso tab="foodie">The one leftover from my influencer days:<Fragment slot="after">It stayed because it’s useful, not me
       monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human
-      going about his day. No triangulating, no snooping, no bothering me.
-    </p>
+      going about his day. No triangulating, no snooping, no bothering me.</Fragment></TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="influencer" />
@@ -1508,7 +1505,7 @@ const { only } = Astro.props;
     <div class="story">
       <CookingStory />
     </div>
-    <p class="see-also">🍽️ Eating out instead? <a href="#foodie">Foodie</a></p>
+    <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1686,8 +1683,8 @@ const { only } = Astro.props;
     <div class="list-head gamer-head">
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
-        <!-- Gamer ↔ Developer › Games (#302). -->
-        <p class="ranking-lede cross-link">I make games too, now and then: see what I've cooked so far on the <a href="#gamedev">Game Developer tab</a>.</p>
+        <!-- Gamer ↔ Game Developer (#302), a see-also line since #475. -->
+        <TabSeeAlso tab="gamedev">I make games too, now and then:<Fragment slot="after">See what I’ve cooked so far.</Fragment></TabSeeAlso>
       </div>
     </div>
     <HoursByCategory
@@ -2018,7 +2015,6 @@ const { only } = Astro.props;
 
   .story { max-width: var(--measure); }
   /* A line pointing to a sister tab (Cooking ↔ Foodie, #456). */
-  .see-also { max-width: var(--measure); margin: 0 0 1.5rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1px dashed rgba(57, 197, 187, 0.5); text-align: center; }
   /* Miku: the Influencer facet's two Shorts, side by side when there's room. */
   .miku-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(190, 200, 209, 0.12); }
   .miku-gift h3 { margin: 0 0 0.5rem; font-size: var(--step-1); }
@@ -2086,7 +2082,6 @@ const { only } = Astro.props;
 
   .empty { color: var(--muted); }
   /* A line that sends the visitor to a related tab (#302). */
-  .cross-link { margin-top: 1rem; }
   /* Pill switches (PillSwitch, like the Biomarker Lab's views): the site's display font. */
   .panel {
     --switch-font: var(--font-display);
