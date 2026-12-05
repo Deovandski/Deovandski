@@ -169,8 +169,9 @@ A link from one tab to another is one of two kinds, and each has one look.
   - The **lead-in** (the default slot) is short, in Deo's voice, and ends with ":" or "?". Anything after the name goes in
     the `after` slot (a full stop is added before it): a sentence or three at most, never a second link.
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
-    section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld"), a gallery, cards or
-    a list. A tab with no story puts it after its first section (Foodie: under the Local Guide card). One line per target
+    section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld") **or numbered items**
+    (an `<ol>`, like Life Architect's hacks: its line sits between the opening line and hack #1, #489), and never after a
+    gallery, cards or a list. A tab with no story puts it after its first section (Foodie: under the Local Guide card). One line per target
     per tab.
   - **Both ways when both make sense** (Cooking ↔ Foodie, Mentor ↔ Life Architect, Gamer ↔ Game Developer); one way is fine
     when the other would be forced (Influencer → Foodie).
@@ -181,7 +182,7 @@ A link from one tab to another is one of two kinds, and each has one look.
 - **Not covered:** cards and banners (Cooking's Churrasco card, the Ursu Sintasus easter egg), the Links box and the
   breadcrumb keep their own look.
 - **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a see-also line breaks the
-  shape (one link, to a tab, named and iconned like the tree), comes after a banner section, or a link inside a tab goes to
+  shape (one link, to a tab, named and iconned like the tree), comes after a banner section or a numbered list, or a link inside a tab goes to
   a tab, option or heading that doesn't exist. Old links in the `renamed` map in HomeFacets count as existing.
 - Today: Cooking ↔ Foodie, Gamer ↔ Game Developer, Mentor ↔ Life Architect, Influencer → Foodie.
 

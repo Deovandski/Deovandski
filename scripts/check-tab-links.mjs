@@ -3,7 +3,8 @@
  * English tab pages (dist/<tab>/index.html). Stops the build when:
  *   - a see-also line (.see-also) doesn't follow the standard: exactly one link, to a tab, whose text is that tab's
  *     name and whose line starts with that tab's icon (TabSeeAlso does all of this; a hand-written box usually doesn't),
- *     or that comes after a banner section (a RibbonBanner: Game Developer's "Actual Games", Author's "#HusbandOutWorld");
+ *     or that comes after a banner section (a RibbonBanner: Game Developer's "Actual Games", Author's "#HusbandOutWorld")
+ *     or a numbered list (an <ol>: Life Architect's hacks; #489);
  *   - a link inside a tab points to another tab, or to something inside one, that doesn't exist (a typo, a renamed tab
  *     whose old link has no alias, a removed heading);
  *   - an old cross-link style (class="cross-link", "foodie-see-also") is back.
@@ -75,9 +76,10 @@ for (const tab of tabs.keys()) {
     if (links[0].textContent.trim() !== t.label) problems.push(`${where}: the link should read "${t.label}", the tab's name.`);
     if (!text.startsWith(t.icon)) problems.push(`${where}: it should start with ${t.icon}, ${t.label}'s icon.`);
     if (target === tab) problems.push(`${where} points to its own tab.`);
-    // Never after a banner section: the line belongs with the tab's opening text.
-    const banners = [...panel.querySelectorAll('.ribbon-banner')];
-    if (banners.some((b) => b.compareDocumentPosition(box) & 4)) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
+    // Never after a banner section or a numbered list (#489): the line belongs with the tab's opening text.
+    const before = (sel) => [...panel.querySelectorAll(sel)].some((b) => !b.closest('.see-also') && b.compareDocumentPosition(box) & 4);
+    if (before('.ribbon-banner')) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
+    if (before('ol')) problems.push(`${where} comes after a numbered list (like Life Architect's hacks); move it up, above the list.`);
   }
 
   for (const a of panel.querySelectorAll('a[href*="#"]')) {
