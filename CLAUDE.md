@@ -162,13 +162,13 @@ loose buttons in the tab (#260).
 A link from one tab to another is one of two kinds, and each has one look.
 
 - **See-also line:** a line whose only job is to send the reader to another tab. Always
-  `<TabSeeAlso tab="…">` (`src/components/TabSeeAlso.astro`, over the reusable `SeeAlso`): a dashed box, centred. It reads
-  *icon · lead-in · tab name*, kept to one short line: `🍽️ The one leftover from my influencer days: Foodie`. Any context
-  ("why") sits behind a small **More** under it, opened with a click (#491).
+  `<TabSeeAlso tab="…">` (`src/components/TabSeeAlso.astro`, over the reusable `SeeAlso`): a dashed box, centred, compact:
+  just *icon · tab name* (⇄ for a pair) and a small **More** button right of it (#497): `🍽️ Foodie [More ▾]`. More opens the
+  context: the lead-in, then anything after it ("The one leftover from my influencer days. It stayed because…").
   - The **icon and the name come from the facet tree** (`src/lib/facets.ts`): the target's own icon, and its name exactly as
     the tree shows it, as the link. Never "Gamer tab", never a full URL; a renamed tab updates every line by itself.
-  - The **lead-in** (the default slot) is short, in Deo's voice, and ends with ":" or "?". Anything after the name goes in
-    the `after` slot, which is what More opens (a `<details>`, no script): a sentence or three at most, never a second link.
+  - The **lead-in** (the default slot) is short, in Deo's voice, and ends with ":" or "?" (a closing ":" shows as "." inside
+    More). Anything more goes in the `after` slot, shown after it: a sentence or three at most, never a second link.
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
     section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld") **or numbered items**
     (an `<ol>`, like Life Architect's hacks: its line sits between the opening line and hack #1, #489), and never after a

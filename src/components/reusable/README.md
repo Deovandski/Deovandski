@@ -33,7 +33,7 @@ and a project without translations just shows the English.
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
-| [SeeAlso.astro](SeeAlso.astro) | One short line that sends the reader somewhere else on the site, in a dashed box: an icon, a short lead-in, the target's name as the link, ⇄ when the target links back, and any context behind a small More toggle. The standard for links between tabs (#475, #491). | Every see-also line, through `TabSeeAlso.astro` (Cooking, Foodie, Gamer, Game Developer, Influencer, Life Architect, Mentor) |
+| [SeeAlso.astro](SeeAlso.astro) | A compact pointer to somewhere else on the site, in a dashed box: the target's icon and name as the link, ⇄ when the target links back, and a More button right of it that opens the context. The standard for links between tabs (#475, #491, #497). | Every see-also line, through `TabSeeAlso.astro` (Cooking, Foodie, Gamer, Game Developer, Influencer, Life Architect, Mentor) |
 | [ShisaKanko.astro](ShisaKanko.astro) | Point and call (shisa kanko, 指差喚呼), the Japanese railway safety habit, as a game: a signal, a speed sign, a set of points or the doors comes up in a train cab's window. Point at it (tap, or Space), then call it out (one of three buttons, or 1, 2, 3) before the timer runs out; the timer shortens as the shift goes on. Calling before pointing, the wrong call or running out of time goes in a near-miss log read back at the end. Saved best shift. Everything drawn in code. | Life Architect tab ▶ Play and the Playground (#462) |
 | [BombDeck.astro](BombDeck.astro) | Defuse the deck: a push-your-luck card game in the spirit of the draw-until-it-blows-up party games, every card made up and drawn in code. Draw a card a turn; safe cards score, Peek, Shuffle and Skip go to your hand, a Defuse saves you from one bomb and lets you hide it back in the deck. A meter shows the odds that the next card is a bomb. Saved best run and wins. | Card Games tab ▶ Play and the Playground (#463) |
 | [WouldEat.astro](WouldEat.astro) | "Would Deo eat it?": famous dishes come out on a plate one at a time; guess whether the person would eat each one, say meh or pass (#469), then see the answer and, for a meh or a no, the reason. Rounds of 10 with at least 3 that aren't a yes, a saved best. Pictures are fetched only when their dish comes out. | Foodie tab ▶ Play and the Playground (#464) |
@@ -1821,8 +1821,7 @@ import SeeAlso from './reusable/SeeAlso.astro';
 <SeeAlso icon="🍽️" href="#foodie" label="Foodie" pair>The one leftover from my influencer days:<Fragment slot="after">It stayed because it's useful.</Fragment></SeeAlso>
 ```
 
-→ 🍽️ The one leftover from my influencer days: **Foodie** ⇄, with a small **More ▾** under it that opens "It stayed
-because it's useful." 
+→ 🍽️ **Foodie** ⇄ **More ▾**. More opens "The one leftover from my influencer days. It stayed because it's useful."
 
 | Prop | Default | |
 |---|---|---|
@@ -1831,11 +1830,13 @@ because it's useful."
 | `label` | required | The target's name: the link's text. |
 | `pair` | `false` | Shows ⇄ after the name: the target has a line back to here. |
 | `pairLabel` | `"(links both ways)"` | What screen readers hear for ⇄. |
-| `more` | `"More"` | The toggle's text. |
+| `more` | `"More"` | The button's text. |
 
-Slots: the default slot is the lead-in (end it with ":" or "?"); `after` is the context behind More (a `<details>`, so no
-script, and it works with the keyboard and screen readers as is). On this site use `TabSeeAlso.astro` (`<TabSeeAlso tab="foodie">…</TabSeeAlso>`), which fills `icon`, `href`
-and `label` from `src/lib/facets.ts`. Theming: `--see-also-border`, `--see-also-measure`, `--see-also-accent`.
+Slots: the default slot is the lead-in (end it with ":" or "?"; a closing ":" shows as "." once it stands on its own
+inside More); `after` is anything more, shown after the lead-in. One small script (a single click listener for the page,
+so boxes added later work too); without JavaScript the context shows under the line and the button is gone. On this
+site use `TabSeeAlso.astro` (`<TabSeeAlso tab="foodie">…</TabSeeAlso>`), which fills `icon`, `href` and `label` from
+`src/lib/facets.ts`. Theming: `--see-also-border`, `--see-also-measure`, `--see-also-accent`.
 
 ## ShisaKanko
 
