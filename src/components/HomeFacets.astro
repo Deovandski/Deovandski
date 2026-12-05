@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import GimmickPlay from './GimmickPlay.astro';
+import TabSeeAlso from './TabSeeAlso.astro';
 import ThemeGallery from './reusable/ThemeGallery.astro';
 import DayGallery from './reusable/DayGallery.astro';
 import BannerGallery from './reusable/BannerGallery.astro';
@@ -122,8 +123,8 @@ const devLinks: LinkItem[] = [
   { href: 'https://www.agensi.io/users/deovandski', label: 'Agensi' },
 ];
 // Developer tab's cards (#294): on the Software side, the business, then the "Open Source Software" banner (#439), newest
-// to oldest by the year each project started (Deo-Scripts, the repo template (#444), the LED Matrix Manager (#298), the Keyboard Tester, Vraki
-// Language, Fakktion, Vocaloid Radio Legacy); the games (#431) on the Games side.
+// to oldest by the year each project started (Deo-Scripts, the repo template (#444), the LED Matrix Manager (#298), the Keyboard Tester,
+// Fakktion, Vocaloid Radio Legacy; Vraki Language moved to Author in #477); the games (#431) on the Games side.
 const businessCards = [
   {
     title: 'Wizard Deo Solutions',
@@ -171,18 +172,6 @@ const openSourceCards = [
     links: [
       { href: 'https://deovandski.github.io/Deo-keyboard-tester/', label: 'Visit the website' },
       { href: 'https://github.com/Deovandski/Deo-keyboard-tester', label: 'GitHub' },
-    ],
-  },
-  {
-    title: 'Vraki Language for Windows',
-    date: '2017 · back in 2026',
-    image: shotVraki,
-    alt: 'The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open',
-    text: 'My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.',
-    links: [
-      { href: 'https://deovandski.github.io/vraki-windows/', label: 'Visit the website' },
-      { href: 'https://apps.microsoft.com/detail/9P41XHS4HMLX', label: 'Microsoft Store' },
-      { href: 'https://github.com/Deovandski/vraki-windows', label: 'GitHub' },
     ],
   },
   {
@@ -261,7 +250,8 @@ const gameCards = {
     },
   ],
 };
-// Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's.
+// Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's. Vraki Language for
+// Windows (2017) joined from Software Developer in #477.
 const authorCards = [
   {
     title: 'Vraki West March Campaign D&D',
@@ -286,6 +276,19 @@ const authorCards = [
       { href: 'https://github.com/Deovandski/HusbandOutWorld', label: 'GitHub' },
     ],
   },
+  // Moved here from Software Developer's Open Source Software (#477): Vraki is the writing of #HusbandOutWorld.
+  {
+    title: 'Vraki Language for Windows',
+    date: '2017 · back in 2026',
+    image: shotVraki,
+    alt: 'The 2017 Vraki Language app on Windows 10: an English sentence in the Text panel and the Settings pane open',
+    text: 'My 2017 Microsoft Store app that reversed, shifted and restructured English until it read like a new language. Vraki went on to become the writing of the #HusbandOutWorld series, with its own typeface. The website brings the 2017 converter back in the browser.',
+    links: [
+      { href: 'https://deovandski.github.io/vraki-windows/', label: 'Visit the website' },
+      { href: 'https://apps.microsoft.com/detail/9P41XHS4HMLX', label: 'Microsoft Store' },
+      { href: 'https://github.com/Deovandski/vraki-windows', label: 'GitHub' },
+    ],
+  },
 ];
 const devHistoryLinks: LinkItem[] = [
   { href: 'https://stackoverflow.com/users/4830578/deovandski', label: 'StackOverflow' },
@@ -301,15 +304,9 @@ const musicianTools: LinkItem[] = [
   { href: 'https://www.audacityteam.org/', label: 'Audacity' },
 ];
 
-// Author tab's Links box: the main links, then "Vraki Related".
-const authorLinks: LinkItem[] = [
-  { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld Series' },
-  { href: 'https://www.husbandoutworld.com/blog/', label: 'Blog' },
-];
-const vrakiLinks: LinkItem[] = [
-  { href: 'https://deovandski.github.io/Vraki-West-March-Campaign-D-D/', label: 'West March D&D Campaign' },
-  { href: 'https://deovandski.github.io/vraki-windows/', label: 'Writing System' },
-];
+// Author tab's Links box: only the series' final blog post (#477). The series, the campaign and Vraki are cards in the
+// #HusbandOutWorld banner instead.
+const authorLinks: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/blog/', label: '#HusbandOutWorld Final Blog Post' }];
 
 // Biomarker Lab's Links box: where the dashed "men my age" lines come from (each line's link in
 // content/biomarkers/norms.json), then reading on why heart rate variability matters.
@@ -875,6 +872,8 @@ const { only } = Astro.props;
           meant I kept exploring stuff! Here's what I cooked so far:
         </p>
       </div>
+      <!-- Gamer ↔ Game Developer (#302), a see-also line since #475: after the story, never after the banners. -->
+      <TabSeeAlso tab="gamer">Where the hours actually went:<Fragment slot="after">Truth be told, I spent way more time playing games than making my own.</Fragment></TabSeeAlso>
       <section class="dev-games__group" aria-labelledby="dev-games-actual">
         <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
         <ProjectCards items={gameCards.actual} label="Actual games" />
@@ -883,10 +882,6 @@ const { only } = Astro.props;
         <RibbonBanner id="dev-games-experiments" title="Experiments" count={`${gameCards.experiments.length} games`} />
         <ProjectCards items={gameCards.experiments} label="Experiments" />
       </section>
-      <div class="story">
-        <!-- Gamer ↔ Game Developer (#302). -->
-        <p class="cross-link">Truth be told, I spent way more time playing games than making my own: the hours are on the <a href="#gamer">Gamer tab</a>.</p>
-      </div>
   </Fragment>
       ) : (
         <PanelLink id="gamedev" />
@@ -900,7 +895,7 @@ const { only } = Astro.props;
     <LinksMenu
       id="author-links"
       toggle="external"
-      items={[{ links: authorLinks }, { separator: 'Vraki Related' }, { style: 'secondary', links: vrakiLinks }]}
+      items={[{ links: authorLinks }]}
     />
     <div class="story">
       <p>
@@ -913,10 +908,12 @@ const { only } = Astro.props;
         myself. If you're curious, you can see my evolution through the Light Novel Afterwords.
       </p>
       <p>
-        And given how much world lore I created, and that I'm also a technical architect, I put the peanut butter and
-        raspberry jelly together and created a West March D&amp;D campaign with Claude so people can party in my world.
-        Found an issue or have an idea? Open an issue or send a PR on GitHub!
+        And with all the world lore I've created, plus being a technical architect, I put the peanut butter and raspberry
+        jelly together: a West Marches D&amp;D campaign, built with Claude doing the admin work while I did the creative side,
+        so people can party in my world.
       </p>
+      <p>But there's more! Check out the <a href="#gamedev">Sinoi the Fisherman</a> game!</p>
+      <p>Found an issue or have an idea? Open an issue on the related GitHub project!</p>
     </div>
     <section class="dev-games__group" aria-labelledby="author-how">
       <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
@@ -1006,7 +1003,7 @@ const { only } = Astro.props;
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
     </LinksMenu>
     <LifeHacksFacet />
-    <p class="see-also">🧭 The mindset behind these tools: <a href="#mentor">Mentor</a></p>
+    <TabSeeAlso tab="mentor">The mindset behind these tools:</TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="hacks" />
@@ -1072,7 +1069,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
     <MentorFacet />
-    <p class="see-also">📐 The tools that put it into practice: <a href="#hacks">Life Architect</a></p>
+    <TabSeeAlso tab="hacks">The tools that put it into practice:</TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="mentor" />
@@ -1142,11 +1139,9 @@ const { only } = Astro.props;
       share YouTube Shorts/videos on RCS.
     </p>
     </div>
-    <p class="see-also">
-      🍽️ The one leftover from my influencer days: <a href="#foodie">Foodie</a>. It stayed because it’s useful, not me
+    <TabSeeAlso tab="foodie">The one leftover from my influencer days:<Fragment slot="after">It stayed because it’s useful, not me
       monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human
-      going about his day. No triangulating, no snooping, no bothering me.
-    </p>
+      going about his day. No triangulating, no snooping, no bothering me.</Fragment></TabSeeAlso>
   </Fragment>
       ) : (
         <PanelLink id="influencer" />
@@ -1511,7 +1506,7 @@ const { only } = Astro.props;
     <div class="story">
       <CookingStory />
     </div>
-    <p class="see-also">🍽️ Eating out instead? <a href="#foodie">Foodie</a></p>
+    <TabSeeAlso tab="foodie">Eating out instead?</TabSeeAlso>
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1689,8 +1684,8 @@ const { only } = Astro.props;
     <div class="list-head gamer-head">
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
-        <!-- Gamer ↔ Developer › Games (#302). -->
-        <p class="ranking-lede cross-link">I make games too, now and then: see what I've cooked so far on the <a href="#gamedev">Game Developer tab</a>.</p>
+        <!-- Gamer ↔ Game Developer (#302), a see-also line since #475. -->
+        <TabSeeAlso tab="gamedev">I make games too, now and then:<Fragment slot="after">See what I’ve cooked so far.</Fragment></TabSeeAlso>
       </div>
     </div>
     <HoursByCategory
@@ -2021,7 +2016,6 @@ const { only } = Astro.props;
 
   .story { max-width: var(--measure); }
   /* A line pointing to a sister tab (Cooking ↔ Foodie, #456). */
-  .see-also { max-width: var(--measure); margin: 0 0 1.5rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1px dashed rgba(57, 197, 187, 0.5); text-align: center; }
   /* Miku: the Influencer facet's two Shorts, side by side when there's room. */
   .miku-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(190, 200, 209, 0.12); }
   .miku-gift h3 { margin: 0 0 0.5rem; font-size: var(--step-1); }
@@ -2089,7 +2083,6 @@ const { only } = Astro.props;
 
   .empty { color: var(--muted); }
   /* A line that sends the visitor to a related tab (#302). */
-  .cross-link { margin-top: 1rem; }
   /* Pill switches (PillSwitch, like the Biomarker Lab's views): the site's display font. */
   .panel {
     --switch-font: var(--font-display);

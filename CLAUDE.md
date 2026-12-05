@@ -157,6 +157,34 @@ loose buttons in the tab (#260).
   and so do crisis helplines (Death's 988 and findahelpline.com), which must stay in plain sight.
 - Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board Games, Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its life hacks as text lists (`SourceList`), one under a divider per hack ("#3 - Shisa Kanko", "#5 - Energy Bandwidth"), from `content/hacks/<hack>-sources.md` (#462, #481). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
+## Links between tabs (#475)
+
+A link from one tab to another is one of two kinds, and each has one look.
+
+- **See-also line:** a line whose only job is to send the reader to another tab. Always
+  `<TabSeeAlso tab="…">` (`src/components/TabSeeAlso.astro`, over the reusable `SeeAlso`): a dashed box, centred. It reads
+  *icon · lead-in · tab name*, then optionally more: `🍽️ The one leftover from my influencer days: Foodie. It stayed because…`
+  - The **icon and the name come from the facet tree** (`src/lib/facets.ts`): the target's own icon, and its name exactly as
+    the tree shows it, as the link. Never "Gamer tab", never a full URL; a renamed tab updates every line by itself.
+  - The **lead-in** (the default slot) is short, in Deo's voice, and ends with ":" or "?". Anything after the name goes in
+    the `after` slot (a full stop is added before it): a sentence or three at most, never a second link.
+  - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
+    section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld"), a gallery, cards or
+    a list. A tab with no story puts it after its first section (Foodie: under the Local Guide card). One line per target
+    per tab.
+  - **Both ways when both make sense** (Cooking ↔ Foodie, Mentor ↔ Life Architect, Gamer ↔ Game Developer); one way is fine
+    when the other would be forced (Influencer → Foodie).
+- **Inline mention:** a tab named inside a sentence of the tab's own story ("as I talk about on the Death tab", Cycling's
+  "paintings", Project Management's "Life hack #2"). It stays a plain link in the sentence: `#tab` (or `#tab-option`), with
+  words that read naturally. Don't make a story sentence into a see-also line, and don't write a sentence just to hold a
+  link: that's a see-also line.
+- **Not covered:** cards and banners (Cooking's Churrasco card, the Ursu Sintasus easter egg), the Links box and the
+  breadcrumb keep their own look.
+- **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a see-also line breaks the
+  shape (one link, to a tab, named and iconned like the tree), comes after a banner section, or a link inside a tab goes to
+  a tab, option or heading that doesn't exist. Old links in the `renamed` map in HomeFacets count as existing.
+- Today: Cooking ↔ Foodie, Gamer ↔ Game Developer, Mentor ↔ Life Architect, Influencer → Foodie.
+
 ## Sub-tabs (the tree's third level)
 
 A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Seen live | Wishlist on Concert and
@@ -272,14 +300,14 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
 - **The map's one exception to "no places"** (Deo, #456): each food review keeps its place's position rounded to about
   1 km, drawn as a nameless dot. Nothing on the map can be pressed.
 - **Views:** the tab shows his profile's number (`profile.json`), not the export's photo-view sum, which runs a bit lower.
-- Cooking and Foodie link to each other (a `.see-also` line on each).
+- Cooking and Foodie link to each other (a see-also line on each; see "Links between tabs").
 - **▶ Play: Would Deo eat it?** (#464, `content/foodie/would-eat.json`): famous dishes and Deo's answer, yes, meh or no
   (#469). His rule: he eats everything except stinky tofu, raw animal flesh the steak tartare way (sushi, sashimi and
   carpaccio are fine: he loves them), or anything with too strong a smell, like rotten. Durian and beef carpaccio are a yes,
   natto, steak tartare and yukhoe a no, sea urchin and toasted grasshoppers a meh (#469). A new dish follows the rule; one it doesn't settle is Deo's call. The pictures are drawn in code (`public/foodie-dishes/`), never photos.
 - **Links** (#464): his Google Maps profile, then the research: why the Japanese and Mediterranean diets come out healthier
   than the Western one, omega-3 vs omega-6 with both sides of the debate, and the science behind the game's no's.
-- Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459).
+- Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459). So do Gamer and Game Developer, and Influencer points to Foodie.
 
 ## GitHub stats (Project Management ▶ Play)
 
