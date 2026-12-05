@@ -30,6 +30,7 @@ the Concert tab (content/concerts.md).
 
 ## Musicals
 
+- A Very Die Hard Christmas: Stage West Studio, West Fargo
 - Two Strangers (Carry a Cake Across New York)
 - Hamilton
 - The Book of Mormon
