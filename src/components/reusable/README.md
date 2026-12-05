@@ -26,6 +26,7 @@ and a project without translations just shows the English.
 | [TempleKeeper.astro](TempleKeeper.astro) + [temple-keeper/game.ts](temple-keeper/game.ts) | Temple Keeper: plan seven days of Deo's life (exercise and bedtime), each with a "life happens" card that takes an option away, and every next morning is a real one from his watch data that followed a day like it (resting heart rate, HRV, sleep score, time asleep, and its date). A Temple score per morning against his own normal, a heartbeat line at that morning's real resting heart rate, pixel Deo waking up happy or wrecked, and a week report with a chart and his best and worst kind of day in the data. Saves the best week. | Biomarker Lab tab (#424) |
 | [ThemeGallery.astro](ThemeGallery.astro) | A photo gallery split into themes: a flat ReelPicker row of theme cards (cover photo, name, photo count) to flip left and right, and the grid below swaps to that theme's photos. Built from ReelPicker and PhotoGrid. | Photographer tab (#316) |
 | [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on BannerGallery. | Cooking tab (#320) |
+| [AlertLink.astro](AlertLink.astro) | A loud, warning-style banner that is one big link: hazard tape top and bottom, an icon, a short message and an arrow. | Home page, under the King of Hues: "Go play Sinoi the Fisherman!" (#507) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board Games and Card Games tabs (one banner per game, #117); Cooking (through DayGallery) |
 | [WinLossMeter.astro](WinLossMeter.astro) | A win/loss record on a glass tube: a colour spectrum from Win to Loss, and an LED inside the glass where the record falls (a white-hot centre with a soft, diffuse glow in that spot's colour). Off: dim glass, no light. `role="meter"` with a spoken reading ("mostly losses"). | Board Games and Card Games tabs: inside each game's banner on a wide screen, under it on a phone (#364, #487) |
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
@@ -1464,6 +1465,25 @@ the bad one). Theme the good letter with `--critic-good-font` (body, default Geo
 `--critic-muted` and `--critic-measure` (default `70ch`). Reduced motion turns off the drifting clouds and the sheen on
 the good letter and the bad critic's shake. Copy `FastTab.astro` and these files from `fonts/` (licences beside them)
 along with it: `Anton-Regular-*.woff2`, `GreatVibes-Regular-*.woff2` and `CormorantGaramond-SemiBold-*.woff2`.
+
+## AlertLink
+
+```astro
+---
+import AlertLink from './reusable/AlertLink.astro';
+---
+<AlertLink href="https://example.com/play/">Go play my game! It's in active pre-production!</AlertLink>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `href` | required | Where it goes. |
+| `icon` | `"⚠️"` | Shown first, hidden from screen readers. |
+| `class` | | Extra class. |
+
+The default slot is the message. An ordinary link (keyboard and no-JavaScript friendly, focus ring around the whole
+strip). Theming: `--alert-link-tape`, `--alert-link-ink`, `--alert-link-bg`, `--alert-link-text`. Only a hover lift,
+and none with reduced motion.
 
 ## BannerGallery
 

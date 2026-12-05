@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HomeFacets from '../components/HomeFacets.astro';
+import AlertLink from '../components/reusable/AlertLink.astro';
+import { SINOI_PLAY_URL } from '../lib/sinoi';
 import kingOfHues from '../assets/king-of-hues.jpg';
 // The facets and their tree live in HomeFacets, shared with each tab's own page (src/pages/[facet].astro, #406).
 ---
@@ -25,6 +27,9 @@ import kingOfHues from '../assets/king-of-hues.jpg';
     </figure>
   </section>
 
+  <!-- Deo's call to play (#507), between the King of Hues and the facet tree. -->
+  <AlertLink href={SINOI_PLAY_URL} class="sinoi-alert">Go play Sinoi the Fisherman! It's in active pre-production!</AlertLink>
+
   <HomeFacets />
 </Base>
 
@@ -35,6 +40,7 @@ import kingOfHues from '../assets/king-of-hues.jpg';
     padding-block: 1.5rem 3rem;
   }
   .king { max-width: 46rem; }
+  :global(.sinoi-alert) { margin: -1.5rem 0 2rem; }
   .king { margin: 0; }
   .king img {
     display: block;
