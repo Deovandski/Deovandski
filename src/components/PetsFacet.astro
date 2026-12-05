@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import PhotoGrid from './reusable/PhotoGrid.astro';
+import BannerGallery from './reusable/BannerGallery.astro';
 import { DEFAULT_PET, loadPets } from '../lib/pets';
 
 const pets = loadPets();
@@ -44,7 +45,12 @@ const heroFull = Object.fromEntries(
   {
     pets.map((pet) => (
       <div class="pets__panel" role="tabpanel" id={`pet-${pet.id}`} aria-labelledby={`pet-tab-${pet.id}`} hidden={pet.id !== DEFAULT_PET}>
-        {pet.hero ? (
+        {pet.groups ? (
+          <>
+            {pet.gallery.intro.map((t) => <p class="pets__others-intro">{t}</p>)}
+            <BannerGallery groups={pet.groups} name={`pet-${pet.id}`} caption="none" translateTitles={false} empty="Photos are on their way." />
+          </>
+        ) : pet.hero ? (
           <>
             {pet.gallery.intro.map((t) => <h3 class="pets__hero-title">{t}</h3>)}
             <div class="pets__stage">

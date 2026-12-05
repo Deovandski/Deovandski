@@ -1,11 +1,23 @@
 # Pets tab
 
 One folder per pet. The Pets tab shows them as a row of round portraits
-(Bidu, Fluffy, Peeta, in that order); picking one shows that pet's photos below.
+(Bidu, Fluffy, Peeta, then Others); picking one shows that pet's photos below.
 
     content/pets/bidu/
     content/pets/fluffy/
     content/pets/peeta/
+    content/pets/others/<Pet>/
+
+## Others (#493)
+
+Other people's pets I've met, many in one sub-tab: one folder per pet inside
+`content/pets/others/`, each shown under its own banner with its name (A to Z).
+Photos go in the pet's folder, named like the ones below (no date needed:
+`01-Caesar-looking-up-for-head-scratches.jpg`). A name the folder can't hold goes in
+`content/pets/others/pets.json`: `{ "Caesar": { "name": "Caesar a.k.a Big Poppa" } }`.
+The round portrait is `cover` for `others` in `PETS` (`src/lib/pets.ts`).
+
+## Bidu, Fluffy and Peeta
 
 In each folder:
 
