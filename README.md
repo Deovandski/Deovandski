@@ -54,5 +54,6 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 | [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | Vocaloid Radio for Android | [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | 2015 |
 | [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | A Windows Universal online radio app for Vocaloid Radio | [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | 2015 |
 | [fakktion](https://github.com/Deovandski/fakktion) | The Fakktion Blog: a prototype blogging app built on relational design | — | 2015 |
+| [Vocaloid-Radio-Legacy](https://github.com/Deovandski/Vocaloid-Radio-Legacy) | The source of my 2013–2014 Vocaloid Radio apps (Windows Phone, Windows 8.1, Android, Windows 7), made open, with a website that rebuilds them so the radio still plays | [Website](https://deovandski.github.io/Vocaloid-Radio-Legacy/) · [Listen](https://deovandski.github.io/Vocaloid-Radio-Legacy/radio/) | 2013 |
 
 <sub>This repo also holds the source for my site. See [SITE.md](./SITE.md).</sub>
