@@ -29,7 +29,6 @@ and a project without translations just shows the English.
 | [AlertLink.astro](AlertLink.astro) | A loud, warning-style banner that is one big link: hazard tape top and bottom, an icon, a short message and an arrow. | Home page, under the King of Hues: "Go play Sinoi the Fisherman!" (#507) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board Games and Card Games tabs (one banner per game, #117); Cooking (through DayGallery) |
 | [WinLossMeter.astro](WinLossMeter.astro) | A win/loss record on a glass tube: a colour spectrum from Win to Loss, and an LED inside the glass where the record falls (a white-hot centre with a soft, diffuse glow in that spot's colour). Off: dim glass, no light. `role="meter"` with a spoken reading ("mostly losses"). | Board Games and Card Games tabs: inside each game's banner on a wide screen, under it on a phone (#364, #487) |
-| [FlightProgress.astro](FlightProgress.astro) | How far along something is, as an airliner's seatback moving map: a curved route on a dark chart, the flown part solid and glowing, the rest dashed, a little plane (blinking beacon) where the progress is, the two ends named like airports, and a row of flight-info cells. Worked out at build time, no script. `role="meter"` with a spoken sentence. Built new here. | Aviation tab: the Mentour Pilot card (#514) |
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
@@ -92,7 +91,7 @@ and a project without translations just shows the English.
 | [WhackAMole.astro](WhackAMole.astro) | Whack-a-mole in the corners of the screen: a character pops up, you whack it (click, tap or keys 1–4) before it hides, faster and faster for 30 s. | Miku tab (Whack-a-Miku) |
 | [DrawingPad.astro](DrawingPad.astro) | A surface to draw on with a pen: ink colours, needle sizes, eraser, clear and download. Ships as a tattoo practice skin; the surface, colours and sizes are props. | Tattoo tab |
 | [DrumKit.astro](DrumKit.astro) | A drum kit seen from above: tap or click (multi-touch) or use the keyboard. Sounds made with the Web Audio API, no samples. | Musician tab |
-| [LedMatrix.astro](LedMatrix.astro) | A grid of round LEDs to draw on (click, drag, right-click erases, keyboard too), sized to fit the width. Starts with a stick figure and "Huehuehue" (or "Hue"). The word is cyan. A banner on top holds every option: LED colours (nine swatches and any colour), Eraser, Reset (every LED off) and Download (a PNG of the painting, glow included; #516). From the LED Matrix Manager site. | Painting tab |
+| [LedMatrix.astro](LedMatrix.astro) | A grid of round LEDs to draw on (click, drag, right-click erases, keyboard too), sized to fit the width. Starts with a stick figure and "Huehuehue" (or "Hue"). The word is cyan. A banner on top holds every option: LED colours (nine swatches and any colour), Eraser, Reset (every LED off) and Download (a PNG of the painting, glow included; #516). Also a display: `readonly` (no banner), a fixed grid of coloured LEDs that can light up one by one when it comes on screen. From the LED Matrix Manager site. | Painting tab; Aviation tab's Mentour Pilot card (a display, #514) |
 | [DiceTray.astro](DiceTray.astro) | A row of dice (d4 to d20), each tumbling in its own sunken pit when clicked, with a Roll all button and total. Miku colours by default. | D&D tab |
 | [FastTab.astro](FastTab.astro) | A collapsible section in the style of D365 F&O FastTabs: bold title, summary fields on the right while collapsed, a chevron, and optional Expand all / Collapse all buttons. Built on `<details>`, so it works without JavaScript. | Playground page (one per gimmick, titled "Name (Tab facet)" through the `title` slot) |
 | [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in a heavenly letter (cream stationery with a gold double rule, corner flourishes, a drop cap, a script signature and a wax seal, floating on a dawn sky with clouds and light rays; #342), `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer, Painting/Drawing, Fishing and Miku tabs (#338, #350, #362) |
@@ -1406,6 +1405,11 @@ website's drawing demo (`site/index.html`, MIT).
 | `textColor` | `"#00e5ff"` (cyan) | The word's colour; the figure uses `--led-on`. |
 | `pattern` | none | Rows of `#` (on) and `.` (off) to start with instead. |
 | `label` | (describes the controls) | What the matrix is, for screen readers. |
+| `cols` | fit the width | A fixed number of columns; the LEDs shrink to fit (never past `pitch`). |
+| `palette` | none | Colours for letters in `pattern`: `{ G: '#3ddc84', R: '#ff3b3b' }` (`#` is `--led-on`). |
+| `readonly` | `false` | A display: no banner, no drawing, `role="img"` named by `label`. |
+| `animate` | `false` | With `readonly`: the LEDs light up one by one, left to right and top down, the first time it's on screen (all at once with reduced motion). |
+| `stagger` | `18` | Milliseconds between LEDs when animating. |
 | `colors` | white, red, orange, yellow, green, teal, blue, purple, pink | The swatches, `{ name, value }`; `value: ''` is `--led-on`. |
 | `class` | none | Extra class. |
 
@@ -1537,41 +1541,6 @@ import SurvivalBanner from './reusable/SurvivalBanner.astro';
 | `class` | none | Extra class. |
 
 Theme with `--survival-banner-accent` (default `#2ec4b6`). Copy `SurvivalScene.astro` and `pixel-deo/` along with it.
-
-## FlightProgress
-
-```astro
----
-import FlightProgress from './reusable/FlightProgress.astro';
----
-<FlightProgress
-  done={155}
-  total={170}
-  kicker="Mentour Pilot"
-  title="Aviation Accidents explained"
-  spoken="155 of 170 videos watched"
-  from={{ big: 'May 2022', small: 'First watch' }}
-  to={{ big: '170 videos', small: 'The whole playlist' }}
-  stats={[{ label: 'Watched', value: '155 of 170' }, { label: 'Hours', value: '96.7' }]}
-  note="As of November 20, 2026"
-><p>Why I watch it.</p></FlightProgress>
-```
-
-| Prop | Default | |
-|---|---|---|
-| `done` / `total` | (required) | How far along, and the whole trip. The plane sits at `done / total`, clamped to 0–1. |
-| `title` | (required) | The card's heading (an `h3`). |
-| `kicker` | none | A small line above the title. |
-| `spoken` | `"{done} of {total}"` | The sentence a screen reader hears for the map (`role="meter"`). |
-| `from` / `to` | (required) | The two ends, each `{ big, small? }`: the "airport code" line and the line under it. |
-| `stats` | `[]` | Flight-info cells, `{ label, value }`, in order. |
-| `note` | none | A small line at the bottom of the screen ("As of …"). |
-| `class` | none | Extra class. |
-
-The default slot shows under the screen. The plane's spot and heading are measured along the curve when the site builds.
-The map runs left to right on right-to-left pages too, so the trail matches "from" and "to". Theme with `--fp-screen`,
-`--fp-ink`, `--fp-dim`, `--fp-trail` (`#39c5bb`), `--fp-ahead`, `--fp-beacon` (`#e12885`), `--fp-border` and `--fp-width`
-(`40rem`). The beacon blinks; reduced motion stops it.
 
 ## WinLossMeter
 

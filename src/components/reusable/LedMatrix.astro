@@ -17,6 +17,7 @@
  *   <LedMatrix />
  *   <LedMatrix rows={12} text="Hi" shortText="Hi" figure={false} />
  *   <LedMatrix pattern={['.#.', '###', '.#.']} />
+ *   <LedMatrix readonly animate cols={3} rows={2} pattern={['GGR', 'G..']} palette={{ G: '#3ddc84', R: '#ff3b3b' }} label="…" />
  *
  * Props:
  *   rows       number of rows. Default 20.
@@ -28,6 +29,11 @@
  *   pattern    rows of "#" (on) and "." (off) to start with instead of figure + text.
  *   label      what the matrix is, for screen readers.
  *
+ *   cols       a fixed number of columns instead of fitting the width (the LEDs shrink to fit, never past `pitch`).
+ *   palette    colours for letters in `pattern`, e.g. { G: '#3ddc84', R: '#ff3b3b' } ("#" is --led-on).
+ *   readonly   a display, not a canvas: no banner, no drawing, role="img" named by `label` (#514).
+ *   animate    with readonly: the LEDs light up one by one, left to right and top down, the first time the matrix is on
+ *              screen (all at once under prefers-reduced-motion). stagger: ms between LEDs, default 18.
  *   colors     the swatches, [{ name, value }] (value "" is --led-on). Default: white, red, orange, yellow, green, Miku
  *              teal, blue, purple, pink.
  *
@@ -51,6 +57,11 @@ interface Props {
   textColor?: string;
   pattern?: string[];
   label?: string;
+  cols?: number;
+  palette?: Record<string, string>;
+  readonly?: boolean;
+  animate?: boolean;
+  stagger?: number;
   colors?: { name: string; value: string }[];
   class?: string;
 }
@@ -63,6 +74,11 @@ const {
   textColor = '#00e5ff',
   pattern,
   label = 'LED matrix. Click or drag to draw; arrow keys and Space work too.',
+  cols,
+  palette,
+  readonly = false,
+  animate = false,
+  stagger = 18,
   colors = [
     { name: 'White', value: '' },
     { name: 'Red', value: '#ff3b3b' },
@@ -97,7 +113,13 @@ const strings: Record<string, string> = {
   data-figure={figure ? '1' : '0'}
   data-text-color={textColor}
   data-pattern={pattern ? JSON.stringify(pattern) : ''}
+  data-cols={cols}
+  data-palette={palette ? JSON.stringify(palette) : undefined}
+  data-readonly={readonly ? '1' : undefined}
+  data-animate={readonly && animate ? '1' : undefined}
+  data-stagger={stagger}
 >
+  {!readonly && (<Fragment>
   <div class="led-matrix__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
   <div class="led-matrix__bar" role="toolbar" aria-label="Paint tools">
     <div class="led-matrix__swatches" role="group" aria-label="LED color">
@@ -125,8 +147,15 @@ const strings: Record<string, string> = {
     <button type="button" class="led-matrix__tool" data-act="reset"><span aria-hidden="true">↺</span> Reset</button>
     <button type="button" class="led-matrix__tool" data-act="download"><span aria-hidden="true">⬇</span> Download</button>
   </div>
-  <div class="led-matrix__grid" role="application" aria-label={label} tabindex="0" dir="ltr"></div>
-  <p class="led-matrix__live" aria-live="polite"></p>
+  </Fragment>)}
+  {
+    readonly ? (
+      <div class="led-matrix__grid led-matrix__grid--display" role="img" aria-label={label} dir="ltr" />
+    ) : (
+      <div class="led-matrix__grid" role="application" aria-label={label} tabindex="0" dir="ltr" />
+    )
+  }
+  {!readonly && <p class="led-matrix__live" aria-live="polite" />}
 </div>
 
 <!-- Inline (not bundled): the site's shared CSS sits at its budget, and only the LED painting uses this. -->
@@ -271,6 +300,12 @@ const strings: Record<string, string> = {
       padding: 0.3rem 0.65rem;
     }
   }
+  /* A display (readonly): no banner above, so round all four corners; nothing to press. */
+  .led-matrix__grid--display {
+    border-radius: 14px;
+    cursor: default;
+    touch-action: auto;
+  }
   .led-matrix__grid.is-erasing {
     cursor: cell;
   }
@@ -356,12 +391,15 @@ const strings: Record<string, string> = {
     return on;
   }
 
-  function fromPattern(pattern: string[], cols: number, rows: number): boolean[][] {
-    const on = Array.from({ length: rows }, () => Array<boolean>(cols).fill(false));
+  // A pattern, centred: "#" lights in --led-on, a letter in the palette lights in its colour, anything else is off.
+  function fromPattern(pattern: string[], cols: number, rows: number, palette: Record<string, string>): (string | null)[][] {
+    const on = Array.from({ length: rows }, () => Array<string | null>(cols).fill(null));
     const ox = Math.max(0, Math.floor((cols - Math.max(...pattern.map((l) => l.length))) / 2));
     const oy = Math.max(0, Math.floor((rows - pattern.length) / 2));
     pattern.forEach((line, y) => [...line].forEach((ch, x) => {
-      if (ch === '#' && y + oy < rows && x + ox < cols) on[y + oy][x + ox] = true;
+      if (y + oy >= rows || x + ox >= cols) return;
+      if (ch === '#') on[y + oy][x + ox] = '';
+      else if (palette[ch]) on[y + oy][x + ox] = palette[ch];
     }));
     return on;
   }
@@ -379,6 +417,9 @@ const strings: Record<string, string> = {
     const figure = root.dataset.figure === '1';
     const textColor = root.dataset.textColor ?? '#00e5ff';
     const pattern: string[] | null = root.dataset.pattern ? JSON.parse(root.dataset.pattern) : null;
+    const palette: Record<string, string> = root.dataset.palette ? JSON.parse(root.dataset.palette) : {};
+    const fixedCols = Number(root.dataset.cols) || 0;
+    const readonly = root.dataset.readonly === '1';
 
     let cols = 0;
     let cells: HTMLElement[] = [];
@@ -391,7 +432,7 @@ const strings: Record<string, string> = {
     // A grid of LED colours: null is off, "" is lit in --led-on, anything else is lit in that colour.
     type Leds = (string | null)[][];
     const start = (): Leds =>
-      pattern ? fromPattern(pattern, cols, rows).map((row) => row.map((on) => (on ? '' : null))) : defaultArt(cols, rows, text, short, figure, textColor);
+      pattern ? fromPattern(pattern, cols, rows, palette) : defaultArt(cols, rows, text, short, figure, textColor);
     // Lights one LED in a colour (or turns it off with null).
     const set = (c: HTMLElement, value: string | null) => {
       c.classList.toggle('on', value !== null);
@@ -409,14 +450,15 @@ const strings: Record<string, string> = {
     function layout() {
       const width = root.clientWidth - 28;
       if (width <= 0) return false;
-      const pitch = width < 520 ? Math.min(basePitch, 10) : basePitch;
-      const next = Math.max(12, Math.min(96, Math.floor(width / pitch)));
-      if (next === cols) return false;
-      cols = next;
+      // Fixed columns: the LEDs shrink to fit the width (never bigger than `pitch`). Otherwise the columns fit the width.
+      const pitch = fixedCols ? Math.max(6, Math.min(basePitch, Math.floor(width / fixedCols))) : width < 520 ? Math.min(basePitch, 10) : basePitch;
+      const next = fixedCols || Math.max(12, Math.min(96, Math.floor(width / pitch)));
       const gap = Math.max(2, Math.round(pitch * 0.28));
-      grid.style.setProperty('--cols', String(cols));
+      grid.style.setProperty('--cols', String(next));
       grid.style.setProperty('--cell', `${pitch - gap}px`);
       grid.style.setProperty('--gap', `${gap}px`);
+      if (next === cols) return false;
+      cols = next;
       return true;
     }
 
@@ -441,10 +483,54 @@ const strings: Record<string, string> = {
     function relayout() {
       const keep = drawn ? snapshot() : null;
       const oldCols = cols;
-      if (!layout()) return;
-      if (!keep) return paint(start());
+      if (!layout()) return false;
+      if (!keep) {
+        paint(start());
+        return true;
+      }
       // Keep what the visitor drew, cropped or padded to the new width.
       paint(Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => (x < oldCols ? keep[y][x] : null))));
+      return true;
+    }
+
+    // A display (#514): nothing to draw. With animate, the LEDs light up one by one, in reading order, the first time
+    // the matrix is on screen; the loop runs only while that happens.
+    if (readonly) {
+      const animate = root.dataset.animate === '1';
+      const stagger = Number(root.dataset.stagger) || 18;
+      let played = !animate;
+      let visible = false;
+      const play = () => {
+        if (played || !visible || !cells.length) return;
+        played = true;
+        const goal = start().flat();
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return cells.forEach((c, i) => set(c, goal[i]));
+        const t0 = performance.now();
+        let n = 0;
+        const step = (t: number) => {
+          const upto = Math.min(cells.length, Math.floor((t - t0) / stagger) + 1);
+          for (; n < upto; n++) set(cells[n], goal[n]);
+          if (n < cells.length) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      new ResizeObserver(() => {
+        // Freshly drawn and not played yet: start dark.
+        if (relayout() && !played) cells.forEach((c) => set(c, null));
+        play();
+      }).observe(root);
+      if (animate) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            visible = entries.some((e) => e.isIntersecting);
+            play();
+            if (played) io.disconnect();
+          },
+          { threshold: 0.35 },
+        );
+        io.observe(root);
+      }
+      return;
     }
 
     // Drawing: pointer down picks paint or erase from the first LED, dragging continues (as in the original).

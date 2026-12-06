@@ -11,7 +11,8 @@
 // Only videos in content/aviation/mentour-playlist.json count (the playlist's ids and lengths, copied from
 // YouTube by hand; add new videos at the end when the playlist grows). No ranking, no titles, nothing else from
 // the history: how many of the playlist's videos were watched, how many times in all, their hours (each watched
-// video's length once), the whole playlist's hours, and the months of the first and latest watch.
+// video's length once), the whole playlist's hours, the months of the first and latest watch, and `map`, one character
+// per playlist video in playlist order (1 watched, 0 not yet) for the card's LED grid (#514).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const args = process.argv.slice(2);
@@ -72,7 +73,7 @@ for (const item of history) {
 const hours = (seconds) => Math.round(seconds / 360) / 10;
 const stats = {
   _about:
-    'Written by scripts/mentour-from-history.mjs from a Takeout watch history: only videos in mentour-playlist.json. Hours = each watched video once.',
+    'Written by scripts/mentour-from-history.mjs from a Takeout watch history: only videos in mentour-playlist.json. Hours = each watched video once. map: one character per playlist video, in order (1 watched).',
   pulled: historyTo.slice(0, 10),
   playlist: playlist.videos.length,
   watched: watched.size,
@@ -81,6 +82,7 @@ const stats = {
   playlistHours: hours(playlist.videos.reduce((sum, [, s]) => sum + s, 0)),
   first: first.slice(0, 7),
   last: last.slice(0, 7),
+  map: playlist.videos.map(([id]) => (watched.has(id) ? '1' : '0')).join(''),
 };
 writeFileSync(OUT, JSON.stringify(stats, null, 2) + '\n');
 console.error(
