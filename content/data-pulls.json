@@ -133,6 +133,30 @@
    "docs": "content/anime/README.md"
   },
   {
+   "id": "mentour",
+   "name": "YouTube watch history (Mentour Pilot)",
+   "icon": "✈️",
+   "tabs": [
+    {
+     "id": "aviation",
+     "name": "Aviation"
+    }
+   ],
+   "source": "my YouTube history from takeout.google.com (the same file as the BOTW pull)",
+   "command": "node scripts/mentour-from-history.mjs watch-history.html",
+   "where": "my PC, when I feel like it",
+   "keeps": "which of the Aviation Accidents explained playlist's videos I watched (one light each, no titles), how many times in all, their hours, and the months of the first and latest one",
+   "never": "titles, rankings or anything else from my viewing history (the file itself stays out of git)",
+   "writes": [
+    "content/aviation/mentour-pilot.json"
+   ],
+   "date": {
+    "file": "content/aviation/mentour-pilot.json",
+    "field": "pulled"
+   },
+   "docs": "scripts/mentour-from-history.mjs"
+  },
+  {
    "id": "botw",
    "name": "YouTube watch history",
    "icon": "📼",

@@ -1,0 +1,124 @@
+---
+/**
+ * The Aviation tab's Mentour Pilot card (#514): how much of Mentour Pilot's "Aviation Accidents explained" playlist
+ * Deo has watched. One LED per video, in playlist order (the reusable LedMatrix, as a display): they light up left to
+ * right and top down the first time the card is on screen, green for watched, red for not yet. No ranking, no titles.
+ * The numbers: content/aviation/mentour-pilot.json, written by scripts/mentour-from-history.mjs from his YouTube
+ * watch history (a data pull, content/data-pulls.json). The words: content/aviation-mentour.md.
+ */
+import LedMatrix from './reusable/LedMatrix.astro';
+import stats from '../../content/aviation/mentour-pilot.json';
+import { Content as MentourText } from '../../content/aviation-mentour.md';
+
+const GREEN = '#3ddc84';
+const RED = '#ff3b3b';
+const month = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const day = (ymd: string) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// A near-square grid that grows with the playlist: 170 videos make 17 x 10.
+const cols = Math.ceil(Math.sqrt(stats.playlist * 1.7));
+const marks = [...stats.map].map((c) => (c === '1' ? 'G' : 'R')).join('');
+const pattern = Array.from({ length: Math.ceil(marks.length / cols) }, (_, r) => marks.slice(r * cols, (r + 1) * cols).padEnd(cols, '.'));
+const notYet = stats.playlist - stats.watched;
+---
+
+<section class="mentour-card" aria-labelledby="mentour-card-title">
+  <p class="mentour-card__kicker">Mentour Pilot</p>
+  <h3 class="mentour-card__title" id="mentour-card-title">Aviation Accidents Explained</h3>
+  <LedMatrix
+    readonly
+    animate
+    cols={cols}
+    rows={pattern.length}
+    pitch={26}
+    pattern={pattern}
+    palette={{ G: GREEN, R: RED }}
+    label={`One light per video of the playlist, in order: green for the ${stats.watched} I’ve watched, red for the ${notYet} I haven’t yet.`}
+    class="mentour-card__leds"
+  />
+  <ul class="mentour-card__legend">
+    <li><span class="mentour-card__dot" style={`--dot: ${GREEN}`} aria-hidden="true"></span> Watched</li>
+    <li><span class="mentour-card__dot" style={`--dot: ${RED}`} aria-hidden="true"></span> Not yet</li>
+  </ul>
+  <dl class="mentour-card__stats">
+    <div><dt>Watched</dt><dd dir="auto">{stats.watched} / {stats.playlist}</dd></div>
+    <div><dt>Hours watched</dt><dd dir="auto">{stats.hours} / {stats.playlistHours}</dd></div>
+    <div><dt>Plays</dt><dd dir="auto">{stats.views}</dd></div>
+    <div><dt>First one</dt><dd>{month(stats.first)}</dd></div>
+  </dl>
+  <p class="mentour-card__note">From my YouTube watch history, as of {day(stats.pulled)}.</p>
+  <div class="mentour-card__text"><MentourText /></div>
+</section>
+
+<!-- Inline (not bundled): the site's shared CSS sits at its budget, and only the Aviation tab uses this. -->
+<style is:inline>
+  .mentour-card {
+    max-width: 40rem;
+    margin: 1.75rem auto;
+  }
+  .mentour-card__kicker {
+    margin: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #39c5bb;
+  }
+  .mentour-card__title {
+    margin: 0.1rem 0 0.75rem;
+    text-align: center;
+  }
+  .mentour-card__leds {
+    margin: 0;
+  }
+  .mentour-card__legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+  .mentour-card__dot {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 6px var(--dot);
+    vertical-align: baseline;
+  }
+  .mentour-card__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 0.6rem;
+    margin: 0.9rem 0 0;
+    padding: 0.8rem 0.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  .mentour-card__stats dt,
+  .mentour-card__note {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+  .mentour-card__stats dt {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .mentour-card__stats dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .mentour-card__note {
+    margin: 0.5rem 0 0;
+    text-align: center;
+  }
+  .mentour-card__text {
+    margin-top: 1rem;
+  }
+</style>
