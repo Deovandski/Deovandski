@@ -168,6 +168,11 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'foodie',
+    to: 'influencer',
+    lead: 'Technically being an influencer, but minus the toxic side of social media, I’d say.',
+  },
+  {
+    from: 'foodie',
     to: 'traveler',
     lead: 'Where I’ve been, and how I plan a trip.',
   },
@@ -212,7 +217,7 @@ export const TAB_LINKS: TabLink[] = [
   {
     from: 'influencer',
     to: 'foodie',
-    lead: 'The one leftover from my influencer days:',
+    lead: 'The one leftover from my influencer days: Google Maps is its own thing, with 10 million+ views too.',
     after:
       'It stayed because it’s useful, not me monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human going about his day. No triangulating, no snooping, no bothering me.',
   },
@@ -233,6 +238,7 @@ export const TAB_LINKS: TabLink[] = [
     to: 'influencer',
     lead: 'That very facet later became the Influencer and Author sides of me.',
   },
+  { from: 'miku', to: 'tattoo', lead: 'I have a Hatsune Miku tattoo!' },
   {
     from: 'multilingual',
     to: 'author',

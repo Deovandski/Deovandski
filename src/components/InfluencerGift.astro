@@ -1,0 +1,45 @@
+---
+/**
+ * "A gift from “Influencer Deo”" (#522): the closing section on the Miku and Fishing tabs, holding the Shorts the
+ * influencer facet left behind. One source for both: the heading here, the words in content/influencer-gift.md, and
+ * the videos (reusable YouTube cards) in the slot, side by side when there's room and centred.
+ *
+ *   <InfluencerGift id="fishing-gift"><YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short /></InfluencerGift>
+ */
+import { Content as GiftText } from '../../content/influencer-gift.md';
+
+interface Props {
+  /** Unique on the page; the heading's id is `${id}-title`. */
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<section class="influencer-gift" id={id} aria-labelledby={`${id}-title`}>
+  <h3 id={`${id}-title`}>A gift from “Influencer Deo”</h3>
+  <div class="influencer-gift__text"><GiftText /></div>
+  <div class="influencer-gift__videos"><slot /></div>
+</section>
+
+<style>
+  .influencer-gift {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(190, 200, 209, 0.12);
+  }
+  .influencer-gift h3 {
+    margin: 0 0 0.5rem;
+    font-size: var(--step-1);
+  }
+  .influencer-gift__videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem));
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .influencer-gift__videos > :global(*) {
+    width: 100%;
+    margin-inline: 0;
+  }
+</style>

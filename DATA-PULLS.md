@@ -15,7 +15,7 @@ and on `/debug/` (the day it was last pulled).
 | Google Takeout (health) | Cycling, Biomarker Lab, Gym | [TAKEOUT.md](TAKEOUT.md) |
 | GitHub | Project Management | the top of [scripts/github-stats.mjs](scripts/github-stats.mjs) |
 | MyAnimeList | Anime | [content/anime/README.md](content/anime/README.md) |
-| YouTube watch history (Mentour Pilot) | Aviation | the top of [scripts/mentour-from-history.mjs](scripts/mentour-from-history.mjs) |
+| YouTube watch history (Mentour Pilot) | Aviation | [content/aviation/README.md](content/aviation/README.md) |
 | YouTube watch history | BOTW | the top of [scripts/botw-from-history.mjs](scripts/botw-from-history.mjs) |
 | Google Maps reviews | Foodie | the top of [scripts/foodie.mjs](scripts/foodie.mjs) |
 
