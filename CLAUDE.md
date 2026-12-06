@@ -357,6 +357,27 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
   (graph or table) and a lamp per repo. There's no repo picker.
 - **Kanban board columns** would need a token with `read:project`; not pulled today.
 
+## GitHub Tracker (/github-tracker/, #526)
+
+Every open issue and pull request across Deo's own repos (forks left out), live: in the header after Facet Charts, and the
+first button in Project Management's Links box. `src/pages/github-tracker.astro` over the reusable `GitHubTracker`.
+
+- **Nothing until the button:** "Fetch Latest Info" makes the visitor's browser call GitHub's public API with no key (60
+  calls an hour, 10 searches a minute): the repos (to leave forks out), each repo's latest Actions runs on its main branch
+  (one call per repo, archived ones skipped), then a search for open issues and one for open pull requests, page by page.
+  About 25 calls for 21 repos. Nothing runs at build time and nothing is saved; PRIVACY.md says so.
+- **The builds card, on top:** green when every main branch with builds passes; red with each failing workflow (repo,
+  workflow, run number, when) linking to its run. A repo fails when any workflow's latest finished run on the default
+  branch failed, timed out or couldn't start; chips count passing, failing, running and repos without builds. If the
+  hourly limit runs low, it checks what fits and says how many it skipped.
+- **The debug log:** a black terminal (TerminalScreen's colours) prints each call as it happens: address, status, time,
+  items, rate limit left. It's machine output: English, left to right, `translate="no"`.
+- **The lists:** two trees, repos with open issues, then repos with open pull requests; a repo is a branch (A to Z, with its
+  count), each issue or pull request a leaf (number, title, labels, draft, last update) linking to GitHub. The words around
+  them are in the component's hidden strings, so they're translated; titles and labels come live from GitHub, as written.
+- **Used up the limit?** It says when GitHub will take calls again. A token would lift it, but a token can't live in a page,
+  so there isn't one.
+
 ## MyAnimeList list (Anime tab)
 
 The Anime tab reads `content/anime/mal.json`, Deo's MyAnimeList list, a data pull like Steam and GitHub:
@@ -399,7 +420,7 @@ get the drop-down then); Esc, a press outside or following a link closes it.
 
 ## Survival guide (/survival/, #344)
 
-The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs, Facet Charts; #360, #401, #505): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
+The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs, Facet Charts, GitHub Tracker; #360, #401, #505, #526): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
 FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalScene` of pixel Deo in survival mode.
 
 - **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual

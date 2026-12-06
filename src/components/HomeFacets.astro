@@ -461,7 +461,11 @@ const theaterLinks = {
     { href: 'http://casteloroger.blogspot.com/2011/05/verdadeira-historia-do-bar-caboclo.html', label: 'The real story of the Bar Caboclo (in Portuguese)' },
   ],
 } satisfies Record<string, LinkItem[]>;
-const pmLinks: LinkItem[] = [{ href: 'https://www.onecalendar.nl/', label: 'OneCalendar' }];
+// Project Management's Links box: the GitHub Tracker page first (#526), then OneCalendar.
+const pmLinks: LinkItem[] = [
+  { href: url('/github-tracker/'), label: 'GitHub Tracker' },
+  { href: 'https://www.onecalendar.nl/', label: 'OneCalendar' },
+];
 const gymLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-1-afterword-2022', label: 'Vol. 1 afterword' },
@@ -981,7 +985,7 @@ const { only } = Astro.props;
       </p>
     </div>
     <TabSeeAlso from="pm" to="hacks" />
-    <p class="ranking-lede pm-boards-lede">I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped.</p>
+    <p class="ranking-lede pm-boards-lede">I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.</p>
     <ul class="boards">
       {
         boards.map((b) => (

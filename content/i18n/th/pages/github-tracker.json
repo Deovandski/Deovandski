@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{items} issue ที่เปิดอยู่ใน {repos} รีโพ"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "ฉบับร่าง"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "ทุก issue และ pull request ที่ยังเปิดอยู่ในรีโพ GitHub ของ Deovandski ดึงสดจาก GitHub"
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "ไม่มี pull request ที่เปิดอยู่เลย"
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> ดึงข้อมูลล่าสุด"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "กำลังถาม GitHub…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "ไม่มีบิลด์ {n}"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> รีโพที่มี pull request เปิดอยู่"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "ไม่มีรีโพไหนรันบิลด์บน GitHub Actions"
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "ทุกอย่างที่ยังเปิดอยู่ในรีโพของผม ตรงจาก GitHub กด “ดึงข้อมูลล่าสุด” แล้วดูคำขอถูกส่งออกไป จากนั้นการ์ดจะบอกว่ามีรีโพไหนที่บิลด์บนสาขาหลักล้มเหลวหรือไม่ และด้านล่างคือรีโพที่มี issue เปิดอยู่ กับรีโพที่มี pull request เปิดอยู่"
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "กำลังรัน {n}"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "ตัวติดตาม GitHub | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub ไม่ตอบ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "ผ่าน {n}"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} รีโพมีบิลด์ล้มเหลวบนสาขาหลัก"
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "ทุกสาขาหลักที่มีบิลด์ผ่านหมด"
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> บิลด์บนสาขาหลัก"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "โควตา GitHub ของการเชื่อมต่อนี้หมดแล้ว ลองใหม่หลัง {time}"
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "เบราว์เซอร์ของคุณถาม API สาธารณะของ GitHub โดยตรง เฉพาะตอนที่คุณกดปุ่ม ไม่มีอะไรถูกบันทึก GitHub อนุญาต 60 คำขอต่อชั่วโมงต่อการเชื่อมต่อ และการดึงหนึ่งครั้งใช้ประมาณ 25 จึงดึงได้สองครั้งต่อชั่วโมง"
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "ล้มเหลว {n}"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "รัน #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> รีโพที่มี issue เปิดอยู่"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{items} pull request ที่เปิดอยู่ใน {repos} รีโพ"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "ไม่ได้ตรวจ {n}: โควตารายชั่วโมงของ GitHub เหลือน้อย"
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "1 รีโพมีบิลด์ล้มเหลวบนสาขาหลัก"
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "ไม่มี issue ที่เปิดอยู่เลย เยี่ยม"
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "อัปเดตล่าสุดเมื่อ {time}"
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "อัปเดต{when}"
+ }
+}

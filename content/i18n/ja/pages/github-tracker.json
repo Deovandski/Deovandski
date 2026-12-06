@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{repos} 個のリポジトリに未解決の issue が {items} 件"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "下書き"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "Deovandski の GitHub リポジトリ全体の、未解決の issue とプルリクエストすべて。GitHub からライブで取得。"
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "未解決のプルリクエストはどこにもない。"
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> 最新情報を取得"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "GitHub に問い合わせ中…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "ビルドなし {n}"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> 未解決のプルリクエストがあるリポジトリ"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "GitHub Actions でビルドを回しているリポジトリはない。"
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "俺のリポジトリでまだ開いているもの全部を、GitHub から直接。「最新情報を取得」を押して、リクエストが飛んでいくのを見てくれ。それからカードが、どこかのリポジトリのメインブランチでビルドが失敗していないかを教えてくれて、その下に未解決の issue があるリポジトリと、未解決のプルリクエストがあるリポジトリが並ぶ。"
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "実行中 {n}"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "GitHub トラッカー | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub から応答がない。接続を確認して、もう一度試してくれ。"
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "成功 {n}"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} 個のリポジトリのメインブランチでビルドが失敗している。"
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "ビルドのあるメインブランチは全部成功している。"
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> メインブランチのビルド"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "この接続の GitHub の上限に達した。{time} 以降にもう一度試してくれ。"
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "ボタンを押したときだけ、ブラウザが GitHub の公開 API に直接問い合わせる。何も保存しない。GitHub が許すのは接続ごとに 1 時間 60 回で、1 回の取得で約 25 回使うから、1 時間に 2 回取得できる。"
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "失敗 {n}"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "実行 #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> 未解決の issue があるリポジトリ"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{repos} 個のリポジトリに未解決のプルリクエストが {items} 件"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n} 個は未チェック：GitHub の 1 時間の上限が足りなくなった。"
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "1 個のリポジトリのメインブランチでビルドが失敗している。"
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "未解決の issue はどこにもない。いいね。"
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "{time} 時点で最新。"
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "{when}に更新"
+ }
+}
