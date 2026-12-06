@@ -235,7 +235,8 @@ only a link to its page (`PanelLink`), and fetches the panel from there the firs
 - **Scripts come with the panel** (Astro writes each component's `<script>` where the component is used) and run once it's
   in place; the tree's events (`tabchange`, `facetopen`, `gimmick:open`, `switch:select`) wait until then. A component
   used by more than one tab must be safe to start again: an **inline** script runs again for every tab that brings it,
-  so it skips elements it already set up (a `data-…-ready` mark); a script **from a file** runs only once per page, so
+  so it skips elements it already set up (a `data-…-ready` mark), and adds a page-wide listener only once (SeeAlso's More
+  listener marks `<html data-see-also-ready>`, #520: two listeners open and shut a box in one click); a script **from a file** runs only once per page, so
   it also sets up what arrives later on `panel:loaded` (an event the panel sends, bubbling, once its scripts have run),
   as `GimmickPlay` and `LedMatrix` do. Never let a component's script depend on another tab being on the page.
 - **No `<noscript>` comes along** (#518): the fetched page is parsed with scripting off, so its `<noscript>` blocks would
