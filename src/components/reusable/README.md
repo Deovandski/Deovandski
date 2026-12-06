@@ -29,6 +29,7 @@ and a project without translations just shows the English.
 | [AlertLink.astro](AlertLink.astro) | A loud, warning-style banner that is one big link: hazard tape top and bottom, an icon, a short message and an arrow. | Home page, under the King of Hues: "Go play Sinoi the Fisherman!" (#507) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board Games and Card Games tabs (one banner per game, #117); Cooking (through DayGallery) |
 | [WinLossMeter.astro](WinLossMeter.astro) | A win/loss record on a glass tube: a colour spectrum from Win to Loss, and an LED inside the glass where the record falls (a white-hot centre with a soft, diffuse glow in that spot's colour). Off: dim glass, no light. `role="meter"` with a spoken reading ("mostly losses"). | Board Games and Card Games tabs: inside each game's banner on a wide screen, under it on a phone (#364, #487) |
+| [FlightProgress.astro](FlightProgress.astro) | How far along something is, as an airliner's seatback moving map: a curved route on a dark chart, the flown part solid and glowing, the rest dashed, a little plane (blinking beacon) where the progress is, the two ends named like airports, and a row of flight-info cells. Worked out at build time, no script. `role="meter"` with a spoken sentence. Built new here. | Aviation tab: the Mentour Pilot card (#514) |
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
@@ -1536,6 +1537,41 @@ import SurvivalBanner from './reusable/SurvivalBanner.astro';
 | `class` | none | Extra class. |
 
 Theme with `--survival-banner-accent` (default `#2ec4b6`). Copy `SurvivalScene.astro` and `pixel-deo/` along with it.
+
+## FlightProgress
+
+```astro
+---
+import FlightProgress from './reusable/FlightProgress.astro';
+---
+<FlightProgress
+  done={155}
+  total={170}
+  kicker="Mentour Pilot"
+  title="Aviation Accidents explained"
+  spoken="155 of 170 videos watched"
+  from={{ big: 'May 2022', small: 'First watch' }}
+  to={{ big: '170 videos', small: 'The whole playlist' }}
+  stats={[{ label: 'Watched', value: '155 of 170' }, { label: 'Hours', value: '96.7' }]}
+  note="As of November 20, 2026"
+><p>Why I watch it.</p></FlightProgress>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `done` / `total` | (required) | How far along, and the whole trip. The plane sits at `done / total`, clamped to 0–1. |
+| `title` | (required) | The card's heading (an `h3`). |
+| `kicker` | none | A small line above the title. |
+| `spoken` | `"{done} of {total}"` | The sentence a screen reader hears for the map (`role="meter"`). |
+| `from` / `to` | (required) | The two ends, each `{ big, small? }`: the "airport code" line and the line under it. |
+| `stats` | `[]` | Flight-info cells, `{ label, value }`, in order. |
+| `note` | none | A small line at the bottom of the screen ("As of …"). |
+| `class` | none | Extra class. |
+
+The default slot shows under the screen. The plane's spot and heading are measured along the curve when the site builds.
+The map runs left to right on right-to-left pages too, so the trail matches "from" and "to". Theme with `--fp-screen`,
+`--fp-ink`, `--fp-dim`, `--fp-trail` (`#39c5bb`), `--fp-ahead`, `--fp-beacon` (`#e12885`), `--fp-border` and `--fp-width`
+(`40rem`). The beacon blinks; reduced motion stops it.
 
 ## WinLossMeter
 

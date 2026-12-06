@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import GimmickPlay from './GimmickPlay.astro';
 import TabSeeAlso from './TabSeeAlso.astro';
+import MentourCard from './MentourCard.astro';
 import ThemeGallery from './reusable/ThemeGallery.astro';
 import DayGallery from './reusable/DayGallery.astro';
 import BannerGallery from './reusable/BannerGallery.astro';
@@ -1069,6 +1070,7 @@ const { only } = Astro.props;
       <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
     </div>
     <TabSeeAlso from="aviation" to={['family', 'traveler']} />
+    <MentourCard />
   </Fragment>
       ) : (
         <PanelLink id="aviation" />

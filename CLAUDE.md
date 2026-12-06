@@ -357,7 +357,7 @@ shows served from `/anime-duels.json`). Every top 39 title must match a show in 
 
 ## Data pulls (one list)
 
-Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history, the Google Maps reviews) is listed once, in
+Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history (BOTW, and the Aviation tab's Mentour Pilot card), the Google Maps reviews) is listed once, in
 `content/data-pulls.json` (#401): where it comes from, the command, what it keeps, what it never keeps, the files it writes,
 which field holds the day it was pulled, and the file with the full steps. The Tech Specs page shows a card per pull
 (through `src/lib/pulls.ts`), `scripts/stats.mjs` reads the dates for `/debug/`, and [DATA-PULLS.md](DATA-PULLS.md) points

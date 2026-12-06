@@ -1,0 +1,34 @@
+---
+/**
+ * The Aviation tab's Mentour Pilot card (#514): how much of Mentour Pilot's "Aviation Accidents explained" playlist
+ * Deo has watched, as an in-flight map (the reusable FlightProgress), with his words under it. No ranking.
+ * The numbers: content/aviation/mentour-pilot.json, written by scripts/mentour-from-history.mjs from his YouTube
+ * watch history (a data pull, content/data-pulls.json). The words: content/aviation-mentour.md.
+ */
+import FlightProgress from './reusable/FlightProgress.astro';
+import stats from '../../content/aviation/mentour-pilot.json';
+import { Content as MentourText } from '../../content/aviation-mentour.md';
+
+const month = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const day = (ymd: string) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const pct = Math.round((stats.watched / stats.playlist) * 100);
+---
+
+<FlightProgress
+  done={stats.watched}
+  total={stats.playlist}
+  kicker="Mentour Pilot"
+  title="Aviation Accidents Explained"
+  spoken={`${stats.watched} of the ${stats.playlist} videos in the playlist watched (${pct}%).`}
+  from={{ big: month(stats.first), small: 'First one watched' }}
+  to={{ big: `${stats.playlist} videos`, small: 'The whole playlist' }}
+  stats={[
+    { label: 'Watched', value: `${stats.watched} / ${stats.playlist}` },
+    { label: 'Hours watched', value: `${stats.hours} / ${stats.playlistHours}` },
+    { label: 'Plays', value: `${stats.views}` },
+    { label: 'Latest', value: month(stats.last) },
+  ]}
+  note={`From my YouTube watch history, as of ${day(stats.pulled)}.`}
+>
+  <MentourText />
+</FlightProgress>
