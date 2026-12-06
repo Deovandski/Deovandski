@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{items} issue مفتوحة في {repos} مستودعات"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "مسودة"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "كل issue وطلب سحب مفتوح في مستودعات Deovandski على GitHub، يُجلب مباشرة من GitHub."
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "لا توجد طلبات سحب مفتوحة في أي مكان."
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> جلب أحدث المعلومات"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "جارٍ سؤال GitHub…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "{n} بلا بناء"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> مستودعات فيها طلبات سحب مفتوحة"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "لا يشغّل أي مستودع بناءً على GitHub Actions."
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "كل ما زال مفتوحًا في مستودعاتي، مباشرة من GitHub. اضغط «جلب أحدث المعلومات» وشاهد الطلبات وهي تخرج. بعدها تخبرك بطاقة إن كان الفرع الرئيسي لأي مستودع فيه بناء فاشل، وتحتها المستودعات التي فيها issues مفتوحة، والمستودعات التي فيها طلبات سحب مفتوحة."
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "{n} قيد التشغيل"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "متتبّع GitHub | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "لم يردّ GitHub. تحقّق من اتصالك وحاول مرة أخرى."
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "{n} ناجح"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} مستودعات فيها بناء فاشل على فرعها الرئيسي."
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "كل فرع رئيسي فيه بناء ينجح."
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> بناء الفرع الرئيسي"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "انتهى حدّ GitHub لهذا الاتصال. حاول مرة أخرى بعد {time}."
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "متصفحك يسأل واجهة GitHub العامة مباشرة، فقط عندما تضغط الزر. لا يُحفظ شيء. يسمح GitHub بـ 60 طلبًا من هذا النوع في الساعة لكل اتصال، والجلب الواحد يستهلك نحو 25، فيكفي لمرتين في الساعة."
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "{n} فاشل"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "تشغيل #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> مستودعات فيها issues مفتوحة"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{items} طلب سحب مفتوح في {repos} مستودعات"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n} لم تُفحص: قارب حدّ GitHub في الساعة على النفاد."
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "مستودع واحد فيه بناء فاشل على فرعه الرئيسي."
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "لا توجد issues مفتوحة في أي مكان. رائع."
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "محدّث حتى {time}."
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "حُدّث {when}"
+ }
+}

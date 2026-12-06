@@ -551,6 +551,10 @@
   "en": "Claude reviews it first",
   "t": "まず Claude がレビュー"
  },
+ "66b5d1d343ac": {
+  "en": "\nAnyone can open an issue or a pull request. When someone other than me proposes a change, it's flagged for me to talk with them first, and\n        nobody, human or agent, runs its code until I've reviewed it myself. It's a safety rule for a site where agents write code: a proposal can't\n        slip something into the site, or onto anyone's computer, unread.\n",
+  "t": "issue やプルリクエストは誰でも出せる。俺以外の誰かが変更を提案したら、まず俺がその人と話すためにフラグが立つ。そして俺が自分でレビューするまでは、人間でもエージェントでも、誰もそのコードを実行しない。エージェントがコードを書くサイトのための安全ルールだ。提案が、誰にも読まれないまま何かをサイトや誰かのパソコンに忍び込ませることはできない。"
+ },
  "66f5957df734": {
   "en": "Push to main",
   "t": "main に push"

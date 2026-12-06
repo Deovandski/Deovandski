@@ -71,6 +71,7 @@ and a project without translations just shows the English.
 | [HoursOrbits.astro](HoursOrbits.astro) | Hours as a solar system: the total is the sun, each category a planet sized by its hours with its top items as moons; press a planet to fly in and see every item as a moon. | Gamer tab (a view of Hours by category) |
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
+| [GitHubTracker.astro](GitHubTracker.astro) | Every open issue and pull request across one GitHub account's repos, on demand: a Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), a card on top that says whether any repo's main branch has a failing build, then two tree lists (repos with open issues, repos with open pull requests). Public API, no key, nothing saved. Built new here. | GitHub Tracker page (#526) |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
 | [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481) |
 | [Breadcrumb.astro](Breadcrumb.astro) | A one-line breadcrumb trail that fits its width: the text shrinks to fit, and below a smallest size (11px) the items are cut with "…" instead (full text on hover). Drawn from `items`, or filled by a script. | The home page tab header (#266) |
@@ -282,6 +283,32 @@ never be the only cue: each view has a list or caption with every name and numbe
 The runtime ones read every word from the page (their lists and a hidden strings block), so
 translated pages need nothing extra. Theming: `--pie-*`, `--sphere-*`, `--orbits-*`, `--days-*`,
 `--shelf-*` (see the comment at the top of each file).
+
+## GitHubTracker
+
+```astro
+---
+import GitHubTracker from './reusable/GitHubTracker.astro';
+---
+<GitHubTracker user="Deovandski" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `user` | `"Deovandski"` | The GitHub account whose own repos are tracked. |
+| `forks` | `false` | Count forks too. |
+| `class` | none | Extra class. |
+
+Nothing is fetched until the visitor presses **Fetch Latest Info**. Then the browser calls GitHub's public API, with no key:
+the account's repos (`/users/{user}/repos`, to leave forks out), each repo's latest Actions runs on its default branch
+(`/repos/{repo}/actions/runs`, four at a time, archived repos skipped), then `/search/issues` for open issues and for open
+pull requests, page by page (about 25 calls for 21 repos; GitHub allows 60 an hour per connection). The **builds card** on
+top is green when every main branch with builds passes, red with each failing workflow linking to its run, and counts
+passing, failing, running and repos without builds; if the limit runs low it checks what fits and says how many it skipped. A black terminal logs each call live
+(TerminalScreen's colours, machine output in English, left to right). Then two trees: a branch per repo (A to Z, with its
+count), a leaf per issue or pull request (number, title linking to GitHub, labels in their colours, Draft, "updated …" in
+the page's language). A used-up limit says when to try again. Its words live in the hidden `.ght__strings`. Nothing is
+saved. Theme with `--ght-accent`, `--ght-ink`, `--ght-muted`, `--ght-line` and the `--ght-term-*` colours.
 
 ## LinkMap
 

@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "저장소 {repos}곳에 열린 이슈 {items}개"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "초안"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "Deovandski의 GitHub 저장소 전체에서 열린 이슈와 풀 리퀘스트 전부, GitHub에서 실시간으로."
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "열린 풀 리퀘스트가 하나도 없어."
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> 최신 정보 가져오기"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "GitHub에 물어보는 중…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "빌드 없음 {n}"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> 열린 풀 리퀘스트가 있는 저장소"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "GitHub Actions로 빌드를 돌리는 저장소가 없어."
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "내 저장소에서 아직 열려 있는 모든 것, GitHub에서 바로. '최신 정보 가져오기'를 누르고 요청이 나가는 걸 지켜봐. 그다음 카드가 어느 저장소의 메인 브랜치 빌드가 실패했는지 알려주고, 그 아래에 열린 이슈가 있는 저장소와 열린 풀 리퀘스트가 있는 저장소가 나와."
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "실행 중 {n}"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "GitHub 트래커 | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub가 응답하지 않아. 연결을 확인하고 다시 시도해 줘."
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "통과 {n}"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "저장소 {n}곳의 메인 브랜치 빌드가 실패했어."
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "빌드가 있는 메인 브랜치는 전부 통과 중이야."
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> 메인 브랜치 빌드"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "이 연결의 GitHub 한도를 다 썼어. {time} 이후에 다시 시도해 줘."
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "버튼을 눌렀을 때만 브라우저가 GitHub의 공개 API에 직접 물어봐. 아무것도 저장하지 않아. GitHub는 연결당 시간에 60번까지 허용하고, 한 번 가져오는 데 25번쯤 쓰니까 한 시간에 두 번 가져올 수 있어."
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "실패 {n}"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "실행 #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> 열린 이슈가 있는 저장소"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "저장소 {repos}곳에 열린 풀 리퀘스트 {items}개"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n}곳 확인 못 함: GitHub의 시간당 한도가 부족해."
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "저장소 1곳의 메인 브랜치 빌드가 실패했어."
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "열린 이슈가 하나도 없어. 좋아."
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "{time} 기준 최신."
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "{when} 업데이트"
+ }
+}

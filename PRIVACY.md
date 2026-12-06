@@ -56,6 +56,11 @@ low. None of it is sent anywhere, and only the marked spots and a running timer 
 **Photo shoot.** The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.
 Saving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.
 
+**GitHub Tracker.** The GitHub Tracker page (`/github-tracker/`) asks GitHub's public API (`api.github.com`) for my
+repositories, their latest builds and their open issues and pull requests, straight from your browser, but only when you press Fetch Latest
+Info. GitHub sees those requests like any visit to github.com (your connection's address and your browser); nothing else
+is sent, and nothing is saved.
+
 **Stats for nerds.** The debug page (Settings › DEBUG, `/debug/`) shows what your browser tells the page about itself:
 browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.
 Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (`stats.json`) and

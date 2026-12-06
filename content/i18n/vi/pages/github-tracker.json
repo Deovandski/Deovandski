@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{items} issue còn mở trong {repos} kho"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "Bản nháp"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "Mọi issue và pull request còn mở trong các kho GitHub của Deovandski, lấy trực tiếp từ GitHub."
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "Không còn pull request nào mở."
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Lấy thông tin mới nhất"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "Đang hỏi GitHub…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "{n} không có build"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Kho có pull request còn mở"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "Không kho nào chạy build trên GitHub Actions."
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "Mọi thứ còn mở trong các kho của tôi, lấy thẳng từ GitHub. Bấm Lấy thông tin mới nhất và xem các lệnh gọi được gửi đi. Sau đó một thẻ cho bạn biết có kho nào bị lỗi build trên nhánh chính không, và bên dưới là các kho có issue còn mở và các kho có pull request còn mở."
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "{n} đang chạy"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "Trình theo dõi GitHub | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub không trả lời. Hãy kiểm tra kết nối và thử lại."
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "{n} qua"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} kho bị lỗi build trên nhánh chính."
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "Mọi nhánh chính có build đều đang qua."
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Build trên nhánh chính"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "Đã hết giới hạn GitHub cho kết nối này. Hãy thử lại sau {time}."
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "Trình duyệt của bạn hỏi trực tiếp API công khai của GitHub, chỉ khi bạn bấm nút. Không có gì được lưu. GitHub cho phép 60 lệnh gọi mỗi giờ cho mỗi kết nối, và một lần lấy dùng khoảng 25, nên đủ cho hai lần mỗi giờ."
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "{n} lỗi"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "lần chạy #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Kho có issue còn mở"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{items} pull request còn mở trong {repos} kho"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n} chưa kiểm tra: giới hạn theo giờ của GitHub sắp hết."
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "1 kho bị lỗi build trên nhánh chính."
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "Không còn issue nào mở. Tuyệt."
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "Đã cập nhật lúc {time}."
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "cập nhật {when}"
+ }
+}

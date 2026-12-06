@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{items} issues ouvertes dans {repos} dépôts"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "Brouillon"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "Toutes les issues et pull requests ouvertes dans les dépôts GitHub de Deovandski, récupérées en direct depuis GitHub."
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "Aucune pull request ouverte nulle part."
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Récupérer les dernières infos"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "Je demande à GitHub…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "{n} sans builds"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Dépôts avec des pull requests ouvertes"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "Aucun dépôt ne lance de builds sur GitHub Actions."
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "Tout ce qui est encore ouvert dans mes dépôts, directement depuis GitHub. Appuie sur Récupérer les dernières infos et regarde les appels partir. Ensuite, une carte te dit si la branche principale d’un dépôt a un build en échec, et en dessous viennent les dépôts avec des issues ouvertes et ceux avec des pull requests ouvertes."
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "{n} en cours"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "Suivi GitHub | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub n’a pas répondu. Vérifie ta connexion et réessaie."
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "{n} réussis"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} dépôts ont un build en échec sur leur branche principale."
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "Toutes les branches principales avec des builds passent."
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Builds de la branche principale"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "La limite GitHub de cette connexion est épuisée. Réessaie après {time}."
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "Ton navigateur interroge directement l’API publique de GitHub, seulement quand tu appuies sur le bouton. Rien n’est enregistré. GitHub autorise 60 de ces appels par heure et par connexion, et une récupération en utilise environ 25 : de quoi en faire deux par heure."
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "{n} en échec"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "exécution #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Dépôts avec des issues ouvertes"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{items} pull requests ouvertes dans {repos} dépôts"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n} non vérifiés : la limite horaire de GitHub devenait trop basse."
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "1 dépôt a un build en échec sur sa branche principale."
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "Aucune issue ouverte nulle part. Joli."
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "À jour à {time}."
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "mis à jour {when}"
+ }
+}

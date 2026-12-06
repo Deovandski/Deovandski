@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{repos} 个仓库中有 {items} 个未关闭的 issue"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "草稿"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "Deovandski 所有 GitHub 仓库里每个未关闭的 issue 和拉取请求，实时从 GitHub 获取。"
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "哪里都没有未关闭的拉取请求。"
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> 获取最新信息"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "正在询问 GitHub…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "{n} 个没有构建"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> 有未关闭拉取请求的仓库"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "没有任何仓库在 GitHub Actions 上运行构建。"
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "我所有仓库里还没关闭的一切，直接来自 GitHub。按下“获取最新信息”，看着请求一个个发出去。然后一张卡片告诉你有没有哪个仓库的主分支构建失败，下面是有未关闭 issue 的仓库，以及有未关闭拉取请求的仓库。"
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "{n} 个运行中"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "GitHub 追踪器 | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub 没有回应。请检查网络后再试。"
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "{n} 个通过"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} 个仓库的主分支构建失败。"
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "所有有构建的主分支都通过了。"
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> 主分支构建"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "这个连接的 GitHub 额度已用完。请在 {time} 之后再试。"
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "只有在你按下按钮时，你的浏览器才会直接请求 GitHub 的公开 API。什么都不会保存。GitHub 每个连接每小时允许 60 次这样的请求，一次获取大约用掉 25 次，所以一小时能获取两次。"
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "{n} 个失败"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "运行 #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> 有未关闭 issue 的仓库"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{repos} 个仓库中有 {items} 个未关闭的拉取请求"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n} 个未检查：GitHub 的每小时额度不够了。"
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "1 个仓库的主分支构建失败。"
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "哪里都没有未关闭的 issue。不错。"
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "截至 {time} 已是最新。"
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "{when}更新"
+ }
+}

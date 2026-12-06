@@ -551,6 +551,10 @@
   "en": "Claude reviews it first",
   "t": "Claude 先审查"
  },
+ "66b5d1d343ac": {
+  "en": "\nAnyone can open an issue or a pull request. When someone other than me proposes a change, it's flagged for me to talk with them first, and\n        nobody, human or agent, runs its code until I've reviewed it myself. It's a safety rule for a site where agents write code: a proposal can't\n        slip something into the site, or onto anyone's computer, unread.\n",
+  "t": "任何人都可以提 issue 或拉取请求。当有人（不是我）提出修改时，会先被标记出来，由我先和对方谈；在我亲自审查之前，任何人，无论是人还是智能体，都不会运行其中的代码。这是一个由智能体写代码的网站的安全规则：一个提议不能在没人读过的情况下，把东西偷偷塞进网站或任何人的电脑。"
+ },
  "66f5957df734": {
   "en": "Push to main",
   "t": "推送到 main"

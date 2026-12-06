@@ -1,0 +1,114 @@
+{
+ "22f9fde0a6ff": {
+  "en": "{items} open issues in {repos} repos",
+  "t": "{repos} रिपॉज़िटरी में {items} खुले issues"
+ },
+ "23d33e22acfc": {
+  "en": "Draft",
+  "t": "ड्राफ़्ट"
+ },
+ "24bd6cfc8944": {
+  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
+  "t": "Deovandski के GitHub रिपॉज़िटरी में हर खुला issue और pull request, सीधे GitHub से।"
+ },
+ "2d9b2feecfec": {
+  "en": "No open pull requests anywhere.",
+  "t": "कहीं कोई खुला pull request नहीं।"
+ },
+ "2faef65c3053": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> Fetch Latest Info",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">⟳</span> ताज़ा जानकारी लाओ"
+ },
+ "313d0e111671": {
+  "en": "Asking GitHub…",
+  "t": "GitHub से पूछ रहे हैं…"
+ },
+ "336fd374b37e": {
+  "en": "{n} without builds",
+  "t": "{n} बिना बिल्ड"
+ },
+ "403d2f172b89": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> खुले pull requests वाले रिपॉज़िटरी"
+ },
+ "43d4681b8ebd": {
+  "en": "None of the repos run builds on GitHub Actions.",
+  "t": "कोई भी रिपॉज़िटरी GitHub Actions पर बिल्ड नहीं चलाता।"
+ },
+ "51bab9617e95": {
+  "en": "\nEverything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then\n    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the\n    repos with open pull requests.\n",
+  "t": "मेरे रिपॉज़िटरी में जो कुछ अभी भी खुला है, सीधे GitHub से। ताज़ा जानकारी लाओ दबाओ और कॉल्स जाते देखो। फिर एक कार्ड बताता है कि किसी रिपॉज़िटरी की मुख्य ब्रांच पर बिल्ड फ़ेल तो नहीं, और उसके नीचे खुले issues वाले रिपॉज़िटरी और खुले pull requests वाले रिपॉज़िटरी आते हैं।"
+ },
+ "54e75a80937d": {
+  "en": "{n} running",
+  "t": "{n} चल रहे"
+ },
+ "5bbf016a7838": {
+  "en": "GitHub Tracker | Deovandski",
+  "t": "GitHub ट्रैकर | Deovandski"
+ },
+ "6dd67a88b84a": {
+  "en": "GitHub didn’t answer. Check your connection and try again.",
+  "t": "GitHub ने जवाब नहीं दिया। अपना कनेक्शन देखो और फिर कोशिश करो।"
+ },
+ "762746ed1901": {
+  "en": "{n} passing",
+  "t": "{n} पास"
+ },
+ "8298cd0eb3db": {
+  "en": "{n} repos have a failing build on their main branch.",
+  "t": "{n} रिपॉज़िटरी की मुख्य ब्रांच पर बिल्ड फ़ेल है।"
+ },
+ "91624bcda004": {
+  "en": "Every main branch with builds is passing.",
+  "t": "बिल्ड वाली हर मुख्य ब्रांच पास हो रही है।"
+ },
+ "926a69a688cd": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> Main branch builds",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🚦</span> मुख्य ब्रांच के बिल्ड"
+ },
+ "b22f062ea8fd": {
+  "en": "GitHub’s limit for this connection is used up. Try again after {time}.",
+  "t": "इस कनेक्शन की GitHub सीमा ख़त्म हो गई। {time} के बाद फिर कोशिश करो।"
+ },
+ "c3e8a644f959": {
+  "en": "\nYour browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of\n    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.\n",
+  "t": "तुम्हारा ब्राउज़र GitHub की सार्वजनिक API से सीधे पूछता है, सिर्फ़ तब जब तुम बटन दबाते हो। कुछ भी सेव नहीं होता। GitHub हर कनेक्शन को घंटे में ऐसी 60 कॉल देता है, और एक बार लाने में लगभग 25 लगती हैं, यानी घंटे में दो बार।"
+ },
+ "cc7541111a88": {
+  "en": "{n} failing",
+  "t": "{n} फ़ेल"
+ },
+ "cdfa9958659f": {
+  "en": "run #{n}",
+  "t": "रन #{n}"
+ },
+ "d2543c2f7c44": {
+  "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> Repos with open issues",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🐞</span> खुले issues वाले रिपॉज़िटरी"
+ },
+ "dbff1baf2485": {
+  "en": "{items} open pull requests in {repos} repos",
+  "t": "{repos} रिपॉज़िटरी में {items} खुले pull requests"
+ },
+ "dea3e3aec080": {
+  "en": "{n} not checked: GitHub’s hourly limit ran low.",
+  "t": "{n} जाँचे नहीं गए: GitHub की घंटे की सीमा कम पड़ गई।"
+ },
+ "f2a20a1a685a": {
+  "en": "1 repo has a failing build on its main branch.",
+  "t": "1 रिपॉज़िटरी की मुख्य ब्रांच पर बिल्ड फ़ेल है।"
+ },
+ "f41657d8551d": {
+  "en": "No open issues anywhere. Nice.",
+  "t": "कहीं कोई खुला issue नहीं। बढ़िया।"
+ },
+ "f4ed2422e24c": {
+  "en": "Up to date as of {time}.",
+  "t": "{time} तक अपडेट।"
+ },
+ "f734128ff65e": {
+  "en": "updated {when}",
+  "t": "{when} अपडेट हुआ"
+ }
+}

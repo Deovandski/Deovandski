@@ -1,0 +1,700 @@
+---
+/**
+ * GitHubTracker: everything open across one GitHub account's repos, on demand (#526). Nothing is fetched until the
+ * visitor presses "Fetch Latest Info"; then the browser asks GitHub's public API, and a debug-style terminal logs every
+ * call as it happens (address, status, time taken, items, the rate limit left). When it's done, a card on top says whether
+ * any repo's main branch has a failing build (green when none, red with each failing workflow and a link to its run), and
+ * two tree lists show:
+ * the repos with open issues, then the repos with open pull requests, each repo a branch (with its count) and each
+ * issue or pull request a leaf (number, title, labels, draft, last update), linking to GitHub.
+ *
+ *   ---
+ *   import GitHubTracker from './reusable/GitHubTracker.astro';
+ *   ---
+ *   <GitHubTracker user="Deovandski" />
+ *
+ * Props:
+ *   user   the GitHub account whose own repos are tracked (forks left out). Default "Deovandski".
+ *   forks  count forks too. Default false.
+ *   class  extra class.
+ *
+ * The calls (no key, so GitHub allows 60 an hour, and 10 searches a minute, per visitor):
+ *   1. GET /users/{user}/repos?type=owner&per_page=100 (page by page): the repos, to leave forks out;
+ *   2. GET /repos/{repo}/actions/runs?branch={default branch}&per_page=30, one per repo (archived ones skipped), four at a
+ *      time: each workflow's latest run on the main branch. A repo fails when any workflow's latest finished run failed
+ *      (failure, timed out, couldn't start); one still running shows as running. Only as many repos as the hourly limit
+ *      leaves room for are checked, and the card says how many weren't;
+ *   3. GET /search/issues?q=user:{user}+is:issue+is:open (page by page, 100 each): every open issue;
+ *   4. the same with is:pr: every open pull request.
+ * About 25 calls for 21 repos.
+ * Nothing is saved, and nothing but those requests leaves the page. A limit that's used up says when to try again.
+ *
+ * Words the visitor reads live in the hidden `.ght__strings` (so a translated page translates them); the log is machine
+ * output, always English and left to right (translate="no"). Dates use the page's language (Intl.RelativeTimeFormat).
+ * Accessible: a real button, the log is role="log" (polite), the trees are nested lists inside <details> (keyboard
+ * and screen readers know them), and the status line is aria-live. No motion besides a blinking cursor while it
+ * works, which reduced motion stops.
+ * Theming: --ght-accent (#39c5bb), --ght-ink (#e6edf3), --ght-muted (#9aa8bb), --ght-line (tree lines), --ght-term-bg
+ * (#000), --ght-term-ink (#39ff14), --ght-term-dim (#1f9e0e), --ght-term-amber (#ffb000), --ght-term-warn (#ff4d4d):
+ * the terminal uses the same colours as TerminalScreen (/debug/).
+ * Reusable on purpose: no imports, safe several times on a page.
+ */
+interface Props {
+  user?: string;
+  forks?: boolean;
+  class?: string;
+}
+const { user = 'Deovandski', forks = false, class: className } = Astro.props;
+const strings: Record<string, string> = {
+  fetching: 'Asking GitHub…',
+  done: 'Up to date as of {time}.',
+  failed: 'GitHub didn’t answer. Check your connection and try again.',
+  limited: 'GitHub’s limit for this connection is used up. Try again after {time}.',
+  issuesSummary: '{items} open issues in {repos} repos',
+  pullsSummary: '{items} open pull requests in {repos} repos',
+  noIssues: 'No open issues anywhere. Nice.',
+  noPulls: 'No open pull requests anywhere.',
+  draft: 'Draft',
+  buildsOk: 'Every main branch with builds is passing.',
+  buildsBad: '{n} repos have a failing build on their main branch.',
+  buildsBadOne: '1 repo has a failing build on its main branch.',
+  buildsNone: 'None of the repos run builds on GitHub Actions.',
+  passing: '{n} passing',
+  failing: '{n} failing',
+  running: '{n} running',
+  noBuilds: '{n} without builds',
+  notChecked: '{n} not checked: GitHub’s hourly limit ran low.',
+  run: 'run #{n}',
+  updated: 'updated {when}',
+};
+---
+
+<div class:list={['ght', className]} data-ght data-user={user} data-forks={forks ? '1' : '0'}>
+  <div class="ght__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
+  <div class="ght__bar">
+    <button type="button" class="ght__fetch"><span aria-hidden="true">⟳</span> Fetch Latest Info</button>
+    <p class="ght__status" aria-live="polite"></p>
+  </div>
+  <section class="ght__builds" aria-labelledby={`ght-${user}-builds`} hidden>
+    <h2 id={`ght-${user}-builds`}><span aria-hidden="true">🚦</span> Main branch builds</h2>
+    <div class="ght__card">
+      <span class="ght__card-icon" aria-hidden="true"></span>
+      <div class="ght__card-body">
+        <p class="ght__card-head"></p>
+        <p class="ght__chips"></p>
+        <ul class="ght__fails"></ul>
+      </div>
+    </div>
+  </section>
+  <div class="ght__term" hidden>
+    <div class="ght__term-bar" aria-hidden="true" translate="no">
+      <span class="ght__dot"></span><span class="ght__dot"></span><span class="ght__dot"></span><span>api.github.com — debug</span>
+    </div>
+    <ol class="ght__log" role="log" aria-label="API calls" translate="no" dir="ltr" data-llms-skip></ol>
+  </div>
+  <section class="ght__section" data-kind="issues" aria-labelledby={`ght-${user}-issues`} hidden>
+    <h2 id={`ght-${user}-issues`}><span aria-hidden="true">🐞</span> Repos with open issues</h2>
+    <p class="ght__summary"></p>
+    <ul class="ght__tree"></ul>
+  </section>
+  <section class="ght__section" data-kind="pulls" aria-labelledby={`ght-${user}-pulls`} hidden>
+    <h2 id={`ght-${user}-pulls`}><span aria-hidden="true">🔀</span> Repos with open pull requests</h2>
+    <p class="ght__summary"></p>
+    <ul class="ght__tree"></ul>
+  </section>
+</div>
+
+<style>
+  .ght {
+    --_accent: var(--ght-accent, #39c5bb);
+    --_ink: var(--ght-ink, #e6edf3);
+    --_muted: var(--ght-muted, #9aa8bb);
+    --_line: var(--ght-line, rgba(57, 197, 187, 0.35));
+    --_t-ink: var(--ght-term-ink, #39ff14);
+    --_t-dim: var(--ght-term-dim, #1f9e0e);
+    --_t-amber: var(--ght-term-amber, #ffb000);
+    --_t-warn: var(--ght-term-warn, #ff4d4d);
+    --_mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    color: var(--_ink);
+  }
+  .ght__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .ght__fetch {
+    padding: 0.6rem 1.3rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--_accent);
+    color: #070b1f;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--_accent) 45%, transparent);
+  }
+  .ght__fetch:hover,
+  .ght__fetch:focus-visible {
+    filter: brightness(1.1);
+  }
+  .ght__fetch:focus-visible {
+    outline: 2px dashed var(--_accent);
+    outline-offset: 3px;
+  }
+  .ght__fetch[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .ght__status {
+    margin: 0;
+    color: var(--_muted);
+  }
+
+  /* The builds card (#526): green when every main branch with builds passes, red with the failures listed. */
+  .ght__builds {
+    margin: 0 0 2rem;
+  }
+  .ght__builds h2 {
+    margin: 0 0 0.6rem;
+  }
+  .ght__card {
+    --_state: var(--ght-ok, #3ddc84);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--_state) 55%, transparent);
+    background: color-mix(in srgb, var(--_state) 10%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--_state) 18%, transparent);
+  }
+  .ght__card.is-bad {
+    --_state: var(--ght-bad, #ff4d4d);
+  }
+  .ght__card.is-none {
+    --_state: var(--_muted);
+  }
+  .ght__card-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--_state);
+    color: #070b1f;
+    font-size: 1.4rem;
+    font-weight: 900;
+  }
+  .ght__card-body {
+    min-width: 0;
+    flex: 1;
+  }
+  .ght__card-head {
+    margin: 0.35rem 0 0.4rem;
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+  .ght__chips {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .ght__chips :global(span) {
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--_line);
+    color: var(--_muted);
+    font-size: 0.85em;
+  }
+  .ght__chips :global(.is-fail) {
+    border-color: var(--ght-bad, #ff4d4d);
+    color: var(--ght-bad, #ff4d4d);
+  }
+  .ght__chips :global(.is-pass) {
+    border-color: var(--ght-ok, #3ddc84);
+    color: var(--ght-ok, #3ddc84);
+  }
+  .ght__fails {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ght__fails :global(li) {
+    padding: 0.35rem 0;
+    border-top: 1px dashed color-mix(in srgb, var(--_state) 35%, transparent);
+  }
+  .ght__fails :global(.ght__repo) {
+    font-weight: 700;
+  }
+  .ght__fails :global(.ght__meta) {
+    color: var(--_muted);
+    font-size: 0.85em;
+  }
+
+  /* The debug terminal: TerminalScreen's colours, but lines arrive live. */
+  .ght__term {
+    margin: 0 0 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--ght-term-bg, #000);
+    border: 1px solid color-mix(in srgb, var(--_t-ink) 25%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--_t-ink) 12%, transparent);
+  }
+  .ght__term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font: 12px/1 var(--_mono);
+    color: var(--_t-dim);
+    border-bottom: 1px solid color-mix(in srgb, var(--_t-ink) 20%, transparent);
+  }
+  .ght__term-bar span:last-child {
+    margin-left: 6px;
+  }
+  .ght__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--_t-ink) 35%, transparent);
+  }
+  .ght__log {
+    margin: 0;
+    padding: 12px 14px;
+    list-style: none;
+    max-height: 22rem;
+    overflow: auto;
+    font: 13px/1.6 var(--_mono);
+    color: var(--_t-ink);
+    text-align: left;
+  }
+  .ght__log :global(li) {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .ght__log :global(.is-h) {
+    color: var(--_t-amber);
+    margin-top: 0.4rem;
+  }
+  .ght__log :global(.is-dim) {
+    color: var(--_t-dim);
+  }
+  .ght__log :global(.is-warn) {
+    color: var(--_t-warn);
+  }
+  .ght__log :global(.is-busy::after) {
+    content: '▌';
+    animation: ght-blink 1s steps(1, end) infinite;
+  }
+  @keyframes ght-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ght__log :global(.is-busy::after) {
+      animation: none;
+    }
+  }
+
+  /* The trees: a repo is a branch (details), its issues or pull requests the leaves, joined by tree lines. */
+  .ght__section {
+    margin: 0 0 2.25rem;
+  }
+  .ght__section h2 {
+    margin: 0 0 0.25rem;
+  }
+  .ght__summary {
+    margin: 0 0 1rem;
+    color: var(--_muted);
+  }
+  .ght__tree,
+  .ght__tree :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ght__tree > :global(li + li) {
+    margin-top: 0.35rem;
+  }
+  .ght__tree :global(summary) {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+  .ght__tree :global(summary::-webkit-details-marker) {
+    display: none;
+  }
+  .ght__tree :global(summary::before) {
+    content: '▸';
+    color: var(--_accent);
+    transition: transform 0.15s;
+  }
+  .ght__tree :global(details[open] > summary::before) {
+    transform: rotate(90deg);
+  }
+  .ght__tree :global(summary:hover),
+  .ght__tree :global(summary:focus-visible) {
+    background: color-mix(in srgb, var(--_accent) 12%, transparent);
+  }
+  .ght__tree :global(.ght__count) {
+    margin-inline-start: auto;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--_line);
+    color: var(--_accent);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ght__tree :global(.ght__leaves) {
+    list-style: none;
+    padding: 0;
+    margin: 0.2rem 0 0.6rem 1.05rem;
+    border-inline-start: 1px solid var(--_line);
+  }
+  .ght__tree :global(.ght__leaves > li) {
+    position: relative;
+    padding: 0.3rem 0 0.3rem 1.1rem;
+  }
+  .ght__tree :global(.ght__leaves > li::before) {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 1.05rem;
+    width: 0.8rem;
+    border-top: 1px solid var(--_line);
+  }
+  .ght__tree :global(.ght__num) {
+    color: var(--_muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ght__tree :global(.ght__meta) {
+    display: block;
+    color: var(--_muted);
+    font-size: 0.85em;
+  }
+  .ght__tree :global(.ght__label) {
+    display: inline-block;
+    margin-inline-end: 0.35rem;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    font-size: 0.8em;
+    border: 1px solid var(--_c, var(--_line));
+    color: var(--_ink);
+    background: color-mix(in srgb, var(--_c, transparent) 22%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ght__tree :global(summary::before) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Item = {
+    number: number;
+    title: string;
+    html_url: string;
+    repository_url: string;
+    updated_at: string;
+    draft?: boolean;
+    labels: { name: string; color: string }[];
+  };
+  type Repo = { full_name: string; name: string; fork: boolean; archived: boolean; default_branch: string };
+  type Run = { id: number; run_number: number; name: string; workflow_id: number; status: string; conclusion: string | null; html_url: string; created_at: string };
+  type Build = { repo: Repo; state: 'pass' | 'fail' | 'running' | 'none'; fails: Run[] };
+  const API = 'https://api.github.com';
+  const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.ghtReady) return;
+    root.dataset.ghtReady = '1';
+    const user = root.dataset.user || 'Deovandski';
+    const withForks = root.dataset.forks === '1';
+    const msg = (key: string, vars: Record<string, string | number> = {}) =>
+      (root.querySelector(`.ght__strings [data-k="${key}"]`)?.textContent ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+    const lang = document.documentElement.lang || 'en';
+    const button = root.querySelector<HTMLButtonElement>('.ght__fetch')!;
+    const status = root.querySelector<HTMLElement>('.ght__status')!;
+    const term = root.querySelector<HTMLElement>('.ght__term')!;
+    const log = root.querySelector<HTMLOListElement>('.ght__log')!;
+
+    const stamp = () => new Date().toISOString().slice(11, 23);
+    const line = (text: string, cls = '') => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      if (cls) li.className = cls;
+      log.append(li);
+      log.scrollTop = log.scrollHeight;
+      return li;
+    };
+    // The core API's calls left this hour (searches have their own, separate limit).
+    let remaining = 60;
+    const left = (r: Response) => `rate ${r.headers.get('x-ratelimit-remaining') ?? '?'}/${r.headers.get('x-ratelimit-limit') ?? '?'} left`;
+
+    class Limited extends Error {
+      constructor(public reset: Date) {
+        super('rate limited');
+      }
+    }
+
+    // One GET, logged before and after. Returns the JSON and the response (for paging).
+    async function get(path: string) {
+      const busy = line(`${stamp()}  > GET ${API}${path}`, 'is-busy');
+      const t0 = performance.now();
+      let r: Response;
+      try {
+        r = await fetch(API + path, { headers: { Accept: 'application/vnd.github+json' } });
+      } catch (e) {
+        busy.classList.remove('is-busy');
+        line(`${stamp()}  ! network error: ${(e as Error).message}`, 'is-warn');
+        throw e;
+      }
+      busy.classList.remove('is-busy');
+      const ms = Math.round(performance.now() - t0);
+      if (r.status === 403 || r.status === 429) {
+        const reset = new Date(Number(r.headers.get('x-ratelimit-reset') || 0) * 1000 || Date.now() + 60_000);
+        line(`${stamp()}  < ${r.status} ${r.statusText || 'Forbidden'} · ${ms} ms · ${left(r)} · resets ${reset.toLocaleTimeString()}`, 'is-warn');
+        throw new Limited(reset);
+      }
+      if (!r.ok) {
+        line(`${stamp()}  < ${r.status} ${r.statusText} · ${ms} ms`, 'is-warn');
+        throw new Error(`${r.status}`);
+      }
+      if (!path.startsWith('/search/')) remaining = Number(r.headers.get('x-ratelimit-remaining') ?? remaining);
+      const data = await r.json();
+      const n = Array.isArray(data) ? data.length : (data.items?.length ?? data.workflow_runs?.length ?? 0);
+      const total = !Array.isArray(data) && typeof data.total_count === 'number' && data.items ? ` of ${data.total_count}` : '';
+      line(`${stamp()}  < ${r.status} OK · ${ms} ms · ${n}${total} items · ${left(r)}`, 'is-dim');
+      return { data, r };
+    }
+
+    async function repos() {
+      const out: Repo[] = [];
+      for (let page = 1; page <= 10; page++) {
+        const { data } = await get(`/users/${encodeURIComponent(user)}/repos?type=owner&sort=full_name&per_page=100&page=${page}`);
+        out.push(...data);
+        if (data.length < 100) break;
+      }
+      return out;
+    }
+
+    async function search(kind: 'issue' | 'pr') {
+      const out: Item[] = [];
+      const q = encodeURIComponent(`user:${user} is:${kind} is:open`);
+      for (let page = 1; page <= 10; page++) {
+        const { data } = await get(`/search/issues?q=${q}&sort=updated&order=desc&per_page=100&page=${page}`);
+        out.push(...data.items);
+        if (out.length >= data.total_count || data.items.length < 100) break;
+      }
+      return out;
+    }
+
+    // Each workflow's latest run on a repo's main (default) branch.
+    async function build(repo: Repo): Promise<Build> {
+      const { data } = await get(
+        `/repos/${repo.full_name}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&exclude_pull_requests=true&per_page=30`,
+      );
+      const latest = new Map<number, Run>();
+      for (const run of data.workflow_runs as Run[]) if (!latest.has(run.workflow_id)) latest.set(run.workflow_id, run); // newest first
+      const runs = [...latest.values()];
+      const fails = runs.filter((r) => r.status === 'completed' && FAILED.has(r.conclusion ?? ''));
+      const state = fails.length ? 'fail' : runs.some((r) => r.status !== 'completed') ? 'running' : runs.length ? 'pass' : 'none';
+      return { repo, state, fails };
+    }
+    // Four at a time, and only as many as the hourly limit leaves room for (keeping one spare).
+    async function builds(list: Repo[]) {
+      const room = Math.max(0, Math.min(list.length, remaining - 1));
+      const todo = list.slice(0, room);
+      const out: Build[] = [];
+      let next = 0;
+      const worker = async () => {
+        while (next < todo.length) {
+          const repo = todo[next++];
+          out.push(await build(repo));
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, todo.length) }, worker));
+      return { out, skipped: list.length - todo.length };
+    }
+
+    function renderBuilds(results: Build[], skipped: number) {
+      const section = root.querySelector<HTMLElement>('.ght__builds')!;
+      const card = section.querySelector<HTMLElement>('.ght__card')!;
+      const count = (st: Build['state']) => results.filter((b) => b.state === st).length;
+      const fails = results.filter((b) => b.state === 'fail').sort((a, b) => a.repo.name.localeCompare(b.repo.name, 'en', { sensitivity: 'base' }));
+      const withBuilds = results.length - count('none');
+      card.classList.toggle('is-bad', fails.length > 0);
+      card.classList.toggle('is-none', !fails.length && !withBuilds);
+      card.querySelector('.ght__card-icon')!.textContent = fails.length ? '✗' : withBuilds ? '✓' : '–';
+      card.querySelector('.ght__card-head')!.textContent = fails.length
+        ? fails.length === 1
+          ? msg('buildsBadOne')
+          : msg('buildsBad', { n: fails.length })
+        : withBuilds
+          ? msg('buildsOk')
+          : msg('buildsNone');
+      const chips: [string, string][] = [
+        ['is-pass', msg('passing', { n: count('pass') })],
+        ['is-fail', msg('failing', { n: fails.length })],
+        ['', msg('running', { n: count('running') })],
+        ['', msg('noBuilds', { n: count('none') })],
+      ];
+      if (skipped) chips.push(['', msg('notChecked', { n: skipped })]);
+      card.querySelector('.ght__chips')!.replaceChildren(
+        ...chips.map(([cls, text]) => {
+          const span = document.createElement('span');
+          if (cls) span.className = cls;
+          span.textContent = text;
+          return span;
+        }),
+      );
+      card.querySelector('.ght__fails')!.replaceChildren(
+        ...fails.flatMap((b) =>
+          b.fails.map((run) => {
+            const li = document.createElement('li');
+            const repo = document.createElement('span');
+            repo.className = 'ght__repo';
+            repo.translate = false;
+            repo.textContent = b.repo.name;
+            const a = document.createElement('a');
+            a.href = run.html_url;
+            a.translate = false;
+            a.textContent = run.name;
+            const meta = document.createElement('span');
+            meta.className = 'ght__meta';
+            meta.textContent = ` · ${msg('run', { n: run.run_number })} · ${b.repo.default_branch} · ${ago(run.created_at)}`;
+            li.append(repo, ' ', a, meta);
+            return li;
+          }),
+        ),
+      );
+      section.hidden = false;
+    }
+
+    const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+    const ago = (iso: string) => {
+      const s = (new Date(iso).getTime() - Date.now()) / 1000;
+      const steps: [Intl.RelativeTimeFormatUnit, number][] = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+      for (const [unit, size] of steps) if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit);
+      return rtf.format(Math.round(s), 'second');
+    };
+
+    // A tree: a branch per repo (A to Z, all open), its items newest first.
+    function render(kind: 'issues' | 'pulls', items: Item[], keep: Set<string>) {
+      const section = root.querySelector<HTMLElement>(`.ght__section[data-kind="${kind}"]`)!;
+      const tree = section.querySelector<HTMLUListElement>('.ght__tree')!;
+      const byRepo = new Map<string, Item[]>();
+      for (const it of items) {
+        const name = it.repository_url.split('/repos/')[1];
+        if (!keep.has(name)) continue;
+        if (!byRepo.has(name)) byRepo.set(name, []);
+        byRepo.get(name)!.push(it);
+      }
+      const names = [...byRepo.keys()].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+      const count = names.reduce((n, k) => n + byRepo.get(k)!.length, 0);
+      section.querySelector('.ght__summary')!.textContent = count
+        ? msg(kind === 'issues' ? 'issuesSummary' : 'pullsSummary', { items: count, repos: names.length })
+        : msg(kind === 'issues' ? 'noIssues' : 'noPulls');
+      tree.replaceChildren(
+        ...names.map((name) => {
+          const li = document.createElement('li');
+          const details = document.createElement('details');
+          details.open = true;
+          const summary = document.createElement('summary');
+          const repoName = document.createElement('span');
+          repoName.textContent = name.split('/')[1];
+          repoName.translate = false;
+          const badge = document.createElement('span');
+          badge.className = 'ght__count';
+          badge.textContent = String(byRepo.get(name)!.length);
+          summary.append(repoName, badge);
+          const leaves = document.createElement('ul');
+          leaves.className = 'ght__leaves';
+          for (const it of byRepo.get(name)!) {
+            const leaf = document.createElement('li');
+            const num = document.createElement('span');
+            num.className = 'ght__num';
+            num.textContent = `#${it.number}`;
+            const a = document.createElement('a');
+            a.href = it.html_url;
+            a.textContent = it.title;
+            a.translate = false;
+            const meta = document.createElement('span');
+            meta.className = 'ght__meta';
+            if (it.draft) {
+              const d = document.createElement('span');
+              d.className = 'ght__label';
+              d.textContent = msg('draft');
+              meta.append(d);
+            }
+            for (const l of it.labels) {
+              const tag = document.createElement('span');
+              tag.className = 'ght__label';
+              tag.translate = false;
+              if (/^[0-9a-f]{6}$/i.test(l.color)) tag.style.setProperty('--_c', `#${l.color}`);
+              tag.textContent = l.name;
+              meta.append(tag);
+            }
+            meta.append(msg('updated', { when: ago(it.updated_at) }));
+            leaf.append(num, ' ', a, meta); // a real space: margins land on the wrong side when bidi reorders (Arabic)
+            leaves.append(leaf);
+          }
+          details.append(summary, leaves);
+          li.append(details);
+          return li;
+        }),
+      );
+      section.hidden = false;
+    }
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = msg('fetching');
+      term.hidden = false;
+      log.replaceChildren();
+      const t0 = performance.now();
+      line(`== GITHUB TRACKER · ${user} · ${new Date().toISOString()} ==`, 'is-h');
+      try {
+        line('-- 1/4 repositories', 'is-h');
+        const all = await repos();
+        const mine = all.filter((r) => withForks || !r.fork);
+        const keep = new Set(mine.map((r) => r.full_name));
+        line(`   ${all.length} repos, ${keep.size} kept (${all.length - keep.size} forks left out)`, 'is-dim');
+        line('-- 2/4 main branch builds', 'is-h');
+        const live = mine.filter((r) => !r.archived);
+        const { out: results, skipped } = await builds(live);
+        for (const b of results.filter((x) => x.state === 'fail')) line(`   ✗ ${b.repo.name}: ${b.fails.map((f) => f.name).join(', ')}`, 'is-warn');
+        line(`   ${results.filter((b) => b.state === 'fail').length} failing of ${results.length} checked${skipped ? `, ${skipped} skipped (rate limit)` : ''}`, 'is-dim');
+        renderBuilds(results, skipped);
+        line('-- 3/4 open issues', 'is-h');
+        const issues = await search('issue');
+        line('-- 4/4 open pull requests', 'is-h');
+        const pulls = await search('pr');
+        render('issues', issues, keep);
+        render('pulls', pulls, keep);
+        line(`== DONE · ${issues.length} issues · ${pulls.length} pull requests · ${Math.round(performance.now() - t0)} ms ==`, 'is-h');
+        status.textContent = msg('done', { time: new Date().toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }) });
+      } catch (e) {
+        line(`== STOPPED ==`, 'is-warn');
+        status.textContent =
+          e instanceof Limited ? msg('limited', { time: e.reset.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }) }) : msg('failed');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  const setupAll = () => document.querySelectorAll<HTMLElement>('[data-ght]').forEach(setup);
+  setupAll();
+  document.addEventListener('panel:loaded', setupAll);
+</script>
