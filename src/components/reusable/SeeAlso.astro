@@ -66,14 +66,19 @@ const id = `see-also-${Math.random().toString(36).slice(2, 8)}`;
 <noscript><style>.see-also__more[hidden] { display: block !important; } .see-also__toggle { display: none !important; }</style></noscript>
 
 <script>
-  // One listener for every More button, so boxes in tabs loaded later work too.
-  document.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-see-also-toggle]');
-    if (!b) return;
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open));
-    document.getElementById(b.getAttribute('aria-controls')!)?.toggleAttribute('hidden', !open);
-  });
+  // One listener for every More button, so boxes in tabs loaded later work too. Only one: Astro inlines this small script,
+  // so it runs again with every tab the home page fetches, and two listeners would open and shut a box in one click.
+  const root = document.documentElement;
+  if (!root.dataset.seeAlsoReady) {
+    root.dataset.seeAlsoReady = '1';
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-see-also-toggle]');
+      if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')!)?.toggleAttribute('hidden', !open);
+    });
+  }
 </script>
 
 <style>
