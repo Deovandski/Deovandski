@@ -97,6 +97,8 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
 ---
 
 <div class="gym">
+  <!-- See-also lines first (#475): the tab opens with its chart, not a story. -->
+  <slot />
   <p class="goal-callout">Onward to {goal} lb!</p>
 
   <figure class="chart">
@@ -204,7 +206,6 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
     <Story />
   </div>
   <!-- See-also lines (#499), after the story. -->
-  <slot />
 </div>
 
 <style>

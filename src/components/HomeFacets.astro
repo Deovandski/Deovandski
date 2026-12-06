@@ -1067,9 +1067,9 @@ const { only } = Astro.props;
     ><SourceList title="Autism and airplanes"><AviationSources /></SourceList></LinksMenu>
     <div class="story">
       <AviationText />
+      <TabSeeAlso from="aviation" to={['family', 'traveler']} />
       <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
     </div>
-    <TabSeeAlso from="aviation" to={['family', 'traveler']} />
     <MentourCard />
   </Fragment>
       ) : (
@@ -1082,8 +1082,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
-    <MentorFacet />
     <TabSeeAlso from="mentor" to={['death', 'hacks']} />
+    <MentorFacet />
   </Fragment>
       ) : (
         <PanelLink id="mentor" />
@@ -1261,11 +1261,10 @@ const { only } = Astro.props;
       ]}
     />
     <div class="story story--aside">
-      <div class="story__a"><FishingStory /></div>
+      <div class="story__a"><FishingStory /><TabSeeAlso from="fishing" to={['camping', 'influencer', 'traveler']} /></div>
       <div class="story__side"><YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short /></div>
       <div class="story__b"><FishingMore /></div>
     </div>
-    <TabSeeAlso from="fishing" to={['camping', 'influencer', 'traveler']} />
     <div class="critics">
       <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="fishing-critique-bad" summary="Zero chill, also by request"><FishCritiqueBad /></CriticAppraisal>
@@ -2033,7 +2032,8 @@ const { only } = Astro.props;
   .facet-head__chips :global(button:hover) { background: rgba(57, 197, 187, 0.14); }
   .facet-head__chips :global(button:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 
-  .panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
+  /* Tab text, see-also boxes and banner galleries' text use the panel's whole width, like the banners (#518). */
+  .panel { padding: clamp(1.25rem, 3vw, 2.25rem); --measure: none; --banner-gallery-measure: none; }
   /* Camping/Hiking (#360): a small gallery after each part of the story. */
   .panel :global(.camp-gallery) { margin: 1rem 0 1.75rem; --photo-grid-min: 150px; --banner-gallery-measure: var(--measure); }
   /* Developer › Games (#431): Actual Games and Experiments, each a RibbonBanner over its cards. */
@@ -2058,7 +2058,7 @@ const { only } = Astro.props;
   @media (min-width: 1024px) {
     .story--aside {
       display: grid;
-      grid-template-columns: minmax(0, var(--measure)) var(--yt-short-width, 20rem);
+      grid-template-columns: minmax(0, 1fr) var(--yt-short-width, 20rem);
       grid-template-rows: auto 1fr;
       grid-template-areas: 'a side' 'b side';
       column-gap: clamp(2rem, 4vw, 4rem);
@@ -2072,7 +2072,7 @@ const { only } = Astro.props;
      keeps IM Fell English (already used by Churrasco). */
   .critics {
     margin: 1.25rem 0 1.5rem;
-    --critic-measure: var(--measure);
+    --critic-measure: 66ch; /* a letter keeps its reading width */
     --critic-good-font: 'IM Fell English', Georgia, 'Times New Roman', serif;
     --critic-accent: var(--teal);
     --critic-muted: var(--muted);
@@ -2323,6 +2323,9 @@ const { only } = Astro.props;
       .then(async (doc) => {
         const fresh = doc.getElementById(panel.id);
         if (!fresh || fresh.querySelector('[data-panel-link]')) throw new Error('no panel');
+        // DOMParser reads a page with scripting off, so a <noscript> comes back as live markup: its no-JavaScript styles
+        // would apply to the whole page (every see-also line opened, its More button hidden). This page runs scripts.
+        fresh.querySelectorAll('noscript').forEach((n) => n.remove());
         // Styles: today every tab shares the home page's stylesheets, but a tab that brings its own gets them here.
         for (const l of Array.from(doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))) {
           if (!document.querySelector(`link[rel="stylesheet"][href="${l.getAttribute('href')}"]`)) document.head.append(document.importNode(l, true));

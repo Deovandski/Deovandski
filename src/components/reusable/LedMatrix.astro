@@ -404,7 +404,11 @@ const strings: Record<string, string> = {
     return on;
   }
 
-  document.querySelectorAll<HTMLElement>('.led-matrix').forEach((root) => {
+  // Sets up one matrix, once. A tab fetched later on the home page brings its matrices after this file has run (and a
+  // file's script runs only once per page), so `panel:loaded` sets those up too.
+  function setupLed(root: HTMLElement) {
+    if (root.dataset.ledReady) return;
+    root.dataset.ledReady = '1';
     const grid = root.querySelector<HTMLElement>('.led-matrix__grid')!;
     const live = root.querySelector<HTMLElement>('.led-matrix__live')!;
     // The page's (possibly translated) words; {name} slots are filled in here.
@@ -668,5 +672,8 @@ const strings: Record<string, string> = {
 
     // Hidden tabs have no width yet: lay out when it first gets one, and again when the width changes.
     new ResizeObserver(() => relayout()).observe(root);
-  });
+  }
+  const setupAll = () => document.querySelectorAll<HTMLElement>('.led-matrix').forEach(setupLed);
+  setupAll();
+  document.addEventListener('panel:loaded', setupAll);
 </script>

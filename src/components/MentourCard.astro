@@ -29,7 +29,7 @@ const notYet = stats.playlist - stats.watched;
     animate
     cols={cols}
     rows={pattern.length}
-    pitch={26}
+    pitch={34}
     pattern={pattern}
     palette={{ G: GREEN, R: RED }}
     label={`One light per video of the playlist, in order: green for the ${stats.watched} I’ve watched, red for the ${notYet} I haven’t yet.`}
@@ -52,8 +52,7 @@ const notYet = stats.playlist - stats.watched;
 <!-- Inline (not bundled): the site's shared CSS sits at its budget, and only the Aviation tab uses this. -->
 <style is:inline>
   .mentour-card {
-    max-width: 40rem;
-    margin: 1.75rem auto;
+    margin: 1.75rem 0;
   }
   .mentour-card__kicker {
     margin: 0;
