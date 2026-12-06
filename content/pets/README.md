@@ -17,6 +17,10 @@ Photos go in the pet's folder, named like the ones below (no date needed:
 `content/pets/others/pets.json`: `{ "Caesar": { "name": "Caesar a.k.a Big Poppa" } }`.
 The round portrait is `cover` for `others` in `PETS` (`src/lib/pets.ts`).
 
+Doggos and cattos without a name go in `content/pets/others/Random-Encounters/`: they show under the
+**Random Encounters** banner, always last, after every named pet (#510). Their captions are just what's
+in the photo (no name in front). The banner appears once the folder holds a photo.
+
 ## Bidu, Fluffy and Peeta
 
 In each folder:

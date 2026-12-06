@@ -16,7 +16,8 @@ export const DEFAULT_PET = 'peeta';
  * An optional `_outro.md` in the pet's folder is shown centered after the photos.
  * `banners` (Others, #493): the folder holds one subfolder per pet instead of photos, each shown under its own banner,
  * so many pets fit in one sub-tab. A `pets.json` there gives a pet the name its folder can't:
- * { "Caesar": { "name": "Caesar a.k.a Big Poppa" } }.
+ * { "Caesar": { "name": "Caesar a.k.a Big Poppa" } }. Pets without a name go in `Random-Encounters/`, whose banner
+ * always comes last (#510).
  */
 export const PETS: { id: string; name: string; cover?: string; coverPosition?: string; hero?: string; heroAlt?: string; banners?: boolean }[] = [
   {
@@ -76,7 +77,10 @@ export type Pet = {
   groups?: { id: string; title: string; photos: GalleryPhoto[] }[];
 };
 
-/** The pets in a `banners` folder, A to Z by name; each photo's alt starts with the pet's name. */
+/** The folder for pets without a name (#510): its banner, "Random Encounters", always comes last. */
+const RANDOM = 'random-encounters';
+
+/** The pets in a `banners` folder, A to Z by name, then Random Encounters; each named pet's photo alt starts with its name. */
 function petGroups(id: string) {
   const dir = `content/pets/${id}`;
   const namesFile = resolve(dir, 'pets.json');
@@ -85,9 +89,10 @@ function petGroups(id: string) {
   return loadThemes(dir, 'A pet Deo met')
     .themes.map((t) => {
       const title = nameFor(t.id) ?? t.label;
-      return { id: t.id, title, photos: t.photos.map((p) => ({ ...p, alt: p.alt.startsWith(t.label) ? p.alt : `${title}. ${p.alt}` })) };
+      const named = t.id !== RANDOM;
+      return { id: t.id, title, photos: t.photos.map((p) => ({ ...p, alt: !named || p.alt.startsWith(t.label) ? p.alt : `${title}. ${p.alt}` })) };
     })
-    .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+    .sort((a, b) => Number(a.id === RANDOM) - Number(b.id === RANDOM) || a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
 }
 
 /** Paragraphs of content/pets/<id>/_outro.md (comments dropped), or none. */
