@@ -887,7 +887,7 @@ Every press fires `arcade:press` (bubbling, `{ pressed }`). Size it with `--arca
 ## YouTube
 
 A privacy-friendly YouTube embed. Nothing loads from YouTube until the visitor presses play; then it plays from
-youtube-nocookie.com. When it's hidden (its tab closed), it pauses on its own. A "Watch on YouTube" link sits below it.
+youtube-nocookie.com. When it's hidden (its tab closed), it pauses on its own. It's centred in its column, with no link under it unless you pass `link` (#518).
 
 ```astro
 <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
@@ -902,7 +902,7 @@ youtube-nocookie.com. When it's hidden (its tab closed), it pauses on its own. A
 | `ratio` | `'9:16'` for a Short, else `'16:9'` | The frame's shape: `'16:9'`, `'9:16'` or `'1:1'` (square, at most `--yt-square-width`, 24rem, centred). |
 | `play` | `"Play video: {title}"` | The play button's name for screen readers. |
 | `note` | `"Plays from YouTube when you click"` | The small line under the title. |
-| `link` | `"Watch on YouTube"` | The link's text under the video; empty for no link. |
+| `link` | none | A link's text under the video, to it on YouTube (#518: Deo dropped the "Watch on YouTube" link). |
 
 Theme with `--yt-accent`, `--yt-on-accent`, `--yt-text`, `--yt-muted`, `--yt-font`, `--yt-width` (48rem) and
 `--yt-short-width` (20rem).

@@ -3,7 +3,7 @@
  * YouTube: a privacy-friendly YouTube embed. Nothing loads from YouTube until the visitor presses play; then it plays
  * from youtube-nocookie.com. Videos are 16:9; Shorts (`short`) are 9:16 and narrower. When the video is hidden (its
  * tab closed or switched), it pauses on its own and shows paused where it stopped when it's back; scrolling away
- * doesn't pause it. Below it, a "Watch on YouTube" link. Made reusable from the Aviation tab's video (#276).
+ * doesn't pause it. Centred in its column (#518). Made reusable from the Aviation tab's video (#276).
  *
  *   <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
  *   <YouTube id="Ez7ppSYdJmI" title="Ridin' with Peeta" short ratio="1:1" />
@@ -16,7 +16,7 @@
  *          Default: '9:16' for a Short, else '16:9'. A Short in a square frame plays with bars at the sides.
  *   play   the play button's name for screen readers; {title} is filled in. Default "Play video: {title}".
  *   note   the small line under the title. Default "Plays from YouTube when you click".
- *   link   the link's text under the video (empty: no link). Default "Watch on YouTube".
+ *   link   a link's text under the video, to the video on YouTube. Default: none (#518, Deo: no "Watch on YouTube").
  *
  * Theme with CSS custom properties: --yt-accent (the play circle, #39c5bb), --yt-on-accent (its triangle, #070b1f),
  * --yt-text (#e6edf3), --yt-muted (#9aa8bb), --yt-font (the title's font, inherit), --yt-width (a video's max width,
@@ -33,7 +33,7 @@ interface Props {
   link?: string;
   class?: string;
 }
-const { id, title, short = false, ratio = short ? '9:16' : '16:9', play = 'Play video: {title}', note = 'Plays from YouTube when you click', link = 'Watch on YouTube', class: className } = Astro.props;
+const { id, title, short = false, ratio = short ? '9:16' : '16:9', play = 'Play video: {title}', note = 'Plays from YouTube when you click', link = '', class: className } = Astro.props;
 const href = short ? `https://youtube.com/shorts/${id}` : `https://youtu.be/${id}`;
 ---
 
@@ -49,7 +49,7 @@ const href = short ? `https://youtube.com/shorts/${id}` : `https://youtu.be/${id
 </div>
 
 <style>
-  .yt-embed { --_accent: var(--yt-accent, #39c5bb); max-width: var(--yt-width, 48rem); }
+  .yt-embed { --_accent: var(--yt-accent, #39c5bb); max-width: var(--yt-width, 48rem); margin-inline: auto; }
   .yt-embed--tall { max-width: var(--yt-short-width, 20rem); margin-inline: auto; text-align: center; }
   .yt-embed--square { max-width: var(--yt-square-width, 24rem); margin-inline: auto; text-align: center; }
   .yt {
