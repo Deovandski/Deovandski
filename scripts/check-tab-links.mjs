@@ -4,7 +4,7 @@
  *   - a see-also line (.see-also) doesn't follow the standard: exactly one link, to a tab, whose text is that tab's
  *     name and whose line starts with that tab's icon (TabSeeAlso does all of this; a hand-written box usually doesn't),
  *     or that comes after a banner section (a RibbonBanner: Game Developer's "Actual Games", Author's "#HusbandOutWorld")
- *     or a numbered list (an <ol>: Life Architect's hacks; #489);
+ *     or a numbered list (an <ol>: Life Architect's hacks; #489), or a video, chart, counter, card or parchment (#518);
  *   - a link inside a tab points to another tab, or to something inside one, that doesn't exist (a typo, a renamed tab
  *     whose old link has no alias, a removed heading);
  *   - two tabs point at each other but their lines don't both say so (`pair`, the ⇄), or a line says `pair` and the
@@ -93,6 +93,10 @@ for (const tab of tabs.keys()) {
       [...panel.querySelectorAll(sel)].some((b) => !b.closest('.see-also, .gimmick-play, [data-links-panel]') && order.indexOf(b) < at);
     if (before('.ribbon-banner')) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
     if (before('ol')) problems.push(`${where} comes after a numbered list (like Life Architect's hacks); move it up, above the list.`);
+    // Nor after a video, chart, counter, card or parchment (#518): those come after the lines, never before. Death's
+    // clock is the one exception (its lines sit under it, above the story).
+    const media = '.yt, iframe, figure.chart, .split-flap, .icon-meter, .parchment, .foodie-status, .mentour-card, .led-matrix';
+    if (before(media)) problems.push(`${where} comes after a video, chart, counter or card; move it up, right after the tab's opening text.`);
   }
 
   for (const a of panel.querySelectorAll('a[href*="#"]')) {

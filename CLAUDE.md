@@ -177,10 +177,14 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   - **Pairs** (two tabs pointing at each other) are worked out from the list and show ⇄ on both lines (#491).
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
     section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld"), **numbered items**
-    (an `<ol>`, like Life Architect's hacks, #489), a gallery, cards or a list. A tab that opens with a map or chart instead
-    of a story puts its lines first (Cycling, Camping/Hiking, Concert, D&D, Pets); one whose intro is a single line puts them
+    (an `<ol>`, like Life Architect's hacks, #489), a **video, chart, counter, card or parchment** (#518), a gallery or a list.
+    Aviation's sit between its story and the Flight Experience video; Fishing's at the end of the story's first part, before
+    the Short. A tab that opens with a map, chart, counters or a card instead of a story puts its lines first (Cycling,
+    Camping/Hiking, Concert, D&D, Pets, Gym, Churrasco, Foodie, Mentor, #518); one whose intro is a single line puts them
     right under it (Board Games, Card Games, Anime, Traveler, Multilingual, #501); Death's sit under its clock, above the
     story's numbered list. Components with an intro take the lines in their default slot (`Sections`, `AnimeFacet`, …).
+  - **Full width** (#518): like the banners, a see-also box and the tab's text use the panel's whole width (`.panel` sets
+    `--measure: none` and `--banner-gallery-measure: none`). Only letters keep a reading width (the critics, 66ch).
 - **No links inside the text** (#499): a sentence in a tab's story that names another tab keeps its words, unlinked, and the
   link becomes a see-also line whose lead borrows those words. The only exceptions: links inside a game (the Ursu Sintasus
   easter egg's "More of my games on the Gamer tab", which also shows on the Playground), the Links box and the breadcrumb.
@@ -192,8 +196,8 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   for each line in `TAB_LINKS`; pick a tab to light up where it leads or what leads to it. Drawn by the reusable `LinkMap`.
 - **Checked on every build:** `scripts/check-tab-links.mjs` (npm's postbuild) stops the build if a line in `TAB_LINKS` isn't
   on its tab exactly once (or a line on a tab isn't in the list), a line breaks the shape (one link, to a tab or a spot in
-  it, named and iconned like the tree), ⇄ doesn't match the list, a line comes after a banner section or a numbered list
-  (▶ Play's and the Links box don't count), or any link inside a tab goes to a tab, option or heading that doesn't exist.
+  it, named and iconned like the tree), ⇄ doesn't match the list, a line comes after a banner section, a numbered list or a
+  video, chart, counter, card or parchment (▶ Play's and the Links box don't count; Death's clock is the exception), or any link inside a tab goes to a tab, option or heading that doesn't exist.
   Old links in the `renamed` map in HomeFacets count as existing.
 - Today: 56 lines, 22 pairs; the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
@@ -233,7 +237,10 @@ only a link to its page (`PanelLink`), and fetches the panel from there the firs
   used by more than one tab must be safe to start again: an **inline** script runs again for every tab that brings it,
   so it skips elements it already set up (a `data-…-ready` mark); a script **from a file** runs only once per page, so
   it also sets up what arrives later on `panel:loaded` (an event the panel sends, bubbling, once its scripts have run),
-  as `GimmickPlay` does. Never let a component's script depend on another tab being on the page.
+  as `GimmickPlay` and `LedMatrix` do. Never let a component's script depend on another tab being on the page.
+- **No `<noscript>` comes along** (#518): the fetched page is parsed with scripting off, so its `<noscript>` blocks would
+  turn into live markup and their no-JavaScript styles would apply to the whole home page (every see-also line's More text
+  open, its button gone). `loadPanel()` drops them before the panel goes in.
 - **Offline:** a tab opened once is saved like any page (`public/sw.js`), so it opens again with no signal; one never
   opened shows its link.
 - **Budgets:** the tab pages share the `tab` budget in `perf-budget.json`.

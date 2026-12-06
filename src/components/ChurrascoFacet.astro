@@ -32,6 +32,8 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 ---
 
 <div class="church">
+  <!-- See-also lines first (#475): the tab opens with its counters and the decree, not a story. -->
+  <slot />
   <section class="church__counters" aria-label="Beef grilled so far">
     <div class="church__weights">
       <SplitFlap value={poundsGrilled} label="Pounds of beef grilled" size="lg" separator="," class="church__flap" />
@@ -58,7 +60,6 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
     </blockquote>
   </section>
   <!-- See-also lines (#501), right under the decree (the tab's intro). -->
-  <slot />
 
   <section class="parchment hierarchy" aria-labelledby="church-hierarchy">
     <h3 class="parchment__title" id="church-hierarchy">{hierarchy.title}</h3>
