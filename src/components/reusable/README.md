@@ -91,7 +91,7 @@ and a project without translations just shows the English.
 | [WhackAMole.astro](WhackAMole.astro) | Whack-a-mole in the corners of the screen: a character pops up, you whack it (click, tap or keys 1–4) before it hides, faster and faster for 30 s. | Miku tab (Whack-a-Miku) |
 | [DrawingPad.astro](DrawingPad.astro) | A surface to draw on with a pen: ink colours, needle sizes, eraser, clear and download. Ships as a tattoo practice skin; the surface, colours and sizes are props. | Tattoo tab |
 | [DrumKit.astro](DrumKit.astro) | A drum kit seen from above: tap or click (multi-touch) or use the keyboard. Sounds made with the Web Audio API, no samples. | Musician tab |
-| [LedMatrix.astro](LedMatrix.astro) | A grid of round LEDs to draw on (click, drag, right-click erases, keyboard too), sized to fit the width. Starts with a stick figure and "Huehuehue" (or "Hue"). A banner on top holds every option: LED colours (nine swatches and any colour), Eraser, Clear, Reset and Download (a PNG of the painting, glow included; #516). From the LED Matrix Manager site. | Painting tab |
+| [LedMatrix.astro](LedMatrix.astro) | A grid of round LEDs to draw on (click, drag, right-click erases, keyboard too), sized to fit the width. Starts with a stick figure and "Huehuehue" (or "Hue"). The word is cyan. A banner on top holds every option: LED colours (nine swatches and any colour), Eraser, Reset (every LED off) and Download (a PNG of the painting, glow included; #516). From the LED Matrix Manager site. | Painting tab |
 | [DiceTray.astro](DiceTray.astro) | A row of dice (d4 to d20), each tumbling in its own sunken pit when clicked, with a Roll all button and total. Miku colours by default. | D&D tab |
 | [FastTab.astro](FastTab.astro) | A collapsible section in the style of D365 F&O FastTabs: bold title, summary fields on the right while collapsed, a chevron, and optional Expand all / Collapse all buttons. Built on `<details>`, so it works without JavaScript. | Playground page (one per gimmick, titled "Name (Tab facet)" through the `title` slot) |
 | [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in a heavenly letter (cream stationery with a gold double rule, corner flourishes, a drop cap, a script signature and a wax seal, floating on a dawn sky with clouds and light rays; #342), `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer, Painting/Drawing, Fishing and Miku tabs (#338, #350, #362) |
@@ -1402,14 +1402,15 @@ website's drawing demo (`site/index.html`, MIT).
 | `text` | `"Huehuehue"` | Word drawn next to the figure. |
 | `shortText` | `"Hue"` | Word used when `text` doesn't fit. |
 | `figure` | `true` | Draw the stick figure. |
+| `textColor` | `"#00e5ff"` (cyan) | The word's colour; the figure uses `--led-on`. |
 | `pattern` | none | Rows of `#` (on) and `.` (off) to start with instead. |
 | `label` | (describes the controls) | What the matrix is, for screen readers. |
 | `colors` | white, red, orange, yellow, green, teal, blue, purple, pink | The swatches, `{ name, value }`; `value: ''` is `--led-on`. |
 | `class` | none | Extra class. |
 
 **The banner** (#516) sits flush on top of the grid and holds every option, with nothing under the panel: the colour
-swatches and an "any colour" picker (the browser's own), the **Eraser** (a toggle), then **Clear** (all off), **Reset**
-(back to the starting picture) and **Download**. Picking a colour turns the Eraser off. On phones the colours take a row
+swatches and an "any colour" picker (the browser's own), the **Eraser** (a toggle), then **Reset** (every LED off; the
+figure and word are only the template on a fresh load, #516) and **Download**. Picking a colour turns the Eraser off. On phones the colours take a row
 of their own. Click or tap lights an LED in the picked colour (one already that colour turns off), press-and-drag paints,
 and the Eraser, right-click or Ctrl-click clear; arrow keys move a cursor and Space toggles. Theme with `--led-on`,
 `--led-off`, `--led-glow`, `--led-bg`, `--led-bar` and `--led-accent`. Its styles are inline (`<style is:inline>`), so
