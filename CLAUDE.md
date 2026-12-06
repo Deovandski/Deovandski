@@ -178,8 +178,8 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   - **Where:** right after the tab's opening text (its story or intro), before everything else: **never after a banner
     section** (a `RibbonBanner`, like Game Developer's "Actual Games" or Author's "#HusbandOutWorld"), **numbered items**
     (an `<ol>`, like Life Architect's hacks, #489), a **video, chart, counter, card or parchment** (#518), a gallery or a list.
-    Aviation's sit between its story and the Flight Experience video; Fishing's at the end of the story's first part, before
-    the Short. A tab that opens with a map, chart, counters or a card instead of a story puts its lines first (Cycling,
+    Aviation's sit between its story and the Flight Experience video; Fishing's between the two parts of its story (its
+    Short closes the tab, in "A gift from Influencer Deo", like Miku's, #522); Influencer's after its first paragraph. A tab that opens with a map, chart, counters or a card instead of a story puts its lines first (Cycling,
     Camping/Hiking, Concert, D&D, Pets, Gym, Churrasco, Foodie, Mentor, #518); one whose intro is a single line puts them
     right under it (Board Games, Card Games, Anime, Traveler, Multilingual, #501); Death's sit under its clock, above the
     story's numbered list. Components with an intro take the lines in their default slot (`Sections`, `AnimeFacet`, …).
@@ -199,7 +199,7 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   it, named and iconned like the tree), ⇄ doesn't match the list, a line comes after a banner section, a numbered list or a
   video, chart, counter, card or parchment (▶ Play's and the Links box don't count; Death's clock is the exception), or any link inside a tab goes to a tab, option or heading that doesn't exist.
   Old links in the `renamed` map in HomeFacets count as existing.
-- Today: 56 lines, 22 pairs; the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
+- Today: 58 lines, 23 pairs; the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 
@@ -327,7 +327,7 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
   natto, steak tartare and yukhoe a no, sea urchin and toasted grasshoppers a meh (#469). A new dish follows the rule; one it doesn't settle is Deo's call. The pictures are drawn in code (`public/foodie-dishes/`), never photos.
 - **Links** (#464): his Google Maps profile, then the research: why the Japanese and Mediterranean diets come out healthier
   than the Western one, omega-3 vs omega-6 with both sides of the debate, and the science behind the game's no's.
-- Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459). So do Gamer and Game Developer, and Influencer points to Foodie.
+- Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459). So do Gamer and Game Developer, and Influencer and Foodie (#522).
 
 ## GitHub stats (Project Management ▶ Play)
 

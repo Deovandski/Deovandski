@@ -8,8 +8,9 @@ Edit and push; the 初音ミク Facet tab rebuilds from this file.
   Name them `1-Caption.jpg` and `2-Caption.jpg`: the number picks the order and the rest
   becomes the photo's caption (`1-Me-waving-from-the-crowd.jpg` shows as "Me waving from the crowd").
 - Plain text under a heading is shown below the photos as that concert's description, one paragraph per line.
-- The "A gift from Influencer Deo" section and its two Shorts are in `content/miku/gift.md`; the reviews are
-  `content/miku/critique.md` and `content/miku/critique-bad.md`.
+- The "A gift from Influencer Deo" section's words are in `content/influencer-gift.md` (shared with Fishing, #522), its two
+  Shorts in `panel-miku` in `src/components/HomeFacets.astro`; the reviews are `content/miku/critique.md` and
+  `content/miku/critique-bad.md`, shown right under the see-also lines, above the concerts.
 
 > Every Miku concert I've been to, from Mikunopolis in 2011 onward.
 

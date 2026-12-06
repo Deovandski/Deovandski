@@ -67,7 +67,7 @@ import { Content as PaintCritiqueBad } from '../../content/painting/critique-bad
 import { Content as PaintSources } from '../../content/painting/sources.md';
 import { Content as FishCritique } from '../../content/fishing/critique.md';
 import { Content as FishCritiqueBad } from '../../content/fishing/critique-bad.md';
-import { Content as MikuGift } from '../../content/miku/gift.md';
+import InfluencerGift from './InfluencerGift.astro';
 import { Content as MikuCritique } from '../../content/miku/critique.md';
 import { Content as MikuCritiqueBad } from '../../content/miku/critique-bad.md';
 import CriticAppraisal from './reusable/CriticAppraisal.astro';
@@ -860,8 +860,11 @@ const { only } = Astro.props;
         GitHub only has a fraction of all the code I developed in my developer career, but there's enough out there for y'all
         to have fun and see my growth, and ambitions.
       </p>
-      <ProjectCards items={businessCards} label="My business" />
     </div>
+    <section class="dev-games__group" aria-labelledby="dev-companies">
+      <RibbonBanner id="dev-companies" title="My Companies" count={businessCards.length === 1 ? '1 company' : `${businessCards.length} companies`} />
+      <ProjectCards items={businessCards} label="My companies" />
+    </section>
     <section class="dev-games__group" aria-labelledby="dev-software-oss">
       <RibbonBanner id="dev-software-oss" title="Open Source Software" count={`${openSourceCards.length} projects`} />
       <ProjectCards items={openSourceCards} label="Open source software" />
@@ -1106,6 +1109,7 @@ const { only } = Astro.props;
       I was very active back in the day, getting ~15 million views… Focus on <em>was</em>, for there’s nothing left of it.
       Only an empty YT, my Steam and MyAnimeList profiles, and my LinkedIn, which remains active.
     </p>
+    <TabSeeAlso from="influencer" to="foodie" />
     <p>
       And as to why? Read my #HusbandOutWorld Vol 4 afterword.
     </p>
@@ -1153,7 +1157,6 @@ const { only } = Astro.props;
       share YouTube Shorts/videos on RCS.
     </p>
     </div>
-    <TabSeeAlso from="influencer" to="foodie" />
   </Fragment>
       ) : (
         <PanelLink id="influencer" />
@@ -1260,16 +1263,19 @@ const { only } = Astro.props;
         },
       ]}
     />
-    <div class="story story--aside">
-      <div class="story__a"><FishingStory /><TabSeeAlso from="fishing" to={['camping', 'influencer', 'traveler']} /></div>
-      <div class="story__side"><YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short /></div>
-      <div class="story__b"><FishingMore /></div>
+    <div class="story">
+      <FishingStory />
+      <TabSeeAlso from="fishing" to={['camping', 'influencer', 'traveler']} />
+      <FishingMore />
     </div>
     <div class="critics">
       <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="fishing-critique-bad" summary="Zero chill, also by request"><FishCritiqueBad /></CriticAppraisal>
     </div>
     <PhotoGrid photos={fishing.photos} name="fishing" caption="text" empty="Fishing photos are on their way." />
+    <InfluencerGift id="fishing-gift">
+      <YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short />
+    </InfluencerGift>
   </Fragment>
       ) : (
         <PanelLink id="fishing" />
@@ -1466,20 +1472,16 @@ const { only } = Astro.props;
       noDescription="Description coming soon."
       photoAlt={(t, f) => (/^\d+-[A-Za-z]/.test(f) ? f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '').replace(/-/g, ' ') : `Me at ${t}`)}
     >
-      <TabSeeAlso from="miku" to={['anime', 'concert', 'influencer']} />
-    </Sections>
-    <section class="miku-gift" aria-labelledby="miku-gift-title">
-      <h3 id="miku-gift-title">A gift from “Influencer Deo”</h3>
-      <div class="story"><MikuGift /></div>
-      <div class="miku-gift__videos">
-        <YouTube id="qKd4PzPhbW0" title="Miku Expo 2024" short />
-        <YouTube id="LCINp0T8LzY" title="Miku Expo 2026" short />
+      <TabSeeAlso from="miku" to={['anime', 'concert', 'influencer', 'tattoo']} />
+      <div class="critics">
+        <CriticAppraisal mood="good" id="miku-critique" summary="Overly fancy, by request"><MikuCritique /></CriticAppraisal>
+        <CriticAppraisal mood="bad" id="miku-critique-bad" summary="Zero chill, also by request"><MikuCritiqueBad /></CriticAppraisal>
       </div>
-    </section>
-    <div class="critics">
-      <CriticAppraisal mood="good" id="miku-critique" summary="Overly fancy, by request"><MikuCritique /></CriticAppraisal>
-      <CriticAppraisal mood="bad" id="miku-critique-bad" summary="Zero chill, also by request"><MikuCritiqueBad /></CriticAppraisal>
-    </div>
+    </Sections>
+    <InfluencerGift id="miku-gift">
+      <YouTube id="qKd4PzPhbW0" title="Miku Expo 2024" short />
+      <YouTube id="LCINp0T8LzY" title="Miku Expo 2026" short />
+    </InfluencerGift>
   </Fragment>
       ) : (
         <PanelLink id="miku" />
@@ -2046,28 +2048,8 @@ const { only } = Astro.props;
 
   .story { max-width: var(--measure); }
   /* A line pointing to a sister tab (Cooking ↔ Foodie, #456). */
-  /* Miku: the Influencer facet's two Shorts, side by side when there's room. */
-  .miku-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(190, 200, 209, 0.12); }
-  .miku-gift h3 { margin: 0 0 0.5rem; font-size: var(--step-1); }
-  .miku-gift__videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem)); justify-content: center; gap: 1.5rem; margin-top: 1rem; }
-  .miku-gift__videos > :global(*) { width: 100%; margin-inline: 0; }
   /* Three concerts to a row on desktop (their descriptions are long), so the six line up 2011–2021 and 2024–2026. */
   #panel-miku :global(.areas--cards) { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
-  /* Fishing: on desktop the Short sits to the right of the text, in the space past the reading width; on phones it
-     stays between the two parts of the text. */
-  @media (min-width: 1024px) {
-    .story--aside {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) var(--yt-short-width, 20rem);
-      grid-template-rows: auto 1fr;
-      grid-template-areas: 'a side' 'b side';
-      column-gap: clamp(2rem, 4vw, 4rem);
-      max-width: none;
-    }
-    .story--aside .story__a { grid-area: a; }
-    .story--aside .story__b { grid-area: b; }
-    .story--aside .story__side { grid-area: side; align-self: start; padding-top: 0.4rem; }
-  }
   /* Photographer, Painting/Drawing, Fishing and Miku: Claude's good cop / bad cop critiques (CriticAppraisal, #338). The good one
      keeps IM Fell English (already used by Churrasco). */
   .critics {
@@ -2169,7 +2151,7 @@ const { only } = Astro.props;
   .botw p { margin: 0.2rem 0 0; color: var(--silver); }
   .pm-boards-lede { margin-top: 1.75rem; }
   .pm-subhead { font-size: var(--step-1); color: var(--teal); margin: 2rem 0 0.75rem; }
-  .pm-photo { margin: 1.5rem 0; max-width: 560px; }
+  .pm-photo { margin: 1.5rem auto; max-width: 560px; }
   .pm-photo img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(190, 200, 209, 0.15); }
   .pm-photo figcaption { margin-top: 0.5rem; text-align: center; color: var(--muted); font-size: var(--step--1); }
   .influencer-q { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); line-height: 1.3; color: var(--teal); margin-top: 1.75rem; }

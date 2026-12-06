@@ -3,6 +3,11 @@
 //
 //   node scripts/mentour-from-history.mjs path/to/watch-history.html [--out content/aviation/mentour-pilot.json]
 //   node scripts/mentour-from-history.mjs path/to/watch-history.json
+//   node scripts/mentour-from-history.mjs path/to/watch-history.html --unwatched not-watched.txt
+//
+// The full steps (Takeout, refreshing the playlist list, checking the card) are in content/aviation/README.md.
+// --unwatched also writes a list of the playlist's videos not watched yet (place, length and link) to that file, for you;
+// keep it out of the repo.
 //
 // Get the file from takeout.google.com: only "YouTube and YouTube Music" → history. Takeout's default format is
 // HTML (watch-history.html); JSON works too. It's in Takeout/YouTube and YouTube Music/history/. Never commit it
@@ -16,13 +21,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const args = process.argv.slice(2);
-const file = args.find((a) => !a.startsWith('--'));
+const file = args.find((a, i) => !a.startsWith('--') && !['--out', '--unwatched'].includes(args[i - 1]));
 if (!file) {
   console.error('Usage: node scripts/mentour-from-history.mjs path/to/watch-history.html [--out content/aviation/mentour-pilot.json]');
   process.exit(1);
 }
 const outAt = args.indexOf('--out');
 const OUT = outAt >= 0 ? args[outAt + 1] : 'content/aviation/mentour-pilot.json';
+const todoAt = args.indexOf('--unwatched');
+const TODO = todoAt >= 0 ? args[todoAt + 1] : '';
 const playlist = JSON.parse(readFileSync('content/aviation/mentour-playlist.json', 'utf8'));
 const length = new Map(playlist.videos);
 
@@ -88,3 +95,23 @@ writeFileSync(OUT, JSON.stringify(stats, null, 2) + '\n');
 console.error(
   `Wrote ${OUT}: ${stats.watched} of ${stats.playlist} watched (${stats.views} views, ${stats.hours} of ${stats.playlistHours} hours), ${stats.first} to ${stats.last}.`,
 );
+
+if (TODO) {
+  const clock = (s) => {
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = String(s % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+  };
+  const list = playlist.url.split('list=')[1];
+  const left = playlist.videos.map(([id, s], i) => ({ n: i + 1, id, s })).filter((v) => !watched.has(v.id));
+  const total = left.reduce((sum, v) => sum + v.s, 0);
+  const lines = [
+    `${playlist.channel} - ${playlist.name}: videos not watched yet`,
+    `${left.length} of ${playlist.videos.length}, ${clock(total)} in all. History up to ${stats.pulled}.`,
+    '',
+    ...left.map((v) => `#${v.n}  ${clock(v.s)}  https://www.youtube.com/watch?v=${v.id}&list=${list}`),
+  ];
+  writeFileSync(TODO, lines.join('\n') + '\n');
+  console.error(`Wrote ${TODO}: ${left.length} not watched yet.`);
+}
