@@ -259,6 +259,24 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'miku',
+    to: 'dev',
+    lead: 'One of my first apps out in the wild was for Vocaloid Radio.',
+    after: 'It taught me to work with others, build a community and design for real people, putting what I learned in college to work. And it spread the joy of Vocaloid, the very reason I went for computer science. Make an impact!',
+  },
+  {
+    from: 'miku',
+    to: 'gamer',
+    hash: '#gamer-rhythm-and-music',
+    lead: 'Project DIVA is the rhythm game I keep circling back to for my Miku fix.',
+  },
+  {
+    from: 'miku',
+    to: 'gym',
+    lead: 'Miku is all over my gym playlist:',
+    after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
+  },
+  {
+    from: 'miku',
     to: 'hacks',
     hash: '#hacks-energy-bandwidth',
     lead: 'Survival mode, mixed with starting to pay the cost of masking:',
@@ -274,6 +292,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'mentor',
     lead: 'Like a bellows pushing fresh air into the fire within my soul:',
     after: 'The concerts keep the fire lit; the mantras point it somewhere. Engineer and artist, founder and teammate, weeb included.',
+  },
+  {
+    from: 'miku',
+    to: 'painting',
+    lead: 'I played with MMD and brought Miku into real spaces, mixing oil paintings with printed cutouts.',
+    after: 'That experimental streak went on to fuel a lot of my other creative ventures.',
   },
   { from: 'miku', to: 'tattoo', lead: 'I have a Hatsune Miku tattoo!' },
   {
