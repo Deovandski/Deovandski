@@ -139,7 +139,7 @@ export const TAB_LINKS: TabLink[] = [
     from: 'death',
     to: 'miku',
     lead: 'Song #1 at my funeral is sung by Hatsune Miku.',
-    after: 'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since Mikunopolis 2011.',
+    after: 'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since long before I first saw her live at Mikunopolis 2011.',
   },
   {
     from: 'dnd',
