@@ -209,7 +209,7 @@ Every link from one tab to another is a **see-also line**, with one look, from o
   it, named and iconned like the tree), ⇄ doesn't match the list, a line comes after a banner section, a numbered list or a
   video, chart, counter, card or parchment (▶ Play's and the Links box don't count; Death's clock is the exception), or any link inside a tab goes to a tab, option or heading that doesn't exist.
   Old links in the `renamed` map in HomeFacets count as existing.
-- Today: 68 lines, 26 pairs (初音ミク pairs with Mentor, Death and Life Architect, #531, and points to Software Developer, Gamer, Gym and Painting/Drawing, #533); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
+- Today: 72 lines, 30 pairs (初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 

@@ -866,6 +866,7 @@ const { only } = Astro.props;
         to have fun and see my growth, and ambitions.
       </p>
     </div>
+    <TabSeeAlso from="dev" to="miku" />
     <section class="dev-games__group" aria-labelledby="dev-companies">
       <RibbonBanner id="dev-companies" title="My Companies" count={businessCards.length === 1 ? '1 company' : `${businessCards.length} companies`} />
       <ProjectCards items={businessCards} label="My companies" />
@@ -1409,7 +1410,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="gym" />
     <LinksMenu id="gym-links" toggle="external" items={[{ separator: 'From my afterwords' }, { links: gymLinks }]} />
-    <GymFacet><TabSeeAlso from="gym" to={['biomarkers', 'cycling', 'death']} /></GymFacet>
+    <GymFacet><TabSeeAlso from="gym" to={['biomarkers', 'cycling', 'death', 'miku']} /></GymFacet>
   </Fragment>
       ) : (
         <PanelLink id="gym" />
@@ -1582,6 +1583,7 @@ const { only } = Astro.props;
         upper limit in this skill, but fortunately I know the right people with the skills to help transform my ideas into reality. Regardless, I still push myself to at least try!
       </p>
     </div>
+    <TabSeeAlso from="painting" to="miku" />
     <div class="critics">
       <CriticAppraisal mood="good" id="painting-critique" summary="Overly fancy, by request"><PaintCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="painting-critique-bad" summary="Zero chill, also by request"><PaintCritiqueBad /></CriticAppraisal>
@@ -1714,7 +1716,7 @@ const { only } = Astro.props;
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
         <!-- Gamer ↔ Game Developer (#302), a see-also line since #475. -->
-        <TabSeeAlso from="gamer" to="gamedev" />
+        <TabSeeAlso from="gamer" to={['gamedev', 'miku']} />
       </div>
     </div>
     <HoursByCategory
