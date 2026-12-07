@@ -142,6 +142,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since long before I first saw her live at Mikunopolis 2011.',
   },
   {
+    from: 'dev',
+    to: 'miku',
+    lead: 'One of my first apps out in the wild, Vocaloid Radio, was born from my love for the diva.',
+    after: 'Spreading the joy of Vocaloid is the very reason I went for computer science.',
+  },
+  {
     from: 'dnd',
     to: 'author',
     lead: 'Want to play a D&amp;D West Marches set on #HusbandOutWorld? I got you!',
@@ -200,6 +206,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'See what I’ve cooked so far.',
   },
   {
+    from: 'gamer',
+    to: 'miku',
+    lead: 'Project DIVA keeps pulling me back for my Miku fix.',
+    after: 'The rest of the obsession lives there: every Miku concert since Mikunopolis 2011.',
+  },
+  {
     from: 'gym',
     to: 'biomarkers',
     lead: 'What the training does to my sleep and heart, in numbers.',
@@ -213,6 +225,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'gym',
     to: 'death',
     lead: '2016 nearly drove me to end it all, as I talk about on the Death tab.',
+  },
+  {
+    from: 'gym',
+    to: 'miku',
+    lead: 'What’s in my headphones while I lift? Miku.',
+    after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
   },
   { from: 'hacks', to: 'mentor', lead: 'The mindset behind these tools:' },
   {
@@ -259,6 +277,24 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'miku',
+    to: 'dev',
+    lead: 'One of my first apps out in the wild was for Vocaloid Radio.',
+    after: 'It taught me to work with others, build a community and design for real people, putting what I learned in college to work. And it spread the joy of Vocaloid, the very reason I went for computer science. Make an impact!',
+  },
+  {
+    from: 'miku',
+    to: 'gamer',
+    hash: '#gamer-rhythm-and-music',
+    lead: 'Project DIVA is the rhythm game I keep circling back to for my Miku fix.',
+  },
+  {
+    from: 'miku',
+    to: 'gym',
+    lead: 'Miku is all over my gym playlist:',
+    after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
+  },
+  {
+    from: 'miku',
     to: 'hacks',
     hash: '#hacks-energy-bandwidth',
     lead: 'Survival mode, mixed with starting to pay the cost of masking:',
@@ -275,6 +311,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Like a bellows pushing fresh air into the fire within my soul:',
     after: 'The concerts keep the fire lit; the mantras point it somewhere. Engineer and artist, founder and teammate, weeb included.',
   },
+  {
+    from: 'miku',
+    to: 'painting',
+    lead: 'I played with MMD and brought Miku into real spaces, mixing oil paintings with printed cutouts.',
+    after: 'That experimental streak went on to fuel a lot of my other creative ventures.',
+  },
   { from: 'miku', to: 'tattoo', lead: 'I have a Hatsune Miku tattoo!' },
   {
     from: 'multilingual',
@@ -290,6 +332,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'musician',
     to: 'miku',
     lead: 'I want to play World’s End Dancehall, Two-Faced Lovers and Sweet Devil on drums!',
+  },
+  {
+    from: 'painting',
+    to: 'miku',
+    lead: 'Those Miku paintings mixed oil on canvas with printed MMD cutouts.',
+    after: 'The diva has a whole tab of her own.',
   },
   {
     from: 'pets',
