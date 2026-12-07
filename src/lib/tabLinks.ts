@@ -136,6 +136,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'I reverse-engineered my way of life from one core fact: that I will perish.',
   },
   {
+    from: 'death',
+    to: 'miku',
+    lead: 'Song #1 at my funeral is sung by Hatsune Miku.',
+    after: 'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since long before I first saw her live at Mikunopolis 2011.',
+  },
+  {
     from: 'dnd',
     to: 'author',
     lead: 'Want to play a D&amp;D West Marches set on #HusbandOutWorld? I got you!',
@@ -211,6 +217,12 @@ export const TAB_LINKS: TabLink[] = [
   { from: 'hacks', to: 'mentor', lead: 'The mindset behind these tools:' },
   {
     from: 'hacks',
+    to: 'miku',
+    lead: 'Something new, or “work” under a different paradigm, is what adds bandwidth back to the soul.',
+    after: 'Nothing refills my tank like a Miku concert. Two in one year felt like a bellows pushing fresh air into the fire within my soul.',
+  },
+  {
+    from: 'hacks',
     to: 'pm',
     lead: 'Life hack #1 is how I run everything, from client work to this website.',
   },
@@ -227,6 +239,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Everything on this page runs on one fact: I’m going to die, and so are you.',
   },
   { from: 'mentor', to: 'hacks', lead: 'The tools that put it into practice:' },
+  {
+    from: 'mentor',
+    to: 'miku',
+    lead: 'I refuse to amputate parts of myself to become easier to classify.',
+    after: 'Exhibit A: a grown man who flew to Japan for a virtual diva, twice, and would do it again.',
+  },
   { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
   {
     from: 'miku',
@@ -235,8 +253,27 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'miku',
+    to: 'death',
+    lead: 'The first song at my funeral is the diva’s own:',
+    after: 'Shi no Aria (Aria of Death) comes from THE END, the first Vocaloid opera, where Hatsune Miku asks what death and endings even are.',
+  },
+  {
+    from: 'miku',
+    to: 'hacks',
+    hash: '#hacks-energy-bandwidth',
+    lead: 'Survival mode, mixed with starting to pay the cost of masking:',
+    after: 'That was my 2021. Now I audit what drains my energy and what fills it back up, and a Miku concert is pure inflow.',
+  },
+  {
+    from: 'miku',
     to: 'influencer',
     lead: 'That very facet later became the Influencer and Author sides of me.',
+  },
+  {
+    from: 'miku',
+    to: 'mentor',
+    lead: 'Like a bellows pushing fresh air into the fire within my soul:',
+    after: 'The concerts keep the fire lit; the mantras point it somewhere. Engineer and artist, founder and teammate, weeb included.',
   },
   { from: 'miku', to: 'tattoo', lead: 'I have a Hatsune Miku tattoo!' },
   {
