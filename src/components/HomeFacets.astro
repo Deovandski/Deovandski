@@ -1477,7 +1477,7 @@ const { only } = Astro.props;
       noDescription="Description coming soon."
       photoAlt={(t, f) => (/^\d+-[A-Za-z]/.test(f) ? f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '').replace(/-/g, ' ') : `Me at ${t}`)}
     >
-      <TabSeeAlso from="miku" to={['anime', 'concert', 'death', 'dev', 'gamer', 'gym', 'hacks', 'influencer', 'mentor', 'painting', 'tattoo']} />
+      <TabSeeAlso from="miku" to={['anime', 'concert', 'death', 'gamer', 'gym', 'influencer', 'hacks', 'mentor', 'painting', 'dev', 'tattoo']} />
       <div class="critics">
         <CriticAppraisal mood="good" id="miku-critique" summary="Overly fancy, by request"><MikuCritique /></CriticAppraisal>
         <CriticAppraisal mood="bad" id="miku-critique-bad" summary="Zero chill, also by request"><MikuCritiqueBad /></CriticAppraisal>
