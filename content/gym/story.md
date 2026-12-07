@@ -75,7 +75,7 @@ Wake up at 6am (or 5am; Peeta is the true alarm clock in the house), drink coffe
   - Sick of leftovers? I let myself get something else for dinner. With that much protein already in, I'm usually not terribly hungry anyway.
   - Fast from 7pm until the next day.
 - Fixed my fatty liver.
-  - Cut alcohol. I rarely drink anymore, and when I do, it's because it's actually tasty, I'm hanging out with people, and I feel like it.
+  - Cut alcohol. I rarely drink anymore, and when I do, it's because it's actually tasty, I'm hanging out with people, and I feel like it. Lately I drink even less: fibromyalgia makes me more sensitive to the aftermath, so coffee it is!
   - Cut carbs.
   - Took NAC, milk thistle, curcumin, and most importantly, omega-3. I take vitamins every day but spread them out, never back-to-back, to avoid unnecessary doses: too much of a good thing is bad.
 - Made the gym a place of zen for the body.

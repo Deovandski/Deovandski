@@ -56,6 +56,7 @@ import shotLedMatrix from '../assets/developer/led-matrix-manager.jpg';
 import shotKeyboardTester from '../assets/developer/deo-keyboard-tester.png';
 import { Content as DeathSources } from '../../content/death-sources.md';
 import { Content as AviationSources } from '../../content/aviation-sources.md';
+import { Content as LustSources } from '../../content/lust-sources.md';
 import { Content as FishingStory } from '../../content/fishing/story.md';
 import { Content as FishingMore } from '../../content/fishing/more.md';
 import { Content as PhotoStory } from '../../content/photography/story.md';
@@ -1021,7 +1022,7 @@ const { only } = Astro.props;
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
     </LinksMenu>
     <LifeHacksFacet>
-      <TabSeeAlso from="hacks" to={['mentor', 'pm']} />
+      <TabSeeAlso from="hacks" to={['mentor', 'miku', 'pm']} />
     </LifeHacksFacet>
   </Fragment>
       ) : (
@@ -1035,7 +1036,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="death" />
     <!-- Links box: first the research behind the death clock (#374), then "Shoulders I stand on" (#268). -->
     <LinksMenu id="death-links" toggle="external" items={[{ links: deathClockLinks }, { separator: 'Shoulders I stand on' }]}><SourceList><DeathSources /></SourceList></LinksMenu>
-    <DeathFacet><TabSeeAlso from="death" to={['gym', 'mentor']} /></DeathFacet>
+    <DeathFacet><TabSeeAlso from="death" to={['gym', 'mentor', 'miku']} /></DeathFacet>
   </Fragment>
       ) : (
         <PanelLink id="death" />
@@ -1089,7 +1090,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
-    <TabSeeAlso from="mentor" to={['death', 'hacks']} />
+    <TabSeeAlso from="mentor" to={['death', 'hacks', 'miku']} />
     <MentorFacet />
   </Fragment>
       ) : (
@@ -1476,7 +1477,7 @@ const { only } = Astro.props;
       noDescription="Description coming soon."
       photoAlt={(t, f) => (/^\d+-[A-Za-z]/.test(f) ? f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '').replace(/-/g, ' ') : `Me at ${t}`)}
     >
-      <TabSeeAlso from="miku" to={['anime', 'concert', 'influencer', 'tattoo']} />
+      <TabSeeAlso from="miku" to={['anime', 'concert', 'death', 'hacks', 'influencer', 'mentor', 'tattoo']} />
       <div class="critics">
         <CriticAppraisal mood="good" id="miku-critique" summary="Overly fancy, by request"><MikuCritique /></CriticAppraisal>
         <CriticAppraisal mood="bad" id="miku-critique-bad" summary="Zero chill, also by request"><MikuCritiqueBad /></CriticAppraisal>
@@ -1857,7 +1858,7 @@ const { only } = Astro.props;
       {only === 'lust' ? (
       <Fragment>
     <GimmickPlay tab="lust" />
-    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]} />
+    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="Why I drink less"><LustSources /></SourceList></LinksMenu>
     <LustFacet />
   </Fragment>
       ) : (
