@@ -298,7 +298,12 @@ const devHistoryLinks: LinkItem[] = [
   { href: 'https://www.linkedin.com/in/deovandski/details/honors/', label: 'SCHEELS Laurel Wreath Award' },
 ];
 
-const musicianLinks: LinkItem[] = [{ href: 'https://suno.com/@deovandski', label: 'My Suno songs' }];
+const musicianLinks: LinkItem[] = [
+  { href: 'https://suno.com/@deovandski', label: 'My Suno songs' },
+  { href: 'https://suno.com/playlist/f882f590-86df-425d-b046-31266a01ac11', label: 'Sinoi The Fisherman OST on Suno' },
+  { href: 'https://suno.com/s/le5FiB3oAUdoDVik', label: 'Fish for Life on Suno' },
+  { href: 'https://www.youtube.com/watch?v=FBWeIY_6ShI&list=PLMhF9cfMYkTg', label: 'Sinoi The Fisherman OST on YouTube' },
+];
 // The tools from the Musician story (#328).
 const musicianTools: LinkItem[] = [
   { href: 'https://www.image-line.com/fl-studio/', label: 'FL Studio' },
@@ -1564,8 +1569,21 @@ const { only } = Astro.props;
         <i>World's End Dancehall</i>, <i>Two-Faced Lovers</i> and <i>Sweet Devil</i> on drums!
       </p>
       <p>Meanwhile, I can use AI to turn random, interesting ideas into fun songs! Just like anyone else! 🥳</p>
+      <p>
+        Take the Sinoi The Fisherman soundtrack. I'm no musician, but I'll take a bit of credit: the lyrics, the music style and
+        the rest came from me, and I worked a ton on them so they'd fit the game. Suno AI is just the tool, and I'd love to hear
+        a real band perform these songs.
+      </p>
+      <p>
+        Out of everything I've created, <i>Fish for Life</i> is the one that truly speaks for me. The lyrics and the style came to
+        me in a surge of inspiration, just like it happens to actual musicians, so I know that feeling. Except I have no fucking
+        skills to make music, my singing voice is terrible and I'm tone deaf. What I do have is the knowledge of music and style
+        to make it happen through a tool like Suno AI (and hopefully a band one day). It's fair to say this is another case where
+        my brain is the producer/architect, like in so many facets of my life.
+      </p>
     </div>
     <TabSeeAlso from="musician" to={['concert', 'miku']} />
+    <YouTube id="FBWeIY_6ShI" list="PLMhF9cfMYkTg" title="Sinoi The Fisherman OST" />
   </Fragment>
       ) : (
         <PanelLink id="musician" />

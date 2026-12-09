@@ -61,7 +61,7 @@ and a project without translations just shows the English.
 | [TerminalTyper.astro](TerminalTyper.astro) | A terminal-themed typing game: pick 10, 20 or 30 words, type each one as it shows up (the next only appears once it's right), then get words per minute, accuracy, time, your fastest word and a hacker rank. Phone-friendly: letters and spaces only, case and accents don't count, autocorrect off. Saves the best run per length. Grew out of Deo Keyboard Tester, dressed like TerminalScreen. | Developer tab (#330) |
 | [ProjectCards.astro](ProjectCards.astro) | A grid of cards, each with a screenshot (or a plain panel), a title with an optional date line, a short explainer and link buttons; the screenshot opens in the photo viewer. | Developer tab (Wizard Deo Solutions, the games, #294) |
 | [ArcadeButton.astro](ArcadeButton.astro) | A big, chunky, old-school push button with one emoji on its cap and a click sound; it sinks when pressed, and as a toggle it stays down and lit while on. | Concert tab (Saturday Night Fever: music, pause, lights) |
-| [YouTube.astro](YouTube.astro) | A privacy-friendly YouTube embed: nothing loads from YouTube until play is pressed, then it plays from youtube-nocookie.com; pauses itself when hidden. 16:9 videos and 9:16 Shorts. | Aviation tab, Cycling tab ("Ridin' with Peeta") |
+| [YouTube.astro](YouTube.astro) | A privacy-friendly YouTube embed: nothing loads from YouTube until play is pressed, then it plays from youtube-nocookie.com; pauses itself when hidden. 16:9 videos and 9:16 Shorts. | Aviation tab, Cycling tab ("Ridin' with Peeta"), Musician tab (the Sinoi The Fisherman OST playlist) |
 | [MetricLab.astro](MetricLab.astro) | Years of daily numbers to slice and dice: group boxes of checkboxes (years, seasons, weekdays and weekends, the nights after an event, which kinds of event count) over five views: small-multiple timelines with a shared hover, the day after an event against the rest, a calendar heatmap, month-by-month lines per year, and a scatter of any two metrics with r. Loads its data file only when first shown. | Biomarker Lab tab (Hearth) |
 | IsoDarts (moved) | An on-rails darts scene in an isometric room: scripted speech bubbles, then a timed round on a board of coloured territories (claim, cancel, smaller is worth more) with a swaying aim. | Moved to [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) as `site/js/iso-darts.js` and `site/css/iso-darts.css` (its Playground, Territory Snipping, #245) |
 | [IsoFarm.astro](IsoFarm.astro) | A Colheita Feliz-style farming loop: isometric plots, seeds with timers and random harvests, fertilizer, energy and a market. The whole economy is one config object; saves in the browser. | Mentor tab (the Balls farm) |
@@ -919,6 +919,7 @@ youtube-nocookie.com. When it's hidden (its tab closed), it pauses on its own. I
 ```astro
 <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
 <YouTube id="Ez7ppSYdJmI" title="Ridin' with Peeta" short ratio="1:1" />
+<YouTube id="FBWeIY_6ShI" list="PLMhF9cfMYkTg" title="Sinoi The Fisherman OST" />
 ```
 
 | Prop | Default | |
@@ -929,6 +930,7 @@ youtube-nocookie.com. When it's hidden (its tab closed), it pauses on its own. I
 | `ratio` | `'9:16'` for a Short, else `'16:9'` | The frame's shape: `'16:9'`, `'9:16'` or `'1:1'` (square, at most `--yt-square-width`, 24rem, centred). |
 | `play` | `"Play video: {title}"` | The play button's name for screen readers. |
 | `note` | `"Plays from YouTube when you click"` | The small line under the title. |
+| `list` | none | A playlist id: the player starts on `id` and plays the playlist from there, with its list button (#535). |
 | `link` | none | A link's text under the video, to it on YouTube (#518: Deo dropped the "Watch on YouTube" link). |
 
 Theme with `--yt-accent`, `--yt-on-accent`, `--yt-text`, `--yt-muted`, `--yt-font`, `--yt-width` (48rem) and
