@@ -477,6 +477,12 @@ also what `/code-review` and Code Review check (they read this file; `REVIEW.md`
   played (any open, visible `details[data-gimmick-id]`) and the Survival guide (`stillStars`) stop it, with no loop
   running at all. One shooting star in 39 is cyan with pixel Deo riding it (an easter egg, `?deo-star` to preview); his
   sprite code loads only when that comes up.
+- **The hero** (the King of Hues, `HeroCarousel`, #536) shares the sky's settings: `src/lib/motion.ts` (`MOTION`) holds the
+  speeds, frame rates, the 1 in 39 and the pause rules, and both read it, so change a number there, not in either one.
+  Its photo strip moves with one `transform` animation, its traces are drawn only when its size changes, its pulses are
+  CSS (`offset-path`), and it stops off screen, in a background tab and while a game is open, and slows with a tab open.
+  One roll in 39 (every 3.9 s while it's moving) sends hype comments under the King (`?hue-egg` to preview; seen count
+  `hype-comments`). /debug/ shows it all under ANIMATIONS.
 - **Photos:** nothing in `content/` needs to be over 2400px on its long side (the viewer's biggest copy is 1800px).
   `npm run photos:resize` shrinks the ones that are, keeping the date taken; run `npm run photos:strip-gps` after it.
 - **Raise a budget only on purpose,** in the same PR, saying why. A page over budget is a finding in review.

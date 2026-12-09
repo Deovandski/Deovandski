@@ -30,6 +30,8 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
 </style>
 
 <script>
+  // The numbers (speeds, frame rates, the 1 in 39, the pause rules) are shared with the hero: src/lib/motion.ts (#536).
+  import { MOTION, MOTION_EVENTS, PLAYING, TAB_OPEN } from '../lib/motion';
   // Static stars are painted once onto a backing canvas; only the twinklers (and shooting stars) are redrawn, on a
   // second layer, from pre-rendered glow sprites (no shadowBlur per frame). The loop runs on "sky time", which moves
   // at `pace` × real time: 1 normally, SLOW with a tab open, 0 (and no loop at all) while a game is played.
@@ -41,7 +43,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
   const still = base?.dataset.still !== undefined || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lively = !still && base?.dataset.lively !== undefined;
 
-  const SLOW = 0.12; // a tab open: about 8× slower
+  const SLOW = MOTION.tabOpenPace; // a tab open: about 8× slower
   const FLARE = 12; // half the length of a flare's cross, in CSS pixels
 
   type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number; color: string; flare: boolean; h: number };
@@ -207,7 +209,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
   }
   let forceDeo = new URLSearchParams(location.search).has('deo-star');
   function launch(now: number) {
-    if (!forceDeo && Math.random() >= 1 / 39) return spawnMeteor(now);
+    if (!forceDeo && Math.random() >= 1 / MOTION.eggOdds) return spawnMeteor(now);
     forceDeo = false;
     // His sprite arrives a moment later; by then the sky may have slowed, so he only rides a sky still going full speed.
     loadRiders().then((r) => {
@@ -220,8 +222,8 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
 
   // ---- pace and the loop ----
   const visible = (el: Element) => ('checkVisibility' in el ? el.checkVisibility() : (el as HTMLElement).getClientRects().length > 0);
-  const playing = () => [...document.querySelectorAll('details[data-gimmick-id][open]')].some(visible);
-  const goalPace = () => (playing() ? 0 : document.documentElement.hasAttribute('data-tab-open') ? SLOW : 1);
+  const playing = () => [...document.querySelectorAll(PLAYING)].some(visible);
+  const goalPace = () => (playing() ? 0 : document.documentElement.hasAttribute(TAB_OPEN) ? SLOW : 1);
 
   let goal = goalPace();
   let pace = goal;
@@ -248,7 +250,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
     }
     if (lively && pace > 0.6 && sky >= nextMeteor) {
       launch(sky);
-      nextMeteor = sky + Math.random() * 3500 + 2500;
+      nextMeteor = sky + Math.random() * MOTION.stars.meteorGapSpreadMs + MOTION.stars.meteorGapMinMs;
     }
     const fade = Math.min(1, pace / 0.5); // shooting stars fade away as the sky slows, and are gone when it stops
     meteors = meteors.filter((m) => {
@@ -296,7 +298,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
   function frame(now: number) {
     if (!running) return;
     // ~30 fps lively, ~20 fps calm, ~10 fps once slowed down (a slow blink needs few frames)
-    const step = pace < 0.3 ? 100 : lively ? 33 : 50;
+    const step = pace < 0.3 ? MOTION.stars.slowFrameMs : lively ? MOTION.stars.livelyFrameMs : MOTION.stars.calmFrameMs;
     if (lastFrame && now - lastFrame < step) return void requestAnimationFrame(frame);
     const dt = lastFrame ? Math.min(now - lastFrame, 250) : 0; // a hidden tab doesn't make the sky jump on return
     lastFrame = now;
@@ -329,7 +331,7 @@ const { still = false, lively = false } = Astro.props as { still?: boolean; live
       setTimeout(update, 60);
     };
     document.addEventListener('toggle', recheck, true);
-    for (const type of ['gimmick:state', 'facet:state', 'tabchange']) document.addEventListener(type, recheck);
+    for (const type of MOTION_EVENTS) document.addEventListener(type, recheck);
   }
   let resizeTimer: number | undefined;
   addEventListener('resize', () => {

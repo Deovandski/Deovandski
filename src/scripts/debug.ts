@@ -177,6 +177,12 @@ async function fromBrowser(): Promise<void> {
     const seen = Number(localStorage.getItem('shooting-deo')) || 0;
     set('shootingDeo', seen === 0 ? word('deoNotYet') : seen === 1 ? word('deoSeenOnce') : word('deoSeen').replace('{n}', String(seen)));
   } catch { set('shootingDeo', NA); }
+  // The hype comments (the home page hero's 1-in-39 easter egg, #536): how many times this browser has seen them.
+  try {
+    const seen = Number(localStorage.getItem('hype-comments')) || 0;
+    set('hypeSeen', seen === 0 ? word('hypeNotYet') : seen === 1 ? word('deoSeenOnce') : word('deoSeen').replace('{n}', String(seen)));
+  } catch { set('hypeSeen', NA); }
+  set('motionHere', word(mq('(prefers-reduced-motion: reduce)') ? 'stillHere' : 'moving'));
   set('vraki', root.dataset.lang ? word(savedVraki ? 'vrakiNa' : 'vrakiOff') : word(root.classList.contains('vraki') ? 'vrakiOn' : 'vrakiOff'));
   try { set('saved', localStorage.getItem(root.dataset.store ?? '') ?? word('none')); } catch { set('saved', NA); }
   set('display', word(mq('(display-mode: standalone)') || nav.standalone ? 'standalone' : 'tab'));

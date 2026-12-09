@@ -10,13 +10,16 @@ import Base from '../layouts/Base.astro';
 import TerminalScreen from '../components/reusable/TerminalScreen.astro';
 import { readFileSync } from 'node:fs';
 import { SAVES } from '../lib/saves';
+import { MOTION } from '../lib/motion';
 
 // Every save the site keeps (src/lib/saves.ts) must be named in PRIVACY.md: the build stops otherwise.
 const privacy = readFileSync('PRIVACY.md', 'utf8');
 const unlisted = SAVES.filter((s) => !privacy.includes(`\`${s.key}`));
 if (unlisted.length) throw new Error(`PRIVACY.md doesn't name these saves from src/lib/saves.ts: ${unlisted.map((s) => s.key).join(', ')}`);
 
-type Row = [label: string, key: string];
+// A row's value is filled in by src/scripts/debug.ts, unless the build already knows it (a third item).
+type Row = [label: string, key: string, value?: string];
+const { hero, stars, eggOdds, tabOpenPace } = MOTION;
 /** "== CODE =================", every heading the same width. */
 const heading = (title: string): string => `== ${title} ${'='.repeat(Math.max(3, 26 - title.length))}`;
 const sections: { title: string; rows: Row[] }[] = [
@@ -28,8 +31,18 @@ const sections: { title: string; rows: Row[] }[] = [
   { title: 'SITE', rows: [
     ['Address', 'siteUrl'], ['This page', 'path'], ['Pages', 'pages'], ['Facet tree', 'tree'], ['Reusable parts', 'reusable'],
     ['Deployed', 'deployed'], ['Biggest types', 'types'], ['Page language', 'pageLang'], ['Ready langs', 'readyLangs'],
-    ['Vraki mode', 'vraki'], ['Shooting Deo', 'shootingDeo'], ['Settings key', 'storeKey'], ['Saved settings', 'saved'], ['Offline worker', 'sw'],
+    ['Vraki mode', 'vraki'], ['Settings key', 'storeKey'], ['Saved settings', 'saved'], ['Offline worker', 'sw'],
     ['Saved copies', 'caches'], ['App mode', 'display'],
+  ] },
+  // The sky and the home page's hero, from src/lib/motion.ts (#536), and what this browser has seen of the easter eggs.
+  { title: 'ANIMATIONS', rows: [
+    ['Motion here', 'motionHere'],
+    ['Sky', 'sky', `a frame every ${stars.livelyFrameMs} ms on the home page and tabs, ${stars.calmFrameMs} ms elsewhere, ${stars.slowFrameMs} ms slowed; stops while a game is open`],
+    ['Hero strip', 'heroStrip', `${hero.stripSpeed} px/s, right to left; pauses off screen and while a game is open`],
+    ['Hero pulses', 'heroPulses', `${hero.pulsesPerSecond} a second, ${hero.pulseSeconds} s each, ${hero.tracesPerSide} traces a side`],
+    ['Tab open', 'tabOpen', `the sky and the hero slow to ${tabOpenPace}× speed`],
+    ['Easter eggs', 'eggs', `1 in ${eggOdds} each: Shooting Deo (?deo-star), hype comments rolled every ${hero.eggEveryMs / 1000} s (?hue-egg)`],
+    ['Shooting Deo', 'shootingDeo'], ['Hype comments', 'hypeSeen'],
   ] },
   { title: 'RUNTIME', rows: [
     ['Browser', 'browser'], ['Platform', 'platform'], ['CPU threads', 'cpu'], ['Device memory', 'deviceMemory'],
@@ -62,8 +75,8 @@ const sections: { title: string; rows: Row[] }[] = [
       <>
         <div class="term-gap"></div>
         <div class="term-h">{heading(s.title)}</div>
-        {s.rows.map(([label, key]) => (
-          <div class="term-row" data-row={key}><span class="term-k">{label}</span><span class="term-v" data-v={key}>...</span></div>
+        {s.rows.map(([label, key, value]) => (
+          <div class="term-row" data-row={key}><span class="term-k">{label}</span><span class="term-v" data-v={key}>{value ?? '...'}</span></div>
         ))}
       </>
     ))}
@@ -90,6 +103,8 @@ const sections: { title: string; rows: Row[] }[] = [
     <span data-k="controlled">active, controlling this page</span><span data-k="notControlled">not controlling this page yet</span>
     <span data-k="noWorker">not supported</span><span data-k="reduce">reduced</span><span data-k="full">full</span>
     <span data-k="indexed">ready</span><span data-k="current">← this page</span>
+    <span data-k="hypeNotYet">not seen yet (1 in 39, under the King of Hues on the home page)</span>
+    <span data-k="moving">moving</span><span data-k="stillHere">still: reduced motion is on, so the sky, the hero and both easter eggs stand still</span>
     <span data-k="deoSeen">seen {'{n}'} times</span><span data-k="deoSeenOnce">seen once</span><span data-k="deoNotYet">not spotted yet (keep watching the home page's sky)</span>
     <span data-k="vrakiOn">on (English letters in the Vraki script)</span><span data-k="vrakiOff">off</span><span data-k="vrakiNa">off (it only works on the English pages)</span>
   </div>
