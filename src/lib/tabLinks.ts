@@ -252,6 +252,26 @@ export const TAB_LINKS: TabLink[] = [
       'It stayed because it’s useful, not me monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human going about his day. No triangulating, no snooping, no bothering me.',
   },
   {
+    from: 'lust',
+    to: 'anime',
+    lead: 'Anime sparked the curiosity: a match dropped on the gasoline that fueled my self-discovery.',
+    after: 'And I love pushing boundaries. How far can I push Ecchi? 😏',
+  },
+  {
+    from: 'lust',
+    to: 'author',
+    lead: 'All that pent-up energy, before my unmasking and the rebound, fueled the novel series.',
+    after:
+      'I’m proud of how complex and human the characters turned out. I chopped up facets of myself, and of the people I studied, and dropped them into the Vraki world sandbox.',
+  },
+  {
+    from: 'lust',
+    to: 'gym',
+    lead: 'Steady gym going is more fuel on a fire that already burns high, and my AuDHD brain’s monotropic focus does the rest.',
+    after:
+      'Every session gives testosterone a short spike, and losing body fat lifts the baseline: the research is in this tab’s Links box. As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either. It was resourceful experimentation, and I learned how to manage this fire better.',
+  },
+  {
     from: 'mentor',
     to: 'death',
     lead: 'Everything on this page runs on one fact: I’m going to die, and so are you.',
