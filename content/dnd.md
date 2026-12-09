@@ -38,3 +38,10 @@ In an age when smokestacks rose beside the spires of sorcery, a company of adven
 The company also counted the swordsman Takeo, the very same Takeo recorded in the chronicles of #HusbandOutWorld, portrayed by Deo.
 
 The Defenders of Ordo did not fall to an army at the gates. They fell to one another. Their quarrels were fed by the charms of a spider-god of doll-like countenance, who lurked in the Rotten Unknown and wielded powers never fathomed. Thus the fellowship was undone from within, and its defenders passed into history. Yet to this day, the people of Ordo still speak of the Prince who pleased himself into the ley lines, an episode upon which the court chroniclers have respectfully declined to elaborate.
+
+## Age of Ash
+kicker: Campaign #3
+
+Deovandski had a habit of cheating death. Crit, down, death saves, and back on his feet, sometimes several times in the same night. He was building a large house in Vaeltheran so he could retire early, before a quest finished him off for real.
+
+The group was a band of semi-misfits, and the strangest companion of all was Glenda the spider, who became a central piece in pushing through the toughest quests.
