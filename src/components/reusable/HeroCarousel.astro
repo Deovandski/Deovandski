@@ -12,8 +12,12 @@
  *   </HeroCarousel>
  *
  * Props:
- *   photos           [{ src, caption? }]: the strip's photos, already sized (about 300 × 380). Shown twice, for the loop.
- *                    They're decoration (the strip is hidden from screen readers and from the photo viewer).
+ *   photos           [{ src, caption?, group? }]: the strip's photos, already sized (about 300 × 380). Shown twice, for
+ *                    the loop. They're decoration (the strip is hidden from screen readers and from the photo viewer).
+ *   perGroup         0 (default): every photo, in order. A number: that many photos from each `group`, picked at random
+ *                    on every visit, groups in a random order (#542: one per tab). The whole pool rides in the page as
+ *                    hidden text (so its captions are translated), and a small inline script swaps the picks in before
+ *                    any photo starts loading; without JavaScript the first photos of each group show.
  *   ratio            the main picture's height ÷ width. Default 0.75 (4:3).
  *   speed            the strip's speed in CSS pixels a second. Default 39. 0 stands it still.
  *   pulsesPerSecond  light pulses sent up the traces a second. Default 3. 0 for none.
@@ -41,7 +45,8 @@
  */
 interface Comment { text: string; tone?: 'teal' | 'pink' | 'gold'; keep?: boolean }
 interface Props {
-  photos: { src: string; caption?: string }[];
+  photos: { src: string; caption?: string; group?: string }[];
+  perGroup?: number;
   ratio?: number;
   speed?: number;
   pulsesPerSecond?: number;
@@ -59,11 +64,14 @@ interface Props {
   recheckOn?: readonly string[];
 }
 const {
-  photos, ratio = 0.75, speed = 39, pulsesPerSecond = 3, pulseSeconds = 2.8, tracesPerSide = 5, comments = [],
+  photos, perGroup = 0, ratio = 0.75, speed = 39, pulsesPerSecond = 3, pulseSeconds = 2.8, tracesPerSide = 5, comments = [],
   eggOdds = 39, eggEveryMs = 3900, commentSeconds = 7, saveKey = '', previewParam = '', pauseWhen = '', slowWhen = '',
   slowPace = 0.12, recheckOn = [],
 } = Astro.props;
-const loop = [...photos, ...photos];
+// Without perGroup, every photo; with it, the first `perGroup` of each group (what shows without JavaScript).
+const groups = [...new Set(photos.map((p) => p.group ?? ''))];
+const shown = perGroup > 0 ? groups.flatMap((g) => photos.filter((p) => (p.group ?? '') === g).slice(0, perGroup)) : photos;
+const loop = [...shown, ...shown];
 ---
 
 <div
@@ -85,6 +93,11 @@ const loop = [...photos, ...photos];
   data-recheck={recheckOn.join(' ')}
 >
   <div class="hc__stage">
+  {perGroup > 0 && (
+    <div class="hc__pool" hidden data-per-group={perGroup} data-llms-skip>
+      {photos.map((p) => <span data-src={p.src} data-group={p.group ?? ''}>{p.caption ?? ''}</span>)}
+    </div>
+  )}
   <div class="hc__strip" aria-hidden="true" data-no-zoom data-llms-skip data-llms-note="Smaller photos of Deo slide by behind the main picture, wired into it by glowing circuit traces">
     {loop.map((p) => (
       <figure class="hc__card">
@@ -93,6 +106,24 @@ const loop = [...photos, ...photos];
       </figure>
     ))}
   </div>
+  {perGroup > 0 && (
+    <script is:inline>
+      /* HeroCarousel's picker (#542): runs as the page is read, before any photo in the strip starts loading. */
+      (() => {
+        const root = document.currentScript.closest('.hc'), pool = root.querySelector('.hc__pool'), n = +pool.dataset.perGroup || 1;
+        const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const by = new Map();
+        for (const s of pool.children) (by.get(s.dataset.group) || by.set(s.dataset.group, []).get(s.dataset.group)).push(s);
+        const picks = shuffle([...by.values()].flatMap((g) => shuffle([...g]).slice(0, n)));
+        const cards = root.querySelectorAll('.hc__card');
+        cards.forEach((card, i) => {
+          const p = picks[i % picks.length], img = card.querySelector('img'), cap = card.querySelector('figcaption');
+          img.src = p.dataset.src;
+          if (cap) cap.textContent = p.textContent;
+        });
+      })();
+    </script>
+  )}
   <svg class="hc__traces" aria-hidden="true"></svg>
   <div class="hc__pulses" aria-hidden="true"></div>
   <div class="hc__nico" aria-hidden="true" data-llms-skip></div>

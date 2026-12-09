@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import HeroCarousel from '../components/reusable/HeroCarousel.astro';
 import { MOTION, MOTION_EVENTS, PLAYING, TAB_OPEN } from '../lib/motion';
 import Base from '../layouts/Base.astro';
@@ -7,34 +7,9 @@ import HomeFacets from '../components/HomeFacets.astro';
 import AlertLink from '../components/reusable/AlertLink.astro';
 import { SINOI_PLAY_URL } from '../lib/sinoi';
 import kingOfHues from '../assets/king-of-hues.jpg';
-import mikuExpo from '../../content/miku/miku-expo-boston-2024/1-Me-with-light-sticks-up-at-Miku-Expo.jpg';
-import mikuStatue from '../../content/miku/magical-mirai-fukuoka-2024/2-Me-with-a-Miku-statue.jpg';
-import iceFishing from '../../content/fishing/2022-02-26-125025-Cheers-from-the-ice.jpg';
-import popeDeo from '../../content/churrasco/pope-deo.jpg';
-import overlook from '../../content/camping/finland/2025-08-31-121945-Resting-on-the-overlook.jpg';
-import amazon from '../../content/fishing/2022-01-01-175647-Fishing-trip-in-the-Amazon.jpg';
-import chairlift from '../../content/cycling/mountain-biking/2026-07-04-161623-riding-the-chairlift-up.jpg';
-import stickyNotes from '../../content/pm/2023-03-20-sticky-note-madness.jpg';
-import lightStick from '../../content/miku/magical-mirai-fukuoka-2024/1-Me-and-my-light-stick-at-the-show.jpg';
-import spaceSelfie from '../../content/family/inline/familySpaceSelfie.jpg';
-// The hero's strip (#536): photos of Deo from his tabs, cut to 300 × 380 (twice the card's size on desktop).
-const stripPhotos = await Promise.all(
-  ([
-    [mikuExpo, 'Miku Expo Boston'],
-    [mikuStatue, 'Magical Mirai Fukuoka'],
-    [iceFishing, 'Ice fishing'],
-    [popeDeo, 'Pope Deo'],
-    [overlook, 'Finland, MN'],
-    [amazon, 'The Amazon'],
-    [chairlift, 'Mountain biking'],
-    [stickyNotes, 'Sticky-note madness'],
-    [lightStick, 'Light stick up'],
-    [spaceSelfie, 'Space selfie'],
-  ] as const).map(async ([src, caption]) => ({
-    src: (await getImage({ src, width: 300, height: 380, fit: 'cover', position: 'top', format: 'webp', quality: 72 })).src,
-    caption,
-  })),
-);
+import { heroPool } from '../lib/heroPhotos';
+// The hero's strip (#536, #542): a pool of photos from every tab that has some; one per tab shows, picked on each visit.
+const stripPhotos = await heroPool();
 // The easter egg's words (1 in 39): kept as written ("keep") except the one sentence.
 const hypeComments = [
   { text: 'huehuehue', keep: true },
@@ -58,6 +33,7 @@ const hypeComments = [
     <figure class="king">
       <HeroCarousel
         photos={stripPhotos}
+        perGroup={1}
         ratio={kingOfHues.height / kingOfHues.width}
         speed={MOTION.hero.stripSpeed}
         pulsesPerSecond={MOTION.hero.pulsesPerSecond}
