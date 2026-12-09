@@ -1,0 +1,273 @@
+---
+/**
+ * HeroCarousel: one main picture that stays put, with a strip of smaller photos sliding right to left behind it,
+ * wired into it like parts on a motherboard: each photo carries a trace up to a bus line, and fixed traces run from the
+ * bus into the main picture's sides, with light pulses travelling up them. Once in a while (1 roll in `eggOdds`), a
+ * few comments drift across, niconico style, under the main picture. Made for the home page's King of Hues (#536);
+ * the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners.
+ *
+ *   <HeroCarousel photos={[{ src: '/a.webp', caption: 'Miku Expo' }, …]}
+ *     comments={[{ text: 'huehuehue', keep: true }, { text: '39!', tone: 'teal' }]} saveKey="hype-comments">
+ *     <img src="/main.jpg" alt="…" />
+ *   </HeroCarousel>
+ *
+ * Props:
+ *   photos           [{ src, caption? }]: the strip's photos, already sized (about 300 × 380). Shown twice, for the loop.
+ *                    They're decoration (the strip is hidden from screen readers and from the photo viewer).
+ *   ratio            the main picture's height ÷ width. Default 0.75 (4:3).
+ *   speed            the strip's speed in CSS pixels a second. Default 39. 0 stands it still.
+ *   pulsesPerSecond  light pulses sent up the traces a second. Default 3. 0 for none.
+ *   pulseSeconds     how long one pulse takes to travel. Default 2.8.
+ *   tracesPerSide    traces on each side of the main picture. Default 5.
+ *   comments         [{ text, tone?: 'teal' | 'pink' | 'gold', keep? }]: the easter egg's words (kept in the page, so
+ *                    they're translated; `keep` marks one translate="no"). Empty: no easter egg.
+ *   eggOdds          1 roll in this many shows the comments. Default 39.
+ *   eggEveryMs       how often it rolls, only while the hero is on screen and moving. Default 3900.
+ *   commentSeconds   how long a comment takes to cross. Default 7.
+ *   saveKey          local storage key counting how many times this browser saw the comments. Default '' (none).
+ *   previewParam     an address parameter that shows the comments at once (?hue-egg). Default '' (none).
+ *   pauseWhen        a selector: while a visible element matches it, everything stops. Default '' (never).
+ *   slowWhen         an attribute on <html>: while it's there, everything slows to `slowPace`. Default '' (never).
+ *   slowPace         Default 0.12.
+ *   recheckOn        events after which pauseWhen and slowWhen are checked again. Default [].
+ *   (default slot)   the main picture.
+ *
+ * Off screen or in a background browser tab nothing moves. Reduced motion: the strip stands still, with no pulses and
+ * no comments. The layout is all CSS (container queries), so it works and doesn't shift without JavaScript; the script
+ * only draws the traces (again when the size changes) and runs the loop. Phones (under 640px wide) get a main picture
+ * half the width, so more of the strip shows. Theme with --hc-trace (#39c5bb), --hc-trace-2 (#e8b64c),
+ * --hc-bg (#070b1f), --hc-card (#0d1638), --hc-text (#e6edf3), --hc-pink (#ff5fa2) and --hc-max (the main picture's
+ * widest, 544px). Several on one page work. It writes its state to `data-hc-state` on its root, for anyone curious.
+ */
+interface Comment { text: string; tone?: 'teal' | 'pink' | 'gold'; keep?: boolean }
+interface Props {
+  photos: { src: string; caption?: string }[];
+  ratio?: number;
+  speed?: number;
+  pulsesPerSecond?: number;
+  pulseSeconds?: number;
+  tracesPerSide?: number;
+  comments?: Comment[];
+  eggOdds?: number;
+  eggEveryMs?: number;
+  commentSeconds?: number;
+  saveKey?: string;
+  previewParam?: string;
+  pauseWhen?: string;
+  slowWhen?: string;
+  slowPace?: number;
+  recheckOn?: readonly string[];
+}
+const {
+  photos, ratio = 0.75, speed = 39, pulsesPerSecond = 3, pulseSeconds = 2.8, tracesPerSide = 5, comments = [],
+  eggOdds = 39, eggEveryMs = 3900, commentSeconds = 7, saveKey = '', previewParam = '', pauseWhen = '', slowWhen = '',
+  slowPace = 0.12, recheckOn = [],
+} = Astro.props;
+const loop = [...photos, ...photos];
+---
+
+<div
+  class="hc"
+  style={`--hc-ratio:${ratio}`}
+  data-hc
+  data-speed={speed}
+  data-pps={pulsesPerSecond}
+  data-pulse-s={pulseSeconds}
+  data-traces={tracesPerSide}
+  data-odds={eggOdds}
+  data-every={eggEveryMs}
+  data-comment-s={commentSeconds}
+  data-save={saveKey}
+  data-preview={previewParam}
+  data-pause-when={pauseWhen}
+  data-slow-when={slowWhen}
+  data-slow-pace={slowPace}
+  data-recheck={recheckOn.join(' ')}
+>
+  <div class="hc__stage">
+  <div class="hc__strip" aria-hidden="true" data-no-zoom data-llms-skip data-llms-note="Smaller photos of Deo slide by behind the main picture, wired into it by glowing circuit traces">
+    {loop.map((p) => (
+      <figure class="hc__card">
+        <img src={p.src} alt="" width="300" height="380" loading="lazy" decoding="async" />
+        {p.caption && <figcaption>{p.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  <svg class="hc__traces" aria-hidden="true"></svg>
+  <div class="hc__pulses" aria-hidden="true"></div>
+  <div class="hc__nico" aria-hidden="true" data-llms-skip></div>
+  <div class="hc__main"><slot /></div>
+  </div>
+  {comments.length > 0 && (
+    <div class="hc__strings" hidden data-llms-skip>
+      {comments.map((c) => <span data-tone={c.tone} translate={c.keep ? 'no' : undefined}>{c.text}</span>)}
+    </div>
+  )}
+</div>
+
+<style is:inline>
+  .hc{container-type:inline-size;width:100%}
+  .hc__stage{--_t:var(--hc-trace,#39c5bb);--_t2:var(--hc-trace-2,#e8b64c);--_bg:var(--hc-bg,#070b1f);position:relative;overflow:hidden;contain:paint;
+    --hc-main-w:min(var(--hc-max,544px),50cqi);--hc-main-t:14px;--hc-cw:150px;--hc-gap:22px;--hc-stub:40px;--hc-drop:.62;--hc-tail:24px;
+    --hc-main-h:calc(var(--hc-main-w) * var(--hc-ratio,.75));--hc-cards-t:calc(var(--hc-main-t) + var(--hc-main-h) * var(--hc-drop));--hc-ch:calc(var(--hc-cw) * 1.27);
+    height:calc(var(--hc-cards-t) + var(--hc-ch) + var(--hc-tail))}
+  @container (max-width:639px){.hc__stage{--hc-main-w:50cqi;--hc-main-t:8px;--hc-cw:92px;--hc-gap:14px;--hc-stub:26px;--hc-drop:.74;--hc-tail:14px}}
+  @supports not (container-type:inline-size){.hc__stage{--hc-main-w:min(var(--hc-max,544px),50vw)}}
+  .hc__strip{position:absolute;left:0;top:var(--hc-cards-t);display:flex;gap:var(--hc-gap);padding-inline-start:var(--hc-gap);direction:ltr;z-index:1;transform:translateX(calc(-1 * var(--hc-gap)))}
+  .hc[data-hc-moving] .hc__strip{will-change:transform}
+  .hc__card{position:relative;flex:none;width:var(--hc-cw);height:var(--hc-ch);margin:0;border-radius:12px;background:var(--hc-card,#0d1638);box-shadow:0 0 0 1px color-mix(in srgb,var(--_t) 40%,transparent),0 10px 24px rgba(0,0,0,.45)}
+  .hc__card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;opacity:.9}
+  .hc__card::before{content:"";position:absolute;left:calc(50% - 1px);bottom:100%;width:2px;height:var(--hc-stub);background:var(--_t);box-shadow:0 0 6px var(--_t)}
+  .hc__card::after{content:"";position:absolute;left:calc(50% - 5px);top:calc(-1 * var(--hc-stub) - 5px);width:10px;height:10px;border-radius:50%;background:var(--_bg);border:2px solid var(--_t);box-shadow:0 0 8px var(--_t)}
+  .hc__card:nth-child(3n)::before{background:var(--_t2);box-shadow:0 0 6px var(--_t2)}
+  .hc__card:nth-child(3n)::after{border-color:var(--_t2);box-shadow:0 0 8px var(--_t2)}
+  .hc__card figcaption{position:absolute;inset:auto 6px 6px;padding:2px 6px;border-radius:6px;background:rgba(7,11,31,.78);color:var(--hc-text,#e6edf3);font-size:calc(11px * var(--scale,1));line-height:1.2;text-align:center}
+  @container (max-width:639px){.hc__card figcaption{inset:auto 3px 3px;padding:1px 3px;font-size:calc(9px * var(--scale,1))}}
+  .hc__traces{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--_t) 60%,transparent))}
+  .hc__pulses{position:absolute;inset:0;z-index:2}
+  .hc__pulse{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--_t);offset-rotate:0deg;animation:hc-run var(--hc-pd,2.8s) linear infinite;animation-delay:var(--hc-pdelay,0s)}
+  .hc__pulse.is-gold{box-shadow:0 0 10px 3px var(--_t2)}
+  @keyframes hc-run{from{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}to{offset-distance:100%;opacity:0}}
+  .hc__nico{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .hc__nico span{position:absolute;left:0;white-space:nowrap;unicode-bidi:plaintext;font-weight:800;font-size:calc(30px * var(--scale,1));color:#fff;-webkit-text-stroke:1px rgba(0,0,0,.6);text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 12px color-mix(in srgb,var(--_t) 50%,transparent);will-change:transform}
+  @container (max-width:639px){.hc__nico span{font-size:calc(20px * var(--scale,1))}}
+  .hc__nico [data-tone=teal]{color:var(--_t)}.hc__nico [data-tone=pink]{color:var(--hc-pink,#ff5fa2)}.hc__nico [data-tone=gold]{color:var(--_t2)}
+  .hc[data-hc-state^=paused] .hc__pulse{animation-play-state:paused}
+  .hc__main{position:absolute;z-index:4;left:calc(50% - var(--hc-main-w) / 2);top:var(--hc-main-t);width:var(--hc-main-w)}
+  .hc__main>*,.hc__main img{display:block;width:100%;height:auto}
+  @media (prefers-reduced-motion:reduce){.hc__pulse{display:none}}
+</style>
+
+<script>
+  type Lay = { W: number; H: number; L: number; T: number; MW: number; MH: number; bus: number; phone: boolean };
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.hcReady) return;
+    root.dataset.hcReady = '1';
+    const d = root.dataset;
+    const num = (v: string | undefined, dflt: number) => (v === undefined || v === '' || Number.isNaN(+v) ? dflt : +v);
+    const speed = num(d.speed, 39), pps = num(d.pps, 3), pulseS = num(d.pulseS, 2.8), perSide = num(d.traces, 5);
+    const odds = num(d.odds, 39), every = num(d.every, 3900), commentS = num(d.commentS, 7);
+    const stage = root.querySelector<HTMLElement>('.hc__stage')!;
+    const strip = root.querySelector<HTMLElement>('.hc__strip')!;
+    const svg = root.querySelector<SVGSVGElement>('.hc__traces')!;
+    const pulseBox = root.querySelector<HTMLElement>('.hc__pulses')!;
+    const nico = root.querySelector<HTMLElement>('.hc__nico')!;
+    const main = root.querySelector<HTMLElement>('.hc__main')!;
+    const words = [...root.querySelectorAll<HTMLElement>('.hc__strings span')].map((s) => ({ text: s.textContent ?? '', tone: s.dataset.tone, keep: s.hasAttribute('translate') }));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let onScreen = false, pace = 1, stopped = false, slide: Animation | null = null, rollTimer = 0;
+
+    // ---- the traces: drawn once, and again only when the size changes ----
+    function measure(): Lay {
+      const r = stage.getBoundingClientRect(), m = main.getBoundingClientRect();
+      const card = strip.firstElementChild as HTMLElement | null;
+      const stub = card ? parseFloat(getComputedStyle(card, '::before').height) || 40 : 40;
+      const top = card ? card.getBoundingClientRect().top - r.top : r.height * 0.6;
+      return { W: r.width, H: r.height, L: m.left - r.left, T: m.top - r.top, MW: m.width, MH: m.height, bus: Math.round(top - stub), phone: r.width < 640 };
+    }
+    let paths: [string, boolean][] = [];
+    function draw() {
+      const { W, H, L, T, MW, MH, bus, phone } = measure();
+      const sp = phone ? Math.max(9, Math.min(16, (L - 14) / perSide)) : 26;
+      const t = 'var(--_t)', t2 = 'var(--_t2)', w = phone ? 1.6 : 2;
+      let out = `<line x1="0" y1="${bus}" x2="${W}" y2="${bus}" stroke="${t}" stroke-width="2" opacity=".75"/>`;
+      paths = [];
+      for (const side of [-1, 1]) {
+        const edge = side < 0 ? L : L + MW;
+        for (let k = 0; k < perSide; k++) {
+          const sx = Math.round(edge + side * (14 + k * sp));
+          if (sx < 2 || sx > W - 2) continue;
+          const dx = Math.abs(sx - edge) - 6;
+          const vy = Math.min(bus - 6, Math.round(T + MH * (0.1 + k * (0.8 / perSide))) + dx);
+          const ey = vy - dx, ex = edge + side * 6, gold = k % 3 === 1, c = gold ? t2 : t;
+          const p = `M${sx} ${bus} L${sx} ${vy} L${ex} ${ey}`;
+          paths.push([p, gold]);
+          out += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`
+            + `<circle cx="${sx}" cy="${bus}" r="${phone ? 2.5 : 3.5}" fill="${c}"/>`
+            + `<circle cx="${ex}" cy="${ey}" r="${phone ? 3 : 4}" fill="var(--_bg)" stroke="${c}" stroke-width="2"/>`;
+          if (k % 2 === 0 && !phone) {
+            const y0 = vy - (k + 1) * 14 + 6, px = sx + side * 18, py = y0 - 18;
+            if (py > 8) out += `<path d="M${sx} ${y0} L${px} ${py}" stroke="${c}" stroke-width="1.5" fill="none" opacity=".8"/><circle cx="${px}" cy="${py}" r="3.5" fill="none" stroke="${c}" stroke-width="1.5"/>`;
+          }
+        }
+      }
+      svg.setAttribute('viewBox', `0 0 ${Math.round(W)} ${Math.round(H)}`);
+      svg.innerHTML = out;
+      // Pulses: pulsesPerSecond leave, each pulseSeconds long, so that many × pulseSeconds are on the traces at once.
+      const n = still || !paths.length ? 0 : Math.round(pps * pulseS);
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const [p, gold] = paths[(i * 3) % paths.length];
+        html += `<div class="hc__pulse${gold ? ' is-gold' : ''}" style="offset-path:path('${p}');--hc-pd:${pulseS}s;--hc-pdelay:${(-i / pps).toFixed(2)}s"></div>`;
+      }
+      pulseBox.innerHTML = html;
+      startSlide();
+    }
+
+    // ---- the strip: one transform animation, one lap = half the strip (it holds the photos twice) ----
+    function startSlide() {
+      const half = strip.scrollWidth / 2;
+      const progress = slide?.effect?.getComputedTiming().progress ?? 0;
+      slide?.cancel();
+      slide = null;
+      if (still || speed <= 0 || !half) return;
+      const gap = parseFloat(getComputedStyle(strip).paddingInlineStart) || 0;
+      slide = strip.animate([{ transform: `translateX(${-gap}px)` }, { transform: `translateX(${-gap - half}px)` }], { duration: (half / speed) * 1000, iterations: Infinity });
+      slide.currentTime = progress * (half / speed) * 1000;
+      apply();
+    }
+
+    // ---- the rules: off screen, background tab, a game playing, a tab open, reduced motion ----
+    const seen = (el: Element) => ('checkVisibility' in el ? el.checkVisibility() : (el as HTMLElement).getClientRects().length > 0);
+    function apply() {
+      stopped = !!d.pauseWhen && [...document.querySelectorAll(d.pauseWhen)].some(seen);
+      pace = d.slowWhen && document.documentElement.hasAttribute(d.slowWhen) ? num(d.slowPace, 0.12) : 1;
+      const state = still ? 'still (reduced motion)' : !onScreen ? 'paused (off screen)' : document.hidden ? 'paused (tab hidden)'
+        : stopped ? 'paused (a game is open)' : pace < 1 ? 'slowed (a tab is open)' : 'running';
+      d.hcState = state;
+      const run = state === 'running' || state.startsWith('slowed');
+      if (run) d.hcMoving = ''; else delete d.hcMoving;
+      for (const a of [slide, ...root.querySelectorAll<HTMLElement>('.hc__pulse, .hc__nico span')].flatMap((x) => (x instanceof HTMLElement ? x.getAnimations() : x ? [x] : []))) {
+        a.updatePlaybackRate(pace);
+        if (run) a.play(); else a.pause();
+      }
+      clearInterval(rollTimer);
+      rollTimer = 0;
+      if (run && words.length && odds > 0) rollTimer = window.setInterval(() => Math.random() < 1 / odds && show(), every);
+    }
+
+    // ---- the easter egg ----
+    function show() {
+      if (still || !words.length) return;
+      const W = stage.clientWidth, H = stage.clientHeight, phone = W < 640, k = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < k; i++) {
+        const w = words[Math.floor(Math.random() * words.length)];
+        const el = document.createElement('span');
+        el.textContent = w.text;
+        if (w.tone) el.dataset.tone = w.tone;
+        el.style.top = `${Math.round(H * 0.06 + Math.random() * H * 0.78)}px`;
+        nico.append(el);
+        const a = el.animate([{ transform: `translateX(${W}px)` }, { transform: `translateX(${-el.offsetWidth - 20}px)` }],
+          { duration: (commentS + Math.random() * 2) * 1000 * (phone ? 0.75 : 1), delay: i * 700, fill: 'both' });
+        a.onfinish = () => el.remove();
+        a.updatePlaybackRate(pace);
+      }
+      if (d.save) {
+        try { localStorage.setItem(d.save, String((Number(localStorage.getItem(d.save)) || 0) + 1)); } catch { /* private mode: not kept */ }
+      }
+    }
+
+    new ResizeObserver(() => draw()).observe(root);
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; apply(); }).observe(root);
+    document.addEventListener('visibilitychange', apply);
+    if (d.pauseWhen || d.slowWhen) {
+      const recheck = () => { apply(); setTimeout(apply, 60); };
+      document.addEventListener('toggle', recheck, true);
+      for (const type of (d.recheck ?? '').split(' ').filter(Boolean)) document.addEventListener(type, recheck);
+    }
+    if (d.preview && new URLSearchParams(location.search).has(d.preview)) setTimeout(show, 900);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-hc]').forEach(setup);
+</script>

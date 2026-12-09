@@ -72,6 +72,7 @@ and a project without translations just shows the English.
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
 | [GitHubTracker.astro](GitHubTracker.astro) | Every open issue and pull request across one GitHub account's repos, on demand: a Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), a card on top that says whether any repo's main branch has a failing build, then two tree lists (repos with open issues, repos with open pull requests). Public API, no key, nothing saved. Built new here. | GitHub Tracker page (#526) |
+| [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while a strip of smaller photos slides right to left behind it, wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into the main picture, light pulses running up them. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
 | [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481) |
 | [Breadcrumb.astro](Breadcrumb.astro) | A one-line breadcrumb trail that fits its width: the text shrinks to fit, and below a smallest size (11px) the items are cut with "…" instead (full text on hover). Drawn from `items`, or filled by a script. | The home page tab header (#266) |
@@ -2334,3 +2335,43 @@ fonts, Vraki mode, a long language). The row never wraps. Give the menu the room
 `--nav-surface` (the drop-down, keep it solid), `--nav-line` and `--nav-font`. Links in the drop-down are 44px tall for
 thumbs; the drop-down slides in unless reduced motion is on, and lines up with the start of the button (the right edge in
 Arabic). Built new here: no other repo had a header drop-down yet.
+
+## HeroCarousel
+
+The home page's King of Hues (#536). The main picture goes in the slot and stays in the middle; `photos` slide right to left
+behind it, each with a trace up to a bus line, and fixed traces run from the bus into the main picture's sides with light
+pulses travelling up them. One roll in `eggOdds` (every `eggEveryMs`, only while it's on screen and moving) sends a few
+`comments` across under the main picture. Phones (under 640px) get a main picture half the width so more of the strip shows.
+The layout is CSS (container queries): it shows and doesn't shift without JavaScript. The script draws the traces (again
+only when the size changes) and runs the rules: off screen or in a background tab nothing moves; while an element matching
+`pauseWhen` is visible everything stops; while `slowWhen` is on `<html>` everything slows to `slowPace`. Reduced motion:
+the strip stands still, with no pulses and no comments. Its state is on the root as `data-hc-state`.
+
+```astro
+<HeroCarousel photos={[{ src: stripA.src, caption: 'Miku Expo' }, …]} comments={[{ text: 'huehuehue', keep: true }]}
+  saveKey="hype-comments" previewParam="hue-egg">
+  <Image src={king} alt="…" loading="eager" fetchpriority="high" />
+</HeroCarousel>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `photos` | (required) | `[{ src, caption? }]`, already sized (about 300 × 380). Shown twice for the loop; decoration (hidden from screen readers and the photo viewer). |
+| `ratio` | `0.75` | The main picture's height ÷ width. |
+| `speed` | `39` | The strip's speed, CSS pixels a second. `0` stands it still. |
+| `pulsesPerSecond` | `3` | Light pulses sent up the traces a second. `0` for none. |
+| `pulseSeconds` | `2.8` | How long one pulse takes to travel. |
+| `tracesPerSide` | `5` | Traces on each side of the main picture. |
+| `comments` | `[]` | `[{ text, tone?: 'teal' \| 'pink' \| 'gold', keep? }]`: the easter egg's words, kept in the page so they're translated (`keep` marks one `translate="no"`). Empty: no easter egg. |
+| `eggOdds` | `39` | One roll in this many shows the comments. |
+| `eggEveryMs` | `3900` | How often it rolls. |
+| `commentSeconds` | `7` | How long a comment takes to cross. |
+| `saveKey` | `''` | Local storage key counting how many times this browser saw the comments (`''` saves nothing). |
+| `previewParam` | `''` | An address parameter that shows the comments at once (`?hue-egg`). |
+| `pauseWhen` | `''` | A selector: while a visible element matches it, everything stops. |
+| `slowWhen` | `''` | An attribute on `<html>`: while it's there, everything slows to `slowPace`. |
+| `slowPace` | `0.12` | |
+| `recheckOn` | `[]` | Events after which `pauseWhen` and `slowWhen` are checked again. |
+
+Theme with `--hc-trace`, `--hc-trace-2`, `--hc-bg`, `--hc-card`, `--hc-text`, `--hc-pink` and `--hc-max` (the main
+picture's widest, 544px). On this site every number comes from `src/lib/motion.ts`, the settings the starfield shares.

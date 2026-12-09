@@ -1,10 +1,54 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import HeroCarousel from '../components/reusable/HeroCarousel.astro';
+import { MOTION, MOTION_EVENTS, PLAYING, TAB_OPEN } from '../lib/motion';
 import Base from '../layouts/Base.astro';
 import HomeFacets from '../components/HomeFacets.astro';
 import AlertLink from '../components/reusable/AlertLink.astro';
 import { SINOI_PLAY_URL } from '../lib/sinoi';
 import kingOfHues from '../assets/king-of-hues.jpg';
+import mikuExpo from '../../content/miku/miku-expo-boston-2024/1-Me-with-light-sticks-up-at-Miku-Expo.jpg';
+import mikuStatue from '../../content/miku/magical-mirai-fukuoka-2024/2-Me-with-a-Miku-statue.jpg';
+import iceFishing from '../../content/fishing/2022-02-26-125025-Cheers-from-the-ice.jpg';
+import popeDeo from '../../content/churrasco/pope-deo.jpg';
+import overlook from '../../content/camping/finland/2025-08-31-121945-Resting-on-the-overlook.jpg';
+import amazon from '../../content/fishing/2022-01-01-175647-Fishing-trip-in-the-Amazon.jpg';
+import chairlift from '../../content/cycling/mountain-biking/2026-07-04-161623-riding-the-chairlift-up.jpg';
+import stickyNotes from '../../content/pm/2023-03-20-sticky-note-madness.jpg';
+import lightStick from '../../content/miku/magical-mirai-fukuoka-2024/1-Me-and-my-light-stick-at-the-show.jpg';
+import spaceSelfie from '../../content/family/inline/familySpaceSelfie.jpg';
+// The hero's strip (#536): photos of Deo from his tabs, cut to 300 × 380 (twice the card's size on desktop).
+const stripPhotos = await Promise.all(
+  ([
+    [mikuExpo, 'Miku Expo Boston'],
+    [mikuStatue, 'Magical Mirai Fukuoka'],
+    [iceFishing, 'Ice fishing'],
+    [popeDeo, 'Pope Deo'],
+    [overlook, 'Finland, MN'],
+    [amazon, 'The Amazon'],
+    [chairlift, 'Mountain biking'],
+    [stickyNotes, 'Sticky-note madness'],
+    [lightStick, 'Light stick up'],
+    [spaceSelfie, 'Space selfie'],
+  ] as const).map(async ([src, caption]) => ({
+    src: (await getImage({ src, width: 300, height: 380, fit: 'cover', position: 'top', format: 'webp', quality: 72 })).src,
+    caption,
+  })),
+);
+// The easter egg's words (1 in 39): kept as written ("keep") except the one sentence.
+const hypeComments = [
+  { text: 'huehuehue', keep: true },
+  { text: '39!', tone: 'teal', keep: true },
+  { text: '39!!!', tone: 'teal', keep: true },
+  { text: 'huehuehuehue', tone: 'gold', keep: true },
+  { text: 'Miku Miku~!', tone: 'teal', keep: true },
+  { text: '8888888', keep: true },
+  { text: '初音ミク最高!', tone: 'pink', keep: true },
+  { text: 'wwwwww', keep: true },
+  { text: 'Mikuuuu!!', tone: 'pink', keep: true },
+  { text: '39 39 39', tone: 'teal', keep: true },
+  { text: 'Long live the King of Hues!', tone: 'gold' },
+] as const;
 // The facets and their tree live in HomeFacets, shared with each tab's own page (src/pages/[facet].astro, #406).
 ---
 
@@ -12,14 +56,33 @@ import kingOfHues from '../assets/king-of-hues.jpg';
   <section class="hero" aria-labelledby="howdy">
     <h1 id="howdy" class="sr-only">Howdy! I'm Deo</h1>
     <figure class="king">
+      <HeroCarousel
+        photos={stripPhotos}
+        ratio={kingOfHues.height / kingOfHues.width}
+        speed={MOTION.hero.stripSpeed}
+        pulsesPerSecond={MOTION.hero.pulsesPerSecond}
+        pulseSeconds={MOTION.hero.pulseSeconds}
+        tracesPerSide={MOTION.hero.tracesPerSide}
+        comments={[...hypeComments]}
+        eggOdds={MOTION.eggOdds}
+        eggEveryMs={MOTION.hero.eggEveryMs}
+        commentSeconds={MOTION.hero.commentSeconds}
+        saveKey="hype-comments"
+        previewParam="hue-egg"
+        pauseWhen={PLAYING}
+        slowWhen={TAB_OPEN}
+        slowPace={MOTION.tabOpenPace}
+        recheckOn={MOTION_EVENTS}
+      >
       <Image
         src={kingOfHues}
         alt="Deo in a gold imperial dragon robe and crown on a throne at the Imperial City in Huế, flanked by two attendants in blue áo dài"
         widths={[480, 760, 1120]}
-        sizes="(max-width: 820px) 100vw, 544px"
+        sizes="(max-width: 640px) 50vw, 544px"
         loading="eager"
         fetchpriority="high"
       />
+      </HeroCarousel>
       <figcaption>
         <strong>King of Hues.</strong> Crowned in Huế, fluent in <abbr title="How Brazilians laugh online">huehuehue</abbr>.
         <em>I take life as seriously as I laugh at how absurd, finite and fickle it all is.</em>
@@ -39,7 +102,8 @@ import kingOfHues from '../assets/king-of-hues.jpg';
     gap: 1.25rem;
     padding-block: 1.5rem 3rem;
   }
-  .king { max-width: 46rem; }
+  /* The hero runs the page's full width (#536): the King in the middle, the strip of photos behind him. */
+  .king { width: 100%; }
   :global(.sinoi-alert) { margin: -1.5rem 0 2rem; }
   .king { margin: 0; }
   .king img {
@@ -52,7 +116,8 @@ import kingOfHues from '../assets/king-of-hues.jpg';
       0 30px 60px rgba(0, 0, 0, 0.5);
   }
   .king figcaption {
-    margin-top: 0.75rem;
+    max-width: 46rem;
+    margin: 0.75rem auto 0;
     color: var(--silver);
     font-size: var(--step--1);
   }
@@ -65,11 +130,8 @@ import kingOfHues from '../assets/king-of-hues.jpg';
   }
 
   @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; padding-bottom: 2rem; }
+    .hero { padding-bottom: 2rem; }
   }
-  /* Large screens: center the photo and its caption, and keep the photo smaller. */
-  @media (min-width: 821px) {
-    .hero { justify-items: center; text-align: center; }
-    .king { max-width: 34rem; }
-  }
+  /* The caption sits centred under the King. */
+  .king figcaption { text-align: center; }
 </style>
