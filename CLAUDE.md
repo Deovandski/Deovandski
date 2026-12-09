@@ -477,7 +477,7 @@ also what `/code-review` and Code Review check (they read this file; `REVIEW.md`
   played (any open, visible `details[data-gimmick-id]`) and the Survival guide (`stillStars`) stop it, with no loop
   running at all. One shooting star in 39 is cyan with pixel Deo riding it (an easter egg, `?deo-star` to preview); his
   sprite code loads only when that comes up.
-- **The hero** (the King of Hues, `HeroCarousel`, #536) shares the sky's settings: `src/lib/motion.ts` (`MOTION`) holds the
+- **The hero** (the King of Hues, `HeroCarousel`, #536; its photos are a pool in `src/lib/heroPhotos.ts`, one per tab shown at random each visit, #542) shares the sky's settings: `src/lib/motion.ts` (`MOTION`) holds the
   speeds, frame rates, the 1 in 39 and the pause rules, and both read it, so change a number there, not in either one.
   Its photo strip moves with one `transform` animation, its traces are drawn only when its size changes, its pulses are
   CSS (`offset-path`), and it stops off screen, in a background tab and while a game is open, and slows with a tab open.
