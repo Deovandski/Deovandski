@@ -603,10 +603,6 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Lấy dữ liệu là việc tôi chép các con số từ một trong các tài khoản của mình vào một tệp trong repo này. Tôi tự tay chạy script, xem nó viết gì, rồi commit. Bản build không bao giờ gọi Steam hay Google, nên một dịch vụ gặp ngày xui cũng không làm hỏng được trang web, và khóa bí mật không bao giờ lọt vào tệp nào. Đổi lại: các con số chỉ mới bằng lần lấy dữ liệu gần nhất của tôi. Mỗi thẻ đều ghi đó là khi nào."
  },
- "6de53b1c1862": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
-  "t": "thời điểm bạn gạt từng công tắc trên trang Trình theo dõi, của hôm nay và 2 ngày trước đó"
- },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 trang web đã dịch"
@@ -994,6 +990,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Cung cấp cho <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Game thủ</a>"
+ },
+ "bd936ce763a0": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
+  "t": "thời điểm bạn gạt từng công tắc trên trang Trình theo dõi, của hôm nay và 2 ngày trước đó; mỗi danh sách một khóa (going-out, sleep)"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

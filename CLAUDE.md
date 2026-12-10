@@ -357,12 +357,16 @@ What Deo tracks outside his head, as FastTabs on one page (`src/pages/tracker.as
 It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
 `public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
 
-- **Inspection check** (open by default, `#inspection-check`): Deo's daily crosscheck, the reusable `SlideChecklist`. Garage:
-  the garage door, Open → Closed; Home inspection: the garage door lock, the living room door and the main entrance door,
-  Unlocked → Locked. Hold a switch and drag it to the end and it records the time; a tap or a short drag springs back.
-  It keeps today and the 2 days before in local storage (`inspection-check`), never sent anywhere (Deo: "it only matters to
-  me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4, Externalize your conscience.
-  Changing a switch's `id` loses its record: keep them.
+- **Inspection check** (open by default, `#inspection-check`): Deo's checklists, run in order every time he goes out or goes
+  to sleep, "closer to a true checklist in aviation" (Deo). A `PillSwitch` (🚪 Going out | 🌙 Sleep) over two numbered
+  reusable `SlideChecklist`s, listed at the top of `src/pages/tracker.astro`:
+  - Going out: 1 Main entrance door, 2 Living room door, 3 Living room light (Off → On), 4 Oven (On → Off), 5 Kitchen door,
+    6 Garage (Open → Closed). Doors go Unlocked → Locked.
+  - Sleep: 1 Garage, 2 Kitchen door, 3 Oven, 4 Living room door, 5 Main entrance door.
+  Hold a switch and drag it to the end and it records the time; a tap or a short drag springs back. Each checklist keeps
+  today and the 2 days before in local storage (`inspection-check:going-out`, `inspection-check:sleep`), never sent anywhere
+  (Deo: "it only matters to me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4,
+  Externalize your conscience. Changing a switch's `id` loses its record: keep them.
 - **GitHub Tracker** (`#github-tracker`): below. It had its own page until #554; `/github-tracker/` now forwards to
   `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the FastTab.
 

@@ -603,10 +603,6 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "数据导入就是我把某个账号里的数字复制到这个仓库的一个文件里。我手动运行脚本，看一眼它写了什么，然后提交。构建时从不调用 Steam 或 Google，所以哪个服务状态不好也弄不坏网站，密钥也永远不会出现在文件里。代价是：数字只和我最近一次导入一样新。每张卡片都写着那是什么时候。"
  },
- "6de53b1c1862": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
-  "t": "你在追踪器页面上拨动每个开关的时间，保留今天和前两天"
- },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 个翻译版网站"
@@ -994,6 +990,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "用于 <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">玩家</a>"
+ },
+ "bd936ce763a0": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
+  "t": "你在追踪器页面上拨动每个开关的时间，保留今天和前两天；每份检查单一个键（going-out、sleep）"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

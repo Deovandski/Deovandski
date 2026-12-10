@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "जो मैं अपने दिमाग़ के बाहर ट्रैक करता हूँ, ताकि उसे क्रॉसचेक कर सकूँ, उस पर कदम उठा सकूँ, और जब भविष्य वाले मुझे याद न रहे तो उसे फिर देख सकूँ।"
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandski के ट्रैकर: दरवाज़ों, ओवन, एक बत्ती और गैराज के लिए उनकी बाहर जाने और सोने की चेकलिस्ट, और उनकी GitHub रिपॉज़िटरी में हर खुला issue और पुल रिक्वेस्ट।"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "खुले issue, पुल रिक्वेस्ट और बिल्ड, लाइव"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">गैराज का दरवाज़ा: </span>खुला"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "यह इस ब्राउज़र के लोकल स्टोरेज में सहेजा जाता है, इस साइट की बाक़ी हर चीज़ की तरह, और कहीं भेजा नहीं जाता। मेरे फ़ोन पर ऐप इंस्टॉल है, इसलिए मेरे लिए बस इतना मायने रखता है कि गैराज बंद है और मैंने उसे जाँचा। अगर तुम्हें भी यह काम का लगे, तो इस्तेमाल करो, या रिपॉज़िटरी क्लोन करके अपने हिसाब से बदल लो।"
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">गैराज के दरवाज़े का ताला: </span>ताला खुला"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "वापस लें"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "हर दिन मैं यहाँ आकर इन्हें पलटता हूँ। किसी स्विच को दबाकर पूरा आख़िर तक खींचो: वह समय दर्ज करता है, और पिछले 3 दिन नीचे रहते हैं, तो जब मुझे शक होता है कि गैराज बंद है या नहीं, मैं अंदाज़ा लगाने के बजाय देख लेता हूँ। मैं ऐसा क्यों करता हूँ: <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">लाइफ़ हैक #4, अपनी चेतना को बाहर रखो</a>।"
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "स्विच"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">लिविंग रूम की बत्ती: </span>बंद"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "ओवन: चालू → बंद"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{time} पर {to}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ओवन: </span>चालू"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "ट्रैकर | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "गैराज का दरवाज़ा"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "लिविंग रूम की बत्ती"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "बाहर जाने या सोने से पहले"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 सोना"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "आज {total} में से {done} पूरे"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandski के ट्रैकर: गैराज और घर के दरवाज़ों की उनकी रोज़ की निरीक्षण जाँच, और उनकी GitHub रिपॉज़िटरी में हर खुला issue और पुल रिक्वेस्ट।"
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "कौन-सी चेकलिस्ट"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: वापस लिया"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "गैराज और घर, हर दिन"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "रसोई का दरवाज़ा: ताला खुला → ताला लगा"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "गैराज के दरवाज़े का ताला"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "रसोई का दरवाज़ा"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "लिविंग रूम का दरवाज़ा: ताला खुला → ताला लगा"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">रसोई का दरवाज़ा: </span>ताला खुला"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time} पर {to}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "गैराज: खुला → बंद"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "लिविंग रूम की बत्ती: बंद → चालू"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">लिविंग रूम का दरवाज़ा: </span>ताला खुला"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "ओवन"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">मुख्य द्वार: </span>ताला खुला"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "घर का निरीक्षण"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "गैराज का दरवाज़ा: खुला → बंद"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "दबाकर आख़िर तक खींचें"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 बाहर जाना"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "हर बार बाहर जाते समय या सोने से पहले, मैं चेकलिस्ट चुनकर उसे क्रम से चलाता हूँ, विमानन की चेकलिस्ट की तरह। किसी स्विच को दबाकर पूरा आख़िर तक खींचो: वह समय दर्ज करता है, और पिछले 3 दिन नीचे रहते हैं, तो जब मुझे शक होता है कि गैराज बंद है या नहीं, मैं अंदाज़ा लगाने के बजाय देख लेता हूँ। मैं ऐसा क्यों करता हूँ: <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">लाइफ़ हैक #4, अपनी चेतना को बाहर रखो</a>।"
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "कल"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "चालू"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">गैराज: </span>खुला"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "पिछले 3 दिन"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "गैराज के दरवाज़े का ताला: ताला खुला → ताला लगा"
  },
  "f614ac324abb": {
   "en": "Garage",

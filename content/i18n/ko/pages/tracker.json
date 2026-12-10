@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "머리 밖에서 추적하는 것들. 크로스체크하고, 행동하고, 미래의 내가 기억 못 할 때 다시 볼 수 있게."
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandski의 트래커: 문, 오븐, 조명, 차고를 확인하는 외출과 취침 체크리스트, 그리고 그의 GitHub 저장소 전체에서 열려 있는 모든 이슈와 풀 리퀘스트."
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "열린 이슈, 풀 리퀘스트, 빌드를 실시간으로"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">차고 문: </span>열림"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "이 브라우저의 로컬 저장소에 저장되고, 이 사이트의 다른 모든 것처럼 어디에도 보내지지 않아. 나는 휴대폰에 앱을 설치해 뒀으니, 나한테 중요한 건 차고가 닫혀 있고 내가 그걸 확인했다는 것뿐이야. 너도 쓸모 있다면 써도 되고, 저장소를 클론해서 너한테 맞게 고쳐도 돼."
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">차고 문 잠금: </span>잠금 해제"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "되돌리기"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "매일 여기 와서 이걸 바꿔. 스위치를 누른 채 끝까지 끌면 시간이 기록되고, 최근 3일 기록이 아래에 남아. 그래서 차고가 닫혔는지 궁금하면 추측하지 않고 확인해. 왜 이렇게 하는지는 <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">라이프핵 #4, 의식을 밖으로 꺼내라</a>."
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "스위치"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">거실 조명: </span>꺼짐"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "오븐: 켜짐 → 꺼짐"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{time}에 {to}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">오븐: </span>켜짐"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "트래커 | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "차고 문"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "거실 조명"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "나가기 전이나 자기 전에"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 취침"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "오늘 {total}개 중 {done}개 완료"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandski의 트래커: 차고와 집 문의 매일 점검 체크, 그리고 그의 GitHub 저장소 전체에서 열려 있는 모든 이슈와 풀 리퀘스트."
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "어떤 체크리스트"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: 되돌림"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "차고와 집, 매일"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "주방 문: 잠금 해제 → 잠김"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "차고 문 잠금"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "주방 문"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "거실 문: 잠금 해제 → 잠김"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">주방 문: </span>잠금 해제"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time}에 {to}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "차고: 열림 → 닫힘"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "거실 조명: 꺼짐 → 켜짐"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">거실 문: </span>잠금 해제"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "오븐"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">현관문: </span>잠금 해제"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "집 점검"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "차고 문: 열림 → 닫힘"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "누른 채 끝까지 끌기"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 외출"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "나갈 때마다, 잘 때마다 체크리스트를 골라 순서대로 돌려. 항공의 체크리스트처럼. 스위치를 누른 채 끝까지 끌면 시간이 기록되고, 최근 3일 기록이 아래에 남아. 그래서 차고가 닫혔는지 궁금하면 추측하지 않고 확인해. 왜 이렇게 하는지는 <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">라이프핵 #4, 의식을 밖으로 꺼내라</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "어제"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "켜짐"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">차고: </span>열림"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "최근 3일"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "차고 문 잠금: 잠금 해제 → 잠김"
  },
  "f614ac324abb": {
   "en": "Garage",
