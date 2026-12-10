@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "只包含已准备好展示的语言"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "把网站安装成应用（齿轮 › 应用），一个小小的离线工作程序会在你的手机上保存几个页面：追踪器、求生指南及其野外工具包、游乐场和二维码页面。它们在没有信号时也能打开，而这正是求生指南的意义所在（也是在车道上查看车库的意义所在）。你以前打开过的任何标签页也能离线打开：主页从各标签页自己的页面获取它们，而那些页面和其他页面一样。工作程序会等你要看的页面加载完、浏览器空闲下来，而且每个共用文件只下载一次，而不是每个页面下载一次。 作家标签里的泰姆基珀怀表也能离线使用：它的文件名永远不变，所以离线程序把它们当作页面来处理。"
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "附上导入的日期"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "怯场卡拉OK"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "日常巡检"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "数据导入就是我把某个账号里的数字复制到这个仓库的一个文件里。我手动运行脚本，看一眼它写了什么，然后提交。构建时从不调用 Steam 或 Google，所以哪个服务状态不好也弄不坏网站，密钥也永远不会出现在文件里。代价是：数字只和我最近一次导入一样新。每张卡片都写着那是什么时候。"
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "你在追踪器页面上拨动每个开关的时间，保留今天和前两天"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 个翻译版网站"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "删除没用到的原始照片"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "我是架构师；大部分打字是 Claude Code 做的。每次改动都要经过一个由我亲自阅读并合并的拉取请求，而 Claude 参与过的每个提交都会注明这一点（Co-Authored-By: Claude），“管理”标签页的任务控制台就是靠这个来计数的。Claude 遵守的规则就在仓库的 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> 里，所以它们也是公开的。在拉取请求到我手上之前，Claude 会先审查自己的工作：一次对照同样的规则（外加 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）检查改动的代码审查，以及一次构建网站并称量每个页面的性能检查。欢迎以 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> 的形式提出想法和 bug，而我的 <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> 会显示我所有仓库里仍未关闭、正在审查或构建失败的一切。"
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "一个 issue，一个拉取请求"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "你掀开了引擎盖。佩服。这就是这个网站真正的运作方式：是什么构建了它，数字从哪儿来，你的浏览器保存了什么，以及我为什么选了每一个零件。先看流程图，再看文字，因为我是架构师，我们就是这么干的。"
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "把网站安装成应用（齿轮 › 应用），一个小小的离线工作程序会在你的手机上保存几个页面：求生指南及其野外工具包、游乐场和二维码页面。它们在没有信号时也能打开，而这正是求生指南的意义所在。你以前打开过的任何标签页也能离线打开：主页从各标签页自己的页面获取它们，而那些页面和其他页面一样。工作程序会等你要看的页面加载完、浏览器空闲下来，而且每个共用文件只下载一次，而不是每个页面下载一次。 作家标签里的泰姆基珀怀表也能离线使用：它的文件名永远不变，所以离线程序把它们当作页面来处理。"
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "（任何电脑，每当设定网站改动泰姆基珀时）"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "我需要一个小部件"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "我是架构师；大部分打字是 Claude Code 做的。每次改动都要经过一个由我亲自阅读并合并的拉取请求，而 Claude 参与过的每个提交都会注明这一点（Co-Authored-By: Claude），“管理”标签页的任务控制台就是靠这个来计数的。Claude 遵守的规则就在仓库的 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> 里，所以它们也是公开的。在拉取请求到我手上之前，Claude 会先审查自己的工作：一次对照同样的规则（外加 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）检查改动的代码审查，以及一次构建网站并称量每个页面的性能检查。欢迎以 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> 的形式提出想法和 bug，而我的 <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> 会显示我所有仓库里仍未关闭、正在审查或构建失败的一切。"
  },
  "c36bdd81da72": {
   "en": "I write",

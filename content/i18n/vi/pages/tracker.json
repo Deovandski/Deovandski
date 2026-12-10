@@ -1,0 +1,150 @@
+{
+ "0bd6e2589819": {
+  "en": "Not flipped yet",
+  "t": "Chưa gạt"
+ },
+ "0f1919198c11": {
+  "en": "🔒 Inspection check",
+  "t": "🔒 Kiểm tra định kỳ"
+ },
+ "112951c43696": {
+  "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
+  "t": "Những thứ tôi theo dõi bên ngoài đầu mình, để có thể kiểm tra chéo, hành động, và xem lại khi tôi của tương lai không nhớ."
+ },
+ "195b22ccad4d": {
+  "en": "Open issues, pull requests and builds, live",
+  "t": "Issue, pull request và bản build đang mở, trực tiếp"
+ },
+ "22e7141c302c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cửa gara: </span>Mở"
+ },
+ "24345a14377f": {
+  "en": "Today",
+  "t": "Hôm nay"
+ },
+ "2537cfe42b69": {
+  "en": "Main entrance door",
+  "t": "Cửa chính"
+ },
+ "285f12c3b4c6": {
+  "en": "Undo {label}",
+  "t": "Hoàn tác {label}"
+ },
+ "3189815d49c7": {
+  "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
+  "t": "Nó được lưu trong bộ nhớ cục bộ của trình duyệt này, như mọi thứ khác trên trang, và không bao giờ được gửi đi đâu. Tôi đã cài ứng dụng trên điện thoại, nên với tôi chỉ cần gara đã đóng và tôi đã kiểm tra. Nếu bạn cũng thấy hữu ích, cứ dùng, hoặc clone repo và chỉnh cho hợp với bạn."
+ },
+ "3342938fc98c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Khóa cửa gara: </span>Chưa khóa"
+ },
+ "39fc72124884": {
+  "en": "\nUndo\n",
+  "t": "Hoàn tác"
+ },
+ "3d57558d1e19": {
+  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Mỗi ngày tôi vào đây và gạt những công tắc này. Giữ một công tắc rồi kéo hết cỡ: nó ghi lại thời gian, và 3 ngày gần nhất nằm bên dưới, nên khi tôi băn khoăn gara đã đóng chưa, tôi xem thay vì đoán. Lý do tôi làm vậy nằm ở <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">mẹo sống số 4, Đưa ý thức ra ngoài</a>."
+ },
+ "3e44c920427e": {
+  "en": "Switch",
+  "t": "Công tắc"
+ },
+ "460f8cf0c02a": {
+  "en": "🐙 GitHub Tracker",
+  "t": "🐙 Trình theo dõi GitHub"
+ },
+ "4676ba033b13": {
+  "en": "Living room door",
+  "t": "Cửa phòng khách"
+ },
+ "47c8c4a50fac": {
+  "en": "{to} at {time}",
+  "t": "{to} lúc {time}"
+ },
+ "4cfaf00cb5e1": {
+  "en": "Tracker | Deovandski",
+  "t": "Trình theo dõi | Deovandski"
+ },
+ "59b36b9d6409": {
+  "en": "Garage door",
+  "t": "Cửa gara"
+ },
+ "88d86b7721d5": {
+  "en": "Closed",
+  "t": "Đóng"
+ },
+ "90af435e6084": {
+  "en": "{done} of {total} done today",
+  "t": "Hôm nay xong {done}/{total}"
+ },
+ "99095a939bce": {
+  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
+  "t": "Các trình theo dõi của Deovandski: lần kiểm tra định kỳ mỗi ngày cho gara và các cửa trong nhà, cùng mọi issue và pull request đang mở trong các repo GitHub của anh."
+ },
+ "9c3d05d56a5c": {
+  "en": "{label}: undone",
+  "t": "{label}: đã hoàn tác"
+ },
+ "a3e1bce80315": {
+  "en": "Garage and home, every day",
+  "t": "Gara và nhà, mỗi ngày"
+ },
+ "a72ee6143eb9": {
+  "en": "Garage door lock",
+  "t": "Khóa cửa gara"
+ },
+ "a75fd95603a3": {
+  "en": "Living room door: Unlocked → Locked",
+  "t": "Cửa phòng khách: Chưa khóa → Đã khóa"
+ },
+ "a798882f1c31": {
+  "en": "Locked",
+  "t": "Đã khóa"
+ },
+ "a84f94dd3dba": {
+  "en": "{label}: {to} at {time}",
+  "t": "{label}: {to} lúc {time}"
+ },
+ "b88db9fbb8ee": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cửa phòng khách: </span>Chưa khóa"
+ },
+ "bdcd8c0d057f": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cửa chính: </span>Chưa khóa"
+ },
+ "c23283006eba": {
+  "en": "Home inspection",
+  "t": "Kiểm tra nhà"
+ },
+ "c5843ad6f9d9": {
+  "en": "Garage door: Open → Closed",
+  "t": "Cửa gara: Mở → Đóng"
+ },
+ "d13ab5dff346": {
+  "en": "Hold and drag to the end",
+  "t": "Giữ và kéo hết cỡ"
+ },
+ "da24830f1f70": {
+  "en": "Yesterday",
+  "t": "Hôm qua"
+ },
+ "e3d4025c8558": {
+  "en": "The last 3 days",
+  "t": "3 ngày gần nhất"
+ },
+ "ea08df58bfe1": {
+  "en": "Garage door lock: Unlocked → Locked",
+  "t": "Khóa cửa gara: Chưa khóa → Đã khóa"
+ },
+ "f614ac324abb": {
+  "en": "Garage",
+  "t": "Gara"
+ },
+ "fd9f55012389": {
+  "en": "Main entrance door: Unlocked → Locked",
+  "t": "Cửa chính: Chưa khóa → Đã khóa"
+ }
+}

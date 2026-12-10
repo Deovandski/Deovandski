@@ -1,0 +1,150 @@
+{
+ "0bd6e2589819": {
+  "en": "Not flipped yet",
+  "t": "Pas encore basculé"
+ },
+ "0f1919198c11": {
+  "en": "🔒 Inspection check",
+  "t": "🔒 Contrôle d’inspection"
+ },
+ "112951c43696": {
+  "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
+  "t": "Ce que je suis en dehors de ma tête, pour pouvoir le revérifier, agir, et y revenir quand mon moi du futur ne s’en souvient plus."
+ },
+ "195b22ccad4d": {
+  "en": "Open issues, pull requests and builds, live",
+  "t": "Issues, pull requests et builds ouverts, en direct"
+ },
+ "22e7141c302c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porte du garage : </span>Ouverte"
+ },
+ "24345a14377f": {
+  "en": "Today",
+  "t": "Aujourd’hui"
+ },
+ "2537cfe42b69": {
+  "en": "Main entrance door",
+  "t": "Porte d’entrée principale"
+ },
+ "285f12c3b4c6": {
+  "en": "Undo {label}",
+  "t": "Annuler {label}"
+ },
+ "3189815d49c7": {
+  "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
+  "t": "C’est enregistré dans le stockage local de ce navigateur, comme tout le reste sur ce site, et jamais envoyé nulle part. J’ai l’appli installée sur mon téléphone, donc ce qui compte pour moi, c’est seulement que mon garage est fermé et que j’ai vérifié. Si tu le trouves utile aussi, sers-t’en, ou clone le dépôt et adapte-le pour toi."
+ },
+ "3342938fc98c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Serrure de la porte du garage : </span>Déverrouillée"
+ },
+ "39fc72124884": {
+  "en": "\nUndo\n",
+  "t": "Annuler"
+ },
+ "3d57558d1e19": {
+  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Chaque jour, je viens ici basculer ces interrupteurs. Maintiens un interrupteur et fais-le glisser jusqu’au bout : il enregistre l’heure, et les 3 derniers jours restent en dessous, alors quand je me demande si le garage est fermé, je regarde au lieu de deviner. Le pourquoi est dans l’<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">astuce de vie n° 4, Externalise ta conscience</a>."
+ },
+ "3e44c920427e": {
+  "en": "Switch",
+  "t": "Interrupteur"
+ },
+ "460f8cf0c02a": {
+  "en": "🐙 GitHub Tracker",
+  "t": "🐙 Suivi GitHub"
+ },
+ "4676ba033b13": {
+  "en": "Living room door",
+  "t": "Porte du salon"
+ },
+ "47c8c4a50fac": {
+  "en": "{to} at {time}",
+  "t": "{to} à {time}"
+ },
+ "4cfaf00cb5e1": {
+  "en": "Tracker | Deovandski",
+  "t": "Suivi | Deovandski"
+ },
+ "59b36b9d6409": {
+  "en": "Garage door",
+  "t": "Porte du garage"
+ },
+ "88d86b7721d5": {
+  "en": "Closed",
+  "t": "Fermée"
+ },
+ "90af435e6084": {
+  "en": "{done} of {total} done today",
+  "t": "{done} sur {total} faits aujourd’hui"
+ },
+ "99095a939bce": {
+  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
+  "t": "Les suivis de Deovandski : son contrôle d’inspection quotidien du garage et des portes de la maison, et chaque issue et pull request ouverte dans ses dépôts GitHub."
+ },
+ "9c3d05d56a5c": {
+  "en": "{label}: undone",
+  "t": "{label} : annulé"
+ },
+ "a3e1bce80315": {
+  "en": "Garage and home, every day",
+  "t": "Garage et maison, chaque jour"
+ },
+ "a72ee6143eb9": {
+  "en": "Garage door lock",
+  "t": "Serrure de la porte du garage"
+ },
+ "a75fd95603a3": {
+  "en": "Living room door: Unlocked → Locked",
+  "t": "Porte du salon : Déverrouillée → Verrouillée"
+ },
+ "a798882f1c31": {
+  "en": "Locked",
+  "t": "Verrouillée"
+ },
+ "a84f94dd3dba": {
+  "en": "{label}: {to} at {time}",
+  "t": "{label} : {to} à {time}"
+ },
+ "b88db9fbb8ee": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porte du salon : </span>Déverrouillée"
+ },
+ "bdcd8c0d057f": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porte d’entrée principale : </span>Déverrouillée"
+ },
+ "c23283006eba": {
+  "en": "Home inspection",
+  "t": "Inspection de la maison"
+ },
+ "c5843ad6f9d9": {
+  "en": "Garage door: Open → Closed",
+  "t": "Porte du garage : Ouverte → Fermée"
+ },
+ "d13ab5dff346": {
+  "en": "Hold and drag to the end",
+  "t": "Maintiens et fais glisser jusqu’au bout"
+ },
+ "da24830f1f70": {
+  "en": "Yesterday",
+  "t": "Hier"
+ },
+ "e3d4025c8558": {
+  "en": "The last 3 days",
+  "t": "Les 3 derniers jours"
+ },
+ "ea08df58bfe1": {
+  "en": "Garage door lock: Unlocked → Locked",
+  "t": "Serrure de la porte du garage : Déverrouillée → Verrouillée"
+ },
+ "f614ac324abb": {
+  "en": "Garage",
+  "t": "Garage"
+ },
+ "fd9f55012389": {
+  "en": "Main entrance door: Unlocked → Locked",
+  "t": "Porte d’entrée principale : Déverrouillée → Verrouillée"
+ }
+}

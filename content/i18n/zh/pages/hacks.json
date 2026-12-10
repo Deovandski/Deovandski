@@ -7,6 +7,14 @@
   "en": "Signal. Point at it.",
   "t": "信号灯。指着它。"
  },
+ "0372bd9a02f5": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #6: </span>Energy Bandwidth",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">生活妙招 #6：</span>能量带宽"
+ },
+ "064d46183951": {
+  "en": "\nDon't make your memory hold what matters. Move it out of your head and into something you can track, so you can trust\n        yourself to perform a crosscheck, take action, and visit it again when your future self doesn't remember.\n",
+  "t": "别让记忆去扛重要的事。把它从脑子里搬出来，放进一个你能追踪的东西里，这样你就能信任自己去做交叉核对、采取行动，并在未来的自己不记得时回头查看。"
+ },
  "08082d84c080": {
   "en": "{n} of {total} clean checks",
   "t": "{n}/{total} 项无误"
@@ -34,6 +42,10 @@
  "1adc4508fc5f": {
   "en": "Solid shift. A few near misses to learn from.",
   "t": "这一班不错。有几次险情可以学习。"
+ },
+ "1c6fa985c2cf": {
+  "en": "#4 - Externalize your conscience",
+  "t": "#4 - 把意识外化"
  },
  "212a8a9693cd": {
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -83,6 +95,10 @@
   "en": "Life Architect | Deovandski",
   "t": "人生架构师 | Deovandski"
  },
+ "4b06ee89028e": {
+  "en": "#6 - Energy Bandwidth",
+  "t": "#6 - 能量带宽"
+ },
  "4d4cdfb31c04": {
   "en": "<strong>IEEE Pulse</strong>, <em>Finger pointing and calling</em>: the Japanese railway study where pointing and calling cut mistakes by about 85%. <a href=\"https://www.embs.org/pulse/?p=476\">Read it</a>",
   "t": "<strong>IEEE Pulse</strong>，<em>手指指认与呼唤</em>：日本铁路的研究，指差确认让失误减少了约 85%。<a href=\"https://www.embs.org/pulse/?p=476\">阅读</a>"
@@ -103,9 +119,21 @@
   "en": "<strong>Mann &amp; Cadman</strong>, <em>Does Being Bored Make Us More Creative?</em> (2014): people who sat through a boring task came up with more creative answers; boredom leaves room to daydream. <a href=\"https://clok.uclan.ac.uk/22263/\">Paper</a>",
   "t": "<strong>曼与卡德曼</strong>，<em>无聊会让我们更有创造力吗？</em>（2014）：熬过无聊任务的人，想出的答案更有创意；无聊给白日梦留出了空间。<a href=\"https://clok.uclan.ac.uk/22263/\">论文</a>"
  },
+ "63661f60336c": {
+  "en": "\nLike everything here, it's open source. Part of the idea is that people with similar neurodivergence can see how my brain\n        works, and how I do things to help it function in this weird world, then use the same tools, or clone the repo and build\n        their own.\n",
+  "t": "和这里的一切一样，它是开源的。部分用意在于，让有类似神经多样性的人看到我的大脑是怎么运作的，看到我做了哪些事来帮它在这个奇怪的世界里正常运转，然后用上同样的工具，或者克隆仓库，做出自己的版本。"
+ },
  "6924e5915e1f": {
   "en": "\nRest matters, but not all rest is equal. Especially for AuDHD brains, sometimes you have to let yourself be bored when your\n        body asks for it. Other times, something new, or \"work\" under a different paradigm, is what adds bandwidth back to the soul.\n",
   "t": "休息很重要，但休息和休息不一样。尤其是 AuDHD 的大脑，有时身体要你无聊，你就得允许自己无聊。另一些时候，新鲜事，或者换一种范式的“工作”，才是给灵魂补回带宽的东西。"
+ },
+ "6c557c6bfb70": {
+  "en": "Life hack #4 is, in a way, related to aviation. Crosschecks, workflows and steps, so nothing rides on memory alone.",
+  "t": "生活妙招 #4 在某种程度上和航空有关。交叉核对、工作流程和步骤，不让任何事只靠记忆。"
+ },
+ "6cd749e51f40": {
+  "en": "\nThis is especially useful for ADHD-leaning brains, as a way to force monotropic focus on whatever needs a crosscheck. It\n        works like a system-wide interrupt to my many ongoing thought channels, so my brain actually stores the check instead of\n        running it on autopilot. I used to do this with my hand for the garage; now the garage has its own switch (life hack #4).\n",
+  "t": "这对偏 ADHD 的大脑尤其有用，能强迫你单线程地专注于需要复核的事。它就像对我无数条并行思绪发出的一次全系统中断，让大脑真正记住这次核对，而不是靠自动驾驶走过去。以前我用手这样确认车库；现在车库有了自己的开关（生活妙招 #4）。"
  },
  "705aa5de1129": {
   "en": "Back to Life Architect",
@@ -123,10 +151,6 @@
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the Project Management tab\n        has the details.\n",
   "t": "把人生当成一个项目：把大目标拆成小步骤，诚实面对范围和期限，追踪真正完成了什么。从客户工作到这个网站，我都是这么运作的，详细说明在项目管理标签页。"
  },
- "7fc1b6a724fa": {
-  "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized, so you\n        sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
-  "t": "工具：睡前做一次盘点，写下来，至少在脑子里过一遍。能行动的事全部外化出去，好让你睡觉时不再挂心；什么给你加了能量、什么抽走了能量，都记下来。到了周末，读一读这一周的规律：那就是你能量的流入和流出，现在你可以管理它了。"
- },
  "82e8a03e52ae": {
   "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
   "t": "信号灯、限速标志、道岔或车门会出现。先<strong>指</strong>着它（点它，或按空格），再在计时结束前把它<strong>喊</strong>出来（点下面的按钮，或按 1、2、3）。"
@@ -139,9 +163,21 @@
   "en": "Best: {n} of {total}",
   "t": "最佳：{n}/{total}"
  },
+ "92ba4bebaf83": {
+  "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized (life hack\n        #4), so you sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
+  "t": "工具：睡前做一次盘点，写下来，至少在脑子里过一遍。能行动的事全部外化出去（生活妙招 #4），好让你睡觉时不再挂心；什么给你加了能量、什么抽走了能量，都记下来。到了周末，读一读这一周的规律：那就是你能量的流入和流出，现在你可以管理它了。"
+ },
  "9418d3e53236": {
   "en": "Called “{call}” without pointing first.",
   "t": "没指就喊了“{call}”。"
+ },
+ "942f558783cc": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #5: </span>Systematize your brain",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">生活妙招 #5：</span>把大脑系统化"
+ },
+ "962b78d40b0f": {
+  "en": "\nIt's the same idea as aviation: crosschecks, workflows and steps.\n        Mine is the Tracker on this website, the first thing in my app's long-press menu. Every day I flip the garage door from\n        open to closed, then the garage door lock, the living room door and the main entrance door. Each flip records the time,\n        and the last three days stay on my phone, so when I wonder later, I look instead of guessing.\n",
+  "t": "这和航空是同一个思路：交叉核对、工作流程和步骤。我的工具是这个网站上的追踪器，就在我应用长按菜单的第一项。每天我把车库门从开着拨到已关，再拨车库门锁、客厅门和正门。每拨一次都会记下时间，最近三天的记录留在我的手机上，所以之后我犯嘀咕时，直接看，不用猜。"
  },
  "980111640087": {
   "en": "<strong>Medical Teacher</strong> (2025), <em>Teaching pointing and calling to reduce error and improve performance</em>: the same habit, taught in health care. <a href=\"https://www.tandfonline.com/doi/10.1080/0142159X.2025.2508281\">Paper</a>",
@@ -183,10 +219,6 @@
   "en": "Textbook. Point, call, move on.",
   "t": "教科书级别。指、喊、继续。"
  },
- "be63482618bc": {
-  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #5: </span>Energy Bandwidth",
-  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">生活妙招 #5：</span>能量带宽"
- },
  "c296b7a69973": {
   "en": "<strong>Berman, Jonides &amp; Kaplan</strong>, <em>The Cognitive Benefits of Interacting With Nature</em> (2008): a walk in a park improved attention and memory; a walk downtown didn’t. Touch grass, literally. <a href=\"https://pubmed.ncbi.nlm.nih.gov/19121124/\">Paper</a>",
   "t": "<strong>伯曼、乔尼德斯与卡普兰</strong>，<em>接触自然的认知益处</em>（2008）：在公园散步提升了注意力和记忆力，在市中心散步却没有。出去摸摸草，字面意思。<a href=\"https://pubmed.ncbi.nlm.nih.gov/19121124/\">论文</a>"
@@ -195,10 +227,6 @@
   "en": "Doors. Point at them.",
   "t": "车门。指着它。"
  },
- "c33701e0e599": {
-  "en": "#5 - Energy Bandwidth",
-  "t": "#5 - 能量带宽"
- },
  "c71f3f2a07d9": {
   "en": "<strong>Sonnentag &amp; Fritz</strong>, <em>The Recovery Experience Questionnaire</em> (2007): rest isn’t one thing. Detachment, relaxation, mastery (a hobby that challenges you) and control each recover you differently. <a href=\"https://pubmed.ncbi.nlm.nih.gov/17638488/\">Paper</a>",
   "t": "<strong>松纳塔格与弗里茨</strong>，<em>恢复体验问卷</em>（2007）：休息不是一回事。心理脱离、放松、掌控感（有挑战的爱好）和自主感，各自用不同方式让你恢复。<a href=\"https://pubmed.ncbi.nlm.nih.gov/17638488/\">论文</a>"
@@ -206,6 +234,10 @@
  "ca3938347bb7": {
   "en": "Point and call (Shisa Kanko)",
   "t": "指差确认（Shisa Kanko）"
+ },
+ "d51b72435052": {
+  "en": "\nIt works best for the mundane things you have to do every day, the ones that are very hard to break out of automation.\n        Did I close the garage? My brain holds so many instances of closing it that it can't tell whether today's was one of them.\n",
+  "t": "它最适合那些每天都得做的琐事，那些很难跳出自动模式的事。我关车库门了吗？我的大脑里存着太多次关车库门的记忆，分不清今天那次是不是其中之一。"
  },
  "d72944dd15e4": {
   "en": "Start the shift",
@@ -242,5 +274,9 @@
  "f375bcd8bf2f": {
   "en": "Red, stop!",
   "t": "红灯，停车！"
+ },
+ "fc32732bfd37": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #4: </span>Externalize your conscience",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">生活妙招 #4：</span>把意识外化"
  }
 }

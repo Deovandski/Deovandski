@@ -7,6 +7,14 @@
   "en": "Signal. Point at it.",
   "t": "信号。指差して。"
  },
+ "0372bd9a02f5": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #6: </span>Energy Bandwidth",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">ライフハック #6：</span>エネルギー帯域"
+ },
+ "064d46183951": {
+  "en": "\nDon't make your memory hold what matters. Move it out of your head and into something you can track, so you can trust\n        yourself to perform a crosscheck, take action, and visit it again when your future self doesn't remember.\n",
+  "t": "大事なことを記憶に抱えさせるな。頭の外に出して、追跡できるものに移す。そうすれば、自分を信じてクロスチェックし、行動し、未来の自分が覚えていないときに見返せる。"
+ },
  "08082d84c080": {
   "en": "{n} of {total} clean checks",
   "t": "{total} 件中 {n} 件の完璧な確認"
@@ -34,6 +42,10 @@
  "1adc4508fc5f": {
   "en": "Solid shift. A few near misses to learn from.",
   "t": "いい乗務だ。ヒヤリハットからいくつか学ぼう。"
+ },
+ "1c6fa985c2cf": {
+  "en": "#4 - Externalize your conscience",
+  "t": "#4 - 意識を外に出せ"
  },
  "212a8a9693cd": {
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -83,6 +95,10 @@
   "en": "Life Architect | Deovandski",
   "t": "ライフアーキテクト | Deovandski"
  },
+ "4b06ee89028e": {
+  "en": "#6 - Energy Bandwidth",
+  "t": "#6 - エネルギー帯域"
+ },
  "4d4cdfb31c04": {
   "en": "<strong>IEEE Pulse</strong>, <em>Finger pointing and calling</em>: the Japanese railway study where pointing and calling cut mistakes by about 85%. <a href=\"https://www.embs.org/pulse/?p=476\">Read it</a>",
   "t": "<strong>IEEE Pulse</strong>、<em>指差しと呼称</em>：指差喚呼でミスが約85%減った、日本の鉄道の研究。<a href=\"https://www.embs.org/pulse/?p=476\">読む</a>"
@@ -103,9 +119,21 @@
   "en": "<strong>Mann &amp; Cadman</strong>, <em>Does Being Bored Make Us More Creative?</em> (2014): people who sat through a boring task came up with more creative answers; boredom leaves room to daydream. <a href=\"https://clok.uclan.ac.uk/22263/\">Paper</a>",
   "t": "<strong>マン＆キャドマン</strong>、<em>退屈は私たちを創造的にするか？</em>（2014）：退屈な作業を耐えた人ほど、創造的な答えを出した。退屈は空想の余白をくれる。<a href=\"https://clok.uclan.ac.uk/22263/\">論文</a>"
  },
+ "63661f60336c": {
+  "en": "\nLike everything here, it's open source. Part of the idea is that people with similar neurodivergence can see how my brain\n        works, and how I do things to help it function in this weird world, then use the same tools, or clone the repo and build\n        their own.\n",
+  "t": "ここにあるもの全部と同じく、これもオープンソースだ。狙いのひとつは、似た神経多様性を持つ人に、俺の脳がどう動いているか、この変な世界でそれを機能させるために俺が何をしているかを見てもらうこと。そして同じツールを使うなり、リポジトリをクローンして自分のものを作るなりしてほしい。"
+ },
  "6924e5915e1f": {
   "en": "\nRest matters, but not all rest is equal. Especially for AuDHD brains, sometimes you have to let yourself be bored when your\n        body asks for it. Other times, something new, or \"work\" under a different paradigm, is what adds bandwidth back to the soul.\n",
   "t": "休息は大事だ。でも、休息はどれも同じじゃない。特にAuDHDの脳は、体が求めるときには退屈することを自分に許さなきゃいけないときがある。別のときには、新しいこと、あるいは違うパラダイムでの「仕事」こそが、魂に帯域を取り戻してくれる。"
+ },
+ "6c557c6bfb70": {
+  "en": "Life hack #4 is, in a way, related to aviation. Crosschecks, workflows and steps, so nothing rides on memory alone.",
+  "t": "ライフハック #4 は、ある意味で航空とつながっている。クロスチェック、ワークフロー、手順。記憶だけに頼るものは何もない。"
+ },
+ "6cd749e51f40": {
+  "en": "\nThis is especially useful for ADHD-leaning brains, as a way to force monotropic focus on whatever needs a crosscheck. It\n        works like a system-wide interrupt to my many ongoing thought channels, so my brain actually stores the check instead of\n        running it on autopilot. I used to do this with my hand for the garage; now the garage has its own switch (life hack #4).\n",
+  "t": "これは ADHD 寄りの脳に特に役立つ。再確認が必要なことに、モノトロピックな集中を強制できるからだ。頭の中で同時に走っているたくさんの思考チャンネルへのシステム全体の割り込みになって、脳が自動操縦で流さずに、その確認をちゃんと記憶してくれる。前はガレージにも手でこれをやっていた。今はガレージに専用のスイッチがある（ライフハック #4）。"
  },
  "705aa5de1129": {
   "en": "Back to Life Architect",
@@ -123,10 +151,6 @@
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the Project Management tab\n        has the details.\n",
   "t": "人生をプロジェクトとして扱おう：大きな目標を小さなステップに分け、スコープと期限に正直になり、実際に終わったことを追う。クライアントの仕事からこのサイトまで、俺は全部こうやって回している。詳しくはプロジェクトマネジメントタブにある。"
  },
- "7fc1b6a724fa": {
-  "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized, so you\n        sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
-  "t": "ツール：寝る直前の棚卸し。紙に書くか、せめて頭の中で。行動できることは全部外に出して、心配せずに眠れるようにする。エネルギーを足したもの、奪ったものはメモしておく。週末にはその週のパターンを読む。それがエネルギーの流入と流出だ。これで管理できる。"
- },
  "82e8a03e52ae": {
   "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
   "t": "信号、速度標識、ポイント、ドアのどれかが現れる。まず<strong>指差し</strong>て（タップ、またはスペース）、時間切れの前に<strong>喚呼</strong>しよう（下のボタン、または 1、2、3）。"
@@ -139,9 +163,21 @@
   "en": "Best: {n} of {total}",
   "t": "ベスト：{n}/{total}"
  },
+ "92ba4bebaf83": {
+  "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized (life hack\n        #4), so you sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
+  "t": "ツール：寝る直前の棚卸し。紙に書くか、せめて頭の中で。行動できることは全部外に出して（ライフハック #4）、心配せずに眠れるようにする。エネルギーを足したもの、奪ったものはメモしておく。週末にはその週のパターンを読む。それがエネルギーの流入と流出だ。これで管理できる。"
+ },
  "9418d3e53236": {
   "en": "Called “{call}” without pointing first.",
   "t": "指差しせずに「{call}」と喚呼。"
+ },
+ "942f558783cc": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #5: </span>Systematize your brain",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">ライフハック #5：</span>脳をシステム化しろ"
+ },
+ "962b78d40b0f": {
+  "en": "\nIt's the same idea as aviation: crosschecks, workflows and steps.\n        Mine is the Tracker on this website, the first thing in my app's long-press menu. Every day I flip the garage door from\n        open to closed, then the garage door lock, the living room door and the main entrance door. Each flip records the time,\n        and the last three days stay on my phone, so when I wonder later, I look instead of guessing.\n",
+  "t": "航空と同じ考え方だ：クロスチェック、ワークフロー、手順。俺のはこのサイトのトラッカーで、アプリの長押しメニューのいちばん上にある。毎日、ガレージのドアを開から閉に切り替え、それからガレージのドアの鍵、リビングのドア、玄関のドア。切り替えるたびに時刻が記録され、直近 3 日分がスマホに残る。だから後で気になったら、推測せずに見ればいい。"
  },
  "980111640087": {
   "en": "<strong>Medical Teacher</strong> (2025), <em>Teaching pointing and calling to reduce error and improve performance</em>: the same habit, taught in health care. <a href=\"https://www.tandfonline.com/doi/10.1080/0142159X.2025.2508281\">Paper</a>",
@@ -183,10 +219,6 @@
   "en": "Textbook. Point, call, move on.",
   "t": "教科書どおり。指差して、喚呼して、次へ。"
  },
- "be63482618bc": {
-  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #5: </span>Energy Bandwidth",
-  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">ライフハック #5：</span>エネルギー帯域"
- },
  "c296b7a69973": {
   "en": "<strong>Berman, Jonides &amp; Kaplan</strong>, <em>The Cognitive Benefits of Interacting With Nature</em> (2008): a walk in a park improved attention and memory; a walk downtown didn’t. Touch grass, literally. <a href=\"https://pubmed.ncbi.nlm.nih.gov/19121124/\">Paper</a>",
   "t": "<strong>バーマン、ジョニデス＆カプラン</strong>、<em>自然と触れ合うことの認知的効果</em>（2008）：公園を歩くと注意力と記憶力が上がった。街中を歩いても上がらなかった。草に触れろ、文字どおりに。<a href=\"https://pubmed.ncbi.nlm.nih.gov/19121124/\">論文</a>"
@@ -195,10 +227,6 @@
   "en": "Doors. Point at them.",
   "t": "ドア。指差して。"
  },
- "c33701e0e599": {
-  "en": "#5 - Energy Bandwidth",
-  "t": "#5 - エネルギー帯域"
- },
  "c71f3f2a07d9": {
   "en": "<strong>Sonnentag &amp; Fritz</strong>, <em>The Recovery Experience Questionnaire</em> (2007): rest isn’t one thing. Detachment, relaxation, mastery (a hobby that challenges you) and control each recover you differently. <a href=\"https://pubmed.ncbi.nlm.nih.gov/17638488/\">Paper</a>",
   "t": "<strong>ゾンネンターク＆フリッツ</strong>、<em>リカバリー経験質問紙</em>（2007）：休息はひとつじゃない。心理的距離、リラックス、熟達（手ごたえのある趣味）、コントロール、それぞれ違う形で回復させてくれる。<a href=\"https://pubmed.ncbi.nlm.nih.gov/17638488/\">論文</a>"
@@ -206,6 +234,10 @@
  "ca3938347bb7": {
   "en": "Point and call (Shisa Kanko)",
   "t": "指差喚呼（しさかんこ）"
+ },
+ "d51b72435052": {
+  "en": "\nIt works best for the mundane things you have to do every day, the ones that are very hard to break out of automation.\n        Did I close the garage? My brain holds so many instances of closing it that it can't tell whether today's was one of them.\n",
+  "t": "いちばん効くのは、毎日やらなきゃいけない平凡なこと。自動操縦から抜け出すのがとても難しいことだ。ガレージ、閉めたっけ？ 脳の中には閉めた記憶がいくつもありすぎて、今日の分がそのひとつなのか見分けられない。"
  },
  "d72944dd15e4": {
   "en": "Start the shift",
@@ -242,5 +274,9 @@
  "f375bcd8bf2f": {
   "en": "Red, stop!",
   "t": "赤、停止！"
+ },
+ "fc32732bfd37": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #4: </span>Externalize your conscience",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">ライフハック #4：</span>意識を外に出せ"
  }
 }

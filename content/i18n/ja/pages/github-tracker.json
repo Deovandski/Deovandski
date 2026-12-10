@@ -7,10 +7,6 @@
   "en": "Draft",
   "t": "下書き"
  },
- "24bd6cfc8944": {
-  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
-  "t": "Deovandski の GitHub リポジトリ全体の、未解決の issue とプルリクエストすべて。GitHub からライブで取得。"
- },
  "2d9b2feecfec": {
   "en": "No open pull requests anywhere.",
   "t": "未解決のプルリクエストはどこにもない。"
@@ -27,6 +23,10 @@
   "en": "{n} without builds",
   "t": "ビルドなし {n}"
  },
+ "3b0583dec93c": {
+  "en": "This page moved to <a href=\"/tracker/#github-tracker\">Tracker</a>.",
+  "t": "このページは<a href=\"/tracker/#github-tracker\">トラッカー</a>に移動しました。"
+ },
  "403d2f172b89": {
   "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> 未解決のプルリクエストがあるリポジトリ"
@@ -42,10 +42,6 @@
  "54e75a80937d": {
   "en": "{n} running",
   "t": "実行中 {n}"
- },
- "5bbf016a7838": {
-  "en": "GitHub Tracker | Deovandski",
-  "t": "GitHub トラッカー | Deovandski"
  },
  "6dd67a88b84a": {
   "en": "GitHub didn’t answer. Check your connection and try again.",
@@ -94,6 +90,10 @@
  "dea3e3aec080": {
   "en": "{n} not checked: GitHub’s hourly limit ran low.",
   "t": "{n} 個は未チェック：GitHub の 1 時間の上限が足りなくなった。"
+ },
+ "e10073b10dec": {
+  "en": "Moved to Tracker",
+  "t": "トラッカーに移動しました"
  },
  "f2a20a1a685a": {
   "en": "1 repo has a failing build on its main branch.",

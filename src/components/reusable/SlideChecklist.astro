@@ -1,0 +1,585 @@
+---
+/**
+ * SlideChecklist: a daily checklist of slide-to-confirm switches (#554). Hold a switch's knob and drag it to the far end
+ * (left to right; right to left on right-to-left pages) and it records the time. A tap or a short drag springs back, so a
+ * pocket or a stray finger can't tick anything. It keeps today and the days before it, shown in a small table, so you can
+ * look back instead of trying to remember ("did I close the garage yesterday?").
+ *
+ * Made for the Tracker page's Inspection check (garage door, the doors at home), and built to be reused for any daily
+ * crosscheck: a pill taken, plants watered, a checklist before a trip.
+ *
+ *   <SlideChecklist
+ *     saveKey="inspection-check"
+ *     groups={[
+ *       { title: 'Garage', items: [{ id: 'garage-door', label: 'Garage door', from: 'Open', to: 'Closed' }] },
+ *       { title: 'Home inspection', items: [{ id: 'front-door', label: 'Main entrance door', from: 'Unlocked', to: 'Locked' }] },
+ *     ]}
+ *   />
+ *
+ * Props:
+ *   groups   [{ title, items: [{ id, label, from, to }] }]: the switches, in groups under a heading. `id` is what the save
+ *            uses, so keep it once you ship it; `from` and `to` are the words at each end of the switch.
+ *   saveKey  local storage key for the record ('' saves nothing). It holds the time each switch was flipped, per day
+ *            (`{ "2026-12-10": { "garage-door": 1765375320000 } }`), for the last `days` days only.
+ *   days     how many days to keep and show, today included. Default 3 (today and the 2 days before).
+ *   note     show the line under the table saying where the record is kept. Default true; pass false when the page says it.
+ *   class    extra class on the root.
+ *
+ * Events: `slidechecklist:change` (bubbles) after every flip, undo, day change and on start, with
+ * `detail: { done, total, text }`; `text` is "2 of 4 done today" in the page's words, ready for a FastTab summary.
+ *
+ * Keyboard: each knob is a switch; Enter or Space flips it (a deliberate press, so no drag needed). Today's flips can be
+ * undone with the Undo button beside them. Screen readers hear each flip. Times and dates are written in the page's
+ * language (Intl). Reduced motion: no spring-back animation.
+ *
+ * Theming (CSS custom properties, all with fallbacks): --slide-accent (fill and knob when done), --slide-track (the
+ * empty track), --slide-knob (the knob), --slide-line (borders), --slide-muted (secondary text).
+ *
+ * Words the script writes are in the hidden strings block, so the site's translations reach them.
+ */
+interface Item {
+  id: string;
+  label: string;
+  from: string;
+  to: string;
+}
+interface Group {
+  title: string;
+  items: Item[];
+}
+interface Props {
+  groups: Group[];
+  saveKey?: string;
+  days?: number;
+  note?: boolean;
+  class?: string;
+}
+const { groups, saveKey = '', days = 3, note = true, class: className } = Astro.props;
+---
+
+<div class:list={['slide-checklist', className]} data-slide-checklist data-save-key={saveKey} data-days={days}>
+  {
+    groups.map((g) => (
+      <section class="slide-checklist__group">
+        <h3 class="slide-checklist__title">{g.title}</h3>
+        <ul class="slide-checklist__list">
+          {g.items.map((it) => (
+            <li class="slide-checklist__item" data-item={it.id}>
+              <div class="slide-checklist__head">
+                <span class="slide-checklist__label">{it.label}</span>
+                <span class="slide-checklist__status" data-status />
+                <button type="button" class="slide-checklist__undo" data-undo hidden>
+                  Undo
+                </button>
+              </div>
+              <div class="slide-checklist__track" data-track>
+                <span class="slide-checklist__fill" data-fill aria-hidden="true" />
+                {/* The words sit in an inner span: a translated page may mark untranslated words left to right, and the
+                    outer span must keep the page's direction so it lands at the right end. The hidden label in front
+                    gives the start word its own translation, in context: "Open" on a garage door isn't "Open" anywhere else. */}
+                <span class="slide-checklist__end slide-checklist__end--from" aria-hidden="true">
+                  <span><span class="slide-checklist__ctx">{it.label}: </span>{it.from}</span>
+                </span>
+                <span class="slide-checklist__end slide-checklist__end--to" aria-hidden="true">
+                  <span data-to-word>{it.to}</span>&nbsp;<span class="slide-checklist__arrow">»</span>
+                </span>
+                <button
+                  type="button"
+                  class="slide-checklist__knob"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label={`${it.label}: ${it.from} → ${it.to}`}
+                  data-knob
+                >
+                  <span class="slide-checklist__arrow" aria-hidden="true" data-knob-icon>
+                    ››
+                  </span>
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <section class="slide-checklist__history">
+    <h3 class="slide-checklist__title" data-history-title>The last {days} days</h3>
+    <div class="slide-checklist__scroll">
+      <table class="slide-checklist__table">
+        <thead>
+          <tr data-history-head>
+            <th scope="col"><span class="sr-only-sc">Switch</span></th>
+          </tr>
+        </thead>
+        <tbody data-history-body>
+          {
+            groups.flatMap((g) =>
+              g.items.map((it) => (
+                <tr data-row={it.id}>
+                  <th scope="row">{it.label}</th>
+                </tr>
+              )),
+            )
+          }
+        </tbody>
+      </table>
+    </div>
+    {note && <p class="slide-checklist__note">{saveKey ? 'Saved in this browser only, never sent anywhere.' : 'Nothing is saved: the record is gone when you leave.'}</p>}
+  </section>
+  <p class="sr-only-sc" aria-live="polite" data-live></p>
+  <div class="slide-checklist__strings" hidden data-llms-skip>
+    <span data-k="hint">Hold and drag to the end</span>
+    <span data-k="done">{'{to} at {time}'}</span>
+    <span data-k="flipped">{'{label}: {to} at {time}'}</span>
+    <span data-k="undone">{'{label}: undone'}</span>
+    <span data-k="undo">{'Undo {label}'}</span>
+    <span data-k="today">Today</span>
+    <span data-k="yesterday">Yesterday</span>
+    <span data-k="summary">{'{done} of {total} done today'}</span>
+    <span data-k="none">Not flipped yet</span>
+  </div>
+  <noscript><p class="slide-checklist__note">The switches need JavaScript.</p></noscript>
+</div>
+
+<style>
+  .slide-checklist {
+    --_accent: var(--slide-accent, #39c5bb);
+    --_track: var(--slide-track, rgba(255, 255, 255, 0.06));
+    --_knob: var(--slide-knob, #e8ecf4);
+    --_line: var(--slide-line, rgba(190, 200, 209, 0.25));
+    --_muted: var(--slide-muted, #9aa3b5);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .slide-checklist__title {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+  }
+  .slide-checklist__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .slide-checklist__head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+  .slide-checklist__label {
+    font-weight: 700;
+  }
+  .slide-checklist__status {
+    color: var(--_muted);
+    font-size: 0.9rem;
+  }
+  .slide-checklist__item.is-done .slide-checklist__status {
+    color: var(--_accent);
+    font-weight: 700;
+  }
+  .slide-checklist__undo {
+    margin-inline-start: auto;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--_line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .slide-checklist__undo:focus-visible,
+  .slide-checklist__knob:focus-visible {
+    outline: 2px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .slide-checklist__track {
+    --_p: 0;
+    position: relative;
+    height: 3.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--_line);
+    background: var(--_track);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .slide-checklist__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(3.5rem + (100% - 3.5rem) * var(--_p));
+    background: color-mix(in srgb, var(--_accent) 30%, transparent);
+    border-radius: 999px;
+  }
+  .slide-checklist__end {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--_muted);
+    pointer-events: none;
+  }
+  .slide-checklist__end--from {
+    inset-inline-start: 4.25rem;
+  }
+  .slide-checklist__end--to {
+    inset-inline-end: 1.1rem;
+    font-weight: 700;
+  }
+  .slide-checklist__knob {
+    position: absolute;
+    inset-block: 0.25rem;
+    inset-inline-start: 0.25rem;
+    width: 3rem;
+    border-radius: 999px;
+    border: 0;
+    background: var(--_knob);
+    color: #10162b;
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transform: translateX(calc(var(--_dir, 1) * var(--_x, 0px)));
+  }
+  .slide-checklist__knob:active {
+    cursor: grabbing;
+  }
+  .slide-checklist__track.is-returning .slide-checklist__knob,
+  .slide-checklist__track.is-returning .slide-checklist__fill {
+    transition:
+      transform 0.25s ease,
+      width 0.25s ease;
+  }
+  .slide-checklist__item.is-done .slide-checklist__track {
+    border-color: var(--_accent);
+  }
+  .slide-checklist__item.is-done .slide-checklist__fill {
+    width: 100%;
+    background: color-mix(in srgb, var(--_accent) 45%, transparent);
+  }
+  .slide-checklist__item.is-done .slide-checklist__knob {
+    inset-inline-start: calc(100% - 3.25rem);
+    transform: none;
+    background: var(--_accent);
+    cursor: default;
+  }
+  .slide-checklist__item.is-done .slide-checklist__end--from {
+    visibility: hidden;
+  }
+  .slide-checklist__item.is-done .slide-checklist__end--to {
+    color: inherit;
+    inset-inline-end: 4.25rem;
+  }
+  .slide-checklist__scroll {
+    overflow-x: auto;
+  }
+  .slide-checklist__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  /* The day columns and cells are written by the script, so they carry no scoping attribute: :global. */
+  .slide-checklist__table :global(th),
+  .slide-checklist__table :global(td) {
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid var(--_line);
+    text-align: start;
+    white-space: nowrap;
+  }
+  .slide-checklist__table thead :global(th) {
+    color: var(--_muted);
+    font-weight: 600;
+  }
+  .slide-checklist__table tbody th {
+    font-weight: 600;
+    white-space: normal;
+  }
+  .slide-checklist__table :global(td.is-none) {
+    color: var(--_muted);
+  }
+  .slide-checklist__table :global(td.is-today) {
+    color: var(--_accent);
+    font-weight: 700;
+  }
+  .slide-checklist__table :global(td.is-today.is-none) {
+    color: var(--_muted);
+    font-weight: 400;
+  }
+  .slide-checklist__table :global(.sr-only-sc) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .slide-checklist__note {
+    margin: 0.6rem 0 0;
+    color: var(--_muted);
+    font-size: 0.85rem;
+  }
+  .slide-checklist__ctx {
+    display: none;
+  }
+  .sr-only-sc {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide-checklist__track.is-returning .slide-checklist__knob,
+    .slide-checklist__track.is-returning .slide-checklist__fill {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Each checklist sets itself up once (data-slide-checklist-ready), so the script can run again safely.
+  type Day = Record<string, number>;
+  type Record3 = Record<string, Day>;
+  const COMMIT = 0.85; // how far (0 to 1) the knob must go before letting go counts
+
+  function dayKey(d: Date) {
+    const p = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.slideChecklistReady) return;
+    root.dataset.slideChecklistReady = '1';
+    const saveKey = root.dataset.saveKey || '';
+    const days = Math.max(1, Number(root.dataset.days) || 3);
+    const lang = document.documentElement.lang || 'en';
+    const strings: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>('.slide-checklist__strings [data-k]').forEach((s) => (strings[s.dataset.k!] = s.textContent || ''));
+    const msg = (k: string, vars: Record<string, string | number> = {}) =>
+      (strings[k] || k).replace(/\{(\w+)\}/g, (_, n) => String(vars[n] ?? ''));
+    const timeFmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
+    const dateFmt = new Intl.DateTimeFormat(lang, { weekday: 'short', month: 'short', day: 'numeric' });
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    // A switch's name and its "to" word, as the page shows them (so a translated page says them in its language).
+    const labelOf = (li: HTMLElement) => li.querySelector('.slide-checklist__label')?.textContent?.trim() || '';
+    const toOf = (li: HTMLElement) => li.querySelector('[data-to-word]')?.textContent?.trim() || '';
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+
+    let record: Record3 = {};
+    function load() {
+      record = {};
+      if (!saveKey) return;
+      try {
+        const raw = JSON.parse(localStorage.getItem(saveKey) || '{}');
+        if (raw && typeof raw === 'object') record = raw;
+      } catch {
+        record = {};
+      }
+    }
+    function keptDays() {
+      const out: string[] = [];
+      const d = new Date();
+      for (let i = 0; i < days; i++) {
+        out.push(dayKey(d));
+        d.setDate(d.getDate() - 1);
+      }
+      return out;
+    }
+    function prune() {
+      const keep = new Set(keptDays());
+      for (const k of Object.keys(record)) if (!keep.has(k)) delete record[k];
+    }
+    function save() {
+      prune();
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(record));
+      } catch {
+        /* private mode or storage full: the record lives until the page closes */
+      }
+    }
+
+    // The history table: one column per kept day, newest first.
+    function drawHistory() {
+      const list = keptDays();
+      const head = root.querySelector<HTMLElement>('[data-history-head]')!;
+      while (head.children.length > 1) head.lastElementChild!.remove();
+      list.forEach((k, i) => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        const [y, m, d] = k.split('-').map(Number);
+        const date = new Date(y, m - 1, d);
+        th.textContent = i === 0 ? msg('today') : i === 1 ? msg('yesterday') : dateFmt.format(date);
+        if (i < 2) th.title = dateFmt.format(date);
+        head.append(th);
+      });
+      root.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => {
+        while (row.children.length > 1) row.lastElementChild!.remove();
+        const id = row.dataset.row!;
+        list.forEach((k, i) => {
+          const td = document.createElement('td');
+          const t = record[k]?.[id];
+          if (t) td.textContent = timeFmt.format(new Date(t));
+          else {
+            // A dash to the eye, "Not yet" to a screen reader.
+            const dash = document.createElement('span');
+            dash.setAttribute('aria-hidden', 'true');
+            dash.textContent = '—';
+            const sr = document.createElement('span');
+            sr.className = 'sr-only-sc';
+            sr.textContent = msg('none');
+            td.append(dash, sr);
+          }
+          td.classList.toggle('is-none', !t);
+          td.classList.toggle('is-today', i === 0);
+          row.append(td);
+        });
+      });
+    }
+
+    let today = dayKey(new Date());
+    function drawItems() {
+      const day = record[today] || {};
+      let done = 0;
+      for (const li of items) {
+        const t = day[li.dataset.item!];
+        const knob = li.querySelector<HTMLButtonElement>('[data-knob]')!;
+        const track = li.querySelector<HTMLElement>('[data-track]')!;
+        const status = li.querySelector<HTMLElement>('[data-status]')!;
+        const undo = li.querySelector<HTMLButtonElement>('[data-undo]')!;
+        li.classList.toggle('is-done', !!t);
+        knob.setAttribute('aria-checked', t ? 'true' : 'false');
+        knob.querySelector('[data-knob-icon]')!.textContent = t ? '✓' : '››';
+        undo.hidden = !t;
+        undo.setAttribute('aria-label', msg('undo', { label: labelOf(li) }));
+        status.textContent = t ? msg('done', { to: toOf(li), time: timeFmt.format(new Date(t)) }) : msg('hint');
+        place(track, knob, 0);
+        if (t) done++;
+      }
+      root.dispatchEvent(
+        new CustomEvent('slidechecklist:change', {
+          bubbles: true,
+          detail: { done, total: items.length, text: msg('summary', { done, total: items.length }) },
+        }),
+      );
+    }
+    function draw() {
+      drawItems();
+      drawHistory();
+    }
+
+    // Knob position: p from 0 (start) to 1 (end). Right-to-left pages slide the other way.
+    function travel(track: HTMLElement, knob: HTMLElement) {
+      return Math.max(0, track.clientWidth - knob.offsetWidth - 8);
+    }
+    // Only a drag moves the knob this way; a done switch sits at the end through CSS (.is-done), so it's right even
+    // while its FastTab is closed and the track has no width to measure.
+    function place(track: HTMLElement, knob: HTMLElement, p: number) {
+      const dir = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+      knob.style.setProperty('--_dir', String(dir));
+      knob.style.setProperty('--_x', `${travel(track, knob) * p}px`);
+      track.style.setProperty('--_p', String(p));
+    }
+
+    function flip(li: HTMLElement) {
+      const id = li.dataset.item!;
+      const now = Date.now();
+      today = dayKey(new Date(now));
+      (record[today] ||= {})[id] = now;
+      save();
+      draw();
+      live.textContent = msg('flipped', { label: labelOf(li), to: toOf(li), time: timeFmt.format(new Date(now)) });
+      try {
+        navigator.vibrate?.(30);
+      } catch {
+        /* no vibration here */
+      }
+    }
+
+    for (const li of items) {
+      const knob = li.querySelector<HTMLButtonElement>('[data-knob]')!;
+      const track = li.querySelector<HTMLElement>('[data-track]')!;
+      const undo = li.querySelector<HTMLButtonElement>('[data-undo]')!;
+      let startX = 0;
+      let dragging = false;
+      let p = 0;
+
+      knob.addEventListener('pointerdown', (e) => {
+        if (li.classList.contains('is-done')) return;
+        dragging = true;
+        startX = e.clientX;
+        p = 0;
+        track.classList.remove('is-returning');
+        knob.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      knob.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dir = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+        const w = travel(track, knob) || 1;
+        p = Math.min(1, Math.max(0, ((e.clientX - startX) * dir) / w));
+        place(track, knob, p);
+      });
+      const end = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (p >= COMMIT) {
+          flip(li);
+        } else {
+          track.classList.add('is-returning');
+          place(track, knob, 0);
+          setTimeout(() => track.classList.remove('is-returning'), 300);
+        }
+      };
+      knob.addEventListener('pointerup', end);
+      knob.addEventListener('pointercancel', end);
+      knob.addEventListener('lostpointercapture', end);
+      // A click (Enter or Space on the keyboard) flips it; a mouse or finger tap never does: those must drag.
+      knob.addEventListener('click', (e) => {
+        if (e.detail !== 0 || li.classList.contains('is-done')) return;
+        flip(li);
+      });
+      undo.addEventListener('click', () => {
+        const id = li.dataset.item!;
+        if (record[today]) delete record[today][id];
+        save();
+        draw();
+        live.textContent = msg('undone', { label: labelOf(li) });
+        knob.focus();
+      });
+    }
+
+    // A new day (the page left open overnight, or the app brought back tomorrow): start the switches over.
+    function refresh() {
+      const now = dayKey(new Date());
+      load();
+      if (now !== today) today = now;
+      prune();
+      draw();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') refresh();
+    });
+    window.addEventListener('focus', refresh);
+    window.addEventListener('storage', (e) => {
+      if (e.key === saveKey) refresh();
+    });
+
+    load();
+    prune();
+    draw();
+    // Once more after every script on the page has run, so a listener added after this one still hears the first count.
+    setTimeout(drawItems, 0);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-slide-checklist]').forEach(setup);
+  document.addEventListener('panel:loaded', () => document.querySelectorAll<HTMLElement>('[data-slide-checklist]').forEach(setup));
+</script>

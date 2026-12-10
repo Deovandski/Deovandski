@@ -166,7 +166,7 @@ loose buttons in the tab (#260).
 - **Links in the text go in the box too** (#328): a link written into a tab's text (Markdown or HTML) moves to its Links
   box, and the text keeps the words. Cards and buttons stay where they are; links to other tabs go in the ⇄ Facets box (#499,
   #548); crisis helplines (Death's 988 and findahelpline.com) stay in plain sight in the text.
-- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board Games, Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its life hacks as text lists (`SourceList`), one under a divider per hack ("#3 - Shisa Kanko", "#5 - Energy Bandwidth"), from `content/hacks/<hack>-sources.md` (#462, #481). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
+- Today: Software Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Cycling, Biomarker Lab, Aviation, Traveler, Tattoo, Fishing, Foodie, Photographer, Cooking, Family, Gym, Concert, Project Management, Camping/Hiking, Painting/Drawing, Multilingual, Potato, Board Games, Card Games, Theater & Opera, Churrasco, Pets, Life Architect and 初音ミク: every tab but Game Developer (split out of Developer in #459), whose Links button is faded for now. Life Architect's holds the research behind its life hacks as text lists (`SourceList`), one under a divider per hack ("#3 - Shisa Kanko", "#6 - Energy Bandwidth"), from `content/hacks/<hack>-sources.md` (#462, #481), and the Tracker page under "#4 - Externalize your conscience" (#554). Elsewhere (another page or repo) `toggle="own"` gives the box its own Links button.
 
 ## Links between tabs (#475, #499, #548)
 
@@ -204,7 +204,7 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
   divider, to a tab or a spot in it, named and iconned like the tree), ⇄ doesn't match the list, an old see-also line is
   back in a tab's text, or any link inside a tab goes to a tab, option or heading that doesn't exist. Old links in the
   `renamed` map in HomeFacets count as existing.
-- Today: 75 entries, 30 pairs (初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust points to Anime, Author and Gym, #537); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
+- Today: 77 entries, 31 pairs (Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust points to Anime, Author and Gym, #537); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 
@@ -351,10 +351,25 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
   phosphor screen with eight programs picked by the DISPLAY knob, a TIME BASE knob (13, 26 or 52 weeks), a READOUT switch
   (graph or table) and a lamp per repo. There's no repo picker.
 
-## GitHub Tracker (/github-tracker/, #526)
+## Tracker (/tracker/, #554)
 
-Every open issue and pull request across Deo's own repos (forks left out), live: in the header after Facet Charts, and the
-first button in Project Management's Links box. `src/pages/github-tracker.astro` over the reusable `GitHubTracker`.
+What Deo tracks outside his head, as FastTabs on one page (`src/pages/tracker.astro`), in the header after Facet Charts.
+It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
+`public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
+
+- **Inspection check** (open by default, `#inspection-check`): Deo's daily crosscheck, the reusable `SlideChecklist`. Garage:
+  the garage door, Open → Closed; Home inspection: the garage door lock, the living room door and the main entrance door,
+  Unlocked → Locked. Hold a switch and drag it to the end and it records the time; a tap or a short drag springs back.
+  It keeps today and the 2 days before in local storage (`inspection-check`), never sent anywhere (Deo: "it only matters to
+  me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4, Externalize your conscience.
+  Changing a switch's `id` loses its record: keep them.
+- **GitHub Tracker** (`#github-tracker`): below. It had its own page until #554; `/github-tracker/` now forwards to
+  `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the FastTab.
+
+## GitHub Tracker (Tracker page, #526)
+
+Every open issue and pull request across Deo's own repos (forks left out), live: a FastTab on the Tracker page, and the
+first button in Project Management's Links box. The reusable `GitHubTracker`.
 
 - **Nothing until the button:** "Fetch Latest Info" makes the visitor's browser call GitHub's public API with no key (60
   calls an hour, 10 searches a minute): the repos (to leave forks out), each repo's latest Actions runs on its main branch
@@ -430,7 +445,7 @@ get the drop-down then); Esc, a press outside or following a link closes it.
 
 ## Survival guide (/survival/, #344)
 
-The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs, Facet Charts, GitHub Tracker; #360, #401, #505, #526): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
+The Camping/Hiking tab's survival guide, also in the header (Home, Contact, Playground, Survival, Tech Specs, Facet Charts, Tracker; #360, #401, #505, #526, #554): short, punchy chapters in Deo's voice, summarized from the U.S. Army survival manual
 FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalScene` of pixel Deo in survival mode.
 
 - **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual

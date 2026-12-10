@@ -7,10 +7,6 @@
   "en": "Draft",
   "t": "Bản nháp"
  },
- "24bd6cfc8944": {
-  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
-  "t": "Mọi issue và pull request còn mở trong các kho GitHub của Deovandski, lấy trực tiếp từ GitHub."
- },
  "2d9b2feecfec": {
   "en": "No open pull requests anywhere.",
   "t": "Không còn pull request nào mở."
@@ -27,6 +23,10 @@
   "en": "{n} without builds",
   "t": "{n} không có build"
  },
+ "3b0583dec93c": {
+  "en": "This page moved to <a href=\"/tracker/#github-tracker\">Tracker</a>.",
+  "t": "Trang này đã chuyển sang <a href=\"/tracker/#github-tracker\">Trình theo dõi</a>."
+ },
  "403d2f172b89": {
   "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Kho có pull request còn mở"
@@ -42,10 +42,6 @@
  "54e75a80937d": {
   "en": "{n} running",
   "t": "{n} đang chạy"
- },
- "5bbf016a7838": {
-  "en": "GitHub Tracker | Deovandski",
-  "t": "Trình theo dõi GitHub | Deovandski"
  },
  "6dd67a88b84a": {
   "en": "GitHub didn’t answer. Check your connection and try again.",
@@ -94,6 +90,10 @@
  "dea3e3aec080": {
   "en": "{n} not checked: GitHub’s hourly limit ran low.",
   "t": "{n} chưa kiểm tra: giới hạn theo giờ của GitHub sắp hết."
+ },
+ "e10073b10dec": {
+  "en": "Moved to Tracker",
+  "t": "Đã chuyển sang Trình theo dõi"
  },
  "f2a20a1a685a": {
   "en": "1 repo has a failing build on its main branch.",

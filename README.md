@@ -14,7 +14,7 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 
 | Repo | What it is | Related | Since |
 |---|---|---|---|
-| [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | [deovandski.com](https://deovandski.com/) · [GitHub Tracker](https://deovandski.com/github-tracker/) | 2026 |
+| [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | [deovandski.com](https://deovandski.com/) · [Tracker](https://deovandski.com/tracker/) | 2026 |
 
 ### ✨ #HusbandOutWorld
 

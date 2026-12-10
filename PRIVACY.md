@@ -35,6 +35,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - how many times you've seen the hype comments ("huehuehue", "39!") drift under the King of Hues at the top of the home page, a number and nothing else (`hype-comments`);
 - which of the banners for opening 10 and 20 different tabs you've already seen, so each shows only once; never which tabs you opened (`facet-milestones`);
 - that the Lust tab already showed you one of its two banners, so neither shows again; it doesn't say which one (`lust-banner-seen`);
+- the Tracker page's Inspection check: the time you flipped each switch (the garage door and the doors at home), for today and the 2 days before; older days are deleted (`inspection-check`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of
@@ -44,7 +45,7 @@ them, with what this browser holds for each.
 (`src`), so the page can show or hide a few things for that audience. It's forgotten when you close the tab.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves
-copies of the home page and the QR Code, Playground, Survival guide and Field kit power-save pages, with their styles, scripts and fonts, in your browser's Cache
+copies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages, with their styles, scripts and fonts, in your browser's Cache
 Storage, and the Time Keeper's files (its picture included) once you've opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.
 
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from
@@ -62,7 +63,7 @@ kept on this website, so opening it asks nothing of any other site; only its two
 **Photo shoot.** The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.
 Saving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.
 
-**GitHub Tracker.** The GitHub Tracker page (`/github-tracker/`) asks GitHub's public API (`api.github.com`) for my
+**GitHub Tracker.** The GitHub Tracker on the Tracker page (`/tracker/`) asks GitHub's public API (`api.github.com`) for my
 repositories, their latest builds and their open issues and pull requests, straight from your browser, but only when you press Fetch Latest
 Info. GitHub sees those requests like any visit to github.com (your connection's address and your browser); nothing else
 is sent, and nothing is saved.

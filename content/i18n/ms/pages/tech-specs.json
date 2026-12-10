@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "hanya bahasa yang sedia untuk dipaparkan"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Pasang laman ini sebagai aplikasi (gear › Aplikasi) dan pekerja luar talian yang kecil akan menyimpan beberapa halaman di telefon anda: Penjejak, panduan Survival dan kit lapangannya, Taman Permainan dan halaman kod QR. Ia dibuka tanpa isyarat, dan itulah tujuan panduan survival (dan tujuan menyemak garaj dari laluan masuk). Mana-mana tab yang pernah anda buka juga dibuka luar talian: halaman utama mengambil tab daripada halaman mereka sendiri, dan itu juga halaman seperti yang lain. Pekerja itu menunggu sehingga halaman yang anda perlukan selesai dimuatkan dan pelayar terluang, dan ia memuat turun setiap fail kongsi sekali, bukan sekali bagi setiap halaman. Jam poket Time Keeper di tab Penulis juga berfungsi luar talian: pekerja itu melayan failnya seperti halaman kerana namanya tidak pernah berubah."
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "dengan tarikh pengambilannya"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "Karaoke Gementar Pentas"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "Semakan pemeriksaan"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Pengambilan data ialah apabila saya menyalin angka daripada salah satu akaun saya ke dalam fail dalam repo ini. Saya sendiri menjalankan skrip, melihat apa yang ditulisnya, dan meng-commit-nya. Binaan tidak pernah memanggil Steam atau Google, jadi perkhidmatan yang mengalami hari buruk tidak boleh merosakkan laman, dan kunci rahsia tidak pernah masuk ke dalam fail. Pertukarannya: angka hanya sebaharu pengambilan terakhir saya. Setiap kad menyatakan bila."
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "masa anda menukar setiap suis di halaman Penjejak, untuk hari ini dan 2 hari sebelumnya"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 laman terjemahan"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "Padam gambar asal yang tidak digunakan"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Saya arkitek; Claude Code banyak menaip. Setiap perubahan melalui pull request yang saya sendiri baca dan gabungkan, dan setiap commit yang Claude bantu ditanda begitu (Co-Authored-By: Claude), itulah sebabnya pusat kawalan tab Pengurusan dapat mengiranya. Peraturan yang Claude ikut ada dalam <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> repo, jadi ia juga awam. Sebelum pull request sampai kepada saya, Claude menyemak kerjanya sendiri: semakan kod membaca perubahan berbanding peraturan yang sama (serta <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), dan pemeriksaan prestasi membina laman dan menimbang setiap halaman. Idea dan pepijat dialu-alukan sebagai <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, dan <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> saya menunjukkan semua yang masih terbuka, dalam semakan atau gagal dibina merentas semua repo saya."
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "Satu isu, satu pull request"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Anda membuka bonet. Hormat. Beginilah laman ini sebenarnya berjalan: apa yang membinanya, dari mana datangnya angka, apa yang disimpan pelayar anda, dan kenapa saya memilih setiap bahagian. Rajah dahulu, kata-kata kemudian, kerana saya seorang arkitek dan itulah cara kami."
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Pasang laman ini sebagai aplikasi (gear › Aplikasi) dan pekerja luar talian yang kecil akan menyimpan beberapa halaman di telefon anda: panduan Survival dan kit lapangannya, Taman Permainan dan halaman kod QR. Ia dibuka tanpa isyarat, dan itulah tujuan panduan survival. Mana-mana tab yang pernah anda buka juga dibuka luar talian: halaman utama mengambil tab daripada halaman mereka sendiri, dan itu juga halaman seperti yang lain. Pekerja itu menunggu sehingga halaman yang anda perlukan selesai dimuatkan dan pelayar terluang, dan ia memuat turun setiap fail kongsi sekali, bukan sekali bagi setiap halaman. Jam poket Time Keeper di tab Penulis juga berfungsi luar talian: pekerja itu melayan failnya seperti halaman kerana namanya tidak pernah berubah."
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "(mana-mana komputer, setiap kali laman lore mengubah Time Keeper)"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "Saya perlukan widget"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "Saya arkitek; Claude Code banyak menaip. Setiap perubahan melalui pull request yang saya sendiri baca dan gabungkan, dan setiap commit yang Claude bantu ditanda begitu (Co-Authored-By: Claude), itulah sebabnya pusat kawalan tab Pengurusan dapat mengiranya. Peraturan yang Claude ikut ada dalam <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> repo, jadi ia juga awam. Sebelum pull request sampai kepada saya, Claude menyemak kerjanya sendiri: semakan kod membaca perubahan berbanding peraturan yang sama (serta <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), dan pemeriksaan prestasi membina laman dan menimbang setiap halaman. Idea dan pepijat dialu-alukan sebagai <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, dan <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> saya menunjukkan semua yang masih terbuka, dalam semakan atau gagal dibina merentas semua repo saya."
  },
  "c36bdd81da72": {
   "en": "I write",

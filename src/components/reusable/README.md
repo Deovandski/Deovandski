@@ -72,7 +72,8 @@ and a project without translations just shows the English.
 | [HoursOrbits.astro](HoursOrbits.astro) | Hours as a solar system: the total is the sun, each category a planet sized by its hours with its top items as moons; press a planet to fly in and see every item as a moon. | Gamer tab (a view of Hours by category) |
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
-| [GitHubTracker.astro](GitHubTracker.astro) | Every open issue and pull request across one GitHub account's repos, on demand: a Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), a card on top that says whether any repo's main branch has a failing build, then two tree lists (repos with open issues, repos with open pull requests). Public API, no key, nothing saved. Built new here. | GitHub Tracker page (#526) |
+| [GitHubTracker.astro](GitHubTracker.astro) | Every open issue and pull request across one GitHub account's repos, on demand: a Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), a card on top that says whether any repo's main branch has a failing build, then two tree lists (repos with open issues, repos with open pull requests). Public API, no key, nothing saved. Built new here. | Tracker page, GitHub Tracker FastTab (#526, #554) |
+| [SlideChecklist.astro](SlideChecklist.astro) | A daily checklist of slide-to-confirm switches: hold a knob and drag it to the far end to record the time (a tap or short drag springs back), Undo for today, and a table of the last few days. Saves only in the browser and prunes older days. Built new here. | Tracker page, Inspection check (#554) |
 | [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while a strip of smaller photos slides right to left behind it, wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into the main picture, light pulses running up them. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
 | [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481); and every tab's ⇄ Facets box (entries, through `TabFacets`, #548) |
@@ -311,6 +312,34 @@ passing, failing, running and repos without builds; if the limit runs low it che
 count), a leaf per issue or pull request (number, title linking to GitHub, labels in their colours, Draft, "updated …" in
 the page's language). A used-up limit says when to try again. Its words live in the hidden `.ght__strings`. Nothing is
 saved. Theme with `--ght-accent`, `--ght-ink`, `--ght-muted`, `--ght-line` and the `--ght-term-*` colours.
+
+## SlideChecklist
+
+```astro
+---
+import SlideChecklist from './reusable/SlideChecklist.astro';
+---
+<SlideChecklist
+  saveKey="inspection-check"
+  groups={[{ title: 'Garage', items: [{ id: 'garage-door', label: 'Garage door', from: 'Open', to: 'Closed' }] }]}
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `groups` | required | `[{ title, items: [{ id, label, from, to }] }]`: the switches, in groups under a heading. `id` keys the save, so keep it; `from` and `to` are the words at each end. |
+| `saveKey` | `""` | Local storage key for the record (`''` saves nothing). It holds the time of each flip, per day, for the last `days` days only. |
+| `days` | `3` | Days kept and shown, today included. |
+| `note` | `true` | The line under the table saying where the record is kept; `false` when the page says it already. |
+| `class` | none | Extra class. |
+
+Drag left to right (right to left on right-to-left pages); letting go past 85% of the way records the time, anything less
+springs back, so a tap never ticks a switch. With the keyboard, Enter or Space flips the focused switch. Done switches show
+"Closed at 8:42 AM" and an Undo button; a screen reader hears each flip. Below, a table of the kept days (Today, Yesterday,
+then dates in the page's language). A new day starts the switches over when the page comes back into view. It sends
+`slidechecklist:change` (bubbling) with `{ done, total, text }` after every change, for a summary like a FastTab's. Its
+words live in the hidden `.slide-checklist__strings`. Theme with `--slide-accent`, `--slide-track`, `--slide-knob`,
+`--slide-line` and `--slide-muted`.
 
 ## LinkMap
 

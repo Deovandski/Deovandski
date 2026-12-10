@@ -7,10 +7,6 @@
   "en": "Draft",
   "t": "Draf"
  },
- "24bd6cfc8944": {
-  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
-  "t": "Setiap isu dan permintaan tarik yang terbuka dalam repositori GitHub Deovandski, diambil secara langsung dari GitHub."
- },
  "2d9b2feecfec": {
   "en": "No open pull requests anywhere.",
   "t": "Tiada permintaan tarik terbuka di mana-mana."
@@ -27,6 +23,10 @@
   "en": "{n} without builds",
   "t": "{n} tanpa binaan"
  },
+ "3b0583dec93c": {
+  "en": "This page moved to <a href=\"/tracker/#github-tracker\">Tracker</a>.",
+  "t": "Halaman ini telah dipindahkan ke <a href=\"/tracker/#github-tracker\">Penjejak</a>."
+ },
  "403d2f172b89": {
   "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repositori dengan permintaan tarik terbuka"
@@ -42,10 +42,6 @@
  "54e75a80937d": {
   "en": "{n} running",
   "t": "{n} sedang berjalan"
- },
- "5bbf016a7838": {
-  "en": "GitHub Tracker | Deovandski",
-  "t": "Penjejak GitHub | Deovandski"
  },
  "6dd67a88b84a": {
   "en": "GitHub didn’t answer. Check your connection and try again.",
@@ -94,6 +90,10 @@
  "dea3e3aec080": {
   "en": "{n} not checked: GitHub’s hourly limit ran low.",
   "t": "{n} tidak disemak: had sejam GitHub hampir habis."
+ },
+ "e10073b10dec": {
+  "en": "Moved to Tracker",
+  "t": "Dipindahkan ke Penjejak"
  },
  "f2a20a1a685a": {
   "en": "1 repo has a failing build on its main branch.",

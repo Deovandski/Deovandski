@@ -7,6 +7,14 @@
   "en": "Signal. Point at it.",
   "t": "Sinyal. Tunjuk ke sana."
  },
+ "0372bd9a02f5": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #6: </span>Energy Bandwidth",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Trik hidup #6: </span>Bandwidth energi"
+ },
+ "064d46183951": {
+  "en": "\nDon't make your memory hold what matters. Move it out of your head and into something you can track, so you can trust\n        yourself to perform a crosscheck, take action, and visit it again when your future self doesn't remember.\n",
+  "t": "Jangan biarkan ingatanmu memikul hal yang penting. Keluarkan dari kepala dan taruh di sesuatu yang bisa kamu lacak, supaya kamu bisa memercayai dirimu sendiri untuk melakukan cek silang, bertindak, dan melihatnya lagi saat dirimu di masa depan tidak ingat."
+ },
  "08082d84c080": {
   "en": "{n} of {total} clean checks",
   "t": "{n} dari {total} cek bersih"
@@ -34,6 +42,10 @@
  "1adc4508fc5f": {
   "en": "Solid shift. A few near misses to learn from.",
   "t": "Sif yang bagus. Beberapa nyaris celaka untuk dipelajari."
+ },
+ "1c6fa985c2cf": {
+  "en": "#4 - Externalize your conscience",
+  "t": "#4 - Keluarkan kesadaranmu"
  },
  "212a8a9693cd": {
   "en": "Life Architect, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -83,6 +95,10 @@
   "en": "Life Architect | Deovandski",
   "t": "Arsitek Kehidupan | Deovandski"
  },
+ "4b06ee89028e": {
+  "en": "#6 - Energy Bandwidth",
+  "t": "#6 - Bandwidth energi"
+ },
  "4d4cdfb31c04": {
   "en": "<strong>IEEE Pulse</strong>, <em>Finger pointing and calling</em>: the Japanese railway study where pointing and calling cut mistakes by about 85%. <a href=\"https://www.embs.org/pulse/?p=476\">Read it</a>",
   "t": "<strong>IEEE Pulse</strong>, <em>Menunjuk dengan jari dan menyebut</em>: studi kereta api Jepang di mana tunjuk dan sebut memangkas kesalahan sekitar 85%. <a href=\"https://www.embs.org/pulse/?p=476\">Baca</a>"
@@ -103,9 +119,21 @@
   "en": "<strong>Mann &amp; Cadman</strong>, <em>Does Being Bored Make Us More Creative?</em> (2014): people who sat through a boring task came up with more creative answers; boredom leaves room to daydream. <a href=\"https://clok.uclan.ac.uk/22263/\">Paper</a>",
   "t": "<strong>Mann &amp; Cadman</strong>, <em>Apakah bosan membuat kita lebih kreatif?</em> (2014): orang yang baru melewati tugas membosankan memberi jawaban lebih kreatif; rasa bosan menyisakan ruang untuk melamun. <a href=\"https://clok.uclan.ac.uk/22263/\">Makalah</a>"
  },
+ "63661f60336c": {
+  "en": "\nLike everything here, it's open source. Part of the idea is that people with similar neurodivergence can see how my brain\n        works, and how I do things to help it function in this weird world, then use the same tools, or clone the repo and build\n        their own.\n",
+  "t": "Seperti semua yang ada di sini, ini open source. Sebagian idenya adalah supaya orang dengan neurodivergensi serupa bisa melihat cara otakku bekerja, dan apa yang kulakukan untuk membantunya berfungsi di dunia yang aneh ini, lalu memakai alat yang sama, atau meng-clone repo dan membuat milik mereka sendiri."
+ },
  "6924e5915e1f": {
   "en": "\nRest matters, but not all rest is equal. Especially for AuDHD brains, sometimes you have to let yourself be bored when your\n        body asks for it. Other times, something new, or \"work\" under a different paradigm, is what adds bandwidth back to the soul.\n",
   "t": "Istirahat itu penting, tapi tidak semua istirahat sama. Terutama untuk otak AuDHD, kadang kamu harus membiarkan dirimu bosan saat tubuh memintanya. Di lain waktu, sesuatu yang baru, atau \"kerja\" dengan paradigma berbeda, itulah yang mengembalikan bandwidth ke jiwa."
+ },
+ "6c557c6bfb70": {
+  "en": "Life hack #4 is, in a way, related to aviation. Crosschecks, workflows and steps, so nothing rides on memory alone.",
+  "t": "Trik hidup #4, dalam satu hal, berkaitan dengan penerbangan. Cek silang, alur kerja, dan langkah-langkah, supaya tidak ada yang bergantung pada ingatan saja."
+ },
+ "6cd749e51f40": {
+  "en": "\nThis is especially useful for ADHD-leaning brains, as a way to force monotropic focus on whatever needs a crosscheck. It\n        works like a system-wide interrupt to my many ongoing thought channels, so my brain actually stores the check instead of\n        running it on autopilot. I used to do this with my hand for the garage; now the garage has its own switch (life hack #4).\n",
+  "t": "Ini sangat berguna untuk otak yang cenderung ADHD, sebagai cara memaksa fokus monotropik pada hal yang perlu dicek ulang. Itu bekerja seperti interupsi sistem untuk banyak saluran pikiranku yang sedang berjalan, supaya otakku benar-benar menyimpan pengecekan itu alih-alih melewatinya secara autopilot. Dulu aku melakukannya dengan tangan untuk garasi; sekarang garasi punya sakelarnya sendiri (trik hidup #4)."
  },
  "705aa5de1129": {
   "en": "Back to Life Architect",
@@ -123,10 +151,6 @@
   "en": "\nTreat your life like a project: break big goals into small steps, be honest about scope and deadlines, and track what's\n        actually done. It's how I run everything from client work to this website, and the Project Management tab\n        has the details.\n",
   "t": "Perlakukan hidupmu seperti proyek: pecah tujuan besar menjadi langkah kecil, jujurlah soal ruang lingkup dan tenggat, dan lacak apa yang benar-benar selesai. Begitulah caraku menjalankan semuanya, dari pekerjaan klien sampai situs ini, dan tab Manajemen Proyek punya detailnya."
  },
- "7fc1b6a724fa": {
-  "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized, so you\n        sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
-  "t": "Alatnya: audit tepat sebelum tidur, ditulis atau setidaknya di kepala. Semua yang bisa dikerjakan dikeluarkan dari kepala, supaya kamu tidur tanpa beban, dan apa pun yang menambah atau menguras energi dicatat. Di akhir pekan, baca pola minggu itu: itulah aliran masuk dan keluar energimu, dan sekarang kamu bisa mengelolanya."
- },
  "82e8a03e52ae": {
   "en": "\nA signal, a speed sign, the points or the doors comes up. <strong>Point</strong> at it first (tap it, or Space), then\n<strong>call</strong> it out (a button below, or 1, 2, 3) before the timer runs out.\n",
   "t": "Sebuah sinyal, rambu kecepatan, wesel, atau pintu akan muncul. <strong>Tunjuk</strong> dulu (ketuk, atau Spasi), lalu <strong>sebutkan</strong> dengan lantang (tombol di bawah, atau 1, 2, 3) sebelum waktu habis."
@@ -139,9 +163,21 @@
   "en": "Best: {n} of {total}",
   "t": "Terbaik: {n} dari {total}"
  },
+ "92ba4bebaf83": {
+  "en": "\nThe tool: an audit right before sleep, written down or at least in your head. Anything actionable gets externalized (life hack\n        #4), so you sleep without the worry, and anything that added or drained energy gets noted. On the weekend, read the week's pattern:\n        that's your energy's inflow and outflow, and now you can manage it.\n",
+  "t": "Alatnya: audit tepat sebelum tidur, ditulis atau setidaknya di kepala. Semua yang bisa dikerjakan dikeluarkan dari kepala (trik hidup #4), supaya kamu tidur tanpa beban, dan apa pun yang menambah atau menguras energi dicatat. Di akhir pekan, baca pola minggu itu: itulah aliran masuk dan keluar energimu, dan sekarang kamu bisa mengelolanya."
+ },
  "9418d3e53236": {
   "en": "Called “{call}” without pointing first.",
   "t": "Menyebut “{call}” tanpa menunjuk dulu."
+ },
+ "942f558783cc": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #5: </span>Systematize your brain",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Trik hidup #5: </span>Sistematiskan otakmu"
+ },
+ "962b78d40b0f": {
+  "en": "\nIt's the same idea as aviation: crosschecks, workflows and steps.\n        Mine is the Tracker on this website, the first thing in my app's long-press menu. Every day I flip the garage door from\n        open to closed, then the garage door lock, the living room door and the main entrance door. Each flip records the time,\n        and the last three days stay on my phone, so when I wonder later, I look instead of guessing.\n",
+  "t": "Idenya sama dengan penerbangan: cek silang, alur kerja, dan langkah-langkah. Punyaku adalah Pelacak di situs ini, yang pertama di menu tekan lama aplikasiku. Setiap hari aku menggeser pintu garasi dari terbuka ke tertutup, lalu kunci pintu garasi, pintu ruang tamu, dan pintu masuk utama. Setiap geseran mencatat waktunya, dan tiga hari terakhir tetap ada di ponselku, jadi kalau nanti ragu, aku melihat alih-alih menebak."
  },
  "980111640087": {
   "en": "<strong>Medical Teacher</strong> (2025), <em>Teaching pointing and calling to reduce error and improve performance</em>: the same habit, taught in health care. <a href=\"https://www.tandfonline.com/doi/10.1080/0142159X.2025.2508281\">Paper</a>",
@@ -183,10 +219,6 @@
   "en": "Textbook. Point, call, move on.",
   "t": "Sesuai buku. Tunjuk, sebut, lanjut."
  },
- "be63482618bc": {
-  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #5: </span>Energy Bandwidth",
-  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Trik hidup #5: </span>Bandwidth energi"
- },
  "c296b7a69973": {
   "en": "<strong>Berman, Jonides &amp; Kaplan</strong>, <em>The Cognitive Benefits of Interacting With Nature</em> (2008): a walk in a park improved attention and memory; a walk downtown didn’t. Touch grass, literally. <a href=\"https://pubmed.ncbi.nlm.nih.gov/19121124/\">Paper</a>",
   "t": "<strong>Berman, Jonides &amp; Kaplan</strong>, <em>Manfaat kognitif berinteraksi dengan alam</em> (2008): jalan kaki di taman meningkatkan perhatian dan ingatan; jalan kaki di pusat kota tidak. Sentuh rumput, secara harfiah. <a href=\"https://pubmed.ncbi.nlm.nih.gov/19121124/\">Makalah</a>"
@@ -195,10 +227,6 @@
   "en": "Doors. Point at them.",
   "t": "Pintu. Tunjuk ke sana."
  },
- "c33701e0e599": {
-  "en": "#5 - Energy Bandwidth",
-  "t": "#5 - Bandwidth energi"
- },
  "c71f3f2a07d9": {
   "en": "<strong>Sonnentag &amp; Fritz</strong>, <em>The Recovery Experience Questionnaire</em> (2007): rest isn’t one thing. Detachment, relaxation, mastery (a hobby that challenges you) and control each recover you differently. <a href=\"https://pubmed.ncbi.nlm.nih.gov/17638488/\">Paper</a>",
   "t": "<strong>Sonnentag &amp; Fritz</strong>, <em>Kuesioner Pengalaman Pemulihan</em> (2007): istirahat bukan satu hal saja. Melepaskan diri, relaksasi, penguasaan (hobi yang menantangmu), dan kendali masing-masing memulihkanmu dengan cara berbeda. <a href=\"https://pubmed.ncbi.nlm.nih.gov/17638488/\">Makalah</a>"
@@ -206,6 +234,10 @@
  "ca3938347bb7": {
   "en": "Point and call (Shisa Kanko)",
   "t": "Tunjuk dan sebut (Shisa Kanko)"
+ },
+ "d51b72435052": {
+  "en": "\nIt works best for the mundane things you have to do every day, the ones that are very hard to break out of automation.\n        Did I close the garage? My brain holds so many instances of closing it that it can't tell whether today's was one of them.\n",
+  "t": "Ini paling ampuh untuk hal-hal remeh yang harus kamu lakukan setiap hari, yang sangat sulit dikeluarkan dari mode otomatis. Sudah kututup garasinya belum? Otakku menyimpan begitu banyak momen menutupnya sampai tidak bisa membedakan apakah yang hari ini salah satunya."
  },
  "d72944dd15e4": {
   "en": "Start the shift",
@@ -242,5 +274,9 @@
  "f375bcd8bf2f": {
   "en": "Red, stop!",
   "t": "Merah, berhenti!"
+ },
+ "fc32732bfd37": {
+  "en": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Life hack #4: </span>Externalize your conscience",
+  "t": "<span class=\"sr-only\" data-astro-cid-xtzphevd=\"\">Trik hidup #4: </span>Keluarkan kesadaranmu"
  }
 }

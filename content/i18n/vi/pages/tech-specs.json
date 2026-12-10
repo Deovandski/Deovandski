@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "chỉ các ngôn ngữ sẵn sàng hiển thị"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Cài trang web như một ứng dụng (bánh răng › Ứng dụng) và một worker ngoại tuyến nhỏ sẽ giữ vài trang trên điện thoại của bạn: Trình theo dõi, cẩm nang Sinh tồn và bộ dụng cụ dã ngoại của nó, Sân chơi và trang mã QR. Chúng mở được khi không có sóng, và đó chính là mục đích của một cẩm nang sinh tồn (và của việc kiểm tra gara từ lối xe vào). Tab nào bạn đã mở trước đây cũng mở được khi ngoại tuyến: trang chủ lấy các tab từ trang riêng của chúng, và đó cũng là những trang như mọi trang khác. Worker đợi đến khi trang bạn cần tải xong và trình duyệt rảnh, và nó tải mỗi tệp dùng chung một lần, không phải mỗi trang một lần. Chiếc đồng hồ bỏ túi Time Keeper ở tab Tác giả cũng chạy ngoại tuyến: worker xử lý các tệp của nó như trang, vì tên của chúng không bao giờ đổi."
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "kèm ngày lấy dữ liệu"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "Karaoke Run Sân Khấu"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "Kiểm tra định kỳ"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Lấy dữ liệu là việc tôi chép các con số từ một trong các tài khoản của mình vào một tệp trong repo này. Tôi tự tay chạy script, xem nó viết gì, rồi commit. Bản build không bao giờ gọi Steam hay Google, nên một dịch vụ gặp ngày xui cũng không làm hỏng được trang web, và khóa bí mật không bao giờ lọt vào tệp nào. Đổi lại: các con số chỉ mới bằng lần lấy dữ liệu gần nhất của tôi. Mỗi thẻ đều ghi đó là khi nào."
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "thời điểm bạn gạt từng công tắc trên trang Trình theo dõi, của hôm nay và 2 ngày trước đó"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 trang web đã dịch"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "Xóa ảnh gốc không dùng"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Tôi là kiến trúc sư; Claude Code gõ khá nhiều. Mọi thay đổi đều đi qua một pull request mà tôi tự đọc và merge, và mọi commit Claude có tham gia đều ghi rõ (Co-Authored-By: Claude), nhờ vậy trung tâm điều khiển của tab Quản lý mới đếm được chúng. Các quy tắc Claude tuân theo nằm trong <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> của repo, nên chúng cũng công khai. Trước khi một pull request đến tay tôi, Claude xem lại công việc của chính mình: một lượt review code đối chiếu thay đổi với chính những quy tắc đó (cộng thêm <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), và một lượt kiểm tra hiệu năng build trang web rồi cân mọi trang. Ý tưởng và lỗi đều được hoan nghênh dưới dạng <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, và <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> của tôi hiển thị mọi thứ còn mở, đang review hoặc build lỗi trên tất cả repo của tôi."
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "Một issue, một pull request"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Bạn đã mở nắp capo. Tôn trọng. Đây là cách trang web thực sự chạy: thứ gì dựng nên nó, các con số từ đâu ra, trình duyệt của bạn giữ lại gì, và vì sao tôi chọn từng bộ phận. Sơ đồ trước, chữ sau, vì tôi là kiến trúc sư và bọn tôi làm vậy."
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Cài trang web như một ứng dụng (bánh răng › Ứng dụng) và một worker ngoại tuyến nhỏ sẽ giữ vài trang trên điện thoại của bạn: cẩm nang Sinh tồn và bộ dụng cụ dã ngoại của nó, Sân chơi và trang mã QR. Chúng mở được khi không có sóng, và đó chính là mục đích của một cẩm nang sinh tồn. Tab nào bạn đã mở trước đây cũng mở được khi ngoại tuyến: trang chủ lấy các tab từ trang riêng của chúng, và đó cũng là những trang như mọi trang khác. Worker đợi đến khi trang bạn cần tải xong và trình duyệt rảnh, và nó tải mỗi tệp dùng chung một lần, không phải mỗi trang một lần. Chiếc đồng hồ bỏ túi Time Keeper ở tab Tác giả cũng chạy ngoại tuyến: worker xử lý các tệp của nó như trang, vì tên của chúng không bao giờ đổi."
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "(máy tính nào cũng được, mỗi khi trang lore thay đổi Time Keeper)"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "Tôi cần một widget"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "Tôi là kiến trúc sư; Claude Code gõ khá nhiều. Mọi thay đổi đều đi qua một pull request mà tôi tự đọc và merge, và mọi commit Claude có tham gia đều ghi rõ (Co-Authored-By: Claude), nhờ vậy trung tâm điều khiển của tab Quản lý mới đếm được chúng. Các quy tắc Claude tuân theo nằm trong <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> của repo, nên chúng cũng công khai. Trước khi một pull request đến tay tôi, Claude xem lại công việc của chính mình: một lượt review code đối chiếu thay đổi với chính những quy tắc đó (cộng thêm <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), và một lượt kiểm tra hiệu năng build trang web rồi cân mọi trang. Ý tưởng và lỗi đều được hoan nghênh dưới dạng <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, và <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> của tôi hiển thị mọi thứ còn mở, đang review hoặc build lỗi trên tất cả repo của tôi."
  },
  "c36bdd81da72": {
   "en": "I write",

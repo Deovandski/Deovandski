@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "فقط اللغات الجاهزة للعرض"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "ثبّت الموقع كتطبيق (الترس › التطبيق) وسيحتفظ عامل صغير دون اتصال ببعض الصفحات على هاتفك: المتتبّع، ودليل النجاة وعدّته الميدانية، وساحة اللعب، وصفحة رمز QR. تُفتح بلا إشارة، وهذا هو الغرض من دليل النجاة (ومن التحقق من المرآب من ممر السيارات). أي تبويب فتحته من قبل يُفتح أيضًا دون اتصال: الصفحة الرئيسية تجلب التبويبات من صفحاتها الخاصة، وهي صفحات كغيرها. ينتظر العامل حتى تنتهي الصفحة التي تحتاجها من التحميل ويتفرّغ المتصفح، وينزّل كل ملف مشترك مرة واحدة، لا مرة لكل صفحة. ساعة الجيب تايم كيبر في تبويب الكاتب تعمل دون اتصال أيضًا: يعامل العامل ملفاتها كالصفحات لأن أسماءها لا تتغير أبدًا."
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "مع تاريخ سحبه"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "كاريوكي رهبة المسرح"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "فحص التفتيش"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "سحب البيانات هو حين أنسخ أرقامًا من أحد حساباتي إلى ملف في هذا المستودع. أشغّل السكربت بنفسي، وأرى ما يكتبه، ثم أرسله (commit). البناء لا يستدعي Steam أو Google أبدًا، فلا تستطيع خدمة تمرّ بيوم سيئ أن تعطب الموقع، ولا تدخل المفاتيح السرية أي ملف. المقابل: الأرقام حديثة بقدر آخر سحب قمت به فقط. كل بطاقة تقول متى."
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "وقت قلبك لكل مفتاح في صفحة المتتبّع، لليوم واليومين السابقين"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 موقعًا مترجمًا"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "حذف الصور الأصلية غير المستخدمة"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "أنا المهندس المعماري؛ وClaude Code يكتب كثيرًا. كل تغيير يمرّ بطلب سحب أقرؤه وأدمجه بنفسي، وكل commit ساعد فيه Claude مُعلَّم بذلك (Co-Authored-By: Claude)، ولهذا تستطيع غرفة التحكم في تبويب الإدارة أن تعدّها. القواعد التي يتبعها Claude موجودة في <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> الخاص بالمستودع، فهي عامة أيضًا. قبل أن يصلني طلب السحب، يراجع Claude عمله بنفسه: مراجعة كود تقرأ التغيير وفق تلك القواعد نفسها (إضافة إلى <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>)، وفحص أداء يبني الموقع ويزن كل صفحة. الأفكار والأخطاء مرحّب بها كـ <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>، ويعرض <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> الخاص بي كل ما لا يزال مفتوحًا أو قيد المراجعة أو فشل بناؤه في كل مستودعاتي."
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "مشكلة واحدة، طلب سحب واحد"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "لقد فتحت غطاء المحرّك. احترامي. هكذا يعمل الموقع فعلًا: ما الذي يبنيه، ومن أين تأتي الأرقام، وما الذي يحتفظ به متصفحك، ولماذا اخترت كل قطعة. المخططات أولًا والكلام بعدها، لأنني مهندس معماري وهكذا نفعل."
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "ثبّت الموقع كتطبيق (الترس › التطبيق) وسيحتفظ عامل صغير دون اتصال ببعض الصفحات على هاتفك: دليل النجاة وعدّته الميدانية، وساحة اللعب، وصفحة رمز QR. تُفتح بلا إشارة، وهذا هو الغرض من دليل النجاة. أي تبويب فتحته من قبل يُفتح أيضًا دون اتصال: الصفحة الرئيسية تجلب التبويبات من صفحاتها الخاصة، وهي صفحات كغيرها. ينتظر العامل حتى تنتهي الصفحة التي تحتاجها من التحميل ويتفرّغ المتصفح، وينزّل كل ملف مشترك مرة واحدة، لا مرة لكل صفحة. ساعة الجيب تايم كيبر في تبويب الكاتب تعمل دون اتصال أيضًا: يعامل العامل ملفاتها كالصفحات لأن أسماءها لا تتغير أبدًا."
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "(أي حاسوب، كلما غيّر موقع العالم تايم كيبر)"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "أحتاج إلى أداة"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "أنا المهندس المعماري؛ وClaude Code يكتب كثيرًا. كل تغيير يمرّ بطلب سحب أقرؤه وأدمجه بنفسي، وكل commit ساعد فيه Claude مُعلَّم بذلك (Co-Authored-By: Claude)، ولهذا تستطيع غرفة التحكم في تبويب الإدارة أن تعدّها. القواعد التي يتبعها Claude موجودة في <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> الخاص بالمستودع، فهي عامة أيضًا. قبل أن يصلني طلب السحب، يراجع Claude عمله بنفسه: مراجعة كود تقرأ التغيير وفق تلك القواعد نفسها (إضافة إلى <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>)، وفحص أداء يبني الموقع ويزن كل صفحة. الأفكار والأخطاء مرحّب بها كـ <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>، ويعرض <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> الخاص بي كل ما لا يزال مفتوحًا أو قيد المراجعة أو فشل بناؤه في كل مستودعاتي."
  },
  "c36bdd81da72": {
   "en": "I write",

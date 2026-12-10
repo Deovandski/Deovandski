@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "表示の準備ができた言語だけ"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "サイトをアプリとしてインストールすると（歯車 › アプリ）、小さなオフラインワーカーがいくつかのページをスマホに保存しておく：トラッカー、サバイバルガイドとそのフィールドキット、プレイグラウンド、QR コードのページ。電波がなくても開ける。それこそがサバイバルガイドの意味だ（車寄せからガレージを確かめる意味でもある）。前に開いたタブもオフラインで開ける：ホームページはタブをそれぞれ自分のページから取ってきていて、それらもほかと同じページだからだ。ワーカーは、君が目当てにしたページの読み込みが終わってブラウザーが手すきになるまで待ち、共有のファイルはページごとではなく一度だけダウンロードする。 作家タブのタイムキーパーの懐中時計もオフラインで動く。ファイル名が変わらないので、オフラインの仕組みはそれをページと同じように扱う。"
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "取り込んだ日付つき"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "ステージフライト・カラオケ"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "点検チェック"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "データの取り込みとは、俺のアカウントのひとつからこのリポジトリのファイルに数字をコピーすることだ。スクリプトは手で走らせ、書き出されたものを見て、コミットする。ビルドが Steam や Google を呼び出すことはないから、サービスの調子が悪い日でもサイトは壊れないし、キーがファイルに紛れ込むこともない。その代わり、数字の新しさは俺の最後の取り込み次第だ。各カードにそれがいつだったか書いてある。"
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "トラッカーのページで各スイッチを切り替えた時刻。今日とその前の 2 日分"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "翻訳された 14 のサイト"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "使われていない元写真を削除"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "俺はアーキテクトで、Claude Code がタイピングの大部分をやる。どの変更も、俺が自分で読んでマージするプルリクエストを通るし、Claude が手がけたコミットにはすべてそう書いてある（Co-Authored-By: Claude）。マネジメントタブのミッションコントロールがそれを数えられるのはそのおかげだ。Claude が従うルールはリポジトリの <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> にあるから、それも公開されている。プルリクエストが俺のところに届く前に、Claude は自分の仕事をレビューする：同じルール（それと <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）に照らして変更を確認するコードレビューと、サイトをビルドして全ページを量るパフォーマンスチェックだ。アイデアやバグの報告は <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> で歓迎する。俺の <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> には、全リポジトリでまだ開いているもの、レビュー中のもの、ビルドに失敗しているものが全部出る。"
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "イシューひとつに、プルリクエストひとつ"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "ボンネットを開けたな。リスペクト。これがこのサイトの本当の動き方だ：何がサイトを作るのか、数字はどこから来るのか、君のブラウザーは何を保存するのか、そして俺がなぜそれぞれの部品を選んだのか。フローチャートが先、言葉はあと。俺はアーキテクトだから、そういうやり方なんだ。"
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "サイトをアプリとしてインストールすると（歯車 › アプリ）、小さなオフラインワーカーがいくつかのページをスマホに保存しておく：サバイバルガイドとそのフィールドキット、プレイグラウンド、QR コードのページ。電波がなくても開ける。それこそがサバイバルガイドの意味だ。前に開いたタブもオフラインで開ける：ホームページはタブをそれぞれ自分のページから取ってきていて、それらもほかと同じページだからだ。ワーカーは、君が目当てにしたページの読み込みが終わってブラウザーが手すきになるまで待ち、共有のファイルはページごとではなく一度だけダウンロードする。 作家タブのタイムキーパーの懐中時計もオフラインで動く。ファイル名が変わらないので、オフラインの仕組みはそれをページと同じように扱う。"
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "（どのパソコンでも。設定資料サイトがタイムキーパーを変えたとき）"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "ウィジェットが必要だ"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "俺はアーキテクトで、Claude Code がタイピングの大部分をやる。どの変更も、俺が自分で読んでマージするプルリクエストを通るし、Claude が手がけたコミットにはすべてそう書いてある（Co-Authored-By: Claude）。マネジメントタブのミッションコントロールがそれを数えられるのはそのおかげだ。Claude が従うルールはリポジトリの <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> にあるから、それも公開されている。プルリクエストが俺のところに届く前に、Claude は自分の仕事をレビューする：同じルール（それと <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）に照らして変更を確認するコードレビューと、サイトをビルドして全ページを量るパフォーマンスチェックだ。アイデアやバグの報告は <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> で歓迎する。俺の <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> には、全リポジトリでまだ開いているもの、レビュー中のもの、ビルドに失敗しているものが全部出る。"
  },
  "c36bdd81da72": {
   "en": "I write",

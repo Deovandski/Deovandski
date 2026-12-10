@@ -1,35 +1,23 @@
 ---
-// GitHub Tracker (/github-tracker/, #526): every open issue and pull request across Deo's own repos, fetched live from
-// GitHub's public API when the visitor presses "Fetch Latest Info" (nothing at build time, nothing saved). The reusable
-// GitHubTracker does the calls, the debug log, the main-branch builds card and the two tree lists. In the header after Facet Charts; the Project
-// Management tab's Links box points here too.
-import Base from '../layouts/Base.astro';
-import GitHubTracker from '../components/reusable/GitHubTracker.astro';
+// The old address of the GitHub Tracker (#526 → #554). It's now a FastTab on the Tracker page, so links, bookmarks and
+// the profile README that still open /github-tracker/ land on /tracker/#github-tracker (which opens that FastTab).
+const to = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}tracker/#github-tracker`;
 ---
 
-<Base title="GitHub Tracker" description="Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.">
-  <h1>GitHub Tracker</h1>
-  <p class="lede">
-    Everything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then
-    a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the
-    repos with open pull requests.
-  </p>
-  <p class="fine">
-    Your browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of
-    these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.
-  </p>
-  <GitHubTracker user="Deovandski" />
-</Base>
-
-<style>
-  .lede {
-    font-size: var(--step-1);
-    line-height: 1.45;
-    max-width: 44rem;
-  }
-  .fine {
-    color: var(--muted);
-    font-size: var(--step--1);
-    max-width: 44rem;
-  }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to Tracker</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={to} />
+    <!-- Relative, so /ja/github-tracker/ lands on /ja/tracker/ (#87). -->
+    <meta http-equiv="refresh" content="0; url=../tracker/#github-tracker" />
+    <script is:inline>
+      location.replace('../tracker/#github-tracker');
+    </script>
+  </head>
+  <body>
+    <p>This page moved to <a href={to}>Tracker</a>.</p>
+  </body>
+</html>

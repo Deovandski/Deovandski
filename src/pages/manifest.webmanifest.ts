@@ -2,8 +2,8 @@ import type { APIRoute } from 'astro';
 
 // The web app manifest: what Android (and desktop Chrome) need to install the site as an app.
 // Every address starts with the base path (/Deovandski/ on GitHub Pages), so it's built here, not in public/.
-// Long-pressing the installed app's icon shows the shortcuts (QR Code → /qr/, Playground → /playground/,
-// Survival guide → /survival/, #344).
+// Long-pressing the installed app's icon shows the shortcuts: Tracker → /tracker/ first (#554, Deo's daily Inspection
+// check), then QR Code → /qr/, Playground → /playground/ and Survival guide → /survival/ (#344).
 export const GET: APIRoute = () => {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const manifest = {
@@ -22,6 +22,13 @@ export const GET: APIRoute = () => {
       { src: `${base}icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     shortcuts: [
+      {
+        name: 'Tracker',
+        short_name: 'Tracker',
+        description: 'The daily Inspection check and the GitHub Tracker (works offline)',
+        url: `${base}tracker/`,
+        icons: [{ src: `${base}icons/shortcut-tracker-96.png`, sizes: '96x96', type: 'image/png' }],
+      },
       {
         name: 'QR Code',
         short_name: 'QR Code',

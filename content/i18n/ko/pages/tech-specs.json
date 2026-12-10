@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "보여 줄 준비가 된 언어만"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "사이트를 앱으로 설치하면(톱니바퀴 › 앱), 작은 오프라인 워커가 몇몇 페이지를 네 휴대폰에 보관해 둬: 트래커, 서바이벌 가이드와 그 필드 키트, 플레이그라운드, QR 코드 페이지. 신호가 없어도 열리는데, 그게 바로 서바이벌 가이드의 존재 이유지(진입로에서 차고를 확인하는 이유이기도 하고). 전에 열었던 탭도 오프라인에서 열려: 홈페이지가 탭을 각자의 페이지에서 가져오고, 그 페이지들도 다른 페이지와 똑같으니까. 워커는 네가 찾아온 페이지가 다 열리고 브라우저가 한가해질 때까지 기다리고, 공유 파일은 페이지마다가 아니라 한 번만 내려받아. 작가 탭의 타임 키퍼 회중시계도 오프라인으로 작동해. 파일 이름이 바뀌지 않으니 오프라인 워커가 페이지처럼 다뤄."
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "가져온 날짜와 함께"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "무대 공포증 노래방"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "점검 체크"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "데이터 가져오기는 내 계정 중 하나에서 이 저장소의 파일로 숫자를 옮겨 적는 거야. 스크립트는 손으로 돌리고, 그게 쓴 걸 확인한 다음 커밋해. 빌드는 Steam이나 Google을 절대 호출하지 않으니까, 서비스가 컨디션이 나쁜 날에도 사이트는 안 깨지고, 키가 파일에 섞여 들어갈 일도 없어. 대신 숫자는 내가 마지막으로 가져온 만큼만 최신이야. 카드마다 그게 언제였는지 적혀 있어."
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "트래커 페이지에서 각 스위치를 바꾼 시간, 오늘과 그 전 2일"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "번역된 사이트 14개"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "안 쓰는 원본 사진 삭제"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "난 아키텍트고, 타이핑은 Claude Code가 많이 해. 모든 변경은 내가 직접 읽고 병합하는 풀 리퀘스트를 거치고, Claude가 작업한 커밋에는 전부 그렇게 적혀 있어(Co-Authored-By: Claude). 매니지먼트 탭의 미션 컨트롤이 그걸 셀 수 있는 이유야. Claude가 따르는 규칙은 저장소의 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>에 있으니까, 그것도 공개돼 있어. 풀 리퀘스트가 내게 오기 전에 Claude는 자기 작업을 리뷰해: 같은 규칙(그리고 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>)에 비춰 변경을 확인하는 코드 리뷰와, 사이트를 빌드해서 모든 페이지의 무게를 재는 성능 점검. 아이디어와 버그는 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>로 환영해. 내 <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a>에는 모든 저장소에서 아직 열려 있거나, 리뷰 중이거나, 빌드가 실패한 것이 전부 나와."
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "이슈 하나, 풀 리퀘스트 하나"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "보닛을 열었구나. 존경해. 이게 이 사이트가 실제로 돌아가는 방식이야: 무엇이 사이트를 만드는지, 숫자는 어디서 오는지, 네 브라우저가 무엇을 보관하는지, 그리고 내가 왜 각 부품을 골랐는지. 흐름도가 먼저, 말은 나중. 난 아키텍트니까, 우린 그렇게 일해."
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "사이트를 앱으로 설치하면(톱니바퀴 › 앱), 작은 오프라인 워커가 몇몇 페이지를 네 휴대폰에 보관해 둬: 서바이벌 가이드와 그 필드 키트, 플레이그라운드, QR 코드 페이지. 신호가 없어도 열리는데, 그게 바로 서바이벌 가이드의 존재 이유지. 전에 열었던 탭도 오프라인에서 열려: 홈페이지가 탭을 각자의 페이지에서 가져오고, 그 페이지들도 다른 페이지와 똑같으니까. 워커는 네가 찾아온 페이지가 다 열리고 브라우저가 한가해질 때까지 기다리고, 공유 파일은 페이지마다가 아니라 한 번만 내려받아. 작가 탭의 타임 키퍼 회중시계도 오프라인으로 작동해. 파일 이름이 바뀌지 않으니 오프라인 워커가 페이지처럼 다뤄."
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "(어느 컴퓨터든, 설정 사이트가 타임 키퍼를 바꿀 때마다)"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "위젯이 필요해"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "난 아키텍트고, 타이핑은 Claude Code가 많이 해. 모든 변경은 내가 직접 읽고 병합하는 풀 리퀘스트를 거치고, Claude가 작업한 커밋에는 전부 그렇게 적혀 있어(Co-Authored-By: Claude). 매니지먼트 탭의 미션 컨트롤이 그걸 셀 수 있는 이유야. Claude가 따르는 규칙은 저장소의 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>에 있으니까, 그것도 공개돼 있어. 풀 리퀘스트가 내게 오기 전에 Claude는 자기 작업을 리뷰해: 같은 규칙(그리고 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>)에 비춰 변경을 확인하는 코드 리뷰와, 사이트를 빌드해서 모든 페이지의 무게를 재는 성능 점검. 아이디어와 버그는 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>로 환영해. 내 <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a>에는 모든 저장소에서 아직 열려 있거나, 리뷰 중이거나, 빌드가 실패한 것이 전부 나와."
  },
  "c36bdd81da72": {
   "en": "I write",

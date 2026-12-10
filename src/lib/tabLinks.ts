@@ -41,6 +41,13 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'aviation',
+    to: 'hacks',
+    hash: '#hacks-externalize-your-conscience',
+    lead: 'A plane is a flying pile of systems with firm rules.',
+    after: 'Crosschecks, workflows and steps keep it in the air, and they’re how I externalize my conscience on the ground: life hack #4.',
+  },
+  {
+    from: 'aviation',
     to: 'family',
     lead: 'My parents worked in the industry. I even helped my mom on the SABRE system.',
   },
@@ -232,6 +239,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'miku',
     lead: 'What’s in my headphones while I lift? Miku.',
     after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
+  },
+  {
+    from: 'hacks',
+    to: 'aviation',
+    lead: 'Life hack #4 is, in a way, related to aviation.',
+    after: 'Crosschecks, workflows and steps, so nothing rides on memory alone.',
   },
   { from: 'hacks', to: 'mentor', lead: 'The mindset behind these tools:' },
   {
