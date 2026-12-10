@@ -3,13 +3,17 @@
   "en": "Back to Project Management",
   "t": "Zurück zu Projektmanagement"
  },
+ "1622ef16f8f8": {
+  "en": "Open the GitHub Tracker",
+  "t": "GitHub Tracker öffnen"
+ },
+ "178d014e2927": {
+  "en": "Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.",
+  "t": "Alles, was in meinen Repos noch offen oder im Review ist, live von GitHub, und eine rote Karte, wenn der Build eines main-Branches fehlschlägt."
+ },
  "1bcc634a6428": {
   "en": "Project Management | Deovandski",
   "t": "Projektmanagement | Deovandski"
- },
- "1e607ba1abc3": {
-  "en": "I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.",
-  "t": "Ich führe meine Projekte öffentlich. Das sind meine öffentlichen Kanban-Boards: was als Nächstes kommt, was läuft und was ausgeliefert ist. Willst du alles Offene auf einmal sehen? Die Seite GitHub-Tracker, im Header und im Links-Kasten dieses Tabs, sammelt jedes offene Issue und jeden offenen Pull Request aus meinen Repos, live von GitHub."
  },
  "614afc7d000d": {
   "en": "Project Management, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -18,6 +22,10 @@
  "7114499277dc": {
   "en": "How I keep 5+ calendars in one place: Life hack #2, Calendar bound.",
   "t": "Wie ich 5+ Kalender an einem Ort halte: Lifehack #2, an den Kalender gebunden."
+ },
+ "7ef27e1cbfed": {
+  "en": "\nI used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through\n      Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was\n      easier to build my own.\n",
+  "t": "Früher habe ich meine Projekte auf den Kanban-Boards von GitHub Projects geführt. Die sind hilfreich, aber heute laufen die meisten Issues meiner Seiten über Claude, und viele meiner Tickets gehen über mehrere Repos hinweg. GitHub Projects ist nicht so reich an Funktionen, also war es einfacher, mir mein eigenes zu bauen."
  },
  "d750f618567a": {
   "en": "\nAt home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on\n        the calendar; how I keep 5+ calendars in one place is Life hack #2: Calendar bound.\n",

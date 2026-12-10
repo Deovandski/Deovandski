@@ -14,16 +14,16 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 
 | Repo | What it is | Related | Since |
 |---|---|---|---|
-| [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | [deovandski.com](https://deovandski.com/) · [Kanban board](https://github.com/users/Deovandski/projects/2) | 2026 |
+| [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | [deovandski.com](https://deovandski.com/) · [GitHub Tracker](https://deovandski.com/github-tracker/) | 2026 |
 
 ### ✨ #HusbandOutWorld
 
 | Repo | What it is | Related | Since |
 |---|---|---|---|
-| [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) | Everything behind the #HusbandOutWorld light novel series. EVERYTHING! | [husbandoutworld.com](https://www.husbandoutworld.com/) · [Kanban board](https://github.com/users/Deovandski/projects/4) | 2026 |
+| [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) | Everything behind the #HusbandOutWorld light novel series. EVERYTHING! | [husbandoutworld.com](https://www.husbandoutworld.com/) | 2026 |
 | [vraki-windows](https://github.com/Deovandski/vraki-windows) | The Vraki Writing System, where my author side started: the 2017 Windows app, archived, with a converter you can try online | [Website](https://deovandski.github.io/vraki-windows/) · [Microsoft Store](https://apps.microsoft.com/detail/9P41XHS4HMLX) | 2026 |
-| [Vraki-West-March-Campaign-D-D](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D) | A West Marches style D&D 5e campaign set in the #HusbandOutWorld world | [Website](https://deovandski.github.io/Vraki-West-March-Campaign-D-D/) · [Kanban board](https://github.com/users/Deovandski/projects/5) | 2026 |
-| [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | [Website and play](https://deovandski.github.io/Sinoi-the-fisherman/) · [Kanban board](https://github.com/users/Deovandski/projects/6) | 2026 |
+| [Vraki-West-March-Campaign-D-D](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D) | A West Marches style D&D 5e campaign set in the #HusbandOutWorld world | [Website](https://deovandski.github.io/Vraki-West-March-Campaign-D-D/) | 2026 |
+| [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | [Website and play](https://deovandski.github.io/Sinoi-the-fisherman/) | 2026 |
 
 ### 🛠️ Tools
 

@@ -3,13 +3,17 @@
   "en": "Back to Project Management",
   "t": "Volver a Gestión de proyectos"
  },
+ "1622ef16f8f8": {
+  "en": "Open the GitHub Tracker",
+  "t": "Abrir el GitHub Tracker"
+ },
+ "178d014e2927": {
+  "en": "Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.",
+  "t": "Todo lo que sigue abierto o en revisión en mis repositorios, en directo desde GitHub, y una tarjeta roja si falla la compilación de alguna rama main."
+ },
  "1bcc634a6428": {
   "en": "Project Management | Deovandski",
   "t": "Gestión de proyectos | Deovandski"
- },
- "1e607ba1abc3": {
-  "en": "I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.",
-  "t": "Llevo mis proyectos a la vista de todos. Estos son mis tableros Kanban públicos: lo que viene, lo que está en curso y lo que ya se ha entregado. ¿Quieres ver todo lo que sigue abierto de una vez? La página Rastreador de GitHub, en la cabecera y en el cuadro de enlaces de esta pestaña, reúne todas las issues y pull requests abiertas de mis repositorios, en directo desde GitHub."
  },
  "614afc7d000d": {
   "en": "Project Management, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -18,6 +22,10 @@
  "7114499277dc": {
   "en": "How I keep 5+ calendars in one place: Life hack #2, Calendar bound.",
   "t": "Cómo tengo más de 5 calendarios en un solo sitio: truco de vida n.º 2, atado al calendario."
+ },
+ "7ef27e1cbfed": {
+  "en": "\nI used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through\n      Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was\n      easier to build my own.\n",
+  "t": "Antes llevaba mis proyectos en los tableros Kanban de GitHub Projects. Son útiles, pero ahora la mayoría de las issues de mis webs pasan por Claude, y muchos de mis tickets saltan de un repositorio a otro. GitHub Projects no es tan completo, así que me resultó más fácil hacerme el mío."
  },
  "d750f618567a": {
   "en": "\nAt home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on\n        the calendar; how I keep 5+ calendars in one place is Life hack #2: Calendar bound.\n",
