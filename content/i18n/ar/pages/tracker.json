@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "ما أتتبّعه خارج رأسي، كي أتحقق منه وأتصرف بناءً عليه وأعود إليه حين لا يتذكر نفسي المستقبلية."
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "متتبّعات Deovandski: قائمتا التحقق عند الخروج وعند النوم للأبواب والفرن وضوء والمرآب، وكل مشكلة وطلب سحب مفتوحين في مستودعاته على GitHub."
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "المشكلات وطلبات السحب والبناءات المفتوحة، مباشرة"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">باب المرآب: </span>مفتوح"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "يُحفظ في التخزين المحلي لهذا المتصفح، مثل كل شيء آخر على هذا الموقع، ولا يُرسل إلى أي مكان. التطبيق مثبّت على هاتفي، فكل ما يهمني أن المرآب مغلق وأنني تحققت منه. إن وجدته مفيدًا أنت أيضًا، فاستخدمه، أو انسخ المستودع وعدّله ليناسبك."
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">قفل باب المرآب: </span>غير مقفل"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "تراجع"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "كل يوم آتي إلى هنا وأقلب هذه المفاتيح. اضغط على مفتاح واسحبه حتى النهاية: يسجّل الوقت، وتبقى آخر 3 أيام في الأسفل، فحين أتساءل إن كان المرآب مغلقًا، أنظر بدل أن أخمّن. لماذا أفعل ذلك؟ <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">حيلة الحياة #4، أخرِج وعيك إلى الخارج</a>."
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "المفتاح"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ضوء غرفة المعيشة: </span>إيقاف"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "الفرن: تشغيل → إيقاف"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{to} عند {time}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">الفرن: </span>تشغيل"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "المتتبّع | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "باب المرآب"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "ضوء غرفة المعيشة"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "قبل الخروج أو النوم"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 النوم"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "{done} من {total} أُنجزت اليوم"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "متتبّعات Deovandski: فحص التفتيش اليومي للمرآب وأبواب المنزل، وكل مشكلة وطلب سحب مفتوحين في مستودعاته على GitHub."
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "أي قائمة تحقق"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: تم التراجع"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "المرآب والمنزل، كل يوم"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "باب المطبخ: غير مقفل → مقفل"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "قفل باب المرآب"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "باب المطبخ"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "باب غرفة المعيشة: غير مقفل → مقفل"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">باب المطبخ: </span>غير مقفل"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} عند {time}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "المرآب: مفتوح → مغلق"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "ضوء غرفة المعيشة: إيقاف → تشغيل"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">باب غرفة المعيشة: </span>غير مقفل"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "الفرن"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">الباب الرئيسي: </span>غير مقفل"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "تفتيش المنزل"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "باب المرآب: مفتوح → مغلق"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "اضغط واسحب حتى النهاية"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 الخروج"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "كلما خرجت أو ذهبت إلى النوم، أختار قائمة التحقق وأمرّ عليها بالترتيب، مثل قائمة تحقق في الطيران. اضغط على مفتاح واسحبه حتى النهاية: يسجّل الوقت، وتبقى آخر 3 أيام في الأسفل، فحين أتساءل إن كان المرآب مغلقًا، أنظر بدل أن أخمّن. لماذا أفعل ذلك؟ <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">حيلة الحياة #4، أخرِج وعيك إلى الخارج</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "أمس"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "تشغيل"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">المرآب: </span>مفتوح"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "آخر 3 أيام"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "قفل باب المرآب: غير مقفل → مقفل"
  },
  "f614ac324abb": {
   "en": "Garage",

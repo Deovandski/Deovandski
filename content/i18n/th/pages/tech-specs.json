@@ -603,10 +603,6 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "การดึงข้อมูลคือตอนที่ผมคัดลอกตัวเลขจากบัญชีหนึ่งของผมลงไฟล์ในรีโปนี้ ผมรันสคริปต์เอง ดูว่ามันเขียนอะไร แล้ว commit บิลด์ไม่เคยเรียก Steam หรือ Google บริการที่เจอวันแย่ๆ จึงทำเว็บไซต์พังไม่ได้ และคีย์ลับไม่เคยเข้าไปอยู่ในไฟล์ ข้อแลกเปลี่ยน: ตัวเลขใหม่เท่ากับการดึงครั้งล่าสุดของผมเท่านั้น ทุกการ์ดบอกว่าเมื่อไร"
  },
- "6de53b1c1862": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
-  "t": "เวลาที่คุณสลับแต่ละสวิตช์ในหน้าตัวติดตาม ของวันนี้และ 2 วันก่อนหน้า"
- },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "เว็บไซต์ที่แปลแล้ว 14 ภาษา"
@@ -994,6 +990,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "ป้อนให้ <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">เกมเมอร์</a>"
+ },
+ "bd936ce763a0": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
+  "t": "เวลาที่คุณสลับแต่ละสวิตช์ในหน้าตัวติดตาม ของวันนี้และ 2 วันก่อนหน้า หนึ่งคีย์ต่อเช็กลิสต์ (going-out, sleep)"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

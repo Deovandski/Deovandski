@@ -40,6 +40,6 @@ export const SAVES: SaveInfo[] = [
   { key: 'hype-comments', label: 'Hype comments', holds: 'how many times you have seen the comments drift under the King of Hues' },
   { key: 'facet-milestones', label: 'Tab milestones', holds: 'which of the 10- and 20-tab banners were already shown (never which tabs you opened)' },
   { key: 'lust-banner-seen', label: 'Lust tab', holds: 'that one of its two banners was already shown (not which one)' },
-  { key: 'inspection-check', label: 'Inspection check', holds: 'the time you flipped each switch on the Tracker page, for today and the 2 days before' },
+  { key: 'inspection-check:', label: 'Inspection check', holds: 'the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)', prefix: true },
   { key: 'survival-notice', label: 'Survival guide', holds: 'that the installed app already told you the guide works offline' },
 ];
