@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "Was ich außerhalb meines Kopfes verfolge, damit ich es gegenprüfen, danach handeln und nachschauen kann, wenn sich mein zukünftiges Ich nicht erinnert."
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandskis Tracker: seine Checklisten fürs Rausgehen und Schlafengehen für die Türen, den Ofen, ein Licht und die Garage, und jedes offene Issue und jeder offene Pull Request in seinen GitHub-Repos."
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Offene Issues, Pull Requests und Builds, live"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garagentor: </span>Offen"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "Es wird im lokalen Speicher dieses Browsers gespeichert, wie alles andere auf dieser Seite, und nie irgendwohin geschickt. Ich habe die App auf meinem Handy installiert, also zählt für mich nur, dass meine Garage zu ist und dass ich es geprüft habe. Wenn du es auch nützlich findest, nutz es, oder klon das Repo und pass es für dich an."
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Schloss der Garagentür: </span>Unverschlossen"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "Rückgängig"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "Jeden Tag komme ich hierher und lege diese Schalter um. Halte einen Schalter gedrückt und zieh ihn ganz bis ans Ende: Er speichert die Uhrzeit, und die letzten 3 Tage bleiben unten stehen. Wenn ich mich frage, ob die Garage zu ist, schaue ich nach, statt zu raten. Warum ich das mache, steht in <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">Lifehack #4, Lagere dein Bewusstsein aus</a>."
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "Schalter"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Wohnzimmerlicht: </span>Aus"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "Ofen: An → Aus"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{to} um {time}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Ofen: </span>An"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "Tracker | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "Garagentor"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "Wohnzimmerlicht"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "Bevor ich rausgehe oder schlafen gehe"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 Schlafen"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "Heute {done} von {total} erledigt"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandskis Tracker: sein täglicher Kontrollcheck für die Garage und die Türen zu Hause und jedes offene Issue und jeder offene Pull Request in seinen GitHub-Repos."
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "Welche Checkliste"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: rückgängig gemacht"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "Garage und Haus, jeden Tag"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "Küchentür: Unverschlossen → Verschlossen"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "Schloss der Garagentür"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "Küchentür"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "Wohnzimmertür: Unverschlossen → Verschlossen"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Küchentür: </span>Unverschlossen"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} um {time}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "Garage: Offen → Zu"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "Wohnzimmerlicht: Aus → An"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Wohnzimmertür: </span>Unverschlossen"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "Ofen"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Haustür: </span>Unverschlossen"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "Hauskontrolle"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "Garagentor: Offen → Zu"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "Gedrückt halten und bis ans Ende ziehen"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 Rausgehen"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Jedes Mal, wenn ich rausgehe oder schlafen gehe, wähle ich die Checkliste und arbeite sie der Reihe nach ab, wie eine Checkliste in der Luftfahrt. Halte einen Schalter gedrückt und zieh ihn ganz bis ans Ende: Er speichert die Uhrzeit, und die letzten 3 Tage bleiben unten stehen. Wenn ich mich frage, ob die Garage zu ist, schaue ich nach, statt zu raten. Warum ich das mache, steht in <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">Lifehack #4, Lagere dein Bewusstsein aus</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "Gestern"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "An"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Offen"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "Die letzten 3 Tage"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "Schloss der Garagentür: Unverschlossen → Verschlossen"
  },
  "f614ac324abb": {
   "en": "Garage",

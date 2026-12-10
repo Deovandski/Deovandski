@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "สิ่งที่ผมติดตามไว้นอกหัว เพื่อให้ตรวจสอบไขว้ ลงมือทำ และกลับมาดูได้เมื่อตัวผมในอนาคตจำไม่ได้"
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "ตัวติดตามของ Deovandski: เช็กลิสต์ตอนออกจากบ้านและตอนเข้านอนสำหรับประตู เตาอบ ไฟ และโรงรถ และทุก issue กับ pull request ที่ยังเปิดอยู่ในรีโป GitHub ของเขา"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "issue, pull request และบิลด์ที่ยังเปิดอยู่ แบบสด"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ประตูโรงรถ: </span>เปิด"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "มันถูกบันทึกในพื้นที่เก็บข้อมูลในเครื่องของเบราว์เซอร์นี้ เหมือนทุกอย่างบนเว็บไซต์นี้ และไม่ถูกส่งไปที่ไหนเลย ผมติดตั้งแอปไว้ในโทรศัพท์ สิ่งที่สำคัญสำหรับผมจึงมีแค่โรงรถปิดแล้วและผมได้เช็กแล้ว ถ้าคุณเห็นว่ามีประโยชน์ก็ใช้ได้เลย หรือจะโคลนรีโปไปปรับให้เข้ากับตัวคุณก็ได้"
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">กลอนประตูโรงรถ: </span>ไม่ได้ล็อก"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "เลิกทำ"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "ผมมาสลับสวิตช์พวกนี้ที่นี่ทุกวัน กดสวิตช์ค้างแล้วลากไปจนสุด: มันจะบันทึกเวลา และ 3 วันล่าสุดจะอยู่ด้านล่าง พอผมสงสัยว่าโรงรถปิดหรือยัง ผมก็ดูแทนการเดา ทำไมผมทำแบบนี้? <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">ไลฟ์แฮ็ก #4 ย้ายจิตสำนึกออกมาข้างนอก</a>"
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "สวิตช์"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ไฟห้องนั่งเล่น: </span>ปิด"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "เตาอบ: เปิด → ปิด"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{to} เมื่อ {time}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">เตาอบ: </span>เปิด"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "ตัวติดตาม | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "ประตูโรงรถ"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "ไฟห้องนั่งเล่น"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "ก่อนออกจากบ้านหรือเข้านอน"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 เข้านอน"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "วันนี้เสร็จ {done} จาก {total}"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "ตัวติดตามของ Deovandski: เช็กการตรวจตราประจำวันของโรงรถและประตูบ้าน และทุก issue กับ pull request ที่ยังเปิดอยู่ในรีโป GitHub ของเขา"
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "เช็กลิสต์ไหน"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: เลิกทำแล้ว"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "โรงรถและบ้าน ทุกวัน"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "ประตูห้องครัว: ไม่ได้ล็อก → ล็อกแล้ว"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "กลอนประตูโรงรถ"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "ประตูห้องครัว"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "ประตูห้องนั่งเล่น: ไม่ได้ล็อก → ล็อกแล้ว"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ประตูห้องครัว: </span>ไม่ได้ล็อก"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} เมื่อ {time}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "โรงรถ: เปิด → ปิด"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "ไฟห้องนั่งเล่น: ปิด → เปิด"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ประตูห้องนั่งเล่น: </span>ไม่ได้ล็อก"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "เตาอบ"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ประตูทางเข้าหลัก: </span>ไม่ได้ล็อก"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "ตรวจตราบ้าน"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "ประตูโรงรถ: เปิด → ปิด"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "กดค้างแล้วลากไปจนสุด"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 ออกจากบ้าน"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "ทุกครั้งที่ออกจากบ้านหรือเข้านอน ผมเลือกเช็กลิสต์แล้วไล่ตามลำดับ เหมือนเช็กลิสต์ในการบิน กดสวิตช์ค้างแล้วลากไปจนสุด: มันจะบันทึกเวลา และ 3 วันล่าสุดจะอยู่ด้านล่าง พอผมสงสัยว่าโรงรถปิดหรือยัง ผมก็ดูแทนการเดา ทำไมผมทำแบบนี้? <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">ไลฟ์แฮ็ก #4 ย้ายจิตสำนึกออกมาข้างนอก</a>"
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "เมื่อวาน"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "เปิด"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">โรงรถ: </span>เปิด"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "3 วันล่าสุด"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "กลอนประตูโรงรถ: ไม่ได้ล็อก → ล็อกแล้ว"
  },
  "f614ac324abb": {
   "en": "Garage",

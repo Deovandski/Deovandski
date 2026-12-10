@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "我放在脑子外面追踪的东西，这样我可以交叉核对、采取行动，并在未来的自己不记得时回头查看。"
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandski 的追踪器：他出门和睡前的检查单，涵盖门、烤箱、一盏灯和车库，以及他所有 GitHub 仓库里每个未关闭的议题和拉取请求。"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "未关闭的议题、拉取请求和构建，实时"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">车库门：</span>开着"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "它保存在这个浏览器的本地存储里，和本站其他东西一样，从不发送到任何地方。我在手机上装了这个应用，所以对我来说，重要的只是车库关好了，而且我核对过。如果你也觉得有用，尽管用，或者克隆仓库，改成适合你的样子。"
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">车库门锁：</span>未锁"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "撤销"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "我每天来这里拨一遍这些开关。按住一个开关一路拖到底：它会记下时间，最近 3 天的记录留在下面，所以当我不确定车库关没关时，直接看，不用猜。我为什么这样做，见<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">生活妙招 #4：把意识外化</a>。"
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "开关"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">客厅灯：</span>关"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "烤箱：开 → 关"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{to}，于 {time}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">烤箱：</span>开"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "追踪器 | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "车库门"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "客厅灯"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "出门或睡觉之前"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 睡觉"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "今天已完成 {done}/{total}"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandski 的追踪器：他每天对车库和家门的巡检，以及他所有 GitHub 仓库里每个未关闭的议题和拉取请求。"
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "哪份检查单"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}：已撤销"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "车库和家，每天"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "厨房门：未锁 → 已锁"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "车库门锁"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "厨房门"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "客厅门：未锁 → 已锁"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">厨房门：</span>未锁"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}：{to}，于 {time}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "车库：开着 → 已关"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "客厅灯：关 → 开"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">客厅门：</span>未锁"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "烤箱"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">正门：</span>未锁"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "家中巡检"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "车库门：开着 → 已关"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "按住并拖到底"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 出门"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "每次出门或睡觉前，我都会选好检查单，按顺序跑一遍，就像航空里的检查单。按住一个开关一路拖到底：它会记下时间，最近 3 天的记录留在下面，所以当我不确定车库关没关时，直接看，不用猜。我为什么这样做，见<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">生活妙招 #4：把意识外化</a>。"
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "昨天"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "开"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">车库：</span>开着"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "最近 3 天"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "车库门锁：未锁 → 已锁"
  },
  "f614ac324abb": {
   "en": "Garage",

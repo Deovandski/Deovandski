@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "Lo que sigo fuera de mi cabeza, para poder comprobarlo, actuar y volver a mirarlo cuando mi yo del futuro no se acuerde."
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Los rastreadores de Deovandski: sus listas de comprobación de Salir y Dormir para las puertas, el horno, una luz y el garaje, y cada issue y pull request abiertos en sus repositorios de GitHub."
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Issues, pull requests y builds abiertos, en directo"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta del garaje: </span>Abierta"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "Se guarda en el almacenamiento local de este navegador, como todo lo demás en esta web, y nunca se envía a ningún sitio. Tengo la app instalada en el móvil, así que lo único que me importa es que mi garaje está cerrado y que lo he comprobado. Si a ti también te resulta útil, úsalo, o clona el repositorio y ajústalo a ti."
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cerradura de la puerta del garaje: </span>Sin cerrojo"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "Deshacer"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "Cada día vengo aquí y cambio estos interruptores. Mantén pulsado un interruptor y arrástralo hasta el final: guarda la hora, y los últimos 3 días quedan abajo, así que cuando dudo de si el garaje está cerrado, miro en lugar de adivinar. El porqué está en el <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">truco de vida n.º 4, Externaliza tu conciencia</a>."
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "Interruptor"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Luz del salón: </span>Apagado"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "Horno: Encendido → Apagado"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{to} a las {time}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Horno: </span>Encendido"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "Rastreador | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "Puerta del garaje"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "Luz del salón"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "Antes de salir o de dormir"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 Dormir"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "{done} de {total} hechos hoy"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Los rastreadores de Deovandski: su comprobación de inspección diaria del garaje y las puertas de casa, y cada issue y pull request abiertos en sus repositorios de GitHub."
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "Qué lista"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: deshecho"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "Garaje y casa, cada día"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "Puerta de la cocina: Sin cerrojo → Con cerrojo"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "Cerradura de la puerta del garaje"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "Puerta de la cocina"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "Puerta del salón: Sin cerrojo → Con cerrojo"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta de la cocina: </span>Sin cerrojo"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} a las {time}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "Garaje: Abierta → Cerrada"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "Luz del salón: Apagado → Encendido"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta del salón: </span>Sin cerrojo"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "Horno"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta de entrada principal: </span>Sin cerrojo"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "Inspección de la casa"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "Puerta del garaje: Abierta → Cerrada"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "Mantén pulsado y arrastra hasta el final"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 Salir"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Cada vez que salgo o me voy a dormir, elijo la lista y la sigo en orden, como una lista de comprobación en aviación. Mantén pulsado un interruptor y arrástralo hasta el final: guarda la hora, y los últimos 3 días quedan abajo, así que cuando dudo de si el garaje está cerrado, miro en lugar de adivinar. El porqué está en el <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">truco de vida n.º 4, Externaliza tu conciencia</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "Ayer"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "Encendido"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garaje: </span>Abierta"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "Los últimos 3 días"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "Cerradura de la puerta del garaje: Sin cerrojo → Con cerrojo"
  },
  "f614ac324abb": {
   "en": "Garage",

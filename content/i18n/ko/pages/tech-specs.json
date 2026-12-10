@@ -603,10 +603,6 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "데이터 가져오기는 내 계정 중 하나에서 이 저장소의 파일로 숫자를 옮겨 적는 거야. 스크립트는 손으로 돌리고, 그게 쓴 걸 확인한 다음 커밋해. 빌드는 Steam이나 Google을 절대 호출하지 않으니까, 서비스가 컨디션이 나쁜 날에도 사이트는 안 깨지고, 키가 파일에 섞여 들어갈 일도 없어. 대신 숫자는 내가 마지막으로 가져온 만큼만 최신이야. 카드마다 그게 언제였는지 적혀 있어."
  },
- "6de53b1c1862": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
-  "t": "트래커 페이지에서 각 스위치를 바꾼 시간, 오늘과 그 전 2일"
- },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "번역된 사이트 14개"
@@ -994,6 +990,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "쓰이는 곳 <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">게이머</a>"
+ },
+ "bd936ce763a0": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
+  "t": "트래커 페이지에서 각 스위치를 바꾼 시간, 오늘과 그 전 2일; 체크리스트마다 키 하나(going-out, sleep)"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

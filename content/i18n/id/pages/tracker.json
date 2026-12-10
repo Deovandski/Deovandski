@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "Hal-hal yang kulacak di luar kepala, supaya aku bisa mengecek silang, bertindak, dan melihatnya lagi saat diriku di masa depan tidak ingat."
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Pelacak milik Deovandski: daftar periksa Keluar dan Tidur untuk pintu, oven, lampu, dan garasi, serta setiap issue dan pull request yang masih terbuka di repo GitHub miliknya."
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Issue, pull request, dan build yang terbuka, langsung"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Pintu garasi: </span>Terbuka"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "Ini disimpan di penyimpanan lokal browser ini, seperti semua hal lain di situs ini, dan tidak pernah dikirim ke mana pun. Aplikasinya terpasang di ponselku, jadi yang penting bagiku hanya garasiku tertutup dan aku sudah mengeceknya. Kalau kamu juga merasa ini berguna, pakai saja, atau clone repo-nya dan ubah sesuai kebutuhanmu."
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kunci pintu garasi: </span>Tidak terkunci"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "Urungkan"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "Setiap hari aku datang ke sini dan menggeser sakelar-sakelar ini. Tahan sebuah sakelar lalu seret sampai ujung: waktunya tercatat, dan 3 hari terakhir tetap ada di bawah, jadi kalau aku ragu apakah garasi sudah tertutup, aku melihat alih-alih menebak. Alasannya ada di <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">trik hidup #4, Keluarkan kesadaranmu</a>."
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "Sakelar"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Lampu ruang tamu: </span>Mati"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "Oven: Nyala → Mati"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{to} pukul {time}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>Nyala"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "Pelacak | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "Pintu garasi"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "Lampu ruang tamu"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "Sebelum keluar atau tidur"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 Tidur"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "{done} dari {total} selesai hari ini"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Pelacak milik Deovandski: cek inspeksi hariannya untuk garasi dan pintu-pintu rumah, serta setiap issue dan pull request yang masih terbuka di repo GitHub miliknya."
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "Daftar periksa mana"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: diurungkan"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "Garasi dan rumah, setiap hari"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "Pintu dapur: Tidak terkunci → Terkunci"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "Kunci pintu garasi"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "Pintu dapur"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "Pintu ruang tamu: Tidak terkunci → Terkunci"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Pintu dapur: </span>Tidak terkunci"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} pukul {time}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "Garasi: Terbuka → Tertutup"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "Lampu ruang tamu: Mati → Nyala"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Pintu ruang tamu: </span>Tidak terkunci"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "Oven"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Pintu masuk utama: </span>Tidak terkunci"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "Inspeksi rumah"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "Pintu garasi: Terbuka → Tertutup"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "Tahan dan seret sampai ujung"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 Keluar"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Setiap kali keluar rumah atau mau tidur, aku memilih daftar periksa lalu menjalankannya berurutan, seperti daftar periksa di penerbangan. Tahan sebuah sakelar lalu seret sampai ujung: waktunya tercatat, dan 3 hari terakhir tetap ada di bawah, jadi kalau aku ragu apakah garasi sudah tertutup, aku melihat alih-alih menebak. Alasannya ada di <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">trik hidup #4, Keluarkan kesadaranmu</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "Kemarin"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "Nyala"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garasi: </span>Terbuka"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "3 hari terakhir"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "Kunci pintu garasi: Tidak terkunci → Terkunci"
  },
  "f614ac324abb": {
   "en": "Garage",

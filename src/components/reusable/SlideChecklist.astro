@@ -17,11 +17,12 @@
  *   />
  *
  * Props:
- *   groups   [{ title, items: [{ id, label, from, to }] }]: the switches, in groups under a heading. `id` is what the save
+ *   groups   [{ title?, items: [{ id, label, from, to }] }]: the switches, in groups under an optional heading. `id` is what the save
  *            uses, so keep it once you ship it; `from` and `to` are the words at each end of the switch.
  *   saveKey  local storage key for the record ('' saves nothing). It holds the time each switch was flipped, per day
  *            (`{ "2026-12-10": { "garage-door": 1765375320000 } }`), for the last `days` days only.
  *   days     how many days to keep and show, today included. Default 3 (today and the 2 days before).
+ *   numbered number the switches 1, 2, 3… across the groups, like a pilot's checklist run in order. Default false.
  *   note     show the line under the table saying where the record is kept. Default true; pass false when the page says it.
  *   class    extra class on the root.
  *
@@ -44,7 +45,7 @@ interface Item {
   to: string;
 }
 interface Group {
-  title: string;
+  title?: string;
   items: Item[];
 }
 interface Props {
@@ -52,20 +53,29 @@ interface Props {
   saveKey?: string;
   days?: number;
   note?: boolean;
+  numbered?: boolean;
   class?: string;
 }
-const { groups, saveKey = '', days = 3, note = true, class: className } = Astro.props;
+const { groups, saveKey = '', days = 3, note = true, numbered = false, class: className } = Astro.props;
+// Each switch's number (1, 2, 3… across the groups), for `numbered`.
+let n = 0;
+const numberedGroups = groups.map((g) => ({ ...g, items: g.items.map((it) => ({ ...it, n: ++n })) }));
 ---
 
 <div class:list={['slide-checklist', className]} data-slide-checklist data-save-key={saveKey} data-days={days}>
   {
-    groups.map((g) => (
+    numberedGroups.map((g) => (
       <section class="slide-checklist__group">
-        <h3 class="slide-checklist__title">{g.title}</h3>
-        <ul class="slide-checklist__list">
+        {g.title && <h3 class="slide-checklist__title">{g.title}</h3>}
+        <ol class:list={['slide-checklist__list', { 'slide-checklist__list--numbered': numbered }]} start={g.items[0]?.n}>
           {g.items.map((it) => (
             <li class="slide-checklist__item" data-item={it.id}>
               <div class="slide-checklist__head">
+                {numbered && (
+                  <span class="slide-checklist__n" aria-hidden="true">
+                    {it.n}
+                  </span>
+                )}
                 <span class="slide-checklist__label">{it.label}</span>
                 <span class="slide-checklist__status" data-status />
                 <button type="button" class="slide-checklist__undo" data-undo hidden>
@@ -98,7 +108,7 @@ const { groups, saveKey = '', days = 3, note = true, class: className } = Astro.
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     ))
   }
@@ -161,6 +171,23 @@ const { groups, saveKey = '', days = 3, note = true, class: className } = Astro.
     padding: 0;
     display: grid;
     gap: 0.9rem;
+  }
+  .slide-checklist__n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: var(--_accent);
+    color: #10162b;
+    font-weight: 800;
+    font-size: 0.9rem;
+    align-self: center;
+  }
+  .slide-checklist__item.is-done .slide-checklist__n {
+    background: transparent;
+    color: var(--_accent);
+    border: 2px solid var(--_accent);
   }
   .slide-checklist__head {
     display: flex;

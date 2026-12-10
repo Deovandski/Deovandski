@@ -603,10 +603,6 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Un import de données, c’est moi qui copie des chiffres d’un de mes comptes vers un fichier de ce repo. Je lance le script à la main, je regarde ce qu’il a écrit, et je commite. Le build n’appelle jamais Steam ni Google, donc un service dans un mauvais jour ne peut pas casser le site, et une clé ne finit jamais dans un fichier. La contrepartie : les chiffres ne sont frais que jusqu’à mon dernier import. Chaque carte dit quand c’était."
  },
- "6de53b1c1862": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
-  "t": "l’heure à laquelle tu as basculé chaque interrupteur sur la page Suivi, pour aujourd’hui et les 2 jours d’avant"
- },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "Les 14 sites traduits"
@@ -994,6 +990,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Alimente <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
+ },
+ "bd936ce763a0": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
+  "t": "l’heure à laquelle tu as basculé chaque interrupteur sur la page Suivi, pour aujourd’hui et les 2 jours d’avant ; une clé par check-list (going-out, sleep)"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

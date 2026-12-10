@@ -1,7 +1,7 @@
 ---
 // Tracker (/tracker/, #554): what Deo tracks outside his head, as FastTabs.
-//   - Inspection check: the daily garage and home crosscheck (the reusable SlideChecklist), saved in this browser only
-//     (`inspection-check`). Life Architect's life hack #4, Externalize your conscience, is the why. It's the first
+//   - Inspection check: Deo's Going out and Sleep checklists (a PillSwitch over two reusable SlideChecklists, numbered and
+//     run in order), saved in this browser only (`inspection-check:going-out`, `inspection-check:sleep`). Life Architect's life hack #4, Externalize your conscience, is the why. It's the first
 //     shortcut in the installed app's long-press menu (manifest.webmanifest.ts), and the page works offline (public/sw.js).
 //   - GitHub Tracker: every open issue and pull request across Deo's own repos, live from GitHub (the reusable
 //     GitHubTracker, #526). It had its own page, /github-tracker/, which now forwards to #github-tracker here.
@@ -10,36 +10,48 @@ import Base from '../layouts/Base.astro';
 import FastTab from '../components/reusable/FastTab.astro';
 import SlideChecklist from '../components/reusable/SlideChecklist.astro';
 import GitHubTracker from '../components/reusable/GitHubTracker.astro';
+import PillSwitch from '../components/reusable/PillSwitch.astro';
 import { url } from '../lib/url';
+
+// Deo's two checklists (#554), run in order like an aviation checklist. Each keeps its own record; a switch's `id` keys
+// its save, so keep them.
+const sw = {
+  mainDoor: { id: 'main-entrance-door', label: 'Main entrance door', from: 'Unlocked', to: 'Locked' },
+  livingDoor: { id: 'living-room-door', label: 'Living room door', from: 'Unlocked', to: 'Locked' },
+  livingLight: { id: 'living-room-light', label: 'Living room light', from: 'Off', to: 'On' },
+  oven: { id: 'oven', label: 'Oven', from: 'On', to: 'Off' },
+  kitchenDoor: { id: 'kitchen-door', label: 'Kitchen door', from: 'Unlocked', to: 'Locked' },
+  garage: { id: 'garage', label: 'Garage', from: 'Open', to: 'Closed' },
+};
+const goingOut = [sw.mainDoor, sw.livingDoor, sw.livingLight, sw.oven, sw.kitchenDoor, sw.garage];
+const sleep = [sw.garage, sw.kitchenDoor, sw.oven, sw.livingDoor, sw.mainDoor];
 ---
 
-<Base title="Tracker" description="Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.">
+<Base title="Tracker" description="Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.">
   <h1>Tracker</h1>
   <p class="lede">What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.</p>
 
   <div class="trackers">
-    <FastTab title="🔒 Inspection check" summary="Garage and home, every day" id="inspection-check" open keepSummary>
+    <FastTab title="🔒 Inspection check" summary="Before I go out or go to sleep" id="inspection-check" open keepSummary>
       <p class="intro">
-        Every day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3
-        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is
+        Every time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a
+        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the
+        garage is closed, I look instead of guessing. Why I do it is
         <a href={url('/hacks/#hacks-externalize-your-conscience')}>life hack #4, Externalize your conscience</a>.
       </p>
-      <SlideChecklist
-        saveKey="inspection-check"
-        days={3}
-        note={false}
-        groups={[
-          { title: 'Garage', items: [{ id: 'garage-door', label: 'Garage door', from: 'Open', to: 'Closed' }] },
-          {
-            title: 'Home inspection',
-            items: [
-              { id: 'garage-door-lock', label: 'Garage door lock', from: 'Unlocked', to: 'Locked' },
-              { id: 'living-room-door', label: 'Living room door', from: 'Unlocked', to: 'Locked' },
-              { id: 'main-entrance-door', label: 'Main entrance door', from: 'Unlocked', to: 'Locked' },
-            ],
-          },
+      <PillSwitch
+        label="Which checklist"
+        options={[
+          { id: 'inspection-tab-going-out', controls: 'inspection-going-out', label: '🚪 Going out' },
+          { id: 'inspection-tab-sleep', controls: 'inspection-sleep', label: '🌙 Sleep' },
         ]}
       />
+      <div id="inspection-going-out" role="tabpanel" aria-labelledby="inspection-tab-going-out" class="checklist-panel">
+        <SlideChecklist saveKey="inspection-check:going-out" note={false} numbered groups={[{ items: goingOut }]} />
+      </div>
+      <div id="inspection-sleep" role="tabpanel" aria-labelledby="inspection-tab-sleep" class="checklist-panel" hidden>
+        <SlideChecklist saveKey="inspection-check:sleep" note={false} numbered groups={[{ items: sleep }]} />
+      </div>
       <p class="fine">
         It's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app
         installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful
@@ -63,12 +75,22 @@ import { url } from '../lib/url';
 </Base>
 
 <script>
-  // The Inspection check's header shows today's count ("2 of 4 done today"), from the checklist's own words.
+  // The Inspection check's header shows today's count for the checklist on screen ("2 of 6 done today"), in the
+  // checklist's own words; picking the other checklist shows its count.
+  const counts = new Map<Element, string>();
+  function showCount() {
+    const panel = document.querySelector('#inspection-check .checklist-panel:not([hidden])');
+    const text = panel && counts.get(panel);
+    const summary = document.querySelector('#inspection-check [data-fasttab-summary]');
+    if (summary && text) summary.textContent = text;
+  }
   document.addEventListener('slidechecklist:change', (e) => {
+    const panel = (e.target as HTMLElement).closest('.checklist-panel');
     const d = (e as CustomEvent<{ text: string }>).detail;
-    const summary = (e.target as HTMLElement).closest('details')?.querySelector('[data-fasttab-summary]');
-    if (summary && d?.text) summary.textContent = d.text;
+    if (panel && d?.text) counts.set(panel, d.text);
+    showCount();
   });
+  document.addEventListener('switch:change', showCount);
 </script>
 
 <style>
@@ -80,6 +102,9 @@ import { url } from '../lib/url';
   .trackers {
     margin-top: 1.5rem;
     border-top: 1px solid rgba(127, 127, 127, 0.35);
+  }
+  .checklist-panel {
+    margin-top: 1rem;
   }
   .intro {
     max-width: 44rem;

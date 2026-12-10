@@ -603,10 +603,6 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Pengambilan data adalah saat saya menyalin angka dari salah satu akun saya ke file di repo ini. Saya sendiri yang menjalankan skripnya, melihat apa yang ditulisnya, lalu meng-commit-nya. Build tidak pernah memanggil Steam atau Google, jadi layanan yang sedang apes tidak bisa merusak situs, dan kunci rahasia tidak pernah masuk ke file. Konsekuensinya: angka-angkanya hanya sebaru pengambilan terakhir saya. Setiap kartu menyebutkan kapan."
  },
- "6de53b1c1862": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
-  "t": "waktu kamu menggeser setiap sakelar di halaman Pelacak, untuk hari ini dan 2 hari sebelumnya"
- },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 situs terjemahan"
@@ -994,6 +990,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Mengisi <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
+ },
+ "bd936ce763a0": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
+  "t": "waktu kamu menggeser setiap sakelar di halaman Pelacak, untuk hari ini dan 2 hari sebelumnya; satu kunci per daftar periksa (going-out, sleep)"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

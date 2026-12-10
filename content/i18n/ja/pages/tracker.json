@@ -11,13 +11,13 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "頭の外で追跡しているもの。クロスチェックして、行動して、未来の自分が覚えていないときに見返せるように。"
  },
+ "123cbe84610f": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandski のトラッカー：ドア、オーブン、照明、ガレージを確かめる「外出」と「就寝」のチェックリストと、彼の GitHub リポジトリ全体で開いている issue とプルリクエストすべて。"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "開いている issue、プルリクエスト、ビルドをライブで"
- },
- "22e7141c302c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ガレージのドア：</span>開"
  },
  "24345a14377f": {
   "en": "Today",
@@ -35,21 +35,21 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "このブラウザーのローカルストレージに保存される。このサイトのほかのものと同じで、どこにも送られない。俺はスマホにアプリを入れているから、大事なのはガレージが閉まっていて、それを確かめたことだけ。役に立つと思ったら使ってくれていいし、リポジトリをクローンして自分向けにいじってもいい。"
  },
- "3342938fc98c": {
-  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
-  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ガレージのドアの鍵：</span>解錠"
- },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "元に戻す"
  },
- "3d57558d1e19": {
-  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "毎日ここに来て、これを切り替える。スイッチを押さえて端まで引っぱると時刻が記録され、直近 3 日分が下に残る。だからガレージが閉まっているか気になったら、推測せずに見ればいい。なぜこうしているかは<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">ライフハック #4、意識を外に出せ</a>。"
- },
  "3e44c920427e": {
   "en": "Switch",
   "t": "スイッチ"
+ },
+ "3e9bfc9e276c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">リビングの照明：</span>オフ"
+ },
+ "3eb478541369": {
+  "en": "Oven: On → Off",
+  "t": "オーブン：オン → オフ"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -63,13 +63,25 @@
   "en": "{to} at {time}",
   "t": "{time} に{to}"
  },
+ "4916e41602f4": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">オーブン：</span>オン"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "トラッカー | Deovandski"
  },
- "59b36b9d6409": {
-  "en": "Garage door",
-  "t": "ガレージのドア"
+ "4db3e083e07c": {
+  "en": "Living room light",
+  "t": "リビングの照明"
+ },
+ "62c7378799c3": {
+  "en": "Before I go out or go to sleep",
+  "t": "出かける前と寝る前に"
+ },
+ "7f5fc93296a8": {
+  "en": " 🌙 Sleep ",
+  "t": "🌙 就寝"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -79,25 +91,29 @@
   "en": "{done} of {total} done today",
   "t": "今日は {total} 個中 {done} 個完了"
  },
- "99095a939bce": {
-  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandski のトラッカー：ガレージと家のドアの毎日の点検チェックと、彼の GitHub リポジトリ全体で開いている issue とプルリクエストすべて。"
+ "96b50f9cf5d7": {
+  "en": "Which checklist",
+  "t": "どのチェックリスト"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}：元に戻しました"
  },
- "a3e1bce80315": {
-  "en": "Garage and home, every day",
-  "t": "ガレージと家、毎日"
+ "a05e6932bf2b": {
+  "en": "Kitchen door: Unlocked → Locked",
+  "t": "キッチンのドア：解錠 → 施錠"
  },
- "a72ee6143eb9": {
-  "en": "Garage door lock",
-  "t": "ガレージのドアの鍵"
+ "a4ea9659a189": {
+  "en": "Kitchen door",
+  "t": "キッチンのドア"
  },
  "a75fd95603a3": {
   "en": "Living room door: Unlocked → Locked",
   "t": "リビングのドア：解錠 → 施錠"
+ },
+ "a764a3989a12": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Kitchen door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">キッチンのドア：</span>解錠"
  },
  "a798882f1c31": {
   "en": "Locked",
@@ -107,37 +123,53 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}：{time} に{to}"
  },
+ "b667da838dd6": {
+  "en": "Garage: Open → Closed",
+  "t": "ガレージ：開 → 閉"
+ },
+ "b79651824c95": {
+  "en": "Living room light: Off → On",
+  "t": "リビングの照明：オフ → オン"
+ },
  "b88db9fbb8ee": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">リビングのドア：</span>解錠"
+ },
+ "bb5dfa1f480f": {
+  "en": "Oven",
+  "t": "オーブン"
  },
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">玄関のドア：</span>解錠"
  },
- "c23283006eba": {
-  "en": "Home inspection",
-  "t": "家の点検"
- },
- "c5843ad6f9d9": {
-  "en": "Garage door: Open → Closed",
-  "t": "ガレージのドア：開 → 閉"
- },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "押さえて端まで引っぱる"
+ },
+ "d4c4fed2ee52": {
+  "en": " 🚪 Going out ",
+  "t": "🚪 外出"
+ },
+ "d786fdf47430": {
+  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "出かけるたび、寝るたびに、チェックリストを選んで順番どおりに回す。航空のチェックリストみたいに。スイッチを押さえて端まで引っぱると時刻が記録され、直近 3 日分が下に残る。だからガレージが閉まっているか気になったら、推測せずに見ればいい。なぜこうしているかは<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">ライフハック #4、意識を外に出せ</a>。"
  },
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "昨日"
  },
+ "e0049a66519c": {
+  "en": "On",
+  "t": "オン"
+ },
+ "e1787167b165": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ガレージ：</span>開"
+ },
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "直近 3 日"
- },
- "ea08df58bfe1": {
-  "en": "Garage door lock: Unlocked → Locked",
-  "t": "ガレージのドアの鍵：解錠 → 施錠"
  },
  "f614ac324abb": {
   "en": "Garage",

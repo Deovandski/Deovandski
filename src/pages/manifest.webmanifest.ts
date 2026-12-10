@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
       {
         name: 'Tracker',
         short_name: 'Tracker',
-        description: 'The daily Inspection check and the GitHub Tracker (works offline)',
+        description: 'The Going out and Sleep checklists and the GitHub Tracker (works offline)',
         url: `${base}tracker/`,
         icons: [{ src: `${base}icons/shortcut-tracker-96.png`, sizes: '96x96', type: 'image/png' }],
       },
