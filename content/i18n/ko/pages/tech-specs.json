@@ -347,6 +347,10 @@
   "en": "\nAn outside AI once told me it couldn't read this site at all. Some AI tools block github.io, they don't run JavaScript, and they skip anything\n        hidden behind a tab. So the build writes plain-text copies of everything (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> and\n<a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) that any reader can take in one gulp.\n",
   "t": "외부 AI가 이 사이트를 전혀 읽을 수 없다고 한 적이 있어. 어떤 AI 도구는 github.io를 차단하고, JavaScript를 실행하지 않고, 탭 뒤에 숨은 건 건너뛰어. 그래서 빌드가 모든 걸 일반 텍스트 사본(<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a>와 <a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>)으로 써 둬. 어떤 리더든 한입에 삼킬 수 있게."
  },
+ "41db6ee1fc2f": {
+  "en": "it must lead somewhere, and every tab’s ⇄ Facets box keeps one look",
+  "t": "어딘가로 이어져야 하고, 모든 탭의 ⇄ 패싯 상자는 같은 모습을 유지해"
+ },
  "42d818763db7": {
   "en": "Text copies for AI readers",
   "t": "AI 리더용 텍스트 사본"
@@ -1266,10 +1270,6 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "네가 홈페이지를 열어"
- },
- "ee9c17861449": {
-  "en": "it must lead somewhere, and see-also lines keep one look",
-  "t": "어딘가로 이어져야 하고, “함께 보기” 줄은 한 가지 모양을 유지해"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

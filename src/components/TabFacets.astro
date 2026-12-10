@@ -1,0 +1,39 @@
+---
+/**
+ * TabFacets: a tab's "⇄ Facets" box (#548), opened by the ⇄ Facets button in the tab's header, right of Links, like the
+ * Links box. It holds every link from this tab to another, from one list (src/lib/tabLinks.ts): a divider per target tab
+ * whose heading is the tab's icon and name (the link, with ⇄ when the target links back, a pair), and under it the words
+ * (`lead`, then `after`). The targets go A to Z, like the facet tree. A tab with no links shows nothing (the button fades).
+ *
+ *   <TabFacets from="cooking" />
+ *
+ * Built on the reusable LinksMenu (toggle="external", kind="facets"). It replaced the see-also lines in the tab's text
+ * (TabSeeAlso, #475 to #547). The rules are in CLAUDE.md ("Links between tabs").
+ */
+import LinksMenu from './reusable/LinksMenu.astro';
+import { byAlpha, facetById } from '../lib/facets';
+import { isPair, TAB_LINKS } from '../lib/tabLinks';
+
+interface Props {
+  from: string;
+}
+const { from } = Astro.props;
+const entries = TAB_LINKS.filter((l) => l.from === from)
+  .map((link) => {
+    const facet = facetById.get(link.to);
+    if (!facet) throw new Error(`TabFacets: "${link.to}" (from ${from}) isn't a tab in src/lib/facets.ts.`);
+    return { link, facet };
+  })
+  .sort((a, b) => byAlpha(a.facet, b.facet))
+  .map(({ link, facet }) => ({
+    separator: facet.label,
+    icon: facet.icon,
+    href: link.hash ?? `#${facet.id}`,
+    pair: isPair(from, facet.id),
+    // The lead stands on its own, so "…went:" reads "…went." (the same words the see-also lines showed under More).
+    text: [link.lead.trim().replace(/:$/, '.'), link.after?.trim()].filter(Boolean).join(' '),
+    attrs: { 'data-from': from, 'data-to': facet.id },
+  }));
+---
+
+{entries.length > 0 && <LinksMenu id={`${from}-facets`} label="Facets" kind="facets" toggle="external" items={entries} />}

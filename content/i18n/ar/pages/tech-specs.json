@@ -347,6 +347,10 @@
   "en": "\nAn outside AI once told me it couldn't read this site at all. Some AI tools block github.io, they don't run JavaScript, and they skip anything\n        hidden behind a tab. So the build writes plain-text copies of everything (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> and\n<a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) that any reader can take in one gulp.\n",
   "t": "أخبرني ذكاء اصطناعي خارجي ذات مرة أنه لا يستطيع قراءة هذا الموقع إطلاقًا. بعض أدوات الذكاء الاصطناعي تحجب github.io، ولا تشغّل JavaScript وتتخطّى كل ما وراء تبويب. لذا يكتب البناء نسخًا نصية عادية من كل شيء (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> و<a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) يستطيع أي قارئ أن يلتهمها دفعة واحدة."
  },
+ "41db6ee1fc2f": {
+  "en": "it must lead somewhere, and every tab’s ⇄ Facets box keeps one look",
+  "t": "يجب أن يقود إلى مكان ما، وصندوق ⇄ الأوجه في كل تبويب يحافظ على شكل واحد"
+ },
  "42d818763db7": {
   "en": "Text copies for AI readers",
   "t": "نُسخ نصية لقرّاء الذكاء الاصطناعي"
@@ -1266,10 +1270,6 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "تفتح الصفحة الرئيسية"
- },
- "ee9c17861449": {
-  "en": "it must lead somewhere, and see-also lines keep one look",
-  "t": "يجب أن يقود إلى مكان ما، وتحافظ أسطر «انظر أيضًا» على شكل واحد"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

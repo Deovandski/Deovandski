@@ -6,7 +6,6 @@ import DotMap from './reusable/DotMap.astro';
 import Receipt from './reusable/Receipt.astro';
 import PlateRings from './reusable/PlateRings.astro';
 import { foodie } from '../lib/foodie';
-import TabSeeAlso from './TabSeeAlso.astro';
 
 const compact = (n: number) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 const full = (n: number) => new Intl.NumberFormat('en-US').format(n);
@@ -17,9 +16,6 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
 ---
 
 <div class="foodie">
-  <!-- See-also lines first (#475): the tab opens with its Local Guide card, not a story. -->
-  <TabSeeAlso from="foodie" to={['cooking', 'influencer', 'traveler']} />
-
   <section class="foodie-status" aria-labelledby="foodie-status-title">
     <div class="foodie-status__badge" aria-hidden="true">
       <span class="foodie-status__star">★</span>

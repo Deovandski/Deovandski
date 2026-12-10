@@ -1,15 +1,14 @@
 /**
- * Checks the links between tabs in the built site (#475). Runs in npm's postbuild, before the translations, on the
+ * Checks the links between tabs in the built site (#475, #548). Runs in npm's postbuild, before the translations, on the
  * English tab pages (dist/<tab>/index.html). Stops the build when:
- *   - a see-also line (.see-also) doesn't follow the standard: exactly one link, to a tab, whose text is that tab's
- *     name and whose line starts with that tab's icon (TabSeeAlso does all of this; a hand-written box usually doesn't),
- *     or that comes after a banner section (a RibbonBanner: Game Developer's "Actual Games", Author's "#HusbandOutWorld")
- *     or a numbered list (an <ol>: Life Architect's hacks; #489), or a video, chart, counter, card or parchment (#518);
+ *   - an entry in a tab's ⇄ Facets box (TabFacets: `.links__entry` in the box with data-links-kind="facets") doesn't
+ *     follow the standard: exactly one link, in its divider, to a tab (or a spot in it that exists), reading that tab's
+ *     name and starting with its icon;
  *   - a link inside a tab points to another tab, or to something inside one, that doesn't exist (a typo, a renamed tab
  *     whose old link has no alias, a removed heading);
- *   - two tabs point at each other but their lines don't both say so (`pair`, the ⇄), or a line says `pair` and the
+ *   - two tabs point at each other but their entries don't both say so (`pair`, the ⇄), or one says `pair` and the
  *     other tab's line back has gone missing (#491);
- *   - an old cross-link style (class="cross-link", "foodie-see-also") is back.
+ *   - an old cross-link style (class="cross-link", "foodie-see-also", a see-also line in the text) is back.
  * The rules are in CLAUDE.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
  */
 import fs from 'node:fs';
@@ -65,38 +64,26 @@ for (const tab of tabs.keys()) {
   const { document } = parseHTML(html);
   const panel = document.querySelector(`#panel-${tab}`);
   if (!panel) continue;
-  if (panel.querySelector('.cross-link, .foodie-see-also')) problems.push(`${tab}: an old cross-link style is back (use TabSeeAlso).`);
+  if (panel.querySelector('.cross-link, .foodie-see-also, .see-also')) problems.push(`${tab}: an old cross-link style is back (links to other tabs go in the ⇄ Facets box, TabFacets, #548).`);
 
-  for (const box of panel.querySelectorAll('.see-also')) {
+  for (const box of panel.querySelectorAll('[data-links-kind="facets"] .links__entry')) {
     lines += 1;
-    const links = box.querySelectorAll('a');
-    const text = box.textContent.replace(/\s+/g, ' ').trim();
-    const where = `${tab}: see-also "${text.slice(0, 60)}…"`;
-    if (links.length !== 1) { problems.push(`${where} has ${links.length} links; it needs exactly one.`); continue; }
+    const heading = box.querySelector('.links__divider');
+    const links = heading ? heading.querySelectorAll('a') : [];
+    const text = (heading?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const where = `${tab}: ⇄ Facets entry "${text.slice(0, 60)}"`;
+    if (links.length !== 1) { problems.push(`${where} has ${links.length} links in its divider; it needs exactly one.`); continue; }
+    if (box.querySelectorAll('a').length !== 1 && box.querySelector('.links__text a')) problems.push(`${where}: its words have a link of their own; only the divider links.`);
     const href = (links[0].getAttribute('href') ?? '').replace(/^.*#/, '');
-    // The tab it points to: data-to (TabSeeAlso), else the link itself; a spot inside a tab (#pets-peeta) must exist.
     const target = box.getAttribute('data-to') ?? href;
     const t = tabs.get(target);
     if (!t) { problems.push(`${where} points to "#${target}", which isn't a tab.`); continue; }
     if (href !== target && (!href.startsWith(`${target}-`) || !resolves(href))) problems.push(`${where} opens #${href}, which isn't in ${target}.`);
-    if (box.getAttribute('data-from') !== tab) problems.push(`${where} isn't a TabSeeAlso from this tab (src/lib/tabLinks.ts).`);
+    if (box.getAttribute('data-from') !== tab) problems.push(`${where} isn't from this tab (src/lib/tabLinks.ts).`);
     if (links[0].textContent.trim() !== t.label) problems.push(`${where}: the link should read "${t.label}", the tab's name.`);
     if (!text.startsWith(t.icon)) problems.push(`${where}: it should start with ${t.icon}, ${t.label}'s icon.`);
     if (target === tab) problems.push(`${where} points to its own tab.`);
-    seeAlso.push({ from: tab, to: target, pair: box.hasAttribute('data-pair') });
-    // Never after a banner section or a numbered list (#489): the line belongs with the tab's opening text.
-    // Document order by position in the panel's element list (linkedom's compareDocumentPosition is unreliable here).
-    const order = [...panel.querySelectorAll('*')];
-    const at = order.indexOf(box);
-    // ▶ Play's box and the Links box sit above everything and don't count.
-    const before = (sel) =>
-      [...panel.querySelectorAll(sel)].some((b) => !b.closest('.see-also, .gimmick-play, [data-links-panel]') && order.indexOf(b) < at);
-    if (before('.ribbon-banner')) problems.push(`${where} comes after a banner section; move it up, right after the tab's opening text.`);
-    if (before('ol')) problems.push(`${where} comes after a numbered list (like Life Architect's hacks); move it up, above the list.`);
-    // Nor after a video, chart, counter, card or parchment (#518): those come after the lines, never before. Death's
-    // clock is the one exception (its lines sit under it, above the story).
-    const media = '.yt, iframe, figure.chart, .split-flap, .icon-meter, .parchment, .foodie-status, .mentour-card, .led-matrix';
-    if (before(media)) problems.push(`${where} comes after a video, chart, counter or card; move it up, right after the tab's opening text.`);
+    seeAlso.push({ from: tab, to: target, pair: !!heading.querySelector('.links__pair') });
   }
 
   for (const a of panel.querySelectorAll('a[href*="#"]')) {
@@ -112,10 +99,10 @@ for (const tab of tabs.keys()) {
 const listed = [...fs.readFileSync(path.join(ROOT, 'src/lib/tabLinks.ts'), 'utf8').matchAll(/\{\s*from: ['"]([a-z]+)['"],\s*to: ['"]([a-z]+)['"]/g)].map((m) => ({ from: m[1], to: m[2] }));
 for (const l of listed) {
   const n = seeAlso.filter((o) => o.from === l.from && o.to === l.to).length;
-  if (n !== 1) problems.push(`${l.from} → ${l.to} is in src/lib/tabLinks.ts but shows ${n} times on the ${l.from} tab; place <TabSeeAlso from="${l.from}" to="${l.to}" /> once.`);
+  if (n !== 1) problems.push(`${l.from} → ${l.to} is in src/lib/tabLinks.ts but shows ${n} times in the ${l.from} tab's ⇄ Facets box; it needs <TabFacets from="${l.from}" /> once.`);
 }
 for (const o of seeAlso) if (!listed.some((l) => l.from === o.from && l.to === o.to)) problems.push(`${o.from} → ${o.to} shows on the tab but isn't in src/lib/tabLinks.ts.`);
-// Pairs (#491): ⇄ shows exactly when the other tab has a line back (TabSeeAlso works it out from the list).
+// Pairs (#491): ⇄ shows exactly when the other tab has a line back (TabFacets works it out from the list).
 for (const l of seeAlso) {
   const back = seeAlso.some((o) => o.from === l.to && o.to === l.from);
   if (back !== l.pair) problems.push(`${l.from} → ${l.to}: ⇄ is ${l.pair ? 'on' : 'off'}, but ${l.to} ${back ? 'has' : 'has no'} line back.`);
@@ -126,4 +113,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`check-tab-links: ${lines} see-also lines (${seeAlso.filter((l) => l.pair).length / 2} pairs), every link between tabs leads somewhere.`);
+console.log(`check-tab-links: ${lines} ⇄ Facets entries (${seeAlso.filter((l) => l.pair).length / 2} pairs), every link between tabs leads somewhere.`);
