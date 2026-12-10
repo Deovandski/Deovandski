@@ -1,0 +1,150 @@
+{
+ "0bd6e2589819": {
+  "en": "Not flipped yet",
+  "t": "Aún sin cambiar"
+ },
+ "0f1919198c11": {
+  "en": "🔒 Inspection check",
+  "t": "🔒 Comprobación de inspección"
+ },
+ "112951c43696": {
+  "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
+  "t": "Lo que sigo fuera de mi cabeza, para poder comprobarlo, actuar y volver a mirarlo cuando mi yo del futuro no se acuerde."
+ },
+ "195b22ccad4d": {
+  "en": "Open issues, pull requests and builds, live",
+  "t": "Issues, pull requests y builds abiertos, en directo"
+ },
+ "22e7141c302c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door: </span>Open",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta del garaje: </span>Abierta"
+ },
+ "24345a14377f": {
+  "en": "Today",
+  "t": "Hoy"
+ },
+ "2537cfe42b69": {
+  "en": "Main entrance door",
+  "t": "Puerta de entrada principal"
+ },
+ "285f12c3b4c6": {
+  "en": "Undo {label}",
+  "t": "Deshacer {label}"
+ },
+ "3189815d49c7": {
+  "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
+  "t": "Se guarda en el almacenamiento local de este navegador, como todo lo demás en esta web, y nunca se envía a ningún sitio. Tengo la app instalada en el móvil, así que lo único que me importa es que mi garaje está cerrado y que lo he comprobado. Si a ti también te resulta útil, úsalo, o clona el repositorio y ajústalo a ti."
+ },
+ "3342938fc98c": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Garage door lock: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cerradura de la puerta del garaje: </span>Sin cerrojo"
+ },
+ "39fc72124884": {
+  "en": "\nUndo\n",
+  "t": "Deshacer"
+ },
+ "3d57558d1e19": {
+  "en": "\nEvery day I come here and flip these. Hold a switch and drag it all the way across: it records the time, and the last 3\n        days stay below, so when I wonder if the garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Cada día vengo aquí y cambio estos interruptores. Mantén pulsado un interruptor y arrástralo hasta el final: guarda la hora, y los últimos 3 días quedan abajo, así que cuando dudo de si el garaje está cerrado, miro en lugar de adivinar. El porqué está en el <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">truco de vida n.º 4, Externaliza tu conciencia</a>."
+ },
+ "3e44c920427e": {
+  "en": "Switch",
+  "t": "Interruptor"
+ },
+ "460f8cf0c02a": {
+  "en": "🐙 GitHub Tracker",
+  "t": "🐙 Rastreador de GitHub"
+ },
+ "4676ba033b13": {
+  "en": "Living room door",
+  "t": "Puerta del salón"
+ },
+ "47c8c4a50fac": {
+  "en": "{to} at {time}",
+  "t": "{to} a las {time}"
+ },
+ "4cfaf00cb5e1": {
+  "en": "Tracker | Deovandski",
+  "t": "Rastreador | Deovandski"
+ },
+ "59b36b9d6409": {
+  "en": "Garage door",
+  "t": "Puerta del garaje"
+ },
+ "88d86b7721d5": {
+  "en": "Closed",
+  "t": "Cerrada"
+ },
+ "90af435e6084": {
+  "en": "{done} of {total} done today",
+  "t": "{done} de {total} hechos hoy"
+ },
+ "99095a939bce": {
+  "en": "Deovandski's trackers: his daily inspection check for the garage and the doors at home, and every open issue and pull request across his GitHub repos.",
+  "t": "Los rastreadores de Deovandski: su comprobación de inspección diaria del garaje y las puertas de casa, y cada issue y pull request abiertos en sus repositorios de GitHub."
+ },
+ "9c3d05d56a5c": {
+  "en": "{label}: undone",
+  "t": "{label}: deshecho"
+ },
+ "a3e1bce80315": {
+  "en": "Garage and home, every day",
+  "t": "Garaje y casa, cada día"
+ },
+ "a72ee6143eb9": {
+  "en": "Garage door lock",
+  "t": "Cerradura de la puerta del garaje"
+ },
+ "a75fd95603a3": {
+  "en": "Living room door: Unlocked → Locked",
+  "t": "Puerta del salón: Sin cerrojo → Con cerrojo"
+ },
+ "a798882f1c31": {
+  "en": "Locked",
+  "t": "Con cerrojo"
+ },
+ "a84f94dd3dba": {
+  "en": "{label}: {to} at {time}",
+  "t": "{label}: {to} a las {time}"
+ },
+ "b88db9fbb8ee": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta del salón: </span>Sin cerrojo"
+ },
+ "bdcd8c0d057f": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Puerta de entrada principal: </span>Sin cerrojo"
+ },
+ "c23283006eba": {
+  "en": "Home inspection",
+  "t": "Inspección de la casa"
+ },
+ "c5843ad6f9d9": {
+  "en": "Garage door: Open → Closed",
+  "t": "Puerta del garaje: Abierta → Cerrada"
+ },
+ "d13ab5dff346": {
+  "en": "Hold and drag to the end",
+  "t": "Mantén pulsado y arrastra hasta el final"
+ },
+ "da24830f1f70": {
+  "en": "Yesterday",
+  "t": "Ayer"
+ },
+ "e3d4025c8558": {
+  "en": "The last 3 days",
+  "t": "Los últimos 3 días"
+ },
+ "ea08df58bfe1": {
+  "en": "Garage door lock: Unlocked → Locked",
+  "t": "Cerradura de la puerta del garaje: Sin cerrojo → Con cerrojo"
+ },
+ "f614ac324abb": {
+  "en": "Garage",
+  "t": "Garaje"
+ },
+ "fd9f55012389": {
+  "en": "Main entrance door: Unlocked → Locked",
+  "t": "Puerta de entrada principal: Sin cerrojo → Con cerrojo"
+ }
+}

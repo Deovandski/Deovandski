@@ -7,10 +7,6 @@
   "en": "Draft",
   "t": "초안"
  },
- "24bd6cfc8944": {
-  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
-  "t": "Deovandski의 GitHub 저장소 전체에서 열린 이슈와 풀 리퀘스트 전부, GitHub에서 실시간으로."
- },
  "2d9b2feecfec": {
   "en": "No open pull requests anywhere.",
   "t": "열린 풀 리퀘스트가 하나도 없어."
@@ -27,6 +23,10 @@
   "en": "{n} without builds",
   "t": "빌드 없음 {n}"
  },
+ "3b0583dec93c": {
+  "en": "This page moved to <a href=\"/tracker/#github-tracker\">Tracker</a>.",
+  "t": "이 페이지는 <a href=\"/tracker/#github-tracker\">트래커</a>로 옮겼습니다."
+ },
  "403d2f172b89": {
   "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> 열린 풀 리퀘스트가 있는 저장소"
@@ -42,10 +42,6 @@
  "54e75a80937d": {
   "en": "{n} running",
   "t": "실행 중 {n}"
- },
- "5bbf016a7838": {
-  "en": "GitHub Tracker | Deovandski",
-  "t": "GitHub 트래커 | Deovandski"
  },
  "6dd67a88b84a": {
   "en": "GitHub didn’t answer. Check your connection and try again.",
@@ -94,6 +90,10 @@
  "dea3e3aec080": {
   "en": "{n} not checked: GitHub’s hourly limit ran low.",
   "t": "{n}곳 확인 못 함: GitHub의 시간당 한도가 부족해."
+ },
+ "e10073b10dec": {
+  "en": "Moved to Tracker",
+  "t": "트래커로 옮겼습니다"
  },
  "f2a20a1a685a": {
   "en": "1 repo has a failing build on its main branch.",

@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "só os idiomas prontos para aparecer"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Instale o site como app (engrenagem › App) e um pequeno worker offline guarda algumas páginas no seu celular: o Rastreador, o guia de Sobrevivência e o seu Kit de campo, o Playground e a página do QR Code. Elas abrem sem sinal, que é justamente o objetivo de um guia de sobrevivência (e de conferir a garagem da entrada de casa). Qualquer aba que você já abriu também abre offline: a página inicial busca as abas nas próprias páginas delas, e essas são páginas como qualquer outra. O worker espera a página que você veio ver terminar de carregar e o navegador ficar ocioso, e baixa cada arquivo compartilhado uma vez, não uma vez por página. O relógio de bolso Time Keeper da aba Autor também funciona offline: o worker trata os arquivos dele como páginas, porque os nomes nunca mudam."
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "com o dia em que foi importado"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "Karaokê do Frio na Barriga"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "Checagem de inspeção"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "Uma importação de dados sou eu copiando números de uma das minhas contas para um arquivo neste repositório. Eu rodo o script na mão, olho o que ele escreveu, e commito. A build nunca chama a Steam nem o Google, então um serviço num dia ruim não consegue quebrar o site, e uma chave nunca vai parar num arquivo. A contrapartida: os números são tão frescos quanto a minha última importação. Cada cartão diz quando foi."
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "a hora em que você virou cada interruptor na página do Rastreador, de hoje e dos 2 dias anteriores"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "Os 14 sites traduzidos"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "Fotos originais não usadas são apagadas"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Eu sou o arquiteto; o Claude Code digita bastante. Toda mudança passa por um pull request que eu leio e aprovo pessoalmente, e todo commit em que o Claude trabalhou diz isso (Co-Authored-By: Claude), que é como o painel de controle da missão da aba Gestão consegue contá-los. As regras que o Claude segue moram no <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> do repositório, então também são públicas. Antes de um pull request chegar em mim, o Claude revisa o próprio trabalho: uma revisão de código que confere a mudança contra essas mesmas regras (mais o <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), e uma checagem de desempenho que gera o site e pesa cada página. Ideias e bugs são bem-vindos como <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, e meu <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> mostra tudo o que ainda está aberto, em revisão ou com build falhando em todos os meus repositórios."
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "Uma issue, um pull request"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Você abriu o capô. Respeito. É assim que o site funciona de verdade: o que gera ele, de onde vêm os números, o que o seu navegador guarda, e por que eu escolhi cada peça. Fluxogramas primeiro, palavras depois, porque eu sou arquiteto e é assim que a gente faz."
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Instale o site como app (engrenagem › App) e um pequeno worker offline guarda algumas páginas no seu celular: o guia de Sobrevivência e o seu Kit de campo, o Playground e a página do QR Code. Elas abrem sem sinal, que é justamente o objetivo de um guia de sobrevivência. Qualquer aba que você já abriu também abre offline: a página inicial busca as abas nas próprias páginas delas, e essas são páginas como qualquer outra. O worker espera a página que você veio ver terminar de carregar e o navegador ficar ocioso, e baixa cada arquivo compartilhado uma vez, não uma vez por página. O relógio de bolso Time Keeper da aba Autor também funciona offline: o worker trata os arquivos dele como páginas, porque os nomes nunca mudam."
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "(qualquer computador, sempre que o site de lore muda o Time Keeper)"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "Eu preciso de um widget"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "Eu sou o arquiteto; o Claude Code digita bastante. Toda mudança passa por um pull request que eu leio e aprovo pessoalmente, e todo commit em que o Claude trabalhou diz isso (Co-Authored-By: Claude), que é como o painel de controle da missão da aba Gestão consegue contá-los. As regras que o Claude segue moram no <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> do repositório, então também são públicas. Antes de um pull request chegar em mim, o Claude revisa o próprio trabalho: uma revisão de código que confere a mudança contra essas mesmas regras (mais o <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), e uma checagem de desempenho que gera o site e pesa cada página. Ideias e bugs são bem-vindos como <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, e meu <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> mostra tudo o que ainda está aberto, em revisão ou com build falhando em todos os meus repositórios."
  },
  "c36bdd81da72": {
   "en": "I write",

@@ -75,7 +75,8 @@ import { Content as MikuCritiqueBad } from '../../content/miku/critique-bad.md';
 import CriticAppraisal from './reusable/CriticAppraisal.astro';
 import { Content as TattooSources } from '../../content/tattoo-sources.md';
 import { Content as MentorSources } from '../../content/mentor-sources.md';
-// Life Architect's Links (#462, #481): the research behind each life hack, as text under a divider per hack.
+// Life Architect's Links (#462, #481, #554): the research behind each life hack, as text under a divider per hack, and the
+// Tracker page under #4.
 import { Content as ShisaKankoSources } from '../../content/hacks/shisa-kanko-sources.md';
 import { Content as EnergyBandwidthSources } from '../../content/hacks/energy-bandwidth-sources.md';
 import YouTube from './reusable/YouTube.astro';
@@ -468,9 +469,11 @@ const theaterLinks = {
     { href: 'http://casteloroger.blogspot.com/2011/05/verdadeira-historia-do-bar-caboclo.html', label: 'The real story of the Bar Caboclo (in Portuguese)' },
   ],
 } satisfies Record<string, LinkItem[]>;
-// Project Management's Links box: the GitHub Tracker page first (#526), then OneCalendar.
+// Life Architect's Links box, under "#4 - Externalize your conscience" (#554): the Tracker page, where that hack lives.
+const hacksTrackerLinks: LinkItem[] = [{ href: url('/tracker/'), label: 'Tracker' }];
+// Project Management's Links box: the GitHub Tracker first (#526; a FastTab on the Tracker page since #554), then OneCalendar.
 const pmLinks: LinkItem[] = [
-  { href: url('/github-tracker/'), label: 'GitHub Tracker' },
+  { href: url('/tracker/#github-tracker'), label: 'GitHub Tracker' },
   { href: 'https://www.onecalendar.nl/', label: 'OneCalendar' },
 ];
 const gymLinks: LinkItem[] = [
@@ -962,7 +965,7 @@ const { only } = Astro.props;
         <h3>GitHub Tracker</h3>
         <p>Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.</p>
         <ul class="pills">
-          <li><a href={url('/github-tracker/')}>Open the GitHub Tracker</a></li>
+          <li><a href={url('/tracker/#github-tracker')}>Open the GitHub Tracker</a></li>
         </ul>
       </li>
     </ul>
@@ -981,7 +984,14 @@ const { only } = Astro.props;
     <LinksMenu
       id="hacks-links"
       toggle="external"
-      items={[{ separator: '#3 - Shisa Kanko' }, { slot: 'shisa' }, { separator: '#5 - Energy Bandwidth' }, { slot: 'energy' }]}
+      items={[
+        { separator: '#3 - Shisa Kanko' },
+        { slot: 'shisa' },
+        { separator: '#4 - Externalize your conscience' },
+        { links: hacksTrackerLinks },
+        { separator: '#6 - Energy Bandwidth' },
+        { slot: 'energy' },
+      ]}
     >
       <SourceList slot="shisa"><ShisaKankoSources /></SourceList>
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>

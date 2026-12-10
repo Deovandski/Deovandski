@@ -207,6 +207,10 @@
   "en": "only the languages ready to show",
   "t": "सिर्फ़ वे भाषाएँ जो दिखाने को तैयार हैं"
  },
+ "26a1daa1d31c": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "साइट को ऐप की तरह इंस्टॉल करें (गियर › ऐप) और एक छोटा ऑफ़लाइन वर्कर कुछ पेज आपके फ़ोन पर रखेगा: ट्रैकर, सर्वाइवल गाइड और उसकी फ़ील्ड किट, प्लेग्राउंड और QR कोड पेज। वे बिना सिग्नल के खुलते हैं, और सर्वाइवल गाइड का यही मक़सद है (और ड्राइववे से गैराज जाँचने का भी)। जो भी टैब आपने पहले खोला है वह भी ऑफ़लाइन खुलता है: होम पेज टैब उनके अपने पेजों से लाता है, और वे भी बाक़ी पेजों जैसे ही पेज हैं। वर्कर तब तक इंतज़ार करता है जब तक आपको चाहिए पेज लोड न हो जाए और ब्राउज़र ख़ाली न हो, और हर साझा फ़ाइल एक बार डाउनलोड करता है, हर पेज के लिए एक बार नहीं। लेखक टैब की टाइम कीपर जेब घड़ी भी ऑफ़लाइन चलती है: उसकी फ़ाइलों के नाम कभी नहीं बदलते, इसलिए ऑफ़लाइन वर्कर उन्हें पेजों की तरह संभालता है।"
+ },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
   "t": "उसके पुल की तारीख़ के साथ"
@@ -270,6 +274,10 @@
  "338639d2521d": {
   "en": "Stage Fright Karaoke",
   "t": "स्टेज फ़्राइट कराओके"
+ },
+ "3393342c3226": {
+  "en": "Inspection check",
+  "t": "निरीक्षण जाँच"
  },
  "35ff7f7dbe74": {
   "en": "marked as English, until the next batch",
@@ -595,6 +603,10 @@
   "en": "\nA data pull is me copying numbers from one of my accounts into a file in this repo. I run the script by hand, look at what it wrote, and commit\n        it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:\n        the numbers are only as fresh as my last pull. Each card says when that was.\n",
   "t": "डेटा पुल तब होता है जब मैं अपने किसी अकाउंट से आँकड़े इस रिपो की एक फ़ाइल में कॉपी करता हूँ। मैं स्क्रिप्ट ख़ुद चलाता हूँ, देखता हूँ कि उसने क्या लिखा, और उसे commit करता हूँ। बिल्ड कभी Steam या Google को कॉल नहीं करता, इसलिए बुरे दिन से गुज़रती कोई सेवा साइट को तोड़ नहीं सकती, और गुप्त कुंजियाँ कभी किसी फ़ाइल में नहीं जातीं। बदले में: आँकड़े उतने ही ताज़ा हैं जितना मेरा आख़िरी पुल। हर कार्ड बताता है कब।"
  },
+ "6de53b1c1862": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before",
+  "t": "ट्रैकर पेज पर हर स्विच पलटने का समय, आज और उससे पहले के 2 दिनों का"
+ },
  "6fc69280c125": {
   "en": "The 14 translated sites",
   "t": "14 अनूदित साइटें"
@@ -911,6 +923,10 @@
   "en": "Unused original photos are deleted",
   "t": "बिना इस्तेमाल की मूल तस्वीरें हटाएँ"
  },
+ "ae6e3430e5a9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "मैं आर्किटेक्ट हूँ; Claude Code ज़्यादातर टाइपिंग करता है। हर बदलाव एक pull request से गुज़रता है जिसे मैं ख़ुद पढ़ता और merge करता हूँ, और हर commit जिसमें Claude ने मदद की वह ऐसे चिह्नित है (Co-Authored-By: Claude), इसीलिए प्रबंधन टैब का कंट्रोल रूम उन्हें गिन पाता है। Claude जिन नियमों पर चलता है वे रिपो के <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> में हैं, इसलिए वे भी सार्वजनिक हैं। pull request मुझ तक पहुँचने से पहले Claude अपना काम ख़ुद जाँचता है: एक कोड समीक्षा बदलाव को उन्हीं नियमों (और <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>) के मुक़ाबले पढ़ती है, और एक परफ़ॉर्मेंस जाँच साइट बनाकर हर पेज को तौलती है। विचारों और बग का <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> के रूप में स्वागत है, और मेरा <a href=\"/tracker/#github-tracker\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> मेरी सभी रिपॉज़िटरी में जो कुछ अब भी खुला है, रिव्यू में है या जिसका बिल्ड फ़ेल है, सब दिखाता है।"
+ },
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "एक issue, एक pull request"
@@ -991,10 +1007,6 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "आपने बोनट खोल दिया। सलाम। साइट असल में ऐसे चलती है: इसे क्या बनाता है, आँकड़े कहाँ से आते हैं, आपका ब्राउज़र क्या रखता है, और मैंने हर हिस्सा क्यों चुना। पहले डायग्राम, फिर शब्द, क्योंकि मैं आर्किटेक्ट हूँ और हम ऐसे ही करते हैं।"
  },
- "bee93984bf74": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "साइट को ऐप की तरह इंस्टॉल करें (गियर › ऐप) और एक छोटा ऑफ़लाइन वर्कर कुछ पेज आपके फ़ोन पर रखेगा: सर्वाइवल गाइड और उसकी फ़ील्ड किट, प्लेग्राउंड और QR कोड पेज। वे बिना सिग्नल के खुलते हैं, और सर्वाइवल गाइड का यही मक़सद है। जो भी टैब आपने पहले खोला है वह भी ऑफ़लाइन खुलता है: होम पेज टैब उनके अपने पेजों से लाता है, और वे भी बाक़ी पेजों जैसे ही पेज हैं। वर्कर तब तक इंतज़ार करता है जब तक आपको चाहिए पेज लोड न हो जाए और ब्राउज़र ख़ाली न हो, और हर साझा फ़ाइल एक बार डाउनलोड करता है, हर पेज के लिए एक बार नहीं। लेखक टैब की टाइम कीपर जेब घड़ी भी ऑफ़लाइन चलती है: उसकी फ़ाइलों के नाम कभी नहीं बदलते, इसलिए ऑफ़लाइन वर्कर उन्हें पेजों की तरह संभालता है।"
- },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
   "t": "(कोई भी कंप्यूटर, जब भी लोर साइट टाइम कीपर बदले)"
@@ -1042,10 +1054,6 @@
  "c311a4e6fff2": {
   "en": "I need a widget",
   "t": "मुझे एक विजेट चाहिए"
- },
- "c31226c130a3": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
-  "t": "मैं आर्किटेक्ट हूँ; Claude Code ज़्यादातर टाइपिंग करता है। हर बदलाव एक pull request से गुज़रता है जिसे मैं ख़ुद पढ़ता और merge करता हूँ, और हर commit जिसमें Claude ने मदद की वह ऐसे चिह्नित है (Co-Authored-By: Claude), इसीलिए प्रबंधन टैब का कंट्रोल रूम उन्हें गिन पाता है। Claude जिन नियमों पर चलता है वे रिपो के <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> में हैं, इसलिए वे भी सार्वजनिक हैं। pull request मुझ तक पहुँचने से पहले Claude अपना काम ख़ुद जाँचता है: एक कोड समीक्षा बदलाव को उन्हीं नियमों (और <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>) के मुक़ाबले पढ़ती है, और एक परफ़ॉर्मेंस जाँच साइट बनाकर हर पेज को तौलती है। विचारों और बग का <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> के रूप में स्वागत है, और मेरा <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> मेरी सभी रिपॉज़िटरी में जो कुछ अब भी खुला है, रिव्यू में है या जिसका बिल्ड फ़ेल है, सब दिखाता है।"
  },
  "c36bdd81da72": {
   "en": "I write",

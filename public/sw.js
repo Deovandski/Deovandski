@@ -1,8 +1,8 @@
-// Service worker: lets the installed app (and the site in Chrome) open the QR Code, Playground and Survival guide pages
+// Service worker: lets the installed app (and the site in Chrome) open the Tracker, QR Code, Playground and Survival guide pages
 // with no signal.
 //
 // What it saves on the phone:
-//   - the QR Code, Playground, Survival guide (#344) and Field kit power-save (#382) pages with everything they load (CSS, scripts, images such as the header
+//   - the Tracker (#554), QR Code, Playground, Survival guide (#344) and Field kit power-save (#382) pages with everything they load (CSS, scripts, images such as the header
 //     logo and the Whack-a-Miku sprite), and the home page
 //     with its CSS and scripts only, read from their HTML when the worker installs;
 //   - afterwards, any CSS, script or font the site loads (small, and the file names change with
@@ -23,16 +23,17 @@
 // picture included, so the watch also works offline and a new pull shows on the next visit.
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v9'; // v9: the Time Keeper's files, network first and saved (#550)
+const VERSION = 'v10'; // v10: the Tracker page offline, and its shortcut icon (#554)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
 const PLAYGROUND = new URL('playground/', SCOPE).href;
 const SURVIVAL = new URL('survival/', SCOPE).href;
 const FIELD_KIT = new URL('field-kit/', SCOPE).href; // the Field kit in power save (#382)
-const OFFLINE = [QR, PLAYGROUND, SURVIVAL, FIELD_KIT]; // pages that must work offline
+const TRACKER = new URL('tracker/', SCOPE).href; // the Inspection check, the installed app's first shortcut (#554)
+const OFFLINE = [TRACKER, QR, PLAYGROUND, SURVIVAL, FIELD_KIT]; // pages that must work offline
 const PAGES = [SCOPE.href, ...OFFLINE];
-const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/shortcut-qr-96.png', 'icons/shortcut-playground-96.png', 'favicon.png'].map(
+const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/shortcut-tracker-96.png', 'icons/shortcut-qr-96.png', 'icons/shortcut-playground-96.png', 'favicon.png'].map(
   (p) => new URL(p, SCOPE).href,
 );
 

@@ -7,10 +7,6 @@
   "en": "Draft",
   "t": "Entwurf"
  },
- "24bd6cfc8944": {
-  "en": "Every open issue and pull request across Deovandski's GitHub repos, fetched live from GitHub.",
-  "t": "Jedes offene Issue und jeder offene Pull Request in Deovandskis GitHub-Repos, live von GitHub geholt."
- },
  "2d9b2feecfec": {
   "en": "No open pull requests anywhere.",
   "t": "Nirgends offene Pull Requests."
@@ -27,6 +23,10 @@
   "en": "{n} without builds",
   "t": "{n} ohne Builds"
  },
+ "3b0583dec93c": {
+  "en": "This page moved to <a href=\"/tracker/#github-tracker\">Tracker</a>.",
+  "t": "Diese Seite ist zum <a href=\"/tracker/#github-tracker\">Tracker</a> umgezogen."
+ },
  "403d2f172b89": {
   "en": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos with open pull requests",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vbs4dsp3=\"\">🔀</span> Repos mit offenen Pull Requests"
@@ -42,10 +42,6 @@
  "54e75a80937d": {
   "en": "{n} running",
   "t": "{n} laufen"
- },
- "5bbf016a7838": {
-  "en": "GitHub Tracker | Deovandski",
-  "t": "GitHub-Tracker | Deovandski"
  },
  "6dd67a88b84a": {
   "en": "GitHub didn’t answer. Check your connection and try again.",
@@ -94,6 +90,10 @@
  "dea3e3aec080": {
   "en": "{n} not checked: GitHub’s hourly limit ran low.",
   "t": "{n} nicht geprüft: Das Stundenlimit von GitHub wurde knapp."
+ },
+ "e10073b10dec": {
+  "en": "Moved to Tracker",
+  "t": "Umgezogen zum Tracker"
  },
  "f2a20a1a685a": {
   "en": "1 repo has a failing build on its main branch.",
