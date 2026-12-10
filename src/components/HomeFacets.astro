@@ -1860,10 +1860,22 @@ const { only } = Astro.props;
 
 <style>
   .facets {
+    position: relative;
     border: 1px solid rgba(57, 197, 187, 0.25);
     border-radius: 22px;
     background: rgba(14, 22, 54, 0.6);
+  }
+  /* The frosted blur sits on a layer behind the box, not on the box itself (#552): a backdrop-filter on .facets made it
+     the frame for every position: fixed inside a tab, so the Time Keeper's panel (fixed to the screen's corner) opened
+     at the bottom of the whole tree instead, mostly off screen. */
+  .facets::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
     backdrop-filter: blur(4px);
+    pointer-events: none;
   }
 
 

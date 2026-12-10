@@ -16,6 +16,9 @@
  *           its own, so the watch speaks the page's language with nothing left to translate here; any other page
  *           loads time-keeper.html (English). Default: zh ja pt es ar ko ms th de vi it fr hi id.
  *   place   "inline" (default): the watch sits where the tag is. "corner": the bottom right corner, as on the lore site.
+ *   align   "start" (default) or "center": where an inline watch sits on its line (#552). The panel opens in the
+ *           screen's corner either way (the lore site's design), so no ancestor of the tag may carry a transform,
+ *           filter, backdrop-filter or contain: those would make it the panel's frame instead of the screen.
  *   lazy    true (default): nothing is fetched until the tag is on screen (inside a closed box, that's when it opens).
  *   style   theming: --time-keeper-bg, --time-keeper-ink, --time-keeper-line, --time-keeper-accent, --time-keeper-muted,
  *           --time-keeper-link, --time-keeper-size, --time-keeper-gap (see time-keeper.css).
@@ -28,13 +31,14 @@ interface Props {
   base: string;
   langs?: string[];
   place?: 'inline' | 'corner';
+  align?: 'start' | 'center';
   lazy?: boolean;
   style?: string;
 }
-const { base, langs = ['zh', 'ja', 'pt', 'es', 'ar', 'ko', 'ms', 'th', 'de', 'vi', 'it', 'fr', 'hi', 'id'], place = 'inline', lazy = true, style } = Astro.props;
+const { base, langs = ['zh', 'ja', 'pt', 'es', 'ar', 'ko', 'ms', 'th', 'de', 'vi', 'it', 'fr', 'hi', 'id'], place = 'inline', align = 'start', lazy = true, style } = Astro.props;
 ---
 
-<div class="time-keeper-host" data-tk-base={base} data-tk-langs={langs.join(' ')} data-tk-lazy={lazy ? '' : undefined} style={style} data-llms-skip data-llms-note="The #HusbandOutWorld Time Keeper: a pocket watch that tells the time in half timehunks">
+<div class="time-keeper-host" data-tk-base={base} data-tk-langs={langs.join(' ')} data-tk-lazy={lazy ? '' : undefined} style={[align === 'center' ? 'text-align: center' : '', style].filter(Boolean).join('; ')} data-llms-skip data-llms-note="The #HusbandOutWorld Time Keeper: a pocket watch that tells the time in half timehunks">
   <div data-tk-tag data-place={place === 'inline' ? 'inline' : undefined}></div>
 </div>
 <script is:inline>
