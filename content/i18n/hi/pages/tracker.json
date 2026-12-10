@@ -11,10 +11,6 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "जो मैं अपने दिमाग़ के बाहर ट्रैक करता हूँ, ताकि उसे क्रॉसचेक कर सकूँ, उस पर कदम उठा सकूँ, और जब भविष्य वाले मुझे याद न रहे तो उसे फिर देख सकूँ।"
  },
- "123cbe84610f": {
-  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandski के ट्रैकर: दरवाज़ों, ओवन, एक बत्ती और गैराज के लिए उनकी बाहर जाने और सोने की चेकलिस्ट, और उनकी GitHub रिपॉज़िटरी में हर खुला issue और पुल रिक्वेस्ट।"
- },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "खुले issue, पुल रिक्वेस्ट और बिल्ड, लाइव"
@@ -30,6 +26,10 @@
  "285f12c3b4c6": {
   "en": "Undo {label}",
   "t": "{label} वापस लें"
+ },
+ "2b3d465296fa": {
+  "en": "Peeta: Not checked → Checked",
+  "t": "Peeta: जाँचा नहीं → जाँच लिया"
  },
  "3189815d49c7": {
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
@@ -50,6 +50,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "ओवन: चालू → बंद"
+ },
+ "4575eec04c95": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>जाँचा नहीं"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -123,6 +127,10 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time} पर {to}"
  },
+ "b2bc0c005f30": {
+  "en": "Checked",
+  "t": "जाँच लिया"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "गैराज: खुला → बंद"
@@ -170,6 +178,10 @@
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "पिछले 3 दिन"
+ },
+ "ef516a934418": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, Peeta the cat, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandski के ट्रैकर: दरवाज़ों, बिल्ली Peeta, ओवन, एक बत्ती और गैराज के लिए उनकी बाहर जाने और सोने की चेकलिस्ट, और उनकी GitHub रिपॉज़िटरी में हर खुला issue और पुल रिक्वेस्ट।"
  },
  "f614ac324abb": {
   "en": "Garage",

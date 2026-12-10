@@ -11,10 +11,6 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "Quello che traccio fuori dalla testa, così posso ricontrollarlo, agire e riguardarlo quando il mio io del futuro non se lo ricorda."
  },
- "123cbe84610f": {
-  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
-  "t": "I tracker di Deovandski: le sue checklist Uscire e Dormire per le porte, il forno, una luce e il garage, e ogni issue e pull request aperti nei suoi repo GitHub."
- },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Issue, pull request e build aperti, in diretta"
@@ -30,6 +26,10 @@
  "285f12c3b4c6": {
   "en": "Undo {label}",
   "t": "Annulla {label}"
+ },
+ "2b3d465296fa": {
+  "en": "Peeta: Not checked → Checked",
+  "t": "Peeta: Non controllato → Controllato"
  },
  "3189815d49c7": {
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
@@ -50,6 +50,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "Forno: Acceso → Spento"
+ },
+ "4575eec04c95": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Non controllato"
  },
  "460f8cf0c02a": {
   "en": "🐙 GitHub Tracker",
@@ -123,6 +127,10 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} alle {time}"
  },
+ "b2bc0c005f30": {
+  "en": "Checked",
+  "t": "Controllato"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "Garage: Aperta → Chiusa"
@@ -170,6 +178,10 @@
  "e3d4025c8558": {
   "en": "The last 3 days",
   "t": "Gli ultimi 3 giorni"
+ },
+ "ef516a934418": {
+  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, Peeta the cat, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
+  "t": "I tracker di Deovandski: le sue checklist Uscire e Dormire per le porte, il gatto Peeta, il forno, una luce e il garage, e ogni issue e pull request aperti nei suoi repo GitHub."
  },
  "f614ac324abb": {
   "en": "Garage",

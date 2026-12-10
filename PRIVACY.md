@@ -35,7 +35,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - how many times you've seen the hype comments ("huehuehue", "39!") drift under the King of Hues at the top of the home page, a number and nothing else (`hype-comments`);
 - which of the banners for opening 10 and 20 different tabs you've already seen, so each shows only once; never which tabs you opened (`facet-milestones`);
 - that the Lust tab already showed you one of its two banners, so neither shows again; it doesn't say which one (`lust-banner-seen`);
-- the Tracker page's Inspection check: the time you flipped each switch (doors, the oven, a light, the garage), for today and the 2 days before, one save per checklist; older days are deleted (`inspection-check:going-out`, `inspection-check:sleep`);
+- the Tracker page's Inspection check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage), for today and the 2 days before, one save per checklist; older days are deleted (`inspection-check:going-out`, `inspection-check:sleep`);
 - that the installed app already showed you the "survival guide works offline" note, so it shows only once (`survival-notice`).
 
 Stats for nerds (Settings › DEBUG, `/debug/`) lists every one of
