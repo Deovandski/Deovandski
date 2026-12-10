@@ -2395,6 +2395,7 @@ It writes one tag, and once that's on screen loads `time-keeper.css`, `time-keep
 | `base` | (required) | The folder with the lore site's files, ending in `/`. Here: `public/time-keeper/`, filled by `npm run time-keeper`. |
 | `langs` | the 14 | The languages the folder has a `time-keeper.<code>.html` for; a page in one of them (its `<html lang>`) loads its own. |
 | `place` | `"inline"` | `"inline"`: the watch sits where the tag is. `"corner"`: the bottom right corner, as on the lore site. |
+| `align` | `"start"` | `"center"` centres an inline watch on its line (#552). The panel opens in the screen's corner either way, so no ancestor may carry a transform, filter, backdrop-filter or contain (they'd become its frame). |
 | `lazy` | `true` | Nothing is fetched until the tag is on screen. |
 | `style` | none | Theming: `--time-keeper-bg`, `-ink`, `-line`, `-accent`, `-muted`, `-link`, `-size`, `-gap`. |
 
