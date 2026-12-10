@@ -19,15 +19,16 @@ const sw = {
   mainDoor: { id: 'main-entrance-door', label: 'Main entrance door', from: 'Unlocked', to: 'Locked' },
   livingDoor: { id: 'living-room-door', label: 'Living room door', from: 'Unlocked', to: 'Locked' },
   livingLight: { id: 'living-room-light', label: 'Living room light', from: 'Off', to: 'On' },
+  peeta: { id: 'peeta', label: 'Peeta', from: 'Not checked', to: 'Checked' }, // the cat (#557)
   oven: { id: 'oven', label: 'Oven', from: 'On', to: 'Off' },
   kitchenDoor: { id: 'kitchen-door', label: 'Kitchen door', from: 'Unlocked', to: 'Locked' },
   garage: { id: 'garage', label: 'Garage', from: 'Open', to: 'Closed' },
 };
-const goingOut = [sw.mainDoor, sw.livingDoor, sw.livingLight, sw.oven, sw.kitchenDoor, sw.garage];
-const sleep = [sw.garage, sw.kitchenDoor, sw.oven, sw.livingDoor, sw.mainDoor];
+const goingOut = [sw.mainDoor, sw.livingDoor, sw.livingLight, sw.kitchenDoor, sw.peeta, sw.oven, sw.garage];
+const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.mainDoor];
 ---
 
-<Base title="Tracker" description="Deovandski's trackers: his Going out and Sleep checklists for the doors, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.">
+<Base title="Tracker" description="Deovandski's trackers: his Going out and Sleep checklists for the doors, Peeta the cat, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.">
   <h1>Tracker</h1>
   <p class="lede">What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.</p>
 
