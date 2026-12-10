@@ -667,10 +667,6 @@
   "en": "the new site is live in a minute or two",
   "t": "नई साइट एक-दो मिनट में लाइव"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "मेरे सार्वजनिक कानबान बोर्ड पर"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "नहीं"
@@ -1027,6 +1023,10 @@
   "en": "I need a widget",
   "t": "मुझे एक विजेट चाहिए"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "मैं आर्किटेक्ट हूँ; Claude Code ज़्यादातर टाइपिंग करता है। हर बदलाव एक pull request से गुज़रता है जिसे मैं ख़ुद पढ़ता और merge करता हूँ, और हर commit जिसमें Claude ने मदद की वह ऐसे चिह्नित है (Co-Authored-By: Claude), इसीलिए प्रबंधन टैब का कंट्रोल रूम उन्हें गिन पाता है। Claude जिन नियमों पर चलता है वे रिपो के <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> में हैं, इसलिए वे भी सार्वजनिक हैं। pull request मुझ तक पहुँचने से पहले Claude अपना काम ख़ुद जाँचता है: एक कोड समीक्षा बदलाव को उन्हीं नियमों (और <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>) के मुक़ाबले पढ़ती है, और एक परफ़ॉर्मेंस जाँच साइट बनाकर हर पेज को तौलती है। विचारों और बग का <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> के रूप में स्वागत है, और मेरा <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> मेरी सभी रिपॉज़िटरी में जो कुछ अब भी खुला है, रिव्यू में है या जिसका बिल्ड फ़ेल है, सब दिखाता है।"
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "मैं लिखता हूँ"
@@ -1062,10 +1062,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "कुंजी"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "मैं आर्किटेक्ट हूँ; Claude Code ज़्यादातर टाइपिंग करता है। हर बदलाव एक pull request से गुज़रता है जिसे मैं ख़ुद पढ़ता और merge करता हूँ, और हर commit जिसमें Claude ने मदद की वह ऐसे चिह्नित है (Co-Authored-By: Claude), इसीलिए प्रबंधन टैब का कंट्रोल रूम उन्हें गिन पाता है। Claude जिन नियमों पर चलता है वे रिपो के <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> में हैं, इसलिए वे भी सार्वजनिक हैं। pull request मुझ तक पहुँचने से पहले Claude अपना काम ख़ुद जाँचता है: एक कोड समीक्षा बदलाव को उन्हीं नियमों (और <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>) के मुक़ाबले पढ़ती है, और एक परफ़ॉर्मेंस जाँच साइट बनाकर हर पेज को तौलती है। विचारों और बग का <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">कानबान बोर्ड</a> पर स्वागत है।"
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1194,6 +1190,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "रैंक किए गए Best of the Worst वीडियो, हर एक मैंने कितनी बार देखा, और कुल योग"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "GitHub पर, ज़्यादातर Claude के ज़रिए खोले गए"
  },
  "dbea81f26b2f": {
   "en": "The game itself",

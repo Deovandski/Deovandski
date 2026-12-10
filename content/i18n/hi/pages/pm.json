@@ -3,13 +3,17 @@
   "en": "Back to Project Management",
   "t": "प्रोजेक्ट मैनेजमेंट पर वापस"
  },
+ "1622ef16f8f8": {
+  "en": "Open the GitHub Tracker",
+  "t": "GitHub Tracker खोलें"
+ },
+ "178d014e2927": {
+  "en": "Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.",
+  "t": "मेरी सभी रिपॉज़िटरी में जो कुछ अब भी खुला है या रिव्यू में है, सीधे GitHub से, और किसी भी main ब्रांच का बिल्ड फ़ेल होने पर एक लाल कार्ड।"
+ },
  "1bcc634a6428": {
   "en": "Project Management | Deovandski",
   "t": "प्रोजेक्ट मैनेजमेंट | Deovandski"
- },
- "1e607ba1abc3": {
-  "en": "I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.",
-  "t": "मैं अपने प्रोजेक्ट खुले में चलाता हूँ। ये मेरे सार्वजनिक कानबान बोर्ड हैं: आगे क्या है, क्या चल रहा है, और क्या शिप हो गया। सब कुछ जो अभी खुला है, एक साथ देखना है? हेडर में और इस टैब के लिंक बॉक्स में मौजूद GitHub ट्रैकर पेज मेरे सभी रिपॉज़िटरी के हर खुले issue और pull request को सीधे GitHub से इकट्ठा करता है।"
  },
  "614afc7d000d": {
   "en": "Project Management, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -18,6 +22,10 @@
  "7114499277dc": {
   "en": "How I keep 5+ calendars in one place: Life hack #2, Calendar bound.",
   "t": "मैं 5+ कैलेंडर एक जगह कैसे रखता हूँ: लाइफ़ हैक #2, कैलेंडर से बँधा।"
+ },
+ "7ef27e1cbfed": {
+  "en": "\nI used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through\n      Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was\n      easier to build my own.\n",
+  "t": "मैं पहले अपने प्रोजेक्ट GitHub Projects के कानबान बोर्ड पर चलाता था। वे काम के हैं, पर अब मेरी साइटों के ज़्यादातर issue Claude के ज़रिए चलते हैं, और मेरे बहुत-से टिकट एक रिपॉज़िटरी से दूसरी तक फैले होते हैं। GitHub Projects में उतनी सुविधाएँ नहीं, इसलिए अपना ख़ुद का बनाना आसान लगा।"
  },
  "d750f618567a": {
   "en": "\nAt home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on\n        the calendar; how I keep 5+ calendars in one place is Life hack #2: Calendar bound.\n",

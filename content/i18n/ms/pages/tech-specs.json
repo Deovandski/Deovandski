@@ -667,10 +667,6 @@
   "en": "the new site is live in a minute or two",
   "t": "laman baharu disiarkan dalam seminit dua"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "di papan Kanban awam saya"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "Tidak"
@@ -1027,6 +1023,10 @@
   "en": "I need a widget",
   "t": "Saya perlukan widget"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Saya arkitek; Claude Code banyak menaip. Setiap perubahan melalui pull request yang saya sendiri baca dan gabungkan, dan setiap commit yang Claude bantu ditanda begitu (Co-Authored-By: Claude), itulah sebabnya pusat kawalan tab Pengurusan dapat mengiranya. Peraturan yang Claude ikut ada dalam <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> repo, jadi ia juga awam. Sebelum pull request sampai kepada saya, Claude menyemak kerjanya sendiri: semakan kod membaca perubahan berbanding peraturan yang sama (serta <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), dan pemeriksaan prestasi membina laman dan menimbang setiap halaman. Idea dan pepijat dialu-alukan sebagai <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, dan <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> saya menunjukkan semua yang masih terbuka, dalam semakan atau gagal dibina merentas semua repo saya."
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "Saya menulis"
@@ -1062,10 +1062,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "Kunci"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "Saya arkitek; Claude Code banyak menaip. Setiap perubahan melalui pull request yang saya sendiri baca dan gabungkan, dan setiap commit yang Claude bantu ditanda begitu (Co-Authored-By: Claude), itulah sebabnya pusat kawalan tab Pengurusan dapat mengiranya. Peraturan yang Claude ikut ada dalam <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> repo, jadi ia juga awam. Sebelum pull request sampai kepada saya, Claude menyemak kerjanya sendiri: semakan kod membaca perubahan berbanding peraturan yang sama (serta <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), dan pemeriksaan prestasi membina laman dan menimbang setiap halaman. Idea dan pepijat dialu-alukan di <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">papan Kanban</a>."
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1194,6 +1190,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "video Best of the Worst yang disenaraikan, dengan berapa kali saya menonton setiap satu, serta jumlahnya"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "di GitHub, kebanyakannya dibuka melalui Claude"
  },
  "dbea81f26b2f": {
   "en": "The game itself",
