@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "Folder menentukan di mana ia muncul"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "Membekalkan <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Penulis</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "Bagaimana perubahan yang memperlahankan ditangkap"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "Pengepala, pengaki dan Tetapan ditulis sekali dan setiap halaman menggunakannya. Satu folder fail Markdown menjadi satu tab. Halaman ialah fail. Dan ia mengeluarkan HTML biasa, iaitu tepat apa yang skrip terjemahan saya perlukan. Susunan yang sama dengan laman saya yang lain, jadi apa yang dipelajari dalam satu repo boleh digunakan dalam repo yang lain."
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "Time Keeper laman lore seadanya: skrip, helaian gaya, data, HTML dalam setiap bahasa, dan gambar jam poket"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Anda membuka bonet. Hormat. Beginilah laman ini sebenarnya berjalan: apa yang membinanya, dari mana datangnya angka, apa yang disimpan pelayar anda, dan kenapa saya memilih setiap bahagian. Rajah dahulu, kata-kata kemudian, kerana saya seorang arkitek dan itulah cara kami."
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Pasang laman ini sebagai aplikasi (gear › Aplikasi) dan pekerja luar talian yang kecil akan menyimpan beberapa halaman di telefon anda: panduan Survival dan kit lapangannya, Taman Permainan dan halaman kod QR. Ia dibuka tanpa isyarat, dan itulah tujuan panduan survival. Mana-mana tab yang pernah anda buka juga dibuka luar talian: halaman utama mengambil tab daripada halaman mereka sendiri, dan itu juga halaman seperti yang lain. Pekerja itu menunggu sehingga halaman yang anda perlukan selesai dimuatkan dan pelayar terluang, dan ia memuat turun setiap fail kongsi sekali, bukan sekali bagi setiap halaman. Jam poket Time Keeper di tab Penulis juga berfungsi luar talian: pekerja itu melayan failnya seperti halaman kerana namanya tidak pernah berubah."
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(mana-mana komputer, setiap kali laman lore mengubah Time Keeper)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "apa yang berubah, keputusan yang dibuat, apa yang tinggal untuk saya"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "Itulah akhir lawatan. Ada soalan, atau rasa saya pilih salah? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Beritahu saya</a>. Seluruh kod <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">ada di GitHub</a>, huehuehue."
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "Saya menyemak"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "apa-apa yang disunting dengan tangan (keperluan baharu ialah pilihan baharu dalam repo lore); tiada apa diambil dari laman lore bila halaman dibuka"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "tarikh jam anda tamat, hanya jika anda menanda \"Ingat jam saya\" (jawapan anda tidak pernah disimpan)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "seluruh ladang"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Pasang laman ini sebagai aplikasi (gear › Aplikasi) dan pekerja luar talian yang kecil akan menyimpan beberapa halaman di telefon anda: panduan Survival dan kit lapangannya, Taman Permainan dan halaman kod QR. Ia dibuka tanpa isyarat, dan itulah tujuan panduan survival. Mana-mana tab yang pernah anda buka juga dibuka luar talian: halaman utama mengambil tab daripada halaman mereka sendiri, dan itu juga halaman seperti yang lain. Pekerja itu menunggu sehingga halaman yang anda perlukan selesai dimuatkan dan pelayar terluang, dan ia memuat turun setiap fail kongsi sekali, bukan sekali bagi setiap halaman."
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Pengerahan juga memeriksa tiga perkara dalam perjalanan: ia memberi amaran jika ada gambar yang masih mempunyai lokasi, ia menulis dalam ringkasan larian berapa banyak setiap bahasa sudah diterjemah, dan ia menimbang setiap halaman berbanding bajet prestasi. Tiada satu pun yang menyekat pengerahan. Binaan yang rosak menyekat, dan itulah tujuannya: pada 29 November 2026, pengepala JPEG yang rosak menyekat pengerahan laman sehingga ia dibaiki. Laman lama lebih baik daripada laman yang rosak."
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "Anda membuka halaman utama"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "laman lore #HusbandOutWorld, yang menerbitkan Time Keepernya untuk laman lain (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

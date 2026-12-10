@@ -17,7 +17,8 @@
     "takeout": "node scripts/takeout.mjs",
     "github": "node scripts/github-stats.mjs",
     "foodie": "node scripts/foodie.mjs",
-    "mal": "node scripts/mal-anime.mjs"
+    "mal": "node scripts/mal-anime.mjs",
+    "time-keeper": "node scripts/time-keeper.mjs"
   },
   "repository": {
     "type": "git",

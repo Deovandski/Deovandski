@@ -1,0 +1,584 @@
+{
+ "_about": "The Time Keeper of #HusbandOutWorld as data, for other sites and games (issue #216: Deovandski.com, Sinoi the Fisherman, the Vraki West March campaign). Written by the build (tools/time_keeper.py), never by hand: the names, what each compares to and the colours come from Legacy/Behind The Scenes/Spreadsheets/World Calendar & UOM.xlsx › UOM. A day is 16 half timehunks of 90 minutes; the first begins 'start' minutes after midnight and each one's 'from' is worked out from there (the workbook's own 'compare' is the author's wording, with its ~). 'colors' are the two ends of the row's colour strip. 'dial' is where the coloured ring is inside 'picture', in the picture's own pixels (centre, inner and outer edge); on it the first half timehunk starts at 6 o’clock and they run clockwise. 'files' are what a website needs to show the same pocket watch (how: the top of the script). 'languages' are the same words in the website's other languages, in the same order.",
+ "title": "Time Keeper",
+ "start": 360,
+ "minutes": 90,
+ "hunks": [
+  {
+   "n": 0,
+   "name": "Sunnalow",
+   "part": "Daytime",
+   "compare": "~6am - ~7:30am",
+   "from": 360,
+   "colors": [
+    "#f0f049",
+    "#afaf37"
+   ]
+  },
+  {
+   "n": 1,
+   "name": "Sunnahigh",
+   "part": "Daytime",
+   "compare": "~7:30am - ~9am",
+   "from": 450,
+   "colors": [
+    "#f0f049",
+    "#afaf37"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Sunnilow",
+   "part": "Daytime",
+   "compare": "~9am - ~10:30am",
+   "from": 540,
+   "colors": [
+    "#e2c156",
+    "#d5ac63"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Sunnihigh",
+   "part": "Daytime",
+   "compare": "~10:30am - ~12pm",
+   "from": 630,
+   "colors": [
+    "#e2c156",
+    "#d5ac63"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Sunnolow",
+   "part": "Daytime",
+   "compare": "~12pm - ~1:30pm",
+   "from": 720,
+   "colors": [
+    "#c16f44",
+    "#ffd98a"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Sunnohigh",
+   "part": "Daytime",
+   "compare": "~1:30pm - ~3pm",
+   "from": 810,
+   "colors": [
+    "#c16f44",
+    "#ffd98a"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Sunnulow",
+   "part": "Daytime",
+   "compare": "~3pm - ~4:30pm",
+   "from": 900,
+   "colors": [
+    "#f4856b",
+    "#ffdaab"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Sunnuhigh",
+   "part": "Daytime",
+   "compare": "~4:30pm - ~6pm",
+   "from": 990,
+   "colors": [
+    "#f4856b",
+    "#ffdaab"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Monnalow",
+   "part": "Nighttime",
+   "compare": "~6pm - ~7:30pm",
+   "from": 1080,
+   "colors": [
+    "#74c594",
+    "#a2ffda"
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Monnahigh",
+   "part": "Nighttime",
+   "compare": "~7:30pm - ~9pm",
+   "from": 1170,
+   "colors": [
+    "#74c594",
+    "#a2ffda"
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Monnilow",
+   "part": "Nighttime",
+   "compare": "~9pm - ~10:30pm",
+   "from": 1260,
+   "colors": [
+    "#1d6358",
+    "#4d9da2"
+   ]
+  },
+  {
+   "n": 11,
+   "name": "Monnihigh",
+   "part": "Nighttime",
+   "compare": "~10:30pm - ~12am",
+   "from": 1350,
+   "colors": [
+    "#1d6358",
+    "#4d9da2"
+   ]
+  },
+  {
+   "n": 12,
+   "name": "Monnolow",
+   "part": "Nighttime",
+   "compare": "~12am - ~1:30am",
+   "from": 0,
+   "colors": [
+    "#35977f",
+    "#526f6c"
+   ]
+  },
+  {
+   "n": 13,
+   "name": "Monnohigh",
+   "part": "Nighttime",
+   "compare": "~1:30am - ~3am",
+   "from": 90,
+   "colors": [
+    "#35977f",
+    "#526f6c"
+   ]
+  },
+  {
+   "n": 14,
+   "name": "Monnulow",
+   "part": "Nighttime",
+   "compare": "~3am - ~4:30am",
+   "from": 180,
+   "colors": [
+    "#2b86c6",
+    "#0c2a46"
+   ]
+  },
+  {
+   "n": 15,
+   "name": "Monnuhigh",
+   "part": "Nighttime",
+   "compare": "~4:30am - ~6am",
+   "from": 270,
+   "colors": [
+    "#2b86c6",
+    "#0c2a46"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "https://www.husbandoutworld.com/media/60a25b561c3ba4-t.webp",
+  "full": "https://www.husbandoutworld.com/media/60a25b561c3ba4.webp",
+  "w": 1796,
+  "h": 2400,
+  "alt": "The Time Keeper: a silver pocket watch on a stand, its dial a ring of eight coloured timehunks, from yellow at the bottom left round to navy blue at the bottom right."
+ },
+ "dial": {
+  "cx": 795,
+  "cy": 1267,
+  "inner": 300,
+  "outer": 739
+ },
+ "more": {
+  "url": "https://www.husbandoutworld.com/lore/the-world/",
+  "label": "How to read a Time Keeper"
+ },
+ "words": {
+  "title": "Time Keeper",
+  "open": "Time Keeper: what time is it in half timehunks?",
+  "close": "Close",
+  "now": "Right now it is",
+  "picked": "Half timehunk",
+  "back": "Back to the time right now",
+  "name": "Half Timehunk",
+  "compare": "Comparison",
+  "note": "It goes by your device’s clock. Nothing is saved or sent."
+ },
+ "files": {
+  "html": "https://www.husbandoutworld.com/data/time-keeper.html",
+  "script": "https://www.husbandoutworld.com/js/time-keeper.js",
+  "styles": "https://www.husbandoutworld.com/css/time-keeper.css",
+  "example": "https://www.husbandoutworld.com/data/time-keeper-example.html"
+ },
+ "languages": {
+  "zh": {
+   "title": "泰姆基珀",
+   "parts": [
+    "白天",
+    "夜晚"
+   ],
+   "hunks": [
+    "苏纳洛",
+    "苏纳海",
+    "苏尼洛",
+    "苏尼海",
+    "苏诺洛",
+    "苏诺海",
+    "苏努洛",
+    "苏努海",
+    "蒙纳洛",
+    "蒙纳海",
+    "蒙尼洛",
+    "蒙尼海",
+    "蒙诺洛",
+    "蒙诺海",
+    "蒙努洛",
+    "蒙努海"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.zh.html"
+  },
+  "ja": {
+   "title": "タイムキーパー",
+   "parts": [
+    "昼",
+    "夜"
+   ],
+   "hunks": [
+    "サンナロウ",
+    "サンナハイ",
+    "サンニロウ",
+    "サンニハイ",
+    "サンノロウ",
+    "サンノハイ",
+    "サンヌロウ",
+    "サンヌハイ",
+    "モナロウ",
+    "モナハイ",
+    "モニロウ",
+    "モニハイ",
+    "モノロウ",
+    "モノハイ",
+    "モヌロウ",
+    "モヌハイ"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.ja.html"
+  },
+  "pt": {
+   "title": "Time Keeper",
+   "parts": [
+    "Dia",
+    "Noite"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.pt.html"
+  },
+  "es": {
+   "title": "Time Keeper",
+   "parts": [
+    "Día",
+    "Noche"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.es.html"
+  },
+  "ar": {
+   "title": "تايم كيبر",
+   "parts": [
+    "النهار",
+    "الليل"
+   ],
+   "hunks": [
+    "سونالو (Sunnalow)",
+    "سوناهاي (Sunnahigh)",
+    "سونيلو (Sunnilow)",
+    "سونيهاي (Sunnihigh)",
+    "سونولو (Sunnolow)",
+    "سونوهاي (Sunnohigh)",
+    "سونولو (Sunnulow)",
+    "سونوهاي (Sunnuhigh)",
+    "مونالو (Monnalow)",
+    "موناهاي (Monnahigh)",
+    "مونيلو (Monnilow)",
+    "مونيهاي (Monnihigh)",
+    "مونولو (Monnolow)",
+    "مونوهاي (Monnohigh)",
+    "مونولو (Monnulow)",
+    "مونوهاي (Monnuhigh)"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.ar.html"
+  },
+  "ko": {
+   "title": "타임 키퍼",
+   "parts": [
+    "낮",
+    "밤"
+   ],
+   "hunks": [
+    "순나로",
+    "순나하이",
+    "순니로",
+    "순니하이",
+    "순노로",
+    "순노하이",
+    "순누로",
+    "순누하이",
+    "몬나로",
+    "몬나하이",
+    "몬니로",
+    "몬니하이",
+    "몬노로",
+    "몬노하이",
+    "몬누로",
+    "몬누하이"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.ko.html"
+  },
+  "ms": {
+   "title": "Time Keeper",
+   "parts": [
+    "Siang",
+    "Malam"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.ms.html"
+  },
+  "th": {
+   "title": "ไทม์คีปเปอร์",
+   "parts": [
+    "กลางวัน",
+    "กลางคืน"
+   ],
+   "hunks": [
+    "ซันนาโลว์",
+    "ซันนาไฮ",
+    "ซันนิโลว์",
+    "ซันนีไฮ",
+    "ซันโนโลว์",
+    "ซันโนไฮ",
+    "ซันนุโลว์",
+    "ซันนูไฮ",
+    "มอนนาโลว์",
+    "มอนนาไฮ",
+    "มอนนีโลว์",
+    "มอนนีไฮ",
+    "มอนโนโลว์",
+    "มอนโนไฮ",
+    "มอนนูโลว์",
+    "มอนนูไฮ"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.th.html"
+  },
+  "de": {
+   "title": "Time Keeper",
+   "parts": [
+    "Tag",
+    "Nacht"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.de.html"
+  },
+  "vi": {
+   "title": "Time Keeper",
+   "parts": [
+    "Ban ngày",
+    "Ban đêm"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.vi.html"
+  },
+  "it": {
+   "title": "Time Keeper",
+   "parts": [
+    "Giorno",
+    "Notte"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.it.html"
+  },
+  "fr": {
+   "title": "Time Keeper",
+   "parts": [
+    "Jour",
+    "Nuit"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.fr.html"
+  },
+  "hi": {
+   "title": "टाइम कीपर",
+   "parts": [
+    "दिन",
+    "रात"
+   ],
+   "hunks": [
+    "सुन्नालो",
+    "सुन्नाहाई",
+    "सुन्निलो",
+    "सुन्निहाई",
+    "सुन्नोलो",
+    "सुन्नोहाई",
+    "सुन्नुलो",
+    "सुन्नुहाई",
+    "मोनालो",
+    "मोनाहाई",
+    "मोनिलो",
+    "मोनिहाई",
+    "मोनोलो",
+    "मोनोहाई",
+    "मोनुलो",
+    "मोनुहाई"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.hi.html"
+  },
+  "id": {
+   "title": "Time Keeper",
+   "parts": [
+    "Siang",
+    "Malam"
+   ],
+   "hunks": [
+    "Sunnalow",
+    "Sunnahigh",
+    "Sunnilow",
+    "Sunnihigh",
+    "Sunnolow",
+    "Sunnohigh",
+    "Sunnulow",
+    "Sunnuhigh",
+    "Monnalow",
+    "Monnahigh",
+    "Monnilow",
+    "Monnihigh",
+    "Monnolow",
+    "Monnohigh",
+    "Monnulow",
+    "Monnuhigh"
+   ],
+   "html": "https://www.husbandoutworld.com/data/time-keeper.id.html"
+  }
+ }
+}

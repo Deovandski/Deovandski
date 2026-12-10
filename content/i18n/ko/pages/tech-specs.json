@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "어디에 나올지는 폴더가 정해"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "쓰이는 곳 <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">작가</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "느려지는 변경을 잡아내는 법"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "헤더, 푸터, 설정은 한 번만 쓰고 모든 페이지가 같이 써. Markdown 파일이 든 폴더 하나가 탭 하나가 돼. 페이지는 파일이야. 게다가 평범한 HTML을 뱉어 내는데, 그게 바로 내 번역 스크립트에 필요한 거야. 내 다른 사이트들과 같은 스택이라서, 한 저장소에서 배운 건 다른 데서도 써먹을 수 있어."
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "설정 사이트의 타임 키퍼 그대로: 스크립트, 스타일시트, 데이터, 모든 언어의 HTML, 회중시계 그림"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "보닛을 열었구나. 존경해. 이게 이 사이트가 실제로 돌아가는 방식이야: 무엇이 사이트를 만드는지, 숫자는 어디서 오는지, 네 브라우저가 무엇을 보관하는지, 그리고 내가 왜 각 부품을 골랐는지. 흐름도가 먼저, 말은 나중. 난 아키텍트니까, 우린 그렇게 일해."
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "사이트를 앱으로 설치하면(톱니바퀴 › 앱), 작은 오프라인 워커가 몇몇 페이지를 네 휴대폰에 보관해 둬: 서바이벌 가이드와 그 필드 키트, 플레이그라운드, QR 코드 페이지. 신호가 없어도 열리는데, 그게 바로 서바이벌 가이드의 존재 이유지. 전에 열었던 탭도 오프라인에서 열려: 홈페이지가 탭을 각자의 페이지에서 가져오고, 그 페이지들도 다른 페이지와 똑같으니까. 워커는 네가 찾아온 페이지가 다 열리고 브라우저가 한가해질 때까지 기다리고, 공유 파일은 페이지마다가 아니라 한 번만 내려받아. 작가 탭의 타임 키퍼 회중시계도 오프라인으로 작동해. 파일 이름이 바뀌지 않으니 오프라인 워커가 페이지처럼 다뤄."
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(어느 컴퓨터든, 설정 사이트가 타임 키퍼를 바꿀 때마다)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "뭐가 바뀌었는지, 내린 판단, 내게 남은 일"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> 타임 키퍼"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "투어는 여기까지. 질문이 있거나, 내 선택이 틀렸다고 생각해? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">말해 줘</a>. 코드는 전부 <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">GitHub에 있어</a>, huehuehue."
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "내가 리뷰"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "손으로 고친 것 (새로운 필요는 설정 저장소의 새 옵션이 돼); 페이지를 열 때 설정 사이트에서 가져오는 건 없어"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "네 시계가 다 되는 날짜, \"내 시계 기억하기\"를 체크했을 때만(답변은 절대 저장하지 않음)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "농장 전체"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "사이트를 앱으로 설치하면(톱니바퀴 › 앱), 작은 오프라인 워커가 몇몇 페이지를 네 휴대폰에 보관해 둬: 서바이벌 가이드와 그 필드 키트, 플레이그라운드, QR 코드 페이지. 신호가 없어도 열리는데, 그게 바로 서바이벌 가이드의 존재 이유지. 전에 열었던 탭도 오프라인에서 열려: 홈페이지가 탭을 각자의 페이지에서 가져오고, 그 페이지들도 다른 페이지와 똑같으니까. 워커는 네가 찾아온 페이지가 다 열리고 브라우저가 한가해질 때까지 기다리고, 공유 파일은 페이지마다가 아니라 한 번만 내려받아."
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "배포는 가는 길에 세 가지도 확인해: 아직 위치 정보가 남은 사진이 있으면 경고하고, 각 언어가 얼마나 번역됐는지 실행 요약에 적고, 모든 페이지를 성능 예산과 비교해 무게를 재. 이 중 어떤 것도 배포를 막지는 않아. 막는 건 빌드 실패고, 그게 핵심이야: 2026년 11월 29일, 깨진 JPEG 헤더 하나가 고쳐질 때까지 사이트 배포를 막았어. 깨진 사이트보다는 오래된 사이트가 나아."
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "네가 홈페이지를 열어"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "#HusbandOutWorld 설정 사이트. 자기 타임 키퍼를 다른 사이트용으로 공개해 (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

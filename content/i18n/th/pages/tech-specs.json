@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "โฟลเดอร์กำหนดว่ามันจะแสดงที่ไหน"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "ป้อนให้ <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">นักเขียน</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "การเปลี่ยนแปลงที่ทำให้ช้าถูกจับได้อย่างไร"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "ส่วนหัว ส่วนท้าย และการตั้งค่าเขียนครั้งเดียวแล้วทุกหน้าใช้ร่วมกัน โฟลเดอร์ไฟล์ Markdown หนึ่งโฟลเดอร์กลายเป็นหนึ่งแท็บ หน้าคือไฟล์ และมันพ่น HTML ธรรมดาออกมา ซึ่งตรงกับที่สคริปต์แปลของผมต้องการพอดี ชุดเดียวกับเว็บไซต์อื่นๆ ของผม สิ่งที่เรียนรู้ในรีโปหนึ่งจึงใช้ได้ในอีกรีโป"
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "ไทม์คีปเปอร์ของเว็บไซต์โลกตามที่เป็น: สคริปต์ สไตล์ชีต ข้อมูล HTML ทุกภาษา และรูปนาฬิกาพก"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "คุณเปิดฝากระโปรงแล้ว ขอคารวะ นี่คือวิธีที่เว็บไซต์ทำงานจริงๆ: อะไรสร้างมันขึ้นมา ตัวเลขมาจากไหน เบราว์เซอร์ของคุณเก็บอะไรไว้ และทำไมผมถึงเลือกแต่ละชิ้น แผนภาพมาก่อน คำอธิบายตามหลัง เพราะผมเป็นสถาปนิก และพวกเราทำแบบนั้น"
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "ติดตั้งเว็บไซต์เป็นแอป (เฟือง › แอป) แล้วเวิร์กเกอร์ออฟไลน์ตัวเล็กจะเก็บบางหน้าไว้ในโทรศัพท์ของคุณ: คู่มือเอาชีวิตรอดและชุดอุปกรณ์ภาคสนาม เพลย์กราวด์ และหน้าคิวอาร์โค้ด หน้าเหล่านี้เปิดได้โดยไม่มีสัญญาณ และนั่นคือจุดประสงค์ของคู่มือเอาชีวิตรอด แท็บไหนที่คุณเคยเปิดก็เปิดได้แบบออฟไลน์เช่นกัน: หน้าแรกดึงแท็บจากหน้าของมันเอง และหน้าเหล่านั้นก็เป็นหน้าเหมือนหน้าอื่นๆ เวิร์กเกอร์จะรอจนหน้าที่คุณต้องการโหลดเสร็จและเบราว์เซอร์ว่าง และดาวน์โหลดไฟล์ที่ใช้ร่วมกันแต่ละไฟล์ครั้งเดียว ไม่ใช่ครั้งละหน้า นาฬิกาพกไทม์คีปเปอร์ในแท็บนักเขียนก็ใช้ออฟไลน์ได้ เพราะชื่อไฟล์ไม่เคยเปลี่ยน ตัวทำงานออฟไลน์จึงดูแลไฟล์พวกนั้นเหมือนหน้าเว็บ"
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(คอมพิวเตอร์เครื่องไหนก็ได้ ทุกครั้งที่เว็บไซต์โลกเปลี่ยนไทม์คีปเปอร์)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "อะไรเปลี่ยน การตัดสินใจที่ทำ และอะไรเหลือให้ผม"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> ไทม์คีปเปอร์"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "ทัวร์จบแค่นี้ มีคำถาม หรือคิดว่าผมเลือกผิด? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">บอกผม</a> โค้ดทั้งหมด <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">อยู่บน GitHub</a> huehuehue"
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "ผมรีวิว"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "สิ่งที่แก้ด้วยมือ (ความต้องการใหม่คือตัวเลือกใหม่ในรีโปของโลก) และไม่มีการดึงอะไรจากเว็บไซต์โลกตอนเปิดหน้า"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "วันที่นาฬิกาของคุณหมดเวลา เฉพาะเมื่อคุณติ๊ก \"จำนาฬิกาของฉัน\" (ไม่เคยบันทึกคำตอบของคุณ)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "ทั้งฟาร์ม"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "ติดตั้งเว็บไซต์เป็นแอป (เฟือง › แอป) แล้วเวิร์กเกอร์ออฟไลน์ตัวเล็กจะเก็บบางหน้าไว้ในโทรศัพท์ของคุณ: คู่มือเอาชีวิตรอดและชุดอุปกรณ์ภาคสนาม เพลย์กราวด์ และหน้าคิวอาร์โค้ด หน้าเหล่านี้เปิดได้โดยไม่มีสัญญาณ และนั่นคือจุดประสงค์ของคู่มือเอาชีวิตรอด แท็บไหนที่คุณเคยเปิดก็เปิดได้แบบออฟไลน์เช่นกัน: หน้าแรกดึงแท็บจากหน้าของมันเอง และหน้าเหล่านั้นก็เป็นหน้าเหมือนหน้าอื่นๆ เวิร์กเกอร์จะรอจนหน้าที่คุณต้องการโหลดเสร็จและเบราว์เซอร์ว่าง และดาวน์โหลดไฟล์ที่ใช้ร่วมกันแต่ละไฟล์ครั้งเดียว ไม่ใช่ครั้งละหน้า"
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "การดีพลอยยังตรวจสามอย่างระหว่างทาง: เตือนหากมีรูปที่ยังมีตำแหน่งอยู่ เขียนในสรุปการรันว่าแต่ละภาษาแปลไปเท่าไร และชั่งน้ำหนักทุกหน้าเทียบกับงบประมาณประสิทธิภาพ ไม่มีอันไหนหยุดการดีพลอย บิลด์ที่พังต่างหากที่หยุด และนั่นคือจุดประสงค์: เมื่อวันที่ 29 พฤศจิกายน 2026 ส่วนหัว JPEG ที่เสียทำให้การดีพลอยเว็บไซต์หยุดจนกว่าจะแก้ เว็บไซต์เก่าดีกว่าเว็บไซต์ที่พัง"
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "คุณเปิดหน้าแรก"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "เว็บไซต์โลกของ #HusbandOutWorld ซึ่งเผยแพร่ไทม์คีปเปอร์ของตัวเองให้เว็บไซต์อื่นใช้ (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

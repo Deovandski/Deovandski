@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "المجلد يقرّر أين تظهر"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "يغذّي <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">كاتب</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "كيف يُكتشف التغيير الذي يُبطئ"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "الترويسة والتذييل والإعدادات تُكتب مرة واحدة وتستخدمها كل صفحة. مجلد من ملفات Markdown يصير تبويبًا. الصفحات ملفات. ويُخرج HTML عاديًا، وهو تمامًا ما يحتاجه سكربت الترجمة لديّ. المجموعة نفسها في مواقعي الأخرى، فما يُتعلّم في مستودع يصلح في الآخر."
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "تايم كيبر من موقع العالم كما هو: سكربته وورقة أنماطه وبياناته وHTML بكل لغة وصورة ساعة الجيب"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "لقد فتحت غطاء المحرّك. احترامي. هكذا يعمل الموقع فعلًا: ما الذي يبنيه، ومن أين تأتي الأرقام، وما الذي يحتفظ به متصفحك، ولماذا اخترت كل قطعة. المخططات أولًا والكلام بعدها، لأنني مهندس معماري وهكذا نفعل."
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "ثبّت الموقع كتطبيق (الترس › التطبيق) وسيحتفظ عامل صغير دون اتصال ببعض الصفحات على هاتفك: دليل النجاة وعدّته الميدانية، وساحة اللعب، وصفحة رمز QR. تُفتح بلا إشارة، وهذا هو الغرض من دليل النجاة. أي تبويب فتحته من قبل يُفتح أيضًا دون اتصال: الصفحة الرئيسية تجلب التبويبات من صفحاتها الخاصة، وهي صفحات كغيرها. ينتظر العامل حتى تنتهي الصفحة التي تحتاجها من التحميل ويتفرّغ المتصفح، وينزّل كل ملف مشترك مرة واحدة، لا مرة لكل صفحة. ساعة الجيب تايم كيبر في تبويب الكاتب تعمل دون اتصال أيضًا: يعامل العامل ملفاتها كالصفحات لأن أسماءها لا تتغير أبدًا."
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(أي حاسوب، كلما غيّر موقع العالم تايم كيبر)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "ما تغيّر، والقرارات المتّخذة، وما بقي عليّ"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> تايم كيبر"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "هذه نهاية الجولة. لديك أسئلة، أو تظن أنني اخترت خطأ؟ <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">أخبرني</a>. الكود كله <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">على GitHub</a>، huehuehue."
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "أراجع"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "أي تعديل يدوي (أي حاجة جديدة تصبح خيارًا جديدًا في مستودع العالم)؛ لا يُجلب شيء من موقع العالم عند فتح الصفحة"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "التاريخ الذي تنفد فيه ساعتك، فقط إن حدّدت \"تذكّر ساعتي\" (إجاباتك لا تُحفظ أبدًا)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "المزرعة كاملة"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "ثبّت الموقع كتطبيق (الترس › التطبيق) وسيحتفظ عامل صغير دون اتصال ببعض الصفحات على هاتفك: دليل النجاة وعدّته الميدانية، وساحة اللعب، وصفحة رمز QR. تُفتح بلا إشارة، وهذا هو الغرض من دليل النجاة. أي تبويب فتحته من قبل يُفتح أيضًا دون اتصال: الصفحة الرئيسية تجلب التبويبات من صفحاتها الخاصة، وهي صفحات كغيرها. ينتظر العامل حتى تنتهي الصفحة التي تحتاجها من التحميل ويتفرّغ المتصفح، وينزّل كل ملف مشترك مرة واحدة، لا مرة لكل صفحة."
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "يفحص النشر أيضًا ثلاثة أشياء في طريقه: يحذّر إن بقي في أي صورة موقع جغرافي، ويكتب في ملخّص التشغيل مقدار ما تُرجم من كل لغة، ويزن كل صفحة مقابل ميزانية الأداء. لا شيء من ذلك يوقف النشر. أما البناء المعطوب فيوقفه، وهذا هو المقصود: في 29 نوفمبر 2026، أوقف رأس JPEG تالف نشر الموقع حتى أُصلح. موقع قديم خير من موقع معطوب."
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "تفتح الصفحة الرئيسية"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "موقع عالم #HusbandOutWorld، الذي ينشر تايم كيبر الخاص به للمواقع الأخرى (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

@@ -20,6 +20,7 @@ import bateia from '../../content/family/bateia.json';
 import ChurrascoRite from './reusable/ChurrascoRite.astro';
 import church from '../../content/churrasco/church.json';
 import PortalCard from './reusable/PortalCard.astro';
+import TimeKeeper from './reusable/TimeKeeper.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
 import ShisaKanko from './reusable/ShisaKanko.astro';
 import BombDeck from './reusable/BombDeck.astro';
@@ -177,10 +178,17 @@ const dishes =
 }
 {
   id === 'hoow-playground' && (
-    <PortalCard
-      href="https://www.husbandoutworld.com/playground/"
-      cta="Open the Playground"
-    />
+    <Fragment>
+      <PortalCard
+        href="https://www.husbandoutworld.com/playground/"
+        cta="Open the Playground"
+      />
+      {/* The lore site's Time Keeper pocket watch, under the Playground link (#550): copied in by npm run time-keeper. */}
+      <TimeKeeper
+        base={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}time-keeper/`}
+        style="--time-keeper-bg: var(--night-2, #0e1636); --time-keeper-ink: var(--text, #e6edf3); --time-keeper-line: rgba(57, 197, 187, 0.35); --time-keeper-accent: var(--teal, #39c5bb); --time-keeper-muted: var(--muted, #9aa8bb); --time-keeper-link: var(--teal, #39c5bb); --time-keeper-size: 4.5rem; margin-top: 1rem;"
+      />
+    </Fragment>
   )
 }
 {id === 'field-kit' && <SurvivalKit />}

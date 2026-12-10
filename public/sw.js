@@ -18,8 +18,12 @@
 // (The QR Code and Playground pages used to open from the saved copy first, which showed the old version
 // after a deploy: #220.)
 //
+// The Time Keeper (#550): the #HusbandOutWorld pocket watch's files in /time-keeper/ (copied in from the lore site by
+// npm run time-keeper, so their names never change) come from the network first, like pages, and are saved once seen,
+// picture included, so the watch also works offline and a new pull shows on the next visit.
+//
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v8'; // v8: tabs fetched from their own pages are pages too (#406)
+const VERSION = 'v9'; // v9: the Time Keeper's files, network first and saved (#550)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
@@ -126,8 +130,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== SCOPE.origin || !url.href.startsWith(SCOPE.href)) return; // other websites: hands off
 
-  // A page: opened (navigate) or fetched by the home page for a tab. Every page's address ends in "/".
-  if (request.mode === 'navigate' || url.pathname.endsWith('/')) {
+  // A page: opened (navigate) or fetched by the home page for a tab. Every page's address ends in "/". The Time Keeper's
+  // files keep the same names from pull to pull, so they're treated like pages: network first, saved for offline.
+  if (request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.startsWith(new URL('time-keeper/', SCOPE).pathname)) {
     const key = pageKey(url);
     event.respondWith(networkFirst(request, key));
     return;
