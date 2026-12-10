@@ -671,10 +671,6 @@
   "en": "the new site is live in a minute or two",
   "t": "새 사이트가 1~2분 안에 올라가"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "내 공개 칸반 보드에"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "아니"
@@ -1031,6 +1027,10 @@
   "en": "I need a widget",
   "t": "위젯이 필요해"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "난 아키텍트고, 타이핑은 Claude Code가 많이 해. 모든 변경은 내가 직접 읽고 병합하는 풀 리퀘스트를 거치고, Claude가 작업한 커밋에는 전부 그렇게 적혀 있어(Co-Authored-By: Claude). 매니지먼트 탭의 미션 컨트롤이 그걸 셀 수 있는 이유야. Claude가 따르는 규칙은 저장소의 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>에 있으니까, 그것도 공개돼 있어. 풀 리퀘스트가 내게 오기 전에 Claude는 자기 작업을 리뷰해: 같은 규칙(그리고 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>)에 비춰 변경을 확인하는 코드 리뷰와, 사이트를 빌드해서 모든 페이지의 무게를 재는 성능 점검. 아이디어와 버그는 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>로 환영해. 내 <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a>에는 모든 저장소에서 아직 열려 있거나, 리뷰 중이거나, 빌드가 실패한 것이 전부 나와."
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "내가 쓴다"
@@ -1066,10 +1066,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "키"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "난 아키텍트고, 타이핑은 Claude Code가 많이 해. 모든 변경은 내가 직접 읽고 병합하는 풀 리퀘스트를 거치고, Claude가 작업한 커밋에는 전부 그렇게 적혀 있어(Co-Authored-By: Claude). 매니지먼트 탭의 미션 컨트롤이 그걸 셀 수 있는 이유야. Claude가 따르는 규칙은 저장소의 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>에 있으니까, 그것도 공개돼 있어. 풀 리퀘스트가 내게 오기 전에 Claude는 자기 작업을 리뷰해: 같은 규칙(그리고 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>)에 비춰 변경을 확인하는 코드 리뷰와, 사이트를 빌드해서 모든 페이지의 무게를 재는 성능 점검. 아이디어와 버그는 <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">칸반 보드</a>에서 환영해."
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1198,6 +1194,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "순위를 매긴 Best of the Worst 영상과 각각 몇 번 봤는지, 그리고 합계"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "GitHub에서, 대부분 Claude를 통해 생성"
  },
  "dbea81f26b2f": {
   "en": "The game itself",

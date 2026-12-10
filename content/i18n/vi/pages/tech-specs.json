@@ -671,10 +671,6 @@
   "en": "the new site is live in a minute or two",
   "t": "trang web mới lên mạng trong một hai phút"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "trên bảng Kanban công khai của tôi"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "Không"
@@ -1031,6 +1027,10 @@
   "en": "I need a widget",
   "t": "Tôi cần một widget"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Tôi là kiến trúc sư; Claude Code gõ khá nhiều. Mọi thay đổi đều đi qua một pull request mà tôi tự đọc và merge, và mọi commit Claude có tham gia đều ghi rõ (Co-Authored-By: Claude), nhờ vậy trung tâm điều khiển của tab Quản lý mới đếm được chúng. Các quy tắc Claude tuân theo nằm trong <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> của repo, nên chúng cũng công khai. Trước khi một pull request đến tay tôi, Claude xem lại công việc của chính mình: một lượt review code đối chiếu thay đổi với chính những quy tắc đó (cộng thêm <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), và một lượt kiểm tra hiệu năng build trang web rồi cân mọi trang. Ý tưởng và lỗi đều được hoan nghênh dưới dạng <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, và <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> của tôi hiển thị mọi thứ còn mở, đang review hoặc build lỗi trên tất cả repo của tôi."
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "Tôi viết"
@@ -1066,10 +1066,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "Khóa"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "Tôi là kiến trúc sư; Claude Code gõ khá nhiều. Mọi thay đổi đều đi qua một pull request mà tôi tự đọc và merge, và mọi commit Claude có tham gia đều ghi rõ (Co-Authored-By: Claude), nhờ vậy trung tâm điều khiển của tab Quản lý mới đếm được chúng. Các quy tắc Claude tuân theo nằm trong <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> của repo, nên chúng cũng công khai. Trước khi một pull request đến tay tôi, Claude xem lại công việc của chính mình: một lượt review code đối chiếu thay đổi với chính những quy tắc đó (cộng thêm <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), và một lượt kiểm tra hiệu năng build trang web rồi cân mọi trang. Ý tưởng và lỗi đều được hoan nghênh trên <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">bảng Kanban</a>."
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1198,6 +1194,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "các video Best of the Worst đã xếp hạng, kèm số lần tôi xem mỗi video, cộng tổng số"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "trên GitHub, phần lớn được mở qua Claude"
  },
  "dbea81f26b2f": {
   "en": "The game itself",

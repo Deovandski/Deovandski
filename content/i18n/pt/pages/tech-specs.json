@@ -671,10 +671,6 @@
   "en": "the new site is live in a minute or two",
   "t": "o site novo entra no ar em um ou dois minutos"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "no meu quadro Kanban público"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "Não"
@@ -1031,6 +1027,10 @@
   "en": "I need a widget",
   "t": "Eu preciso de um widget"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Eu sou o arquiteto; o Claude Code digita bastante. Toda mudança passa por um pull request que eu leio e aprovo pessoalmente, e todo commit em que o Claude trabalhou diz isso (Co-Authored-By: Claude), que é como o painel de controle da missão da aba Gestão consegue contá-los. As regras que o Claude segue moram no <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> do repositório, então também são públicas. Antes de um pull request chegar em mim, o Claude revisa o próprio trabalho: uma revisão de código que confere a mudança contra essas mesmas regras (mais o <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), e uma checagem de desempenho que gera o site e pesa cada página. Ideias e bugs são bem-vindos como <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, e meu <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> mostra tudo o que ainda está aberto, em revisão ou com build falhando em todos os meus repositórios."
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "Eu escrevo"
@@ -1066,10 +1066,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "Chave"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "Eu sou o arquiteto; o Claude Code digita bastante. Toda mudança passa por um pull request que eu leio e aprovo pessoalmente, e todo commit em que o Claude trabalhou diz isso (Co-Authored-By: Claude), que é como o painel de controle da missão da aba Gestão consegue contá-los. As regras que o Claude segue moram no <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> do repositório, então também são públicas. Antes de um pull request chegar em mim, o Claude revisa o próprio trabalho: uma revisão de código que confere a mudança contra essas mesmas regras (mais o <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), e uma checagem de desempenho que gera o site e pesa cada página. Ideias e bugs são bem-vindos no <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">quadro Kanban</a>."
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1198,6 +1194,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "os vídeos do Best of the Worst ranqueados, com quantas vezes eu assisti cada um, mais os totais"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "no GitHub, a maioria aberta pelo Claude"
  },
  "dbea81f26b2f": {
   "en": "The game itself",

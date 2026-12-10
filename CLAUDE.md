@@ -350,7 +350,6 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 - **The look** (#337): a retro mission control console. Amber number windows, a needle gauge for the Claude share, a green
   phosphor screen with eight programs picked by the DISPLAY knob, a TIME BASE knob (13, 26 or 52 weeks), a READOUT switch
   (graph or table) and a lamp per repo. There's no repo picker.
-- **Kanban board columns** would need a token with `read:project`; not pulled today.
 
 ## GitHub Tracker (/github-tracker/, #526)
 

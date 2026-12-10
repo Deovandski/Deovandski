@@ -483,52 +483,6 @@ const botwLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld' },
 ];
 
-// PM tab: my public GitHub Projects boards (https://github.com/Deovandski?tab=projects).
-const boards = [
-  {
-    title: "Deovandski's Blog",
-    about: 'This site: every facet, fix and idea, from backlog to merged.',
-    board: 'https://github.com/users/Deovandski/projects/2',
-    links: [{ href: 'https://github.com/Deovandski/Deovandski', label: 'Repo' }],
-  },
-  {
-    title: '#HusbandOutWorld Website',
-    about: 'The light novel series site: the full novel, the World Lore, and Public and Behind The Scenes layers.',
-    board: 'https://github.com/users/Deovandski/projects/4',
-    links: [
-      { href: 'https://www.husbandoutworld.com', label: 'Website' },
-      { href: 'https://github.com/Deovandski/HusbandOutWorld', label: 'Repo' },
-    ],
-  },
-  {
-    title: 'Vraki West March Campaign D&D',
-    about: 'A West Marches D&D 5e campaign set in the world of #HusbandOutWorld.',
-    board: 'https://github.com/users/Deovandski/projects/5',
-    links: [
-      { href: 'https://deovandski.github.io/Vraki-West-March-Campaign-D-D/', label: 'Website' },
-      { href: 'https://github.com/Deovandski/Vraki-West-March-Campaign-D-D', label: 'Repo' },
-    ],
-  },
-  {
-    title: 'Sinoi The Fisherman',
-    about: 'A touch-first pixel-art fishing game in the world of Vraki. Free, no ads, open source.',
-    board: 'https://github.com/users/Deovandski/projects/6',
-    links: [
-      { href: 'https://deovandski.github.io/Sinoi-the-fisherman/', label: 'Website' },
-      { href: 'https://github.com/Deovandski/Sinoi-the-fisherman', label: 'Repo' },
-    ],
-  },
-  {
-    title: 'Deovandski Repo Template',
-    about: 'The shared template for all my repos: AI disclosure, language support, website compilation, and more.',
-    board: 'https://github.com/users/Deovandski/projects/8',
-    links: [
-      { href: 'https://deovandski.github.io/Deovandski-repo-template/', label: 'Website' },
-      { href: 'https://github.com/Deovandski/Deovandski-repo-template', label: 'Repo' },
-    ],
-  },
-];
-
 const STEAM = 'https://steamcommunity.com/id/deovandski';
 const XBOX = 'https://www.xbox.com/play/user/deovandski';
 const MAL = 'https://myanimelist.net/profile/Deovandski';
@@ -998,20 +952,19 @@ const { only } = Astro.props;
         else in life, including rest.
       </p>
     </div>
-    <p class="ranking-lede pm-boards-lede">I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.</p>
+    <p class="ranking-lede pm-boards-lede">
+      I used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through
+      Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was
+      easier to build my own.
+    </p>
     <ul class="boards">
-      {
-        boards.map((b) => (
-          <li>
-            <h3>{b.title}</h3>
-            <p>{b.about}</p>
-            <ul class="pills">
-              <li><a href={b.board}>Kanban board</a></li>
-              {b.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
-            </ul>
-          </li>
-        ))
-      }
+      <li>
+        <h3>GitHub Tracker</h3>
+        <p>Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.</p>
+        <ul class="pills">
+          <li><a href={url('/github-tracker/')}>Open the GitHub Tracker</a></li>
+        </ul>
+      </li>
     </ul>
   </Fragment>
       ) : (

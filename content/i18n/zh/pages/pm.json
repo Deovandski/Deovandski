@@ -3,13 +3,17 @@
   "en": "Back to Project Management",
   "t": "返回项目管理"
  },
+ "1622ef16f8f8": {
+  "en": "Open the GitHub Tracker",
+  "t": "打开 GitHub Tracker"
+ },
+ "178d014e2927": {
+  "en": "Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.",
+  "t": "我所有仓库里仍未关闭或正在审查的一切，实时来自 GitHub；任何主分支构建失败时会亮出红色卡片。"
+ },
  "1bcc634a6428": {
   "en": "Project Management | Deovandski",
   "t": "项目管理 | Deovandski"
- },
- "1e607ba1abc3": {
-  "en": "I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.",
-  "t": "我公开运营自己的项目。这些是我的公开看板：接下来要做的、正在做的、已经上线的。想一次看到所有还没关闭的事项？页眉和这个标签页的链接框里都有的 GitHub 追踪器页面，会实时从 GitHub 汇总我所有仓库里每个未关闭的 issue 和拉取请求。"
  },
  "614afc7d000d": {
   "en": "Project Management, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -18,6 +22,10 @@
  "7114499277dc": {
   "en": "How I keep 5+ calendars in one place: Life hack #2, Calendar bound.",
   "t": "我怎么把 5 个以上的日历放在一起：生活妙招 #2，被日历绑定。"
+ },
+ "7ef27e1cbfed": {
+  "en": "\nI used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through\n      Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was\n      easier to build my own.\n",
+  "t": "我以前用 GitHub Projects 的看板管理我的项目。它们挺有用，但现在我网站的大部分 issue 都经由 Claude 处理，而且我很多工单会跨越不同的仓库。GitHub Projects 的功能没那么丰富，所以自己做一个更省事。"
  },
  "d750f618567a": {
   "en": "\nAt home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on\n        the calendar; how I keep 5+ calendars in one place is Life hack #2: Calendar bound.\n",

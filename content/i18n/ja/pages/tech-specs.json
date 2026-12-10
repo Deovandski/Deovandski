@@ -671,10 +671,6 @@
   "en": "the new site is live in a minute or two",
   "t": "新しいサイトが 1、2 分で公開される"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "俺の公開カンバンボードに"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "いいえ"
@@ -1031,6 +1027,10 @@
   "en": "I need a widget",
   "t": "ウィジェットが必要だ"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "俺はアーキテクトで、Claude Code がタイピングの大部分をやる。どの変更も、俺が自分で読んでマージするプルリクエストを通るし、Claude が手がけたコミットにはすべてそう書いてある（Co-Authored-By: Claude）。マネジメントタブのミッションコントロールがそれを数えられるのはそのおかげだ。Claude が従うルールはリポジトリの <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> にあるから、それも公開されている。プルリクエストが俺のところに届く前に、Claude は自分の仕事をレビューする：同じルール（それと <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）に照らして変更を確認するコードレビューと、サイトをビルドして全ページを量るパフォーマンスチェックだ。アイデアやバグの報告は <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> で歓迎する。俺の <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> には、全リポジトリでまだ開いているもの、レビュー中のもの、ビルドに失敗しているものが全部出る。"
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "俺が書く"
@@ -1066,10 +1066,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "キー"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "俺はアーキテクトで、Claude Code がタイピングの大部分をやる。どの変更も、俺が自分で読んでマージするプルリクエストを通るし、Claude が手がけたコミットにはすべてそう書いてある（Co-Authored-By: Claude）。マネジメントタブのミッションコントロールがそれを数えられるのはそのおかげだ。Claude が従うルールはリポジトリの <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> にあるから、それも公開されている。プルリクエストが俺のところに届く前に、Claude は自分の仕事をレビューする：同じルール（それと <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）に照らして変更を確認するコードレビューと、サイトをビルドして全ページを量るパフォーマンスチェックだ。アイデアやバグの報告は <a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">カンバンボード</a> で歓迎する。"
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1198,6 +1194,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "ランキングした Best of the Worst の動画と、それぞれを何回観たか、それに合計"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "GitHub 上で、ほとんどは Claude 経由で作成"
  },
  "dbea81f26b2f": {
   "en": "The game itself",

@@ -3,13 +3,17 @@
   "en": "Back to Project Management",
   "t": "Kembali ke Manajemen Proyek"
  },
+ "1622ef16f8f8": {
+  "en": "Open the GitHub Tracker",
+  "t": "Buka GitHub Tracker"
+ },
+ "178d014e2927": {
+  "en": "Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.",
+  "t": "Semua yang masih terbuka atau sedang direview di repo-repo saya, langsung dari GitHub, dan kartu merah kalau build cabang main mana pun gagal."
+ },
  "1bcc634a6428": {
   "en": "Project Management | Deovandski",
   "t": "Manajemen Proyek | Deovandski"
- },
- "1e607ba1abc3": {
-  "en": "I run my own projects in the open. These are my public Kanban boards: what's next, what's in progress, and what shipped. Want everything still open at once? The GitHub Tracker page, in the header and in this tab's Links box, gathers every open issue and pull request across my repos, live from GitHub.",
-  "t": "Aku menjalankan proyekku secara terbuka. Ini papan Kanban publikku: apa yang berikutnya, apa yang sedang dikerjakan, dan apa yang sudah dirilis. Mau lihat semua yang masih terbuka sekaligus? Halaman Pelacak GitHub, di header dan di kotak Tautan tab ini, mengumpulkan setiap issue dan pull request terbuka di repositoriku, langsung dari GitHub."
  },
  "614afc7d000d": {
   "en": "Project Management, one of Deo's facets (Craft): What Deo builds, writes, shares and manages, games and life included.",
@@ -18,6 +22,10 @@
  "7114499277dc": {
   "en": "How I keep 5+ calendars in one place: Life hack #2, Calendar bound.",
   "t": "Caraku menyimpan 5+ kalender di satu tempat: Trik hidup #2, terikat pada kalender."
+ },
+ "7ef27e1cbfed": {
+  "en": "\nI used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through\n      Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was\n      easier to build my own.\n",
+  "t": "Dulu saya mengelola proyek saya di papan Kanban GitHub Projects. Itu membantu, tapi sekarang sebagian besar issue situs saya lewat Claude, dan banyak tiket saya melintasi lebih dari satu repo. GitHub Projects fiturnya tidak sekaya itu, jadi lebih mudah membuat sendiri."
  },
  "d750f618567a": {
   "en": "\nAt home, a whiteboard holds my major goals and anything that isn't tied to a date. If it is tied to a date, it goes on\n        the calendar; how I keep 5+ calendars in one place is Life hack #2: Calendar bound.\n",

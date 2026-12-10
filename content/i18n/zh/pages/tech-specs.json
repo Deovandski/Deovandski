@@ -671,10 +671,6 @@
   "en": "the new site is live in a minute or two",
   "t": "新网站一两分钟内上线"
  },
- "80b8eaf39292": {
-  "en": "on my public Kanban board",
-  "t": "在我公开的看板上"
- },
  "816c52fd2bdd": {
   "en": "No",
   "t": "否"
@@ -1031,6 +1027,10 @@
   "en": "I need a widget",
   "t": "我需要一个小部件"
  },
+ "c31226c130a3": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a>, and my <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "我是架构师；大部分打字是 Claude Code 做的。每次改动都要经过一个由我亲自阅读并合并的拉取请求，而 Claude 参与过的每个提交都会注明这一点（Co-Authored-By: Claude），“管理”标签页的任务控制台就是靠这个来计数的。Claude 遵守的规则就在仓库的 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> 里，所以它们也是公开的。在拉取请求到我手上之前，Claude 会先审查自己的工作：一次对照同样的规则（外加 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）检查改动的代码审查，以及一次构建网站并称量每个页面的性能检查。欢迎以 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-vqhy6gur=\"\">issue</a> 的形式提出想法和 bug，而我的 <a href=\"/github-tracker/\" data-astro-cid-vqhy6gur=\"\">GitHub Tracker</a> 会显示我所有仓库里仍未关闭、正在审查或构建失败的一切。"
+ },
  "c36bdd81da72": {
   "en": "I write",
   "t": "我来写"
@@ -1066,10 +1066,6 @@
  "c67dd20ee842": {
   "en": "Key",
   "t": "键"
- },
- "c681acd434be": {
-  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome on the\n<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">Kanban board</a>.\n",
-  "t": "我是架构师；大部分打字是 Claude Code 做的。每次改动都要经过一个由我亲自阅读并合并的拉取请求，而 Claude 参与过的每个提交都会注明这一点（Co-Authored-By: Claude），“管理”标签页的任务控制台就是靠这个来计数的。Claude 遵守的规则就在仓库的 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">CLAUDE.md</a> 里，所以它们也是公开的。在拉取请求到我手上之前，Claude 会先审查自己的工作：一次对照同样的规则（外加 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">REVIEW.md</a>）检查改动的代码审查，以及一次构建网站并称量每个页面的性能检查。欢迎在<a href=\"https://github.com/users/Deovandski/projects/2\" data-astro-cid-vqhy6gur=\"\">看板</a>上提出想法和 bug。"
  },
  "c7d0e7e0e4dd": {
   "en": "Code review",
@@ -1198,6 +1194,10 @@
  "d974bf5e53fb": {
   "en": "the ranked Best of the Worst videos with how many times I watched each, plus totals",
   "t": "排好名的 Best of the Worst 视频，每个我看了几遍，再加上总数"
+ },
+ "d989b504e265": {
+  "en": "on GitHub, most of them opened through Claude",
+  "t": "在 GitHub 上，大多经由 Claude 创建"
  },
  "dbea81f26b2f": {
   "en": "The game itself",
