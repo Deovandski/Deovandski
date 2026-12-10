@@ -360,8 +360,8 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
 - **Inspection check** (open by default, `#inspection-check`): Deo's checklists, run in order every time he goes out or goes
   to sleep, "closer to a true checklist in aviation" (Deo). A `PillSwitch` (🚪 Going out | 🌙 Sleep) over two numbered
   reusable `SlideChecklist`s, listed at the top of `src/pages/tracker.astro`:
-  - Going out: 1 Main entrance door, 2 Living room door, 3 Living room light (Off → On), 4 Kitchen door, 5 Peeta (the cat,
-    Not checked → Checked, #557), 6 Oven (On → Off), 7 Garage (Open → Closed). Doors go Unlocked → Locked.
+  - Going out: 1 Main entrance door, 2 Living room door, 3 Living room light (Off → On), 4 Oven (On → Off), 5 Peeta (the cat,
+    Not checked → Checked, #557), 6 Kitchen door, 7 Garage (Open → Closed). Doors go Unlocked → Locked.
   - Sleep: 1 Garage, 2 Kitchen door, 3 Peeta, 4 Oven, 5 Living room door, 6 Main entrance door.
   Hold a switch and drag it to the end and it records the time; a tap or a short drag springs back. Each checklist keeps
   today and the 2 days before in local storage (`inspection-check:going-out`, `inspection-check:sleep`), never sent anywhere
