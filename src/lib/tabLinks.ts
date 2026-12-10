@@ -1,17 +1,18 @@
 /**
- * The links between tabs (#475, #499): one list, read by every see-also line (TabSeeAlso), by the Facet Charts page
+ * The links between tabs (#475, #499, #548): one list, read by every tab's ⇄ Facets box (TabFacets), by the Facet Charts page
  * (/facet-charts/) and by the build check (scripts/check-tab-links.mjs). A tab can point to as many tabs as it likes,
  * one line per target.
  *
  *   from   the tab the line sits in.
  *   to     the tab it points to (its icon and name come from src/lib/facets.ts).
  *   hash   optional: a spot inside that tab instead of its top (#pets-peeta, #biomarkers-exercise, #hacks-calendar-bound).
- *   lead   what More opens first: short, in Deo's voice, from his own words on the tab. A closing ":" shows as ".".
+ *   lead   the words under the target's divider in the ⇄ Facets box: short, in Deo's voice, from his own words on the
+ *          tab. A closing ":" shows as ".".
  *   after  optional: a sentence or three more.
  *
- * A pair (two tabs pointing at each other) is worked out from the list and shows ⇄ on both lines. Where each line sits
- * in its tab is up to the tab (`<TabSeeAlso from="cycling" to="gym" />`); the rules are in CLAUDE.md, "Links between
- * tabs". Keep the list grouped by `from`, A to Z.
+ * A pair (two tabs pointing at each other) is worked out from the list and shows ⇄ on both entries. Each tab shows its
+ * entries in its ⇄ Facets box (`<TabFacets from="cycling" />`, A to Z by target); the rules are in CLAUDE.md, "Links
+ * between tabs". Keep the list grouped by `from`, A to Z.
  */
 export type TabLink = {
   from: string;

@@ -347,6 +347,10 @@
   "en": "\nAn outside AI once told me it couldn't read this site at all. Some AI tools block github.io, they don't run JavaScript, and they skip anything\n        hidden behind a tab. So the build writes plain-text copies of everything (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> and\n<a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) that any reader can take in one gulp.\n",
   "t": "Un’IA esterna una volta mi ha detto che non riusciva a leggere questo sito per niente. Alcuni strumenti di IA bloccano github.io, non eseguono JavaScript e saltano tutto ciò che sta nascosto dietro una scheda. Così la build scrive copie in testo semplice di tutto (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> e <a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) che qualunque lettore può ingoiare in un sorso."
  },
+ "41db6ee1fc2f": {
+  "en": "it must lead somewhere, and every tab’s ⇄ Facets box keeps one look",
+  "t": "deve portare da qualche parte, e il riquadro ⇄ Sfaccettature di ogni scheda ha sempre lo stesso aspetto"
+ },
  "42d818763db7": {
   "en": "Text copies for AI readers",
   "t": "Copie in testo per i lettori IA"
@@ -1266,10 +1270,6 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "Apri la home page"
- },
- "ee9c17861449": {
-  "en": "it must lead somewhere, and see-also lines keep one look",
-  "t": "deve portare da qualche parte, e le righe “vedi anche” hanno un solo aspetto"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

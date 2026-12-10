@@ -148,8 +148,10 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
 
     {
       !bare && (
-        <footer class="site-footer wrap">
-          <p>Made by Deovandski Skibinski Junior cracking the whip on Claude huehuehue ;P · <a href={url('/llms.txt')}>llms.txt</a> · <a href={url('/llms-full.txt')}>llms-full.txt</a></p>
+        <footer class="site-footer">
+          <div class="wrap">
+            <p>Made by Deovandski Skibinski Junior cracking the whip on Claude huehuehue ;P · <a href={url('/llms.txt')}>llms.txt</a> · <a href={url('/llms-full.txt')}>llms-full.txt</a></p>
+          </div>
         </footer>
       )
     }
@@ -277,7 +279,9 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     font-size: var(--step--1);
     border-top: 1px solid rgba(190, 200, 209, 0.12);
   }
-  .site-footer p { margin: 0; }
+  /* The footer runs the screen's full width, like the header (#548): its line edge to edge, its text the page's width,
+     not the 65ch reading width every other paragraph gets. */
+  .site-footer p { margin: 0; max-width: none; }
 
   @media (max-width: 640px) {
     .site-header__row { gap: 0.6rem; }

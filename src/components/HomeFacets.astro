@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import GimmickPlay from './GimmickPlay.astro';
-import TabSeeAlso from './TabSeeAlso.astro';
+import TabFacets from './TabFacets.astro';
 import MentourCard from './MentourCard.astro';
 import ThemeGallery from './reusable/ThemeGallery.astro';
 import DayGallery from './reusable/DayGallery.astro';
@@ -765,8 +765,8 @@ const { only } = Astro.props;
       <div class="crumbs"><Breadcrumb /></div>
       <!-- Kept for screen readers and the page outline only: on screen it would repeat the breadcrumb's last item (#264). -->
       <h3 class="facet-head__title sr-only" aria-live="polite"><span class="facet-head__icon" aria-hidden="true"></span> <span class="facet-head__label"></span></h3>
-      <!-- ▶ Play and Links show on every tab (#262), disabled when the tab has nothing for them. On desktop they sit at the
-           right end of the breadcrumb's row; on phones, in a row under it, half the width each. -->
+      <!-- ▶ Play, Links and ⇄ Facets show on every tab (#262, #548), disabled when the tab has nothing for them. On desktop
+           they sit at the right end of the breadcrumb's row; on phones, in a row under it, a third of the width each. -->
       <div class="facet-head__actions" hidden>
       <!-- ▶ Play: opens the tab's gimmick (src/lib/gimmicks.ts) in a FastTab under the title (GimmickPlay.astro). -->
       <button type="button" class="facet-head__play" aria-expanded="false" disabled>
@@ -780,9 +780,15 @@ const { only } = Astro.props;
         <span>Links</span>
         <svg class="facet-head__links-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
+      <!-- ⇄ Facets (#548): opens the tab's links to other tabs (TabFacets, a LinksMenu with kind="facets"), like Links. -->
+      <button type="button" class="facet-head__play facet-head__links facet-head__facets" aria-expanded="false" disabled>
+        <span aria-hidden="true">⇄</span>
+        <span>Facets</span>
+        <svg class="facet-head__links-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
       </div>
     </div>
-    <!-- ← Back to …: shown on a tab opened from a link in another tab (a see-also line, an inline mention), until the
+    <!-- ← Back to …: shown on a tab opened from a link in another tab (a ⇄ Facets entry, an inline mention), until the
          visitor goes somewhere else (#491). It returns to that tab, at the link they clicked. Nothing is saved. -->
     <button type="button" class="facet-head__back" hidden><span aria-hidden="true">←</span> <span class="facet-head__back-label"></span></button>
     <p class="facet-head__blurb" hidden></p>
@@ -808,6 +814,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: devLinks }, { separator: 'Dev History' }, { style: 'secondary', links: devHistoryLinks }]}
     />
+    <TabFacets from="dev" />
     <div class="story">
       <p class="dev-headline">
         Senior Software Engineer, Dynamics 365 F&amp;O Architect, and Founder &amp; CEO of Wizard Deo Solutions.
@@ -826,7 +833,6 @@ const { only } = Astro.props;
         to have fun and see my growth, and ambitions.
       </p>
     </div>
-    <TabSeeAlso from="dev" to="miku" />
     <section class="dev-games__group" aria-labelledby="dev-companies">
       <RibbonBanner id="dev-companies" title="My Companies" count={businessCards.length === 1 ? '1 company' : `${businessCards.length} companies`} />
       <ProjectCards items={businessCards} label="My companies" />
@@ -845,14 +851,13 @@ const { only } = Astro.props;
       {only === 'gamedev' ? (
       <Fragment>
     <GimmickPlay tab="gamedev" />
+    <TabFacets from="gamedev" />
       <div class="story">
         <p>
           By no means I consider myself a true game dev, but a guy with too many ideas alongside a brain powered by AuDHD
           meant I kept exploring stuff! Here's what I cooked so far:
         </p>
       </div>
-      <!-- Gamer ↔ Game Developer (#302), a see-also line since #475: after the story, never after the banners. -->
-      <TabSeeAlso from="gamedev" to={['author', 'gamer']} />
       <section class="dev-games__group" aria-labelledby="dev-games-actual">
         <RibbonBanner id="dev-games-actual" title="Actual Games" count={gameCards.actual.length === 1 ? '1 game' : `${gameCards.actual.length} games`} />
         <ProjectCards items={gameCards.actual} label="Actual games" />
@@ -876,6 +881,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: authorLinks }]}
     />
+    <TabFacets from="author" />
     <div class="story">
       <p>
         Yep. As crazy as it sounds, I'm also an author! It all started with the Vraki Writing System, such a cornerstone
@@ -893,7 +899,6 @@ const { only } = Astro.props;
       </p>
       <p>Found an issue or have an idea? Open an issue on the related GitHub project!</p>
     </div>
-    <TabSeeAlso from="author" to={['dnd', 'gamedev', 'multilingual']} />
     <section class="dev-games__group" aria-labelledby="author-how">
       <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
       <ProjectCards items={authorCards} label="#HusbandOutWorld projects" />
@@ -911,6 +916,7 @@ const { only } = Astro.props;
       <p slot="intro">Mission control for my GitHub: commits, issues, pull requests, languages and when I code, for every repo, pulled from GitHub.</p>
     </GimmickPlay>
     <LinksMenu id="pm-links" toggle="external" items={[{ links: pmLinks }]} />
+    <TabFacets from="pm" />
     <div class="story">
       <p>
         Project management isn't my job title, yet it shows up in almost every facet of my life: work, a light novel series, a
@@ -946,7 +952,6 @@ const { only } = Astro.props;
         else in life, including rest.
       </p>
     </div>
-    <TabSeeAlso from="pm" to="hacks" />
     <p class="ranking-lede pm-boards-lede">
       I used to run my projects on GitHub Projects' Kanban boards. They're helpful, but most of my sites' issues now go through
       Claude, and a lot of my tickets cross from one repo to another. GitHub Projects isn't that richly featured, so it was
@@ -981,8 +986,8 @@ const { only } = Astro.props;
       <SourceList slot="shisa"><ShisaKankoSources /></SourceList>
       <SourceList slot="energy"><EnergyBandwidthSources /></SourceList>
     </LinksMenu>
+    <TabFacets from="hacks" />
     <LifeHacksFacet>
-      <TabSeeAlso from="hacks" to={['mentor', 'miku', 'pm']} />
     </LifeHacksFacet>
   </Fragment>
       ) : (
@@ -996,7 +1001,8 @@ const { only } = Astro.props;
     <GimmickPlay tab="death" />
     <!-- Links box: first the research behind the death clock (#374), then "Shoulders I stand on" (#268). -->
     <LinksMenu id="death-links" toggle="external" items={[{ links: deathClockLinks }, { separator: 'Shoulders I stand on' }]}><SourceList><DeathSources /></SourceList></LinksMenu>
-    <DeathFacet><TabSeeAlso from="death" to={['gym', 'mentor', 'miku']} /></DeathFacet>
+    <TabFacets from="death" />
+    <DeathFacet />
   </Fragment>
       ) : (
         <PanelLink id="death" />
@@ -1008,8 +1014,9 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="family" />
     <LinksMenu id="family-links" toggle="external" items={[{ links: familyLinks }]} />
+    <TabFacets from="family" />
     <div class="story">
-      <FamilyFacet><TabSeeAlso from="family" to="cooking" /></FamilyFacet>
+      <FamilyFacet />
     </div>
   </Fragment>
       ) : (
@@ -1033,9 +1040,9 @@ const { only } = Astro.props;
         },
       ]}
     ><SourceList title="Autism and airplanes"><AviationSources /></SourceList></LinksMenu>
+    <TabFacets from="aviation" />
     <div class="story">
       <AviationText />
-      <TabSeeAlso from="aviation" to={['family', 'traveler']} />
       <YouTube id="QprnoS8PatE" title="Capt. Deovandski – Flight Experience Singapore" />
     </div>
     <MentourCard />
@@ -1050,7 +1057,7 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="mentor" />
     <LinksMenu id="mentor-links" toggle="external" items={[{ links: mentorLinks }]}><SourceList title="Shoulders I stand on"><MentorSources /></SourceList></LinksMenu>
-    <TabSeeAlso from="mentor" to={['death', 'hacks', 'miku']} />
+    <TabFacets from="mentor" />
     <MentorFacet />
   </Fragment>
       ) : (
@@ -1069,12 +1076,12 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: influencerLinks }, { separator: 'References' }, { style: 'secondary', links: influencerRefs }, { separator: 'Social Media Algorithms' }]}
     ><KitKotHood id="kitkot-hood" /></LinksMenu>
+    <TabFacets from="influencer" />
     <div class="story">
     <p>
       I was very active back in the day, getting ~15 million views… Focus on <em>was</em>, for there’s nothing left of it.
       Only an empty YT, my Steam and MyAnimeList profiles, and my LinkedIn, which remains active.
     </p>
-    <TabSeeAlso from="influencer" to="foodie" />
     <p>
       And as to why? Read my #HusbandOutWorld Vol 4 afterword.
     </p>
@@ -1133,7 +1140,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="traveler" />
     <LinksMenu id="traveler-links" toggle="external" items={travelerLinks} />
-    <TravelerFacet><TabSeeAlso from="traveler" to={['foodie', 'photographer']} /></TravelerFacet>
+    <TabFacets from="traveler" />
+    <TravelerFacet />
   </Fragment>
       ) : (
         <PanelLink id="traveler" />
@@ -1167,10 +1175,10 @@ const { only } = Astro.props;
         },
       ]}
     />
+    <TabFacets from="photographer" />
     <div class="story">
       <PhotoStory />
     </div>
-    <TabSeeAlso from="photographer" to="traveler" />
     <div class="critics">
       <CriticAppraisal mood="good" id="photographer-critique" summary="Overly fancy, by request"><PhotoCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="photographer-critique-bad" summary="Zero chill, also by request"><PhotoCritiqueBad /></CriticAppraisal>
@@ -1201,6 +1209,7 @@ const { only } = Astro.props;
         { style: 'secondary', links: foodieGame },
       ]}
     />
+    <TabFacets from="foodie" />
     <FoodieFacet />
   </Fragment>
       ) : (
@@ -1228,9 +1237,9 @@ const { only } = Astro.props;
         },
       ]}
     />
+    <TabFacets from="fishing" />
     <div class="story">
       <FishingStory />
-      <TabSeeAlso from="fishing" to={['camping', 'influencer', 'traveler']} />
       <FishingMore />
     </div>
     <div class="critics">
@@ -1252,7 +1261,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="dnd" />
     <LinksMenu id="dnd-links" toggle="external" items={[{ links: dndLinks }]} />
-    <Sections data={dnd} id="dnd" slots={1} empty="D&D adventures are on their way." photoAlt={(t) => `Party art for D&D ${t}`}><TabSeeAlso from="dnd" to={['author', 'boardgames']} /></Sections>
+    <TabFacets from="dnd" />
+    <Sections data={dnd} id="dnd" slots={1} empty="D&D adventures are on their way." photoAlt={(t) => `Party art for D&D ${t}`} />
   </Fragment>
       ) : (
         <PanelLink id="dnd" />
@@ -1264,8 +1274,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="botw" />
     <LinksMenu id="botw-links" toggle="external" items={[{ links: botwLinks }]} />
+    <TabFacets from="botw" />
     <div class="botw-intro">{botw.intro.map((para) => <p class="ranking-lede" set:html={linkify(para)} />)}</div>
-    <TabSeeAlso from="botw" to="churrasco" />
     {
       botw.episodes.length === 0 ? (
         <p class="empty">My 39 favorite Best of the Worst episodes are on their way.</p>
@@ -1312,8 +1322,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="camping" />
     <LinksMenu id="camping-links" toggle="external" items={[{ links: campingLinks }]} />
+    <TabFacets from="camping" />
     <!-- Each part of the story sits under its trip's banner, above its photos (#360). -->
-    <TabSeeAlso from="camping" to={['family', 'fishing']} />
     <BannerGallery groups={campTrips} name="camping" class="camp-gallery" />
     <div class="story">
       <p>I still have a lot more places to hit up, including the Boundary Waters!</p>
@@ -1339,7 +1349,8 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: multilingualLinks }, { separator: 'Research' }, { style: 'secondary', links: multilingualResearch }, { separator: 'Slang and phrasebooks' }, { style: 'secondary', links: multilingualSlang }]}
     />
-    <MultilingualFacet><TabSeeAlso from="multilingual" to="author" /></MultilingualFacet>
+    <TabFacets from="multilingual" />
+    <MultilingualFacet />
   </Fragment>
       ) : (
         <PanelLink id="multilingual" />
@@ -1369,7 +1380,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="gym" />
     <LinksMenu id="gym-links" toggle="external" items={[{ separator: 'From my afterwords' }, { links: gymLinks }]} />
-    <GymFacet><TabSeeAlso from="gym" to={['biomarkers', 'cycling', 'death', 'miku']} /></GymFacet>
+    <TabFacets from="gym" />
+    <GymFacet />
   </Fragment>
       ) : (
         <PanelLink id="gym" />
@@ -1381,8 +1393,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="cycling" />
     <LinksMenu id="cycling-links" toggle="external"><SourceList title="Shoulders I stand on"><CyclingSources /></SourceList></LinksMenu>
+    <TabFacets from="cycling" />
     <CyclingFacet>
-      <TabSeeAlso from="cycling" to={['biomarkers', 'gym', 'mentor', 'painting', 'pets']} />
     </CyclingFacet>
   </Fragment>
       ) : (
@@ -1401,7 +1413,8 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ separator: 'Where the averages come from' }, { links: normLinks }, { separator: 'Why HRV matters' }, { style: 'secondary', links: hrvLinks }, { separator: 'How cardio fitness is estimated' }, { style: 'secondary', links: vo2Links }]}
     />
-    <BiomarkersFacet><TabSeeAlso from="biomarkers" to="gym" /></BiomarkersFacet>
+    <TabFacets from="biomarkers" />
+    <BiomarkersFacet />
   </Fragment>
       ) : (
         <PanelLink id="biomarkers" />
@@ -1428,6 +1441,7 @@ const { only } = Astro.props;
         },
       ]}
     />
+    <TabFacets from="miku" />
     <Sections
       data={mikuConcerts}
       id="miku"
@@ -1437,7 +1451,6 @@ const { only } = Astro.props;
       noDescription="Description coming soon."
       photoAlt={(t, f) => (/^\d+-[A-Za-z]/.test(f) ? f.replace(/^\d+-/, '').replace(/\.[^.]+$/, '').replace(/-/g, ' ') : `Me at ${t}`)}
     >
-      <TabSeeAlso from="miku" to={['anime', 'concert', 'death', 'gamer', 'gym', 'influencer', 'hacks', 'mentor', 'painting', 'dev', 'tattoo']} />
       <div class="critics">
         <CriticAppraisal mood="good" id="miku-critique" summary="Overly fancy, by request"><MikuCritique /></CriticAppraisal>
         <CriticAppraisal mood="bad" id="miku-critique-bad" summary="Zero chill, also by request"><MikuCritiqueBad /></CriticAppraisal>
@@ -1471,7 +1484,8 @@ const { only } = Astro.props;
         { style: 'secondary', links: churrascoLinks.salts },
       ]}
     />
-    <ChurrascoFacet><TabSeeAlso from="churrasco" to="cooking" /></ChurrascoFacet>
+    <TabFacets from="churrasco" />
+    <ChurrascoFacet />
   </Fragment>
       ) : (
         <PanelLink id="churrasco" />
@@ -1489,10 +1503,10 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: cookingLinks }, { separator: 'Research' }, { style: 'secondary', links: cookingResearch }]}
     />
+    <TabFacets from="cooking" />
     <div class="story">
       <CookingStory />
     </div>
-    <TabSeeAlso from="cooking" to={['churrasco', 'family', 'foodie']} />
     <DayGallery photos={cooking} name="cooking" empty="Photos are on their way." />
   </Fragment>
       ) : (
@@ -1509,6 +1523,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: musicianLinks }, { separator: 'The tools' }, { style: 'secondary', links: musicianTools }]}
     />
+    <TabFacets from="musician" />
     <div class="story">
       <p>
         I've always been fascinated by creating music. But not only am I tone deaf, I also struggle with reading sheet music,
@@ -1534,7 +1549,6 @@ const { only } = Astro.props;
         hopefully, one day, through a real band. Once again, my brain is the producer/architect, like in so many facets of my life.
       </p>
     </div>
-    <TabSeeAlso from="musician" to={['concert', 'miku']} />
     <YouTube id="FBWeIY_6ShI" list="PLMhF9cfMYkTg" title="Sinoi The Fisherman OST" />
   </Fragment>
       ) : (
@@ -1547,13 +1561,13 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="painting" />
     <LinksMenu id="painting-links" toggle="external"><SourceList title="Who the critics name-drop"><PaintSources /></SourceList></LinksMenu>
+    <TabFacets from="painting" />
     <div class="story">
       <p>
         Definitely I do not have enough dexterity to really get where I want in terms of this skill as I've approach my natural
         upper limit in this skill, but fortunately I know the right people with the skills to help transform my ideas into reality. Regardless, I still push myself to at least try!
       </p>
     </div>
-    <TabSeeAlso from="painting" to="miku" />
     <div class="critics">
       <CriticAppraisal mood="good" id="painting-critique" summary="Overly fancy, by request"><PaintCritique /></CriticAppraisal>
       <CriticAppraisal mood="bad" id="painting-critique-bad" summary="Zero chill, also by request"><PaintCritiqueBad /></CriticAppraisal>
@@ -1576,8 +1590,8 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: boardGameLinks }, { separator: 'Board games on Amazon' }, { links: boardGameShop, style: 'secondary' }]}
     />
+    <TabFacets from="boardgames" />
     <div class="story"><p>These are some of my fav board games!</p></div>
-    <TabSeeAlso from="boardgames" to={['cardgames', 'dnd']} />
     <BannerGallery groups={boardGames} name="boardgames" caption="date" translateTitles={false} asideInBanner empty="Board game nights are on their way.">
       {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
     </BannerGallery>
@@ -1594,8 +1608,8 @@ const { only } = Astro.props;
       <p slot="intro">Draw a card a turn and dodge the bombs. The meter shows the odds that the next card blows up.</p>
     </GimmickPlay>
     <LinksMenu id="cardgames-links" toggle="external" items={[{ separator: 'Research' }, { style: 'secondary', links: cardGameResearch }, { separator: 'Card games on Amazon' }, { links: cardGameShop, style: 'secondary' }]} />
+    <TabFacets from="cardgames" />
     <div class="story"><p>These are some of my fav card games!</p></div>
-    <TabSeeAlso from="cardgames" to="boardgames" />
     <BannerGallery groups={cardGames} name="cardgames" caption="date" translateTitles={false} asideInBanner empty="Card game nights are on their way.">
       {(g: { record?: number | 'off' }) => g.record !== undefined && <WinLossMeter value={g.record} />}
     </BannerGallery>
@@ -1612,7 +1626,7 @@ const { only } = Astro.props;
       <p slot="intro">Saturday Night Fever, King of Hues edition.</p>
     </GimmickPlay>
     <LinksMenu id="concert-links" toggle="external" items={[{ links: concertLinks }]} />
-    <TabSeeAlso from="concert" to={['miku', 'musician']} />
+    <TabFacets from="concert" />
     <div id="concert-seen" role="region" aria-labelledby="sub-concert-seen" data-sub-panel>
       <Sections data={concerts} id="concert" layout="cards" sortAlpha avatarsDir="content/concerts/bands" photoAlt={(t) => `At ${t}`} />
     </div>
@@ -1682,11 +1696,10 @@ const { only } = Astro.props;
         },
       ]}
     />
+    <TabFacets from="gamer" />
     <div class="list-head gamer-head">
       <div class="gamer-intro">
         {gamer.intro.map((para) => <p class="ranking-lede">{para}</p>)}
-        <!-- Gamer ↔ Game Developer (#302), a see-also line since #475. -->
-        <TabSeeAlso from="gamer" to={['gamedev', 'miku']} />
       </div>
     </div>
     <HoursByCategory
@@ -1785,7 +1798,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="anime" />
     <LinksMenu id="anime-links" toggle="external" items={[{ links: [{ href: MAL, label: 'My full list on MyAnimeList' }] }]} />
-    <AnimeFacet><TabSeeAlso from="anime" to="miku" /></AnimeFacet>
+    <TabFacets from="anime" />
+    <AnimeFacet />
   </Fragment>
       ) : (
         <PanelLink id="anime" />
@@ -1818,7 +1832,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ separator: 'How pets help people' }, { links: petLinks.health }, { separator: 'Pets and autism' }, { style: 'secondary', links: petLinks.autism }]}
     />
-    <TabSeeAlso from="pets" to="cycling" />
+    <TabFacets from="pets" />
     <PetsFacet />
   </Fragment>
       ) : (
@@ -1831,8 +1845,8 @@ const { only } = Astro.props;
       <Fragment>
     <GimmickPlay tab="lust" />
     <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
+    <TabFacets from="lust" />
     <LustFacet />
-    <TabSeeAlso from="lust" to={['anime', 'author', 'gym']} />
   </Fragment>
       ) : (
         <PanelLink id="lust" />
@@ -1977,11 +1991,14 @@ const { only } = Astro.props;
   .facet-head__play:disabled { opacity: 0.4; cursor: not-allowed; }
   .facet-head__play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .facet-head__play[aria-expanded='true'] { background: var(--teal); color: var(--bg, #070b1f); }
+  /* An open box's button stays filled under the pointer too (the hover tint used to win and hide its words). */
+  .facet-head__play[aria-expanded='true']:hover:not(:disabled) { background: var(--teal); filter: brightness(1.1); }
   .facet-head__play .facet-head__hide-icon, .facet-head__play[aria-expanded='true'] .facet-head__play-icon { display: none; }
   .facet-head__play[aria-expanded='true'] .facet-head__hide-icon { display: inline; }
-  /* Phones: Play and Links in a row under the breadcrumb, each centred in half the header's width (#262). */
+  /* Phones: Play, Links and ⇄ Facets in a row under the breadcrumb, each centred in a third of the header's width (#262, #548). */
   @media (max-width: 640px) {
-    .facet-head__actions { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 0.6rem; }
+    .facet-head__actions { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; justify-items: center; gap: 0.4rem; }
+    .facet-head__actions .facet-head__play { padding-inline: 0.75rem 0.8rem; gap: 0.35rem; }
     .facet-head__actions[hidden] { display: none; }
   }
   .facet-head__links-chevron { transition: transform 0.2s; }
@@ -2012,7 +2029,7 @@ const { only } = Astro.props;
   .facet-head__chips :global(button:hover) { background: rgba(57, 197, 187, 0.14); }
   .facet-head__chips :global(button:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 
-  /* Tab text, see-also boxes and banner galleries' text use the panel's whole width, like the banners (#518). */
+  /* Tab text and banner galleries' text use the panel's whole width, like the banners (#518). */
   .panel { padding: clamp(1.25rem, 3vw, 2.25rem); --measure: none; --banner-gallery-measure: none; }
   /* Camping/Hiking (#360): a small gallery after each part of the story. */
   .panel :global(.camp-gallery) { margin: 1rem 0 1.75rem; --photo-grid-min: 150px; --banner-gallery-measure: var(--measure); }
@@ -2227,7 +2244,8 @@ const { only } = Astro.props;
   let back: { from: HTMLButtonElement; to: HTMLButtonElement; link: HTMLAnchorElement } | null = null;
   const playButton = head.querySelector<HTMLButtonElement>('.facet-head__play')!;
   const playLabel = playButton.querySelector('.facet-head__play-label')!;
-  const linksButton = head.querySelector<HTMLButtonElement>('.facet-head__links')!;
+  const linksButton = head.querySelector<HTMLButtonElement>('.facet-head__links:not(.facet-head__facets)')!;
+  const facetsButton = head.querySelector<HTMLButtonElement>('.facet-head__facets')!;
   const headActions = head.querySelector<HTMLElement>('.facet-head__actions')!;
   const phone = window.matchMedia('(max-width: 640px)');
   const panelOf = (f: HTMLButtonElement) => document.getElementById(f.getAttribute('aria-controls')!)!;
@@ -2284,7 +2302,7 @@ const { only } = Astro.props;
         const fresh = doc.getElementById(panel.id);
         if (!fresh || fresh.querySelector('[data-panel-link]')) throw new Error('no panel');
         // DOMParser reads a page with scripting off, so a <noscript> comes back as live markup: its no-JavaScript styles
-        // would apply to the whole page (every see-also line opened, its More button hidden). This page runs scripts.
+        // would apply to the whole page (#518 found it through the old see-also lines). This page runs scripts.
         fresh.querySelectorAll('noscript').forEach((n) => n.remove());
         // Styles: today every tab shares the home page's stylesheets, but a tab that brings its own gets them here.
         for (const l of Array.from(doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))) {
@@ -2497,8 +2515,8 @@ const { only } = Astro.props;
   }
 
   // The header above the panel: breadcrumb, title, and (with only a branch open) its blurb and a chip per facet.
-  // While the chip says "Back to Game Developer", the tab's own see-also line to Game Developer is hidden: the chip already
-  // does its job (#495). It comes back as soon as the chip goes.
+  // While the chip says "Back to Game Developer", the tab's own ⇄ Facets entry for Game Developer is hidden: the chip
+  // already does its job (#495, #548). It comes back as soon as the chip goes.
   let hiddenLines: HTMLElement[] = [];
   function syncBack() {
     if (back && openFacet !== back.to) back = null; // they went somewhere else
@@ -2507,18 +2525,9 @@ const { only } = Astro.props;
     for (const el of hiddenLines) el.hidden = false;
     hiddenLines = [];
     if (!back) return;
-    const href = `#${back.from.dataset.tab}`;
-    for (const line of panelOf(back.to).querySelectorAll<HTMLElement>('.see-also')) {
-      if (line.querySelector(`a[href="${href}"]`)) {
-        line.hidden = true;
-        hiddenLines.push(line);
-        // A shared box (several lines, #499) goes too once all its lines are hidden.
-        const group = line.closest<HTMLElement>('.see-also-group');
-        if (group && [...group.children].every((c) => (c as HTMLElement).hidden)) {
-          group.hidden = true;
-          hiddenLines.push(group);
-        }
-      }
+    for (const entry of panelOf(back.to).querySelectorAll<HTMLElement>(`.links__entry[data-to="${back.from.dataset.tab}"]`)) {
+      entry.hidden = true;
+      hiddenLines.push(entry);
     }
   }
   function renderHead() {
@@ -2557,18 +2566,13 @@ const { only } = Astro.props;
       playButton.removeAttribute('aria-controls');
       setPlay(false);
     }
-    // Links opens the tab's links box (LinksMenu toggle="external") under the title, like Play's box.
-    const links = openFacet ? panelOf(openFacet).querySelector<HTMLElement>('[data-links-panel]') : null;
-    linksButton.disabled = !links;
-    if (links) {
-      linksButton.dataset.linksToggle = links.id;
-      linksButton.setAttribute('aria-controls', links.id);
-      linksButton.setAttribute('aria-expanded', String(!links.hidden));
-    } else {
-      delete linksButton.dataset.linksToggle;
-      linksButton.removeAttribute('aria-controls');
-      linksButton.setAttribute('aria-expanded', 'false');
-    }
+    // Links opens the tab's links box (LinksMenu toggle="external") under the title, like Play's box; ⇄ Facets opens its
+    // links to other tabs the same way (TabFacets, kind="facets", #548). A Facets box whose every entry is hidden (the
+    // back chip already covers the only one) counts as none.
+    const panel = openFacet ? panelOf(openFacet) : null;
+    wire(linksButton, panel?.querySelector<HTMLElement>('[data-links-panel]:not([data-links-kind="facets"])') ?? null);
+    const facets = panel?.querySelector<HTMLElement>('[data-links-panel][data-links-kind="facets"]') ?? null;
+    wire(facetsButton, facets && [...facets.querySelectorAll<HTMLElement>('.links__entry')].some((e) => !e.hidden) ? facets : null);
     headBlurb.textContent = openFacet ? '' : b.button.dataset.blurb ?? '';
     headChips.replaceChildren(
       ...(openFacet
@@ -2585,6 +2589,19 @@ const { only } = Astro.props;
     );
   }
 
+  function wire(button: HTMLButtonElement, box: HTMLElement | null) {
+    button.disabled = !box;
+    if (box) {
+      button.dataset.linksToggle = box.id;
+      button.setAttribute('aria-controls', box.id);
+      button.setAttribute('aria-expanded', String(!box.hidden));
+    } else {
+      delete button.dataset.linksToggle;
+      button.removeAttribute('aria-controls');
+      button.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   function setPlay(open: boolean) {
     playButton.setAttribute('aria-expanded', String(open));
     playLabel.textContent = document.querySelector(`[data-play-label="${open ? 'hide' : 'play'}"]`)?.textContent ?? (open ? 'Hide' : 'Play');
@@ -2596,7 +2613,7 @@ const { only } = Astro.props;
   });
   document.addEventListener('links:state', (e) => {
     const { id, returnFocus } = (e as CustomEvent).detail;
-    if (id === linksButton.dataset.linksToggle && returnFocus && !linksButton.disabled) linksButton.focus();
+    for (const button of [linksButton, facetsButton]) if (id === button.dataset.linksToggle && returnFocus && !button.disabled) button.focus();
   });
   document.addEventListener('gimmick:state', (e) => {
     const { tab, open, returnFocus } = (e as CustomEvent).detail;
@@ -2795,8 +2812,10 @@ const { only } = Astro.props;
     const { from, link } = back;
     back = null;
     openFacetFrom(from, 'user').then(() => {
-      // Back where they were: the link they clicked, in the middle of the screen.
+      // Back where they were: the link they clicked, in the middle of the screen, with its ⇄ Facets box open again.
       if (openFacet !== from || !link.isConnected) return;
+      const box = link.closest<HTMLElement>('[data-links-panel]');
+      if (box?.hidden && facetsButton.dataset.linksToggle === box.id) facetsButton.click();
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       link.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
       link.focus({ preventScroll: true });

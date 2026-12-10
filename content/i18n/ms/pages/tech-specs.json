@@ -347,6 +347,10 @@
   "en": "\nAn outside AI once told me it couldn't read this site at all. Some AI tools block github.io, they don't run JavaScript, and they skip anything\n        hidden behind a tab. So the build writes plain-text copies of everything (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> and\n<a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) that any reader can take in one gulp.\n",
   "t": "Satu AI luar pernah memberitahu saya ia langsung tidak dapat membaca laman ini. Sesetengah alat AI menyekat github.io, tidak menjalankan JavaScript dan melangkau apa sahaja di sebalik tab. Jadi binaan menulis salinan teks biasa bagi segalanya (<a href=\"/llms.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms.txt</a> dan <a href=\"/llms-full.txt\" translate=\"no\" data-astro-cid-vqhy6gur=\"\">llms-full.txt</a>) yang mana-mana pembaca boleh telan sekali gus."
  },
+ "41db6ee1fc2f": {
+  "en": "it must lead somewhere, and every tab’s ⇄ Facets box keeps one look",
+  "t": "ia mesti membawa ke suatu tempat, dan kotak ⇄ Faset setiap tab kekal satu rupa"
+ },
  "42d818763db7": {
   "en": "Text copies for AI readers",
   "t": "Salinan teks untuk pembaca AI"
@@ -1266,10 +1270,6 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "Anda membuka halaman utama"
- },
- "ee9c17861449": {
-  "en": "it must lead somewhere, and see-also lines keep one look",
-  "t": "ia mesti membawa ke suatu tempat, dan baris “lihat juga” kekal satu rupa"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

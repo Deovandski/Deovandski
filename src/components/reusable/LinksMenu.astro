@@ -38,6 +38,16 @@
  *
  *   <LinksMenu items={[{ separator: '#3 - Shisa Kanko' }, { slot: 'shisa' }]}><div slot="shisa">…</div></LinksMenu>
  *
+ * A divider can also lead somewhere, with words under it (#548: each tab's "⇄ Facets" box, one entry per linked tab):
+ *
+ *   { separator: 'Foodie', icon: '🍽️', href: '#foodie', pair: true, text: 'Eating out instead? …', attrs: { 'data-to': 'foodie' } }
+ *   → ──── 🍽️ Foodie ⇄ ────
+ *     Eating out instead? …
+ *
+ *   href makes the heading a link; icon goes before it (hidden from screen readers); pair adds ⇄ after it, read out as
+ *   `pairLabel` (default "(links both ways)"); text (HTML) is a paragraph under the divider; attrs go on the entry's
+ *   wrapper. `kind` marks the box (`data-links-kind`) so a page can tell two boxes on one tab apart.
+ *
  * Reusable on purpose: no imports, safe to use several times on a page. Theming: --links-accent,
  * --links-surface, --links-text, --links-muted, --links-line.
  */
@@ -45,15 +55,18 @@ interface Link {
   href: string;
   label: string;
 }
-type Item = { links: Link[]; style?: 'primary' | 'secondary' } | { separator: string | true } | { slot: string };
+type Entry = { separator: string; href?: string; icon?: string; pair?: boolean; pairLabel?: string; text?: string; attrs?: Record<string, string> };
+type Item = { links: Link[]; style?: 'primary' | 'secondary' } | { separator: string | true } | Entry | { slot: string };
 interface Props {
   id?: string;
   label?: string;
   items?: Item[];
   toggle?: 'own' | 'external';
+  kind?: string;
   class?: string;
 }
-const { id = 'links', label = 'Links', items = [], toggle = 'own', class: className } = Astro.props;
+const { id = 'links', label = 'Links', items = [], toggle = 'own', kind, class: className } = Astro.props;
+const isEntry = (item: Item): item is Entry => 'separator' in item && typeof item.separator === 'string' && ('href' in item || 'text' in item);
 const panelId = `${id}-panel`;
 // Named slots placed between the items ({ slot: 'name' }), rendered up front.
 const slotted: Record<string, string> = {};
@@ -74,11 +87,24 @@ for (const item of items) if ('slot' in item && Astro.slots.has(item.slot)) slot
       </button>
     )
   }
-  <div class="links__panel" id={panelId} role="group" aria-label={label} data-links-panel>
+  <div class="links__panel" id={panelId} role="group" aria-label={label} data-links-panel data-links-kind={kind}>
     {
       items.map((item) =>
         'slot' in item ? (
           <Fragment set:html={slotted[item.slot] ?? ''} />
+        ) : isEntry(item) ? (
+          <div class="links__entry" {...(item.attrs ?? {})}>
+            <div class="links__divider links__divider--link" role="heading" aria-level="4">
+              <span>
+                {item.icon && <span aria-hidden="true">{item.icon}</span>}
+                {item.href ? <a href={item.href}>{item.separator}</a> : item.separator}
+                {item.pair && (
+                  <span class="links__pair"><span aria-hidden="true">⇄</span><span class="links__sr">{item.pairLabel ?? '(links both ways)'}</span></span>
+                )}
+              </span>
+            </div>
+            {item.text && <p class="links__text" set:html={item.text} />}
+          </div>
         ) : 'separator' in item ? (
           item.separator === true ? (
             <hr class="links__line" />
@@ -253,6 +279,51 @@ for (const item of items) if ('slot' in item && Astro.slots.has(item.slot)) slot
     flex: 1;
     height: 1px;
     background: var(--_line);
+  }
+  .links__entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .links__entry[hidden] {
+    display: none;
+  }
+  .links__divider--link {
+    color: var(--_text);
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+  .links__divider--link > span {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .links__divider--link a {
+    color: var(--_accent);
+    font-weight: 700;
+  }
+  .links__divider--link a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .links__pair {
+    color: var(--_accent);
+  }
+  .links__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .links__text {
+    max-width: none;
+    margin: 0;
+    font-size: 0.95em;
+    line-height: 1.55;
   }
   .links__line {
     width: 100%;
