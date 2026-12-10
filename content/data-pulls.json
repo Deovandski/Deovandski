@@ -204,6 +204,30 @@
     "field": "pulled"
    },
    "docs": "scripts/foodie.mjs"
+  },
+  {
+   "id": "time-keeper",
+   "name": "Time Keeper",
+   "icon": "🕰️",
+   "tabs": [
+    {
+     "id": "author",
+     "name": "Author"
+    }
+   ],
+   "source": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+   "command": "npm run time-keeper",
+   "where": "any computer, whenever the lore site changes the Time Keeper",
+   "keeps": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+   "never": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+   "writes": [
+    "public/time-keeper/"
+   ],
+   "date": {
+    "file": "public/time-keeper/pulled.json",
+    "field": "pulled"
+   },
+   "docs": "scripts/time-keeper.mjs"
   }
  ]
 }

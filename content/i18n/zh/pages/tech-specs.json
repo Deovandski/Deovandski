@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "文件夹决定它显示在哪里"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "用于 <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">作家</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "拖慢速度的改动是怎么被抓住的"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "页眉、页脚和设置只写一次，每个页面都用它们。一个装满 Markdown 文件的文件夹就成了一个标签页。页面就是文件。而且它输出的是普通 HTML，正是我的翻译脚本需要的东西。和我其他网站用的是同一套技术栈，所以在一个仓库里学到的东西能用到其他仓库。"
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "设定网站的泰姆基珀原样照搬：它的脚本、样式表、数据、每种语言的 HTML，以及怀表的图片"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "你掀开了引擎盖。佩服。这就是这个网站真正的运作方式：是什么构建了它，数字从哪儿来，你的浏览器保存了什么，以及我为什么选了每一个零件。先看流程图，再看文字，因为我是架构师，我们就是这么干的。"
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "把网站安装成应用（齿轮 › 应用），一个小小的离线工作程序会在你的手机上保存几个页面：求生指南及其野外工具包、游乐场和二维码页面。它们在没有信号时也能打开，而这正是求生指南的意义所在。你以前打开过的任何标签页也能离线打开：主页从各标签页自己的页面获取它们，而那些页面和其他页面一样。工作程序会等你要看的页面加载完、浏览器空闲下来，而且每个共用文件只下载一次，而不是每个页面下载一次。 作家标签里的泰姆基珀怀表也能离线使用：它的文件名永远不变，所以离线程序把它们当作页面来处理。"
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "（任何电脑，每当设定网站改动泰姆基珀时）"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "改了什么、做了哪些判断、还剩什么给我"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> 泰姆基珀"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "导览到此结束。有问题，或者觉得我选错了？<a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">告诉我</a>。代码全都<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">在 GitHub 上</a>，huehuehue。"
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "我来审查"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "任何手工改动（新需求就是设定仓库里的新选项）；页面打开时不会从设定网站获取任何东西"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "你的时钟走完的日期，只有你勾选了“记住我的时钟”才会保存（从不保存你的答案）"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "整个农场"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "把网站安装成应用（齿轮 › 应用），一个小小的离线工作程序会在你的手机上保存几个页面：求生指南及其野外工具包、游乐场和二维码页面。它们在没有信号时也能打开，而这正是求生指南的意义所在。你以前打开过的任何标签页也能离线打开：主页从各标签页自己的页面获取它们，而那些页面和其他页面一样。工作程序会等你要看的页面加载完、浏览器空闲下来，而且每个共用文件只下载一次，而不是每个页面下载一次。"
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "部署过程中还会顺便检查三件事：如果有照片还带着位置就发出警告，把每种语言的翻译进度写进运行摘要，并把每个页面拿来和它的性能预算比一比。这些都不会阻止部署。构建失败才会，而这正是目的：2026 年 11 月 29 日，一个损坏的 JPEG 文件头让网站一直部署不了，直到它被修好。宁要一个旧的网站，也不要一个坏的网站。"
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "你打开主页"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "#HusbandOutWorld 设定网站，它把自己的泰姆基珀开放给其他网站使用（HusbandOutWorld#216）"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

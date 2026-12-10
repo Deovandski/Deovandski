@@ -57,6 +57,7 @@ and a project without translations just shows the English.
 | [PixelHammock.astro](PixelHammock.astro) | The chibi pixel character from StageDancer, chilling in a hammock between two palm trees, swaying; opens its eyes while it talks (`data-awake`). Drawn in code, outfit colours as props. | Traveler tab (the game's helper) |
 | [SharePage.astro](SharePage.astro) | A "Share this page" button: the device's share sheet with the page's title and address, or, where there is none, it copies the address and says so. `when="installed"` shows it only inside the installed app (no address bar there). Saves and sends nothing. | Settings menu, in the installed app (#452) |
 | [InstallApp.astro](InstallApp.astro) | An "Install app" button for an installable site (PWA): shown only when the browser can install it right now, otherwise a short line on how (open in Chrome on Android, Share → Add to Home Screen on iPhone), and "You're using the installed app" inside the app. | Settings menu (#292) |
+| [TimeKeeper.astro](TimeKeeper.astro) | The #HusbandOutWorld Time Keeper, a pocket watch that tells the time in half timehunks, on another site: writes the tag and loads the lore site's own script and stylesheet (HusbandOutWorld#216), in the page's language, once it's on screen. A wrapper, never a second copy. | Author ▶ Play, under the Playground link, and the Playground (#550) |
 | [TerminalScreen.astro](TerminalScreen.astro) | An old-school computer terminal (green on black, amber headings, scan lines, blinking cursor) that types its text out one character at a time, fast. Click or any key shows it all; reduced motion shows it all at once. Copied unchanged from Deovandski-repo-template (template#19). | Stats for nerds (`/debug/`, #306) |
 | [TerminalTyper.astro](TerminalTyper.astro) | A terminal-themed typing game: pick 10, 20 or 30 words, type each one as it shows up (the next only appears once it's right), then get words per minute, accuracy, time, your fastest word and a hacker rank. Phone-friendly: letters and spaces only, case and accents don't count, autocorrect off. Saves the best run per length. Grew out of Deo Keyboard Tester, dressed like TerminalScreen. | Developer tab (#330) |
 | [ProjectCards.astro](ProjectCards.astro) | A grid of cards, each with a screenshot (or a plain panel), a title with an optional date line, a short explainer and link buttons; the screenshot opens in the photo viewer. | Developer tab (Wizard Deo Solutions, the games, #294) |
@@ -2378,3 +2379,23 @@ the strip stands still, with no pulses and no comments. Its state is on the root
 
 Theme with `--hc-trace`, `--hc-trace-2`, `--hc-bg`, `--hc-card`, `--hc-text`, `--hc-pink` and `--hc-max` (the main
 picture's widest, 544px). On this site every number comes from `src/lib/motion.ts`, the settings the starfield shares.
+
+## TimeKeeper
+
+The #HusbandOutWorld Time Keeper (#550) on this site: a wrapper around the lore site's own component (HusbandOutWorld#216).
+It writes one tag, and once that's on screen loads `time-keeper.css`, `time-keeper.js` and the page's language's
+`time-keeper.<code>.html` (English otherwise) from `base`. Never edit those files: a new need is a new option in the lore repo.
+
+```astro
+<TimeKeeper base="/time-keeper/" style="--time-keeper-accent: #39c5bb;" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `base` | (required) | The folder with the lore site's files, ending in `/`. Here: `public/time-keeper/`, filled by `npm run time-keeper`. |
+| `langs` | the 14 | The languages the folder has a `time-keeper.<code>.html` for; a page in one of them (its `<html lang>`) loads its own. |
+| `place` | `"inline"` | `"inline"`: the watch sits where the tag is. `"corner"`: the bottom right corner, as on the lore site. |
+| `lazy` | `true` | Nothing is fetched until the tag is on screen. |
+| `style` | none | Theming: `--time-keeper-bg`, `-ink`, `-line`, `-accent`, `-muted`, `-link`, `-size`, `-gap`. |
+
+One per page (the lore site's rule). It reads the device's clock and nothing else; it saves and sends nothing.

@@ -1,0 +1,74 @@
+---
+/**
+ * TimeKeeper: the #HusbandOutWorld Time Keeper (a pocket watch that tells the time in half timehunks, by the visitor's own
+ * clock) on another site (#550). It wraps the lore site's own component (HusbandOutWorld#216): it only writes the tag and
+ * loads the lore site's stylesheet and script, so there is never a second copy of the Time Keeper to keep in step.
+ *
+ *   <TimeKeeper base="/time-keeper/" place="inline" />
+ *
+ * The files in `base` come from the lore site as they are: time-keeper.js, time-keeper.css, time-keeper.html and
+ * time-keeper.<code>.html per language (on this site, `npm run time-keeper` copies them into public/time-keeper/). Never
+ * edit them here: a new need is a new option in the lore repo.
+ *
+ * Props:
+ *   base    the folder the files are in, ending in "/". Required.
+ *   langs   the languages the folder has a time-keeper.<code>.html for. A page in one of them (its <html lang>) loads
+ *           its own, so the watch speaks the page's language with nothing left to translate here; any other page
+ *           loads time-keeper.html (English). Default: zh ja pt es ar ko ms th de vi it fr hi id.
+ *   place   "inline" (default): the watch sits where the tag is. "corner": the bottom right corner, as on the lore site.
+ *   lazy    true (default): nothing is fetched until the tag is on screen (inside a closed box, that's when it opens).
+ *   style   theming: --time-keeper-bg, --time-keeper-ink, --time-keeper-line, --time-keeper-accent, --time-keeper-muted,
+ *           --time-keeper-link, --time-keeper-size, --time-keeper-gap (see time-keeper.css).
+ *
+ * The lore site's component is accessible (the watch is a button, the panel a labelled dialog that takes focus and closes
+ * with Escape) and still with reduced motion. One per page (the lore site's rule). It reads the device's clock and nothing
+ * else; it saves nothing and sends nothing. Safe to set up again (a home page tab brings it twice): a mark skips it.
+ */
+interface Props {
+  base: string;
+  langs?: string[];
+  place?: 'inline' | 'corner';
+  lazy?: boolean;
+  style?: string;
+}
+const { base, langs = ['zh', 'ja', 'pt', 'es', 'ar', 'ko', 'ms', 'th', 'de', 'vi', 'it', 'fr', 'hi', 'id'], place = 'inline', lazy = true, style } = Astro.props;
+---
+
+<div class="time-keeper-host" data-tk-base={base} data-tk-langs={langs.join(' ')} data-tk-lazy={lazy ? '' : undefined} style={style} data-llms-skip data-llms-note="The #HusbandOutWorld Time Keeper: a pocket watch that tells the time in half timehunks">
+  <div data-tk-tag data-place={place === 'inline' ? 'inline' : undefined}></div>
+</div>
+<script is:inline>
+  (() => {
+    const host = document.currentScript && document.currentScript.previousElementSibling;
+    if (!host || !host.matches('.time-keeper-host') || host.dataset.tkReady) return;
+    host.dataset.tkReady = '1';
+    const go = () => {
+      if (host.dataset.tkGo) return;
+      host.dataset.tkGo = '1';
+      const base = host.dataset.tkBase;
+      const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+      const file = host.dataset.tkLangs.split(' ').includes(lang) ? `time-keeper.${lang}.html` : 'time-keeper.html';
+      if (!document.querySelector(`link[href="${base}time-keeper.css"]`)) {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = `${base}time-keeper.css`;
+        document.head.append(css);
+      }
+      host.querySelector('[data-tk-tag]').setAttribute('data-time-keeper-src', base + file);
+      if (window.TimeKeeper) window.TimeKeeper.mountAll(host);
+      else if (!document.querySelector(`script[src="${base}time-keeper.js"]`)) {
+        const js = document.createElement('script');
+        js.src = `${base}time-keeper.js`; // it finds the tag by itself once it runs
+        document.head.append(js);
+      }
+    };
+    if (!('tkLazy' in host.dataset) || !('IntersectionObserver' in window)) return go();
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        seen.disconnect();
+        go();
+      }
+    });
+    seen.observe(host);
+  })();
+</script>

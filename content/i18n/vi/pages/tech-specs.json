@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "Thư mục quyết định nó hiện ở đâu"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "Cung cấp cho <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Tác giả</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "Một thay đổi làm chậm bị bắt thế nào"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "Đầu trang, chân trang và Cài đặt được viết một lần và mọi trang đều dùng. Một thư mục tệp Markdown trở thành một tab. Trang là tệp. Và nó nhả ra HTML thuần, đúng thứ script dịch của tôi cần. Cùng bộ công nghệ với các trang web khác của tôi, nên thứ gì học được ở repo này cũng dùng được ở repo kia."
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "Time Keeper của trang lore giữ nguyên: script, stylesheet, dữ liệu, HTML ở mọi ngôn ngữ và hình chiếc đồng hồ bỏ túi"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Bạn đã mở nắp capo. Tôn trọng. Đây là cách trang web thực sự chạy: thứ gì dựng nên nó, các con số từ đâu ra, trình duyệt của bạn giữ lại gì, và vì sao tôi chọn từng bộ phận. Sơ đồ trước, chữ sau, vì tôi là kiến trúc sư và bọn tôi làm vậy."
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Cài trang web như một ứng dụng (bánh răng › Ứng dụng) và một worker ngoại tuyến nhỏ sẽ giữ vài trang trên điện thoại của bạn: cẩm nang Sinh tồn và bộ dụng cụ dã ngoại của nó, Sân chơi và trang mã QR. Chúng mở được khi không có sóng, và đó chính là mục đích của một cẩm nang sinh tồn. Tab nào bạn đã mở trước đây cũng mở được khi ngoại tuyến: trang chủ lấy các tab từ trang riêng của chúng, và đó cũng là những trang như mọi trang khác. Worker đợi đến khi trang bạn cần tải xong và trình duyệt rảnh, và nó tải mỗi tệp dùng chung một lần, không phải mỗi trang một lần. Chiếc đồng hồ bỏ túi Time Keeper ở tab Tác giả cũng chạy ngoại tuyến: worker xử lý các tệp của nó như trang, vì tên của chúng không bao giờ đổi."
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(máy tính nào cũng được, mỗi khi trang lore thay đổi Time Keeper)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "thay đổi gì, những quyết định đã đưa ra, việc còn lại cho tôi"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "Chuyến tham quan đến đây là hết. Có câu hỏi, hay nghĩ tôi chọn sai? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Nói tôi nghe</a>. Toàn bộ code <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">ở trên GitHub</a>, huehuehue."
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "Tôi xem xét"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "bất cứ chỉnh sửa tay nào (nhu cầu mới là một tùy chọn mới trong repo lore); không lấy gì từ trang lore khi mở trang"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "ngày đồng hồ của bạn hết giờ, chỉ khi bạn tích \"Nhớ đồng hồ của tôi\" (không bao giờ lưu câu trả lời của bạn)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "cả nông trại"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Cài trang web như một ứng dụng (bánh răng › Ứng dụng) và một worker ngoại tuyến nhỏ sẽ giữ vài trang trên điện thoại của bạn: cẩm nang Sinh tồn và bộ dụng cụ dã ngoại của nó, Sân chơi và trang mã QR. Chúng mở được khi không có sóng, và đó chính là mục đích của một cẩm nang sinh tồn. Tab nào bạn đã mở trước đây cũng mở được khi ngoại tuyến: trang chủ lấy các tab từ trang riêng của chúng, và đó cũng là những trang như mọi trang khác. Worker đợi đến khi trang bạn cần tải xong và trình duyệt rảnh, và nó tải mỗi tệp dùng chung một lần, không phải mỗi trang một lần."
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Việc triển khai cũng kiểm tra ba thứ trên đường đi: nó cảnh báo nếu ảnh nào còn vị trí, nó ghi vào bản tóm tắt lượt chạy mỗi ngôn ngữ đã dịch được bao nhiêu, và nó cân mọi trang so với ngân sách hiệu năng. Không cái nào chặn việc triển khai. Một bản build hỏng thì có, và đó chính là mục đích: ngày 29 tháng 11 năm 2026, một phần đầu JPEG hỏng đã chặn việc triển khai trang web cho đến khi được sửa. Thà một trang web cũ còn hơn một trang web hỏng."
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "Bạn mở trang chủ"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "trang lore của #HusbandOutWorld, nơi công bố Time Keeper của mình cho các trang khác (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

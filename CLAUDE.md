@@ -390,12 +390,28 @@ shows served from `/anime-duels.json`). Every top 39 title must match a show in 
 
 ## Data pulls (one list)
 
-Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history (BOTW, and the Aviation tab's Mentour Pilot card), the Google Maps reviews) is listed once, in
+Every data pull (Steam, Xbox, Google Takeout, GitHub, MyAnimeList, the YouTube watch history (BOTW, and the Aviation tab's Mentour Pilot card), the Google Maps reviews, the #HusbandOutWorld Time Keeper) is listed once, in
 `content/data-pulls.json` (#401): where it comes from, the command, what it keeps, what it never keeps, the files it writes,
 which field holds the day it was pulled, and the file with the full steps. The Tech Specs page shows a card per pull
 (through `src/lib/pulls.ts`), `scripts/stats.mjs` reads the dates for `/debug/`, and [DATA-PULLS.md](DATA-PULLS.md) points
 to each pull's steps. **New pull?** Add it to `content/data-pulls.json` and a row to DATA-PULLS.md, and have its file keep
 the day it was pulled.
+
+## Time Keeper (Author ▶ Play, #550)
+
+The #HusbandOutWorld Time Keeper (the lore site's pocket watch, HusbandOutWorld#216) sits under the Author gimmick's
+"Open the Playground" link, so it's on the Playground too. `src/components/reusable/TimeKeeper.astro` only writes the tag
+and loads the lore site's own `time-keeper.js` and `time-keeper.css`; it never copies or changes them.
+
+- **The files are a data pull:** `npm run time-keeper` (`scripts/time-keeper.mjs`) copies them from www.husbandoutworld.com
+  into `public/time-keeper/` (the script, the stylesheet, the data, its HTML in every language, the watch's picture); commit
+  what it writes. Run it again when the lore site changes the Time Keeper. Never edit those files here: a new need is a new
+  option in the lore repo. `--from <folder>` copies from a HusbandOutWorld build instead (a Claude session can't reach the
+  lore site from its own shell).
+- **Language:** a translated page loads its own `time-keeper.<code>.html`, so nothing is left to translate here.
+- **Nothing loads until it's on screen** (the ▶ Play box opened). It reads the device's clock and saves nothing
+  (PRIVACY.md). The offline worker keeps its files once seen (`public/sw.js`, network first, like pages).
+- Themed with `--time-keeper-*` from this site's colours, in `src/components/Gimmick.astro`.
 
 ## Tech Specs (/tech-specs/, #401)
 

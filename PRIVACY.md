@@ -45,7 +45,7 @@ them, with what this browser holds for each.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves
 copies of the home page and the QR Code, Playground, Survival guide and Field kit power-save pages, with their styles, scripts and fonts, in your browser's Cache
-Storage. Gallery photos and anything from other websites are never saved. The copies stay on your device.
+Storage, and the Time Keeper's files (its picture included) once you've opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.
 
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from
 youtube-nocookie.com.
@@ -53,6 +53,11 @@ youtube-nocookie.com.
 **Field kit.** The Field kit reads your position only when you press Get position (or Mark here), and the compass only
 after you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it's
 low. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).
+
+**Time Keeper.** The #HusbandOutWorld pocket watch (the Author tab's ▶ Play and the Playground) reads your device's clock
+to light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy
+kept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,
+#HusbandOutWorld) lead to www.husbandoutworld.com.
 
 **Photo shoot.** The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.
 Saving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.

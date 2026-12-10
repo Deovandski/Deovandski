@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "Der Ordner entscheidet, wo es erscheint"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "Speist <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Autor</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "Wie eine langsame Änderung erwischt wird"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "Header, Footer und Einstellungen werden einmal geschrieben, und jede Seite nutzt sie. Ein Ordner mit Markdown-Dateien wird zu einem Tab. Seiten sind Dateien. Und am Ende kommt schlichtes HTML raus, genau das, was mein Übersetzungsskript braucht. Derselbe Stack wie bei meinen anderen Seiten, also lässt sich alles, was ich in einem Repo lerne, auf die anderen übertragen."
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "den Time Keeper der Lore-Seite, wie er ist: sein Skript, sein Stylesheet, seine Daten, sein HTML in jeder Sprache und das Bild der Taschenuhr"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Du hast die Haube geöffnet. Respekt. So läuft die Seite wirklich: was sie baut, woher die Zahlen kommen, was dein Browser speichert, und warum ich jedes Teil ausgesucht habe. Erst die Flussdiagramme, dann die Worte, denn ich bin Architekt, und so machen wir das."
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Installier die Seite als App (Zahnrad › App), und ein kleiner Offline-Worker behält ein paar Seiten auf deinem Handy: den Survival-Ratgeber und sein Feldset, den Playground und die QR-Code-Seite. Sie öffnen sich ohne Empfang, und genau das ist der Sinn eines Survival-Ratgebers. Jeder Tab, den du schon einmal geöffnet hast, öffnet sich auch offline: Die Startseite holt die Tabs von ihren eigenen Seiten, und das sind Seiten wie alle anderen. Der Worker wartet, bis die Seite, wegen der du gekommen bist, geladen ist und dein Browser Leerlauf hat, und er lädt jede gemeinsame Datei einmal herunter, nicht einmal pro Seite. Die Taschenuhr Time Keeper im Autor-Tab funktioniert auch offline: Der Worker behandelt ihre Dateien wie Seiten, weil sich ihre Namen nie ändern."
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(jeder Computer, wann immer die Lore-Seite den Time Keeper ändert)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "was sich geändert hat, die Abwägungen, was für mich übrig bleibt"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "Das war die Tour. Fragen, oder findest du, ich hab falsch gewählt? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Sag’s mir</a>. Der Code ist komplett <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">auf GitHub</a>, huehuehue."
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "Ich reviewe"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "nichts von Hand Bearbeitetes (ein neuer Bedarf ist eine neue Option im Lore-Repo); beim Öffnen einer Seite wird nichts von der Lore-Seite geholt"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "das Datum, an dem deine Uhr abläuft, nur wenn du „Meine Uhr merken“ angehakt hast (nie deine Antworten)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "die ganze Farm"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Installier die Seite als App (Zahnrad › App), und ein kleiner Offline-Worker behält ein paar Seiten auf deinem Handy: den Survival-Ratgeber und sein Feldset, den Playground und die QR-Code-Seite. Sie öffnen sich ohne Empfang, und genau das ist der Sinn eines Survival-Ratgebers. Jeder Tab, den du schon einmal geöffnet hast, öffnet sich auch offline: Die Startseite holt die Tabs von ihren eigenen Seiten, und das sind Seiten wie alle anderen. Der Worker wartet, bis die Seite, wegen der du gekommen bist, geladen ist und dein Browser Leerlauf hat, und er lädt jede gemeinsame Datei einmal herunter, nicht einmal pro Seite."
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Das Deployment prüft unterwegs auch drei Dinge: Es warnt, wenn ein Foto noch einen Standort hat, es schreibt in die Zusammenfassung des Laufs, wie viel jeder Sprache übersetzt ist, und es wiegt jede Seite gegen ihr Performance-Budget. Keins davon blockiert ein Deployment. Ein kaputter Build schon, und genau darum geht es: Am 29. November 2026 hat ein einziger kaputter JPEG-Header das Deployment der Seite verhindert, bis er repariert war. Lieber eine veraltete Seite als eine kaputte."
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "Du öffnest die Startseite"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "die Lore-Seite von #HusbandOutWorld, die ihren Time Keeper für andere Seiten veröffentlicht (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

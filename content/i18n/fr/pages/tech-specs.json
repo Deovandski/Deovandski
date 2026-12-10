@@ -315,6 +315,10 @@
   "en": "The folder decides where it shows",
   "t": "Le dossier décide où elle s’affiche"
  },
+ "3c3d9ae38ccd": {
+  "en": "\nFeeds  <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Author</a>  ",
+  "t": "Alimente <a href=\"/#author\" data-astro-cid-vqhy6gur=\"\">Auteur</a>"
+ },
  "3c53c477974a": {
   "en": "How a slow change gets caught",
   "t": "Comment un changement lent se fait attraper"
@@ -614,6 +618,10 @@
  "7177ef2f240a": {
   "en": "\nThe header, footer and Settings are written once and every page uses them. A folder of Markdown files becomes a tab. Pages are files.\n          And it spits out plain HTML, which is exactly what my translation script needs. Same stack as my other sites, so whatever I learn in one\n          repo carries over.\n",
   "t": "L’en-tête, le pied de page et les Réglages sont écrits une fois et toutes les pages les utilisent. Un dossier de fichiers Markdown devient un onglet. Les pages sont des fichiers. Et il recrache du HTML tout simple, exactement ce dont mon script de traduction a besoin. La même stack que mes autres sites, donc ce que j’apprends dans un repo me sert dans les autres."
+ },
+ "71c98bc805be": {
+  "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
+  "t": "le Time Keeper du site de lore tel quel : son script, sa feuille de style, ses données, son HTML dans chaque langue et l’image de la montre à gousset"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -983,6 +991,14 @@
   "en": "\nYou popped the hood. Respect. This is how the site actually runs: what builds it, where the numbers come from, what your browser keeps, and why\n        I picked each piece. Flowcharts first, words second, because I'm an architect and that's how we roll.\n",
   "t": "Tu as ouvert le capot. Respect. Voici comment le site tourne vraiment : ce qui le construit, d’où viennent les chiffres, ce que ton navigateur garde, et pourquoi j’ai choisi chaque pièce. Les organigrammes d’abord, les mots ensuite, parce que je suis architecte et que c’est comme ça qu’on fait."
  },
+ "bee93984bf74": {
+  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
+  "t": "Installe le site comme appli (roue dentée › Appli) et un petit worker hors ligne garde quelques pages sur ton téléphone : le guide de survie et son kit de terrain, le Playground et la page du QR code. Elles s’ouvrent sans réseau, ce qui est justement tout l’intérêt d’un guide de survie. Tout onglet que tu as déjà ouvert s’ouvre aussi hors ligne : la page d’accueil va chercher les onglets sur leurs propres pages, et ce sont des pages comme les autres. Le worker attend que la page que tu es venu voir ait fini de charger et que ton navigateur soit au repos, et il télécharge chaque fichier partagé une seule fois, pas une fois par page. La montre à gousset Time Keeper de l’onglet Auteur marche aussi hors ligne : le worker traite ses fichiers comme des pages, car leurs noms ne changent jamais."
+ },
+ "bf066ab4b25d": {
+  "en": "(any computer, whenever the lore site changes the Time Keeper)",
+  "t": "(n’importe quel ordinateur, chaque fois que le site de lore change le Time Keeper)"
+ },
  "bfd74951d763": {
   "en": "llms.txt",
   "t": "llms.txt"
@@ -1235,6 +1251,10 @@
   "en": "what changed, the judgment calls, what is left for me",
   "t": "ce qui a changé, les choix faits, ce qu’il me reste à faire"
  },
+ "e3a68479004e": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+ },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
   "t": "Fin de la visite. Des questions, ou tu penses que j’ai mal choisi ? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Dis-le-moi</a>. Le code est entièrement <a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">sur GitHub</a>, huehuehue."
@@ -1251,6 +1271,10 @@
   "en": "I review it",
   "t": "Je relis"
  },
+ "e8578c8487a8": {
+  "en": "anything edited by hand (a new need is a new option in the lore repo); nothing is fetched from the lore site when a page opens",
+  "t": "rien de modifié à la main (un nouveau besoin est une nouvelle option dans le dépôt de lore) ; rien n’est demandé au site de lore à l’ouverture d’une page"
+ },
  "e96fe12a4e34": {
   "en": "the date your clock runs out, only if you ticked \"Remember my clock\" (never your answers)",
   "t": "la date à laquelle ton horloge s’arrête, seulement si tu as coché « Se souvenir de mon horloge » (jamais tes réponses)"
@@ -1259,10 +1283,6 @@
   "en": "the whole farm",
   "t": "toute la ferme"
  },
- "eb14d3a3aa39": {
-  "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide. Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Installe le site comme appli (roue dentée › Appli) et un petit worker hors ligne garde quelques pages sur ton téléphone : le guide de survie et son kit de terrain, le Playground et la page du QR code. Elles s’ouvrent sans réseau, ce qui est justement tout l’intérêt d’un guide de survie. Tout onglet que tu as déjà ouvert s’ouvre aussi hors ligne : la page d’accueil va chercher les onglets sur leurs propres pages, et ce sont des pages comme les autres. Le worker attend que la page que tu es venu voir ait fini de charger et que ton navigateur soit au repos, et il télécharge chaque fichier partagé une seule fois, pas une fois par page."
- },
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Le déploiement vérifie aussi trois choses en chemin : il prévient si une photo a encore une localisation, il écrit dans le résumé de l’exécution où en est la traduction de chaque langue, et il pèse chaque page par rapport à son budget de performance. Aucune ne bloque un déploiement. Un build cassé, si, et c’est le but : le 29 novembre 2026, un seul en-tête JPEG cassé a empêché le site de se déployer jusqu’à ce qu’il soit réparé. Mieux vaut un site un peu vieux qu’un site cassé."
@@ -1270,6 +1290,10 @@
  "ee62da580c87": {
   "en": "You open the home page",
   "t": "Tu ouvres la page d’accueil"
+ },
+ "f00b77da9641": {
+  "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
+  "t": "le site de lore de #HusbandOutWorld, qui publie son Time Keeper pour d’autres sites (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",
