@@ -1378,6 +1378,7 @@ const { only } = Astro.props;
       toggle="external"
       items={[{ links: [{ href: 'https://deovandski.github.io/vraki-windows/', label: 'Vraki, the script on my wrists' }] }]}
     ><SourceList title="AuDHD, ink and grounding"><TattooSources /></SourceList></LinksMenu>
+    <TabFacets from="tattoo" />
     <Sections data={tattoos} id="tattoo" photoAlt={(t) => `Tattoo on my ${t.toLowerCase()}`} />
   </Fragment>
       ) : (

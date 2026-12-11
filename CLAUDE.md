@@ -175,6 +175,9 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
 - **One list:** `src/lib/tabLinks.ts` (`TAB_LINKS`): `{ from, to, hash?, lead, after? }`, grouped by `from`, A to Z. Every
   ⇄ Facets box, the Facet Charts page and the build check read it. A tab can point to as many tabs as it likes, one entry
   per target.
+- **Every link goes both ways** (Deo, #560: "Make sure the facet chart is always synched"). Adding X → Y means adding Y → X
+  in the same PR, with its own lead from Y's side. Then every pair shows ⇄ and Facet Charts shows each tab on both sides.
+  The build stops on a line with no line back.
 - **The box:** the **⇄ Facets** button in the tab's header, right of Links, opens it under the header, like the Links box
   (Deo, #548). It's `<TabFacets from="cooking" />` (`src/components/TabFacets.astro`, a `LinksMenu` with `kind="facets"`),
   placed once in each panel, right after its `LinksMenu`. Each target is a divider whose heading is *icon · tab name* (the
@@ -204,7 +207,7 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
   divider, to a tab or a spot in it, named and iconned like the tree), ⇄ doesn't match the list, an old see-also line is
   back in a tab's text, or any link inside a tab goes to a tab, option or heading that doesn't exist. Old links in the
   `renamed` map in HomeFacets count as existing.
-- Today: 77 entries, 31 pairs (Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust points to Anime, Author and Gym, #537); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
+- Today: 92 entries, 46 pairs, every link both ways (#560: the 15 one-way links got their lines back; Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust pairs with Anime, Author and Gym, #537, #560); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 

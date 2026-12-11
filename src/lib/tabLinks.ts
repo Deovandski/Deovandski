@@ -1,7 +1,7 @@
 /**
  * The links between tabs (#475, #499, #548): one list, read by every tab's ⇄ Facets box (TabFacets), by the Facet Charts page
  * (/facet-charts/) and by the build check (scripts/check-tab-links.mjs). A tab can point to as many tabs as it likes,
- * one line per target.
+ * one line per target, and every line has its line back (Deo, #560): add Y → X with X → Y, or the build stops.
  *
  *   from   the tab the line sits in.
  *   to     the tab it points to (its icon and name come from src/lib/facets.ts).
@@ -25,6 +25,12 @@ export type TabLink = {
 export const TAB_LINKS: TabLink[] = [
   { from: 'anime', to: 'miku', lead: 'From anime to the diva herself.' },
   {
+    from: 'anime',
+    to: 'lust',
+    lead: 'Anime was the match dropped on the gasoline that fueled my self-discovery.',
+    after: 'How far can I push Ecchi? 😏',
+  },
+  {
     from: 'author',
     to: 'dnd',
     lead: 'With all the world lore I’ve created, I put the peanut butter and raspberry jelly together: a West Marches D&amp;D campaign, so people can party in my world.',
@@ -38,6 +44,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'author',
     to: 'multilingual',
     lead: 'It all started with the Vraki Writing System, such a cornerstone of who I am.',
+  },
+  {
+    from: 'author',
+    to: 'lust',
+    lead: 'All that pent-up energy, before my unmasking and the rebound, fueled the novel series.',
+    after: 'My Vol 4 afterword holds all I’ll say about it publicly.',
   },
   {
     from: 'aviation',
@@ -57,6 +69,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'I may not fly the plane yet, but I sure ride a lot of them.',
   },
   { from: 'biomarkers', to: 'gym', lead: 'Where the training happens.' },
+  {
+    from: 'biomarkers',
+    to: 'cycling',
+    lead: 'The bike rides I logged count toward my exercise minutes here.',
+  },
   { from: 'boardgames', to: 'cardgames', lead: 'Same table, fewer pieces.' },
   {
     from: 'boardgames',
@@ -83,6 +100,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'churrasco',
     to: 'cooking',
     lead: 'The Pope cooks off the altar too.',
+  },
+  {
+    from: 'churrasco',
+    to: 'botw',
+    lead: 'These RedLetterMedia hacks always bring me joy with the BOTWs!',
+    after: 'If one of them ever stumbles here, I can make Churrasco in exchange for Spotted Cow.',
   },
   {
     from: 'concert',
@@ -170,6 +193,18 @@ export const TAB_LINKS: TabLink[] = [
     to: 'cooking',
     lead: 'No recipes means more potential out of things, and failures too. Also discovering new things, and using up more stuff from the fridge: we keep a lean fridge to prevent clutter and spoilage.',
   },
+  {
+    from: 'family',
+    to: 'aviation',
+    lead: 'I grew up around aviation: my parents worked in the industry.',
+    after: 'They did the right thing by pushing me to make my own decision… and I ended up in software development.',
+  },
+  {
+    from: 'family',
+    to: 'camping',
+    lead: 'I was technically “camping” when I was working with my father in the middle of the Amazon.',
+    after: 'But it’s not really camping when it’s work, is it?',
+  },
   { from: 'fishing', to: 'camping', lead: 'Camping and hiking, since 2025.' },
   {
     from: 'fishing',
@@ -241,6 +276,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
   },
   {
+    from: 'gym',
+    to: 'lust',
+    lead: 'Steady gym going is more fuel on a fire that already burns high.',
+    after: 'As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either.',
+  },
+  {
     from: 'hacks',
     to: 'aviation',
     lead: 'Life hack #4 is, in a way, related to aviation.',
@@ -264,6 +305,18 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'The one leftover from my influencer days: Google Maps is its own thing, with 10 million+ views too.',
     after:
       'It stayed because it’s useful, not me monkeying around for the algorithm. Same as this whole website: a firewall between the internet and the real human going about his day. No triangulating, no snooping, no bothering me.',
+  },
+  {
+    from: 'influencer',
+    to: 'fishing',
+    lead: 'Fishing, influencer style: a gift from this facet.',
+    after: 'It’s something all my sides treasure: having fun!',
+  },
+  {
+    from: 'influencer',
+    to: 'miku',
+    lead: 'This facet was born at my first Miku show, with an unnecessarily large light stick.',
+    after: 'Back then I didn’t know I had an attention whore side. To the people who were behind me at the show: I am sorry.',
   },
   {
     from: 'lust',
@@ -296,6 +349,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'miku',
     lead: 'I refuse to amputate parts of myself to become easier to classify.',
     after: 'Exhibit A: a grown man who flew to Japan for a virtual diva, twice, and would do it again.',
+  },
+  {
+    from: 'mentor',
+    to: 'cycling',
+    lead: 'Comfort may visit me. It will never become my god.',
+    after: 'Cycling is where I apply it to myself.',
   },
   { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
   {
@@ -353,6 +412,12 @@ export const TAB_LINKS: TabLink[] = [
   },
   { from: 'miku', to: 'tattoo', lead: 'I have a Hatsune Miku tattoo!' },
   {
+    from: 'miku',
+    to: 'musician',
+    lead: 'I can keep a beat, which is why I want to get into drumming one day!',
+    after: 'World’s End Dancehall, Two-Faced Lovers and Sweet Devil are first in line.',
+  },
+  {
     from: 'multilingual',
     to: 'author',
     lead: 'Vraki: I created it. Its story is on the Author tab.',
@@ -374,6 +439,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'The diva has a whole tab of her own.',
   },
   {
+    from: 'painting',
+    to: 'cycling',
+    lead: 'I was not born with high dexterity, as you can clearly see in my paintings.',
+    after: 'That’s also why my mountain biking stays off the hard and extreme routes: I value still having my teeth.',
+  },
+  {
     from: 'pets',
     to: 'cycling',
     lead: 'Ridin’ with Peeta: most of my watch’s other “bike rides” were me pushing him in his stroller.',
@@ -390,6 +461,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'How I keep 5+ calendars in one place: Life hack #2, Calendar bound.',
   },
   {
+    from: 'tattoo',
+    to: 'miku',
+    lead: 'Miku-chan is a cornerstone of my life.',
+    after: 'She stands for my passion, my drive, and the anxiety side of my personality.',
+  },
+  {
     from: 'traveler',
     to: 'foodie',
     lead: 'Every trip gets eaten. Here’s where.',
@@ -398,6 +475,18 @@ export const TAB_LINKS: TabLink[] = [
     from: 'traveler',
     to: 'photographer',
     lead: 'I shoot to freeze the exact moment, from the exact angle I saw it.',
+  },
+  {
+    from: 'traveler',
+    to: 'aviation',
+    lead: 'I always loved planes and was going to be a pilot.',
+    after: 'I may not fly the plane yet, but I sure ride a lot of them.',
+  },
+  {
+    from: 'traveler',
+    to: 'fishing',
+    lead: 'So many more countries to fish, so little time huehue.',
+    after: 'I’ve been to Thailand multiple times, but I haven’t hit up Monster Fishing Park in Phuket yet!',
   },
 ];
 

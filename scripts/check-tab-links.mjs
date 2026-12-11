@@ -8,6 +8,8 @@
  *     whose old link has no alias, a removed heading);
  *   - two tabs point at each other but their entries don't both say so (`pair`, the ⇄), or one says `pair` and the
  *     other tab's line back has gone missing (#491);
+ *   - a line in src/lib/tabLinks.ts has no line back: every link goes both ways, so Facet Charts shows each tab on
+ *     both sides (Deo, #560);
  *   - an old cross-link style (class="cross-link", "foodie-see-also", a see-also line in the text) is back.
  * The rules are in CLAUDE.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
  */
@@ -102,6 +104,10 @@ for (const l of listed) {
   if (n !== 1) problems.push(`${l.from} → ${l.to} is in src/lib/tabLinks.ts but shows ${n} times in the ${l.from} tab's ⇄ Facets box; it needs <TabFacets from="${l.from}" /> once.`);
 }
 for (const o of seeAlso) if (!listed.some((l) => l.from === o.from && l.to === o.to)) problems.push(`${o.from} → ${o.to} shows on the tab but isn't in src/lib/tabLinks.ts.`);
+// Two-way (Deo, #560): every link has its line back, so every pair shows ⇄ and Facet Charts shows each tab on both sides.
+for (const l of listed) {
+  if (!listed.some((o) => o.from === l.to && o.to === l.from)) problems.push(`${l.from} → ${l.to} has no line back: add ${l.to} → ${l.from} to src/lib/tabLinks.ts (every link goes both ways).`);
+}
 // Pairs (#491): ⇄ shows exactly when the other tab has a line back (TabFacets works it out from the list).
 for (const l of seeAlso) {
   const back = seeAlso.some((o) => o.from === l.to && o.to === l.from);
