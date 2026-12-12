@@ -8,7 +8,8 @@ import { url } from '../lib/url';
 
 // Family tab: two header photos side by side, the text from content/family/_intro.md with the
 // Itaituba → Fargo map after its first paragraph, then the photos in content/family/.
-// In _intro.md, [text](https://…) is a link and a line like ![alt](name) shows content/family/inline/name.jpg.
+// In _intro.md, [text](https://…) is a link, a line like ![alt](name) shows content/family/inline/name.jpg, and a line
+// starting with "## " is a section heading (#564), with an id from its words so it can be linked (#family-christmas-crosscheck).
 const gallery = loadGallery('content/family', 'Family photo');
 const [first, ...rest] = gallery.intro;
 
@@ -26,9 +27,14 @@ const inlineModules = import.meta.glob<ImageMetadata>('/content/family/inline/*.
   eager: true,
   import: 'default',
 });
-type Block = { kind: 'p'; html: string } | { kind: 'img'; src: ImageMetadata; alt: string; full?: string };
+type Block = { kind: 'p'; html: string } | { kind: 'h'; text: string; id: string } | { kind: 'img'; src: ImageMetadata; alt: string; full?: string };
 const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function block(text: string): Block {
+  const heading = /^##\s+(.+)$/.exec(text);
+  if (heading) {
+    const words = heading[1].trim();
+    return { kind: 'h', text: words, id: `family-${words.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` };
+  }
   const pic = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(text);
   if (pic) {
     const src = Object.entries(inlineModules).find(([p]) => p.includes(`/inline/${pic[2]}.`))?.[1];
@@ -84,6 +90,8 @@ const headerFull = await Promise.all(headers.map((h) => fullOf(h.src)));
   restBlocks.map((b) =>
     b.kind === 'p' ? (
       <p set:html={b.html} />
+    ) : b.kind === 'h' ? (
+      <h3 class="family-section" id={b.id}>{b.text}</h3>
     ) : (
       <figure class:list={['family-inline', { 'family-inline--wide': b.src.width > b.src.height }]}>
         <Image src={b.src} alt={b.alt} widths={[360, 720, 1080]} sizes="(max-width: 720px) 90vw, 560px" data-full={b.full} />
@@ -109,6 +117,10 @@ const headerFull = await Promise.all(headers.map((h) => fullOf(h.src)));
     object-fit: cover;
     border-radius: 16px;
     border: 1px solid rgba(190, 200, 209, 0.15);
+  }
+  .family-section {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.35rem;
   }
   .family-inline { max-width: 22rem; margin: 1.5rem auto 1.75rem; }
   .family-inline--wide { max-width: 35rem; } /* landscape pictures (the space selfie) get more room */

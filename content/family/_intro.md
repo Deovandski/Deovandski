@@ -14,3 +14,13 @@ My parents fought tooth and nail to give me a chance in life that they never had
 ![A CrunchLabs space selfie: a phone in a little frame up in space, with Earth curving behind it, shows a selfie of Deo and his parents on a rooftop over a city with the Brazilian flag](familySpaceSelfie)
 
 I've also cut contact with a large part of my bloodline, and that's on purpose. Carrying the Skibinski name and sharing this crazy blood doesn't automatically earn you access or attention. We've been taken advantage of before, and we grew from it.
+
+## Christmas Crosscheck
+
+Every Christmas, my parents and I open the book. Inside is what each of us wrote down the Christmas before: what we wanted to accomplish this year.
+
+![Deo and his parents raising glasses of red wine on Christmas Eve 2024, with a little white dog in a blue costume between them](familyChristmasCrosscheck)
+
+Then comes the crosscheck. We hold each other accountable, or we celebrate the goals we hit. We tweak what needs to be tweaked and write down the next year's milestones, tangible ones, plus dreams, marked as dreams.
+
+Turns out science has names for this. Looking back is a debrief, the after-action review the Army and aviation run after every mission, and a meta-analysis found debriefs improve performance by about 20 to 25%. Writing goals down and reporting progress to people who hold you accountable beat keeping them in your head in Gail Matthews' goal study. And marking dreams as dreams matters: Gabriele Oettingen found that indulging in positive fantasies alone can drain the energy to reach them, so the dreams get their own line, and the milestones get the plan.
