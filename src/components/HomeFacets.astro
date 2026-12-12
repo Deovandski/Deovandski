@@ -56,6 +56,7 @@ import shotLedMatrix from '../assets/developer/led-matrix-manager.jpg';
 import shotKeyboardTester from '../assets/developer/deo-keyboard-tester.png';
 import { Content as DeathSources } from '../../content/death-sources.md';
 import { Content as AviationSources } from '../../content/aviation-sources.md';
+import { Content as FamilyCrosscheckSources } from '../../content/family/crosscheck-sources.md';
 import { Content as LustSources } from '../../content/lust-sources.md';
 import { Content as LustGymSources } from '../../content/lust-gym-sources.md';
 import { Content as FishingStory } from '../../content/fishing/story.md';
@@ -1023,7 +1024,9 @@ const { only } = Astro.props;
       {only === 'family' ? (
       <Fragment>
     <GimmickPlay tab="family" />
-    <LinksMenu id="family-links" toggle="external" items={[{ links: familyLinks }]} />
+    <LinksMenu id="family-links" toggle="external" items={[{ links: familyLinks }]}
+      ><SourceList title="The Christmas Crosscheck"><FamilyCrosscheckSources /></SourceList></LinksMenu
+    >
     <TabFacets from="family" />
     <div class="story">
       <FamilyFacet />
