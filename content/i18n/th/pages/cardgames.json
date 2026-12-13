@@ -1,4 +1,12 @@
 {
+ "009417d68151": {
+  "en": "Magic: The Gathering. Wilson, Refined Grizzly and his Background",
+  "t": "Magic: The Gathering Wilson, Refined Grizzly กับ Background ของเขา"
+ },
+ "0421860391a8": {
+  "en": "Magic: The Gathering. Wilson, Refined Grizzly with a counter die",
+  "t": "Magic: The Gathering Wilson, Refined Grizzly กับลูกเต๋านับค่า"
+ },
  "0446f2cd2b6c": {
   "en": "BOMB! Your Defuse saves you. Where do you hide it?",
   "t": "ระเบิด! ปลดชนวนช่วยคุณไว้ จะซ่อนมันไว้ตรงไหน?"
@@ -6,6 +14,10 @@
  "0c453e0fe0fd": {
   "en": "Nothing in your hand.",
   "t": "ในมือไม่มีไพ่"
+ },
+ "0ef7d564be69": {
+  "en": "Magic: The Gathering. A full hand at game night",
+  "t": "Magic: The Gathering ไพ่เต็มมือในคืนเล่นเกม"
  },
  "120c1a194213": {
   "en": "Deal again",
@@ -23,13 +35,29 @@
   "en": "You cleared the deck! Every bomb dodged.",
   "t": "คุณจั่วหมดสำรับ! หลบระเบิดได้ทุกลูก"
  },
+ "2bdcf4eb9891": {
+  "en": "Exploding Kittens. Taking it easy mid-game",
+  "t": "Exploding Kittens ชิล ๆ กลางเกม"
+ },
  "2eb97859dddf": {
   "en": "Your hand",
   "t": "ไพ่ในมือ"
  },
+ "31fc5994c633": {
+  "en": "Dominion. A Prosperity kingdom with Platinum and Colony",
+  "t": "Dominion อาณาจักร Prosperity กับ Platinum และ Colony"
+ },
+ "3215ffceb048": {
+  "en": "Magic: The Gathering. Tracking life totals on a tablet",
+  "t": "Magic: The Gathering จดพลังชีวิตบนแท็บเล็ต"
+ },
  "39ed6229493a": {
   "en": "Fish snack",
   "t": "ขนมปลา"
+ },
+ "405b5daf806a": {
+  "en": "Magic: The Gathering. Lands and creatures on the battlefield",
+  "t": "Magic: The Gathering แลนด์และครีเจอร์บนสนามรบ"
  },
  "41c60d9422e7": {
   "en": "Defuse the deck",
@@ -43,6 +71,10 @@
   "en": "The bomb is back in the deck. Good luck.",
   "t": "ระเบิดกลับเข้าสำรับแล้ว โชคดีนะ"
  },
+ "4979e1d4f41e": {
+  "en": "Dominion. A hand of action cards",
+  "t": "Dominion การ์ดแอ็กชันในมือ"
+ },
  "53dfa6cc6eaf": {
   "en": "Best run {n}",
   "t": "รอบที่ดีที่สุด {n}"
@@ -54,6 +86,10 @@
  "5b1139dc5613": {
   "en": "Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "เกมการ์ด หนึ่งในด้านของ Deo (เล่น): เกมบนโต๊ะและบนจอ รวมถึงการ์ด กับดนตรีและงานศิลปะที่ Deo ทำเล่นๆ"
+ },
+ "5b394d61976f": {
+  "en": "Dominion. A hand worth a Province",
+  "t": "Dominion ไพ่ในมือพอซื้อ Province"
  },
  "5b772b7bfd0a": {
   "en": "Shuffle",
@@ -103,6 +139,10 @@
   "en": "Back to Card Games",
   "t": "กลับไปที่เกมการ์ด"
  },
+ "8158ffddefb6": {
+  "en": "Exploding Kittens. The original box and the NSFW deck",
+  "t": "Exploding Kittens กล่องรุ่นแรกกับสำรับ NSFW"
+ },
  "899c1444562e": {
   "en": "{n} cards left",
   "t": "เหลือ {n} ใบ"
@@ -143,6 +183,10 @@
   "en": "Defuse: saves you from one bomb",
   "t": "ปลดชนวน: ช่วยคุณจากระเบิดได้หนึ่งครั้ง"
  },
+ "ac935b6c364b": {
+  "en": "Dominion. A kingdom with Baron, Smithy and Moneylender",
+  "t": "Dominion อาณาจักรที่มี Baron, Smithy และ Moneylender"
+ },
  "b0bd4f41351a": {
   "en": " Gambler’s fallacy: a safe streak doesn’t make a bomb “due” (Wikipedia) ",
   "t": "ความเข้าใจผิดของนักพนัน: รอดติดกันไม่ได้แปลว่าระเบิด “ถึงคิว” (วิกิพีเดีย)"
@@ -150,6 +194,10 @@
  "b4068697aef2": {
   "en": "Peek",
   "t": "แอบดู"
+ },
+ "bb0ae34e5073": {
+  "en": "Magic: The Gathering. A crowded battlefield",
+  "t": "Magic: The Gathering สนามรบแน่นขนัด"
  },
  "bf024f9eeb2e": {
   "en": "Shuffled. Whatever you peeked is gone.",
@@ -198,5 +246,25 @@
  "edff8fea4feb": {
   "en": "\nDraw one card a turn. Safe cards score. <strong>Peek</strong>, <strong>Shuffle</strong> and <strong>Skip</strong> help;\n        a <strong>Defuse</strong> saves you from one bomb. Draw a bomb with no Defuse and it's over. Clear the deck to win.\n",
   "t": "จั่วตาละใบ ไพ่ปลอดภัยได้คะแนน <strong>แอบดู</strong> <strong>สับไพ่</strong> และ<strong>ข้าม</strong>ช่วยได้ ส่วน<strong>ปลดชนวน</strong>ช่วยจากระเบิดได้หนึ่งครั้ง จั่วได้ระเบิดโดยไม่มีปลดชนวนก็จบ จั่วหมดสำรับคือชนะ"
+ },
+ "ef6eb07b4782": {
+  "en": "Dominion. Dominion, Intrigue and Prosperity boxes",
+  "t": "Dominion กล่อง Dominion, Intrigue และ Prosperity"
+ },
+ "f3a1c55a684a": {
+  "en": "Dominion. The kingdom cards laid out",
+  "t": "Dominion วางการ์ดอาณาจักร"
+ },
+ "f613259a26d6": {
+  "en": "Magic: The Gathering. Namor the Sub-Mariner",
+  "t": "Magic: The Gathering Namor the Sub-Mariner"
+ },
+ "fa76cb76707d": {
+  "en": "Magic: The Gathering. A crowded table mid-game",
+  "t": "Magic: The Gathering โต๊ะแน่นขนัดกลางเกม"
+ },
+ "fdc750854adc": {
+  "en": "Magic: The Gathering. Noxious Ghoul in comic-book art",
+  "t": "Magic: The Gathering Noxious Ghoul ลายเส้นแบบการ์ตูน"
  }
 }

@@ -1,4 +1,12 @@
 {
+ "009417d68151": {
+  "en": "Magic: The Gathering. Wilson, Refined Grizzly and his Background",
+  "t": "Magic: The Gathering. Wilson, Refined Grizzly और उसका Background"
+ },
+ "0421860391a8": {
+  "en": "Magic: The Gathering. Wilson, Refined Grizzly with a counter die",
+  "t": "Magic: The Gathering. काउंटर डाइस के साथ Wilson, Refined Grizzly"
+ },
  "0446f2cd2b6c": {
   "en": "BOMB! Your Defuse saves you. Where do you hide it?",
   "t": "बम! तुम्हारे डिफ़्यूज़ ने बचा लिया। इसे कहाँ छिपाओगे?"
@@ -6,6 +14,10 @@
  "0c453e0fe0fd": {
   "en": "Nothing in your hand.",
   "t": "हाथ में कुछ नहीं।"
+ },
+ "0ef7d564be69": {
+  "en": "Magic: The Gathering. A full hand at game night",
+  "t": "Magic: The Gathering. गेम नाइट में भरा हुआ हाथ"
  },
  "120c1a194213": {
   "en": "Deal again",
@@ -23,13 +35,29 @@
   "en": "You cleared the deck! Every bomb dodged.",
   "t": "तुमने डेक ख़ाली कर दिया! हर बम से बच गए।"
  },
+ "2bdcf4eb9891": {
+  "en": "Exploding Kittens. Taking it easy mid-game",
+  "t": "Exploding Kittens. खेल के बीच में आराम से"
+ },
  "2eb97859dddf": {
   "en": "Your hand",
   "t": "तुम्हारा हाथ"
  },
+ "31fc5994c633": {
+  "en": "Dominion. A Prosperity kingdom with Platinum and Colony",
+  "t": "Dominion. Platinum और Colony वाला Prosperity किंगडम"
+ },
+ "3215ffceb048": {
+  "en": "Magic: The Gathering. Tracking life totals on a tablet",
+  "t": "Magic: The Gathering. टैबलेट पर लाइफ़ टोटल गिनते हुए"
+ },
  "39ed6229493a": {
   "en": "Fish snack",
   "t": "मछली का स्नैक"
+ },
+ "405b5daf806a": {
+  "en": "Magic: The Gathering. Lands and creatures on the battlefield",
+  "t": "Magic: The Gathering. युद्ध के मैदान पर लैंड और क्रीचर"
  },
  "41c60d9422e7": {
   "en": "Defuse the deck",
@@ -43,6 +71,10 @@
   "en": "The bomb is back in the deck. Good luck.",
   "t": "बम वापस डेक में है। शुभकामनाएँ।"
  },
+ "4979e1d4f41e": {
+  "en": "Dominion. A hand of action cards",
+  "t": "Dominion. एक्शन कार्ड्स का एक हाथ"
+ },
  "53dfa6cc6eaf": {
   "en": "Best run {n}",
   "t": "सबसे अच्छा रन {n}"
@@ -54,6 +86,10 @@
  "5b1139dc5613": {
   "en": "Card Games, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "कार्ड गेम, Deo का एक पहलू (खेल): मेज़ पर और स्क्रीन पर खेल, ताश समेत, और वह संगीत और कला जो Deo मज़े के लिए बनाते हैं।"
+ },
+ "5b394d61976f": {
+  "en": "Dominion. A hand worth a Province",
+  "t": "Dominion. एक Province ख़रीदने लायक़ हाथ"
  },
  "5b772b7bfd0a": {
   "en": "Shuffle",
@@ -103,6 +139,10 @@
   "en": "Back to Card Games",
   "t": "कार्ड गेम पर वापस"
  },
+ "8158ffddefb6": {
+  "en": "Exploding Kittens. The original box and the NSFW deck",
+  "t": "Exploding Kittens. ओरिजिनल डिब्बा और NSFW डेक"
+ },
  "899c1444562e": {
   "en": "{n} cards left",
   "t": "{n} पत्ते बचे"
@@ -143,6 +183,10 @@
   "en": "Defuse: saves you from one bomb",
   "t": "डिफ़्यूज़: एक बम से बचाता है"
  },
+ "ac935b6c364b": {
+  "en": "Dominion. A kingdom with Baron, Smithy and Moneylender",
+  "t": "Dominion. Baron, Smithy और Moneylender वाला किंगडम"
+ },
  "b0bd4f41351a": {
   "en": " Gambler’s fallacy: a safe streak doesn’t make a bomb “due” (Wikipedia) ",
   "t": "जुआरी की भ्रांति: सुरक्षित सिलसिले से बम “बाक़ी” नहीं हो जाता (विकिपीडिया)"
@@ -150,6 +194,10 @@
  "b4068697aef2": {
   "en": "Peek",
   "t": "झाँकना"
+ },
+ "bb0ae34e5073": {
+  "en": "Magic: The Gathering. A crowded battlefield",
+  "t": "Magic: The Gathering. भीड़ भरा युद्ध का मैदान"
  },
  "bf024f9eeb2e": {
   "en": "Shuffled. Whatever you peeked is gone.",
@@ -198,5 +246,25 @@
  "edff8fea4feb": {
   "en": "\nDraw one card a turn. Safe cards score. <strong>Peek</strong>, <strong>Shuffle</strong> and <strong>Skip</strong> help;\n        a <strong>Defuse</strong> saves you from one bomb. Draw a bomb with no Defuse and it's over. Clear the deck to win.\n",
   "t": "हर बारी एक पत्ता खींचो। सुरक्षित पत्तों से अंक मिलते हैं। <strong>झाँकना</strong>, <strong>फेंटना</strong> और <strong>छोड़ो</strong> मदद करते हैं; एक <strong>डिफ़्यूज़</strong> एक बम से बचाता है। बिना डिफ़्यूज़ के बम खींचा तो खेल ख़त्म। डेक ख़ाली करो और जीतो।"
+ },
+ "ef6eb07b4782": {
+  "en": "Dominion. Dominion, Intrigue and Prosperity boxes",
+  "t": "Dominion. Dominion, Intrigue और Prosperity के डिब्बे"
+ },
+ "f3a1c55a684a": {
+  "en": "Dominion. The kingdom cards laid out",
+  "t": "Dominion. बिछे हुए किंगडम कार्ड"
+ },
+ "f613259a26d6": {
+  "en": "Magic: The Gathering. Namor the Sub-Mariner",
+  "t": "Magic: The Gathering. Namor the Sub-Mariner"
+ },
+ "fa76cb76707d": {
+  "en": "Magic: The Gathering. A crowded table mid-game",
+  "t": "Magic: The Gathering. खेल के बीच भरी हुई टेबल"
+ },
+ "fdc750854adc": {
+  "en": "Magic: The Gathering. Noxious Ghoul in comic-book art",
+  "t": "Magic: The Gathering. कॉमिक-बुक आर्ट में Noxious Ghoul"
  }
 }
