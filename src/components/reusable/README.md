@@ -1546,7 +1546,7 @@ along with it: `Anton-Regular-*.woff2`, `GreatVibes-Regular-*.woff2` and `Cormor
 ---
 import AlertLink from './reusable/AlertLink.astro';
 ---
-<AlertLink href="https://example.com/play/">Go play my game! It's in active pre-production!</AlertLink>
+<AlertLink href="https://example.com/play/">Go play my game! It's in active development!</AlertLink>
 ```
 
 | Prop | Default | |
