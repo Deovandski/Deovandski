@@ -101,7 +101,7 @@ top of [scripts/i18n.mjs](scripts/i18n.mjs).
 - **When to translate:** not on every commit. English changes never wait for translations (untranslated text shows in
   English, marked `lang="en"`; the deploy's summary reports the gap and never blocks). Translate in batches, when asked;
   one PR per language.
-- **Keep the HTML exactly.** Translate the visible text (and alt/title/aria-label text) only. Every tag, link and attribute
+- **Keep the HTML exactly.** Translate the visible text (and alt/title/aria-label text, plus the photo viewer's data-alt/data-date-label) only. Every tag, link and attribute
   in `"en"` must appear unchanged in `"t"` (`apply` warns when they differ). Don't translate URLs, file names, code,
   product names or `#HusbandOutWorld`.
 - **Names are written by sound, never translated** (Deo's rule): katakana in Japanese; the closest-sounding spelling in
