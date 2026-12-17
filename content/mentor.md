@@ -31,6 +31,10 @@
 - **Full commitment is not eternal commitment.** If there's movement, I work with imperfection. When people prove unworthy of your love, losing faith isn't failure; it's clarity. I steward living systems for a better future, and erase dead ones after extracting a mental model to detect this kind of rot early.
 - Engineer and artist. Founder and teammate. Traveler and home-builder. Intense builder and quiet cat dad. **I refuse to amputate parts of myself to become easier to classify.**
 
+## What I believe
+
+Am I religious? No. I've indulged in seeing people's faiths across the world and came to the conclusion that there is something out there, and people are just coming up with different lore and names for the same thing: **soul energy**. That's what I believe in, and you can see it in detail in the [#HusbandOutWorld Lore](https://www.husbandoutworld.com/lore/soul-energy/). There is something about vibrating at certain frequencies and attracting certain kinds of people.
+
 <figure class="verse">
 <p>Everything on this page runs on one fact: I'm going to die, and so are you.</p>
 <p><strong>The clock is ticking on my 💀 Death tab.</strong></p>
