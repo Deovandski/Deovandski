@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Alimente <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "l’heure à laquelle tu as basculé chaque interrupteur sur la page Suivi, pour aujourd’hui et les 2 jours d’avant ; une clé par check-list (going-out, sleep)"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "ordi et téléphone, anglais et arabe"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Le déploiement vérifie aussi trois choses en chemin : il prévient si une photo a encore une localisation, il écrit dans le résumé de l’exécution où en est la traduction de chaque langue, et il pèse chaque page par rapport à son budget de performance. Aucune ne bloque un déploiement. Un build cassé, si, et c’est le but : le 29 novembre 2026, un seul en-tête JPEG cassé a empêché le site de se déployer jusqu’à ce qu’il soit réparé. Mieux vaut un site un peu vieux qu’un site cassé."
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "l’heure à laquelle tu as basculé chaque interrupteur sur la page Suivi, pour aujourd’hui et les 2 jours d’avant ; une clé par check-list (going-out, am-gym, sleep)"
  },
  "ee62da580c87": {
   "en": "You open the home page",

@@ -1,7 +1,8 @@
 ---
 // Tracker (/tracker/, #554): what Deo tracks outside his head, as FastTabs.
-//   - Inspection check: Deo's Going out and Sleep checklists (a PillSwitch over two reusable SlideChecklists, numbered and
-//     run in order), saved in this browser only (`inspection-check:going-out`, `inspection-check:sleep`). Life Architect's life hack #4, Externalize your conscience, is the why. It's the first
+//   - Inspection check: Deo's Going out, AM Gym and Sleep checklists (a PillSwitch over three reusable SlideChecklists,
+//     numbered and run in order), saved in this browser only (`inspection-check:going-out`, `inspection-check:am-gym`,
+//     `inspection-check:sleep`). Life Architect's life hack #4, Externalize your conscience, is the why. It's the first
 //     shortcut in the installed app's long-press menu (manifest.webmanifest.ts), and the page works offline (public/sw.js).
 //   - GitHub Tracker: every open issue and pull request across Deo's own repos, live from GitHub (the reusable
 //     GitHubTracker, #526). It had its own page, /github-tracker/, which now forwards to #github-tracker here.
@@ -13,29 +14,31 @@ import GitHubTracker from '../components/reusable/GitHubTracker.astro';
 import PillSwitch from '../components/reusable/PillSwitch.astro';
 import { url } from '../lib/url';
 
-// Deo's two checklists (#554), run in order like an aviation checklist. Each keeps its own record; a switch's `id` keys
+// Deo's checklists (#554; AM Gym is #584), run in order like an aviation checklist. Each keeps its own record; a switch's `id` keys
 // its save, so keep them.
 const sw = {
   mainDoor: { id: 'main-entrance-door', label: 'Main entrance door', from: 'Unlocked', to: 'Locked' },
   livingDoor: { id: 'living-room-door', label: 'Living room door', from: 'Unlocked', to: 'Locked' },
   livingLight: { id: 'living-room-light', label: 'Living room light', from: 'Off', to: 'On' },
   peeta: { id: 'peeta', label: 'Peeta', from: 'Not checked', to: 'Checked' }, // the cat (#557)
+  water: { id: 'water', label: 'Water', from: 'Not grabbed', to: 'Grabbed' }, // for the gym (#584)
   oven: { id: 'oven', label: 'Oven', from: 'On', to: 'Off' },
   kitchenDoor: { id: 'kitchen-door', label: 'Kitchen door', from: 'Unlocked', to: 'Locked' },
   garage: { id: 'garage', label: 'Garage', from: 'Open', to: 'Closed' },
 };
 const goingOut = [sw.mainDoor, sw.livingDoor, sw.livingLight, sw.oven, sw.peeta, sw.kitchenDoor, sw.garage];
+const amGym = [sw.water, sw.peeta, sw.kitchenDoor, sw.garage];
 const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.mainDoor];
 ---
 
-<Base title="Tracker" description="Deovandski's trackers: his Going out and Sleep checklists for the doors, Peeta the cat, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.">
+<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.">
   <h1>Tracker</h1>
   <p class="lede">What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.</p>
 
   <div class="trackers">
-    <FastTab title="🔒 Inspection check" summary="Before I go out or go to sleep" id="inspection-check" open keepSummary>
+    <FastTab title="🔒 Inspection check" summary="Before I go out, hit the gym or go to sleep" id="inspection-check" open keepSummary>
       <p class="intro">
-        Every time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a
+        Every time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a
         switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the
         garage is closed, I look instead of guessing. Why I do it is
         <a href={url('/hacks/#hacks-externalize-your-conscience')}>life hack #4, Externalize your conscience</a>.
@@ -44,11 +47,15 @@ const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.m
         label="Which checklist"
         options={[
           { id: 'inspection-tab-going-out', controls: 'inspection-going-out', label: '🚪 Going out' },
+          { id: 'inspection-tab-am-gym', controls: 'inspection-am-gym', label: '🏋️ AM Gym' },
           { id: 'inspection-tab-sleep', controls: 'inspection-sleep', label: '🌙 Sleep' },
         ]}
       />
       <div id="inspection-going-out" role="tabpanel" aria-labelledby="inspection-tab-going-out" class="checklist-panel">
         <SlideChecklist saveKey="inspection-check:going-out" note={false} numbered groups={[{ items: goingOut }]} />
+      </div>
+      <div id="inspection-am-gym" role="tabpanel" aria-labelledby="inspection-tab-am-gym" class="checklist-panel" hidden>
+        <SlideChecklist saveKey="inspection-check:am-gym" note={false} numbered groups={[{ items: amGym }]} />
       </div>
       <div id="inspection-sleep" role="tabpanel" aria-labelledby="inspection-tab-sleep" class="checklist-panel" hidden>
         <SlideChecklist saveKey="inspection-check:sleep" note={false} numbered groups={[{ items: sleep }]} />

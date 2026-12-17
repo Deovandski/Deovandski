@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Alimenta <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "a hora em que você virou cada interruptor na página do Rastreador, de hoje e dos 2 dias anteriores; uma chave por checklist (going-out, sleep)"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "desktop e celular, inglês e árabe"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "A publicação também confere três coisas no caminho: avisa se alguma foto ainda tem localização, escreve no resumo da execução quanto de cada idioma está traduzido, e pesa cada página contra o seu orçamento de desempenho. Nenhuma delas bloqueia a publicação. Uma build quebrada bloqueia, e é esse o objetivo: em 29 de novembro de 2026, o cabeçalho quebrado de um JPEG impediu o site de ser publicado até ser consertado. Melhor um site desatualizado do que um quebrado."
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "a hora em que você virou cada interruptor na página do Rastreador, de hoje e dos 2 dias anteriores; uma chave por checklist (going-out, am-gym, sleep)"
  },
  "ee62da580c87": {
   "en": "You open the home page",

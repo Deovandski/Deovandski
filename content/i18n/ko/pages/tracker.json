@@ -35,6 +35,10 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "이 브라우저의 로컬 저장소에 저장되고, 이 사이트의 다른 모든 것처럼 어디에도 보내지지 않아. 나는 휴대폰에 앱을 설치해 뒀으니, 나한테 중요한 건 차고가 닫혀 있고 내가 그걸 확인했다는 것뿐이야. 너도 쓸모 있다면 써도 되고, 저장소를 클론해서 너한테 맞게 고쳐도 돼."
  },
+ "39d55202b146": {
+  "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "나갈 때마다, 아침에 헬스 갈 때마다, 잘 때마다 체크리스트를 골라 순서대로 돌려. 항공의 체크리스트처럼. 스위치를 누른 채 끝까지 끌면 시간이 기록되고, 최근 3일 기록이 아래에 남아. 그래서 차고가 닫혔는지 궁금하면 추측하지 않고 확인해. 왜 이렇게 하는지는 <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">라이프핵 #4, 의식을 밖으로 꺼내라</a>."
+ },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "되돌리기"
@@ -79,13 +83,21 @@
   "en": "Living room light",
   "t": "거실 조명"
  },
- "62c7378799c3": {
-  "en": "Before I go out or go to sleep",
-  "t": "나가기 전이나 자기 전에"
+ "6db3760ebaef": {
+  "en": "Grabbed",
+  "t": "챙김"
+ },
+ "7daeb9976709": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">물: </span>안 챙김"
  },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 취침"
+ },
+ "864037f0642b": {
+  "en": " 🏋️ AM Gym ",
+  "t": "🏋️ 아침 헬스"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -143,6 +155,10 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">거실 문: </span>잠금 해제"
  },
+ "b98cdcc7d4f6": {
+  "en": "Before I go out, hit the gym or go to sleep",
+  "t": "나가기 전, 헬스 가기 전, 자기 전에"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "오븐"
@@ -151,6 +167,10 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">현관문: </span>잠금 해제"
  },
+ "c3bad0688e1b": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
+  "t": "Deovandski의 트래커: 문, 고양이 Peeta, 오븐, 조명, 차고, 물을 확인하는 외출, 아침 헬스, 취침 체크리스트, 그리고 그의 GitHub 저장소 전체에서 열려 있는 모든 이슈와 풀 리퀘스트."
+ },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "누른 채 끝까지 끌기"
@@ -158,10 +178,6 @@
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 외출"
- },
- "d786fdf47430": {
-  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "나갈 때마다, 잘 때마다 체크리스트를 골라 순서대로 돌려. 항공의 체크리스트처럼. 스위치를 누른 채 끝까지 끌면 시간이 기록되고, 최근 3일 기록이 아래에 남아. 그래서 차고가 닫혔는지 궁금하면 추측하지 않고 확인해. 왜 이렇게 하는지는 <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">라이프핵 #4, 의식을 밖으로 꺼내라</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
@@ -179,9 +195,9 @@
   "en": "The last 3 days",
   "t": "최근 3일"
  },
- "ef516a934418": {
-  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, Peeta the cat, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
-  "t": "Deovandski의 트래커: 문, 고양이 Peeta, 오븐, 조명, 차고를 확인하는 외출과 취침 체크리스트, 그리고 그의 GitHub 저장소 전체에서 열려 있는 모든 이슈와 풀 리퀘스트."
+ "ee431d331fc0": {
+  "en": "Water: Not grabbed → Grabbed",
+  "t": "물: 안 챙김 → 챙김"
  },
  "f614ac324abb": {
   "en": "Garage",

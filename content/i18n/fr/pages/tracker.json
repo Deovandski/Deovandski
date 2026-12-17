@@ -35,6 +35,10 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "C’est enregistré dans le stockage local de ce navigateur, comme tout le reste sur ce site, et jamais envoyé nulle part. J’ai l’appli installée sur mon téléphone, donc ce qui compte pour moi, c’est seulement que mon garage est fermé et que j’ai vérifié. Si tu le trouves utile aussi, sers-t’en, ou clone le dépôt et adapte-le pour toi."
  },
+ "39d55202b146": {
+  "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
+  "t": "Chaque fois que je sors, que je vais à la salle le matin ou que je vais dormir, je choisis la check-list et je la déroule dans l’ordre, comme une check-list en aviation. Maintiens un interrupteur et fais-le glisser jusqu’au bout : il enregistre l’heure, et les 3 derniers jours restent en dessous, alors quand je me demande si le garage est fermé, je regarde au lieu de deviner. Le pourquoi est dans l’<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">astuce de vie n° 4, Externalise ta conscience</a>."
+ },
  "39fc72124884": {
   "en": "\nUndo\n",
   "t": "Annuler"
@@ -79,13 +83,21 @@
   "en": "Living room light",
   "t": "Lumière du salon"
  },
- "62c7378799c3": {
-  "en": "Before I go out or go to sleep",
-  "t": "Avant de sortir ou de dormir"
+ "6db3760ebaef": {
+  "en": "Grabbed",
+  "t": "Prise"
+ },
+ "7daeb9976709": {
+  "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
+  "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Eau : </span>Pas prise"
  },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 Dormir"
+ },
+ "864037f0642b": {
+  "en": " 🏋️ AM Gym ",
+  "t": "🏋️ Salle le matin"
  },
  "88d86b7721d5": {
   "en": "Closed",
@@ -143,6 +155,10 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porte du salon : </span>Déverrouillée"
  },
+ "b98cdcc7d4f6": {
+  "en": "Before I go out, hit the gym or go to sleep",
+  "t": "Avant de sortir, d’aller à la salle ou de dormir"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "Four"
@@ -151,6 +167,10 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porte d’entrée principale : </span>Déverrouillée"
  },
+ "c3bad0688e1b": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
+  "t": "Les suivis de Deovandski : ses check-lists Sortir, Salle le matin et Dormir pour les portes, Peeta le chat, le four, une lumière, le garage et son eau, et chaque issue et pull request ouverte dans ses dépôts GitHub."
+ },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
   "t": "Maintiens et fais glisser jusqu’au bout"
@@ -158,10 +178,6 @@
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 Sortir"
- },
- "d786fdf47430": {
-  "en": "\nEvery time I go out or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
-  "t": "Chaque fois que je sors ou que je vais dormir, je choisis la check-list et je la déroule dans l’ordre, comme une check-list en aviation. Maintiens un interrupteur et fais-le glisser jusqu’au bout : il enregistre l’heure, et les 3 derniers jours restent en dessous, alors quand je me demande si le garage est fermé, je regarde au lieu de deviner. Le pourquoi est dans l’<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">astuce de vie n° 4, Externalise ta conscience</a>."
  },
  "da24830f1f70": {
   "en": "Yesterday",
@@ -179,9 +195,9 @@
   "en": "The last 3 days",
   "t": "Les 3 derniers jours"
  },
- "ef516a934418": {
-  "en": "Deovandski's trackers: his Going out and Sleep checklists for the doors, Peeta the cat, the oven, a light and the garage, and every open issue and pull request across his GitHub repos.",
-  "t": "Les suivis de Deovandski : ses check-lists Sortir et Dormir pour les portes, Peeta le chat, le four, une lumière et le garage, et chaque issue et pull request ouverte dans ses dépôts GitHub."
+ "ee431d331fc0": {
+  "en": "Water: Not grabbed → Grabbed",
+  "t": "Eau : Pas prise → Prise"
  },
  "f614ac324abb": {
   "en": "Garage",

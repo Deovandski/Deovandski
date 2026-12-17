@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "쓰이는 곳 <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">게이머</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "트래커 페이지에서 각 스위치를 바꾼 시간, 오늘과 그 전 2일; 체크리스트마다 키 하나(going-out, sleep)"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "데스크톱과 휴대폰, 영어와 아랍어"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "배포는 가는 길에 세 가지도 확인해: 아직 위치 정보가 남은 사진이 있으면 경고하고, 각 언어가 얼마나 번역됐는지 실행 요약에 적고, 모든 페이지를 성능 예산과 비교해 무게를 재. 이 중 어떤 것도 배포를 막지는 않아. 막는 건 빌드 실패고, 그게 핵심이야: 2026년 11월 29일, 깨진 JPEG 헤더 하나가 고쳐질 때까지 사이트 배포를 막았어. 깨진 사이트보다는 오래된 사이트가 나아."
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "트래커 페이지에서 각 스위치를 바꾼 시간, 오늘과 그 전 2일; 체크리스트마다 키 하나(going-out, am-gym, sleep)"
  },
  "ee62da580c87": {
   "en": "You open the home page",
