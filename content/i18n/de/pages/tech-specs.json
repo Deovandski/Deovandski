@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Speist <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "wann du jeden Schalter auf der Tracker-Seite umgelegt hast, für heute und die 2 Tage davor; ein Schlüssel pro Checkliste (going-out, sleep)"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "Desktop und Handy, Englisch und Arabisch"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Das Deployment prüft unterwegs auch drei Dinge: Es warnt, wenn ein Foto noch einen Standort hat, es schreibt in die Zusammenfassung des Laufs, wie viel jeder Sprache übersetzt ist, und es wiegt jede Seite gegen ihr Performance-Budget. Keins davon blockiert ein Deployment. Ein kaputter Build schon, und genau darum geht es: Am 29. November 2026 hat ein einziger kaputter JPEG-Header das Deployment der Seite verhindert, bis er repariert war. Lieber eine veraltete Seite als eine kaputte."
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "wann du jeden Schalter auf der Tracker-Seite umgelegt hast, für heute und die 2 Tage davor; ein Schlüssel pro Checkliste (going-out, am-gym, sleep)"
  },
  "ee62da580c87": {
   "en": "You open the home page",

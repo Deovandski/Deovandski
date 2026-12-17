@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "用于 <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">玩家</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "你在追踪器页面上拨动每个开关的时间，保留今天和前两天；每份检查单一个键（going-out、sleep）"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "桌面和手机，英文和阿拉伯文"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "部署过程中还会顺便检查三件事：如果有照片还带着位置就发出警告，把每种语言的翻译进度写进运行摘要，并把每个页面拿来和它的性能预算比一比。这些都不会阻止部署。构建失败才会，而这正是目的：2026 年 11 月 29 日，一个损坏的 JPEG 文件头让网站一直部署不了，直到它被修好。宁要一个旧的网站，也不要一个坏的网站。"
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "你在追踪器页面上拨动每个开关的时间，保留今天和前两天；每份检查单一个键（going-out、am-gym、sleep）"
  },
  "ee62da580c87": {
   "en": "You open the home page",

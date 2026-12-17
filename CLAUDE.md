@@ -360,14 +360,16 @@ What Deo tracks outside his head, as FastTabs on one page (`src/pages/tracker.as
 It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
 `public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
 
-- **Inspection check** (open by default, `#inspection-check`): Deo's checklists, run in order every time he goes out or goes
-  to sleep, "closer to a true checklist in aviation" (Deo). A `PillSwitch` (🚪 Going out | 🌙 Sleep) over two numbered
+- **Inspection check** (open by default, `#inspection-check`): Deo's checklists, run in order every time he goes out, heads to
+  the gym in the morning or goes to sleep, "closer to a true checklist in aviation" (Deo). A `PillSwitch` (🚪 Going out | 🏋️ AM Gym | 🌙 Sleep) over three numbered
   reusable `SlideChecklist`s, listed at the top of `src/pages/tracker.astro`:
   - Going out: 1 Main entrance door, 2 Living room door, 3 Living room light (Off → On), 4 Oven (On → Off), 5 Peeta (the cat,
     Not checked → Checked, #557), 6 Kitchen door, 7 Garage (Open → Closed). Doors go Unlocked → Locked.
+  - AM Gym (#584): 1 Water (Not grabbed → Grabbed), 2 Peeta, 3 Kitchen door, 4 Garage.
   - Sleep: 1 Garage, 2 Kitchen door, 3 Peeta, 4 Oven, 5 Living room door, 6 Main entrance door.
   Hold a switch and drag it to the end and it records the time; a tap or a short drag springs back. Each checklist keeps
-  today and the 2 days before in local storage (`inspection-check:going-out`, `inspection-check:sleep`), never sent anywhere
+  today and the 2 days before in local storage (`inspection-check:going-out`, `inspection-check:am-gym`,
+  `inspection-check:sleep`), never sent anywhere
   (Deo: "it only matters to me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4,
   Externalize your conscience. Changing a switch's `id` loses its record: keep them.
 - **GitHub Tracker** (`#github-tracker`): below. It had its own page until #554; `/github-tracker/` now forwards to

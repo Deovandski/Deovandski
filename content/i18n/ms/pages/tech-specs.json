@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Membekalkan <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Pemain</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "masa anda menukar setiap suis di halaman Penjejak, untuk hari ini dan 2 hari sebelumnya; satu kunci bagi setiap senarai semak (going-out, sleep)"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "desktop dan telefon, Inggeris dan Arab"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "Pengerahan juga memeriksa tiga perkara dalam perjalanan: ia memberi amaran jika ada gambar yang masih mempunyai lokasi, ia menulis dalam ringkasan larian berapa banyak setiap bahasa sudah diterjemah, dan ia menimbang setiap halaman berbanding bajet prestasi. Tiada satu pun yang menyekat pengerahan. Binaan yang rosak menyekat, dan itulah tujuannya: pada 29 November 2026, pengepala JPEG yang rosak menyekat pengerahan laman sehingga ia dibaiki. Laman lama lebih baik daripada laman yang rosak."
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "masa anda menukar setiap suis di halaman Penjejak, untuk hari ini dan 2 hari sebelumnya; satu kunci bagi setiap senarai semak (going-out, am-gym, sleep)"
  },
  "ee62da580c87": {
   "en": "You open the home page",

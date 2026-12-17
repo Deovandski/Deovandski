@@ -991,10 +991,6 @@
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Alimenta <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
  },
- "bd936ce763a0": {
-  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, sleep)",
-  "t": "la hora a la que cambiaste cada interruptor en la página del Rastreador, de hoy y de los 2 días anteriores; una clave por lista (going-out, sleep)"
- },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
   "t": "escritorio y móvil, inglés y árabe"
@@ -1294,6 +1290,10 @@
  "ebc2a918e0c0": {
   "en": "\nThe deploy also checks three things on the way: it warns if a photo still has a location, it writes how much of each language is translated\n        into the run's summary, and it weighs every page against its performance budget. None of them blocks a deploy. A broken build does, and that's the point: on 29 November 2026, one broken JPEG\n        header kept the site from deploying until it was fixed. Better a stale site than a broken one.\n",
   "t": "La publicación también comprueba tres cosas por el camino: avisa si una foto aún tiene ubicación, escribe en el resumen de la ejecución cuánto está traducido cada idioma, y pesa cada página frente a su presupuesto de rendimiento. Ninguna de ellas bloquea una publicación. Una compilación rota sí, y de eso se trata: el 29 de noviembre de 2026, la cabecera rota de un JPEG impidió publicar la web hasta que se arregló. Mejor una web desactualizada que una rota."
+ },
+ "ec4f6c334bce": {
+  "en": "the time you flipped each switch on the Tracker page, for today and the 2 days before; one key per checklist (going-out, am-gym, sleep)",
+  "t": "la hora a la que cambiaste cada interruptor en la página del Rastreador, de hoy y de los 2 días anteriores; una clave por lista (going-out, am-gym, sleep)"
  },
  "ee62da580c87": {
   "en": "You open the home page",
