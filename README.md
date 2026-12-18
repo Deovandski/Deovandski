@@ -12,48 +12,49 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 
 ### 🌐 My site
 
-| Repo | What it is | Related | Since |
-|---|---|---|---|
-| [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | [deovandski.com](https://deovandski.com/) · [Tracker](https://deovandski.com/tracker/) | 2026 |
+| Repo | What it is | Tech stack | Related | Since |
+|---|---|---|---|---|
+| [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | Astro, TypeScript, GitHub Pages | [deovandski.com](https://deovandski.com/) · [Tracker](https://deovandski.com/tracker/) | 2026 |
 
 ### ✨ #HusbandOutWorld
 
-| Repo | What it is | Related | Since |
-|---|---|---|---|
-| [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) | Everything behind the #HusbandOutWorld light novel series. EVERYTHING! | [husbandoutworld.com](https://www.husbandoutworld.com/) | 2026 |
-| [vraki-windows](https://github.com/Deovandski/vraki-windows) | The Vraki Writing System, where my author side started: the 2017 Windows app, archived, with a converter you can try online | [Website](https://deovandski.github.io/vraki-windows/) · [Microsoft Store](https://apps.microsoft.com/detail/9P41XHS4HMLX) | 2026 |
-| [Vraki-West-March-Campaign-D-D](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D) | A West Marches style D&D 5e campaign set in the #HusbandOutWorld world | [Website](https://deovandski.github.io/Vraki-West-March-Campaign-D-D/) | 2026 |
-| [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | [Website and play](https://deovandski.github.io/Sinoi-the-fisherman/) | 2026 |
+| Repo | What it is | Tech stack | Related | Since |
+|---|---|---|---|---|
+| [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) | Everything behind the #HusbandOutWorld light novel series. EVERYTHING! | Python (site builder), HTML, CSS, JavaScript | [husbandoutworld.com](https://www.husbandoutworld.com/) | 2026 |
+| [vraki-windows](https://github.com/Deovandski/vraki-windows) | The Vraki Writing System, where my author side started: the 2017 Windows app, archived, with a converter you can try online | C# and XAML (UWP, 2017); HTML, CSS, JavaScript (website) | [Website](https://deovandski.github.io/vraki-windows/) · [Microsoft Store](https://apps.microsoft.com/detail/9P41XHS4HMLX) | 2026 |
+| [Vraki-West-March-Campaign-D-D](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D) | A West Marches style D&D 5e campaign set in the #HusbandOutWorld world | Markdown, HTML, CSS, JavaScript | [Website](https://deovandski.github.io/Vraki-West-March-Campaign-D-D/) | 2026 |
+| [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | Godot 4.7 (GDScript), web (PWA) and Android exports; HTML, CSS, JavaScript (website) | [Website and play](https://deovandski.github.io/Sinoi-the-fisherman/) | 2026 |
+| [HusbandOutWorld-SoundAlike](https://github.com/Deovandski/HusbandOutWorld-SoundAlike) | Your words, the way a #HusbandOutWorld character would say them: a small AI that runs in your own browser, guided by each character's real lines from the books | Astro, TypeScript, WebLLM on WebGPU, Transformers.js | [Website](https://deovandski.github.io/HusbandOutWorld-SoundAlike/) | 2026 |
 
 ### 🛠️ Tools
 
-| Repo | What it is | Related | Since |
-|---|---|---|---|
-| [Deo-s-Framework16-LED-Matrix-Manager](https://github.com/Deovandski/Deo-s-Framework16-LED-Matrix-Manager) | A lightweight Windows tray app for the Framework Laptop 16 LED Matrix modules: draw, animate, write text | [Website](https://deovandski.github.io/Deo-s-Framework16-LED-Matrix-Manager/) · [Microsoft Store](https://apps.microsoft.com/detail/9PF263W0KCSF?mode=direct) | 2026 |
-| [Deo-keyboard-tester](https://github.com/Deovandski/Deo-keyboard-tester) | A keyboard tester in Miku colours, my first project with Claude Code (and a React.js refresher) | [Website](https://deovandski.github.io/Deo-keyboard-tester/) | 2026 |
-| [Deo-Scripts](https://github.com/Deovandski/Deo-Scripts) | My PowerShell, Batch and other scripts: backups, photo clean-up and more | — | 2026 |
-| [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template) | The shared template for all my repos: AI disclosure, 14 languages, website build and more | [Website](https://deovandski.github.io/Deovandski-repo-template/) | 2026 |
+| Repo | What it is | Tech stack | Related | Since |
+|---|---|---|---|---|
+| [Deo-s-Framework16-LED-Matrix-Manager](https://github.com/Deovandski/Deo-s-Framework16-LED-Matrix-Manager) | A lightweight Windows tray app for the Framework Laptop 16 LED Matrix modules: draw, animate, write text | C#, .NET 10, WPF, Inno Setup | [Website](https://deovandski.github.io/Deo-s-Framework16-LED-Matrix-Manager/) · [Microsoft Store](https://apps.microsoft.com/detail/9PF263W0KCSF?mode=direct) | 2026 |
+| [Deo-keyboard-tester](https://github.com/Deovandski/Deo-keyboard-tester) | A keyboard tester in Miku colours, my first project with Claude Code (and a React.js refresher) | React 19, Vite 8, JavaScript | [Website](https://deovandski.github.io/Deo-keyboard-tester/) | 2026 |
+| [Deo-Scripts](https://github.com/Deovandski/Deo-Scripts) | My PowerShell, Batch and other scripts: backups, photo clean-up and more | PowerShell, Batch, Python | — | 2026 |
+| [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template) | The shared template for all my repos: AI disclosure, 14 languages, website build and more | Astro, TypeScript, GitHub Actions | [Website](https://deovandski.github.io/Deovandski-repo-template/) | 2026 |
 
 ### 🎮 Experimental Games
 
-| Repo | What it is | Related | Since |
-|---|---|---|---|
-| [Superb-Hawk](https://github.com/Deovandski/Superb-Hawk) | A horizontal wave defense game: a college project built on XNA, brought back to life in Godot | [Website](https://deovandski.github.io/Superb-Hawk/) · [Play v1](https://deovandski.github.io/Superb-Hawk/v1/) · [Play v2](https://deovandski.github.io/Superb-Hawk/v2/) | 2026 |
-| [The-League-of-Stench](https://github.com/Deovandski/The-League-of-Stench) | A goofball superhero story my mother and I made up when I was a kid, now a minigame party game | [Website](https://deovandski.github.io/The-League-of-Stench/) · [Play](https://deovandski.github.io/The-League-of-Stench/play/) | 2026 |
-| [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
+| Repo | What it is | Tech stack | Related | Since |
+|---|---|---|---|---|
+| [Superb-Hawk](https://github.com/Deovandski/Superb-Hawk) | A horizontal wave defense game: a college project built on XNA, brought back to life in Godot | C# and XNA 4.0 (2014); Godot 4.7 (GDScript); Astro, TypeScript (website) | [Website](https://deovandski.github.io/Superb-Hawk/) · [Play v1](https://deovandski.github.io/Superb-Hawk/v1/) · [Play v2](https://deovandski.github.io/Superb-Hawk/v2/) | 2026 |
+| [The-League-of-Stench](https://github.com/Deovandski/The-League-of-Stench) | A goofball superhero story my mother and I made up when I was a kid, now a minigame party game | Godot 4.7 (GDScript); Astro, TypeScript (website) | [Website](https://deovandski.github.io/The-League-of-Stench/) · [Play](https://deovandski.github.io/The-League-of-Stench/play/) | 2026 |
+| [gassy-donkey](https://github.com/Deovandski/gassy-donkey) | A farting donkey runner: sketched in 2014, started in Unity in 2016, finished in Godot in 2026 | C# and Unity 5.3.5 (2016); Godot 4.7 (GDScript); Astro, TypeScript (website) | [Website](https://deovandski.github.io/gassy-donkey/) · [Play](https://deovandski.github.io/gassy-donkey/play/) | 2016 |
 
 ### 🦕 Real old stuff
 
-| Repo | What it is | Related | Since |
-|---|---|---|---|
-| [Deo-ASPNET5-API-Workshop](https://github.com/Deovandski/Deo-ASPNET5-API-Workshop) | What came out of an ASP.NET 5 API workshop I attended | — | 2021 |
-| [monitor-fluffy](https://github.com/Deovandski/monitor-fluffy) | Records audio and plays sounds at random so Fluffy doesn't bother the neighbors when she's home alone | — | 2019 |
-| [DSP_KOS](https://github.com/Deovandski/DSP_KOS) | Deo's Space Program: Kerbal Operating System scripts for Kerbal Space Program | — | 2017 |
-| [deo-embercli-guide](https://github.com/Deovandski/deo-embercli-guide) | My guide to Ember CLI | — | 2016 |
-| [deo-embercli-website](https://github.com/Deovandski/deo-embercli-website) | My old personal website, built with Ember CLI | [deovandski.com](https://deovandski.com/) (what replaced it) | 2016 |
-| [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | Vocaloid Radio for Android | [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | 2015 |
-| [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | A Windows Universal online radio app for Vocaloid Radio | [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | 2015 |
-| [fakktion](https://github.com/Deovandski/fakktion) | The Fakktion Blog: a prototype blogging app built on relational design | — | 2015 |
-| [Vocaloid-Radio-Legacy](https://github.com/Deovandski/Vocaloid-Radio-Legacy) | The source of my 2013–2014 Vocaloid Radio apps (Windows Phone, Windows 8.1, Android, Windows 7), made open, with a website that rebuilds them so the radio still plays | [Website](https://deovandski.github.io/Vocaloid-Radio-Legacy/) · [Listen](https://deovandski.github.io/Vocaloid-Radio-Legacy/radio/) | 2013 |
+| Repo | What it is | Tech stack | Related | Since |
+|---|---|---|---|---|
+| [Deo-ASPNET5-API-Workshop](https://github.com/Deovandski/Deo-ASPNET5-API-Workshop) | What came out of an ASP.NET 5 API workshop I attended | C#, ASP.NET 5 Web API, SQL Server | — | 2021 |
+| [monitor-fluffy](https://github.com/Deovandski/monitor-fluffy) | Records audio and plays sounds at random so Fluffy doesn't bother the neighbors when she's home alone | C#, .NET Core 3.0, WPF, CSCore | — | 2019 |
+| [DSP_KOS](https://github.com/Deovandski/DSP_KOS) | Deo's Space Program: Kerbal Operating System scripts for Kerbal Space Program | kOS (Kerboscript) | — | 2017 |
+| [deo-embercli-guide](https://github.com/Deovandski/deo-embercli-guide) | My guide to Ember CLI | Ember CLI, JavaScript, Heroku | — | 2016 |
+| [deo-embercli-website](https://github.com/Deovandski/deo-embercli-website) | My old personal website, built with Ember CLI | Ember CLI, Handlebars, Sass, Bootstrap | [deovandski.com](https://deovandski.com/) (what replaced it) | 2016 |
+| [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | Vocaloid Radio for Android | Java (Android) | [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | 2015 |
+| [vocaloid-radio-windows](https://github.com/Deovandski/vocaloid-radio-windows) | A Windows Universal online radio app for Vocaloid Radio | C#, XAML (Windows Phone 8.1, Windows 8.1) | [vocaloid-radio-android](https://github.com/Deovandski/vocaloid-radio-android) | 2015 |
+| [fakktion](https://github.com/Deovandski/fakktion) | The Fakktion Blog: a prototype blogging app built on relational design | Ruby on Rails, Ember | — | 2015 |
+| [Vocaloid-Radio-Legacy](https://github.com/Deovandski/Vocaloid-Radio-Legacy) | The source of my 2013–2014 Vocaloid Radio apps (Windows Phone, Windows 8.1, Android, Windows 7), made open, with a website that rebuilds them so the radio still plays | C#, XAML, Xamarin, HTML and JavaScript (originals); Astro, TypeScript (website) | [Website](https://deovandski.github.io/Vocaloid-Radio-Legacy/) · [Listen](https://deovandski.github.io/Vocaloid-Radio-Legacy/radio/) | 2013 |
 
 <sub>This repo also holds the source for my site. See [SITE.md](./SITE.md).</sub>
