@@ -48,6 +48,8 @@ import shotVraki from '../assets/developer/vraki-windows.jpg';
 import shotRepoTemplate from '../assets/developer/repo-template.jpg'; // Deo's picture (#485)
 import shotVrakiWestMarch from '../assets/author/vraki-west-march.png';
 import shotHusbandOutWorld from '../assets/author/husbandoutworld-cast.jpg';
+import shotSoundAlike from '../assets/author/husbandoutworld-soundalike.png';
+import { SOUNDALIKE_URL, SOUNDALIKE_REPO_URL } from '../lib/soundalike';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import { SINOI_PLAY_URL, SINOI_REPO_URL } from '../lib/sinoi';
 import shotLeague from '../assets/developer/the-league-of-stench.png';
@@ -256,8 +258,19 @@ const gameCards = {
   ],
 };
 // Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's. Vraki Language for
-// Windows (2017) joined from Software Developer in #477.
+// Windows (2017) joined from Software Developer in #477. HusbandOutWorld Sound-Alike joined in #588.
 const authorCards = [
+  {
+    title: 'HusbandOutWorld Sound-Alike',
+    date: 'December 2026 – Present',
+    image: shotSoundAlike,
+    alt: 'The HusbandOutWorld Sound-Alike website: "Your words, the way a character from the books would say them", with the first character cards to pick from',
+    text: 'Type something, pick a #HusbandOutWorld character like Gabiro, Eiri or Sinoi, and get it back the way they would say it: their tone, their wording, their crudeness. A small AI runs in your own browser, guided by each character’s real lines from the books, so nothing you type is sent anywhere.',
+    links: [
+      { href: SOUNDALIKE_URL, label: 'Visit the website' },
+      { href: SOUNDALIKE_REPO_URL, label: 'GitHub' },
+    ],
+  },
   {
     title: 'Vraki West March Campaign D&D',
     date: 'October 2026 – Present',
