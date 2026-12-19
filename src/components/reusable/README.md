@@ -102,7 +102,7 @@ and a project without translations just shows the English.
 | [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in a heavenly letter (cream stationery with a gold double rule, corner flourishes, a drop cap, a script signature and a wax seal, floating on a dawn sky with clouds and light rays; #342), `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer, Painting/Drawing, Fishing and Miku tabs (#338, #350, #362) |
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. Put it once in the layout. | Every page (in `Base.astro`) |
 | [SourceList.astro](SourceList.astro) | A reading list of the people and works a page builds on ("Shoulders I stand on"): name in bold, work in italics, the idea, a link. Takes a Markdown list in its slot. | Death and Mentor tabs, inside their Links boxes |
-| [CardSwitch.astro](CardSwitch.astro) | Pick one of a few views by pressing its card (a picture, a name and a second line): the picked card lights up with a ✓ and its panel shows. PillSwitch with pictures; arrow keys, Home and End move between cards. | Theater & Opera › Participated (#579) |
+| [ReelSwitch.astro](ReelSwitch.astro) | Pick one of a few views on a View-Master plate turned on its side: a flat carousel of picture cards (ReelPicker, horizontal); flip it left or right and the panel of the card in the window shows. ThemeGallery's plate, for panels of your own. | Theater & Opera › Participated (#579) |
 | [PillSwitch.astro](PillSwitch.astro) | A centred pill switch between two or more views ("📺 TV shows \| 🎬 Movies"): pressing an option shows its panel and hides the others; arrow keys, Home and End move between options. | Biomarker Lab tab (inside `MetricLab`); tabs with two lists use sub-tabs in the facet tree instead (#296) |
 
 ## SplitFlap
@@ -1776,36 +1776,36 @@ page uses those two to keep the address bar and links like `#biomarkers-exercise
 (mirrored right to left), Home and End jump to the ends. Theme with `--switch-accent`, `--switch-surface`,
 `--switch-text`, `--switch-text-hover`, `--switch-on-text`, `--switch-font` and `--switch-size`.
 
-## CardSwitch
+## ReelSwitch
 
-Pick one of a few views by pressing its card (#579). Each card is a picture (cropped to 4:3) with a name and an optional
-second line; the picked card is lit, with a ✓, and its panel shows while the others hide. It's PillSwitch for options
-that deserve a picture, and every card stays in view, side by side when there's room. The panels are yours, as with
-PillSwitch: give each the id in its option's `controls`, `role="tabpanel"`, and `hidden` on all but the selected one.
+Pick one of a few views on a View-Master plate turned on its side (#579): a flat carousel of picture cards (ReelPicker,
+`orientation="horizontal"`). Flip it left or right (drag, swipe, the arrow buttons or the arrow keys) and the panel of the
+card in the window shows while the others hide. It's ThemeGallery's plate for panels of your own instead of photo grids,
+built from ReelPicker, so copy that file along with this one. The panels are yours: give each the id in its item's
+`controls`, and `hidden` on all but the selected one.
 
 ```astro
-<CardSwitch
+<ReelSwitch
   label="Pick a show"
-  selected={1}
-  options={[
-    { id: 'show-tab-hs', controls: 'show-hs', label: 'High School Theater', icon: '🎭' },
-    { id: 'show-tab-btgw', controls: 'show-btgw', label: 'The Book That Goes Wrong', detail: 'Premiere, July 2026', image: stage },
+  items={[
+    { controls: 'show-btgw', label: 'The Book That Goes Wrong', detail: 'Premiere, July 2026', image: stage },
+    { controls: 'show-hs', label: 'High School Theater', icon: '🎭' },
   ]}
 />
-<div id="show-hs" role="tabpanel" aria-labelledby="show-tab-hs" hidden>…</div>
-<div id="show-btgw" role="tabpanel" aria-labelledby="show-tab-btgw">…</div>
+<div id="show-btgw" role="region" aria-label="The Book That Goes Wrong">…</div>
+<div id="show-hs" role="region" aria-label="High School Theater" hidden>…</div>
 ```
 
 | Prop | Default | |
 |---|---|---|
-| `label` | (required) | The switch's name for screen readers. |
-| `options` | (required) | `{ id, controls, label, detail?, image?, icon? }` in order: the card's id, its panel's id, its name, a smaller second line, an imported picture (shipped as a 480px webp), and an emoji for a card without a picture (otherwise the name's first letter). |
-| `selected` | `0` | The card picked first. |
+| `items` | (required) | `{ controls, label, detail?, image?, icon? }` in order: its panel's id, the card's name, a smaller second line, an imported picture (cropped to the card's art box, shipped as a 360px webp and loaded once the plate is on screen), and an emoji for a card without a picture. |
+| `label` | `"Pick one"` | The plate's name for screen readers. |
+| `selected` | `0` | The card shown first. |
+| `class` | none | Extra classes. |
 
-It fires `cardswitch:change` (bubbling, `{ id, source }`, where source is `'user'` or `'script'`) when a card is picked,
-and picks one when you dispatch `cardswitch:select` on `document` with `{ id }`. ← → move between cards (mirrored right
-to left), Home and End jump to the ends. Theme with `--cards-accent`, `--cards-surface`, `--cards-text`, `--cards-muted`,
-`--cards-min` (a card's narrowest, 11rem) and `--cards-max` (16rem). Reduced motion: no lift on hover.
+It fires ReelPicker's `reel:change` (bubbling, `{ index, source }`) once the panels have switched, and turns when you
+dispatch `reel:select` with `{ index }` on its `[data-reel]`. Switching is announced (the card's name). Theme with
+ReelPicker's custom properties (`--reel-card` is 140 to 190px here, by screen width, and names wrap onto two lines). Reduced motion: the panel swaps without fading.
 
 ## PhotoQuiz
 

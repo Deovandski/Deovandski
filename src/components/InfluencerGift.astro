@@ -7,7 +7,9 @@
  * and centred). The Influencer tab lists the same videos (InfluencerGiftList).
  *
  *   <InfluencerGift id="fishing-gift" facet="fishing" />
- *   <InfluencerGift id="theater-gift" facet="theater"><p slot="text">…</p></InfluencerGift>
+ *   <InfluencerGift id="theater-gift" facet="theater"><p slot="text">…</p><figure>…a clip…</figure></InfluencerGift>
+ *
+ * Anything in the default slot (a clip of the site's own, #579) sits in the row of videos, after the YouTube ones.
  */
 import { Content as GiftText } from '../../content/influencer-gift.md';
 import YouTube from './reusable/YouTube.astro';
@@ -29,6 +31,7 @@ if (videos.length === 0) throw new Error(`InfluencerGift: no videos for "${facet
   <div class="influencer-gift__text">{Astro.slots.has('text') ? <slot name="text" /> : <GiftText />}</div>
   <div class="influencer-gift__videos">
     {videos.map((v) => <YouTube id={v.id} title={v.title} short={v.short} ratio={v.ratio} />)}
+    <slot />
   </div>
 </section>
 

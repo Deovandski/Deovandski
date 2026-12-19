@@ -74,7 +74,7 @@ import { Content as FishCritique } from '../../content/fishing/critique.md';
 import { Content as FishCritiqueBad } from '../../content/fishing/critique-bad.md';
 import InfluencerGift from './InfluencerGift.astro';
 import InfluencerGiftList from './InfluencerGiftList.astro';
-import CardSwitch from './reusable/CardSwitch.astro';
+import ReelSwitch from './reusable/ReelSwitch.astro';
 import { influencerVideo } from '../lib/influencerGifts';
 import { Content as MikuCritique } from '../../content/miku/critique.md';
 import { Content as MikuCritiqueBad } from '../../content/miku/critique-bad.md';
@@ -571,6 +571,7 @@ const btgw = loadGallery('content/theater/participated/book-that-goes-wrong', 'T
 const btgwPhotos = btgw.photos.map((p) => ({ ...p, date: p.file.slice(0, 10) }));
 const btgwCover = btgw.photos.find((p) => p.file.includes('On-stage'))?.src;
 const highSchoolTheater = loadGallery('content/theater/participated/high-school-theater', 'High School Theater');
+const highSchoolCover = highSchoolTheater.photos[0]?.src;
 const photography = loadThemes('content/photography', 'Photo');
 // Painting/Drawing: each picture captioned with the date it was taken (photo metadata, else filename).
 // Pictures with neither can get an approximate day in content/painting/_dates.md, shown as "Circa Q1 2013".
@@ -1730,15 +1731,14 @@ const { only } = Astro.props;
       ]}
     />
     <div id="theater-participated" role="region" aria-labelledby="sub-theater-participated" data-sub-panel hidden>
-      <CardSwitch
+      <ReelSwitch
         label="Pick a show I took part in"
-        selected={1}
-        options={[
-          { id: 'theater-show-hs', controls: 'theater-hs', label: 'High School Theater', icon: '🎭' },
-          { id: 'theater-show-btgw', controls: 'theater-btgw', label: 'The Book That Goes Wrong', detail: 'Premiere, July 2026', image: btgwCover },
+        items={[
+          { controls: 'theater-btgw', label: 'The Book That Goes Wrong', detail: 'Premiere, July 2026', image: btgwCover, icon: '📖' },
+          { controls: 'theater-hs', label: 'High School Theater', image: highSchoolCover, icon: '🎭' },
         ]}
       />
-      <div id="theater-hs" role="tabpanel" aria-labelledby="theater-show-hs" hidden>
+      <div id="theater-hs" role="region" aria-label="High School Theater" hidden>
         {highSchoolTheater.intro.length > 0 ? (
           <div class="story">{highSchoolTheater.intro.map((p) => <p>{p}</p>)}</div>
         ) : (
@@ -1746,24 +1746,24 @@ const { only } = Astro.props;
         )}
         {highSchoolTheater.photos.length > 0 && <PhotoGrid photos={highSchoolTheater.photos} name="theater-high-school" caption="text" />}
       </div>
-      <div id="theater-btgw" role="tabpanel" aria-labelledby="theater-show-btgw">
+      <div id="theater-btgw" role="region" aria-label="The Book That Goes Wrong">
         <div class="story">{btgw.intro.map((p) => <p>{p}</p>)}</div>
-        <figure class="theater-clip">
-          <video
-            controls
-            playsinline
-            preload="none"
-            width="720"
-            height="1280"
-            poster={url('/theater/2026-07-17-book-that-goes-wrong-poster.webp')}
-            src={url('/theater/2026-07-17-book-that-goes-wrong.mp4')}
-            aria-describedby="theater-clip-caption"
-          ></video>
-          <figcaption id="theater-clip-caption">The page we wrote, drawn live, Friday night</figcaption>
-        </figure>
         <PhotoGrid photos={btgwPhotos} name="theater-book-goes-wrong" caption="text" />
         <InfluencerGift id="theater-gift" facet="theater">
           <p slot="text">It's no surprise I would have bragged about it on social… I mean, of course I would!</p>
+          <figure class="theater-clip">
+            <video
+              controls
+              playsinline
+              preload="none"
+              width="720"
+              height="1280"
+              poster={url('/theater/2026-07-17-book-that-goes-wrong-poster.webp')}
+              src={url('/theater/2026-07-17-book-that-goes-wrong.mp4')}
+              aria-describedby="theater-clip-caption"
+            ></video>
+            <figcaption id="theater-clip-caption">The page we wrote, drawn live, Friday night</figcaption>
+          </figure>
         </InfluencerGift>
       </div>
     </div>
@@ -2268,7 +2268,7 @@ const { only } = Astro.props;
   .botw p { margin: 0.2rem 0 0; color: var(--silver); }
   .pm-boards-lede { margin-top: 1.75rem; }
   /* Theater & Opera › Participated (#579): the clip, a phone video, sits centred at a phone's width. */
-  .theater-clip { margin: 1.5rem auto; max-width: 20rem; }
+  .theater-clip { margin: 0; }
   .theater-clip video { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(190, 200, 209, 0.15); background: #000; }
   .theater-clip figcaption { margin-top: 0.5rem; text-align: center; color: var(--muted); font-size: var(--step--1); }
   .theater-soon { text-align: center; color: var(--muted); }
