@@ -208,7 +208,7 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
   divider, to a tab or a spot in it, named and iconned like the tree), ⇄ doesn't match the list, an old see-also line is
   back in a tab's text, or any link inside a tab goes to a tab, option or heading that doesn't exist. Old links in the
   `renamed` map in HomeFacets count as existing.
-- Today: 104 entries, 52 pairs, every link both ways (#601: Project Management pairs with Author, Death, Software Developer, Game Developer, Mentor and Tattoo through its Prototyping section; #560: the 15 one-way links got their lines back; Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust pairs with Anime, Author and Gym, #537, #560); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
+- Today: 122 entries, 61 pairs, every link both ways (#579: Theater & Opera's first, with Author, Death, Family, Gamer, Influencer, Mentor, Musician and Traveler, and Author with Family; #601: Project Management pairs with Author, Death, Software Developer, Game Developer, Mentor and Tattoo through its Prototyping section; #560: the 15 one-way links got their lines back; Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust pairs with Anime, Author and Gym, #537, #560); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 

@@ -58,6 +58,17 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'A light novel series is a project too, and its website has a Playground where ideas get prototyped.',
   },
   {
+    from: 'author',
+    to: 'family',
+    lead: 'My parents always backed my creative side, and that’s a big part of how a writer got started.',
+  },
+  {
+    from: 'author',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'Being an author got me invited to The Book That Goes Wrong’s premiere.',
+  },
+  {
     from: 'aviation',
     to: 'hacks',
     hash: '#hacks-externalize-your-conscience',
@@ -186,6 +197,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'Prototyping is how I fail fast, so I stop pouring energy into shit that won’t pan out.',
   },
   {
+    from: 'death',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'Where masking started: high school, and on stage.',
+  },
+  {
     from: 'dev',
     to: 'miku',
     lead: 'One of my first apps out in the wild, Vocaloid Radio, was born from my love for the diva.',
@@ -223,6 +240,17 @@ export const TAB_LINKS: TabLink[] = [
     to: 'camping',
     lead: 'I was technically “camping” when I was working with my father in the middle of the Amazon.',
     after: 'But it’s not really camping when it’s work, is it?',
+  },
+  {
+    from: 'family',
+    to: 'author',
+    lead: 'Their support for my creative side is a big part of why I’m an author.',
+  },
+  {
+    from: 'family',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'Mom taught me how to mask without knowing it.',
   },
   { from: 'fishing', to: 'camping', lead: 'Camping and hiking, since 2025.' },
   {
@@ -278,6 +306,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'miku',
     lead: 'Project DIVA keeps pulling me back for my Miku fix.',
     after: 'The rest of the obsession lives there: every Miku concert since Mikunopolis 2011.',
+  },
+  {
+    from: 'gamer',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'Rock Band guitars inspired my high school mock play.',
   },
   {
     from: 'gym',
@@ -344,6 +378,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'Back then I didn’t know I had an attention whore side. To the people who were behind me at the show: I am sorry.',
   },
   {
+    from: 'influencer',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'One of my gifts lives on Theater’s Participated tab.',
+  },
+  {
     from: 'lust',
     to: 'anime',
     lead: 'Anime sparked the curiosity: a match dropped on the gasoline that fueled my self-discovery.',
@@ -386,6 +426,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'pm',
     hash: '#pm-prototyping',
     lead: 'Mistakes and lessons feed the next harvest, so I make them early: fail fast, fail often.',
+  },
+  {
+    from: 'mentor',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'Where my masks started, and why I’d still do it all again.',
   },
   { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
   {
@@ -464,6 +510,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'I want to play World’s End Dancehall, Two-Faced Lovers and Sweet Devil on drums!',
   },
   {
+    from: 'musician',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'My first “stage band” was a fake one in high school.',
+  },
+  {
     from: 'painting',
     to: 'miku',
     lead: 'Those Miku paintings mixed oil on canvas with printed MMD cutouts.',
@@ -536,6 +588,46 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Do Better! in practice: fail fast, fail often, learn, and grow.',
   },
   {
+    from: 'theater',
+    to: 'author',
+    lead: 'My author side got me on stage, writing a story live while the crowd threw ideas.',
+  },
+  {
+    from: 'theater',
+    to: 'death',
+    lead: 'I masked through it all, at the cost of my health and sanity.',
+  },
+  {
+    from: 'theater',
+    to: 'family',
+    lead: 'I’m privileged to have a supportive family that let me explore my bottomless well of creativity.',
+  },
+  {
+    from: 'theater',
+    to: 'gamer',
+    lead: 'Our Styrofoam guitars were traced from Rock Band’s.',
+  },
+  {
+    from: 'theater',
+    to: 'influencer',
+    lead: 'Of course my shenanigans were posted around.',
+  },
+  {
+    from: 'theater',
+    to: 'mentor',
+    lead: 'The reserved kid who learned to flip masks.',
+  },
+  {
+    from: 'theater',
+    to: 'musician',
+    lead: 'Styrofoam guitars, a fake Slipknot gig and destroyed instruments.',
+  },
+  {
+    from: 'theater',
+    to: 'traveler',
+    lead: 'That reserved kid wouldn’t believe I’d travel the world.',
+  },
+  {
     from: 'traveler',
     to: 'foodie',
     lead: 'Every trip gets eaten. Here’s where.',
@@ -556,6 +648,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'fishing',
     lead: 'So many more countries to fish, so little time huehue.',
     after: 'I’ve been to Thailand multiple times, but I haven’t hit up Monster Fishing Park in Phuket yet!',
+  },
+  {
+    from: 'traveler',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'The kid in high school theater never pictured this.',
   },
 ];
 
