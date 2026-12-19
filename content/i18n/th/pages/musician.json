@@ -1,11 +1,55 @@
 {
+ "006a0e617e03": {
+  "en": "Pick a playlist below. It plays from YouTube when you press it.",
+  "t": "เลือกเพลย์ลิสต์ด้านล่าง กดแล้วจะเล่นจาก YouTube"
+ },
+ "02def9b91c2e": {
+  "en": " 🎸 By genre ",
+  "t": "🎸 ตามแนวเพลง"
+ },
+ "05156c1c2fac": {
+  "en": "Play Indie",
+  "t": "เล่น Indie"
+ },
+ "0d43ed9d41d4": {
+  "en": "Play हिंदी आदि / इत्यादि (Hindi)",
+  "t": "เล่น हिंदी आदि / इत्यादि (ภาษาฮินดี)"
+ },
+ "13d1892fafc0": {
+  "en": "\nI love music from all over the world. Not only the melodies and perspectives, but the language itself. There's\n        something beautiful in how many different sounds the same human mouth can make, and how some of those sounds come so\n        naturally to speakers of one language, while in another they basically don't exist.\n",
+  "t": "ผมรักดนตรีจากทั่วทุกมุมโลก ไม่ใช่แค่ทำนองและมุมมอง แต่รวมถึงตัวภาษาเองด้วย มีบางอย่างที่งดงามในการที่ปากของมนุษย์ปากเดียวกันสามารถเปล่งเสียงได้หลากหลายขนาดนี้ และเสียงบางเสียงก็ออกมาอย่างเป็นธรรมชาติสำหรับคนที่พูดภาษาหนึ่ง ขณะที่ในอีกภาษาหนึ่งแทบไม่มีอยู่เลย"
+ },
+ "15dc18865567": {
+  "en": "Chinese",
+  "t": "ภาษาจีน"
+ },
+ "16bde86141b2": {
+  "en": " 📚 Learning ",
+  "t": "📚 การเรียนรู้"
+ },
+ "19c19d42c054": {
+  "en": "Play עברית וכן הלאה / וכדומה (Hebrew)",
+  "t": "เล่น עברית וכן הלאה / וכדומה (ภาษาฮีบรู)"
+ },
+ "235528167622": {
+  "en": "Play Reggaeton/Tropicale",
+  "t": "เล่น Reggaeton/Tropicale"
+ },
  "25ecff496c6d": {
   "en": "Sinoi The Fisherman OST",
   "t": "Sinoi The Fisherman OST"
  },
+ "31f67fdfeecb": {
+  "en": " 🌍 By language ",
+  "t": "🌍 ตามภาษา"
+ },
  "34785e8f2c86": {
   "en": " Fish for Life on Suno ",
   "t": "Fish for Life บน Suno"
+ },
+ "348d00693e12": {
+  "en": "Hebrew",
+  "t": "ภาษาฮีบรู"
  },
  "36106d9474df": {
   "en": "\nTake the Sinoi The Fisherman soundtrack. The lyrics, the music style and the rest came from me, and I worked a ton on\n        them so they'd fit the game. Suno AI is just the tool.\n",
@@ -15,6 +59,26 @@
   "en": "Musician | Deovandski",
   "t": "นักดนตรี | Deovandski"
  },
+ "4078abe7f5ea": {
+  "en": "Play 中文等等 / 中文之类 (Chinese)",
+  "t": "เล่น 中文等等 / 中文之类 (ภาษาจีน)"
+ },
+ "479159da8ca2": {
+  "en": "Play Pop",
+  "t": "เล่น Pop"
+ },
+ "49bbd6d69003": {
+  "en": "Play Irish/Pirate",
+  "t": "เล่น Irish/Pirate"
+ },
+ "4c1ff0d60a3f": {
+  "en": "Play العربية وما إلى ذلك / إلخ (Arabic)",
+  "t": "เล่น العربية وما إلى ذلك / إلخ (ภาษาอาหรับ)"
+ },
+ "5209fbdcccbf": {
+  "en": "Play русский и так далее / и прочее (Russian)",
+  "t": "เล่น русский и так далее / и прочее (ภาษารัสเซีย)"
+ },
  "5620548914a5": {
   "en": " Sinoi The Fisherman OST on Suno ",
   "t": "Sinoi The Fisherman OST บน Suno"
@@ -23,17 +87,133 @@
   "en": "Musician, one of Deo's facets (Play): Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.",
   "t": "นักดนตรี หนึ่งในด้านของ Deo (เล่น): เกมบนโต๊ะและบนจอ รวมถึงการ์ด กับดนตรีและงานศิลปะที่ Deo ทำเล่นๆ"
  },
+ "625e0fcc4c52": {
+  "en": "Play Music Theory",
+  "t": "เล่น Music Theory"
+ },
+ "706d00a4259d": {
+  "en": "Play Oldies",
+  "t": "เล่น Oldies"
+ },
+ "7074b4bba329": {
+  "en": "Play Sinoi The Fisherman OST",
+  "t": "เล่น Sinoi The Fisherman OST"
+ },
  "7085e68b7efe": {
   "en": " Sinoi The Fisherman OST on YouTube ",
   "t": "Sinoi The Fisherman OST บน YouTube"
+ },
+ "73b8aff770e5": {
+  "en": " 🎮 Games &amp; soundtracks ",
+  "t": "🎮 เกมและเพลงประกอบ"
+ },
+ "745799776fa2": {
+  "en": "Play Classical",
+  "t": "เล่น Classical"
+ },
+ "74ad93cbebf5": {
+  "en": "Russian",
+  "t": "ภาษารัสเซีย"
+ },
+ "74dec4afe0be": {
+  "en": "Now playing: {title}",
+  "t": "กำลังเล่น: {title}"
+ },
+ "7e0b30195bb7": {
+  "en": "Play Vocaloid",
+  "t": "เล่น Vocaloid"
+ },
+ "80872d65771a": {
+  "en": "Play Jazz/Bossa Nova",
+  "t": "เล่น Jazz/Bossa Nova"
+ },
+ "84e10ae64b16": {
+  "en": "Play 日本語などなど (Japanese)",
+  "t": "เล่น 日本語などなど (ภาษาญี่ปุ่น)"
+ },
+ "8782d9fe7b74": {
+  "en": "Brazilian Portuguese",
+  "t": "ภาษาโปรตุเกสแบบบราซิล"
+ },
+ "8bb9f1da3fe3": {
+  "en": "Play Games",
+  "t": "เล่น Games"
+ },
+ "9114a8da46f5": {
+  "en": " On YouTube ",
+  "t": "บน YouTube"
+ },
+ "943347ae9b85": {
+  "en": "Play Country",
+  "t": "เล่น Country"
+ },
+ "9a07fd164370": {
+  "en": "Play Research",
+  "t": "เล่น Research"
+ },
+ "9ca49ea13e78": {
+  "en": "My playlists",
+  "t": "เพลย์ลิสต์ของผม"
  },
  "9cf43db7653a": {
   "en": "Play video: Sinoi The Fisherman OST",
   "t": "เล่นวิดีโอ: Sinoi The Fisherman OST"
  },
+ "a17a7b734df2": {
+  "en": "Play Hippie/Reggae",
+  "t": "เล่น Hippie/Reggae"
+ },
+ "a86105450d02": {
+  "en": "Play BRBRBR HueHueHue (Brazil 💚) (Brazilian Portuguese)",
+  "t": "เล่น BRBRBR HueHueHue (Brazil 💚) (ภาษาโปรตุเกสแบบบราซิล)"
+ },
+ "ab7f23ecfc7e": {
+  "en": "Play ไทยและอื่นๆ / เป็นต้น (Thai)",
+  "t": "เล่น ไทยและอื่นๆ / เป็นต้น (ภาษาไทย)"
+ },
+ "aca441ddd2e8": {
+  "en": "Georgian",
+  "t": "ภาษาจอร์เจีย"
+ },
+ "af4f4762f9bd": {
+  "en": "Arabic",
+  "t": "ภาษาอาหรับ"
+ },
+ "b92881244e27": {
+  "en": "My YouTube playlists",
+  "t": "เพลย์ลิสต์ YouTube ของผม"
+ },
+ "bdea294d3a6d": {
+  "en": "Play Rock/Metal",
+  "t": "เล่น Rock/Metal"
+ },
+ "c32767e0541f": {
+  "en": "Thai",
+  "t": "ภาษาไทย"
+ },
+ "c5b97bc12e97": {
+  "en": "Play Folk",
+  "t": "เล่น Folk"
+ },
+ "c9e6b253fc34": {
+  "en": "Hindi",
+  "t": "ภาษาฮินดี"
+ },
+ "cf1dcd146799": {
+  "en": "Play ქართული და ასე შემდეგ / და სხვა (Georgian)",
+  "t": "เล่น ქართული და ასე შემდეგ / და სხვა (ภาษาจอร์เจีย)"
+ },
  "d03ce76a8bc3": {
   "en": "I want to play World’s End Dancehall, Two-Faced Lovers and Sweet Devil on drums!",
   "t": "ผมอยากตีกลองเพลง World’s End Dancehall, Two-Faced Lovers และ Sweet Devil!"
+ },
+ "dac64f3231c5": {
+  "en": "Play Dance/Techno",
+  "t": "เล่น Dance/Techno"
+ },
+ "e62357c5acd8": {
+  "en": "Play Emo",
+  "t": "เล่น Emo"
  },
  "ed1a740993fb": {
   "en": " <i data-astro-cid-escwsosw=\"\">Fish for Life</i> is the one that truly speaks for me. The lyrics and the style came to me in a surge of inspiration,\n        just like it happens to actual musicians, so I know that feeling. I just have no fucking skills to make music, and my\n        singing voice is terrible. What I do have is the knowledge of music and style to make it happen through Suno AI, and\n        hopefully, one day, through a real band. Once again, my brain is the producer/architect, like in so many facets of my life.\n",
@@ -42,5 +222,13 @@
  "ede7c628ced0": {
   "en": "I can’t make music, but I sure go see it.",
   "t": "ผมทำเพลงไม่เป็น แต่ไปดูแน่นอน"
+ },
+ "ee3ed3017afe": {
+  "en": "Play Background Music",
+  "t": "เล่น Background Music"
+ },
+ "fbd3e6cf0e59": {
+  "en": "Play Hip Hop/Rap",
+  "t": "เล่น Hip Hop/Rap"
  }
 }

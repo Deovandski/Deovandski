@@ -63,6 +63,7 @@ and a project without translations just shows the English.
 | [ProjectCards.astro](ProjectCards.astro) | A grid of cards, each with a screenshot (or a plain panel), a title with an optional date line, a short explainer and link buttons; the screenshot opens in the photo viewer. | Developer tab (Wizard Deo Solutions, the games, #294) |
 | [ArcadeButton.astro](ArcadeButton.astro) | A big, chunky, old-school push button with one emoji on its cap and a click sound; it sinks when pressed, and as a toggle it stays down and lit while on. | Concert tab (Saturday Night Fever: music, pause, lights) |
 | [YouTube.astro](YouTube.astro) | A privacy-friendly YouTube embed: nothing loads from YouTube until play is pressed, then it plays from youtube-nocookie.com; pauses itself when hidden. 16:9 videos and 9:16 Shorts. | Aviation tab, Cycling tab ("Ridin' with Peeta"), Musician tab (the Sinoi The Fisherman OST playlist) |
+| [PlaylistShelf.astro](PlaylistShelf.astro) | A shelf of YouTube playlists as cards, grouped by a switch, with one player on top: press a card and that playlist plays. Text and emoji cards, no thumbnails, so nothing loads from YouTube until a card is pressed (then youtube-nocookie.com); pauses itself when hidden. Language playlists keep their titles in their own script. | Musician tab (Deo's YouTube playlists, #597) |
 | [MetricLab.astro](MetricLab.astro) | Years of daily numbers to slice and dice: group boxes of checkboxes (years, seasons, weekdays and weekends, the nights after an event, which kinds of event count) over five views: small-multiple timelines with a shared hover, the day after an event against the rest, a calendar heatmap, month-by-month lines per year, and a scatter of any two metrics with r. Loads its data file only when first shown. | Biomarker Lab tab (Hearth) |
 | IsoDarts (moved) | An on-rails darts scene in an isometric room: scripted speech bubbles, then a timed round on a board of coloured territories (claim, cancel, smaller is worth more) with a swaying aim. | Moved to [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) as `site/js/iso-darts.js` and `site/css/iso-darts.css` (its Playground, Territory Snipping, #245) |
 | [IsoFarm.astro](IsoFarm.astro) | A Colheita Feliz-style farming loop: isometric plots, seeds with timers and random harvests, fertilizer, energy and a market. The whole economy is one config object; saves in the browser. | Mentor tab (the Balls farm) |
@@ -969,6 +970,38 @@ youtube-nocookie.com. When it's hidden (its tab closed), it pauses on its own. I
 
 Theme with `--yt-accent`, `--yt-on-accent`, `--yt-text`, `--yt-muted`, `--yt-font`, `--yt-width` (48rem) and
 `--yt-short-width` (20rem).
+
+## PlaylistShelf
+
+A shelf of YouTube playlists as cards (#597). A switch picks the group of cards shown; pressing a card plays that playlist
+in the one player above them, and a small link on each card opens it on YouTube. Privacy first, like `YouTube` (its player
+code is copied from there): the cards are text and an emoji, never YouTube thumbnails, so nothing loads from YouTube until a
+card is pressed, and then it plays from youtube-nocookie.com (`embed/videoseries`). It pauses itself when hidden.
+
+```astro
+<PlaylistShelf
+  label="My YouTube playlists"
+  groups={[{ id: 'genre', label: '🎸 By genre' }, { id: 'language', label: '🌍 By language' }]}
+  playlists={[
+    { id: 'PLqBsvsbzH-ly-t6VR1oAHKZIYGSEqwQXL', title: 'Vocaloid', group: 'genre', emoji: '🩵' },
+    { id: 'PLqBsvsbzH-lyoU6b2PR8gpUnMyk6ySDlQ', title: '日本語などなど', group: 'language', emoji: '🌍', lang: 'ja', language: 'Japanese' },
+  ]}
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `label` | (required) | The shelf's name for screen readers (the switch and the card list). |
+| `groups` | (required) | `[{ id, label }]` in order, one switch button each. With one group there's no switch. |
+| `playlists` | (required) | `[{ id, title, group, emoji?, lang?, language? }]`. `id` is the `list=` in the playlist's link. `title` is the playlist's name as on YouTube, never translated. With `lang`, it's read in its own script and direction, with `language` (translated with the page) under it. |
+| `selected` | the first group | The group shown first, by id. |
+| `hint` | `"Pick a playlist below. It plays from YouTube when you press it."` | The player's line before anything plays. |
+| `playing` | `"Now playing: {title}"` | The line above the player once one plays (in the hidden strings, so it's translated). |
+| `onYouTube` | `"On YouTube"` | Each card's link text. |
+| `play` | `"Play {title}"` | A card's name for screen readers. |
+
+Theme with `--shelf-accent`, `--shelf-on-accent`, `--shelf-text`, `--shelf-muted`, `--shelf-card` and `--shelf-width`
+(the player's widest, 48rem). Keyboard: real buttons and links. Nothing moves, so reduced motion changes nothing.
 
 ## MetricLab
 

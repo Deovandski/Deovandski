@@ -1,0 +1,46 @@
+{
+ "_about": [
+  "Deo's public YouTube playlists (youtube.com/@Deovandski/playlists), shown as cards on the Musician tab (#597).",
+  "One playlist per line: id (the list= in its link), title (as on YouTube, never translated), group, emoji.",
+  "A language playlist also has lang (its BCP 47 code, so its title is read in its own script) and language (its name in English, translated with the page).",
+  "Order: the order the cards show in, inside each group.",
+  "Video counts are left out on purpose: they go stale every time a song is added."
+ ],
+ "groups": [
+  { "id": "genre", "label": "🎸 By genre" },
+  { "id": "language", "label": "🌍 By language" },
+  { "id": "games", "label": "🎮 Games & soundtracks" },
+  { "id": "learning", "label": "📚 Learning" }
+ ],
+ "playlists": [
+  { "id": "PLqBsvsbzH-ly-t6VR1oAHKZIYGSEqwQXL", "title": "Vocaloid", "group": "genre", "emoji": "🩵" },
+  { "id": "PLqBsvsbzH-lyXeQUG5vKSF4hBuYCkYxRK", "title": "Dance/Techno", "group": "genre", "emoji": "🪩" },
+  { "id": "PLqBsvsbzH-lxlv2qLJvw4D29vzBTnhp0Z", "title": "Rock/Metal", "group": "genre", "emoji": "🤘" },
+  { "id": "PLqBsvsbzH-lzMnqG-B2k0pj3gZnOTEkRQ", "title": "Folk", "group": "genre", "emoji": "🪕" },
+  { "id": "PLqBsvsbzH-lxvdYJDu6cZvpfu7K0P67ya", "title": "Background Music", "group": "genre", "emoji": "🎧" },
+  { "id": "PLqBsvsbzH-lz-z-ZHPcp-Xp02oonnQyoz", "title": "Indie", "group": "genre", "emoji": "🎸" },
+  { "id": "PLqBsvsbzH-lzJrvZNnbCswFkxx2GiSP-t", "title": "Reggaeton/Tropicale", "group": "genre", "emoji": "🌴" },
+  { "id": "PLqBsvsbzH-lwttParJ2o3dNKfSrqJEztm", "title": "Oldies", "group": "genre", "emoji": "📻" },
+  { "id": "PLqBsvsbzH-lzr7X6WZ-UiY1T8NdDARhaO", "title": "Pop", "group": "genre", "emoji": "🎤" },
+  { "id": "PLqBsvsbzH-lxY24CYzdqSJSGLJVJOa1Kd", "title": "Country", "group": "genre", "emoji": "🤠" },
+  { "id": "PLqBsvsbzH-lw3bf494UNlofd7KmDt3KXz", "title": "Hip Hop/Rap", "group": "genre", "emoji": "🎙️" },
+  { "id": "PLqBsvsbzH-lyGDwaJpyykFyT7FdCd2vdh", "title": "Irish/Pirate", "group": "genre", "emoji": "🏴‍☠️" },
+  { "id": "PLqBsvsbzH-lzmnXMq5TRyqBdDf1sr1lJW", "title": "Jazz/Bossa Nova", "group": "genre", "emoji": "🎷" },
+  { "id": "PLqBsvsbzH-ly-WPFENDkiWBd3TXXSG8Z6", "title": "Classical", "group": "genre", "emoji": "🎻" },
+  { "id": "PLqBsvsbzH-lymcCfzHxaV9MqogLwNz6Mb", "title": "Emo", "group": "genre", "emoji": "🖤" },
+  { "id": "PLqBsvsbzH-lysIYWYIkAI4wgfq4ZMDQVT", "title": "Hippie/Reggae", "group": "genre", "emoji": "☮️" },
+  { "id": "PLqBsvsbzH-lyoU6b2PR8gpUnMyk6ySDlQ", "title": "日本語などなど", "group": "language", "emoji": "🌍", "lang": "ja", "language": "Japanese" },
+  { "id": "PLqBsvsbzH-lwNpXTYWIs9bR2kDnU4ZEdn", "title": "BRBRBR HueHueHue (Brazil 💚)", "group": "language", "emoji": "🌍", "lang": "pt-BR", "language": "Brazilian Portuguese" },
+  { "id": "PLqBsvsbzH-lw8ajxx0YHi7GqkKgIFR_fV", "title": "العربية وما إلى ذلك / إلخ", "group": "language", "emoji": "🌍", "lang": "ar", "language": "Arabic" },
+  { "id": "PLqBsvsbzH-ly8SxtpZYimaplOcHBN1CzD", "title": "ქართული და ასე შემდეგ / და სხვა", "group": "language", "emoji": "🌍", "lang": "ka", "language": "Georgian" },
+  { "id": "PLqBsvsbzH-lyNFESYH4VWfZJHy1-wkHFj", "title": "ไทยและอื่นๆ / เป็นต้น", "group": "language", "emoji": "🌍", "lang": "th", "language": "Thai" },
+  { "id": "PLqBsvsbzH-lwxYsK1_Y4MCayUpFBqG9wS", "title": "中文等等 / 中文之类", "group": "language", "emoji": "🌍", "lang": "zh", "language": "Chinese" },
+  { "id": "PLqBsvsbzH-lxBntIKosOqewKJUrQtG9He", "title": "हिंदी आदि / इत्यादि", "group": "language", "emoji": "🌍", "lang": "hi", "language": "Hindi" },
+  { "id": "PLMxzvLkqdomA", "title": "русский и так далее / и прочее", "group": "language", "emoji": "🌍", "lang": "ru", "language": "Russian" },
+  { "id": "PLUkaCUlALT8U", "title": "עברית וכן הלאה / וכדומה", "group": "language", "emoji": "🌍", "lang": "he", "language": "Hebrew" },
+  { "id": "PLqBsvsbzH-lzGV65O1lvbTMptOO6tyH-u", "title": "Games", "group": "games", "emoji": "🎮" },
+  { "id": "PLMhF9cfMYkTg", "title": "Sinoi The Fisherman OST", "group": "games", "emoji": "🎣" },
+  { "id": "PLYkWHyReEMZQ", "title": "Music Theory", "group": "learning", "emoji": "🎼" },
+  { "id": "PLbyPBx798x_A", "title": "Research", "group": "learning", "emoji": "🔬" }
+ ]
+}
