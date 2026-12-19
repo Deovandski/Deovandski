@@ -940,7 +940,7 @@ const { only } = Astro.props;
       <ProjectCards items={authorCards} label="#HusbandOutWorld projects" />
     </section>
     <InfluencerGift id="author-gift" facet="author">
-      <p slot="text">As an author, I've had the opportunity to do a lot of cool stuff. Being a guest star at Anime Fargo 2024 was among the coolest of them!</p>
+      <p slot="text">As an author, I've had the opportunity to do a lot of cool stuff. Being a guest star at Anime Fargo 2024 was among the coolest of them! I even got invited to The Book That Goes Wrong! Check that out under Theater &amp; Opera.</p>
     </InfluencerGift>
   </Fragment>
       ) : (
@@ -1755,19 +1755,6 @@ const { only } = Astro.props;
         <PhotoGrid photos={btgwPhotos} name="theater-book-goes-wrong" caption="text" />
         <InfluencerGift id="theater-gift" facet="theater">
           <p slot="text">It's no surprise I would have bragged about it on social… I mean, of course I would!</p>
-          <figure class="theater-clip">
-            <video
-              controls
-              playsinline
-              preload="none"
-              width="720"
-              height="1280"
-              poster={url('/theater/2026-07-17-book-that-goes-wrong-poster.webp')}
-              src={url('/theater/2026-07-17-book-that-goes-wrong.mp4')}
-              aria-describedby="theater-clip-caption"
-            ></video>
-            <figcaption id="theater-clip-caption">The page we wrote, drawn live, Friday night</figcaption>
-          </figure>
         </InfluencerGift>
       </div>
     </div>
@@ -2271,10 +2258,6 @@ const { only } = Astro.props;
   .botw a { font-weight: 700; }
   .botw p { margin: 0.2rem 0 0; color: var(--silver); }
   .pm-boards-lede { margin-top: 1.75rem; }
-  /* Theater & Opera › Participated (#579): the clip, a phone video, sits centred at a phone's width. */
-  .theater-clip { margin: 0; }
-  .theater-clip video { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(190, 200, 209, 0.15); background: #000; }
-  .theater-clip figcaption { margin-top: 0.5rem; text-align: center; color: var(--muted); font-size: var(--step--1); }
   .theater-soon { text-align: center; color: var(--muted); }
   .pm-subhead { font-size: var(--step-1); color: var(--teal); margin: 2rem 0 0.75rem; }
   .pm-photo { margin: 1.5rem auto; max-width: 560px; }
