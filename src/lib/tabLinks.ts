@@ -69,6 +69,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Being an author got me invited to The Book That Goes Wrong’s premiere.',
   },
   {
+    from: 'author',
+    to: 'influencer',
+    hash: '#influencer-gifts',
+    lead: 'Anime Fargo 2024 was the author side; posting it was the influencer side.',
+  },
+  {
     from: 'aviation',
     to: 'hacks',
     hash: '#hacks-externalize-your-conscience',
@@ -203,6 +209,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Where masking started: high school, and on stage.',
   },
   {
+    from: 'death',
+    to: 'influencer',
+    lead: 'Cutting off social media was me choosing how to spend the time I have left.',
+  },
+  {
     from: 'dev',
     to: 'miku',
     lead: 'One of my first apps out in the wild, Vocaloid Radio, was born from my love for the diva.',
@@ -213,6 +224,11 @@ export const TAB_LINKS: TabLink[] = [
     to: 'pm',
     hash: '#pm-prototyping',
     lead: 'Before I manage it, I prototype it: fail fast, fail often.',
+  },
+  {
+    from: 'dev',
+    to: 'influencer',
+    lead: 'The one social profile I kept active is my LinkedIn.',
   },
   {
     from: 'dnd',
@@ -251,6 +267,11 @@ export const TAB_LINKS: TabLink[] = [
     to: 'theater',
     hash: '#theater-participated',
     lead: 'Mom taught me how to mask without knowing it.',
+  },
+  {
+    from: 'family',
+    to: 'influencer',
+    lead: 'Mom’s live TV days taught me the masks I later wore as Influencer Deo.',
   },
   { from: 'fishing', to: 'camping', lead: 'Camping and hiking, since 2025.' },
   {
@@ -294,6 +315,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'pm',
     hash: '#pm-prototyping',
     lead: 'Fail fast, fail often: why so many of my games are Experiments.',
+  },
+  {
+    from: 'gamedev',
+    to: 'influencer',
+    hash: '#influencer-play',
+    lead: 'The algorithm’s tricks became one of my games, on Influencer’s ▶ Play.',
   },
   {
     from: 'gamer',
@@ -341,6 +368,11 @@ export const TAB_LINKS: TabLink[] = [
     after: 'As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either.',
   },
   {
+    from: 'gym',
+    to: 'influencer',
+    lead: 'Hypervigilance from chasing external validation as an influencer was part of the overload.',
+  },
+  {
     from: 'hacks',
     to: 'aviation',
     lead: 'Life hack #4 is, in a way, related to aviation.',
@@ -382,6 +414,42 @@ export const TAB_LINKS: TabLink[] = [
     to: 'theater',
     hash: '#theater-participated',
     lead: 'One of my gifts lives on Theater’s Participated tab.',
+  },
+  {
+    from: 'influencer',
+    to: 'author',
+    hash: '#author-gift',
+    lead: 'I stepped back from the author/influencer persona, and my Vol 4 afterword says why. Its gifts live on.',
+  },
+  {
+    from: 'influencer',
+    to: 'death',
+    lead: 'Life’s too short for an algorithm’s treadmill: my clock is ticking.',
+  },
+  {
+    from: 'influencer',
+    to: 'dev',
+    lead: 'My old bio said it all: author and X++ dev. LinkedIn is the one profile I kept active.',
+  },
+  {
+    from: 'influencer',
+    to: 'family',
+    lead: 'Mom had me on live TV early, and little did she know she was raising an influencer.',
+  },
+  {
+    from: 'influencer',
+    to: 'gamedev',
+    lead: 'I turned the social media treadmill into a game: post away on ▶ Play. More of my games live here.',
+  },
+  {
+    from: 'influencer',
+    to: 'gym',
+    lead: 'The hypervigilance that came with chasing validation helped push my system into a kernel panic.',
+  },
+  {
+    from: 'influencer',
+    to: 'traveler',
+    lead: 'A lot of what I posted came from the road: Miku Expos, conventions and that flight in Singapore.',
   },
   {
     from: 'lust',
@@ -654,6 +722,11 @@ export const TAB_LINKS: TabLink[] = [
     to: 'theater',
     hash: '#theater-participated',
     lead: 'The kid in high school theater never pictured this.',
+  },
+  {
+    from: 'traveler',
+    to: 'influencer',
+    lead: 'Plenty of these trips once ended up on social media.',
   },
 ];
 
