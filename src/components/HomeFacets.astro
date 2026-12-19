@@ -83,6 +83,8 @@ import { Content as MentorSources } from '../../content/mentor-sources.md';
 import { Content as ShisaKankoSources } from '../../content/hacks/shisa-kanko-sources.md';
 import { Content as EnergyBandwidthSources } from '../../content/hacks/energy-bandwidth-sources.md';
 import YouTube from './reusable/YouTube.astro';
+import PlaylistShelf from './reusable/PlaylistShelf.astro';
+import musicPlaylists from '../../content/musician/playlists.json';
 import { Content as AviationText } from '../../content/aviation.md';
 import stickyNotes from '../../content/pm/2023-03-20-sticky-note-madness.jpg';
 import influencerShot from '../../content/influencer/Screenshot_20260803-210132.png';
@@ -1575,7 +1577,14 @@ const { only } = Astro.props;
         singing voice is terrible. What I do have is the knowledge of music and style to make it happen through Suno AI, and
         hopefully, one day, through a real band. Once again, my brain is the producer/architect, like in so many facets of my life.
       </p>
+      <h3 class="pm-subhead" id="musician-playlists">My playlists</h3>
+      <p>
+        I love music from all over the world. Not only the melodies and perspectives, but the language itself. There's
+        something beautiful in how many different sounds the same human mouth can make, and how some of those sounds come so
+        naturally to speakers of one language, while in another they basically don't exist.
+      </p>
     </div>
+    <PlaylistShelf label="My YouTube playlists" groups={musicPlaylists.groups} playlists={musicPlaylists.playlists} />
     <YouTube id="FBWeIY_6ShI" list="PLMhF9cfMYkTg" title="Sinoi The Fisherman OST" />
   </Fragment>
       ) : (
