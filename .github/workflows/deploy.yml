@@ -18,8 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -30,7 +30,7 @@ jobs:
       # re-encodes all ~2,300 images (about 5 minutes). Restored after npm ci; a new cache is saved per commit, and the
       # prefix always brings back the latest one, so only new or changed photos get encoded.
       - name: Restore resized photos from the last build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules/.astro
           key: astro-${{ runner.os }}-${{ github.sha }}
