@@ -1,24 +1,38 @@
 ---
 /**
- * "A gift from “Influencer Deo”" (#522): the closing section on the Miku and Fishing tabs, holding the Shorts the
- * influencer facet left behind. One source for both: the heading here, the words in content/influencer-gift.md, and
- * the videos (reusable YouTube cards) in the slot, side by side when there's room and centred.
+ * "A gift from “Influencer Deo”" (#522): the closing section on the tabs that hold the Shorts the influencer facet
+ * left behind (Fishing, 初音ミク, Theater & Opera › Participated). One source for all: the heading here, the words in
+ * content/influencer-gift.md (or the `text` slot, when a tab says it its own way), and the videos from
+ * src/lib/influencerGifts.ts (every video listed for the tab, as reusable YouTube cards, side by side when there's room
+ * and centred). The Influencer tab lists the same videos (InfluencerGiftList).
  *
- *   <InfluencerGift id="fishing-gift"><YouTube id="JVSZyPdvjwI" title="Fishing, influencer style" short /></InfluencerGift>
+ *   <InfluencerGift id="fishing-gift" facet="fishing" />
+ *   <InfluencerGift id="theater-gift" facet="theater"><p slot="text">…</p><figure>…a clip…</figure></InfluencerGift>
+ *
+ * Anything in the default slot (a clip of the site's own, #579) sits in the row of videos, after the YouTube ones.
  */
 import { Content as GiftText } from '../../content/influencer-gift.md';
+import YouTube from './reusable/YouTube.astro';
+import { giftsOn } from '../lib/influencerGifts';
 
 interface Props {
   /** Unique on the page; the heading's id is `${id}-title`. */
   id: string;
+  /** The tab whose videos it shows (src/lib/influencerGifts.ts). */
+  facet: string;
 }
-const { id } = Astro.props;
+const { id, facet } = Astro.props;
+const videos = giftsOn(facet);
+if (videos.length === 0) throw new Error(`InfluencerGift: no videos for "${facet}" in src/lib/influencerGifts.ts.`);
 ---
 
 <section class="influencer-gift" id={id} aria-labelledby={`${id}-title`}>
   <h3 id={`${id}-title`}>A gift from “Influencer Deo”</h3>
-  <div class="influencer-gift__text"><GiftText /></div>
-  <div class="influencer-gift__videos"><slot /></div>
+  <div class="influencer-gift__text">{Astro.slots.has('text') ? <slot name="text" /> : <GiftText />}</div>
+  <div class="influencer-gift__videos">
+    {videos.map((v) => <YouTube id={v.id} title={v.title} short={v.short} ratio={v.ratio} />)}
+    <slot />
+  </div>
 </section>
 
 <style>

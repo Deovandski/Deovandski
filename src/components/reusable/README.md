@@ -102,6 +102,7 @@ and a project without translations just shows the English.
 | [CriticAppraisal.astro](CriticAppraisal.astro) + [fonts/](fonts/) | An art critic's take on a gallery in a FastTab, in one of two moods: `good` gushes in a heavenly letter (cream stationery with a gold double rule, corner flourishes, a drop cap, a script signature and a wax seal, floating on a dawn sky with clouds and light rays; #342), `bad` shitposts in heavy all-caps Anton on black between strips of hazard tape (and shakes once when opened). Put the two in a row for good cop / bad cop. Built on FastTab. | Photographer, Painting/Drawing, Fishing and Miku tabs (#338, #350, #362) |
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. Put it once in the layout. | Every page (in `Base.astro`) |
 | [SourceList.astro](SourceList.astro) | A reading list of the people and works a page builds on ("Shoulders I stand on"): name in bold, work in italics, the idea, a link. Takes a Markdown list in its slot. | Death and Mentor tabs, inside their Links boxes |
+| [ReelSwitch.astro](ReelSwitch.astro) | Pick one of a few views on a View-Master plate turned on its side: a flat carousel of picture cards (ReelPicker, horizontal); flip it left or right and the panel of the card in the window shows. ThemeGallery's plate, for panels of your own. | Theater & Opera › Participated (#579) |
 | [PillSwitch.astro](PillSwitch.astro) | A centred pill switch between two or more views ("📺 TV shows \| 🎬 Movies"): pressing an option shows its panel and hides the others; arrow keys, Home and End move between options. | Biomarker Lab tab (inside `MetricLab`); tabs with two lists use sub-tabs in the facet tree instead (#296) |
 
 ## SplitFlap
@@ -1774,6 +1775,37 @@ option is picked, and picks one when you dispatch `switch:select` on `document` 
 page uses those two to keep the address bar and links like `#biomarkers-exercise` in step. ← → move between options
 (mirrored right to left), Home and End jump to the ends. Theme with `--switch-accent`, `--switch-surface`,
 `--switch-text`, `--switch-text-hover`, `--switch-on-text`, `--switch-font` and `--switch-size`.
+
+## ReelSwitch
+
+Pick one of a few views on a View-Master plate turned on its side (#579): a flat carousel of picture cards (ReelPicker,
+`orientation="horizontal"`). Flip it left or right (drag, swipe, the arrow buttons or the arrow keys) and the panel of the
+card in the window shows while the others hide. It's ThemeGallery's plate for panels of your own instead of photo grids,
+built from ReelPicker, so copy that file along with this one. The panels are yours: give each the id in its item's
+`controls`, and `hidden` on all but the selected one.
+
+```astro
+<ReelSwitch
+  label="Pick a show"
+  items={[
+    { controls: 'show-btgw', label: 'The Book That Goes Wrong', detail: 'Premiere, July 2026', image: stage },
+    { controls: 'show-hs', label: 'High School Theater', icon: '🎭' },
+  ]}
+/>
+<div id="show-btgw" role="region" aria-label="The Book That Goes Wrong">…</div>
+<div id="show-hs" role="region" aria-label="High School Theater" hidden>…</div>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `items` | (required) | `{ controls, label, detail?, image?, icon? }` in order: its panel's id, the card's name, a smaller second line, an imported picture (cropped to the card's art box, shipped as a 360px webp and loaded once the plate is on screen), and an emoji for a card without a picture. |
+| `label` | `"Pick one"` | The plate's name for screen readers. |
+| `selected` | `0` | The card shown first. |
+| `class` | none | Extra classes. |
+
+It fires ReelPicker's `reel:change` (bubbling, `{ index, source }`) once the panels have switched, and turns when you
+dispatch `reel:select` with `{ index }` on its `[data-reel]`. Switching is announced (the card's name). Theme with
+ReelPicker's custom properties (`--reel-card` is 140 to 190px here, by screen width, and names wrap onto two lines). Reduced motion: the panel swaps without fading.
 
 ## PhotoQuiz
 

@@ -208,12 +208,12 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
   divider, to a tab or a spot in it, named and iconned like the tree), ⇄ doesn't match the list, an old see-also line is
   back in a tab's text, or any link inside a tab goes to a tab, option or heading that doesn't exist. Old links in the
   `renamed` map in HomeFacets count as existing.
-- Today: 104 entries, 52 pairs, every link both ways (#601: Project Management pairs with Author, Death, Software Developer, Game Developer, Mentor and Tattoo through its Prototyping section; #560: the 15 one-way links got their lines back; Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust pairs with Anime, Author and Gym, #537, #560); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
+- Today: 122 entries, 61 pairs, every link both ways (#579: Theater & Opera's first, with Author, Death, Family, Gamer, Influencer, Mentor, Musician and Traveler, and Author with Family; #601: Project Management pairs with Author, Death, Software Developer, Game Developer, Mentor and Tattoo through its Prototyping section; #560: the 15 one-way links got their lines back; Life Architect and Aviation, #554; 初音ミク pairs with Mentor, Death and Life Architect, #531, and with Software Developer, Gamer, Gym and Painting/Drawing, #533; Lust pairs with Anime, Author and Gym, #537, #560); the full map is on `/facet-charts/`, linked from Tech Specs' "big picture" spec (#501).
 
 ## Sub-tabs (the tree's third level)
 
-A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Seen live | Wishlist on Concert and
-Theater & Opera, Movies | TV shows on Potato. (Board/Card Games, Developer and Management were split into tabs instead in
+A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Seen live | Wishlist on Concert,
+Participated | Seen live | Wishlist on Theater & Opera (#579), Movies | TV shows on Potato. (Board/Card Games, Developer and Management were split into tabs instead in
 #459 and #461, so every branch has 6.)
 
 - **Data:** list them in the tab's entry in `facets` (`src/lib/facets.ts`) as `subs: [{ id, icon, label, hash }]`, 2 to

@@ -1,0 +1,148 @@
+---
+/**
+ * ReelSwitch: pick one of a few views on a View-Master plate turned on its side (#579). A flat carousel of picture
+ * cards (ReelPicker, orientation="horizontal"): flip it left or right (drag, swipe, the arrow buttons or the arrow keys)
+ * and the panel of the card in the window shows while the others hide. ThemeGallery's plate, for panels of your own
+ * instead of photo grids. Built from ReelPicker, so copy that file along with this one.
+ *
+ *   ---
+ *   import ReelSwitch from './reusable/ReelSwitch.astro';
+ *   import stage from '../assets/stage.jpg';
+ *   ---
+ *   <ReelSwitch
+ *     label="Pick a show"
+ *     items={[
+ *       { controls: 'show-btgw', label: 'The Book That Goes Wrong', detail: 'Premiere, July 2026', image: stage },
+ *       { controls: 'show-hs', label: 'High School Theater', icon: '🎭' },
+ *     ]}
+ *   />
+ *   <div id="show-btgw" role="region" aria-label="The Book That Goes Wrong">…</div>
+ *   <div id="show-hs" role="region" aria-label="High School Theater" hidden>…</div>
+ *
+ * The panels are yours: give each the id in its item's `controls`, and `hidden` on all but the selected one.
+ *
+ * Props:
+ *   items     [{ controls, label, detail?, image?, icon? }] in order. controls: its panel's id. label: the card's name;
+ *             detail: a smaller line under it. image: an imported picture, cropped to fill the card's art box (shipped
+ *             as a 360px webp, loaded once the plate is on screen); without one, icon (an emoji) fills the box.
+ *   label     the plate's name for screen readers. Default "Pick one".
+ *   selected  the index of the card shown first. Default 0.
+ *   class     extra classes.
+ *
+ * Events: it fires ReelPicker's reel:change (bubbling, { index, source }) when the plate settles on another card,
+ * after the panels have switched; dispatch reel:select with { index } on its [data-reel] to turn it from a script.
+ * Theme with ReelPicker's custom properties (--reel-card is 140 to 190px here, by screen width; names wrap onto two lines). Accessible: the plate is ReelPicker's
+ * listbox, and switching is announced ("High School Theater"). Reduced motion: the panel swaps without fading.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import ReelPicker from './ReelPicker.astro';
+
+interface Item {
+  controls: string;
+  label: string;
+  detail?: string;
+  image?: ImageMetadata;
+  icon?: string;
+}
+interface Props {
+  items: Item[];
+  label?: string;
+  selected?: number;
+  class?: string;
+}
+const { items, label = 'Pick one', selected = 0, class: className } = Astro.props;
+const covers = await Promise.all(
+  items.map(async (it) => (it.image ? (await getImage({ src: it.image, width: 360, format: 'webp' })).src : null)),
+);
+---
+
+<div class:list={['reel-switch', className]} data-reel-switch data-controls={items.map((it) => it.controls).join(' ')}>
+  <div class="reel-switch__picker">
+    <ReelPicker
+      orientation="horizontal"
+      label={label}
+      selected={selected}
+      items={items.map((it) => ({ label: it.label, detail: it.detail, icon: it.image ? undefined : it.icon }))}
+    />
+  </div>
+  <div class="reel-switch__covers" hidden>
+    {covers.map((c, i) => c && <img data-photo data-index={i} src={c} alt="" draggable="false" loading="lazy" decoding="async" />)}
+  </div>
+  <div class="reel-switch__strings" hidden data-llms-skip>
+    {items.map((it, i) => <span data-index={i}>{it.label}</span>)}
+  </div>
+  <p class="reel-switch__status" aria-live="polite"></p>
+</div>
+
+<style>
+  .reel-switch {
+    --reel-card: clamp(140px, 36vw, 190px);
+  }
+  /* Show names are long ("The Book That Goes Wrong"): let them wrap onto two lines instead of cutting them off. */
+  .reel-switch :global(.reel__name) {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: calc(var(--reel-card) * 0.095);
+  }
+  .reel-switch__picker {
+    display: flex;
+    justify-content: center;
+    margin: 0.5rem 0 1.5rem;
+  }
+  .reel-switch__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  :global(.reel-switch-in) {
+    animation: reel-switch-in 0.35s ease-out both;
+  }
+  @keyframes reel-switch-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.reel-switch-in) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reel-switch]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const panels = (root.dataset.controls ?? '').split(' ').map((id) => document.getElementById(id));
+    const status = root.querySelector<HTMLElement>('.reel-switch__status')!;
+    // Each card (the plate repeats short lists) gets its cover. Built with loading set before src, so the copies wait
+    // until the plate is on screen (cloneNode would download at once, even in a hidden tab).
+    root.querySelectorAll<HTMLElement>('[data-reel-art]').forEach((art) => {
+      const img = root.querySelector<HTMLImageElement>(`.reel-switch__covers img[data-index="${art.dataset.index}"]`);
+      if (!img) return;
+      const copy = document.createElement('img');
+      copy.loading = 'lazy';
+      for (const a of img.attributes) if (a.name !== 'src') copy.setAttribute(a.name, a.value);
+      copy.src = img.getAttribute('src')!;
+      art.append(copy);
+    });
+    root.addEventListener('reel:change', (e) => {
+      const i = (e as CustomEvent<{ index: number }>).detail.index;
+      panels.forEach((p, k) => {
+        if (!p) return;
+        p.hidden = k !== i;
+        p.classList.toggle('reel-switch-in', k === i);
+      });
+      status.textContent = root.querySelector(`.reel-switch__strings [data-index="${i}"]`)?.textContent ?? '';
+    });
+  });
+</script>

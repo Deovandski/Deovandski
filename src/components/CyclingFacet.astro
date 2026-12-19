@@ -1,6 +1,7 @@
 ---
 import { Content as Story } from '../../content/cycling/story.md';
 import YouTube from './reusable/YouTube.astro';
+import { influencerVideo } from '../lib/influencerGifts';
 import PhotoGrid from './reusable/PhotoGrid.astro';
 import { loadGallery } from '../lib/gallery';
 
@@ -94,7 +95,7 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
           were me pushing my cat, Peeta, in his stroller, or me on the elliptical when it's too cold outside, so
           they don't count toward the miles above.
         </p>
-        <YouTube id="Ez7ppSYdJmI" title="Ridin' with Peeta" short ratio="1:1" />
+        <YouTube {...influencerVideo('Ez7ppSYdJmI')} />
       </section>
     )
   }
