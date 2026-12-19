@@ -214,6 +214,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Cutting off social media was me choosing how to spend the time I have left.',
   },
   {
+    from: 'death',
+    to: 'traveler',
+    lead: 'Making the most of every second includes going out and seeing the world.',
+  },
+  {
     from: 'dev',
     to: 'miku',
     lead: 'One of my first apps out in the wild, Vocaloid Radio, was born from my love for the diva.',
@@ -323,6 +328,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'The algorithm’s tricks became one of my games, on Influencer’s ▶ Play.',
   },
   {
+    from: 'gamedev',
+    to: 'musician',
+    lead: 'My games’ music lives on my playlist shelf, starting with the Sinoi the Fisherman OST.',
+  },
+  {
     from: 'gamer',
     to: 'gamedev',
     lead: 'I make games too, now and then:',
@@ -389,6 +399,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'hacks',
     to: 'pm',
     lead: 'Life hack #1 is how I run everything, from client work to this website.',
+  },
+  {
+    from: 'hacks',
+    to: 'traveler',
+    hash: '#traveler-planning',
+    lead: 'How I plan a trip: hard commitments on the calendar first, then fill the chunks.',
   },
   {
     from: 'influencer',
@@ -501,6 +517,11 @@ export const TAB_LINKS: TabLink[] = [
     hash: '#theater-participated',
     lead: 'Where my masks started, and why I’d still do it all again.',
   },
+  {
+    from: 'mentor',
+    to: 'traveler',
+    lead: 'I’ve seen people’s faiths across the world. Here’s where I’ve been.',
+  },
   { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
   {
     from: 'miku',
@@ -584,6 +605,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'My first “stage band” was a fake one in high school.',
   },
   {
+    from: 'musician',
+    to: 'gamedev',
+    lead: 'The Sinoi the Fisherman OST on my shelf belongs to one of my games, and Gassy Donkey runs on my dad’s BIDU songs.',
+  },
+  {
     from: 'painting',
     to: 'miku',
     lead: 'Those Miku paintings mixed oil on canvas with printed MMD cutouts.',
@@ -596,6 +622,11 @@ export const TAB_LINKS: TabLink[] = [
     after: 'That’s also why my mountain biking stays off the hard and extreme routes: I value still having my teeth.',
   },
   {
+    from: 'painting',
+    to: 'photographer',
+    lead: 'Where my eye does what my hands can’t: freezing the exact moment, from the exact angle I saw it.',
+  },
+  {
     from: 'pets',
     to: 'cycling',
     lead: 'Ridin’ with Peeta: most of my watch’s other “bike rides” were me pushing him in his stroller.',
@@ -604,6 +635,11 @@ export const TAB_LINKS: TabLink[] = [
     from: 'photographer',
     to: 'traveler',
     lead: 'Where most of these were taken.',
+  },
+  {
+    from: 'photographer',
+    to: 'painting',
+    lead: 'Where my hands can’t keep up with my eye, but I still push myself to try!',
   },
   {
     from: 'pm',
@@ -727,6 +763,22 @@ export const TAB_LINKS: TabLink[] = [
     from: 'traveler',
     to: 'influencer',
     lead: 'Plenty of these trips once ended up on social media.',
+  },
+  {
+    from: 'traveler',
+    to: 'death',
+    lead: 'Every trip is part of making the most of the time I have left: Lifemaxxing!',
+  },
+  {
+    from: 'traveler',
+    to: 'hacks',
+    hash: '#hacks-calendar-bound',
+    lead: 'Hard commitments go on the calendar first: life hack #2, Calendar bound.',
+  },
+  {
+    from: 'traveler',
+    to: 'mentor',
+    lead: 'Seeing people’s faiths across the world shaped what I believe.',
   },
 ];
 
