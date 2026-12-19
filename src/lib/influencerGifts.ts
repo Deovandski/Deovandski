@@ -1,6 +1,6 @@
 // Gifts from "Influencer Deo" (#579): the old social videos Deo resurfaced as unlisted YouTube videos, one list for
 // every place that shows them. Each tab that holds one reads it from here (the "A gift from “Influencer Deo”" sections
-// on Fishing, 初音ミク and Theater & Opera › Participated, the Ridin' with Peeta Short on Cycling, the Singapore flight on
+// on Author, Fishing, 初音ミク and Theater & Opera › Participated, the Ridin' with Peeta Short on Cycling, the Singapore flight on
 // Aviation), and the Influencer tab's "Gifts from Influencer Deo" lists them all with the tab each lives on.
 //
 //   id      the YouTube id (youtube.com/shorts/<id> or youtu.be/<id>).
@@ -18,6 +18,8 @@ export interface InfluencerVideo {
 }
 
 export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
+  { id: 'M02y93MtIwY', title: 'Anime Fargo 2024 Opening Ceremony', facet: 'author', hash: '#author-gift', short: true },
+  { id: 'uC_iUYgBuWE', title: 'Anime Fargo 2024 After Dark Panel', facet: 'author', hash: '#author-gift', short: true },
   { id: 'QprnoS8PatE', title: 'Capt. Deovandski – Flight Experience Singapore', facet: 'aviation', hash: '#aviation-video' },
   { id: 'Ez7ppSYdJmI', title: "Ridin' with Peeta", facet: 'cycling', hash: '#cycling-peeta', short: true, ratio: '1:1' },
   { id: 'JVSZyPdvjwI', title: 'Fishing, influencer style', facet: 'fishing', hash: '#fishing-gift', short: true },

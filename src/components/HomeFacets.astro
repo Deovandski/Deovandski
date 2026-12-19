@@ -939,6 +939,9 @@ const { only } = Astro.props;
       <RibbonBanner id="author-how" title="#HusbandOutWorld" translateTitle={false} count={`${authorCards.length} projects`} />
       <ProjectCards items={authorCards} label="#HusbandOutWorld projects" />
     </section>
+    <InfluencerGift id="author-gift" facet="author">
+      <p slot="text">As an author, I've had the opportunity to do a lot of cool stuff. Being a guest star at Anime Fargo 2024 was among the coolest of them!</p>
+    </InfluencerGift>
   </Fragment>
       ) : (
         <PanelLink id="author" />
