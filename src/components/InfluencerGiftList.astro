@@ -1,0 +1,83 @@
+---
+/**
+ * "Gifts from Influencer Deo" (#579), on the Influencer tab: every old social video Deo resurfaced on YouTube, with the
+ * tab it lives on. The videos come from src/lib/influencerGifts.ts (the same list the tabs play them from), grouped by
+ * tab, A to Z like the facet tree. Each title opens the video on YouTube; each tab name jumps to the video on its tab.
+ *
+ *   <InfluencerGiftList />
+ */
+import { byAlpha, facetById } from '../lib/facets';
+import { INFLUENCER_VIDEOS } from '../lib/influencerGifts';
+
+const rows = INFLUENCER_VIDEOS.map((v) => {
+  const facet = facetById.get(v.facet);
+  if (!facet) throw new Error(`InfluencerGiftList: "${v.facet}" isn't a tab in src/lib/facets.ts.`);
+  return { ...v, facet, href: v.short ? `https://youtube.com/shorts/${v.id}` : `https://youtu.be/${v.id}` };
+}).sort((a, b) => byAlpha(a.facet, b.facet) || a.title.localeCompare(b.title));
+---
+
+<section class="gift-list" id="influencer-gifts" aria-labelledby="influencer-gifts-title">
+  <h3 id="influencer-gifts-title">Gifts from Influencer Deo</h3>
+  <p>
+    I've decided to resurface some of the videos as YouTube unlisted videos, for the sake of history keeping and to better
+    contextualize facets.
+  </p>
+  <ul class="gift-list__rows">
+    {
+      rows.map((r) => (
+        <li>
+          <a class="gift-list__video" href={r.href}>
+            <span aria-hidden="true">▶</span> {r.title}
+          </a>
+          <a class="gift-list__tab" href={r.hash}>
+            <span aria-hidden="true">{r.facet.icon}</span> {r.facet.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .gift-list {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(190, 200, 209, 0.12);
+  }
+  .gift-list h3 {
+    margin: 0 0 0.5rem;
+    font-size: var(--step-1);
+  }
+  .gift-list__rows {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .gift-list__rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(57, 197, 187, 0.25);
+    border-radius: 14px;
+    background: rgba(7, 11, 31, 0.45);
+  }
+  .gift-list__video {
+    font-weight: 700;
+  }
+  .gift-list__tab {
+    font-size: var(--step--1);
+    padding: 0.2rem 0.75rem;
+    border: 1px solid rgba(57, 197, 187, 0.35);
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .gift-list__tab:hover {
+    background: rgba(57, 197, 187, 0.12);
+  }
+</style>

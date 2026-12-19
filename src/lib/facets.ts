@@ -47,6 +47,7 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
   ] },
   { id: 'tattoo', icon: '🖋️', label: 'Tattoo' },
   { id: 'theater', icon: '🎭', label: 'Theater & Opera', subs: [
+    { id: 'participated', icon: '🌟', label: 'Participated', hash: '#theater-participated' },
     { id: 'seen', icon: '🎭', label: 'Seen live', hash: '#theater' },
     { id: 'wishlist', icon: '📝', label: 'Wishlist', hash: '#theater-wishlist' },
   ] },

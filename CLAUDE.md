@@ -212,8 +212,8 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
 
 ## Sub-tabs (the tree's third level)
 
-A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Seen live | Wishlist on Concert and
-Theater & Opera, Movies | TV shows on Potato. (Board/Card Games, Developer and Management were split into tabs instead in
+A tab that shows one of two or more lists gets **sub-tabs** in the facet tree, not a switch inside the tab (#296): Seen live | Wishlist on Concert,
+Participated | Seen live | Wishlist on Theater & Opera (#579), Movies | TV shows on Potato. (Board/Card Games, Developer and Management were split into tabs instead in
 #459 and #461, so every branch has 6.)
 
 - **Data:** list them in the tab's entry in `facets` (`src/lib/facets.ts`) as `subs: [{ id, icon, label, hash }]`, 2 to
