@@ -1,38 +1,47 @@
 ---
 /**
- * PlaylistShelf: a shelf of YouTube playlists as cards, grouped by a switch, with one player on top (#597). Pressing a
- * card plays that playlist in the player; each card also links to the playlist on YouTube. Privacy first, like the
- * YouTube component (copied from YouTube.astro's player): the cards are text and an emoji, never YouTube thumbnails,
- * so nothing loads from YouTube until a card is pressed, and then it plays from youtube-nocookie.com. When the player
- * is hidden (its tab closed), it pauses on its own.
+ * PlaylistShelf: YouTube playlists on a View-Master-style plate, with one player on top (#597, #599). Turn the plate
+ * (ReelPicker, the same picker as the Concert tab's Saturday Night Fever routines) to pick a playlist, then press ▶ to
+ * play it in the player. A row of group buttons turns the plate to a group's first playlist, and lights up the group of
+ * the one in the window. The picked playlist's "On YouTube" link sits under the ▶ button.
+ *
+ * Privacy first, like the YouTube component (its player code is copied from YouTube.astro): the cards are text and an
+ * emoji, never YouTube thumbnails, so nothing loads from YouTube until ▶ is pressed, and then it plays from
+ * youtube-nocookie.com. When the player is hidden (its tab closed), it pauses on its own. Turning the plate while one
+ * plays doesn't stop it: ▶ plays the newly picked one.
  *
  *   <PlaylistShelf
- *     label="My playlists"
- *     groups={[{ id: 'genre', label: '🎸 By genre' }, { id: 'language', label: '🌍 By language' }]}
+ *     label="My YouTube playlists"
+ *     groups={[{ id: 'genre', label: '🎸 By genre' }, { id: 'games', label: '🎮 Games & soundtracks' }]}
  *     playlists={[
  *       { id: 'PLqBsvsbzH-ly-t6VR1oAHKZIYGSEqwQXL', title: 'Vocaloid', group: 'genre', emoji: '🩵' },
- *       { id: 'PLqBsvsbzH-lyoU6b2PR8gpUnMyk6ySDlQ', title: '日本語などなど', group: 'language', emoji: '🌍',
- *         lang: 'ja', language: 'Japanese' },
+ *       { id: 'PLMhF9cfMYkTg', title: 'Sinoi The Fisherman OST', group: 'games', emoji: '🎣' },
  *     ]}
+ *     selected="PLMhF9cfMYkTg"
  *   />
  *
  * Props:
- *   label      the shelf's name for screen readers (the group switch and the card list use it).
- *   groups     [{ id, label }] in order: one switch button each. With a single group the switch is left out.
- *   playlists  [{ id, title, group, emoji?, lang?, language? }]. id: the playlist id (the list= in its link). title: as on
- *              YouTube, never translated (translate="no": it's the playlist's name). lang: the title's language (BCP 47),
- *              so it's read in its own script and direction, with `language` (its name, translated with the page) under it.
- *   selected   the group shown first, by id. Default: the first group.
- *   hint       the player's line before anything plays. Default "Pick a playlist below. It plays from YouTube when you press it."
+ *   label      the plate's name for screen readers (the group buttons use it too).
+ *   groups     [{ id, label }] in order: one button each. With a single group there are no buttons.
+ *   playlists  [{ id, title, group, emoji?, lang?, language? }]: the plate shows them grouped, in the groups' order.
+ *              id: the playlist id (the list= in its link). title: as on YouTube, never translated (it's a name). lang:
+ *              the title's language (BCP 47), so it's read in its own script and direction; language: its name,
+ *              translated with the page, on the card's second line.
+ *   selected   the playlist in the window first, by id. Default: the first one.
+ *   play       the ▶ button's text. Default "Play".
  *   playing    the line above the player once one plays; {title} is filled in. Default "Now playing: {title}".
- *   onYouTube  each card's link text. Default "On YouTube".
- *   play       a card's name for screen readers; {title} is filled in. Default "Play {title}".
+ *   hint       the player's line before anything plays. Default "Turn the plate, then press ▶. It plays from YouTube when you do."
+ *   onYouTube  the picked playlist's link text. Default "On YouTube".
+ *   prev, next the plate's step buttons, for screen readers. Default "Previous playlist" and "Next playlist".
  *
  * Theme with CSS custom properties: --shelf-accent (#39c5bb), --shelf-on-accent (#070b1f), --shelf-text (#e6edf3),
- * --shelf-muted (#9aa8bb), --shelf-card (rgba(7, 11, 31, 0.55)), --shelf-width (the player's max width, 48rem).
- * Keyboard: the switch and the cards are real buttons, the links real links. Nothing moves but the player.
- * Reusable on purpose: no imports, safe to use several times on a page.
+ * --shelf-muted (#9aa8bb), --shelf-card (rgba(7, 11, 31, 0.55)), --shelf-width (the player's max width, 48rem), and
+ * ReelPicker's --reel-* (the card is 150px here). Keyboard: the plate is ReelPicker's listbox (↑ ↓), the rest are real
+ * buttons and links. Reduced motion: the plate jumps instead of turning (ReelPicker).
+ * Built from ReelPicker.astro in this folder (copy both); safe to use several times on a page.
  */
+import ReelPicker from './ReelPicker.astro';
+
 interface Group { id: string; label: string }
 interface Playlist { id: string; title: string; group: string; emoji?: string; lang?: string; language?: string }
 interface Props {
@@ -40,81 +49,76 @@ interface Props {
   groups: Group[];
   playlists: Playlist[];
   selected?: string;
-  hint?: string;
-  playing?: string;
-  onYouTube?: string;
   play?: string;
+  playing?: string;
+  hint?: string;
+  onYouTube?: string;
+  prev?: string;
+  next?: string;
   class?: string;
 }
 const {
   label,
   groups,
   playlists,
-  selected = groups[0]?.id,
-  hint = 'Pick a playlist below. It plays from YouTube when you press it.',
+  selected,
+  play = 'Play',
   playing = 'Now playing: {title}',
+  hint = 'Turn the plate, then press ▶. It plays from YouTube when you do.',
   onYouTube = 'On YouTube',
-  play = 'Play {title}',
+  prev = 'Previous playlist',
+  next = 'Next playlist',
   class: className,
 } = Astro.props;
+// The plate keeps the groups together, in the groups' order (a stable sort keeps each group's own order).
+const order = groups.map((g) => g.id);
+const items = [...playlists].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
+const start = Math.max(0, items.findIndex((p) => p.id === selected));
+const first = items[start];
 const rtl = (lang?: string) => !!lang && /^(ar|he|fa|ur)\b/.test(lang);
 ---
 
-<div class:list={['pshelf', className]} data-pshelf>
+<div class:list={['pshelf', className]} data-pshelf data-lists={JSON.stringify(items.map((p) => [p.id, p.title, p.group]))} data-start={start}>
   <div class="pshelf__strings" hidden data-llms-skip>
     <span data-k="playing">{playing}</span>
   </div>
   <p class="pshelf__now" aria-live="polite" data-pshelf-now></p>
-  <div class="pshelf__player" data-pshelf-player data-llms-skip data-llms-note="A YouTube player for the playlist picked below.">
-    <p class="pshelf__hint"><span class="pshelf__icon" aria-hidden="true">▶</span><span>{hint}</span></p>
+  <div class="pshelf__player" data-pshelf-player data-llms-skip data-llms-note="A YouTube player for the playlist picked on the plate below.">
+    <button type="button" class="pshelf__start" data-pshelf-play>
+      <span class="pshelf__icon" aria-hidden="true">▶</span>
+      <span class="pshelf__picked" data-pshelf-picked translate="no" lang={first?.lang} dir={rtl(first?.lang) ? 'rtl' : undefined}>{first?.title}</span>
+      <span class="pshelf__hint">{hint}</span>
+    </button>
   </div>
   {
     groups.length > 1 && (
       <div class="pshelf__groups" role="group" aria-label={label}>
         {groups.map((g) => (
-          <button type="button" class="pshelf__group" data-pshelf-group={g.id} aria-pressed={String(g.id === selected)}>
+          <button type="button" class="pshelf__group" data-pshelf-group={g.id} aria-pressed={String(g.id === first?.group)}>
             {g.label}
           </button>
         ))}
       </div>
     )
   }
-  <ul class="pshelf__cards" aria-label={label}>
-    {
-      playlists.map((p) => (
-        <li class="pshelf__card" data-group={p.group} hidden={groups.length > 1 && p.group !== selected}>
-          <button
-            type="button"
-            class="pshelf__play"
-            data-pshelf-list={p.id}
-            data-title={p.title}
-            aria-pressed="false"
-            aria-label={play.replace('{title}', p.language ? `${p.title} (${p.language})` : p.title)}
-          >
-            {p.emoji && <span class="pshelf__emoji" aria-hidden="true">{p.emoji}</span>}
-            <span class="pshelf__text">
-              {p.lang ? (
-                <span class="pshelf__title" lang={p.lang} dir={rtl(p.lang) ? 'rtl' : undefined} translate="no">
-                  {p.title}
-                </span>
-              ) : (
-                <span class="pshelf__title" translate="no">{p.title}</span>
-              )}
-              {p.language && <span class="pshelf__sub">{p.language}</span>}
-            </span>
-          </button>
-          <a class="pshelf__link" href={`https://www.youtube.com/playlist?list=${p.id}`}>
-            {onYouTube}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="pshelf__pick">
+    <ReelPicker
+      label={label}
+      prev={prev}
+      next={next}
+      selected={start}
+      items={items.map((p) => ({ label: p.title, detail: p.language, icon: p.emoji, lang: p.lang, keep: true }))}
+    />
+    <div class="pshelf__actions">
+      <button type="button" class="pshelf__go" data-pshelf-play>▶ {play}</button>
+      <a class="pshelf__link" href={first ? `https://www.youtube.com/playlist?list=${first.id}` : undefined} data-pshelf-link>{onYouTube}</a>
+    </div>
+  </div>
 </div>
 
 <style>
-  .pshelf { --_accent: var(--shelf-accent, #39c5bb); margin: 1.5rem 0; }
-  .pshelf__now { min-height: 1.4em; font-weight: 700; color: var(--_accent); text-align: center; }
+  .pshelf { --_accent: var(--shelf-accent, #39c5bb); --reel-card: 150px; margin: 1.5rem 0; text-align: center; }
+  .pshelf__now { min-height: 1.4em; font-weight: 700; color: var(--_accent); }
   .pshelf__player {
     position: relative;
     max-width: var(--shelf-width, 48rem);
@@ -125,33 +129,37 @@ const rtl = (lang?: string) => !!lang && /^(ar|he|fa|ur)\b/.test(lang);
     background: linear-gradient(180deg, #0d1638, #070b1f);
     border: 1px solid color-mix(in srgb, var(--_accent) 35%, transparent);
   }
-  .pshelf__hint {
+  .pshelf__start {
     position: absolute;
     inset: 0;
     display: grid;
     place-content: center;
     justify-items: center;
-    gap: 0.6rem;
-    margin: 0;
+    gap: 0.5rem;
     padding: 1rem;
-    text-align: center;
-    color: var(--shelf-muted, #9aa8bb);
+    font: inherit;
+    color: var(--shelf-text, #e6edf3);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
   }
   .pshelf__icon {
     display: grid;
     place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 4rem;
+    height: 4rem;
     padding-inline-start: 0.25rem;
     border-radius: 50%;
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     color: var(--shelf-on-accent, #070b1f);
     background: var(--_accent);
   }
+  .pshelf__picked { font-weight: 800; font-size: 1.05rem; }
+  .pshelf__hint { font-size: 0.75rem; color: var(--shelf-muted, #9aa8bb); }
   /* :global because the iframe is added on press, after Astro scoped the styles. */
   .pshelf__player :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pshelf__groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.25rem 0 1rem; }
-  .pshelf__group {
+  .pshelf__group, .pshelf__go {
     padding: 0.45rem 1rem;
     font: inherit;
     font-weight: 700;
@@ -161,81 +169,70 @@ const rtl = (lang?: string) => !!lang && /^(ar|he|fa|ur)\b/.test(lang);
     border-radius: 999px;
     cursor: pointer;
   }
-  .pshelf__group[aria-pressed='true'] { color: var(--shelf-on-accent, #070b1f); background: var(--_accent); border-color: var(--_accent); }
+  .pshelf__group[aria-pressed='true'], .pshelf__go { color: var(--shelf-on-accent, #070b1f); background: var(--_accent); border-color: var(--_accent); }
+  .pshelf__go { padding: 0.6rem 1.6rem; font-size: 1.1rem; }
   .pshelf :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .pshelf__cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .pshelf__card[hidden] { display: none; }
-  .pshelf__card {
-    display: flex;
-    flex-direction: column;
-    background: var(--shelf-card, rgba(7, 11, 31, 0.55));
-    border: 1px solid color-mix(in srgb, var(--_accent) 25%, transparent);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-  .pshelf__card:hover { border-color: color-mix(in srgb, var(--_accent) 60%, transparent); }
-  .pshelf__card:has([aria-pressed='true']) { border-color: var(--_accent); box-shadow: 0 0 18px var(--_accent); }
-  .pshelf__play {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.85rem 0.9rem 0.5rem;
-    font: inherit;
-    text-align: start;
-    color: var(--shelf-text, #e6edf3);
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-  }
-  .pshelf__emoji { font-size: 1.6rem; line-height: 1; }
-  .pshelf__text { display: grid; gap: 0.15rem; min-width: 0; }
-  .pshelf__title { font-weight: 800; overflow-wrap: anywhere; }
-  .pshelf__sub { font-size: 0.8rem; color: var(--shelf-muted, #9aa8bb); }
-  .pshelf__link { align-self: flex-end; margin: 0 0.9rem 0.6rem; font-size: 0.8rem; color: var(--_accent); }
+  .pshelf__pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; }
+  .pshelf__actions { display: grid; justify-items: center; gap: 0.6rem; }
+  .pshelf__link { font-size: 0.85rem; color: var(--_accent); }
+  /* Long titles get two lines on the card instead of an ellipsis. */
+  .pshelf :global(.reel__name) { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 </style>
 
 <script>
   for (const shelf of document.querySelectorAll<HTMLElement>('[data-pshelf]')) {
     if (shelf.dataset.pshelfReady) continue;
     shelf.dataset.pshelfReady = '1';
+    const lists: [string, string, string][] = JSON.parse(shelf.dataset.lists ?? '[]');
+    let picked = Number(shelf.dataset.start) || 0;
     const player = shelf.querySelector<HTMLElement>('[data-pshelf-player]');
     const now = shelf.querySelector<HTMLElement>('[data-pshelf-now]');
-    const playingText = shelf.querySelector<HTMLElement>('.pshelf__strings [data-k="playing"]')?.textContent ?? '{title}';
-    const plays = [...shelf.querySelectorAll<HTMLButtonElement>('[data-pshelf-list]')];
+    const pickedName = shelf.querySelector<HTMLElement>('[data-pshelf-picked]');
+    const link = shelf.querySelector<HTMLAnchorElement>('[data-pshelf-link]');
+    const reel = shelf.querySelector<HTMLElement>('[data-reel]');
     const groups = [...shelf.querySelectorAll<HTMLButtonElement>('[data-pshelf-group]')];
+    const playingText = shelf.querySelector<HTMLElement>('.pshelf__strings [data-k="playing"]')?.textContent ?? '{title}';
+    // The card's own name carries its lang and dir: the player's line copies them.
+    const nameOf = (i: number) => reel?.querySelector<HTMLElement>(`.reel__card[data-index="${i}"] .reel__name`);
 
+    const show = (i: number) => {
+      picked = i;
+      const [id, title, group] = lists[i] ?? [];
+      if (link && id) link.href = `https://www.youtube.com/playlist?list=${id}`;
+      for (const g of groups) g.setAttribute('aria-pressed', String(g.dataset.pshelfGroup === group));
+      if (pickedName && title) {
+        pickedName.textContent = title;
+        const name = nameOf(i);
+        if (name?.lang) pickedName.setAttribute('lang', name.lang);
+        else pickedName.removeAttribute('lang');
+        if (name?.dir) pickedName.setAttribute('dir', name.dir);
+        else pickedName.removeAttribute('dir');
+      }
+    };
+    reel?.addEventListener('reel:change', (e) => show((e as CustomEvent<{ index: number }>).detail.index));
     for (const g of groups) {
       g.addEventListener('click', () => {
-        for (const other of groups) other.setAttribute('aria-pressed', String(other === g));
-        for (const card of shelf.querySelectorAll<HTMLElement>('.pshelf__card')) card.hidden = card.dataset.group !== g.dataset.pshelfGroup;
+        const i = lists.findIndex(([, , group]) => group === g.dataset.pshelfGroup);
+        if (i >= 0) reel?.dispatchEvent(new CustomEvent('reel:select', { detail: { index: i } }));
       });
     }
 
-    for (const b of plays) {
-      b.addEventListener('click', () => {
-        if (!player || !b.dataset.pshelfList) return;
-        const iframe = document.createElement('iframe');
-        // enablejsapi=1 lets the page tell the player to pause (below).
-        iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(b.dataset.pshelfList)}&autoplay=1&rel=0&enablejsapi=1`;
-        iframe.title = b.dataset.title ?? 'YouTube playlist';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        player.replaceChildren(iframe);
-        player.dataset.state = 'shown';
-        for (const other of plays) other.setAttribute('aria-pressed', String(other === b));
-        if (now) now.textContent = playingText.replace('{title}', b.dataset.title ?? '');
-        if (player.getBoundingClientRect().top < 0) player.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      });
-    }
+    const playPicked = () => {
+      const [id, title] = lists[picked] ?? [];
+      if (!player || !id) return;
+      const iframe = document.createElement('iframe');
+      // enablejsapi=1 lets the page tell the player to pause (below).
+      iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(id)}&autoplay=1&rel=0&enablejsapi=1`;
+      iframe.title = title ?? 'YouTube playlist';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(iframe);
+      player.dataset.state = 'shown';
+      if (now) now.textContent = playingText.replace('{title}', title ?? '');
+      if (player.getBoundingClientRect().top < 0) player.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    for (const b of shelf.querySelectorAll('[data-pshelf-play]')) b.addEventListener('click', playPicked);
 
     // A hidden player (its tab closed or switched) measures 0 × 0: pause it then.
     if (player) {
