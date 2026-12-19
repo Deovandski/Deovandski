@@ -18,10 +18,13 @@
  *
  * Each card has an empty art box, `[data-reel-art][data-index="<n>"]`, for a picture: put an <img> in it, or have
  * your script draw a <canvas> there (StageDancer draws each routine's pose). Short lists repeat around the plate so
- * it always has at least 8 cards; only the first copy of each card is announced to screen readers.
+ * it always has at least 8 cards; only the first copy of each card is announced to screen readers. Long lists get a
+ * bigger plate, so the cards never overlap (#599: 29 playlists).
  *
  * Props:
- *   items     [{ label, detail? }] in order. label: the card's name; detail: a smaller second line.
+ *   items     [{ label, detail?, icon?, lang?, keep? }] in order. label: the card's name; detail: a smaller second line.
+ *             icon: text (an emoji) shown big in the card's art box. lang: the name's language (BCP 47), so it's read in
+ *             its own script and direction. keep: the name is never translated (translate="no"), e.g. a title (#599).
  *   label     the picker's name for screen readers.
  *   selected  the index of the card shown first. Default 0.
  *   prev, next  the step buttons' names for screen readers. Default "Previous" and "Next".
@@ -40,7 +43,7 @@
  * Reduced motion: the plate jumps to the card instead of turning.
  * Reusable on purpose: no imports, safe to use several times on a page.
  */
-interface Item { label: string; detail?: string }
+interface Item { label: string; detail?: string; icon?: string; lang?: string; keep?: boolean }
 interface Props { items: Item[]; label: string; selected?: number; prev?: string; next?: string; orientation?: 'vertical' | 'horizontal'; class?: string }
 const { items, label, selected = 0, prev = 'Previous', next = 'Next', orientation = 'vertical', class: className } = Astro.props;
 const across = orientation === 'horizontal';
@@ -70,8 +73,8 @@ const uid = `reel-${Math.random().toString(36).slice(2, 8)}`;
               aria-selected={first ? String(i === selected) : undefined}
               aria-hidden={first ? undefined : 'true'}
             >
-              <span class="reel__art" data-reel-art data-index={i} aria-hidden="true" />
-              <span class="reel__name">{items[i].label}</span>
+              <span class:list={['reel__art', { 'reel__art--icon': items[i].icon }]} data-reel-art data-index={i} aria-hidden="true">{items[i].icon}</span>
+              <span class="reel__name" lang={items[i].lang} dir={items[i].lang && /^(ar|he|fa|ur)\b/.test(items[i].lang!) ? 'rtl' : undefined} translate={items[i].keep ? 'no' : undefined}>{items[i].label}</span>
               {items[i].detail && <span class="reel__detail">{items[i].detail}</span>}
             </div>
           );
@@ -94,7 +97,8 @@ const uid = `reel-${Math.random().toString(36).slice(2, 8)}`;
     --_s: var(--reel-card, 112px);
     --_accent: var(--reel-accent, #39c5bb);
     /* The cards sit this far from the plate's centre: far enough that 8 of them don't touch. */
-    --_r: calc(var(--_s) * 1.5);
+    /* A long list gets a bigger plate (0.18 of a card per slot), so neighbours never overlap; 8 slots or fewer keep 1.5. */
+    --_r: calc(var(--_s) * max(1.5, calc(var(--slots) * 0.18)));
     --_peek: calc(var(--_s) * 0.36);
     display: inline-flex;
     align-items: center;
@@ -174,6 +178,7 @@ const uid = `reel-${Math.random().toString(36).slice(2, 8)}`;
     display: flex;
     justify-content: center;
   }
+  .reel__art--icon { align-items: center; font-size: calc(var(--_s) * 0.34); line-height: 1; }
   .reel__art :global(canvas),
   .reel__art :global(img) {
     height: 100%;
@@ -265,7 +270,7 @@ const uid = `reel-${Math.random().toString(36).slice(2, 8)}`;
     let index = Number(root.dataset.selected) || 0;
     const mod = (a: number, m: number) => ((a % m) + m) % m;
     const across = root.dataset.orientation === 'horizontal';
-    const radius = () => cards[0].offsetWidth * 1.5; // matches --_r in the styles
+    const radius = () => cards[0].offsetWidth * Math.max(1.5, slots * 0.18); // matches --_r in the styles
     const pitch = () => cards[0].offsetWidth * 1.08; // horizontal: the distance from one card to the next (as in the styles)
 
     function paint(snap: boolean) {

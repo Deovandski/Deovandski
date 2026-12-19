@@ -51,7 +51,7 @@ and a project without translations just shows the English.
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
 | [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (PixelPet's shapes, drawn at build time) under a speech bubble. Lifts once the page's scripts and fonts are ready. | Every page: Peeta, "Please wait a sec" (#337) |
-| [ReelPicker.astro](ReelPicker.astro) | A View-Master-style picker: cards around the rim of a round plate, seen through a window that shows one card and slivers of its neighbours; drag or swipe to turn the plate, it snaps to a card. `orientation="horizontal"` lays the cards out in a flat row instead, the neighbours coming straight in from the left and right. Each card has a name, a detail line and an art box for a picture. | Concert tab (Saturday Night Fever routines, inside StageDancer); Photographer tab (the photo themes, as a flat horizontal row, inside ThemeGallery) |
+| [ReelPicker.astro](ReelPicker.astro) | A View-Master-style picker: cards around the rim of a round plate, seen through a window that shows one card and slivers of its neighbours; drag or swipe to turn the plate, it snaps to a card. `orientation="horizontal"` lays the cards out in a flat row instead, the neighbours coming straight in from the left and right. Each card has a name, a detail line and an art box for a picture or an emoji. A long list gets a bigger plate, so cards never overlap. | Concert tab (Saturday Night Fever routines, inside StageDancer); Photographer tab (the photo themes, as a flat horizontal row, inside ThemeGallery); Musician tab (the playlists, inside PlaylistShelf, #599) |
 | [PlanetLap.astro](PlanetLap.astro) | How far around a planet a distance goes, Reus-style (the planet cut in half, seen side on), animated like an in-flight map: a little cyclist rides from the start flag, then the map keeps zooming in and out between the nearest places and the far ones, with a next-stop panel and distances to go, fossils under the surface, and an optional chaser that runs after the rider. | Cycling tab (from Fargo, ND), with Ursu Sintasus giving chase |
 | [PhotoQuiz.astro](PhotoQuiz.astro) | Guess where a photo was taken: rounds of photos (10 by default) with multiple-choice answers, a score card, and a helper slot under it who gives one freebie per game (narrows the answers to two), chats now and then, and shares fun facts after some answers. Every word is in the page, so it gets translated. | Traveler tab (Where in the World Was Deo?, #290) |
 | [PixelHammock.astro](PixelHammock.astro) | The chibi pixel character from StageDancer, chilling in a hammock between two palm trees, swaying; opens its eyes while it talks (`data-awake`). Drawn in code, outfit colours as props. | Traveler tab (the game's helper) |
@@ -62,8 +62,8 @@ and a project without translations just shows the English.
 | [TerminalTyper.astro](TerminalTyper.astro) | A terminal-themed typing game: pick 10, 20 or 30 words, type each one as it shows up (the next only appears once it's right), then get words per minute, accuracy, time, your fastest word and a hacker rank. Phone-friendly: letters and spaces only, case and accents don't count, autocorrect off. Saves the best run per length. Grew out of Deo Keyboard Tester, dressed like TerminalScreen. | Developer tab (#330) |
 | [ProjectCards.astro](ProjectCards.astro) | A grid of cards, each with a screenshot (or a plain panel), a title with an optional date line, a short explainer and link buttons; the screenshot opens in the photo viewer. | Developer tab (Wizard Deo Solutions, the games, #294) |
 | [ArcadeButton.astro](ArcadeButton.astro) | A big, chunky, old-school push button with one emoji on its cap and a click sound; it sinks when pressed, and as a toggle it stays down and lit while on. | Concert tab (Saturday Night Fever: music, pause, lights) |
-| [YouTube.astro](YouTube.astro) | A privacy-friendly YouTube embed: nothing loads from YouTube until play is pressed, then it plays from youtube-nocookie.com; pauses itself when hidden. 16:9 videos and 9:16 Shorts. | Aviation tab, Cycling tab ("Ridin' with Peeta"), Musician tab (the Sinoi The Fisherman OST playlist) |
-| [PlaylistShelf.astro](PlaylistShelf.astro) | A shelf of YouTube playlists as cards, grouped by a switch, with one player on top: press a card and that playlist plays. Text and emoji cards, no thumbnails, so nothing loads from YouTube until a card is pressed (then youtube-nocookie.com); pauses itself when hidden. Language playlists keep their titles in their own script. | Musician tab (Deo's YouTube playlists, #597) |
+| [YouTube.astro](YouTube.astro) | A privacy-friendly YouTube embed: nothing loads from YouTube until play is pressed, then it plays from youtube-nocookie.com; pauses itself when hidden. 16:9 videos and 9:16 Shorts. | Aviation tab, Cycling tab ("Ridin' with Peeta"), Fishing, 初音ミク |
+| [PlaylistShelf.astro](PlaylistShelf.astro) | YouTube playlists on a View-Master plate (ReelPicker) with one player on top: turn the plate to a playlist, press ▶ and it plays. Group buttons jump the plate to a group. Text and emoji cards, no thumbnails, so nothing loads from YouTube until ▶ is pressed (then youtube-nocookie.com); pauses itself when hidden. Language playlists keep their titles in their own script. Built from ReelPicker. | Musician tab (Deo's YouTube playlists, #597, #599) |
 | [MetricLab.astro](MetricLab.astro) | Years of daily numbers to slice and dice: group boxes of checkboxes (years, seasons, weekdays and weekends, the nights after an event, which kinds of event count) over five views: small-multiple timelines with a shared hover, the day after an event against the rest, a calendar heatmap, month-by-month lines per year, and a scatter of any two metrics with r. Loads its data file only when first shown. | Biomarker Lab tab (Hearth) |
 | IsoDarts (moved) | An on-rails darts scene in an isometric room: scripted speech bubbles, then a timed round on a board of coloured territories (claim, cancel, smaller is worth more) with a swaying aim. | Moved to [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) as `site/js/iso-darts.js` and `site/css/iso-darts.css` (its Playground, Territory Snipping, #245) |
 | [IsoFarm.astro](IsoFarm.astro) | A Colheita Feliz-style farming loop: isometric plots, seeds with timers and random harvests, fertilizer, energy and a market. The whole economy is one config object; saves in the browser. | Mentor tab (the Balls farm) |
@@ -851,7 +851,8 @@ prefers-reduced-motion.
 A View-Master-style picker. The choices are cards around the rim of a round plate; a window shows one card
 fully, plus a sliver of the card before it (above) and after it (below). Drag or swipe up and down to turn the plate
 anticlockwise or clockwise; it snaps to the nearest card when you let go. A tap on a peeking card turns to it, and the
-▲ ▼ buttons beside the window step one card. Short lists repeat around the plate so it always has at least 8 cards.
+▲ ▼ buttons beside the window step one card. Short lists repeat around the plate so it always has at least 8 cards;
+long ones get a bigger plate (0.18 of a card per slot), so the cards never overlap (#599).
 
 ```astro
 <ReelPicker
@@ -865,7 +866,7 @@ anticlockwise or clockwise; it snaps to the nearest card when you let go. A tap 
 
 | Prop | Default | |
 |---|---|---|
-| `items` | (required) | `{ label, detail? }` in order: the card's name and a smaller second line. |
+| `items` | (required) | `{ label, detail?, icon?, lang?, keep? }` in order: the card's name and a smaller second line. `icon` is text (an emoji) shown big in the art box. `lang` is the name's language (its script and direction); `keep` keeps the name from being translated (`translate="no"`, a title). |
 | `label` | (required) | The picker's name for screen readers. |
 | `selected` | `0` | The card shown first. |
 | `prev`, `next` | `"Previous"`, `"Next"` | The step buttons' names for screen readers. |
@@ -973,35 +974,40 @@ Theme with `--yt-accent`, `--yt-on-accent`, `--yt-text`, `--yt-muted`, `--yt-fon
 
 ## PlaylistShelf
 
-A shelf of YouTube playlists as cards (#597). A switch picks the group of cards shown; pressing a card plays that playlist
-in the one player above them, and a small link on each card opens it on YouTube. Privacy first, like `YouTube` (its player
-code is copied from there): the cards are text and an emoji, never YouTube thumbnails, so nothing loads from YouTube until a
-card is pressed, and then it plays from youtube-nocookie.com (`embed/videoseries`). It pauses itself when hidden.
+YouTube playlists on a View-Master plate, with one player on top (#597, #599). Turn the plate (`ReelPicker`, the same picker
+as the Concert tab's routines) to a playlist and press ▶ (under the plate, or the big one in the player) to play it. The group
+buttons jump the plate to a group's first playlist and light up the group of the one in the window; the picked playlist's
+"On YouTube" link sits under ▶. Privacy first, like `YouTube` (its player code is copied from there): the cards are text and
+an emoji, never YouTube thumbnails, so nothing loads from YouTube until ▶ is pressed, and then it plays from
+youtube-nocookie.com (`embed/videoseries`). It pauses itself when hidden. Copy `ReelPicker.astro` along with it.
 
 ```astro
 <PlaylistShelf
   label="My YouTube playlists"
-  groups={[{ id: 'genre', label: '🎸 By genre' }, { id: 'language', label: '🌍 By language' }]}
+  groups={[{ id: 'genre', label: '🎸 By genre' }, { id: 'games', label: '🎮 Games & soundtracks' }]}
   playlists={[
     { id: 'PLqBsvsbzH-ly-t6VR1oAHKZIYGSEqwQXL', title: 'Vocaloid', group: 'genre', emoji: '🩵' },
-    { id: 'PLqBsvsbzH-lyoU6b2PR8gpUnMyk6ySDlQ', title: '日本語などなど', group: 'language', emoji: '🌍', lang: 'ja', language: 'Japanese' },
+    { id: 'PLMhF9cfMYkTg', title: 'Sinoi The Fisherman OST', group: 'games', emoji: '🎣' },
   ]}
+  selected="PLMhF9cfMYkTg"
 />
 ```
 
 | Prop | Default | |
 |---|---|---|
-| `label` | (required) | The shelf's name for screen readers (the switch and the card list). |
-| `groups` | (required) | `[{ id, label }]` in order, one switch button each. With one group there's no switch. |
-| `playlists` | (required) | `[{ id, title, group, emoji?, lang?, language? }]`. `id` is the `list=` in the playlist's link. `title` is the playlist's name as on YouTube, never translated. With `lang`, it's read in its own script and direction, with `language` (translated with the page) under it. |
-| `selected` | the first group | The group shown first, by id. |
-| `hint` | `"Pick a playlist below. It plays from YouTube when you press it."` | The player's line before anything plays. |
+| `label` | (required) | The plate's name for screen readers (the group buttons too). |
+| `groups` | (required) | `[{ id, label }]` in order, one button each. With one group there are none. |
+| `playlists` | (required) | `[{ id, title, group, emoji?, lang?, language? }]`, shown grouped in the groups' order. `id` is the `list=` in the playlist's link. `title` is the playlist's name as on YouTube, never translated. With `lang`, it's read in its own script and direction, with `language` (translated with the page) under it. |
+| `selected` | the first playlist | The playlist in the window first, by id. |
+| `play` | `"Play"` | The ▶ button's text. |
 | `playing` | `"Now playing: {title}"` | The line above the player once one plays (in the hidden strings, so it's translated). |
-| `onYouTube` | `"On YouTube"` | Each card's link text. |
-| `play` | `"Play {title}"` | A card's name for screen readers. |
+| `hint` | `"Turn the plate, then press ▶. It plays from YouTube when you do."` | The player's line before anything plays, under the picked title. |
+| `onYouTube` | `"On YouTube"` | The picked playlist's link text. |
+| `prev`, `next` | `"Previous playlist"`, `"Next playlist"` | The plate's step buttons, for screen readers. |
 
-Theme with `--shelf-accent`, `--shelf-on-accent`, `--shelf-text`, `--shelf-muted`, `--shelf-card` and `--shelf-width`
-(the player's widest, 48rem). Keyboard: real buttons and links. Nothing moves, so reduced motion changes nothing.
+Theme with `--shelf-accent`, `--shelf-on-accent`, `--shelf-text`, `--shelf-muted`, `--shelf-card`, `--shelf-width` (the
+player's widest, 48rem) and ReelPicker's `--reel-*` (150px cards here). Keyboard: the plate is ReelPicker's listbox (↑ ↓);
+the rest are real buttons and links. Reduced motion: the plate jumps instead of turning.
 
 ## MetricLab
 
