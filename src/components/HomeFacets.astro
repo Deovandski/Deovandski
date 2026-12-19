@@ -488,9 +488,12 @@ const theaterLinks = {
 // Life Architect's Links box, under "#4 - Externalize your conscience" (#554): the Tracker page, where that hack lives.
 const hacksTrackerLinks: LinkItem[] = [{ href: url('/tracker/'), label: 'Tracker' }];
 // Project Management's Links box: the GitHub Tracker first (#526; a FastTab on the Tracker page since #554), then OneCalendar.
+// Deo's public Claude profile (#601): the card in the Prototyping section and the Links box both use it.
+const CLAUDE_PROFILE_URL = 'https://claude.ai/u/deovandski';
 const pmLinks: LinkItem[] = [
   { href: url('/tracker/#github-tracker'), label: 'GitHub Tracker' },
   { href: 'https://www.onecalendar.nl/', label: 'OneCalendar' },
+  { href: CLAUDE_PROFILE_URL, label: 'My Claude profile' },
 ];
 const gymLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
@@ -982,6 +985,29 @@ const { only } = Astro.props;
         <p>Everything still open or in review across my repos, live from GitHub, and a red card if any main branch's build is failing.</p>
         <ul class="pills">
           <li><a href={url('/tracker/#github-tracker')}>Open the GitHub Tracker</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="story">
+      <h3 class="pm-subhead" id="pm-prototyping">Prototyping</h3>
+      <p>
+        You can only manage and plan ahead once you have a solid grasp of what the fuck you're actually trying to do. That's
+        where Claude artifacts have been a godsend: they help me narrow ideas down, kill off the bad ones, nurture the good
+        ones, and push on through to the best thing I can make.
+      </p>
+      <p>
+        Prototyping is the heart of "fail fast, fail often." Learn to fail quickly, and you stop pouring energy into shit
+        that won't pan out. That's partly why some of the websites I've built have a Playground. Look around my other
+        projects and you'll see a lot of those ideas mature, intertwine and grow over the years. Which brings it all back to
+        the core of project management: don't waste time.
+      </p>
+    </div>
+    <ul class="boards">
+      <li>
+        <h3>My Claude profile</h3>
+        <p>The Claude artifacts I've shared in public: where a lot of my ideas get prototyped, poked at and killed off or kept.</p>
+        <ul class="pills">
+          <li><a href={CLAUDE_PROFILE_URL}>Open my Claude profile</a></li>
         </ul>
       </li>
     </ul>

@@ -52,6 +52,12 @@ export const TAB_LINKS: TabLink[] = [
     after: 'My Vol 4 afterword holds all I’ll say about it publicly.',
   },
   {
+    from: 'author',
+    to: 'pm',
+    hash: '#pm-prototyping',
+    lead: 'A light novel series is a project too, and its website has a Playground where ideas get prototyped.',
+  },
+  {
     from: 'aviation',
     to: 'hacks',
     hash: '#hacks-externalize-your-conscience',
@@ -173,10 +179,23 @@ export const TAB_LINKS: TabLink[] = [
     after: 'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since long before I first saw her live at Mikunopolis 2011.',
   },
   {
+    from: 'death',
+    to: 'pm',
+    hash: '#pm-prototyping',
+    lead: 'The core of project management: don’t waste time.',
+    after: 'Prototyping is how I fail fast, so I stop pouring energy into shit that won’t pan out.',
+  },
+  {
     from: 'dev',
     to: 'miku',
     lead: 'One of my first apps out in the wild, Vocaloid Radio, was born from my love for the diva.',
     after: 'Spreading the joy of Vocaloid is the very reason I went for computer science.',
+  },
+  {
+    from: 'dev',
+    to: 'pm',
+    hash: '#pm-prototyping',
+    lead: 'Before I manage it, I prototype it: fail fast, fail often.',
   },
   {
     from: 'dnd',
@@ -241,6 +260,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'gamer',
     lead: 'Where the hours actually went:',
     after: 'Truth be told, I spent way more time playing games than making my own.',
+  },
+  {
+    from: 'gamedev',
+    to: 'pm',
+    hash: '#pm-prototyping',
+    lead: 'Fail fast, fail often: why so many of my games are Experiments.',
   },
   {
     from: 'gamer',
@@ -356,6 +381,12 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Comfort may visit me. It will never become my god.',
     after: 'Cycling is where I apply it to myself.',
   },
+  {
+    from: 'mentor',
+    to: 'pm',
+    hash: '#pm-prototyping',
+    lead: 'Mistakes and lessons feed the next harvest, so I make them early: fail fast, fail often.',
+  },
   { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
   {
     from: 'miku',
@@ -461,10 +492,48 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'How I keep 5+ calendars in one place: Life hack #2, Calendar bound.',
   },
   {
+    from: 'pm',
+    to: 'author',
+    lead: 'A light novel series is one of the projects I run outside of work.',
+    after: 'Its website has a Playground, where ideas get prototyped before they grow up.',
+  },
+  {
+    from: 'pm',
+    to: 'death',
+    lead: 'Don’t waste time: my clock is already ticking.',
+  },
+  {
+    from: 'pm',
+    to: 'dev',
+    lead: 'Where a lot of those prototypes matured, intertwined and grew over the years.',
+  },
+  {
+    from: 'pm',
+    to: 'gamedev',
+    lead: 'Fail fast, fail often, in game form: my Experiments.',
+  },
+  {
+    from: 'pm',
+    to: 'mentor',
+    lead: 'Action or inaction, it’s all seed. Mistakes and lessons feed the next harvest.',
+  },
+  {
+    from: 'pm',
+    to: 'tattoo',
+    hash: '#tattoo-right-forearm',
+    lead: 'Do Better!, in Vraki on my right wrist: striving to learn and always growing.',
+  },
+  {
     from: 'tattoo',
     to: 'miku',
     lead: 'Miku-chan is a cornerstone of my life.',
     after: 'She stands for my passion, my drive, and the anxiety side of my personality.',
+  },
+  {
+    from: 'tattoo',
+    to: 'pm',
+    hash: '#pm-prototyping',
+    lead: 'Do Better! in practice: fail fast, fail often, learn, and grow.',
   },
   {
     from: 'traveler',
