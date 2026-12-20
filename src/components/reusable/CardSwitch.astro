@@ -1,0 +1,228 @@
+---
+/**
+ * CardSwitch: big cards that pick which panel shows under them, like the Tracker page's "🔒 Inspection Check" and
+ * "🐙 GitHub" (#554). Each card has an icon, a title and a line of text that a script can keep live (a count, a status).
+ * Pressing a card shows its panel and hides the others; the picked card stays lit. PillSwitch's bigger sibling, for when
+ * each choice opens a whole section (a panel of FastTabs, a checklist) rather than another view of the same list.
+ *
+ *   ---
+ *   import CardSwitch from './reusable/CardSwitch.astro';
+ *   ---
+ *   <CardSwitch
+ *     label="Which tracker"
+ *     options={[
+ *       { id: 'card-inspection', controls: 'inspection-check', icon: '🔒', title: 'Inspection Check', text: 'Before I go out' },
+ *       { id: 'card-github', controls: 'github-tracker', icon: '🐙', title: 'GitHub', text: 'Builds, issues, branches' },
+ *     ]}
+ *   />
+ *   <section id="inspection-check" role="tabpanel" aria-labelledby="card-inspection">…</section>
+ *   <section id="github-tracker" role="tabpanel" aria-labelledby="card-github" hidden>…</section>
+ *
+ * The panels are yours: give each the id in its option's `controls`, and `hidden` on all but the selected one.
+ *
+ * Props:
+ *   label     the switch's name for screen readers.
+ *   options   [{ id, controls, title, icon?, text? }] in order. id: the card's id. controls: its panel's id. title: its
+ *             heading. icon: an emoji or a character before it. text: the line under it; a script can change it later
+ *             through the card's [data-card-summary] element.
+ *   selected  the index of the card picked first. Default 0.
+ *   class     extra class.
+ *
+ * Links: an address whose #hash is a panel's id, or the id of anything inside a panel (a FastTab, a heading), picks that
+ * panel when the page opens and whenever the hash changes; a <details> it points at (a FastTab) opens, and the page
+ * scrolls to it (to the cards, for a link to a panel itself).
+ * Events: `cardswitch:change` (bubbles) when a card is picked: detail { id, controls, source }, where source is 'user'
+ * (a press or an arrow key) or 'hash' (a link).
+ * Keyboard: the cards are tabs; ← → move between them (mirrored right to left), Home and End jump to the ends, Enter or
+ * Space picks. Reduced motion: no hover lift.
+ * Theming (CSS custom properties, with fallbacks): --cards-accent (#39c5bb), --cards-surface (rgba(7, 11, 31, 0.55)),
+ * --cards-text (inherit), --cards-muted (#9aa8bb).
+ * Reusable on purpose: no imports, safe several times on a page.
+ */
+interface Option {
+  id: string;
+  controls: string;
+  title: string;
+  icon?: string;
+  text?: string;
+}
+interface Props {
+  label: string;
+  options: Option[];
+  selected?: number;
+  class?: string;
+}
+const { label, options, selected = 0, class: className } = Astro.props;
+---
+
+<div class:list={['card-switch', className]} role="tablist" aria-label={label} data-card-switch>
+  {
+    options.map((o, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={o.id}
+        class="card-switch__card"
+        aria-controls={o.controls}
+        aria-selected={String(i === selected)}
+        tabindex={i === selected ? undefined : -1}
+      >
+        {o.icon && (
+          <span class="card-switch__icon" aria-hidden="true">
+            {o.icon}
+          </span>
+        )}
+        <span class="card-switch__words">
+          <span class="card-switch__title">{o.title}</span>
+          <span class="card-switch__text" data-card-summary>
+            {o.text}
+          </span>
+        </span>
+        <svg class="card-switch__chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .card-switch {
+    --_accent: var(--cards-accent, #39c5bb);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.9rem;
+    margin: 1.5rem 0;
+  }
+  .card-switch__card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--_accent) 30%, transparent);
+    border-radius: 16px;
+    background: var(--cards-surface, rgba(7, 11, 31, 0.55));
+    color: var(--cards-text, inherit);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .card-switch__card:hover {
+    border-color: color-mix(in srgb, var(--_accent) 65%, transparent);
+  }
+  .card-switch__card:focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 3px;
+  }
+  .card-switch__card[aria-selected='true'] {
+    border-color: var(--_accent);
+    background: color-mix(in srgb, var(--_accent) 14%, var(--cards-surface, rgba(7, 11, 31, 0.55)));
+    box-shadow: 0 0 20px color-mix(in srgb, var(--_accent) 30%, transparent);
+  }
+  .card-switch__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--_accent) 18%, transparent);
+    font-size: 1.5rem;
+  }
+  .card-switch__words {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .card-switch__title {
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+  .card-switch__text {
+    color: var(--cards-muted, #9aa8bb);
+    font-size: 0.9rem;
+  }
+  .card-switch__chevron {
+    flex: none;
+    color: var(--_accent);
+    opacity: 0.45;
+  }
+  .card-switch__card[aria-selected='true'] .card-switch__chevron {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-switch__card {
+      transition:
+        border-color 0.15s,
+        background-color 0.15s,
+        transform 0.15s;
+    }
+    .card-switch__card:hover {
+      transform: translateY(-2px);
+    }
+  }
+</style>
+
+<script>
+  function select(card: HTMLButtonElement, source: 'user' | 'hash', focus = false) {
+    const root = card.closest<HTMLElement>('[data-card-switch]')!;
+    for (const c of root.querySelectorAll<HTMLButtonElement>('[role="tab"]')) {
+      const on = c === card;
+      c.setAttribute('aria-selected', String(on));
+      c.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(c.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = !on;
+    }
+    if (focus) card.focus();
+    root.dispatchEvent(
+      new CustomEvent('cardswitch:change', { bubbles: true, detail: { id: card.id, controls: card.getAttribute('aria-controls'), source } }),
+    );
+  }
+
+  function init(root: HTMLElement) {
+    if (root.dataset.cardSwitchReady) return;
+    root.dataset.cardSwitchReady = '1';
+    const cards = () => Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    for (const c of cards()) {
+      c.addEventListener('click', () => select(c, 'user'));
+      c.addEventListener('keydown', (e) => {
+        const all = cards();
+        const rtl = getComputedStyle(root).direction === 'rtl';
+        const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+        let next: HTMLButtonElement | undefined;
+        if (step) next = all[(all.indexOf(c) + step + all.length) % all.length];
+        else if (e.key === 'Home') next = all[0];
+        else if (e.key === 'End') next = all[all.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        e.stopPropagation();
+        select(next, 'user', true);
+      });
+    }
+  }
+
+  // A link to a panel, or to anything inside one, picks that panel; a <details> it points at opens, then it scrolls there.
+  function fromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    for (const card of document.querySelectorAll<HTMLButtonElement>('[data-card-switch] [role="tab"]')) {
+      const panel = document.getElementById(card.getAttribute('aria-controls') ?? '');
+      if (!panel || !panel.contains(target)) continue;
+      if (card.getAttribute('aria-selected') !== 'true') select(card, 'hash');
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      // A link to the panel itself scrolls to the cards, so the picked one shows above its panel.
+      (target === panel ? card.closest<HTMLElement>('[data-card-switch]')! : target).scrollIntoView({ block: 'start' });
+      return;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-card-switch]').forEach(init);
+  const w = window as unknown as { cardSwitchHash?: boolean };
+  if (!w.cardSwitchHash) {
+    w.cardSwitchHash = true;
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+</script>

@@ -357,11 +357,15 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 
 ## Tracker (/tracker/, #554)
 
-What Deo tracks outside his head, as FastTabs on one page (`src/pages/tracker.astro`), in the header after Facet Charts.
+What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Two cards on
+top (the reusable `CardSwitch`), **🔒 Inspection Check** and **🐙 GitHub**, pick what shows under them (Deo: cards instead of
+plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to a card's panel (`#inspection-check`,
+`#github-tracker`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
 It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
 `public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
 
-- **Inspection check** (open by default, `#inspection-check`): Deo's checklists, run in order every time he goes out, heads to
+- **Inspection Check** (the card picked by default, `#inspection-check`; the card's line shows today's count for the
+  checklist on screen): Deo's checklists, run in order every time he goes out, heads to
   the gym in the morning or goes to sleep, "closer to a true checklist in aviation" (Deo). A `PillSwitch` (🚪 Going out | 🏋️ AM Gym | 🌙 Sleep) over three numbered
   reusable `SlideChecklist`s, listed at the top of `src/pages/tracker.astro`:
   - Going out: 1 Main entrance door, 2 Living room door, 3 Living room light (Off → On), 4 Oven (On → Off), 5 Peeta (the cat,
@@ -373,27 +377,40 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
   `inspection-check:sleep`), never sent anywhere
   (Deo: "it only matters to me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4,
   Externalize your conscience. Changing a switch's `id` loses its record: keep them.
-- **GitHub Tracker** (`#github-tracker`): below. It had its own page until #554; `/github-tracker/` now forwards to
-  `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the FastTab.
+- **GitHub** (`#github-tracker`): three FastTabs, one per GitHub tracker (below): 🚦 GitHub Build Tracker
+  (`#github-build-tracker`, open by default), 🔀 GitHub Issue/PR Tracker (`#github-issue-pr-tracker`) and 🌿 GitHub Branch
+  Tracker (`#github-branch-tracker`). It had its own page until #554; `/github-tracker/` now forwards to
+  `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the GitHub card.
 
-## GitHub Tracker (Tracker page, #526)
+## GitHub trackers (Tracker page, #526)
 
-Every open issue and pull request across Deo's own repos (forks left out), live: a FastTab on the Tracker page, and the
-first button in Project Management's Links box. The reusable `GitHubTracker`.
+Deo's own repos (forks left out), live, in three trackers: the FastTabs under the Tracker page's GitHub card, and the first
+button in Project Management's Links box. Each is the reusable `GitHubTracker` with a `view`.
 
-- **Nothing until the button:** "Fetch Latest Info" makes the visitor's browser call GitHub's public API with no key (60
-  calls an hour, 10 searches a minute): the repos (to leave forks out), each repo's latest Actions runs on its main branch
-  (one call per repo, archived ones skipped), then a search for open issues and one for open pull requests, page by page.
-  About 25 calls for 21 repos. Nothing runs at build time and nothing is saved; PRIVACY.md says so.
-- **The builds card, on top:** green when every main branch with builds passes; red with each failing workflow (repo,
-  workflow, run number, when) linking to its run. A repo fails when any workflow's latest finished run on the default
-  branch failed, timed out or couldn't start; chips count passing, failing, running and repos without builds. If the
-  hourly limit runs low, it checks what fits and says how many it skipped.
-- **The debug log:** a black terminal (TerminalScreen's colours) prints each call as it happens: address, status, time,
-  items, rate limit left. It's machine output: English, left to right, `translate="no"`.
-- **The lists:** two trees, repos with open issues, then repos with open pull requests; a repo is a branch (A to Z, with its
-  count), each issue or pull request a leaf (number, title, labels, draft, last update) linking to GitHub. The words around
-  them are in the component's hidden strings, so they're translated; titles and labels come live from GitHub, as written.
+- **Nothing until the button:** each tracker has its own "Fetch Latest Info", which makes the visitor's browser call GitHub's
+  public API with no key (60 calls an hour, 10 searches a minute, per connection). The repo list (to leave forks out) is one
+  call, kept for 10 minutes and shared by the three trackers on the page. Nothing runs at build time and nothing is saved;
+  PRIVACY.md says so. Each tracker makes only the calls the hourly limit leaves room for and says what it skipped.
+- **🚦 Build Tracker** (`view="builds"`): each repo's latest Actions runs on its main branch (one call per repo, archived
+  ones skipped, about 20). The card on top is green when every main branch with builds passes, red with each failing
+  workflow (repo, workflow, run number, when) linking to its run; a repo fails when any workflow's latest finished run on
+  the default branch failed, timed out or couldn't start; chips count passing, failing, running and repos without builds.
+  Under it, every repo A to Z with a state mark, each workflow's latest run a leaf (failing and running repos open).
+- **🔀 Issue/PR Tracker** (`view="issues"`): a search for open issues and one for open pull requests (searches have their
+  own limit, so it costs 1 of the 60). A pull request belongs to an issue when its description closes it the way GitHub
+  reads it ("Closes #12", "fixes owner/repo#12", an issue's URL; close/fix/resolve in any tense), which is why every PR here
+  says `Closes #N`. Each open issue is a leaf with the pull requests that close it under it (issues with one first); a
+  pull request that closes an issue that isn't open gets a placeholder for that number. **Pull requests that close no issue
+  are flagged at the end**, per repo.
+- **🌿 Branch Tracker** (`view="branches"`): every branch besides the default one, per repo: one call per repo for its
+  branches, one per repo with extra branches for its 100 latest pull requests and one per older branch not among them (a
+  branch's pull request is the newest whose head is that branch, forks left out: open, draft, merged or closed), and one compare per branch for how many commits it is
+  ahead of and behind main. About 40 calls for 21 repos and 15 branches.
+- **The debug log:** a black terminal (TerminalScreen's colours) under each button prints each call as it happens:
+  address, status, time, items, rate limit left. It's machine output: English, left to right, `translate="no"`.
+- **The trees:** a repo is a branch (A to Z, with its count), each item a leaf linking to GitHub. The words around them
+  are in the component's hidden strings, so they're translated; titles, labels and branch names come live from GitHub, as
+  written.
 - **Used up the limit?** It says when GitHub will take calls again. A token would lift it, but a token can't live in a page,
   so there isn't one.
 

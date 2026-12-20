@@ -73,7 +73,7 @@ and a project without translations just shows the English.
 | [HoursOrbits.astro](HoursOrbits.astro) | Hours as a solar system: the total is the sun, each category a planet sized by its hours with its top items as moons; press a planet to fly in and see every item as a moon. | Gamer tab (a view of Hours by category) |
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
-| [GitHubTracker.astro](GitHubTracker.astro) | Every open issue and pull request across one GitHub account's repos, on demand: a Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), a card on top that says whether any repo's main branch has a failing build, then two tree lists (repos with open issues, repos with open pull requests). Public API, no key, nothing saved. Built new here. | Tracker page, GitHub Tracker FastTab (#526, #554) |
+| [GitHubTracker.astro](GitHubTracker.astro) | One GitHub account's repos, live and on demand, in one of three views (`view`): **builds** (a card that says whether any repo's main branch has a failing build, then every repo's latest workflow runs), **issues** (each open issue with the open pull requests that close it under it, then the pull requests that close none, flagged) or **branches** (every branch besides main with how far it's ahead and behind, and its pull request). A Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), and trees per repo. Public API, no key, nothing saved; the views share the repo list and stay within the hourly limit. Built new here. | Tracker page, the GitHub card's three FastTabs (#526, #554) |
 | [SlideChecklist.astro](SlideChecklist.astro) | A daily checklist of slide-to-confirm switches: hold a knob and drag it to the far end to record the time (a tap or short drag springs back), Undo for today, and a table of the last few days. Can number the switches like a pilot's checklist. Saves only in the browser and prunes older days. Built new here. | Tracker page, Inspection check (#554) |
 | [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while a strip of smaller photos slides right to left behind it, wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into the main picture, light pulses running up them. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
@@ -104,6 +104,7 @@ and a project without translations just shows the English.
 | [SourceList.astro](SourceList.astro) | A reading list of the people and works a page builds on ("Shoulders I stand on"): name in bold, work in italics, the idea, a link. Takes a Markdown list in its slot. | Death and Mentor tabs, inside their Links boxes |
 | [ReelSwitch.astro](ReelSwitch.astro) | Pick one of a few views on a View-Master plate turned on its side: a flat carousel of picture cards (ReelPicker, horizontal); flip it left or right and the panel of the card in the window shows. ThemeGallery's plate, for panels of your own. | Theater & Opera › Participated (#579) |
 | [PillSwitch.astro](PillSwitch.astro) | A centred pill switch between two or more views ("📺 TV shows \| 🎬 Movies"): pressing an option shows its panel and hides the others; arrow keys, Home and End move between options. | Biomarker Lab tab (inside `MetricLab`); tabs with two lists use sub-tabs in the facet tree instead (#296) |
+| [CardSwitch.astro](CardSwitch.astro) | Big cards (icon, title, a live line of text) that pick which panel shows under them, PillSwitch's bigger sibling for whole sections. A link to a panel, or to a FastTab inside one, picks its card and opens the FastTab. | Tracker page: Inspection Check and GitHub (#554) |
 
 ## SplitFlap
 
@@ -295,25 +296,43 @@ translated pages need nothing extra. Theming: `--pie-*`, `--sphere-*`, `--orbits
 ---
 import GitHubTracker from './reusable/GitHubTracker.astro';
 ---
-<GitHubTracker user="Deovandski" />
+<GitHubTracker user="Deovandski" view="builds" />
+<GitHubTracker user="Deovandski" view="issues" />
+<GitHubTracker user="Deovandski" view="branches" />
 ```
 
 | Prop | Default | |
 |---|---|---|
 | `user` | `"Deovandski"` | The GitHub account whose own repos are tracked. |
+| `view` | `"builds"` | `"builds"`, `"issues"` or `"branches"` (below). |
 | `forks` | `false` | Count forks too. |
 | `class` | none | Extra class. |
 
-Nothing is fetched until the visitor presses **Fetch Latest Info**. Then the browser calls GitHub's public API, with no key:
-the account's repos (`/users/{user}/repos`, to leave forks out), each repo's latest Actions runs on its default branch
-(`/repos/{repo}/actions/runs`, four at a time, archived repos skipped), then `/search/issues` for open issues and for open
-pull requests, page by page (about 25 calls for 21 repos; GitHub allows 60 an hour per connection). The **builds card** on
-top is green when every main branch with builds passes, red with each failing workflow linking to its run, and counts
-passing, failing, running and repos without builds; if the limit runs low it checks what fits and says how many it skipped. A black terminal logs each call live
-(TerminalScreen's colours, machine output in English, left to right). Then two trees: a branch per repo (A to Z, with its
-count), a leaf per issue or pull request (number, title linking to GitHub, labels in their colours, Draft, "updated …" in
-the page's language). A used-up limit says when to try again. Its words live in the hidden `.ght__strings`. Nothing is
-saved. Theme with `--ght-accent`, `--ght-ink`, `--ght-muted`, `--ght-line` and the `--ght-term-*` colours.
+Nothing is fetched until the visitor presses **Fetch Latest Info**. Then the browser calls GitHub's public API, with no key
+(GitHub allows 60 calls an hour per connection, and 10 searches a minute). Every view first lists the account's repos
+(`/users/{user}/repos`, to leave forks out), kept for 10 minutes and shared by every tracker on the page. Then:
+
+- **builds:** each repo's latest Actions runs on its default branch (`/repos/{repo}/actions/runs`, four at a time, archived
+  repos skipped; about 20 calls for 21 repos). The **card** on top is green when every main branch with builds passes, red
+  with each failing workflow linking to its run, and counts passing, failing, running and repos without builds. Under it,
+  every repo A to Z with a state mark (✓ ✗ ● –), each workflow's latest run a leaf; failing and running repos start open.
+- **issues:** `/search/issues` for open issues and for open pull requests (searches have their own limit, so this costs one
+  call of the 60). A pull request belongs to an issue when its description closes it the way GitHub reads it ("Closes #12",
+  "fixes owner/repo#12", an issue's URL; close, fix or resolve in any tense). Each open issue is a leaf with those pull
+  requests under it (issues with one first), a pull request that closes an issue that isn't open gets a placeholder for
+  that number, and the pull requests that close no issue are flagged in a list at the end.
+- **branches:** `/repos/{repo}/branches` per repo, `/repos/{repo}/pulls?state=all` per repo with branches besides main (the
+  newest pull request whose head is the branch, forks left out: open, draft, merged or closed; an older branch not among its
+  100 latest asks `?head={owner}:{branch}`), and
+  `/repos/{repo}/compare/{main}...{branch}` per branch for how far it's ahead and behind (about 40 calls for 21 repos and
+  15 branches).
+
+Each view makes only the calls the hourly limit leaves room for (keeping one spare) and says what it skipped. A black
+terminal logs each call live (TerminalScreen's colours, machine output in English, left to right). The trees have a branch
+per repo (A to Z, with its count) and a leaf per item (number, title linking to GitHub, labels in their colours, Draft,
+"updated …" in the page's language). A used-up limit says when to try again. Its words live in the hidden `.ght__strings`
+(only the view's own). Nothing is saved. Theme with `--ght-accent`, `--ght-ink`, `--ght-muted`, `--ght-line`, `--ght-ok`,
+`--ght-bad`, `--ght-warn` and the `--ght-term-*` colours.
 
 ## SlideChecklist
 
@@ -1775,6 +1794,38 @@ option is picked, and picks one when you dispatch `switch:select` on `document` 
 page uses those two to keep the address bar and links like `#biomarkers-exercise` in step. ← → move between options
 (mirrored right to left), Home and End jump to the ends. Theme with `--switch-accent`, `--switch-surface`,
 `--switch-text`, `--switch-text-hover`, `--switch-on-text`, `--switch-font` and `--switch-size`.
+
+## CardSwitch
+
+Big cards that pick which panel shows under them (#554): each has an icon, a title and a line of text a script can keep
+live. Pressing a card shows its panel and hides the others; the picked card stays lit. PillSwitch's bigger sibling, for
+when each choice opens a whole section. The panels are yours: give each the id in its option's `controls`,
+`role="tabpanel"`, and `hidden` on all but the selected one.
+
+```astro
+<CardSwitch
+  label="Which tracker"
+  options={[
+    { id: 'card-inspection', controls: 'inspection-check', icon: '🔒', title: 'Inspection Check', text: 'Before I go out' },
+    { id: 'card-github', controls: 'github-tracker', icon: '🐙', title: 'GitHub', text: 'Builds, issues, branches' },
+  ]}
+/>
+<section id="inspection-check" role="tabpanel" aria-labelledby="card-inspection">…</section>
+<section id="github-tracker" role="tabpanel" aria-labelledby="card-github" hidden>…</section>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `label` | (required) | The switch's name for screen readers. |
+| `options` | (required) | `{ id, controls, title, icon?, text? }` in order: the card's id, its panel's id, its heading, an icon and the line under it (a script can change it through the card's `[data-card-summary]`). |
+| `selected` | `0` | The card picked first. |
+| `class` | none | Extra class. |
+
+A link whose hash is a panel's id, or the id of anything inside a panel (a FastTab, a heading), picks that panel on load
+and on every hash change, opens a `<details>` it points at, and scrolls there (to the cards, for a panel itself). It fires
+`cardswitch:change` (bubbling, `{ id, controls, source }`, where source is `'user'` or `'hash'`). ← → move between cards
+(mirrored right to left), Home and End jump to the ends. Theme with `--cards-accent`, `--cards-surface`, `--cards-text` and
+`--cards-muted`.
 
 ## ReelSwitch
 
