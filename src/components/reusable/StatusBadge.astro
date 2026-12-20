@@ -1,0 +1,121 @@
+---
+/**
+ * StatusBadge: a small notification badge, a green ✓ when a count is zero and a red ✗ when it isn't, read from a JSON file
+ * when the page opens. Built for the header's Tracker link (Deo, 2026-12-19: "a notification badge on the tracker header
+ * menu. Green checkmark if no build failures, and a red X if failing"), which reads the GitHub trackers' overnight
+ * summary, `/github-builds.json`; any "how many are broken?" number can drive one (failed checks, overdue items).
+ *
+ *   ---
+ *   import StatusBadge from './reusable/StatusBadge.astro';
+ *   ---
+ *   <a href="/tracker/">Tracker <StatusBadge src="/github-builds.json" field="failing" ok="GitHub builds: all passing" bad="GitHub builds: {n} failing" /></a>
+ *
+ *   In a NavMenu, give the item a `badge` name and the badge that slot: see NavMenu.
+ *
+ * Props:
+ *   src    the JSON file's address (required). Fetched once per page, however many badges read it.
+ *   field  where the count is in it, a dot path ("failing", "builds.failing"). A number counts as itself, a list as its
+ *          length, true as 1 and false as 0. Default "failing".
+ *   ok     the words for zero: the badge's tooltip and its text for screen readers. Default "All good".
+ *   bad    the words for more than zero, with {n} for the count. Default "{n} failing".
+ *   class  extra class.
+ *
+ * Until the file answers, and when it can't be read or has no such count (a local build, offline), the badge stays
+ * hidden, so it never shows a guess. Inside a link, its words join the link's name ("Tracker, GitHub builds: all
+ * passing"). Words live in a hidden strings block, so the site's translations reach them. Nothing is saved.
+ * Theming: --badge-ok (#3ddc84), --badge-bad (#ff4d4d), --badge-on-ok (#070b1f), --badge-on-bad (#fff), --badge-size
+ * (1.15em). No animation. Reusable on purpose: no imports, safe several times on a page (the header has two copies of
+ * its menu).
+ */
+interface Props {
+  src: string;
+  field?: string;
+  ok?: string;
+  bad?: string;
+  class?: string;
+}
+const { src, field = 'failing', ok = 'All good', bad = '{n} failing', class: className } = Astro.props;
+---
+
+<span class:list={['status-badge', className]} data-status-badge data-src={src} data-field={field} hidden>
+  <span class="status-badge__mark" aria-hidden="true"></span>
+  <span class="status-badge__sr"></span>
+  <span class="status-badge__strings" hidden data-llms-skip><span data-k="ok">{ok}</span><span data-k="bad">{bad}</span></span>
+</span>
+
+<style>
+  .status-badge {
+    --_size: var(--badge-size, 1.15em);
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: var(--_size);
+    height: var(--_size);
+    margin-inline-start: 0.35em;
+    border-radius: 50%;
+    font-size: 0.8em;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .status-badge[hidden] {
+    display: none;
+  }
+  .status-badge.is-ok {
+    background: var(--badge-ok, #3ddc84);
+    color: var(--badge-on-ok, #070b1f);
+  }
+  .status-badge.is-bad {
+    background: var(--badge-bad, #ff4d4d);
+    color: var(--badge-on-bad, #fff);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--badge-bad, #ff4d4d) 60%, transparent);
+  }
+  .status-badge__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  const files = new Map<string, Promise<unknown>>();
+  const load = (src: string) => {
+    if (!files.has(src))
+      files.set(
+        src,
+        fetch(src, { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      );
+    return files.get(src)!;
+  };
+  // The count at a dot path: a number as itself, a list as its length, true/false as 1/0; anything else is no count.
+  function count(data: unknown, path: string): number | null {
+    let v: unknown = data;
+    for (const key of path.split('.').filter(Boolean)) v = v && typeof v === 'object' ? (v as Record<string, unknown>)[key] : undefined;
+    if (typeof v === 'number' && Number.isFinite(v)) return v;
+    if (Array.isArray(v)) return v.length;
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    return null;
+  }
+
+  async function fill(badge: HTMLElement) {
+    if (badge.dataset.statusBadgeReady) return;
+    badge.dataset.statusBadgeReady = '1';
+    const n = count(await load(badge.dataset.src || ''), badge.dataset.field || 'failing');
+    if (n === null) return;
+    const word = (k: string) => badge.querySelector(`.status-badge__strings [data-k="${k}"]`)?.textContent ?? '';
+    const text = n > 0 ? word('bad').replace('{n}', String(n)) : word('ok');
+    badge.classList.add(n > 0 ? 'is-bad' : 'is-ok');
+    badge.querySelector('.status-badge__mark')!.textContent = n > 0 ? '✗' : '✓';
+    badge.querySelector('.status-badge__sr')!.textContent = `, ${text}`;
+    badge.title = text;
+    badge.hidden = false;
+  }
+
+  const fillAll = () => document.querySelectorAll<HTMLElement>('[data-status-badge]').forEach(fill);
+  fillAll();
+  document.addEventListener('panel:loaded', fillAll);
+</script>

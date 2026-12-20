@@ -10,6 +10,7 @@ import SurvivalNotice from '../components/SurvivalNotice.astro';
 import { PIXEL_PETS } from '../lib/pixelPets';
 import SettingsMenu from '../components/SettingsMenu.astro';
 import NavMenu from '../components/reusable/NavMenu.astro';
+import StatusBadge from '../components/reusable/StatusBadge.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -28,14 +29,16 @@ interface Props {
 const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, livelyStars = false, bare } = Astro.props;
 const pageTitle = title ? `${title} | Deovandski` : "Deovandski's Blog";
 
-const nav = [
+const nav: { href: string; label: string; badge?: string }[] = [
   { href: '/', label: 'Home' },
   { href: '/contact/', label: 'Contact' },
   { href: '/playground/', label: 'Playground' },
   { href: '/survival/', label: 'Survival' },
   { href: '/tech-specs/', label: 'Tech Specs' }, // how the site works (#401)
   { href: '/facet-charts/', label: 'Facet Charts' }, // how the tabs link to each other (#505)
-  { href: '/tracker/', label: 'Tracker' }, // the Inspection check and the GitHub Tracker (#526, #554)
+  // The Inspection Check and the GitHub trackers (#526, #554). Its badge: a green ✓ when no repo's main branch build is
+  // failing, a red ✗ when one is, from the trackers' overnight summary (Deo, 2026-12-19).
+  { href: '/tracker/', label: 'Tracker', badge: 'tracker' },
 ];
 
 const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ''), '') || '/';
@@ -135,7 +138,9 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
               <a class:list={['brand', { 'brand--hidden': hideBrand }]} href={url('/')} aria-label="Deovandski, home">
                 <Image src={logo} alt="" width={160} height={68} loading="eager" />
               </a>
-              <NavMenu class="site-nav" items={nav.map((item) => ({ href: url(item.href), label: item.label, current: isCurrent(item.href) }))} />
+              <NavMenu class="site-nav" items={nav.map((item) => ({ href: url(item.href), label: item.label, current: isCurrent(item.href), badge: item.badge }))}>
+                <StatusBadge slot="tracker" src={url('/github-builds.json')} field="failing" ok="GitHub builds: all passing" bad="GitHub builds: {n} failing" />
+              </NavMenu>
               <SettingsMenu />
             </div>
           </header>

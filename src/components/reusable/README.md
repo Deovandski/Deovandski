@@ -47,6 +47,7 @@ and a project without translations just shows the English.
 | [PlateRings.astro](PlateRings.astro) | Up to four scores as rings on a dinner plate, each filled to its share of the maximum, with a fork and knife and one number in the middle, plus a legend with every value. The rings fill with CSS when shown (none with reduced motion). | Foodie tab, "How it went" (#456) |
 | [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. | Tech Specs page (#401) |
 | [NavMenu.astro](NavMenu.astro) | A site's main menu: a row of pill links while they all fit; when they don't, one button with the current page's name and a ▾ that drops down every link. It measures itself (no fixed breakpoint, #434). Built on `<details>` (works without JavaScript); Esc, a press outside or following a link closes it. | The header on every page (`src/layouts/Base.astro`, #401) |
+| [StatusBadge.astro](StatusBadge.astro) | A small notification badge, a green ✓ when a count in a JSON file is zero and a red ✗ when it isn't, with the words for screen readers and a tooltip; hidden until the file answers. NavMenu items take one through their `badge` slot. | The header's Tracker link: failing main-branch builds (Deo, 2026-12-19) |
 | [StageDancer.astro](StageDancer.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | A chibi pixel character (drawn in code by `pixel-deo/sprite.ts`, shared with PhotoShoot; colours as props) dancing four disco routines (#1 the point, #2 the Night Fever line dance, #3 the hustle, #4 toe stand & point), each with its own tempo, music and difficulty, picked on a View-Master plate (ReelPicker), under spotlights, a mirror ball and a light-up floor, with a beat guide and a fever meter you fill by tapping on the beat and an optional original 8-bit disco loop. | Concert tab, Playground |
 | [SurvivalScene.astro](SurvivalScene.astro) + [pixel-deo/survival.ts](pixel-deo/survival.ts) | A pixel scene of pixel Deo in survival mode (bare, a leaf, the same crown hat and beard; `pixel-deo/sprite.ts`) doing a survival chapter's thing: fire, shelter, water, fishing, knots, signaling and 13 more. Drawn at build time into tiny inline PNGs (sharp); flames, waves and snow flicker unless reduced motion is on. | Survival guide, Camping/Hiking tab (#344) |
 | [RepoPulse.astro](RepoPulse.astro) | GitHub mission control: a retro space console of an account's GitHub repos from a data pull (`scripts/github-stats.mjs`), every repo added together. Amber readouts (commits, issues, pull requests, median time to close and merge, longest streak, mission elapsed time), a needle gauge for the share co-authored with Claude, a green phosphor screen with eight programs picked by a Display knob, a Time base knob, a graph/table Readout switch, and a lamp per repo. "As of …" says when it was pulled. Colours checked with the dataviz validator. | Management tab (#334, #337) |
@@ -2479,7 +2480,7 @@ import NavMenu from './reusable/NavMenu.astro';
 
 | Prop | Default | |
 |---|---|---|
-| `items` | (required) | `[{ href, label, current? }]`. `current` gets `aria-current="page"`, and in the drop-down its label is the button's text. |
+| `items` | (required) | `[{ href, label, current?, badge? }]`. `current` gets `aria-current="page"`, and in the drop-down its label is the button's text. `badge` names a slot (a `StatusBadge`, say) shown after the label in the row and the drop-down, and on the drop-down's closed button, so a phone sees it without opening the menu: `<NavMenu items={[{ href: '/tracker/', label: 'Tracker', badge: 'tracker' }]}><StatusBadge slot="tracker" src="/github-builds.json" /></NavMenu>`. A badged label sits in its own `<span>`, so its translation still matches. |
 | `label` | `"Main"` | The menu's name for screen readers. |
 | `menu` | `"Menu"` | The button's text when no item is current (a hidden page like /debug/). |
 | `class` | none | Extra class (style it from the parent with `:global(.that-class)`). |
@@ -2491,6 +2492,32 @@ fonts, Vraki mode, a long language). The row never wraps. Give the menu the room
 `--nav-surface` (the drop-down, keep it solid), `--nav-line` and `--nav-font`. Links in the drop-down are 44px tall for
 thumbs; the drop-down slides in unless reduced motion is on, and lines up with the start of the button (the right edge in
 Arabic). Built new here: no other repo had a header drop-down yet.
+
+## StatusBadge
+
+A small notification badge: a green ✓ when a count is zero, a red ✗ when it isn't, read from a JSON file when the page
+opens. The header's Tracker link shows one for failing main-branch builds (Deo, 2026-12-19), from `/github-builds.json`,
+which the nightly deploy writes beside the GitHub trackers' copy (`scripts/github-tracker.mjs`).
+
+```astro
+---
+import StatusBadge from './reusable/StatusBadge.astro';
+---
+<a href="/tracker/">Tracker <StatusBadge src="/github-builds.json" field="failing" ok="GitHub builds: all passing" bad="GitHub builds: {n} failing" /></a>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `src` | (required) | The JSON file's address. Fetched once per page, however many badges read it. |
+| `field` | `"failing"` | Where the count is, a dot path. A number counts as itself, a list as its length, `true`/`false` as 1/0. |
+| `ok` | `"All good"` | The words for zero: tooltip and screen-reader text. |
+| `bad` | `"{n} failing"` | The words for more than zero, `{n}` for the count. |
+| `class` | none | Extra class. |
+
+It stays hidden until the file answers with a count, so a local build or an offline visit shows nothing rather than a
+guess. Inside a link its words join the link's name. Its words live in a hidden strings block, so translations reach
+them. Theme with `--badge-ok`, `--badge-bad`, `--badge-on-ok`, `--badge-on-bad` and `--badge-size`. In a `NavMenu`, pass it
+through an item's `badge` slot.
 
 ## HeroCarousel
 

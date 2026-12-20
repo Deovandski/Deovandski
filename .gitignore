@@ -9,3 +9,4 @@ watch-history.html
 search-history.html
 # The GitHub trackers' overnight copy: the deploy writes it (scripts/github-tracker.mjs), never committed
 public/github-tracker.json
+public/github-builds.json
