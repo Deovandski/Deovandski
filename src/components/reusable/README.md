@@ -306,9 +306,10 @@ import GitHubTracker from './reusable/GitHubTracker.astro';
 | `user` | `"Deovandski"` | The GitHub account whose own repos are tracked. |
 | `view` | `"builds"` | `"builds"`, `"issues"` or `"branches"` (below). |
 | `forks` | `false` | Count forks too. |
+| `snapshot` | `''` | The address of a copy of the same data made with a token (this site: `/github-tracker.json`, written each night by `scripts/github-tracker.mjs`). Shown the first time the tracker comes into view, "From the nightly copy, taken …"; Fetch Latest Info still asks GitHub live. |
 | `class` | none | Extra class. |
 
-Nothing is fetched until the visitor presses **Fetch Latest Info**. Then the browser calls GitHub's public API, with no key
+Apart from a `snapshot`, nothing is fetched until the visitor presses **Fetch Latest Info**. Then the browser calls GitHub's public API, with no key
 (GitHub allows 60 calls an hour per connection, and 10 searches a minute). Every view first lists the account's repos
 (`/users/{user}/repos`, to leave forks out), kept for 10 minutes and shared by every tracker on the page. Then:
 

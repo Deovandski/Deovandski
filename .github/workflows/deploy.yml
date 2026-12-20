@@ -3,6 +3,10 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  # Every night at 09:00 UTC (3 AM Central, 4 AM in summer), so the Tracker page's GitHub trackers get a fresh copy
+  # (Deo, 2026-12-19: "every day instead of every 30 minutes. Do it overnight").
+  schedule:
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -39,6 +43,14 @@ jobs:
       # this only warns, so a photo uploaded with GPS gets noticed and cleaned (npm run photos:strip-gps).
       - name: Photos without a location
         run: node scripts/strip-gps.mjs --check || echo "::warning::A photo in content/ still has a location (GPS). Run npm run photos:strip-gps and commit."
+      # The GitHub trackers' overnight copy (Tracker page): every repo's main-branch builds, open issues and pull requests,
+      # and branches, asked of GitHub with this run's token (1,000 calls an hour, where a visitor gets 60) and written to
+      # public/github-tracker.json for the build to copy. If GitHub fails it writes nothing and warns; the trackers then
+      # start empty, and their Fetch Latest Info asks GitHub live.
+      - name: GitHub trackers' snapshot
+        run: node scripts/github-tracker.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}

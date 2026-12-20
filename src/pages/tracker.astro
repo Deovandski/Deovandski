@@ -9,7 +9,8 @@
 //   - 🐙 GitHub (#github-tracker): three FastTabs over the reusable GitHubTracker, one view each, live from GitHub: the
 //     Build Tracker (main branch builds, #github-build-tracker), the Issue/PR Tracker (which open pull request closes which
 //     open issue, and the ones that close none, #github-issue-pr-tracker) and the Branch Tracker (every branch besides
-//     main, ahead/behind and its pull request, #github-branch-tracker). The GitHub Tracker had its own page,
+//     main, ahead/behind and its pull request, #github-branch-tracker). Each opens on the overnight copy the deploy writes
+//     (/github-tracker.json, scripts/github-tracker.mjs); Fetch Latest Info asks GitHub live. The GitHub Tracker had its own page,
 //     /github-tracker/, which forwards to #github-tracker here (#526).
 // A link to a card's panel or to a FastTab inside it picks that card (CardSwitch). In the header after Facet Charts; the
 // Project Management tab's Links box and card point to #github-tracker.
@@ -36,6 +37,8 @@ const sw = {
 const goingOut = [sw.mainDoor, sw.livingDoor, sw.livingLight, sw.oven, sw.peeta, sw.kitchenDoor, sw.garage];
 const amGym = [sw.water, sw.peeta, sw.kitchenDoor, sw.garage];
 const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.mainDoor];
+// The GitHub trackers' overnight copy: the deploy writes it every night (scripts/github-tracker.mjs, Deo, 2026-12-19).
+const snapshot = url('/github-tracker.json');
 ---
 
 <Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches.">
@@ -98,9 +101,11 @@ const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.m
       My repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.
     </p>
     <p class="fine">
-      Your browser asks GitHub's public API directly, only when you press a button. Nothing is saved. GitHub allows 60 of
-      these calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two searches, which
-      have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says what it skipped.
+      Each tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no
+      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub
+      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two
+      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says
+      what it skipped.
     </p>
     <div class="trackers">
       <FastTab title="🚦 GitHub Build Tracker" summary="Main branch builds, passing or failing" id="github-build-tracker" open>
@@ -108,21 +113,21 @@ const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.m
           The latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing
           runs, when any main branch is broken.
         </p>
-        <GitHubTracker user="Deovandski" view="builds" />
+        <GitHubTracker user="Deovandski" view="builds" snapshot={snapshot} />
       </FastTab>
       <FastTab title="🔀 GitHub Issue/PR Tracker" summary="Which pull request closes which issue" id="github-issue-pr-tracker">
         <p class="intro">
           Every open issue, with the open pull requests that close it right under it ("Closes #12" in the pull request, the
           way GitHub reads it). Pull requests that close no issue are flagged at the end.
         </p>
-        <GitHubTracker user="Deovandski" view="issues" />
+        <GitHubTracker user="Deovandski" view="issues" snapshot={snapshot} />
       </FastTab>
       <FastTab title="🌿 GitHub Branch Tracker" summary="Every branch besides main, ahead and behind" id="github-branch-tracker">
         <p class="intro">
           Every branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,
           open, merged or closed, if it has one. A merged one is usually safe to delete.
         </p>
-        <GitHubTracker user="Deovandski" view="branches" />
+        <GitHubTracker user="Deovandski" view="branches" snapshot={snapshot} />
       </FastTab>
     </div>
   </section>

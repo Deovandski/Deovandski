@@ -66,7 +66,8 @@ Saving a photo or the roll (.zip) downloads it to your device. Nothing is stored
 **GitHub trackers.** The three GitHub trackers on the Tracker page (`/tracker/`, the GitHub card) ask GitHub's public API
 (`api.github.com`) for my repositories, their latest builds on the main branch, their open issues and pull requests, and their
 branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a
-tracker's Fetch Latest Info. GitHub sees those requests like any visit to github.com (your connection's address and your browser); nothing else
+tracker's Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight
+for this site, read from this website (`github-tracker.json`), so opening it asks nothing of GitHub. GitHub sees those requests like any visit to github.com (your connection's address and your browser); nothing else
 is sent, and nothing is saved.
 
 **Stats for nerds.** The debug page (Settings › DEBUG, `/debug/`) shows what your browser tells the page about itself:

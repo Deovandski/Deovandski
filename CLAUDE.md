@@ -384,12 +384,20 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
 
 ## GitHub trackers (Tracker page, #526)
 
-Deo's own repos (forks left out), live, in three trackers: the FastTabs under the Tracker page's GitHub card, and the first
+Deo's own repos (forks left out), in three trackers: the FastTabs under the Tracker page's GitHub card, and the first
 button in Project Management's Links box. Each is the reusable `GitHubTracker` with a `view`.
 
-- **Nothing until the button:** each tracker has its own "Fetch Latest Info", which makes the visitor's browser call GitHub's
+- **The overnight copy first** (Deo, 2026-12-19: "every day instead of every 30 minutes. Do it overnight"): the deploy runs
+  every night at 09:00 UTC (3 AM Central; `schedule` in `.github/workflows/deploy.yml`) and on every push to main, and before
+  the build `scripts/github-tracker.mjs` asks GitHub with the run's token (1,000 calls an hour) for all three trackers' data
+  and writes `public/github-tracker.json` (gitignored, never committed; with no token it writes nothing). Each tracker shows
+  that copy (`snapshot` prop) the first time it comes into view, with "From the nightly copy, taken …", so a visitor makes no
+  GitHub calls. If GitHub fails that night, the deploy warns and the trackers start empty. The script works out the same
+  things as the component (state per build, which issues a pull request closes, a branch's pull request and ahead/behind):
+  change them together.
+- **Live on the button:** each tracker has its own "Fetch Latest Info", which makes the visitor's browser call GitHub's
   public API with no key (60 calls an hour, 10 searches a minute, per connection). The repo list (to leave forks out) is one
-  call, kept for 10 minutes and shared by the three trackers on the page. Nothing runs at build time and nothing is saved;
+  call, kept for 10 minutes and shared by the three trackers on the page. Nothing the visitor fetches is saved;
   PRIVACY.md says so. Each tracker makes only the calls the hourly limit leaves room for and says what it skipped.
 - **🚦 Build Tracker** (`view="builds"`): each repo's latest Actions runs on its main branch (one call per repo, archived
   ones skipped, about 20). The card on top is green when every main branch with builds passes, red with each failing
