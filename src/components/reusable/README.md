@@ -2480,7 +2480,7 @@ import NavMenu from './reusable/NavMenu.astro';
 
 | Prop | Default | |
 |---|---|---|
-| `items` | (required) | `[{ href, label, current?, badge? }]`. `current` gets `aria-current="page"`, and in the drop-down its label is the button's text. `badge` names a slot (a `StatusBadge`, say) shown after the label in the row and the drop-down, and on the drop-down's closed button, so a phone sees it without opening the menu: `<NavMenu items={[{ href: '/tracker/', label: 'Tracker', badge: 'tracker' }]}><StatusBadge slot="tracker" src="/github-builds.json" /></NavMenu>`. A badged label sits in its own `<span>`, so its translation still matches. |
+| `items` | (required) | `[{ href, label, current?, badge? }]`. `current` gets `aria-current="page"`, and in the drop-down its label is the button's text. `badge` names a slot (a `StatusBadge` with `corner`, say) pinned to the top corner of that item's label, like a phone's unread badge, in the row and in the opened drop-down; the closed drop-down's button shows only the current page (Deo): `<NavMenu items={[{ href: '/tracker/', label: 'Tracker', badge: 'tracker' }]}><StatusBadge slot="tracker" corner src="/github-builds.json" /></NavMenu>`. A badged label sits in its own `<span>`, so its translation still matches. |
 | `label` | `"Main"` | The menu's name for screen readers. |
 | `menu` | `"Menu"` | The button's text when no item is current (a hidden page like /debug/). |
 | `class` | none | Extra class (style it from the parent with `:global(.that-class)`). |
@@ -2512,12 +2512,13 @@ import StatusBadge from './reusable/StatusBadge.astro';
 | `field` | `"failing"` | Where the count is, a dot path. A number counts as itself, a list as its length, `true`/`false` as 1/0. |
 | `ok` | `"All good"` | The words for zero: tooltip and screen-reader text. |
 | `bad` | `"{n} failing"` | The words for more than zero, `{n}` for the count. |
+| `corner` | `false` | Pin it to the top end corner of its nearest positioned parent, half outside it with a ring (`--badge-ring`), like a phone's unread-notification badge. Without it, it sits inline after the text. |
 | `class` | none | Extra class. |
 
 It stays hidden until the file answers with a count, so a local build or an offline visit shows nothing rather than a
 guess. Inside a link its words join the link's name. Its words live in a hidden strings block, so translations reach
-them. Theme with `--badge-ok`, `--badge-bad`, `--badge-on-ok`, `--badge-on-bad` and `--badge-size`. In a `NavMenu`, pass it
-through an item's `badge` slot.
+them. Theme with `--badge-ok`, `--badge-bad`, `--badge-on-ok`, `--badge-on-bad`, `--badge-size` and `--badge-ring`. In a
+`NavMenu`, pass it with `corner` through an item's `badge` slot.
 
 ## HeroCarousel
 

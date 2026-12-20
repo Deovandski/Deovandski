@@ -18,13 +18,16 @@
  *          length, true as 1 and false as 0. Default "failing".
  *   ok     the words for zero: the badge's tooltip and its text for screen readers. Default "All good".
  *   bad    the words for more than zero, with {n} for the count. Default "{n} failing".
+ *   corner pin it to the top corner of its nearest positioned parent (the end corner: right, or left in Arabic), like a
+ *          phone's unread-notification badge, with a ring in the page's background colour. Give the parent
+ *          position: relative. Default false: it sits inline after the text.
  *   class  extra class.
  *
  * Until the file answers, and when it can't be read or has no such count (a local build, offline), the badge stays
  * hidden, so it never shows a guess. Inside a link, its words join the link's name ("Tracker, GitHub builds: all
  * passing"). Words live in a hidden strings block, so the site's translations reach them. Nothing is saved.
  * Theming: --badge-ok (#3ddc84), --badge-bad (#ff4d4d), --badge-on-ok (#070b1f), --badge-on-bad (#fff), --badge-size
- * (1.15em). No animation. Reusable on purpose: no imports, safe several times on a page (the header has two copies of
+ * (1.15em; 15px in a corner), --badge-ring (the corner ring, #070b1f). No animation. Reusable on purpose: no imports, safe several times on a page (the header has two copies of
  * its menu).
  */
 interface Props {
@@ -32,12 +35,13 @@ interface Props {
   field?: string;
   ok?: string;
   bad?: string;
+  corner?: boolean;
   class?: string;
 }
-const { src, field = 'failing', ok = 'All good', bad = '{n} failing', class: className } = Astro.props;
+const { src, field = 'failing', ok = 'All good', bad = '{n} failing', corner = false, class: className } = Astro.props;
 ---
 
-<span class:list={['status-badge', className]} data-status-badge data-src={src} data-field={field} hidden>
+<span class:list={['status-badge', { 'status-badge--corner': corner }, className]} data-status-badge data-src={src} data-field={field} hidden>
   <span class="status-badge__mark" aria-hidden="true"></span>
   <span class="status-badge__sr"></span>
   <span class="status-badge__strings" hidden data-llms-skip><span data-k="ok">{ok}</span><span data-k="bad">{bad}</span></span>
@@ -56,6 +60,21 @@ const { src, field = 'failing', ok = 'All good', bad = '{n} failing', class: cla
     font-size: 0.8em;
     font-weight: 900;
     line-height: 1;
+  }
+  /* Pinned to the parent's top end corner, half outside it, with a ring, like an unread count on a phone's app icon. */
+  .status-badge--corner {
+    --_size: var(--badge-size, 15px);
+    position: absolute;
+    top: calc(var(--_size) * -0.55);
+    inset-inline-end: calc(var(--_size) * -0.8);
+    margin: 0;
+    font-size: calc(var(--_size) * 0.62);
+    box-shadow: 0 0 0 2px var(--badge-ring, #070b1f);
+  }
+  .status-badge--corner.is-bad {
+    box-shadow:
+      0 0 0 2px var(--badge-ring, #070b1f),
+      0 0 8px color-mix(in srgb, var(--badge-bad, #ff4d4d) 60%, transparent);
   }
   .status-badge[hidden] {
     display: none;

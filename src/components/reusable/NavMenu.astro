@@ -23,9 +23,9 @@
  *
  * Props:
  *   items    (required) [{ href, label, current?, badge? }]. `current` marks the page you're on (aria-current="page"); in
- *            the drop-down its label is the button's text. `badge` names a slot whose content (a StatusBadge, say) shows
- *            after the item's label, in the row and in the drop-down, and also on the drop-down's closed button, so a
- *            phone sees it without opening the menu:
+ *            the drop-down its label is the button's text. `badge` names a slot whose content (a StatusBadge with
+ *            `corner`, say) is pinned to the top corner of that item's label, like a phone's unread badge, in the row and
+ *            in the opened drop-down. The closed drop-down's button shows only the current page, never a badge (Deo):
  *              <NavMenu items={[{ href: '/tracker/', label: 'Tracker', badge: 'tracker' }]}>
  *                <StatusBadge slot="tracker" src="/github-builds.json" />
  *              </NavMenu>
@@ -53,7 +53,7 @@ interface Props {
 }
 const { items, label = 'Main', menu = 'Menu', class: cls } = Astro.props;
 const here = items.find((i) => i.current);
-// Each item's badge, rendered once and shown in every copy of the menu (the row, the drop-down and its button).
+// Each item's badge, rendered once and shown in both copies of the links (the row and the drop-down's list).
 const badges: Record<string, string> = {};
 for (const i of items) if (i.badge && Astro.slots.has(i.badge)) badges[i.badge] = await Astro.slots.render(i.badge);
 // A badged item's label goes in its own <span>, so the translations (scripts/i18n.mjs keys each piece of text by its
@@ -69,8 +69,10 @@ const badgeOf = (i: Item) => (i.badge ? badges[i.badge] : undefined);
           <a href={i.href} aria-current={i.current ? 'page' : undefined}>
             {badgeOf(i) ? (
               <>
-                <span class="navmenu__label">{i.label}</span>
-                <Fragment set:html={badgeOf(i)} />
+                <span class="navmenu__badged">
+                  <span class="navmenu__label">{i.label}</span>
+                  <Fragment set:html={badgeOf(i)} />
+                </span>
               </>
             ) : (
               i.label
@@ -83,7 +85,6 @@ const badgeOf = (i: Item) => (i.badge ? badges[i.badge] : undefined);
   <details class="navmenu__drop">
     <summary>
       <span class="navmenu__here">{here ? here.label : menu}</span>
-      {Object.values(badges).map((html) => <Fragment set:html={html} />)}
       <span class="navmenu__caret" aria-hidden="true">▾</span>
     </summary>
     <ul class="navmenu__list">
@@ -93,8 +94,10 @@ const badgeOf = (i: Item) => (i.badge ? badges[i.badge] : undefined);
             <a href={i.href} aria-current={i.current ? 'page' : undefined}>
               {badgeOf(i) ? (
                 <>
-                  <span class="navmenu__label">{i.label}</span>
-                  <Fragment set:html={badgeOf(i)} />
+                  <span class="navmenu__badged">
+                    <span class="navmenu__label">{i.label}</span>
+                    <Fragment set:html={badgeOf(i)} />
+                  </span>
                 </>
               ) : (
                 i.label
@@ -222,6 +225,11 @@ const badgeOf = (i: Item) => (i.badge ? badges[i.badge] : undefined);
     border-radius: 14px;
     background: var(--_surface);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+  /* A badged label: the badge (position: absolute, a StatusBadge with `corner`) is pinned to its top corner. */
+  .navmenu :global(.navmenu__badged) {
+    position: relative;
+    display: inline-block;
   }
   .navmenu__list a {
     padding: 0.7rem 1rem; /* a 44px tap target */
