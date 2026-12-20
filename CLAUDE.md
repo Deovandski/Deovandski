@@ -361,6 +361,10 @@ What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in th
 top (the reusable `CardSwitch`), **🔒 Inspection Check** and **🐙 GitHub**, pick what shows under them (Deo: cards instead of
 plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to a card's panel (`#inspection-check`,
 `#github-tracker`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
+The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
+2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
+`/github-builds.json`, a few bytes the nightly deploy writes beside the GitHub trackers' copy (below). With no such file (a
+local build) it stays hidden. It also shows on the menu's closed drop-down button, so a phone sees it.
 It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
 `public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
 
@@ -390,7 +394,8 @@ button in Project Management's Links box. Each is the reusable `GitHubTracker` w
 - **The overnight copy first** (Deo, 2026-12-19: "every day instead of every 30 minutes. Do it overnight"): the deploy runs
   every night at 09:00 UTC (3 AM Central; `schedule` in `.github/workflows/deploy.yml`) and on every push to main, and before
   the build `scripts/github-tracker.mjs` asks GitHub with the run's token (1,000 calls an hour) for all three trackers' data
-  and writes `public/github-tracker.json` (gitignored, never committed; with no token it writes nothing). Each tracker shows
+  and writes `public/github-tracker.json`, plus `public/github-builds.json` (just the failing-build count, for the header's
+  Tracker badge; both gitignored, never committed; with no token it writes nothing). Each tracker shows
   that copy (`snapshot` prop) the first time it comes into view, with "From the nightly copy, taken …", so a visitor makes no
   GitHub calls. If GitHub fails that night, the deploy warns and the trackers start empty. The script works out the same
   things as the component (state per build, which issues a pull request closes, a branch's pull request and ahead/behind):

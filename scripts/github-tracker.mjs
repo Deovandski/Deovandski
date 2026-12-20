@@ -2,7 +2,8 @@
 // Do it overnight." The deploy runs this before the build, every night (and on every push to main), with the Actions token
 // (1,000 calls an hour, where a visitor's browser gets 60), and writes public/github-tracker.json. The three GitHub
 // trackers read that file from this site the first time they show, so a visitor makes no GitHub calls at all; their
-// Fetch Latest Info button still asks GitHub live.
+// Fetch Latest Info button still asks GitHub live. Beside it goes github-builds.json, a few bytes saying how many repos
+// have a failing main-branch build, for the header's Tracker badge.
 //
 //   GITHUB_TOKEN=… node scripts/github-tracker.mjs [out]    default out: public/github-tracker.json
 //
@@ -151,6 +152,10 @@ async function main() {
   const snapshot = { version: 1, user: USER, fetched: new Date().toISOString(), repos: repos.map(slimRepo), builds, issues, pulls, branches };
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, `${JSON.stringify(snapshot)}\n`);
+  // The header's Tracker badge (StatusBadge, on every page) reads only this small summary, not the whole copy.
+  const failing = builds.filter((b) => b.state === 'fail');
+  const summary = { fetched: snapshot.fetched, failing: failing.length, checked: builds.filter((b) => b.state !== 'skipped').length, failingRepos: failing.map((b) => b.repo.name) };
+  writeFileSync(resolve(dirname(OUT), 'github-builds.json'), `${JSON.stringify(summary)}\n`);
   console.log(
     `github-tracker: ${repos.length} repos, ${builds.filter((b) => b.state === 'fail').length} failing builds, ${issues.length} issues, ${pulls.length} pull requests, ${branches.length} branches; ${calls} calls → ${OUT}`,
   );
