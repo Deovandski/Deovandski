@@ -1,17 +1,24 @@
 ---
-// Tracker (/tracker/, #554): what Deo tracks outside his head, as FastTabs.
-//   - Inspection check: Deo's Going out, AM Gym and Sleep checklists (a PillSwitch over three reusable SlideChecklists,
-//     numbered and run in order), saved in this browser only (`inspection-check:going-out`, `inspection-check:am-gym`,
-//     `inspection-check:sleep`). Life Architect's life hack #4, Externalize your conscience, is the why. It's the first
+// Tracker (/tracker/, #554): what Deo tracks outside his head. Two cards on top (the reusable CardSwitch) pick what shows
+// under them:
+//   - 🔒 Inspection Check (picked by default, #inspection-check): Deo's Going out, AM Gym and Sleep checklists (a
+//     PillSwitch over three reusable SlideChecklists, numbered and run in order), saved in this browser only
+//     (`inspection-check:going-out`, `inspection-check:am-gym`, `inspection-check:sleep`). Life Architect's life hack #4,
+//     Externalize your conscience, is the why. Its card shows today's count for the checklist on screen. It's the first
 //     shortcut in the installed app's long-press menu (manifest.webmanifest.ts), and the page works offline (public/sw.js).
-//   - GitHub Tracker: every open issue and pull request across Deo's own repos, live from GitHub (the reusable
-//     GitHubTracker, #526). It had its own page, /github-tracker/, which now forwards to #github-tracker here.
-// In the header after Facet Charts; the Project Management tab's Links box and card point to #github-tracker.
+//   - 🐙 GitHub (#github-tracker): three FastTabs over the reusable GitHubTracker, one view each, live from GitHub: the
+//     Build Tracker (main branch builds, #github-build-tracker), the Issue/PR Tracker (which open pull request closes which
+//     open issue, and the ones that close none, #github-issue-pr-tracker) and the Branch Tracker (every branch besides
+//     main, ahead/behind and its pull request, #github-branch-tracker). The GitHub Tracker had its own page,
+//     /github-tracker/, which forwards to #github-tracker here (#526).
+// A link to a card's panel or to a FastTab inside it picks that card (CardSwitch). In the header after Facet Charts; the
+// Project Management tab's Links box and card point to #github-tracker.
 import Base from '../layouts/Base.astro';
 import FastTab from '../components/reusable/FastTab.astro';
 import SlideChecklist from '../components/reusable/SlideChecklist.astro';
 import GitHubTracker from '../components/reusable/GitHubTracker.astro';
 import PillSwitch from '../components/reusable/PillSwitch.astro';
+import CardSwitch from '../components/reusable/CardSwitch.astro';
 import { url } from '../lib/url';
 
 // Deo's checklists (#554; AM Gym is #584), run in order like an aviation checklist. Each keeps its own record; a switch's `id` keys
@@ -31,65 +38,104 @@ const amGym = [sw.water, sw.peeta, sw.kitchenDoor, sw.garage];
 const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.mainDoor];
 ---
 
-<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.">
+<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches.">
   <h1>Tracker</h1>
   <p class="lede">What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.</p>
 
-  <div class="trackers">
-    <FastTab title="🔒 Inspection check" summary="Before I go out, hit the gym or go to sleep" id="inspection-check" open keepSummary>
-      <p class="intro">
-        Every time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a
-        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the
-        garage is closed, I look instead of guessing. Why I do it is
-        <a href={url('/hacks/#hacks-externalize-your-conscience')}>life hack #4, Externalize your conscience</a>.
-      </p>
-      <PillSwitch
-        label="Which checklist"
-        options={[
-          { id: 'inspection-tab-going-out', controls: 'inspection-going-out', label: '🚪 Going out' },
-          { id: 'inspection-tab-am-gym', controls: 'inspection-am-gym', label: '🏋️ AM Gym' },
-          { id: 'inspection-tab-sleep', controls: 'inspection-sleep', label: '🌙 Sleep' },
-        ]}
-      />
-      <div id="inspection-going-out" role="tabpanel" aria-labelledby="inspection-tab-going-out" class="checklist-panel">
-        <SlideChecklist saveKey="inspection-check:going-out" note={false} numbered groups={[{ items: goingOut }]} />
-      </div>
-      <div id="inspection-am-gym" role="tabpanel" aria-labelledby="inspection-tab-am-gym" class="checklist-panel" hidden>
-        <SlideChecklist saveKey="inspection-check:am-gym" note={false} numbered groups={[{ items: amGym }]} />
-      </div>
-      <div id="inspection-sleep" role="tabpanel" aria-labelledby="inspection-tab-sleep" class="checklist-panel" hidden>
-        <SlideChecklist saveKey="inspection-check:sleep" note={false} numbered groups={[{ items: sleep }]} />
-      </div>
-      <p class="fine">
-        It's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app
-        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful
-        too, use it, or clone the repo and tweak it for you.
-      </p>
-    </FastTab>
+  <CardSwitch
+    label="Which tracker"
+    options={[
+      {
+        id: 'tracker-card-inspection',
+        controls: 'inspection-check',
+        icon: '🔒',
+        title: 'Inspection Check',
+        text: 'Before I go out, hit the gym or go to sleep',
+      },
+      {
+        id: 'tracker-card-github',
+        controls: 'github-tracker',
+        icon: '🐙',
+        title: 'GitHub',
+        text: 'Builds, issues and pull requests, and branches, live',
+      },
+    ]}
+  />
 
-    <FastTab title="🐙 GitHub Tracker" summary="Open issues, pull requests and builds, live" id="github-tracker">
-      <p class="intro">
-        Everything still open across my repos, straight from GitHub. Press Fetch Latest Info and watch the calls go out. Then
-        a card tells you if any repo's main branch has a failing build, and below it come the repos with open issues and the
-        repos with open pull requests.
-      </p>
-      <p class="fine">
-        Your browser asks GitHub's public API directly, only when you press the button. Nothing is saved. GitHub allows 60 of
-        these calls an hour per connection, and one fetch uses about 25, so it's good for two fetches an hour.
-      </p>
-      <GitHubTracker user="Deovandski" />
-    </FastTab>
-  </div>
+  <section id="inspection-check" role="tabpanel" aria-labelledby="tracker-card-inspection" class="tracker-panel">
+    <p class="intro">
+      Every time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a
+      switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the
+      garage is closed, I look instead of guessing. Why I do it is
+      <a href={url('/hacks/#hacks-externalize-your-conscience')}>life hack #4, Externalize your conscience</a>.
+    </p>
+    <PillSwitch
+      label="Which checklist"
+      options={[
+        { id: 'inspection-tab-going-out', controls: 'inspection-going-out', label: '🚪 Going out' },
+        { id: 'inspection-tab-am-gym', controls: 'inspection-am-gym', label: '🏋️ AM Gym' },
+        { id: 'inspection-tab-sleep', controls: 'inspection-sleep', label: '🌙 Sleep' },
+      ]}
+    />
+    <div id="inspection-going-out" role="tabpanel" aria-labelledby="inspection-tab-going-out" class="checklist-panel">
+      <SlideChecklist saveKey="inspection-check:going-out" note={false} numbered groups={[{ items: goingOut }]} />
+    </div>
+    <div id="inspection-am-gym" role="tabpanel" aria-labelledby="inspection-tab-am-gym" class="checklist-panel" hidden>
+      <SlideChecklist saveKey="inspection-check:am-gym" note={false} numbered groups={[{ items: amGym }]} />
+    </div>
+    <div id="inspection-sleep" role="tabpanel" aria-labelledby="inspection-tab-sleep" class="checklist-panel" hidden>
+      <SlideChecklist saveKey="inspection-check:sleep" note={false} numbered groups={[{ items: sleep }]} />
+    </div>
+    <p class="fine">
+      It's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app
+      installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful
+      too, use it, or clone the repo and tweak it for you.
+    </p>
+  </section>
+
+  <section id="github-tracker" role="tabpanel" aria-labelledby="tracker-card-github" class="tracker-panel" hidden>
+    <p class="intro">
+      My repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.
+    </p>
+    <p class="fine">
+      Your browser asks GitHub's public API directly, only when you press a button. Nothing is saved. GitHub allows 60 of
+      these calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two searches, which
+      have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says what it skipped.
+    </p>
+    <div class="trackers">
+      <FastTab title="🚦 GitHub Build Tracker" summary="Main branch builds, passing or failing" id="github-build-tracker" open>
+        <p class="intro">
+          The latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing
+          runs, when any main branch is broken.
+        </p>
+        <GitHubTracker user="Deovandski" view="builds" />
+      </FastTab>
+      <FastTab title="🔀 GitHub Issue/PR Tracker" summary="Which pull request closes which issue" id="github-issue-pr-tracker">
+        <p class="intro">
+          Every open issue, with the open pull requests that close it right under it ("Closes #12" in the pull request, the
+          way GitHub reads it). Pull requests that close no issue are flagged at the end.
+        </p>
+        <GitHubTracker user="Deovandski" view="issues" />
+      </FastTab>
+      <FastTab title="🌿 GitHub Branch Tracker" summary="Every branch besides main, ahead and behind" id="github-branch-tracker">
+        <p class="intro">
+          Every branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,
+          open, merged or closed, if it has one. A merged one is usually safe to delete.
+        </p>
+        <GitHubTracker user="Deovandski" view="branches" />
+      </FastTab>
+    </div>
+  </section>
 </Base>
 
 <script>
-  // The Inspection check's header shows today's count for the checklist on screen ("2 of 6 done today"), in the
-  // checklist's own words; picking the other checklist shows its count.
+  // The Inspection Check card shows today's count for the checklist on screen ("2 of 6 done today"), in the checklist's
+  // own words; picking another checklist shows its count.
   const counts = new Map<Element, string>();
   function showCount() {
     const panel = document.querySelector('#inspection-check .checklist-panel:not([hidden])');
     const text = panel && counts.get(panel);
-    const summary = document.querySelector('#inspection-check [data-fasttab-summary]');
+    const summary = document.querySelector('#tracker-card-inspection [data-card-summary]');
     if (summary && text) summary.textContent = text;
   }
   document.addEventListener('slidechecklist:change', (e) => {
@@ -99,6 +145,12 @@ const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.m
     showCount();
   });
   document.addEventListener('switch:change', showCount);
+
+  // Picking a card puts its panel in the address, so a shared or reloaded link opens the same card.
+  document.addEventListener('cardswitch:change', (e) => {
+    const d = (e as CustomEvent<{ controls: string; source: string }>).detail;
+    if (d?.source === 'user' && d.controls) history.replaceState(null, '', `#${d.controls}`);
+  });
 </script>
 
 <style>
@@ -106,6 +158,9 @@ const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.m
     font-size: var(--step-1);
     line-height: 1.45;
     max-width: 44rem;
+  }
+  .tracker-panel {
+    margin-top: 0.5rem;
   }
   .trackers {
     margin-top: 1.5rem;

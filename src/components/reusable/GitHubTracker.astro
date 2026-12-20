@@ -1,32 +1,49 @@
 ---
 /**
- * GitHubTracker: everything open across one GitHub account's repos, on demand (#526). Nothing is fetched until the
- * visitor presses "Fetch Latest Info"; then the browser asks GitHub's public API, and a debug-style terminal logs every
- * call as it happens (address, status, time taken, items, the rate limit left). When it's done, a card on top says whether
- * any repo's main branch has a failing build (green when none, red with each failing workflow and a link to its run), and
- * two tree lists show:
- * the repos with open issues, then the repos with open pull requests, each repo a branch (with its count) and each
- * issue or pull request a leaf (number, title, labels, draft, last update), linking to GitHub.
+ * GitHubTracker: one GitHub account's repos, live and on demand (#526), in one of three views (the Tracker page's three
+ * GitHub FastTabs). Nothing is fetched until the visitor presses "Fetch Latest Info"; then the browser asks GitHub's
+ * public API, and a debug-style terminal logs every call as it happens (address, status, time taken, items, the rate
+ * limit left).
+ *
+ *   view="builds"    Build Tracker: a card on top says whether any repo's main branch has a failing build (green when
+ *                    none, red with each failing workflow and a link to its run), then a tree of every repo, each
+ *                    workflow's latest run on the main branch a leaf (state, run number, when, linking to the run).
+ *   view="issues"    Issue/PR Tracker: a tree of the repos with open issues, each issue a leaf with the open pull
+ *                    requests that close it under it; then, at the end, the open pull requests that close no issue.
+ *   view="branches"  Branch Tracker: every branch besides the main one, per repo, with how far it is ahead of and behind
+ *                    main and the pull request it belongs to (open, draft, merged or closed), if any.
  *
  *   ---
  *   import GitHubTracker from './reusable/GitHubTracker.astro';
  *   ---
- *   <GitHubTracker user="Deovandski" />
+ *   <GitHubTracker user="Deovandski" view="builds" />
+ *   <GitHubTracker user="Deovandski" view="issues" />
+ *   <GitHubTracker user="Deovandski" view="branches" />
  *
  * Props:
  *   user   the GitHub account whose own repos are tracked (forks left out). Default "Deovandski".
+ *   view   "builds", "issues" or "branches". Default "builds".
  *   forks  count forks too. Default false.
  *   class  extra class.
  *
  * The calls (no key, so GitHub allows 60 an hour, and 10 searches a minute, per visitor):
- *   1. GET /users/{user}/repos?type=owner&per_page=100 (page by page): the repos, to leave forks out;
- *   2. GET /repos/{repo}/actions/runs?branch={default branch}&per_page=30, one per repo (archived ones skipped), four at a
- *      time: each workflow's latest run on the main branch. A repo fails when any workflow's latest finished run failed
- *      (failure, timed out, couldn't start); one still running shows as running. Only as many repos as the hourly limit
- *      leaves room for are checked, and the card says how many weren't;
- *   3. GET /search/issues?q=user:{user}+is:issue+is:open (page by page, 100 each): every open issue;
- *   4. the same with is:pr: every open pull request.
- * About 25 calls for 21 repos.
+ *   every view  GET /users/{user}/repos?type=owner&per_page=100 (page by page): the repos, to leave forks out. Kept for
+ *               10 minutes and shared by every tracker on the page, so the second tracker you fetch doesn't ask again.
+ *   builds      GET /repos/{repo}/actions/runs?branch={default branch}&per_page=30, one per repo (archived ones skipped),
+ *               four at a time: each workflow's latest run on the main branch. A repo fails when any workflow's latest
+ *               finished run failed (failure, timed out, couldn't start); one still running shows as running. About 20
+ *               calls for 21 repos.
+ *   issues      GET /search/issues?q=user:{user}+is:issue+is:open, then the same with is:pr (page by page, 100 each; the
+ *               search limit is separate, so this view costs one call of the hourly 60). A pull request belongs to an
+ *               issue when its description closes it the way GitHub reads it: "Closes #12", "fixes owner/repo#12",
+ *               "Resolves https://github.com/owner/repo/issues/12" (close, closes, closed, fix, fixes, fixed, resolve,
+ *               resolves, resolved). One that closes nothing goes in the list at the end.
+ *   branches    GET /repos/{repo}/branches, one per repo (archived ones skipped); for each repo with branches besides
+ *               main, GET /repos/{repo}/pulls?state=all (its 100 latest pull requests, to find each branch's), and
+ *               GET /repos/{repo}/pulls?state=all&head={owner}:{branch} for an older branch that isn't among them; then
+ *               GET /repos/{repo}/compare/{main}...{branch} per branch, for ahead and behind. About 40 calls for 21 repos
+ *               and 15 branches.
+ * Each view only makes as many calls as the hourly limit leaves room for (keeping one spare), and says what it skipped.
  * Nothing is saved, and nothing but those requests leaves the page. A limit that's used up says when to try again.
  *
  * Words the visitor reads live in the hidden `.ght__strings` (so a translated page translates them); the log is machine
@@ -34,74 +51,151 @@
  * Accessible: a real button, the log is role="log" (polite), the trees are nested lists inside <details> (keyboard
  * and screen readers know them), and the status line is aria-live. No motion besides a blinking cursor while it
  * works, which reduced motion stops.
- * Theming: --ght-accent (#39c5bb), --ght-ink (#e6edf3), --ght-muted (#9aa8bb), --ght-line (tree lines), --ght-term-bg
- * (#000), --ght-term-ink (#39ff14), --ght-term-dim (#1f9e0e), --ght-term-amber (#ffb000), --ght-term-warn (#ff4d4d):
- * the terminal uses the same colours as TerminalScreen (/debug/).
- * Reusable on purpose: no imports, safe several times on a page.
+ * Theming: --ght-accent (#39c5bb), --ght-ink (#e6edf3), --ght-muted (#9aa8bb), --ght-line (tree lines), --ght-ok
+ * (#3ddc84), --ght-bad (#ff4d4d), --ght-warn (#ffb000), --ght-term-bg (#000), --ght-term-ink (#39ff14), --ght-term-dim
+ * (#1f9e0e), --ght-term-amber (#ffb000), --ght-term-warn (#ff4d4d): the terminal uses the same colours as
+ * TerminalScreen (/debug/).
+ * Reusable on purpose: no imports, safe several times on a page (the three views share one page on /tracker/).
  */
+type View = 'builds' | 'issues' | 'branches';
 interface Props {
   user?: string;
+  view?: View;
   forks?: boolean;
   class?: string;
 }
-const { user = 'Deovandski', forks = false, class: className } = Astro.props;
-const strings: Record<string, string> = {
+const { user = 'Deovandski', view = 'builds', forks = false, class: className } = Astro.props;
+const common: Record<string, string> = {
   fetching: 'Asking GitHub…',
   done: 'Up to date as of {time}.',
   failed: 'GitHub didn’t answer. Check your connection and try again.',
   limited: 'GitHub’s limit for this connection is used up. Try again after {time}.',
-  issuesSummary: '{items} open issues in {repos} repos',
-  pullsSummary: '{items} open pull requests in {repos} repos',
-  noIssues: 'No open issues anywhere. Nice.',
-  noPulls: 'No open pull requests anywhere.',
   draft: 'Draft',
-  buildsOk: 'Every main branch with builds is passing.',
-  buildsBad: '{n} repos have a failing build on their main branch.',
-  buildsBadOne: '1 repo has a failing build on its main branch.',
-  buildsNone: 'None of the repos run builds on GitHub Actions.',
-  passing: '{n} passing',
-  failing: '{n} failing',
-  running: '{n} running',
-  noBuilds: '{n} without builds',
-  notChecked: '{n} not checked: GitHub’s hourly limit ran low.',
-  run: 'run #{n}',
   updated: 'updated {when}',
 };
+const byView: Record<View, Record<string, string>> = {
+  builds: {
+    buildsOk: 'Every main branch with builds is passing.',
+    buildsBad: '{n} repos have a failing build on their main branch.',
+    buildsBadOne: '1 repo has a failing build on its main branch.',
+    buildsNone: 'None of the repos run builds on GitHub Actions.',
+    passing: '{n} passing',
+    failing: '{n} failing',
+    running: '{n} running',
+    noBuilds: '{n} without builds',
+    notChecked: '{n} not checked: GitHub’s hourly limit ran low.',
+    run: 'run #{n}',
+    statePass: 'Passing',
+    stateFail: 'Failing',
+    stateRunning: 'Running',
+    stateNone: 'No builds',
+    stateSkipped: 'Not checked',
+    reposSummary: '{repos} repos, main branch of each',
+  },
+  issues: {
+    issuesSummary: '{items} open issues in {repos} repos',
+    noIssues: 'No open issues anywhere. Nice.',
+    linked: '{n} with a pull request',
+    waiting: '{n} without one yet',
+    noPr: 'No pull request yet',
+    notOpen: 'Not an open issue here: closed, or in a repo this tracker doesn’t follow.',
+    orphansSummary: '{items} open pull requests in {repos} repos close no issue.',
+    noOrphans: 'Every open pull request closes an issue.',
+  },
+  branches: {
+    branchesSummary: '{items} branches besides main in {repos} repos',
+    noBranches: 'No branches besides main anywhere.',
+    ahead: '{n} ahead',
+    behind: '{n} behind',
+    even: 'even with {base}',
+    notCompared: 'not compared',
+    prOpen: 'Open',
+    prMerged: 'Merged',
+    prClosed: 'Closed',
+    noPr: 'No pull request',
+    withOpen: '{n} with an open pull request',
+    withDone: '{n} whose pull request is merged or closed',
+    withoutPr: '{n} without a pull request',
+    skipped: '{n} not checked: GitHub’s hourly limit ran low.',
+  },
+};
+const strings = { ...common, ...byView[view] };
+const id = (part: string) => `ght-${user}-${view}-${part}`;
 ---
 
-<div class:list={['ght', className]} data-ght data-user={user} data-forks={forks ? '1' : '0'}>
+<div class:list={['ght', className]} data-ght data-user={user} data-view={view} data-forks={forks ? '1' : '0'}>
   <div class="ght__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
   <div class="ght__bar">
     <button type="button" class="ght__fetch"><span aria-hidden="true">⟳</span> Fetch Latest Info</button>
     <p class="ght__status" aria-live="polite"></p>
   </div>
-  <section class="ght__builds" aria-labelledby={`ght-${user}-builds`} hidden>
-    <h2 id={`ght-${user}-builds`}><span aria-hidden="true">🚦</span> Main branch builds</h2>
-    <div class="ght__card">
-      <span class="ght__card-icon" aria-hidden="true"></span>
-      <div class="ght__card-body">
-        <p class="ght__card-head"></p>
-        <p class="ght__chips"></p>
-        <ul class="ght__fails"></ul>
-      </div>
-    </div>
-  </section>
+  {
+    view === 'builds' && (
+      <section class="ght__builds" aria-labelledby={id('card')} hidden>
+        <h2 id={id('card')}>
+          <span aria-hidden="true">🚦</span> Main branch builds
+        </h2>
+        <div class="ght__card">
+          <span class="ght__card-icon" aria-hidden="true" ></span>
+          <div class="ght__card-body">
+            <p class="ght__card-head" ></p>
+            <p class="ght__chips" ></p>
+            <ul class="ght__fails" ></ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
   <div class="ght__term" hidden>
     <div class="ght__term-bar" aria-hidden="true" translate="no">
       <span class="ght__dot"></span><span class="ght__dot"></span><span class="ght__dot"></span><span>api.github.com — debug</span>
     </div>
     <ol class="ght__log" role="log" aria-label="API calls" translate="no" dir="ltr" data-llms-skip></ol>
   </div>
-  <section class="ght__section" data-kind="issues" aria-labelledby={`ght-${user}-issues`} hidden>
-    <h2 id={`ght-${user}-issues`}><span aria-hidden="true">🐞</span> Repos with open issues</h2>
-    <p class="ght__summary"></p>
-    <ul class="ght__tree"></ul>
-  </section>
-  <section class="ght__section" data-kind="pulls" aria-labelledby={`ght-${user}-pulls`} hidden>
-    <h2 id={`ght-${user}-pulls`}><span aria-hidden="true">🔀</span> Repos with open pull requests</h2>
-    <p class="ght__summary"></p>
-    <ul class="ght__tree"></ul>
-  </section>
+  {
+    view === 'builds' && (
+      <section class="ght__section" data-kind="repos" aria-labelledby={id('repos')} hidden>
+        <h2 id={id('repos')}>
+          <span aria-hidden="true">🏗️</span> Every repo’s latest builds
+        </h2>
+        <p class="ght__summary" ></p>
+        <ul class="ght__tree" ></ul>
+      </section>
+    )
+  }
+  {
+    view === 'issues' && (
+      <>
+        <section class="ght__section" data-kind="issues" aria-labelledby={id('issues')} hidden>
+          <h2 id={id('issues')}>
+            <span aria-hidden="true">🐞</span> Open issues and the pull requests that close them
+          </h2>
+          <p class="ght__summary" ></p>
+          <p class="ght__chips" ></p>
+          <ul class="ght__tree" ></ul>
+        </section>
+        <section class="ght__section" data-kind="orphans" aria-labelledby={id('orphans')} hidden>
+          <h2 id={id('orphans')}>
+            <span aria-hidden="true">🚩</span> Pull requests with no linked issue
+          </h2>
+          <p class="ght__summary" ></p>
+          <ul class="ght__tree" ></ul>
+        </section>
+      </>
+    )
+  }
+  {
+    view === 'branches' && (
+      <section class="ght__section" data-kind="branches" aria-labelledby={id('branches')} hidden>
+        <h2 id={id('branches')}>
+          <span aria-hidden="true">🌿</span> Branches besides main
+        </h2>
+        <p class="ght__summary" ></p>
+        <p class="ght__chips" ></p>
+        <ul class="ght__tree" ></ul>
+      </section>
+    )
+  }
 </div>
 
 <style>
@@ -392,6 +486,57 @@ const strings: Record<string, string> = {
     color: var(--_ink);
     background: color-mix(in srgb, var(--_c, transparent) 22%, transparent);
   }
+  /* Build Tracker: a state mark before each repo's name. */
+  .ght__tree :global(.ght__state) {
+    flex: none;
+    width: 1.2em;
+    text-align: center;
+    color: var(--_muted);
+  }
+  .ght__tree :global(.ght__state.is-pass) {
+    color: var(--ght-ok, #3ddc84);
+  }
+  .ght__tree :global(.ght__state.is-fail) {
+    color: var(--ght-bad, #ff4d4d);
+  }
+  .ght__tree :global(.ght__state.is-run) {
+    color: var(--ght-warn, #ffb000);
+  }
+  .ght__tree :global(.ght__label.is-pass) {
+    --_c: var(--ght-ok, #3ddc84);
+  }
+  .ght__tree :global(.ght__label.is-fail) {
+    --_c: var(--ght-bad, #ff4d4d);
+  }
+
+  /* Issue/PR Tracker: the pull requests that close an issue hang under it, one more level in. */
+  .ght__tree :global(.ght__prs) {
+    list-style: none;
+    margin: 0.3rem 0 0 0.4rem;
+    padding: 0 0 0 0.8rem;
+    border-inline-start: 2px solid color-mix(in srgb, var(--_accent) 55%, transparent);
+  }
+  .ght__tree :global(.ght__prs > li) {
+    padding: 0.15rem 0;
+  }
+  .ght__tree :global(.is-ghost > .ght__num) {
+    font-style: italic;
+  }
+  .ght__section.is-flagged h2 {
+    color: var(--ght-warn, #ffb000);
+  }
+  .ght__section .ght__chips {
+    margin: -0.5rem 0 1rem;
+  }
+  .ght__chips :global(.is-warn) {
+    border-color: var(--ght-warn, #ffb000);
+    color: var(--ght-warn, #ffb000);
+  }
+  /* Branch Tracker: a pull request's link sits in the line under the branch. */
+  .ght__tree :global(.ght__meta a) {
+    margin-inline-end: 0.35rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ght__tree :global(summary::before) {
       transition: none;
@@ -400,25 +545,66 @@ const strings: Record<string, string> = {
 </style>
 
 <script>
+  type Label = { name: string; color: string };
   type Item = {
     number: number;
     title: string;
     html_url: string;
     repository_url: string;
     updated_at: string;
+    body?: string | null;
     draft?: boolean;
-    labels: { name: string; color: string }[];
+    labels: Label[];
   };
-  type Repo = { full_name: string; name: string; fork: boolean; archived: boolean; default_branch: string };
+  type Repo = { full_name: string; name: string; fork: boolean; archived: boolean; default_branch: string; html_url: string };
   type Run = { id: number; run_number: number; name: string; workflow_id: number; status: string; conclusion: string | null; html_url: string; created_at: string };
-  type Build = { repo: Repo; state: 'pass' | 'fail' | 'running' | 'none'; fails: Run[] };
+  type Build = { repo: Repo; state: 'pass' | 'fail' | 'running' | 'none' | 'skipped'; runs: Run[]; fails: Run[] };
+  type Pull = { number: number; title: string; html_url: string; state: string; draft?: boolean; merged_at: string | null; updated_at: string; head: { ref: string; repo: { full_name: string } | null } };
+  type Branch = { repo: Repo; name: string; ahead?: number; behind?: number; pr?: Pull };
   const API = 'https://api.github.com';
   const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
+  const az = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' });
+
+  // Shared by every tracker on the page: the core API's calls left this hour (searches have their own, separate limit),
+  // and each account's repo list for 10 minutes, so fetching a second tracker doesn't ask for the repos again.
+  const shared = { remaining: 60, repos: new Map<string, { at: number; list: Promise<Repo[]> }>() };
+  const REPOS_FOR = 10 * 60_000;
+
+  class Limited extends Error {
+    constructor(public reset: Date) {
+      super('rate limited');
+    }
+  }
+
+  // Run fn over items, four at a time.
+  async function pool<T, R>(items: T[], fn: (item: T) => Promise<R>) {
+    const out: R[] = [];
+    let next = 0;
+    const worker = async () => {
+      while (next < items.length) out.push(await fn(items[next++]));
+    };
+    await Promise.all(Array.from({ length: Math.min(4, items.length) }, worker));
+    return out;
+  }
+
+  // GitHub's closing keywords in a pull request's description: "Closes #12", "fixes owner/repo#12",
+  // "resolved: https://github.com/owner/repo/issues/12". Returns "owner/repo#12" keys, lower case.
+  const CLOSES =
+    /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b:?\s+(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/(\d+)|(?:([\w.-]+\/[\w.-]+))?#(\d+))/gi;
+  function closes(body: string | null | undefined, repo: string) {
+    const keys = new Set<string>();
+    for (const m of (body ?? '').replace(/<!--[\s\S]*?-->/g, '').matchAll(CLOSES)) {
+      const r = m[1] ?? m[3] ?? repo;
+      keys.add(`${r.toLowerCase()}#${m[2] ?? m[4]}`);
+    }
+    return [...keys];
+  }
 
   function setup(root: HTMLElement) {
     if (root.dataset.ghtReady) return;
     root.dataset.ghtReady = '1';
     const user = root.dataset.user || 'Deovandski';
+    const view = root.dataset.view || 'builds';
     const withForks = root.dataset.forks === '1';
     const msg = (key: string, vars: Record<string, string | number> = {}) =>
       (root.querySelector(`.ght__strings [data-k="${key}"]`)?.textContent ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
@@ -428,26 +614,38 @@ const strings: Record<string, string> = {
     const term = root.querySelector<HTMLElement>('.ght__term')!;
     const log = root.querySelector<HTMLOListElement>('.ght__log')!;
 
+    // A small element maker: el('span', 'ght__meta', 'text').
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+    const link = (href: string, text: string, cls = '') => {
+      const a = el('a', cls, text);
+      a.href = href;
+      a.translate = false; // names and titles come from GitHub as written
+      return a;
+    };
+    const tag = (text: string, color = '', translate = true) => {
+      const t = el('span', 'ght__label', text);
+      if (!translate) t.translate = false;
+      if (/^[0-9a-f]{6}$/i.test(color)) t.style.setProperty('--_c', `#${color}`);
+      return t;
+    };
+    const chips = (target: Element, list: [string, string][]) =>
+      target.replaceChildren(...list.map(([cls, text]) => el('span', cls, text)));
+
     const stamp = () => new Date().toISOString().slice(11, 23);
     const line = (text: string, cls = '') => {
-      const li = document.createElement('li');
-      li.textContent = text;
-      if (cls) li.className = cls;
+      const li = el('li', cls, text);
       log.append(li);
       log.scrollTop = log.scrollHeight;
       return li;
     };
-    // The core API's calls left this hour (searches have their own, separate limit).
-    let remaining = 60;
     const left = (r: Response) => `rate ${r.headers.get('x-ratelimit-remaining') ?? '?'}/${r.headers.get('x-ratelimit-limit') ?? '?'} left`;
 
-    class Limited extends Error {
-      constructor(public reset: Date) {
-        super('rate limited');
-      }
-    }
-
-    // One GET, logged before and after. Returns the JSON and the response (for paging).
+    // One GET, logged before and after. Returns the JSON.
     async function get(path: string) {
       const busy = line(`${stamp()}  > GET ${API}${path}`, 'is-busy');
       const t0 = performance.now();
@@ -464,121 +662,61 @@ const strings: Record<string, string> = {
       if (r.status === 403 || r.status === 429) {
         const reset = new Date(Number(r.headers.get('x-ratelimit-reset') || 0) * 1000 || Date.now() + 60_000);
         line(`${stamp()}  < ${r.status} ${r.statusText || 'Forbidden'} · ${ms} ms · ${left(r)} · resets ${reset.toLocaleTimeString()}`, 'is-warn');
+        if (!path.startsWith('/search/')) shared.remaining = 0;
         throw new Limited(reset);
       }
       if (!r.ok) {
         line(`${stamp()}  < ${r.status} ${r.statusText} · ${ms} ms`, 'is-warn');
         throw new Error(`${r.status}`);
       }
-      if (!path.startsWith('/search/')) remaining = Number(r.headers.get('x-ratelimit-remaining') ?? remaining);
+      if (!path.startsWith('/search/')) shared.remaining = Number(r.headers.get('x-ratelimit-remaining') ?? shared.remaining);
       const data = await r.json();
-      const n = Array.isArray(data) ? data.length : (data.items?.length ?? data.workflow_runs?.length ?? 0);
+      const n = Array.isArray(data) ? data.length : (data.items?.length ?? data.workflow_runs?.length ?? data.commits?.length ?? 0);
       const total = !Array.isArray(data) && typeof data.total_count === 'number' && data.items ? ` of ${data.total_count}` : '';
-      line(`${stamp()}  < ${r.status} OK · ${ms} ms · ${n}${total} items · ${left(r)}`, 'is-dim');
-      return { data, r };
+      const extra = !Array.isArray(data) && typeof data.ahead_by === 'number' ? ` · ${data.ahead_by} ahead, ${data.behind_by} behind` : ` · ${n}${total} items`;
+      line(`${stamp()}  < ${r.status} OK · ${ms} ms${extra} · ${left(r)}`, 'is-dim');
+      return data;
     }
+    // How many more core calls fit this hour, keeping one spare.
+    const room = (want: number) => Math.max(0, Math.min(want, shared.remaining - 1));
 
     async function repos() {
-      const out: Repo[] = [];
-      for (let page = 1; page <= 10; page++) {
-        const { data } = await get(`/users/${encodeURIComponent(user)}/repos?type=owner&sort=full_name&per_page=100&page=${page}`);
-        out.push(...data);
-        if (data.length < 100) break;
+      const key = user.toLowerCase();
+      const hit = shared.repos.get(key);
+      if (hit && Date.now() - hit.at < REPOS_FOR) {
+        line(`   using the repo list fetched ${Math.round((Date.now() - hit.at) / 1000)} s ago on this page`, 'is-dim');
+        return hit.list;
       }
-      return out;
+      const list = (async () => {
+        const out: Repo[] = [];
+        for (let page = 1; page <= 10; page++) {
+          const data = await get(`/users/${encodeURIComponent(user)}/repos?type=owner&sort=full_name&per_page=100&page=${page}`);
+          out.push(...data);
+          if (data.length < 100) break;
+        }
+        return out;
+      })();
+      shared.repos.set(key, { at: Date.now(), list });
+      list.catch(() => shared.repos.delete(key));
+      return list;
+    }
+    async function mine() {
+      line('-- repositories', 'is-h');
+      const all = await repos();
+      const kept = all.filter((r) => withForks || !r.fork);
+      line(`   ${all.length} repos, ${kept.length} kept (${all.length - kept.length} forks left out)`, 'is-dim');
+      return kept;
     }
 
     async function search(kind: 'issue' | 'pr') {
       const out: Item[] = [];
       const q = encodeURIComponent(`user:${user} is:${kind} is:open`);
       for (let page = 1; page <= 10; page++) {
-        const { data } = await get(`/search/issues?q=${q}&sort=updated&order=desc&per_page=100&page=${page}`);
+        const data = await get(`/search/issues?q=${q}&sort=updated&order=desc&per_page=100&page=${page}`);
         out.push(...data.items);
         if (out.length >= data.total_count || data.items.length < 100) break;
       }
       return out;
-    }
-
-    // Each workflow's latest run on a repo's main (default) branch.
-    async function build(repo: Repo): Promise<Build> {
-      const { data } = await get(
-        `/repos/${repo.full_name}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&exclude_pull_requests=true&per_page=30`,
-      );
-      const latest = new Map<number, Run>();
-      for (const run of data.workflow_runs as Run[]) if (!latest.has(run.workflow_id)) latest.set(run.workflow_id, run); // newest first
-      const runs = [...latest.values()];
-      const fails = runs.filter((r) => r.status === 'completed' && FAILED.has(r.conclusion ?? ''));
-      const state = fails.length ? 'fail' : runs.some((r) => r.status !== 'completed') ? 'running' : runs.length ? 'pass' : 'none';
-      return { repo, state, fails };
-    }
-    // Four at a time, and only as many as the hourly limit leaves room for (keeping one spare).
-    async function builds(list: Repo[]) {
-      const room = Math.max(0, Math.min(list.length, remaining - 1));
-      const todo = list.slice(0, room);
-      const out: Build[] = [];
-      let next = 0;
-      const worker = async () => {
-        while (next < todo.length) {
-          const repo = todo[next++];
-          out.push(await build(repo));
-        }
-      };
-      await Promise.all(Array.from({ length: Math.min(4, todo.length) }, worker));
-      return { out, skipped: list.length - todo.length };
-    }
-
-    function renderBuilds(results: Build[], skipped: number) {
-      const section = root.querySelector<HTMLElement>('.ght__builds')!;
-      const card = section.querySelector<HTMLElement>('.ght__card')!;
-      const count = (st: Build['state']) => results.filter((b) => b.state === st).length;
-      const fails = results.filter((b) => b.state === 'fail').sort((a, b) => a.repo.name.localeCompare(b.repo.name, 'en', { sensitivity: 'base' }));
-      const withBuilds = results.length - count('none');
-      card.classList.toggle('is-bad', fails.length > 0);
-      card.classList.toggle('is-none', !fails.length && !withBuilds);
-      card.querySelector('.ght__card-icon')!.textContent = fails.length ? '✗' : withBuilds ? '✓' : '–';
-      card.querySelector('.ght__card-head')!.textContent = fails.length
-        ? fails.length === 1
-          ? msg('buildsBadOne')
-          : msg('buildsBad', { n: fails.length })
-        : withBuilds
-          ? msg('buildsOk')
-          : msg('buildsNone');
-      const chips: [string, string][] = [
-        ['is-pass', msg('passing', { n: count('pass') })],
-        ['is-fail', msg('failing', { n: fails.length })],
-        ['', msg('running', { n: count('running') })],
-        ['', msg('noBuilds', { n: count('none') })],
-      ];
-      if (skipped) chips.push(['', msg('notChecked', { n: skipped })]);
-      card.querySelector('.ght__chips')!.replaceChildren(
-        ...chips.map(([cls, text]) => {
-          const span = document.createElement('span');
-          if (cls) span.className = cls;
-          span.textContent = text;
-          return span;
-        }),
-      );
-      card.querySelector('.ght__fails')!.replaceChildren(
-        ...fails.flatMap((b) =>
-          b.fails.map((run) => {
-            const li = document.createElement('li');
-            const repo = document.createElement('span');
-            repo.className = 'ght__repo';
-            repo.translate = false;
-            repo.textContent = b.repo.name;
-            const a = document.createElement('a');
-            a.href = run.html_url;
-            a.translate = false;
-            a.textContent = run.name;
-            const meta = document.createElement('span');
-            meta.className = 'ght__meta';
-            meta.textContent = ` · ${msg('run', { n: run.run_number })} · ${b.repo.default_branch} · ${ago(run.created_at)}`;
-            li.append(repo, ' ', a, meta);
-            return li;
-          }),
-        ),
-      );
-      section.hidden = false;
     }
 
     const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
@@ -589,100 +727,358 @@ const strings: Record<string, string> = {
       return rtf.format(Math.round(s), 'second');
     };
 
-    // A tree: a branch per repo (A to Z, all open), its items newest first.
-    function render(kind: 'issues' | 'pulls', items: Item[], keep: Set<string>) {
-      const section = root.querySelector<HTMLElement>(`.ght__section[data-kind="${kind}"]`)!;
-      const tree = section.querySelector<HTMLUListElement>('.ght__tree')!;
-      const byRepo = new Map<string, Item[]>();
-      for (const it of items) {
-        const name = it.repository_url.split('/repos/')[1];
-        if (!keep.has(name)) continue;
-        if (!byRepo.has(name)) byRepo.set(name, []);
-        byRepo.get(name)!.push(it);
+    // A branch of a tree: a repo (details, open or not) with a count badge and its leaves.
+    function branch(name: string, count: string, leaves: HTMLElement[], open = true, icon = '', iconCls = '') {
+      const li = el('li');
+      const details = el('details');
+      details.open = open;
+      const summary = el('summary');
+      if (icon) {
+        const i = el('span', `ght__state ${iconCls}`, icon);
+        i.setAttribute('aria-hidden', 'true');
+        summary.append(i);
       }
-      const names = [...byRepo.keys()].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-      const count = names.reduce((n, k) => n + byRepo.get(k)!.length, 0);
-      section.querySelector('.ght__summary')!.textContent = count
-        ? msg(kind === 'issues' ? 'issuesSummary' : 'pullsSummary', { items: count, repos: names.length })
-        : msg(kind === 'issues' ? 'noIssues' : 'noPulls');
-      tree.replaceChildren(
-        ...names.map((name) => {
-          const li = document.createElement('li');
-          const details = document.createElement('details');
-          details.open = true;
-          const summary = document.createElement('summary');
-          const repoName = document.createElement('span');
-          repoName.textContent = name.split('/')[1];
-          repoName.translate = false;
-          const badge = document.createElement('span');
-          badge.className = 'ght__count';
-          badge.textContent = String(byRepo.get(name)!.length);
-          summary.append(repoName, badge);
-          const leaves = document.createElement('ul');
-          leaves.className = 'ght__leaves';
-          for (const it of byRepo.get(name)!) {
-            const leaf = document.createElement('li');
-            const num = document.createElement('span');
-            num.className = 'ght__num';
-            num.textContent = `#${it.number}`;
-            const a = document.createElement('a');
-            a.href = it.html_url;
-            a.textContent = it.title;
-            a.translate = false;
-            const meta = document.createElement('span');
-            meta.className = 'ght__meta';
-            if (it.draft) {
-              const d = document.createElement('span');
-              d.className = 'ght__label';
-              d.textContent = msg('draft');
-              meta.append(d);
-            }
-            for (const l of it.labels) {
-              const tag = document.createElement('span');
-              tag.className = 'ght__label';
-              tag.translate = false;
-              if (/^[0-9a-f]{6}$/i.test(l.color)) tag.style.setProperty('--_c', `#${l.color}`);
-              tag.textContent = l.name;
-              meta.append(tag);
-            }
-            meta.append(msg('updated', { when: ago(it.updated_at) }));
-            leaf.append(num, ' ', a, meta); // a real space: margins land on the wrong side when bidi reorders (Arabic)
-            leaves.append(leaf);
-          }
-          details.append(summary, leaves);
-          li.append(details);
-          return li;
-        }),
+      const repoName = el('span', '', name);
+      repoName.translate = false;
+      summary.append(repoName, el('span', 'ght__count', count));
+      const ul = el('ul', 'ght__leaves');
+      ul.append(...leaves);
+      details.append(summary, ul);
+      li.append(details);
+      return li;
+    }
+    // A leaf for an issue or a pull request: number, title (a link), then labels, Draft and when it changed.
+    function itemLeaf(it: Item, prefix = '') {
+      const leaf = el('li');
+      const meta = el('span', 'ght__meta');
+      if (it.draft) meta.append(tag(msg('draft')));
+      for (const l of it.labels) meta.append(tag(l.name, l.color, false));
+      meta.append(msg('updated', { when: ago(it.updated_at) }));
+      // A real space between parts: margins land on the wrong side when bidi reorders (Arabic).
+      leaf.append(el('span', 'ght__num', `${prefix}#${it.number}`), ' ', link(it.html_url, it.title), meta);
+      return leaf;
+    }
+    const repoOf = (it: Item) => it.repository_url.split('/repos/')[1];
+    const section = (kind: string) => root.querySelector<HTMLElement>(`.ght__section[data-kind="${kind}"]`)!;
+
+    // ---- Build Tracker ------------------------------------------------------------------------------------------------
+    // Each workflow's latest run on a repo's main (default) branch.
+    async function build(repo: Repo): Promise<Build> {
+      const data = await get(
+        `/repos/${repo.full_name}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&exclude_pull_requests=true&per_page=30`,
       );
-      section.hidden = false;
+      const latest = new Map<number, Run>();
+      for (const run of data.workflow_runs as Run[]) if (!latest.has(run.workflow_id)) latest.set(run.workflow_id, run); // newest first
+      const runs = [...latest.values()].sort((a, b) => az(a.name, b.name));
+      const fails = runs.filter((r) => r.status === 'completed' && FAILED.has(r.conclusion ?? ''));
+      const state = fails.length ? 'fail' : runs.some((r) => r.status !== 'completed') ? 'running' : runs.length ? 'pass' : 'none';
+      return { repo, state, runs, fails };
     }
 
+    function renderCard(results: Build[], skipped: number) {
+      const card = root.querySelector<HTMLElement>('.ght__card')!;
+      const count = (st: Build['state']) => results.filter((b) => b.state === st).length;
+      const fails = results.filter((b) => b.state === 'fail').sort((a, b) => az(a.repo.name, b.repo.name));
+      const withBuilds = count('pass') + count('fail') + count('running');
+      card.classList.toggle('is-bad', fails.length > 0);
+      card.classList.toggle('is-none', !fails.length && !withBuilds);
+      card.querySelector('.ght__card-icon')!.textContent = fails.length ? '✗' : withBuilds ? '✓' : '–';
+      card.querySelector('.ght__card-head')!.textContent = fails.length
+        ? fails.length === 1
+          ? msg('buildsBadOne')
+          : msg('buildsBad', { n: fails.length })
+        : withBuilds
+          ? msg('buildsOk')
+          : msg('buildsNone');
+      const list: [string, string][] = [
+        ['is-pass', msg('passing', { n: count('pass') })],
+        ['is-fail', msg('failing', { n: fails.length })],
+        ['', msg('running', { n: count('running') })],
+        ['', msg('noBuilds', { n: count('none') })],
+      ];
+      if (skipped) list.push(['', msg('notChecked', { n: skipped })]);
+      chips(card.querySelector('.ght__chips')!, list);
+      card.querySelector('.ght__fails')!.replaceChildren(
+        ...fails.flatMap((b) =>
+          b.fails.map((run) => {
+            const li = el('li');
+            const repo = el('span', 'ght__repo', b.repo.name);
+            repo.translate = false;
+            const meta = el('span', 'ght__meta', ` · ${msg('run', { n: run.run_number })} · ${b.repo.default_branch} · ${ago(run.created_at)}`);
+            li.append(repo, ' ', link(run.html_url, run.name), meta);
+            return li;
+          }),
+        ),
+      );
+      root.querySelector<HTMLElement>('.ght__builds')!.hidden = false;
+    }
+
+    // Every repo, A to Z; failing and running ones open. Each workflow's latest run is a leaf.
+    function renderRepos(results: Build[]) {
+      const sec = section('repos');
+      const icons: Record<Build['state'], [string, string, string]> = {
+        pass: ['✓', 'is-pass', 'statePass'],
+        fail: ['✗', 'is-fail', 'stateFail'],
+        running: ['●', 'is-run', 'stateRunning'],
+        none: ['–', '', 'stateNone'],
+        skipped: ['?', '', 'stateSkipped'],
+      };
+      sec.querySelector('.ght__summary')!.textContent = msg('reposSummary', { repos: results.length });
+      sec.querySelector('.ght__tree')!.replaceChildren(
+        ...[...results]
+          .sort((a, b) => az(a.repo.name, b.repo.name))
+          .map((b) => {
+            const [icon, cls, word] = icons[b.state];
+            const leaves = b.runs.map((run) => {
+              const leaf = el('li');
+              const failed = b.fails.includes(run);
+              const result = run.status === 'completed' ? (run.conclusion ?? 'unknown') : run.status;
+              const st = el('span', `ght__label ${failed ? 'is-fail' : result === 'success' ? 'is-pass' : ''}`, result.replace(/_/g, ' '));
+              st.translate = false; // GitHub's own word for the result
+              const meta = el('span', 'ght__meta');
+              meta.append(st, ` ${msg('run', { n: run.run_number })} · ${b.repo.default_branch} · ${ago(run.created_at)}`);
+              leaf.append(link(run.html_url, run.name), meta);
+              return leaf;
+            });
+            return branch(b.repo.name, msg(word), leaves, b.state === 'fail' || b.state === 'running', icon, cls);
+          }),
+      );
+      sec.hidden = false;
+    }
+
+    async function runBuilds() {
+      const kept = await mine();
+      line('-- main branch builds', 'is-h');
+      const live = kept.filter((r) => !r.archived);
+      const n = room(live.length);
+      const results = await pool(live.slice(0, n), build);
+      const skipped = live.slice(n).map((repo): Build => ({ repo, state: 'skipped', runs: [], fails: [] }));
+      for (const b of results.filter((x) => x.state === 'fail')) line(`   ✗ ${b.repo.name}: ${b.fails.map((f) => f.name).join(', ')}`, 'is-warn');
+      line(`   ${results.filter((b) => b.state === 'fail').length} failing of ${results.length} checked${skipped.length ? `, ${skipped.length} skipped (rate limit)` : ''}`, 'is-dim');
+      renderCard(results, skipped.length);
+      renderRepos([...results, ...skipped]);
+      return `${results.length} repos`;
+    }
+
+    // ---- Issue/PR Tracker ---------------------------------------------------------------------------------------------
+    async function runIssues() {
+      const kept = await mine();
+      const keep = new Set(kept.map((r) => r.full_name.toLowerCase()));
+      line('-- open issues', 'is-h');
+      const issues = (await search('issue')).filter((it) => keep.has(repoOf(it).toLowerCase()));
+      line('-- open pull requests', 'is-h');
+      const pulls = (await search('pr')).filter((it) => keep.has(repoOf(it).toLowerCase()));
+
+      // Each open issue, keyed "owner/repo#12"; the pull requests that close it hang under it. A pull request that closes
+      // an issue that isn't open here gets a placeholder for that number, so it still shows where it belongs.
+      type Node = { repo: string; number: number; ref: string; issue?: Item; prs: Item[] };
+      const nodes = new Map<string, Node>();
+      for (const it of issues) nodes.set(`${repoOf(it).toLowerCase()}#${it.number}`, { repo: repoOf(it), number: it.number, ref: `#${it.number}`, issue: it, prs: [] });
+      const orphans: Item[] = [];
+      let linkedPrs = 0;
+      for (const pr of pulls) {
+        const keys = closes(pr.body, repoOf(pr));
+        if (!keys.length) {
+          orphans.push(pr);
+          continue;
+        }
+        linkedPrs++;
+        for (const key of keys) {
+          if (!nodes.has(key)) {
+            const [r, n] = key.split('#');
+            // An issue in a repo this tracker doesn't follow is shown under the pull request's own repo.
+            const followed = keep.has(r);
+            const repo = followed ? (kept.find((k) => k.full_name.toLowerCase() === r)?.full_name ?? r) : repoOf(pr);
+            nodes.set(key, { repo, number: Number(n), ref: followed ? `#${n}` : `${r}#${n}`, prs: [] });
+          }
+          nodes.get(key)!.prs.push(pr);
+        }
+      }
+      line(`   ${linkedPrs} pull requests close an issue, ${orphans.length} close none`, orphans.length ? 'is-warn' : 'is-dim');
+
+      // The tree: a repo per branch (A to Z); issues with pull requests first, then the rest, newest change first.
+      const sec = section('issues');
+      const byRepo = new Map<string, Node[]>();
+      for (const node of nodes.values()) {
+        if (!byRepo.has(node.repo)) byRepo.set(node.repo, []);
+        byRepo.get(node.repo)!.push(node);
+      }
+      const when = (n: Node) => new Date(n.issue?.updated_at ?? n.prs[0]?.updated_at ?? 0).getTime();
+      const withPr = issues.filter((it) => nodes.get(`${repoOf(it).toLowerCase()}#${it.number}`)!.prs.length).length;
+      sec.querySelector('.ght__summary')!.textContent = issues.length
+        ? msg('issuesSummary', { items: issues.length, repos: new Set(issues.map(repoOf)).size })
+        : msg('noIssues');
+      chips(sec.querySelector('.ght__chips')!, issues.length ? [['is-pass', msg('linked', { n: withPr })], ['', msg('waiting', { n: issues.length - withPr })]] : []);
+      sec.querySelector('.ght__tree')!.replaceChildren(
+        ...[...byRepo.keys()].sort(az).map((repo) => {
+          const list = byRepo.get(repo)!.sort((a, b) => Number(!!b.prs.length) - Number(!!a.prs.length) || when(b) - when(a));
+          const leaves = list.map((node) => {
+            let leaf: HTMLElement;
+            if (node.issue) leaf = itemLeaf(node.issue);
+            else {
+              leaf = el('li', 'is-ghost');
+              const num = el('span', 'ght__num', node.ref);
+              num.translate = false;
+              leaf.append(num, ' ', el('span', 'ght__meta', msg('notOpen')));
+            }
+            if (node.prs.length) {
+              const prs = el('ul', 'ght__prs');
+              prs.append(...node.prs.map((pr) => itemLeaf(pr, '⇢ ')));
+              leaf.append(prs);
+            } else leaf.querySelector('.ght__meta')!.prepend(tag(msg('noPr')));
+            return leaf;
+          });
+          return branch(repo.split('/')[1], String(list.length), leaves);
+        }),
+      );
+      sec.hidden = false;
+
+      // At the end: open pull requests that close no issue, flagged.
+      const end = section('orphans');
+      const byRepoPr = new Map<string, Item[]>();
+      for (const pr of orphans) {
+        if (!byRepoPr.has(repoOf(pr))) byRepoPr.set(repoOf(pr), []);
+        byRepoPr.get(repoOf(pr))!.push(pr);
+      }
+      end.querySelector('.ght__summary')!.textContent = orphans.length
+        ? msg('orphansSummary', { items: orphans.length, repos: byRepoPr.size })
+        : msg('noOrphans');
+      end.querySelector('.ght__tree')!.replaceChildren(
+        ...[...byRepoPr.keys()].sort(az).map((repo) => branch(repo.split('/')[1], String(byRepoPr.get(repo)!.length), byRepoPr.get(repo)!.map((pr) => itemLeaf(pr)))),
+      );
+      end.classList.toggle('is-flagged', orphans.length > 0);
+      end.hidden = false;
+      return `${issues.length} issues · ${pulls.length} pull requests`;
+    }
+
+    // ---- Branch Tracker -----------------------------------------------------------------------------------------------
+    async function runBranches() {
+      const kept = (await mine()).filter((r) => !r.archived);
+      line('-- branches', 'is-h');
+      const n = room(kept.length);
+      let skippedRepos = kept.length - n;
+      const lists = await pool(kept.slice(0, n), async (repo) => {
+        const names: string[] = [];
+        for (let page = 1; page <= 3; page++) {
+          const data = (await get(`/repos/${repo.full_name}/branches?per_page=100&page=${page}`)) as { name: string }[];
+          names.push(...data.map((b) => b.name));
+          if (data.length < 100) break;
+        }
+        return { repo, names: names.filter((b) => b !== repo.default_branch) };
+      });
+      const withBranches = lists.filter((l) => l.names.length);
+      const branches: Branch[] = withBranches.flatMap((l) => l.names.map((name) => ({ repo: l.repo, name })));
+      line(`   ${branches.length} branches besides main in ${withBranches.length} repos`, 'is-dim');
+
+      // Which pull request each branch belongs to: the repo's 100 latest pull requests, matched on their head branch
+      // (pull requests from forks left out). The newest one wins.
+      line('-- pull requests per branch', 'is-h');
+      const m = room(withBranches.length);
+      await pool(withBranches.slice(0, m), async (l) => {
+        let pulls: Pull[] = [];
+        try {
+          pulls = await get(`/repos/${l.repo.full_name}/pulls?state=all&sort=updated&direction=desc&per_page=100`);
+        } catch (e) {
+          if (e instanceof Limited) throw e; // pull requests turned off: its branches show "No pull request"
+        }
+        for (const b of branches) {
+          if (b.repo !== l.repo) continue;
+          b.pr = pulls.find((p) => p.head.ref === b.name && p.head.repo?.full_name === l.repo.full_name);
+        }
+      });
+      skippedRepos += withBranches.length - m;
+      // A branch older than the repo's 100 latest pull requests: ask for its own (head=owner:branch), while there's room.
+      const unmatched = branches.filter((b) => !b.pr && withBranches.slice(0, m).some((l) => l.repo === b.repo));
+      const u = room(unmatched.length);
+      await pool(unmatched.slice(0, u), async (b) => {
+        try {
+          const owner = b.repo.full_name.split('/')[0];
+          const found = (await get(`/repos/${b.repo.full_name}/pulls?state=all&head=${encodeURIComponent(`${owner}:${b.name}`)}&per_page=1`)) as Pull[];
+          b.pr = found[0];
+        } catch (e) {
+          if (e instanceof Limited) throw e;
+        }
+      });
+
+      // Ahead and behind main: one compare per branch.
+      line('-- ahead and behind main', 'is-h');
+      const k = room(branches.length);
+      const part = (s: string) => encodeURIComponent(s).replace(/%2F/gi, '/');
+      await pool(branches.slice(0, k), async (b) => {
+        try {
+          const data = await get(`/repos/${b.repo.full_name}/compare/${part(b.repo.default_branch)}...${part(b.name)}?per_page=1`);
+          b.ahead = data.ahead_by;
+          b.behind = data.behind_by;
+        } catch (e) {
+          if (e instanceof Limited) throw e; // a branch deleted meanwhile just stays "not compared"
+        }
+      });
+      const skippedCompares = branches.length - k;
+      if (skippedRepos || skippedCompares) line(`   skipped (rate limit): ${skippedRepos} repo lookups, ${skippedCompares} compares`, 'is-warn');
+
+      const sec = section('branches');
+      const byRepo = new Map<string, Branch[]>();
+      for (const b of branches) {
+        if (!byRepo.has(b.repo.name)) byRepo.set(b.repo.name, []);
+        byRepo.get(b.repo.name)!.push(b);
+      }
+      const open = branches.filter((b) => b.pr?.state === 'open').length;
+      const done = branches.filter((b) => b.pr && b.pr.state !== 'open').length;
+      sec.querySelector('.ght__summary')!.textContent = branches.length
+        ? msg('branchesSummary', { items: branches.length, repos: byRepo.size })
+        : msg('noBranches');
+      const list: [string, string][] = branches.length
+        ? [
+            ['is-pass', msg('withOpen', { n: open })],
+            ['', msg('withDone', { n: done })],
+            ['is-warn', msg('withoutPr', { n: branches.length - open - done })],
+          ]
+        : [];
+      if (skippedRepos || skippedCompares) list.push(['', msg('skipped', { n: skippedRepos + skippedCompares })]);
+      chips(sec.querySelector('.ght__chips')!, list);
+      sec.querySelector('.ght__tree')!.replaceChildren(
+        ...[...byRepo.keys()].sort(az).map((name) => {
+          const leaves = byRepo
+            .get(name)!
+            .sort((a, b) => az(a.name, b.name))
+            .map((b) => {
+              const leaf = el('li');
+              const meta = el('span', 'ght__meta');
+              const base = b.repo.default_branch;
+              if (b.ahead === undefined) meta.append(tag(msg('notCompared')));
+              else if (!b.ahead && !b.behind) meta.append(tag(msg('even', { base })));
+              else {
+                if (b.ahead) meta.append(tag(`↑ ${msg('ahead', { n: b.ahead })}`, '3ddc84'));
+                if (b.behind) meta.append(tag(`↓ ${msg('behind', { n: b.behind })}`, 'ffb000'));
+              }
+              if (b.pr) {
+                const p = b.pr;
+                const state = p.state === 'open' ? (p.draft ? msg('draft') : msg('prOpen')) : p.merged_at ? msg('prMerged') : msg('prClosed');
+                const color = p.state === 'open' ? (p.draft ? '9aa8bb' : '3ddc84') : p.merged_at ? 'a371f7' : 'ff4d4d';
+                meta.append(tag(state, color), link(p.html_url, `#${p.number} ${p.title}`), ` · ${msg('updated', { when: ago(p.updated_at) })}`);
+              } else meta.append(tag(msg('noPr')));
+              const branchUrl = `${b.repo.html_url}/tree/${b.name.split('/').map(encodeURIComponent).join('/')}`;
+              leaf.append(el('span', 'ght__num', '⑂'), ' ', link(branchUrl, b.name), meta);
+              return leaf;
+            });
+          return branch(name, String(leaves.length), leaves);
+        }),
+      );
+      sec.hidden = false;
+      return `${branches.length} branches`;
+    }
+
+    const runs: Record<string, () => Promise<string>> = { builds: runBuilds, issues: runIssues, branches: runBranches };
     button.addEventListener('click', async () => {
       button.disabled = true;
       status.textContent = msg('fetching');
       term.hidden = false;
       log.replaceChildren();
       const t0 = performance.now();
-      line(`== GITHUB TRACKER · ${user} · ${new Date().toISOString()} ==`, 'is-h');
+      line(`== GITHUB ${view.toUpperCase()} TRACKER · ${user} · ${new Date().toISOString()} ==`, 'is-h');
       try {
-        line('-- 1/4 repositories', 'is-h');
-        const all = await repos();
-        const mine = all.filter((r) => withForks || !r.fork);
-        const keep = new Set(mine.map((r) => r.full_name));
-        line(`   ${all.length} repos, ${keep.size} kept (${all.length - keep.size} forks left out)`, 'is-dim');
-        line('-- 2/4 main branch builds', 'is-h');
-        const live = mine.filter((r) => !r.archived);
-        const { out: results, skipped } = await builds(live);
-        for (const b of results.filter((x) => x.state === 'fail')) line(`   ✗ ${b.repo.name}: ${b.fails.map((f) => f.name).join(', ')}`, 'is-warn');
-        line(`   ${results.filter((b) => b.state === 'fail').length} failing of ${results.length} checked${skipped ? `, ${skipped} skipped (rate limit)` : ''}`, 'is-dim');
-        renderBuilds(results, skipped);
-        line('-- 3/4 open issues', 'is-h');
-        const issues = await search('issue');
-        line('-- 4/4 open pull requests', 'is-h');
-        const pulls = await search('pr');
-        render('issues', issues, keep);
-        render('pulls', pulls, keep);
-        line(`== DONE · ${issues.length} issues · ${pulls.length} pull requests · ${Math.round(performance.now() - t0)} ms ==`, 'is-h');
+        const what = await (runs[view] ?? runBuilds)();
+        line(`== DONE · ${what} · ${Math.round(performance.now() - t0)} ms ==`, 'is-h');
         status.textContent = msg('done', { time: new Date().toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }) });
       } catch (e) {
         line(`== STOPPED ==`, 'is-warn');
