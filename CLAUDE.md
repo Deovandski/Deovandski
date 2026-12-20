@@ -364,7 +364,9 @@ plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to
 The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
 2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
 `/github-builds.json`, a few bytes the nightly deploy writes beside the GitHub trackers' copy (below). With no such file (a
-local build) it stays hidden. It also shows on the menu's closed drop-down button, so a phone sees it.
+local build) it stays hidden. It's pinned to the top corner of the word Tracker like a phone's unread-notification badge
+(`corner`), in the row and in the opened drop-down; the closed drop-down's button shows only the current page, never the
+badge (Deo, 2026-12-20: "I want to click on the drop-down and then see the checkmark on the tracker").
 It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
 `public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
 
