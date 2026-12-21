@@ -111,6 +111,7 @@ const stats = [
         title="What npm run build does, in order"
         steps={[
           { kind: 'start', title: 'npm run build' },
+          { icon: '🔠', title: 'Text sizes are checked', text: 'every tab intro reads at body size, every page lede one step up', code: 'scripts/check-text-sizes.mjs' },
           { icon: '📱', title: 'iPhone photos become JPEGs', code: 'scripts/convert-heic.mjs' },
           { icon: '📍', title: 'Every photo loses its GPS', code: 'scripts/strip-gps.mjs' },
           { icon: '🚀', title: 'Astro builds every page', text: 'components, tabs, resized pictures', code: 'astro build' },
@@ -679,7 +680,8 @@ const stats = [
     letter-spacing: normal;
   }
   .specs__lede {
-    font-size: 1.1rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
   }
   .specs__head p {
     max-width: 48rem;
