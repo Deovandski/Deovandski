@@ -59,6 +59,9 @@ for (const i of items) if (i.badge && Astro.slots.has(i.badge)) badges[i.badge] 
 // A badged item's label goes in its own <span>, so the translations (scripts/i18n.mjs keys each piece of text by its
 // English) still find it as the same "Tracker" they translated before.
 const badgeOf = (i: Item) => (i.badge ? badges[i.badge] : undefined);
+// The drop-down's copy without the badge's <script>: Astro writes a small component's script inline where it renders, so
+// the rendered slot carries it, and the row's copy already runs it (two copies cost the Playground its JS budget).
+const badgeAgain = (i: Item) => badgeOf(i)?.replace(/<script\b[\s\S]*?<\/script>/gi, '');
 ---
 
 <nav class:list={['navmenu', cls]} aria-label={label} data-navmenu>
@@ -96,7 +99,7 @@ const badgeOf = (i: Item) => (i.badge ? badges[i.badge] : undefined);
                 <>
                   <span class="navmenu__badged">
                     <span class="navmenu__label">{i.label}</span>
-                    <Fragment set:html={badgeOf(i)} />
+                    <Fragment set:html={badgeAgain(i)} />
                   </span>
                 </>
               ) : (
