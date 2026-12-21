@@ -130,6 +130,23 @@ top of [scripts/i18n.mjs](scripts/i18n.mjs).
   to `content/i18n/config.json`, then run the loop. Requests come in on #87, linked from Settings › "Want a language added?".
 - `npm run dev` shows English only. Translated pages exist only after `npm run build`.
 
+## Text sizes
+
+Deo, 2026-12-21: the D&D tab's new intro came out bigger than the text that opens other tabs, so "put up a rule to prevent
+that from happening again". Text sizes come from the scale in `src/styles/global.css` (`--step--1` to `--step-4`), and the
+same kind of text is the same size on every tab and page.
+
+- **A tab's intro and story text is body size** (`--step-0`, the body's own size): the paragraphs that open a tab, a
+  `Sections` file's `>` intro, a `.story`. Don't give it a font-size of its own; colour, weight or a callout class
+  (like the Developer tab's headline) is how a line stands out.
+- **A page's lede, the line under its h1, is `--step-1`** with `line-height: 1.45`: Contact, Facet Charts, Playground,
+  Survival, Tech Specs and Tracker all match.
+- **Name them so the check sees them:** a class for intro or story text ends in `intro` or `story`, and one for a page's
+  lede ends in `lede`.
+- **Checked on every build:** `scripts/check-text-sizes.mjs` (npm's prebuild, or `npm run check:text`) reads every
+  `<style>` block under `src/` and stops the build when one of those classes gets another size. A deliberate exception
+  carries `/* text-size: ok */` in its rule, with the reason beside it, and needs Deo's OK.
+
 ## Tab order: A to Z
 
 The facet tree is in alphabetical order at both levels (#280): the branches (Craft, Explorer, Front Row, Hearth,

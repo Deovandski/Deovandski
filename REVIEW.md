@@ -19,6 +19,8 @@ performance budget (`perf-budget.json`) without the PR raising the budget and sa
 - More than a few KB of JSON in an HTML attribute.
 - A fontsource stylesheet imported whole or as a single-subset file (no `unicode-range`) instead of faces with ranges, like `src/styles/fonts-mplus.css`.
 - New photos over 2400px on the long side under `content/`.
+- Opening text (a tab's intro, a page's lede) given its own font-size under a class name that doesn't end in `intro`,
+  `story` or `lede`, which `scripts/check-text-sizes.mjs` can't see (CLAUDE.md › Text sizes).
 - A component script that assumes every tab is on the page at load: tabs load when they open (CLAUDE.md › Tabs load when they
   open), so a component used by more than one tab must skip what it already set up and, if its script is a file, also pick up
   `panel:loaded`.
