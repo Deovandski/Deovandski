@@ -11,7 +11,7 @@ const photoModules = import.meta.glob<ImageMetadata>('/content/**/*.{jpg,jpeg,pn
 export type SectionItem = { symbol?: string; vraki: boolean; name: string; meaning: string[]; tags: string[] };
 export type Section = {
   title: string;
-  kicker?: string; // "kicker: Campaign #1" line: small label above the title
+  kicker?: string; // "kicker: One-shot" line: small label above the title
   subtitle?: string; // "subtitle: ..." line: shown under the title
   slug: string;
   intro: string[];
