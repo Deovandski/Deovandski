@@ -116,12 +116,8 @@ const areas = await Promise.all(
                       {t.name}
                     </p>
                   )}
-                  <p class="name">
-                    {t.name}
-                    {t.symbol && <span class="sr-only"> ({t.symbol})</span>}
-                    {t.vraki && <span class="sr-only"> (written in Vraki)</span>}
-                    {t.tags.map((tag) => <span class="tag">{tag}</span>)}
-                  </p>
+                  {/* On one line: Astro 7 keeps line breaks as spaces, which would change the text the translations are found by. */}
+                  <p class="name">{t.name}{t.symbol && <span class="sr-only"> ({t.symbol})</span>}{t.vraki && <span class="sr-only"> (written in Vraki)</span>}{t.tags.map((tag) => <span class="tag">{tag}</span>)}</p>
                   {t.meaning.map((m) => <p class="meaning" set:html={inline(m)} />)}
                 </div>
               </li>

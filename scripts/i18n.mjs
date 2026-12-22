@@ -6,7 +6,7 @@
 // How it works
 // - Each built page is split into segments: every element that holds text directly (a paragraph, heading, list
 //   item, button, label, option, caption, ...) plus a few attributes (alt, title, aria-label, placeholder, an optgroup's label, and the photo viewer's data-alt and data-date-label) and the
-//   page description. Each segment is keyed by a short hash of its English HTML.
+//   page description. Each segment is keyed by a short hash of its English HTML, without Astro's generated style ids.
 // - A segment's translation is looked up by that hash. A segment with no translation stays in English, marked
 //   lang="en", so a half-translated language still works.
 // - English that doesn't change keeps its hash, so it is never translated twice. Only new or edited segments
@@ -57,9 +57,14 @@ const LETTER = /\p{L}/u;
 
 // ---------------------------------------------------------------- store
 
+/** Astro's generated style ids (data-astro-cid-…). They change when a component moves or Astro is updated, with not a
+ *  word different, so they aren't part of a segment's hash (#627). */
+const STYLE_IDS = / data-astro-cid-[a-z0-9]+(?:="[^"]*")?/g;
+const TAG = /<[a-z][\w-]*(?:\s+[^\s=>"]+(?:="[^"]*")?)*\s*\/?>/gi;
+
 /** Whitespace and quote style don't change a segment's meaning, so they don't change its hash. */
 export function norm(s) {
-  return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+  return s.replace(STYLE_IDS, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 }
 export const segHash = (en) => createHash('sha1').update(norm(en), 'utf8').digest('hex').slice(0, 12);
 
@@ -87,11 +92,24 @@ function shardFiles(code) {
   return out.filter((p) => fs.existsSync(p));
 }
 
-/** hash -> translated HTML, from every shard of one language. */
+/** The hash a stored translation answers to: worked out from its English, so a change to norm() needs no `rehash`. */
+const storedHash = (h, v) => (v?.en ? segHash(v.en) : h);
+
+/** hash -> {en, t}, from every shard of one language. */
 function loadStore(code) {
   const out = new Map();
-  for (const p of shardFiles(code)) for (const [h, v] of Object.entries(readJson(p, {}))) if (v?.t) out.set(h, v.t);
+  for (const p of shardFiles(code)) for (const [h, v] of Object.entries(readJson(p, {}))) if (v?.t) out.set(storedHash(h, v), v);
   return out;
+}
+
+/** A stored translation with today's style ids: each tag takes the ids its twin has in the English on the page. */
+function withStyleIds({ en, t }, now) {
+  if (!en || en === now) return t;
+  // The same tag in both languages: its ids and its translated attributes don't count.
+  const twin = (tag) => tag.replace(STYLE_IDS, '').replace(/ (?:alt|title|aria-label|placeholder|label|data-alt|data-date-label)="[^"]*"/g, '');
+  const ids = new Map();
+  for (const [tag] of now.matchAll(TAG)) if (!ids.has(twin(tag))) ids.set(twin(tag), (tag.match(STYLE_IDS) ?? []).join(''));
+  return t.replace(TAG, (tag) => tag.replace(STYLE_IDS, '').replace(/\s*\/?>$/, (end) => (ids.get(twin(tag)) ?? '') + end));
 }
 
 /** "contact/index.html" -> "pages/contact.json"; "index.html" -> "pages/home.json". */
@@ -199,8 +217,8 @@ function translatePage(src, page, lang) {
   for (const { el, attr, en } of [...segments(document)]) {
     const w = isUncounted(el) ? 0 : textWords(en) || 1;
     total += w;
-    const t = store.get(segHash(en));
-    if (!t) {
+    const saved = store.get(segHash(en));
+    if (!saved) {
       if (!attr && el.tagName !== 'TITLE') {
         el.setAttribute('lang', 'en'); // still English: say so (screen readers, and left to right inside Arabic)
         if (meta.dir === 'rtl') el.setAttribute('dir', 'ltr');
@@ -208,6 +226,7 @@ function translatePage(src, page, lang) {
       continue;
     }
     done += w;
+    const t = withStyleIds(saved, en);
     if (attr) el.setAttribute(attr, t);
     else el.innerHTML = t;
   }
@@ -427,7 +446,7 @@ function cmdPrune() {
     let dropped = 0;
     for (const p of shardFiles(code)) {
       const data = readJson(p, {});
-      const keep = Object.fromEntries(Object.entries(data).filter(([h]) => segs.has(h)));
+      const keep = Object.fromEntries(Object.entries(data).filter(([h, v]) => segs.has(storedHash(h, v))));
       dropped += Object.keys(data).length - Object.keys(keep).length;
       if (Object.keys(keep).length !== Object.keys(data).length) {
         if (Object.keys(keep).length) writeJson(p, keep);
@@ -445,7 +464,7 @@ function cmdRehash() {
     for (const p of shardFiles(code)) {
       const out = {};
       for (const [h, v] of Object.entries(readJson(p, {}))) {
-        const k = v?.en ? segHash(v.en) : h;
+        const k = storedHash(h, v);
         if (k !== h) moved++;
         out[k] = v;
       }

@@ -98,6 +98,9 @@ translations ahead of time and commits them in `content/i18n/<lang>/`; English i
 postbuild) translates the **built** pages, so tabs, components and data files need nothing special. How it works is at the
 top of [scripts/i18n.mjs](scripts/i18n.mjs).
 
+- **Astro's own markup doesn't count.** The generated style ids (`data-astro-cid-…`) are left out of a segment's hash and put
+  back at build time, so moving a component or updating Astro keeps every translation (#627). Spaces do count: Astro keeps a
+  line break in a component as a space, so write text and the tags inside it on one line, and keep `compressHTML: true`.
 - **Translate only what changed.** Every segment is stored under a hash of its English, so unchanged English is never
   translated again. Never re-translate a segment that already has a translation, and never "improve" one unless Deo asks.
 - **The loop:** `npm run build`, then `node scripts/i18n.mjs status`, then for each language
@@ -622,7 +625,7 @@ The deploy restores Astro's image cache (`node_modules/.astro`) from the last ru
 encoded; a cold build (a fresh clone, or a cleared cache) takes about 5 minutes on two cores, a warm one under a minute.
 
 **Every pull request is built before it's merged** (`.github/workflows/ci.yml`, #624): the photo location check, the type
-check (`npm run check`; its tools are pinned to versions that match this Astro), then the whole build with everything that stops one, then the performance budget and the translation status in the run's summary. It
+check (`npm run check`; `overrides` in `package.json` holds Astro's checker at versions that work: this month's `@astrojs/astro2tsx` 0.1.6 breaks it, so try without them on the next Astro update), then the whole build with everything that stops one, then the performance budget and the translation status in the run's summary. It
 publishes nothing. A red one isn't merged. Pull requests from forks don't run (see "Outside contributions").
 
 Check changes at desktop (1280px) and phone (412px) widths before opening a PR.
