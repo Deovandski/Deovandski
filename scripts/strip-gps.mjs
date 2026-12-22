@@ -1,85 +1,207 @@
-// Takes the location out of every photo under content/ (Deo's rule: no exact places in the repo or on the site).
-// Runs before every build (npm "prebuild", after convert-heic) and on its own with `npm run photos:strip-gps`.
+// Takes the location (GPS) out of every picture in the repo, and checks that none is left (#373, #626). Phones save where a
+// photo was taken inside the picture, and git keeps that copy even after the file is fixed: strip it before committing.
 //
-// Only the GPS part of a JPEG's EXIF is removed, in place and without re-encoding the picture: the GPS block's
-// entries and the values they point to are zeroed and its entry count set to 0. Everything else stays, so the
-// date taken (read by src/lib/photoDate.ts) and the orientation keep working. A photo with no GPS is left
-// byte-for-byte alone. `--check` changes nothing and exits with an error if any photo still has a location.
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
-import { join, extname } from 'node:path';
+//   npm run photos:strip-gps                  strip every picture git has or would add (everything .gitignore lets in)
+//   npm run photos:strip-gps -- --check       change nothing; list pictures with a location and exit 1 if there are any
+//   npm run photos:strip-gps -- <path>...     only these files or folders (with or without --check)
+//
+// It reads JPEG, PNG, WebP, HEIC/HEIF, AVIF, TIFF, DNG, GIF, JPEG XL, PSD and SVG, in both places a location is kept:
+//   - EXIF: the GPS block's entries and the values they point to are zeroed, and its entry count is set to 0;
+//   - XMP: every GPS property is overwritten with spaces.
+// The file keeps its size, and the picture isn't re-encoded. The date taken, the orientation and everything else stay.
+// A picture with no location is left byte for byte alone.
+// What can't be stripped safely (compressed XMP, the video inside a motion photo) is listed by name and exits 1: save
+// that picture again without its location. Videos, and places written as words (a city in a caption), aren't checked.
+//
+// npm run build runs it first (prebuild, after convert-heic), and it stops the build when a picture can't be stripped.
+// The same tool as Deovandski-repo-template's tools/strip-gps.ts (template#48), without the types. It took over from this
+// site's first version (#373), which read the EXIF of JPEGs under content/ and nothing else (#626). HusbandOutWorld has that
+// one in Python (tools/strip_gps.py). A fix here goes to those too.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { crc32, inflateSync } from 'node:zlib';
 
-const ROOT = 'content';
-const CHECK = process.argv.includes('--check');
-const SIZES = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8 };
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const PICTURE = /\.(jpe?g|jpe|jfif|png|apng|webp|hei[cf]|hif|avif|tiff?|dng|gif|jxl|psd|svg)$/i;
+const SIZES = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8 }; // bytes per EXIF value type
+const GPS_POINTER = 0x8825;
+const PNG = Buffer.from('\x89PNG\r\n\x1a\n', 'latin1');
 
-function* walk(dir) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) yield* walk(p);
-    else yield p;
-  }
-}
+// What stripping a picture gives back: { found, stuck }. `found` is true if it held a location, `stuck` says why some of
+// it is still there.
 
-/** Removes the GPS block from one EXIF (TIFF) buffer, in place. Returns true if it held a location. */
-function stripTiff(t) {
-  if (t.length < 8) return false;
-  const le = t.toString('ascii', 0, 2) === 'II';
-  const u16 = (o) => (le ? t.readUInt16LE(o) : t.readUInt16BE(o));
-  const u32 = (o) => (le ? t.readUInt32LE(o) : t.readUInt32BE(o));
-  const w16 = (o, v) => (le ? t.writeUInt16LE(v, o) : t.writeUInt16BE(v, o));
-  const ifd0 = u32(4);
-  if (ifd0 + 2 > t.length) return false;
-  let gps = 0;
-  for (let i = 0, n = u16(ifd0); i < n; i++) {
-    const e = ifd0 + 2 + i * 12;
-    if (e + 12 > t.length) break;
-    if (u16(e) === 0x8825) gps = u32(e + 8);
-  }
-  if (!gps || gps + 2 > t.length) return false;
-  const count = u16(gps);
-  if (!count) return false;
-  for (let i = 0; i < count; i++) {
-    const e = gps + 2 + i * 12;
-    if (e + 12 > t.length) break;
-    const bytes = (SIZES[u16(e + 2)] ?? 1) * u32(e + 4);
-    if (bytes > 4) {
-      const at = u32(e + 8);
-      if (at + bytes <= t.length) t.fill(0, at, at + bytes);
+// ---------------------------------------------------------------- EXIF
+
+/** Strips the GPS block of the EXIF (TIFF) data starting at `at`, in place. Nothing past `end` is touched. */
+function stripTiff(buf, at, end) {
+  const t = buf.subarray(at, end);
+  const le = t[0] === 0x49; // "II": little endian; "MM": big endian
+  const u16 = (o) => (o + 2 > t.length ? 0 : le ? t.readUInt16LE(o) : t.readUInt16BE(o));
+  const u32 = (o) => (o + 4 > t.length ? 0 : le ? t.readUInt32LE(o) : t.readUInt32BE(o));
+  const result = { found: false };
+  const seen = new Set();
+  for (let ifd = u32(4); ifd >= 8 && ifd + 2 <= t.length && !seen.has(ifd) && seen.size < 16; ifd = u32(ifd + 2 + u16(ifd) * 12)) {
+    seen.add(ifd);
+    for (let i = 0; i < u16(ifd); i++) {
+      const pointer = ifd + 2 + i * 12;
+      if (u16(pointer) !== GPS_POINTER || ![4, 13].includes(u16(pointer + 2))) continue;
+      const gps = u32(pointer + 8);
+      const count = u16(gps);
+      // GPS tags are 0 to 31. Anything else is picture data that happens to look like EXIF.
+      if (!count || count > 64 || u16(gps + 2) > 31) continue;
+      result.found = true;
+      for (let j = 0; j < count; j++) {
+        const e = gps + 2 + j * 12;
+        if (e + 12 > t.length) { result.stuck = 'its EXIF is cut short'; break; }
+        const bytes = (SIZES[u16(e + 2)] ?? 1) * u32(e + 4);
+        const value = u32(e + 8);
+        if (bytes > 4 && (value + bytes > t.length || bytes > 4096)) result.stuck = 'its EXIF is damaged';
+        else if (bytes > 4) t.fill(0, value, value + bytes);
+        t.fill(0, e, e + 12);
+      }
+      t.fill(0, gps, gps + 2);
     }
-    t.fill(0, e, e + 12);
   }
-  w16(gps, 0);
-  return true;
+  return result;
 }
 
-/** Walks a JPEG's segments and strips GPS from its EXIF. Returns true if the file changed. */
-function stripJpeg(buf) {
-  if (buf[0] !== 0xff || buf[1] !== 0xd8) return false;
-  let i = 2;
-  let changed = false;
-  while (i + 4 <= buf.length && buf[i] === 0xff) {
-    const marker = buf[i + 1];
-    if (marker === 0xda || marker === 0xd9) break; // start of the picture data: no more metadata
-    const len = buf.readUInt16BE(i + 2);
-    if (marker === 0xe1 && buf.toString('ascii', i + 4, i + 10) === 'Exif\0\0') {
-      changed = stripTiff(buf.subarray(i + 10, i + 2 + len)) || changed;
+/** Every EXIF block in the file, whatever the format: its header is the same everywhere, including inside the extra
+ *  pictures a phone puts after the main one. */
+function stripExif(buf) {
+  const result = { found: false };
+  for (const header of ['II*\0', 'MM\0*']) {
+    for (let at = buf.indexOf(header, 0, 'latin1'); at >= 0; at = buf.indexOf(header, at + 1, 'latin1')) {
+      // In a JPEG, the block ends where its segment does: FF E1, two bytes of length, "Exif\0\0", then the header.
+      const jpeg = at >= 10 && buf.readUInt16BE(at - 10) === 0xffe1 && buf.toString('latin1', at - 6, at) === 'Exif\0\0';
+      const end = jpeg ? Math.min(buf.length, at - 8 + buf.readUInt16BE(at - 8)) : buf.length;
+      const r = stripTiff(buf, at, end);
+      result.found ||= r.found;
+      result.stuck ??= r.stuck;
     }
-    i += 2 + len;
   }
-  return changed;
+  return result;
 }
 
+// ---------------------------------------------------------------- XMP
+
+const XMP_GPS = [
+  /\s[\w.-]+:GPS[A-Z]\w+\s*=\s*(?:"[^"]*"|'[^']*')/g, //                                 exif:GPSLatitude="…"
+  /<([\w.-]+:GPS[A-Z]\w+)\b[^>]*?(?:\/>|>[\s\S]{0,4000}?<\/\1\s*>)/g, //                 <exif:GPSLatitude>…</exif:GPSLatitude>
+];
+const XMP_LEFT = /:GPS[A-Z][a-z]{3}/;
+
+function stripXmp(buf) {
+  if (buf.includes('G\0P\0S\0L\0a\0', 0, 'latin1')) return { found: true, stuck: 'its XMP is UTF-16' };
+  if (!buf.includes(':GPS')) return { found: false };
+  let text = buf.toString('latin1'); // one character per byte, so positions match
+  if (!XMP_LEFT.test(text)) return { found: false };
+  // A JPEG's overflow XMP carries a checksum of itself, so it can't be edited in place.
+  const overflow = text.indexOf('http://ns.adobe.com/xmp/extension/\0');
+  if (overflow >= 0 && XMP_LEFT.test(text.slice(overflow))) return { found: true, stuck: 'its XMP is split over several blocks' };
+  for (const re of XMP_GPS) {
+    text = text.replace(re, (m, ...rest) => {
+      const start = rest.find((x) => typeof x === 'number'); // where the match starts
+      buf.fill(0x20, start, start + m.length);
+      return ' '.repeat(m.length);
+    });
+  }
+  return { found: true, stuck: XMP_LEFT.test(text) ? 'its XMP is written in a way this tool does not know' : undefined };
+}
+
+// ---------------------------------------------------------------- what can only be found, not stripped
+
+/** PNG text chunks can be compressed or hex: unpack a copy to look inside. */
+function hiddenInPng(buf) {
+  for (const { type, data } of pngChunks(buf)) {
+    if (!['tEXt', 'zTXt', 'iTXt'].includes(type)) continue;
+    const zero = data.indexOf(0);
+    let body = data.subarray(zero + 1);
+    try {
+      if (type === 'zTXt') body = inflateSync(body.subarray(1));
+      if (type === 'iTXt') {
+        const compressed = body[0] === 1;
+        body = body.subarray(body.indexOf(0, body.indexOf(0, 2) + 1) + 1); // after the language and the translated keyword
+        if (compressed) body = inflateSync(body);
+      }
+    } catch { continue; } // not readable by any viewer either
+    let copy = Buffer.from(body);
+    if (data.toString('latin1', 0, zero).startsWith('Raw profile type')) { // ImageMagick: name, length, then hex
+      copy = Buffer.from(copy.toString('latin1').replace(/^\s*\S+\s+\d+\s/, '').replace(/\s+/g, ''), 'hex');
+    }
+    if (stripExif(copy).found || stripXmp(copy).found) return true;
+  }
+  return false;
+}
+
+function hidden(buf) {
+  if (buf.subarray(0, 8).equals(PNG) && hiddenInPng(buf)) return 'its location is in a compressed or hex text block';
+  const text = buf.includes('\xa9xyz', 0, 'latin1') || buf.includes('location.ISO6709') ? buf.toString('latin1') : '';
+  if (/\xa9xyz[\s\S]{4}[+-]\d|location\.ISO6709[\s\S]{0,4000}?[+-]\d+\.\d+[+-]\d+\.\d+/.test(text)) return 'the video inside it (a motion photo) has a location';
+  if (/brob(?:Exif|xml )/.test(buf.toString('latin1', 0, Math.min(buf.length, 1 << 20))) && buf.includes('JXL ')) return 'its details are compressed, so they cannot be read';
+}
+
+// ---------------------------------------------------------------- PNG checksums
+
+function* pngChunks(buf) {
+  for (let i = 8; i + 12 <= buf.length; ) {
+    const end = i + 8 + buf.readUInt32BE(i);
+    if (end + 4 > buf.length) return;
+    yield { type: buf.toString('latin1', i + 4, i + 8), data: buf.subarray(i + 8, end), start: i + 4, end };
+    i = end + 4;
+  }
+}
+
+/** Each PNG chunk ends with a checksum: write it again for the ones that changed. */
+function fixPng(buf, before) {
+  for (const { start, end } of pngChunks(buf)) {
+    if (buf.compare(before, start, end, start, end)) buf.writeUInt32BE(crc32(buf.subarray(start, end)), end);
+  }
+}
+
+// ---------------------------------------------------------------- files
+
+function strip(buf) {
+  if (buf.toString('latin1', 0, 19) === 'version https://git') return { found: true, stuck: 'only its Git LFS pointer is here: run `git lfs pull` first' };
+  const before = Buffer.from(buf);
+  const exif = stripExif(buf);
+  const xmp = stripXmp(buf);
+  if ((exif.found || xmp.found) && buf.subarray(0, 8).equals(PNG)) fixPng(buf, before);
+  const other = hidden(buf);
+  return { found: exif.found || xmp.found || !!other, stuck: exif.stuck ?? xmp.stuck ?? other };
+}
+
+function pictures(paths) {
+  const files = paths.length
+    ? paths.flatMap((p) => (fs.statSync(p).isDirectory() ? fs.readdirSync(p, { recursive: true }).map((f) => path.join(p, f)) : [p]))
+    : execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 })
+      .split('\0').filter(Boolean).map((f) => path.join(ROOT, f));
+  return [...new Set(files)].filter((f) => PICTURE.test(f) && fs.lstatSync(f, { throwIfNoEntry: false })?.isFile()).sort();
+}
+
+const args = process.argv.slice(2);
+const check = args.includes('--check');
+const files = pictures(args.filter((a) => !a.startsWith('--')));
 let found = 0;
-for (const file of walk(ROOT)) {
-  if (!['.jpg', '.jpeg'].includes(extname(file).toLowerCase())) continue;
-  const buf = readFileSync(file);
-  if (!stripJpeg(buf)) continue;
+let stuck = 0;
+for (const file of files) {
+  const name = path.relative(process.cwd(), file);
+  const buf = fs.readFileSync(file);
+  const before = Buffer.from(buf);
+  const r = strip(buf);
+  if (!r.found) continue;
   found++;
-  if (CHECK) console.error(`has a location (GPS): ${file}`);
-  else writeFileSync(file, buf);
+  if (!check && !buf.equals(before)) fs.writeFileSync(file, buf);
+  if (r.stuck) {
+    stuck++;
+    console.error(`can't be stripped (${r.stuck}): ${name}`);
+  } else {
+    console.error(`${check ? 'has a location' : 'location removed'}: ${name}`);
+  }
 }
-if (CHECK && found) {
-  console.error(`${found} photo(s) still carry a location. Run: npm run photos:strip-gps`);
-  process.exit(1);
-}
-if (!CHECK && found) console.log(`Removed the location (GPS) from ${found} photo(s).`);
+if (check && found) console.error(`${found} of ${files.length} pictures carry a location. Run: npm run photos:strip-gps`);
+else if (stuck) console.error(`${stuck} picture(s) still need you: save them again without their location, or leave them out of the repo.`);
+else if (found) console.log(`Removed the location from ${found} of ${files.length} pictures.`);
+else console.log(`${files.length} pictures checked: none carries a location.`);
+process.exit(check ? Number(found > 0) : Number(stuck > 0));

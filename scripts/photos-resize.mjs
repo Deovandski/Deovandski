@@ -5,8 +5,8 @@
 //   npm run photos:resize              resize every JPEG over 2400px, in place
 //   npm run photos:resize -- --check   change nothing; list oversized photos and exit 1 if there are any
 //
-// - JPEG stays JPEG (quality 88, mozjpeg). At this size WebP saves only ~5% more, and JPEG keeps strip-gps.mjs,
-//   photoDate.ts (EXIF dates) and jpegtran working as they are.
+// - JPEG stays JPEG (quality 88, mozjpeg). At this size WebP saves only ~5% more, and JPEG keeps photoDate.ts
+//   (EXIF dates) and jpegtran working as they are.
 // - The picture is turned upright first (EXIF orientation baked in), and the EXIF is kept so the date taken stays.
 //   GPS is then removed by strip-gps.mjs, which npm's prebuild runs anyway: run `npm run photos:strip-gps` after this.
 // - PNGs (screenshots, pixel art) are left alone: resizing them would blur them.
