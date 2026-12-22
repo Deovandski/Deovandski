@@ -40,7 +40,7 @@ const { emoji, label, toggle = false, pressed = false, color, sound = true, clas
   class:list={['arcade-btn', className]}
   aria-label={label}
   title={label}
-  aria-pressed={toggle ? String(pressed) : undefined}
+  aria-pressed={toggle ? (pressed ? 'true' : 'false') : undefined}
   data-arcade
   data-toggle={toggle ? '1' : undefined}
   data-sound={sound ? '1' : undefined}

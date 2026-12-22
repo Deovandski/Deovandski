@@ -153,7 +153,7 @@ const strings: Record<string, string> = {
             <text x="36" y="4" text-anchor="middle" class="fk__card">E</text>
             <text y="42" text-anchor="middle" class="fk__card">S</text>
             <text x="-36" y="4" text-anchor="middle" class="fk__card">W</text>
-            <g data-lock-mark hidden><polygon points="0,-58 -4,-50 4,-50" class="fk__lockmark" /></g>
+            <g data-lock-mark class="fk__off"><polygon points="0,-58 -4,-50 4,-50" class="fk__lockmark" /></g>
           </svg>
           <svg viewBox="-60 -60 120 120" class="fk__needle-svg">
             <!-- The lubber line: where the top of the phone points. The dial turns under it. -->
@@ -536,6 +536,9 @@ const strings: Record<string, string> = {
   .fk__hub {
     fill: var(--_accent);
     stroke: var(--_ink);
+  }
+  .fk__off {
+    display: none;
   }
   .fk__lockmark {
     fill: var(--_accent);
@@ -946,7 +949,7 @@ const strings: Record<string, string> = {
     $('[data-act="compass-lock"]').addEventListener('click', () => {
       if (heading === null) return;
       lock = lock === null ? Math.round(heading) % 360 : null;
-      $('[data-lock-mark]').hidden = lock === null;
+      $('[data-lock-mark]').classList.toggle('fk__off', lock === null); // `hidden` does nothing on an SVG shape
       if (lock !== null) $('[data-lock-mark] polygon').setAttribute('transform', `rotate(${lock})`);
       else $('[data-lock-msg]').textContent = '';
       showHeading();
@@ -1140,8 +1143,8 @@ const strings: Record<string, string> = {
             }
           }
         }
-      } while (opts.loop && !over());
-      if (!over()) stopSignals();
+      } while (opts.loop); // a replaced signal has already returned, above
+      stopSignals();
     }
     const REST = 10000;
     function releaseTorch() {

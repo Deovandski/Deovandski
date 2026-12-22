@@ -199,7 +199,7 @@ const data = categories.map((c) => ({ color: c.color, ex: !!c.excludable, v: c.i
           });
           svg.append(el('rect', { x: 0, y: y0 + spineH, width: Math.max(x, 40), height: 5, rx: 2, class: 'shelf__board' }));
           // Name and numbers as two texts side by side, so a right-to-left name can't run over them.
-          const name = el('text', { x: 0, y: y0 + spineH + 19, class: 'shelf__name' });
+          const name = el('text', { x: 0, y: y0 + spineH + 19, class: 'shelf__name' }) as SVGTextElement;
           name.textContent = part(lists[c.ci][0], 'n');
           svg.append(name);
           const meta = el('text', { x: 0, y: y0 + spineH + 19, class: 'shelf__meta' });
