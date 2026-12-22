@@ -610,4 +610,8 @@ at the same settings: `width: Math.min(1800, src.width), format: 'webp', quality
 The deploy restores Astro's image cache (`node_modules/.astro`) from the last run, so only new or changed photos are
 encoded; a cold build (a fresh clone, or a cleared cache) takes about 5 minutes on two cores, a warm one under a minute.
 
+**Every pull request is built before it's merged** (`.github/workflows/ci.yml`, #624): the photo location check, then the whole
+build with everything that stops one, then the performance budget and the translation status in the run's summary. It
+publishes nothing. A red one isn't merged. Pull requests from forks don't run (see "Outside contributions").
+
 Check changes at desktop (1280px) and phone (412px) widths before opening a PR.
