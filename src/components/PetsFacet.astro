@@ -191,4 +191,6 @@ const heroFull = Object.fromEntries(
   };
   petFromHash(location.hash);
   window.addEventListener('hashchange', () => petFromHash(location.hash));
+  // A link followed inside the page changes the address without a hashchange, so the tree says which pet it names (#622).
+  document.addEventListener('switch:select', (e) => petFromHash((e as CustomEvent<{ hash?: string }>).detail?.hash ?? ''));
 </script>
