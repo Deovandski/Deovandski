@@ -76,6 +76,7 @@ and a project without translations just shows the English.
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
 | [GitHubTracker.astro](GitHubTracker.astro) | One GitHub account's repos, live and on demand, in one of three views (`view`): **builds** (a card that says whether any repo's main branch has a failing build, then every repo's latest workflow runs), **issues** (each open issue with the open pull requests that close it under it, then the pull requests that close none, flagged) or **branches** (every branch besides main with how far it's ahead and behind, and its pull request). A Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), and trees per repo. Public API, no key, nothing saved; the views share the repo list and stay within the hourly limit. Built new here. | Tracker page, the GitHub card's three FastTabs (#526, #554) |
+| [TranslationTracker.astro](TranslationTracker.astro) | How much of every website of one GitHub account is translated: the average across all of them on top, then each site A to Z with its own bar, opening to its languages. Finds the sites by itself (every repo with a website whose `stats.json` has translation numbers) and opens on a nightly copy; Fetch Latest Info asks the sites live. Nothing saved. Built new here. | Tracker page, the Translation Trackers card (#650) |
 | [SlideChecklist.astro](SlideChecklist.astro) | A daily checklist of slide-to-confirm switches: hold a knob and drag it to the far end to record the time (a tap or short drag springs back), Undo for today, and a table of the last few days. Can number the switches like a pilot's checklist. Saves only in the browser and prunes older days. Built new here. | Tracker page, Inspection check (#554) |
 | [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while a strip of smaller photos slides right to left behind it, wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into the main picture, light pulses running up them. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
@@ -106,7 +107,7 @@ and a project without translations just shows the English.
 | [SourceList.astro](SourceList.astro) | A reading list of the people and works a page builds on ("Shoulders I stand on"): name in bold, work in italics, the idea, a link. Takes a Markdown list in its slot. | Death and Mentor tabs, inside their Links boxes |
 | [ReelSwitch.astro](ReelSwitch.astro) | Pick one of a few views on a View-Master plate turned on its side: a flat carousel of picture cards (ReelPicker, horizontal); flip it left or right and the panel of the card in the window shows. ThemeGallery's plate, for panels of your own. | Theater & Opera › Participated (#579) |
 | [PillSwitch.astro](PillSwitch.astro) | A centred pill switch between two or more views ("📺 TV shows \| 🎬 Movies"): pressing an option shows its panel and hides the others; arrow keys, Home and End move between options. | Biomarker Lab tab (inside `MetricLab`); tabs with two lists use sub-tabs in the facet tree instead (#296) |
-| [CardSwitch.astro](CardSwitch.astro) | Big cards (icon, title, a live line of text) that pick which panel shows under them, PillSwitch's bigger sibling for whole sections. A link to a panel, or to a FastTab inside one, picks its card and opens the FastTab. | Tracker page: Inspection Check and GitHub (#554) |
+| [CardSwitch.astro](CardSwitch.astro) | Big cards (icon, title, a live line of text) that pick which panel shows under them, PillSwitch's bigger sibling for whole sections. A link to a panel, or to a FastTab inside one, picks its card and opens the FastTab. | Tracker page: Inspection Check, GitHub and Translation Trackers (#554, #650) |
 
 ## SplitFlap
 
@@ -336,6 +337,32 @@ per repo (A to Z, with its count) and a leaf per item (number, title linking to 
 "updated …" in the page's language). A used-up limit says when to try again. Its words live in the hidden `.ght__strings`
 (only the view's own). Nothing is saved. Theme with `--ght-accent`, `--ght-ink`, `--ght-muted`, `--ght-line`, `--ght-ok`,
 `--ght-bad`, `--ght-warn` and the `--ght-term-*` colours.
+
+## TranslationTracker
+
+```astro
+---
+import TranslationTracker from './reusable/TranslationTracker.astro';
+---
+<TranslationTracker user="Deovandski" snapshot="/translation-tracker.json" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `user` | `"Deovandski"` | The GitHub account whose own repos are looked through (forks and archived ones left out). |
+| `snapshot` | `''` | The address of a nightly copy of the same data (this site: `/translation-tracker.json`, written by `scripts/translation-tracker.mjs`). Shown the first time the tracker comes into view. |
+| `class` | none | Extra class. |
+
+A repo counts when it has a website (GitHub Pages) and the `stats.json` at the site's root has `i18n.languages`
+(`[{ code, name, percent }]`), which Deovandski-repo-template's build writes. A site's average is the mean of its languages;
+the big one is the mean of the sites, each counting the same. Numbers are rounded down, so 100% means everything. A site that
+doesn't answer is named and left out of the average.
+
+**Fetch Latest Info** makes one call to GitHub's public API (the repo list) and one request per website, at the address the
+nightly copy found, else the one on the repo's page, else `{user}.github.io/{repo}/`. With GitHub's hourly limit used up it asks
+the sites the nightly copy knows. When numbers show it fires `translationtracker:change` (bubbling, `{ average, sites, text }`).
+Its words live in the hidden `.trt__strings`. Theme with `--trt-accent`, `--trt-ink`, `--trt-muted`, `--trt-track` and
+`--trt-line`.
 
 ## SlideChecklist
 

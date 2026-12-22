@@ -1,5 +1,5 @@
 ---
-// Tracker (/tracker/, #554): what Deo tracks outside his head. Two cards on top (the reusable CardSwitch) pick what shows
+// Tracker (/tracker/, #554): what Deo tracks outside his head. Three cards on top (the reusable CardSwitch) pick what shows
 // under them:
 //   - 🔒 Inspection Check (picked by default, #inspection-check): Deo's Going out, AM Gym and Sleep checklists (a
 //     PillSwitch over three reusable SlideChecklists, numbered and run in order), saved in this browser only
@@ -12,12 +12,16 @@
 //     main, ahead/behind and its pull request, #github-branch-tracker). Each opens on the overnight copy the deploy writes
 //     (/github-tracker.json, scripts/github-tracker.mjs); Fetch Latest Info asks GitHub live. The GitHub Tracker had its own page,
 //     /github-tracker/, which forwards to #github-tracker here (#526).
+//   - 🌐 Translation Trackers (#translation-trackers, #650): the reusable TranslationTracker, the translation average of
+//     every site of his that follows this one's translation pattern, then each site and its languages. It opens on a nightly
+//     copy too (/translation-tracker.json, scripts/translation-tracker.mjs). Its card shows the average once it's loaded.
 // A link to a card's panel or to a FastTab inside it picks that card (CardSwitch). In the header after Facet Charts; the
 // Project Management tab's Links box and card point to #github-tracker.
 import Base from '../layouts/Base.astro';
 import FastTab from '../components/reusable/FastTab.astro';
 import SlideChecklist from '../components/reusable/SlideChecklist.astro';
 import GitHubTracker from '../components/reusable/GitHubTracker.astro';
+import TranslationTracker from '../components/reusable/TranslationTracker.astro';
 import PillSwitch from '../components/reusable/PillSwitch.astro';
 import CardSwitch from '../components/reusable/CardSwitch.astro';
 import { url } from '../lib/url';
@@ -41,7 +45,7 @@ const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.m
 const snapshot = url('/github-tracker.json');
 ---
 
-<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches.">
+<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.">
   <h1>Tracker</h1>
   <p class="lede">What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.</p>
 
@@ -61,6 +65,13 @@ const snapshot = url('/github-tracker.json');
         icon: '🐙',
         title: 'GitHub',
         text: 'Builds, issues and pull requests, and branches, live',
+      },
+      {
+        id: 'tracker-card-translations',
+        controls: 'translation-trackers',
+        icon: '🌐',
+        title: 'Translation Trackers',
+        text: 'How much of each of my sites is translated',
       },
     ]}
   />
@@ -131,6 +142,19 @@ const snapshot = url('/github-tracker.json');
       </FastTab>
     </div>
   </section>
+
+  <section id="translation-trackers" role="tabpanel" aria-labelledby="tracker-card-translations" class="tracker-panel" hidden>
+    <p class="intro">
+      The translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this
+      one is, and asks each how much of its English has a translation. Open a site to see its languages.
+    </p>
+    <p class="fine">
+      Each site counts the same in the average, whatever its size, and a site's number is the average of its languages. It
+      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,
+      straight from your browser, and saves nothing.
+    </p>
+    <TranslationTracker user="Deovandski" snapshot={url('/translation-tracker.json')} />
+  </section>
 </Base>
 
 <script>
@@ -150,6 +174,12 @@ const snapshot = url('/github-tracker.json');
     showCount();
   });
   document.addEventListener('switch:change', showCount);
+
+  // The Translation Trackers card shows the average once the tracker has it.
+  document.addEventListener('translationtracker:change', (e) => {
+    const summary = document.querySelector('#tracker-card-translations [data-card-summary]');
+    if (summary) summary.textContent = (e as CustomEvent<{ text: string }>).detail.text;
+  });
 
   // Picking a card puts its panel in the address, so a shared or reloaded link opens the same card.
   document.addEventListener('cardswitch:change', (e) => {
