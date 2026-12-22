@@ -10,6 +10,10 @@
 // What it never saves: photos from the galleries or anything from other websites, so it can't fill
 // the phone's storage.
 //
+// Languages (#616): the worker installs the English copies. A translated page then tells it which language it's in
+// (`keep-language`, sent by Base.astro), and it saves that language's copies of the same pages (/ja/survival/…), once.
+// With no signal, a translated page that was never saved opens its English copy when there is one.
+//
 // Home page tabs (#406): the home page fetches each tab from its own page (/gamer/) when it opens. Those fetches are
 // pages too (network first, saved), so a tab opened once still opens offline; one never opened shows its link.
 //
@@ -23,7 +27,7 @@
 // picture included, so the watch also works offline and a new pull shows on the next visit.
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v10'; // v10: the Tracker page offline, and its shortcut icon (#554)
+const VERSION = 'v11'; // v11: the offline pages in the visitor's language (#616)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
@@ -33,6 +37,14 @@ const FIELD_KIT = new URL('field-kit/', SCOPE).href; // the Field kit in power s
 const TRACKER = new URL('tracker/', SCOPE).href; // the Inspection check, the installed app's first shortcut (#554)
 const OFFLINE = [TRACKER, QR, PLAYGROUND, SURVIVAL, FIELD_KIT]; // pages that must work offline
 const PAGES = [SCOPE.href, ...OFFLINE];
+// A translated page's address and its English one: /ja/survival/ <-> /survival/. Every language code is two letters
+// (content/i18n/config.json); so are two pages of the site's own, /pm/ and /qr/, which aren't languages.
+const inLanguage = (page, lang) => SCOPE.href + lang + '/' + page.slice(SCOPE.href.length);
+const englishOf = (page) => {
+  const m = /^(?!pm\/|qr\/)([a-z]{2})\/(.*)$/.exec(page.slice(SCOPE.href.length));
+  return page.startsWith(SCOPE.href) && m ? SCOPE.href + m[2] : null;
+};
+const isOffline = (page) => OFFLINE.includes(page) || OFFLINE.includes(englishOf(page));
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/shortcut-tracker-96.png', 'icons/shortcut-qr-96.png', 'icons/shortcut-playground-96.png', 'favicon.png'].map(
   (p) => new URL(p, SCOPE).href,
 );
@@ -58,7 +70,7 @@ async function savePage(cache, page) {
   if (!res.ok) return false;
   const html = await res.clone().text();
   await cache.put(page, res);
-  const offline = OFFLINE.includes(page);
+  const offline = isOffline(page);
   // The pages share most of their CSS and scripts: fetch each file once, not once per page.
   const files = [];
   for (const f of assetsOf(html, page, offline)) if (!(await cache.match(f))) files.push(f);
@@ -87,12 +99,21 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// "Save for offline" (the Survival guide's button, #344): the page asks to save one of the offline pages again, and
-// hears back { ok } on the port it sent.
+// The same pages in the visitor's language (#616): only the ones not saved yet, one after the other.
+async function keepLanguage(lang) {
+  const cache = await caches.open(CACHE);
+  for (const page of PAGES.map((p) => inLanguage(p, lang))) {
+    if (!(await cache.match(page))) await savePage(cache, page).catch(() => {}); // no signal: the next visit tries again
+  }
+}
+
+// "Save for offline" (the Survival guide's button, #344): the page asks to save one of the offline pages again, in
+// English or in its own language, and hears back { ok } on the port it sent.
 self.addEventListener('message', (event) => {
   const { data } = event;
+  if (data?.type === 'keep-language' && /^[a-z]{2}$/.test(data.lang)) return event.waitUntil(keepLanguage(data.lang));
   if (data?.type !== 'save-page') return;
-  const page = OFFLINE.find((p) => p === data.url);
+  const page = typeof data.url === 'string' && isOffline(data.url) ? data.url : null;
   const reply = (ok) => event.ports[0]?.postMessage({ ok });
   if (!page) return reply(false);
   event.waitUntil(
@@ -122,7 +143,15 @@ async function networkFirst(request, key) {
   } catch {
     // offline: fall through to the saved copy
   }
-  return (await cache.match(key)) ?? network;
+  const saved = await cache.match(key);
+  if (saved) return saved;
+  // Never saved: wait for the network. With no signal, a translated page opens its English copy if that one is saved.
+  return network.catch(async (error) => {
+    const english = request.mode === 'navigate' && englishOf(key);
+    const copy = english && (await cache.match(english));
+    if (copy) return copy;
+    throw error;
+  });
 }
 
 self.addEventListener('fetch', (event) => {
