@@ -306,9 +306,9 @@ const grandTotal = tallyText(total);
   let places: Place[] = [];
   let visited = new Set<string>();
   let placesLoad: Promise<void> | null = null;
+  const getJson = (address: string) => fetch(address).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))));
   const loadPlaces = () =>
-    (placesLoad ??= fetch(el.dataset.places!)
-      .then((r) => r.json())
+    (placesLoad ??= getJson(el.dataset.places!)
       .then((list: Place[]) => {
         places = list;
         visited = new Set(places.map((p) => p.country));
@@ -318,24 +318,32 @@ const grandTotal = tallyText(total);
       }));
   const panel = el.closest<HTMLElement>('.panel');
   let map: Leaflet.Map | null = null;
+  let outlines: Leaflet.GeoJSON | null = null;
   let markers: Leaflet.Marker[] = [];
 
-  // Leaflet needs a visible box to measure, so build the map the first time its tab opens.
-  let mapLoading = false;
+  // Leaflet needs a visible box to measure, so the map is built the first time its tab opens. Leaflet, the outlines and
+  // the pins are three downloads, and any of them can fail: whatever is still missing is tried again the next time the
+  // tab opens, or when the signal comes back with the map on screen (#620).
+  let mapLoading: Promise<void> | null = null;
+  const onScreen = () => el.offsetParent !== null;
   function ensureMap() {
-    if (map) {
-      map.invalidateSize();
-      return;
-    }
-    if (mapLoading) return;
-    mapLoading = true;
-    Promise.all([import('leaflet'), loadPlaces()]).then(([m]) => {
+    map?.invalidateSize();
+    mapLoading ??= fillMap().finally(() => (mapLoading = null));
+  }
+  async function fillMap() {
+    if (!map) {
+      const [m] = await Promise.all([import('leaflet').catch(() => null), loadPlaces()]);
+      if (!m || !onScreen()) return;
       L = (m.default ?? m) as typeof Leaflet;
       buildMap();
-    });
+    }
+    await Promise.all([drawPins(), drawOutlines()]);
   }
   document.addEventListener('tabchange', (e) => {
     if ((e as CustomEvent<string>).detail === panel?.id) ensureMap();
+  });
+  window.addEventListener('online', () => {
+    if (onScreen()) ensureMap();
   });
   if (!panel || !panel.hidden) ensureMap();
 
@@ -351,24 +359,29 @@ const grandTotal = tallyText(total);
       attributionControl: true,
     });
     map.attributionControl.setPrefix('').addAttribution('Outlines: Natural Earth');
+  }
 
-    fetch(el.dataset.world!)
-      .then((r) => r.json())
-      .then((geo) => {
-        L.geoJSON(geo, {
-          interactive: false,
-          style: (f) => {
-            const hit = f && visited.has(f.properties.code);
-            return {
-              color: hit ? '#39c5bb' : '#2a3766',
-              weight: hit ? 1.2 : 0.6,
-              fillColor: hit ? '#137a7f' : '#121b3d',
-              fillOpacity: hit ? 0.65 : 0.9,
-            };
-          },
-        }).addTo(map!);
-      });
+  // The countries, with the visited ones lit. The pins may arrive after them, so drawPins colours them again.
+  const outlineStyle = (f?: { properties: { code: string | null } }) => {
+    const hit = f && visited.has(f.properties.code ?? '');
+    return {
+      color: hit ? '#39c5bb' : '#2a3766',
+      weight: hit ? 1.2 : 0.6,
+      fillColor: hit ? '#137a7f' : '#121b3d',
+      fillOpacity: hit ? 0.65 : 0.9,
+    };
+  };
+  async function drawOutlines() {
+    if (outlines) return;
+    const geo = await getJson(el.dataset.world!).catch(() => null);
+    if (geo) outlines = L.geoJSON(geo, { interactive: false, style: outlineStyle as Leaflet.StyleFunction }).addTo(map!);
+  }
 
+  async function drawPins() {
+    if (markers.length) return;
+    await loadPlaces();
+    if (!places.length || !onScreen()) return;
+    outlines?.setStyle(outlineStyle as Leaflet.StyleFunction);
     markers = places.map((p) => {
       const icon = L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
       const m = L.marker([p.lat, p.lng], { icon, title: p.name, keyboard: true, alt: `${p.name}, ${p.photos.length} photos` })
@@ -377,12 +390,9 @@ const grandTotal = tallyText(total);
       m.on('click', () => openTrip(p.key));
       return m;
     });
-
-    if (places.length) {
-      const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lng] as [number, number]));
-      if (places.length > 1) map.fitBounds(bounds.pad(0.25), { maxZoom: 4 });
-      else map.setView(bounds.getCenter(), 3);
-    }
+    const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lng] as [number, number]));
+    if (places.length > 1) map!.fitBounds(bounds.pad(0.25), { maxZoom: 4 });
+    else map!.setView(bounds.getCenter(), 3);
   }
 
   // Gallery dialog

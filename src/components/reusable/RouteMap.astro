@@ -219,7 +219,9 @@ const {
       if (map) return map.invalidateSize();
       if (loading) return;
       loading = true;
-      leaflet().then(() => (map = build(el)));
+      leaflet()
+        .then(() => (map = build(el)))
+        .catch(() => (loading = false)); // no signal: tried again the next time it comes into view (#620)
     }).observe(el);
   });
 </script>
