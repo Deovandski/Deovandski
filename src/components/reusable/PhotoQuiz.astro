@@ -18,6 +18,9 @@
  * Props:
  *   questions    the photo pool, as [{ src, answer }]: an image URL and the key of the right answer. Each game draws
  *                `rounds` of them, a different answer group each where it can.
+ *   src          instead of `questions`, for a big pool: the URL of a JSON array of places, [{ key, photos: [{ full }] }]
+ *                (the Traveler map's /places.json has that shape), where `key` is the right answer. Fetched the first
+ *                time the game is on screen, so the page doesn't carry it (#628).
  *   answers      every possible answer, as [{ key, name, within?, group? }]. Shown as "name" or "name, within"
  *                ("Tokyo, Japan"). Wrong answers are picked from other groups than the right one (and from different
  *                groups from each other), so two places in the same country never compete.
@@ -48,7 +51,8 @@ interface Answer {
   group?: string;
 }
 interface Props {
-  questions: { src: string; answer: string }[];
+  questions?: { src: string; answer: string }[];
+  src?: string;
   answers: Answer[];
   rounds?: number;
   choices?: number;
@@ -84,13 +88,15 @@ const T = {
   freebieWait: 'Ask me while a photo is up!',
   fact: 'Fun fact: {fact}',
   empty: 'No photos yet.',
+  loadFail: 'The photos didn’t load. Check the connection and try again.',
   best: 'Best',
   bestOf: '{n} of {total}',
   newBest: 'New best!',
   summary: 'Best score: {n}',
 };
 const {
-  questions,
+  questions = [],
+  src,
   answers,
   rounds = 10,
   choices = 4,
@@ -107,6 +113,7 @@ const config = {
   rounds,
   choices,
   questions,
+  src,
   answers: answers.map(({ key, within, group }) => ({ key, w: within ? withins.indexOf(within) : -1, group: group ?? key })),
   facts: facts.map((f) => f.key),
   chatter: chatter.length,
@@ -134,7 +141,7 @@ const config = {
       <p class="photo-quiz__end-line"></p>
     </div>
     <button type="button" class="photo-quiz__next" hidden></button>
-    {questions.length === 0 && <p class="photo-quiz__empty">{words.empty}</p>}
+    {!questions.length && !src && <p class="photo-quiz__empty">{words.empty}</p>}
   </div>
   <aside class="photo-quiz__side">
     <dl class="photo-quiz__card">
@@ -289,6 +296,7 @@ const config = {
     rounds: number;
     choices: number;
     questions: { src: string; answer: string }[];
+    src?: string;
     answers: { key: string; w: number; group: string }[];
     facts: string[];
     chatter: number;
@@ -304,7 +312,7 @@ const config = {
 
   document.querySelectorAll<HTMLElement>('[data-photo-quiz]').forEach((root) => {
     const cfg: Config = JSON.parse(root.dataset.config!);
-    if (!cfg.questions.length) return;
+    if (!cfg.questions.length && !cfg.src) return;
     const $ = <E extends Element>(s: string) => root.querySelector<E>(s)!;
     const strings = new Map([...root.querySelectorAll<HTMLElement>('.photo-quiz__strings [data-k]')].map((s) => [s.dataset.k!, s.textContent ?? '']));
     const msg = (k: string, vars: Record<string, string | number> = {}) =>
@@ -508,15 +516,22 @@ const config = {
     });
 
     // The first round starts the first time the game is on screen, not with the page: a hidden quiz shouldn't
-    // download its photos (two big pictures on every visit to the page that holds it).
+    // download its photos (two big pictures on every visit to the page that holds it), or the list of them (`src`).
+    // A list that didn't load is tried again the next time the game comes on screen.
     let greeted = false;
-    new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !greeted) {
-        greeted = true;
-        start();
-        setTimeout(() => say(msg('hello')), 800);
-        idle();
+    new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting || greeted) return;
+      greeted = true;
+      try {
+        if (cfg.src) for (const p of await (await fetch(cfg.src)).json()) for (const { full } of p.photos) cfg.questions.push({ src: full, answer: p.key });
+      } catch {
+        greeted = false;
+        feedback.textContent = msg('loadFail');
+        return;
       }
+      start();
+      setTimeout(() => say(msg('hello')), 800);
+      idle();
     }).observe(root);
   });
 </script>
