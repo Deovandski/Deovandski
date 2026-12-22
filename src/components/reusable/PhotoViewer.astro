@@ -19,6 +19,9 @@
  * data-date-label="Circa 2013") on the picture or button, or a YYYY-MM-DD at the start of the file name.
  * The picture shown is data-full when given, else the largest size in its srcset, else its src.
  *
+ * Pictures added after the page has loaded open on a click like any other. For the keyboard, send a bubbling
+ * `panel:loaded` event from the element that holds them: el.dispatchEvent(new CustomEvent('panel:loaded', { bubbles: true })).
+ *
  * Reusable on purpose: no imports, no site CSS needed. Copy this one file into any Astro project and put
  * <PhotoViewer /> at the end of the layout's <body>.
  *
@@ -246,6 +249,8 @@ const { label = 'Photo' } = Astro.props;
       });
     }
     mark(document);
+    // Pictures that arrive after the page has loaded: the home page fetches each tab when it opens (#406, #621).
+    document.addEventListener('panel:loaded', (e) => mark(e.target as HTMLElement));
     document.addEventListener('keydown', (e) => {
       const t = e.target as HTMLElement;
       if ((e.key === 'Enter' || e.key === ' ') && t instanceof HTMLImageElement && t.hasAttribute('data-photo-viewer')) {

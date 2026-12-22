@@ -1744,6 +1744,10 @@ size. Theme with `--photo-viewer-accent`, `--photo-viewer-bg`, `--photo-viewer-t
 `--photo-viewer-muted` and `--photo-viewer-backdrop`. Keyboard: Tab to a picture, then Enter or Space;
 ← → move between pictures; Esc closes and returns focus.
 
+Pictures added after the page has loaded (a tab, a gallery, search results) open on a click by themselves. To give them the
+keyboard too, send `panel:loaded` from the element that holds them (the home page's tabs already do, #621):
+`el.dispatchEvent(new CustomEvent('panel:loaded', { bubbles: true }))`.
+
 
 Links to an image file work inside SVG too (an SVG `<a href>` around an `<image>`, like the Gym tab's timeline pins): before #328
 the viewer only read HTML links, so those opened nothing. The caption comes from the link's `aria-label`.
