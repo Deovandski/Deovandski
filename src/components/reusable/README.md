@@ -815,12 +815,13 @@ time with the dance; it stops when the dance pauses or the stage is hidden.
 import RepoPulse from './reusable/RepoPulse.astro';
 import stats from '../../content/pm/github-stats.json';
 ---
-<RepoPulse data={stats} />
+<RepoPulse data={stats} src="/github-stats.json" />
 ```
 
 | Prop | Default | |
 |---|---|---|
 | `data` | (required) | The file `scripts/github-stats.mjs` writes (`npm run github`): `{ fetched, tz, days, streak, medianCloseHours, medianMergeHours, repos }`. `null` shows "Stats are on their way." |
+| `src` | none | Where the browser can fetch that same file. The page then doesn't carry the data (about 40 KB); it's fetched the first time the console is on screen. The address goes in `data-offline-src`, for an offline worker to save. |
 | `label` | a short description | What it is, for screen readers. |
 | `class` | none | Extra class. |
 
@@ -1884,7 +1885,8 @@ so the site's translations reach it.
 
 | Prop | Default | |
 |---|---|---|
-| `questions` | (required) | The photo pool: `{ src, answer }` (an image URL and the right answer's key). |
+| `questions` | none | The photo pool: `{ src, answer }` (an image URL and the right answer's key). |
+| `src` | none | Instead of `questions`, for a big pool: the URL of a JSON array of places, `[{ key, photos: [{ full }] }]`, fetched the first time the game is on screen. |
 | `answers` | (required) | Every answer: `{ key, name, within?, group? }`, shown as "name" or "name, within". |
 | `rounds` | `10` | Photos per game. |
 | `choices` | `4` | Answers per photo. |

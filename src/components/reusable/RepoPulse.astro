@@ -15,15 +15,19 @@
  *
  * The knobs are adapted from IceFlasher.astro's (drag, click to step, arrow keys, Home and End).
  *
- * Reusable on purpose: no imports; give it the pulled data and it draws itself (SVG, in the page's language).
+ * Reusable on purpose: no imports; give it the pulled data and it draws itself (SVG, in the page's language). The pull
+ * is big (about 40 KB), so also give it `src`, the same file's URL: the page then doesn't carry it, and it's fetched the
+ * first time the console is on screen (#628).
  *
  *   ---
  *   import stats from '../../content/pm/github-stats.json';
  *   ---
- *   <RepoPulse data={stats} />
+ *   <RepoPulse data={stats} src="/github-stats.json" />
  *
  * Props:
  *   data   the file github-stats.mjs writes: { fetched, tz, days, streak, medianCloseHours, medianMergeHours, repos }.
+ *   src    where the browser can fetch that same file. Without it, the data is written into the page. The address is in
+ *          `data-offline-src`, which an offline worker can look for to save the file with the page (public/sw.js does).
  *   title  the console's name plate. Default "GitHub mission control".
  *   label  what it is, for screen readers.
  *
@@ -46,11 +50,12 @@ interface Repo {
 }
 interface Props {
   data: { fetched: string; repos: Repo[]; [k: string]: unknown } | null;
+  src?: string;
   title?: string;
   label?: string;
   class?: string;
 }
-const { data, title = 'GitHub mission control', label = 'GitHub stats for my repos', class: className } = Astro.props;
+const { data, src, title = 'GitHub mission control', label = 'GitHub stats for my repos', class: className } = Astro.props;
 // The eight programs on the screen, in knob order: the placard and the screen's title line both read this list.
 const programs = [
   { id: 'weeks', name: 'Commits per week' },
@@ -108,13 +113,14 @@ const strings: Record<string, string> = {
   history: 'History',
   lit: 'pushed in the past year',
   stale: '(last numbers kept: GitHub didn’t answer)',
+  loadFail: 'The data didn’t load. Check the connection and try again.',
 };
 const repos = data?.repos ?? [];
 // Ids for the labels, unique per copy (it works several times on one page).
 const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<section class:list={['rp', className]} data-repo-pulse data-stats={data ? JSON.stringify(data) : ''} aria-label={label} data-llms-skip>
+<section class:list={['rp', className]} data-repo-pulse data-stats={data && !src ? JSON.stringify(data) : undefined} data-offline-src={data ? src : undefined} aria-label={label} data-llms-skip>
   <div class="rp__strings" hidden>
     {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
   </div>
@@ -1042,9 +1048,7 @@ const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
   const RAMP = ['var(--rp-empty,#0b2416)', 'var(--rp-1,#145c32)', 'var(--rp-2,#1c8045)', 'var(--rp-3,#25a358)', 'var(--rp-4,#3cc96f)', 'var(--rp-5,#93f5b4)'];
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  for (const root of document.querySelectorAll<HTMLElement>('[data-repo-pulse]')) {
-    if (!root.dataset.stats) continue;
-    const S: Stats = JSON.parse(root.dataset.stats);
+  const setUp = (root: HTMLElement, S: Stats) => {
     const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const words: Record<string, string> = {};
     for (const s of root.querySelectorAll<HTMLElement>('.rp__strings [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
@@ -1571,5 +1575,28 @@ const uid = `rp${Math.random().toString(36).slice(2, 8)}`;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => render());
     }).observe(root);
-  }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-repo-pulse]').forEach((root) => {
+    const { stats, offlineSrc: src } = root.dataset;
+    if (stats) setUp(root, JSON.parse(stats));
+    if (!src) return;
+    // Fetched the first time the console is on screen; if that fails, tried again the next time it comes on screen.
+    let busy = false;
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting || busy) return;
+      busy = true;
+      let S: Stats;
+      try {
+        S = await (await fetch(src)).json();
+      } catch {
+        busy = false;
+        root.querySelector('[data-head]')!.textContent = root.querySelector('[data-k="loadFail"]')!.textContent;
+        return;
+      }
+      io.disconnect();
+      setUp(root, S);
+    });
+    io.observe(root);
+  });
 </script>

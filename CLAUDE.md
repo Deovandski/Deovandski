@@ -572,7 +572,8 @@ also what `/code-review` and Code Review check (they read this file; `REVIEW.md`
   `loading` before `src`; `cloneNode` copies `src` first and downloads at once (`ThemeGallery`). SVG `<image>` never lazy-loads:
   give it `data-href` and set `href` when it's on screen (`GymFacet`).
 - **Data:** more than a few KB of JSON doesn't go in an HTML attribute (it's copied into every language). Serve it from an
-  endpoint in `src/pages/*.json.ts` and fetch it when needed (`world.json`, `places.json`, `anime-duels.json`).
+  endpoint in `src/pages/*.json.ts` and fetch it when needed (`world.json`, `places.json`, `anime-duels.json`, `github-stats.json`). When the game works with
+  no signal, name the file in `data-offline-src`: the offline worker then saves it with the page (`public/sw.js`, #628).
 - **Fonts:** the heading font's faces live in `src/styles/fonts-mplus.css` (Latin, Latin Extended, Vietnamese, each with
   its `unicode-range`). Never import a fontsource stylesheet whole (M PLUS Rounded 1c's is 250+ Japanese rules, 300 KB that
   blocks every page) or its single-subset files (they have no `unicode-range`, so every page downloads all of them). The

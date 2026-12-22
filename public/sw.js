@@ -4,7 +4,8 @@
 // What it saves on the phone:
 //   - the Tracker (#554), QR Code, Playground, Survival guide (#344) and Field kit power-save (#382) pages with everything they load (CSS, scripts, images such as the header
 //     logo and the Whack-a-Miku sprite), and the home page
-//     with its CSS and scripts only, read from their HTML when the worker installs;
+//     with its CSS and scripts only, read from their HTML when the worker installs. A game whose data is a file of its
+//     own names it in data-offline-src (#628), and that's saved with the page;
 //   - afterwards, any CSS, script or font the site loads (small, and the file names change with
 //     every build, so old copies are never served by mistake).
 // What it never saves: photos from the galleries or anything from other websites, so it can't fill
@@ -27,7 +28,7 @@
 // picture included, so the watch also works offline and a new pull shows on the next visit.
 //
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v11'; // v11: the offline pages in the visitor's language (#616)
+const VERSION = 'v12'; // v12: the data files games name in data-offline-src (#628)
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
@@ -61,6 +62,7 @@ function assetsOf(html, pageUrl, withImages) {
     const url = new URL(m[1].replace(/&amp;/g, '&'), pageUrl);
     if (url.origin === SCOPE.origin && url.href.startsWith(SCOPE.href)) found.add(url.href);
   }
+  if (withImages) for (const m of html.matchAll(/\sdata-offline-src="([^"]+)"/g)) found.add(new URL(m[1], pageUrl).href);
   return [...found];
 }
 
@@ -172,6 +174,8 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       const saved = await cache.match(request, { ignoreSearch: true });
+      // A saved data file keeps its name from build to build, so it's network first too, or it would never change.
+      if (saved && url.pathname.endsWith('.json')) return networkFirst(request, pageKey(url));
       if (saved) return saved;
       const res = await fetch(request);
       if (res.ok && ['style', 'script', 'font', 'manifest'].includes(request.destination)) cache.put(request, res.clone());

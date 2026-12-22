@@ -69,7 +69,7 @@ interface Props {
 const { id } = Astro.props;
 const pixelPets = PETS.filter((p) => PIXEL_PETS[p.id]);
 const hours = Math.round(botwStats.hours).toLocaleString('en-US');
-const trip = id === 'where-was-deo' ? await travelQuiz() : null;
+const trip = id === 'where-was-deo' ? travelQuiz() : null;
 // Guess the macros (#379): the foods from content/gym/macros.json, each with its picture content/gym/macros/<id>.png.
 const macroPics = import.meta.glob<ImageMetadata>('/content/gym/macros/*.png', { eager: true, import: 'default' });
 const macroFoods =
@@ -226,7 +226,7 @@ const dishes =
     <StageDancer saveKey="saturday-night-fever" label="Chibi pixel Deo in his yellow king&apos;s robes and crown hat, dancing the Saturday Night Fever disco point under flashing stage lights." />
   )
 }
-{id === 'repo-pulse' && <RepoPulse data={githubStats} label="Stats for my GitHub repos: commits, issues, pull requests, languages and when I code" />}
+{id === 'repo-pulse' && <RepoPulse data={githubStats} src={url('/github-stats.json')} label="Stats for my GitHub repos: commits, issues, pull requests, languages and when I code" />}
 {id === 'terminal-typer' && <TerminalTyper words={[...typingWords.husbandoutworld, ...typingWords.deovandski]} saveKey="terminal-typer" />}
 {id === 'tattoo-skin' && <DrawingPad label="Practice skin. Draw a tattoo on it with the tattoo pen." />}
 {
@@ -242,7 +242,7 @@ const dishes =
   trip && (
     <PhotoQuiz
       class="gimmick__quiz"
-      questions={trip.questions}
+      src={url('/places.json')}
       answers={trip.answers}
       facts={trip.facts}
       chatter={trip.chatter}
