@@ -420,6 +420,10 @@ const stats = [
         came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.
       </p>
       <p>
+        Reading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy
+        instead of your browser's error page.
+      </p>
+      <p>
         Pages always try the network first, so the first visit after a deploy shows the new version. That's a lesson learned: the worker used to serve
         its saved copy first, and the Playground showed an old game after a deploy. It never saves gallery photos or anything from other websites,
         so it can't eat your phone's storage.

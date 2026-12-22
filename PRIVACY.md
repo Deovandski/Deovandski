@@ -45,8 +45,8 @@ them, with what this browser holds for each.
 (`src`), so the page can show or hide a few things for that audience. It's forgotten when you close the tab.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves
-copies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages, with their styles, scripts and fonts, in your browser's Cache
-Storage, and the Time Keeper's files (its picture included) once you've opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.
+copies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in
+your language when you read a translated page), with their styles, scripts and fonts, in your browser's Cache Storage, and the Time Keeper's files (its picture included) once you've opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.
 
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from
 youtube-nocookie.com.

@@ -67,6 +67,9 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
         addEventListener('load', function () {
           var go = function () {
             navigator.serviceWorker.register(swUrl, { scope: swScope.replace(/\/?$/, '/') }).catch(function () {});
+            // A translated page asks the worker to keep the offline pages in its language too (#616).
+            var lang = document.documentElement.dataset.lang;
+            if (lang) navigator.serviceWorker.ready.then(function (r) { r.active.postMessage({ type: 'keep-language', lang: lang }); });
           };
           if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 5000 });
           else setTimeout(go, 3000);
@@ -91,7 +94,9 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
           var ok = (d.dataset.langs || '').split(' '), w = s.lang, n = navigator.languages || [navigator.language || ''];
           for (var i = 0; i < n.length && !w; i++) { var c = String(n[i]).toLowerCase().split('-')[0]; if (c === 'en' || ok.indexOf(c) >= 0) w = c; }
           var b = d.dataset.base || '';
-          if (w && w !== 'en' && ok.indexOf(w) >= 0) location.replace(b + '/' + w + location.pathname.slice(b.length) + location.search + location.hash);
+          // An English page can answer at a translated address (offline with no translated copy, #616): stay there.
+          var there = location.pathname.indexOf(b + '/' + w + '/') === 0;
+          if (w && w !== 'en' && !there && ok.indexOf(w) >= 0) location.replace(b + '/' + w + location.pathname.slice(b.length) + location.search + location.hash);
         }
       } catch (e) { /* private mode: no saved settings */ }
     </script>

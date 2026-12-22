@@ -510,7 +510,10 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
 - **Facts come from the manual only**, and each chapter's `source` line says which chapter. Medical advice the manual
   got wrong by today's first-aid standards gets a `> **Heads up:**` note (snakebites, tourniquets), never a silent fix.
 - **Offline:** it's one page, listed in `OFFLINE` in `public/sw.js`, so the installed app keeps it from the start. Its
-  "Save for offline" button asks the worker to save it again (the `save-page` message). The installed app tells the user
+  "Save for offline" button asks the worker to save it again (the `save-page` message). A translated page tells the worker
+  its language (`keep-language`, from `Base.astro`), which then keeps the `OFFLINE` pages in that language too; with no
+  signal, a translated page that was never saved opens its English copy (#616). A new page with a two-letter name must be
+  left out of `englishOf()` there, like `/pm/` and `/qr/`. The installed app tells the user
   once (`SurvivalNotice`, `survival-notice` in local storage); Settings and the app's long-press shortcuts link to it.
 - **Translated with the page:** the guide and the Field kit are in all 14 languages (#346). New or changed English waits for the next translation batch like any other text; the Field kit's LCD and the warning strip switch to the page's own font for Arabic, Hindi, Thai, Chinese, Japanese and Korean (monospace has no good glyphs for those).
 - **▶ Play** (`src/components/SurvivalKit.astro`, gimmick `field-kit`): Deo's one-line warning (`disclaimer` in
