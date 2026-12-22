@@ -531,6 +531,16 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
   for anything new on these pages: no animation loops, nothing that listens or tracks when it isn't on screen. The
   guide's stars stand still (`stillStars`).
 
+## Page not found (/404.html, #618)
+
+GitHub Pages answers every address that doesn't exist with one file, `/404.html` (`src/pages/404.astro`): pixel Deo shrugging
+(the reusable `ShrugDeo`), a way home and one to the Playground.
+
+- **Links start at the root** (`url()`), since the page shows at any address, however deep.
+- **Languages:** `scripts/i18n.mjs` writes `/<lang>/404.html` too, but GitHub never serves those by itself. For an address inside a
+  language, the page's script fetches that language's copy and swaps the words in, once it's 90% translated.
+- **Never indexed,** and left out of `sitemap.xml` and `llms.txt`.
+
 ## Performance
 
 The home page fetches each tab when it opens (see "Tabs load when they open"), but a tab's scripts still run for everyone

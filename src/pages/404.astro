@@ -1,0 +1,82 @@
+---
+// The page for an address that doesn't exist (#618). GitHub Pages answers every one of them with /404.html, this page,
+// whatever the address, so every link here starts at the site's root (url()). It isn't indexed.
+// Languages: scripts/i18n.mjs also writes /<lang>/404.html, but GitHub only ever serves this one, so for an address
+// inside a language (/ja/nope/) the script below fetches that language's copy and puts its words in place.
+import Base from '../layouts/Base.astro';
+import ShrugDeo from '../components/reusable/ShrugDeo.astro';
+import { url } from '../lib/url';
+---
+
+<Base noindex title="Page not found" description="There's no page at this address.">
+  <div class="lost" data-lost>
+    <ShrugDeo label="Pixel Deo in his yellow robes and crown hat, shrugging" class="lost__deo" />
+    <div>
+      <p class="lost__code" aria-hidden="true">404</p>
+      <h1>Page not found</h1>
+      <p class="lost__lede">Even Deo doesn't know where this page went. It moved, or it never existed.</p>
+      <p class="lost__links">
+        <a class="lost__home" href={url('/')}>Take me home</a>
+        <a href={url('/playground/')}>Play something instead</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var d = document.documentElement.dataset, base = d.base || '';
+    var lang = location.pathname.slice(base.length).split('/')[1];
+    if (d.lang || !lang || (d.langs || '').split(' ').indexOf(lang) < 0) return;
+    fetch(base + '/' + lang + '/404.html')
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (html) {
+        var page = new DOMParser().parseFromString(html, 'text/html');
+        var words = page.querySelector('[data-lost]');
+        if (!words) return;
+        document.title = page.title;
+        words.lang = page.documentElement.lang;
+        words.dir = page.documentElement.dir;
+        document.querySelector('[data-lost]').replaceWith(document.importNode(words, true));
+      })
+      .catch(function () { /* no copy in that language: the English words stay */ });
+  })();
+</script>
+
+<style>
+  .lost {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 3.5rem;
+    min-height: 55vh;
+  }
+  .lost__deo { --shrug-width: clamp(9rem, 42vw, 17rem); filter: drop-shadow(0 0 28px rgba(57, 197, 187, 0.28)); }
+  .lost > div { flex: 0 1 26rem; }
+  .lost__code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    line-height: 1;
+    color: var(--teal);
+  }
+  .lost h1 { margin: 0.25rem 0 0.75rem; font-size: var(--step-3); }
+  .lost__lede { margin: 0 0 1.5rem; font-size: var(--step-1); line-height: 1.45; }
+  .lost__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+  .lost__links a {
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--teal);
+    border-radius: 999px;
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lost__links a:hover { background: rgba(57, 197, 187, 0.14); }
+  .lost__links .lost__home, .lost__links .lost__home:hover { background: var(--teal); color: var(--night); }
+  @media (max-width: 640px) {
+    .lost { text-align: center; }
+    .lost__links { justify-content: center; }
+  }
+</style>

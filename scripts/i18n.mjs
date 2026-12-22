@@ -137,14 +137,14 @@ function* segments(document) {
 const textWords = (s) => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const isShared = (el) => !!el.closest?.(SHARED_SELECTOR);
 
-/** Pages Astro built: every index.html under dist/, except the language copies this script writes. */
+/** Pages Astro built: every index.html under dist/ and the 404 page (#618), except the language copies this script writes. */
 function builtPages() {
   if (!fs.existsSync(DIST)) die('No dist/ yet: run `npm run build` first.');
   const langs = languages();
   return fs
     .readdirSync(DIST, { recursive: true })
     .map((f) => f.split(path.sep).join('/'))
-    .filter((f) => f.endsWith('index.html') && !langs.includes(f.split('/')[0]))
+    .filter((f) => (f.endsWith('index.html') || f === '404.html') && !langs.includes(f.split('/')[0]))
     .sort();
 }
 const readPage = (page) => fs.readFileSync(path.join(DIST, page), 'utf8');

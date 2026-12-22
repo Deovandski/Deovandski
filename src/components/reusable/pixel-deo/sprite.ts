@@ -17,11 +17,12 @@
  */
 export type Colors = Record<'hat' | 'hatTrim' | 'skin' | 'beard' | 'robe' | 'pattern' | 'hem' | 'boots', string>;
 // An arm: the hand's end point relative to the shoulder (elbow optional). point: a pointing finger; thumb: a thumb up;
-// front: drawn over the head (a hand on the face, the dab's elbow).
-export type Arm = { hand: [number, number]; elbow?: [number, number]; point?: boolean; thumb?: boolean; front?: boolean };
+// front: drawn over the head (a hand on the face, the dab's elbow); palm: an open hand, palm up (the shrug, #618).
+export type Arm = { hand: [number, number]; elbow?: [number, number]; point?: boolean; thumb?: boolean; front?: boolean; palm?: boolean };
 // A pose: arms, hip shift, head lean, leg spread, whether we see the back (the turn), a bob up or down;
 // kick: which leg (1 right, -1 left) swings out and up; toe: up on the toes (the body rises);
-// look: the eyes glance left (-1) or right (1); grin: a wide, toothy smile.
+// look: the eyes glance left (-1) or right (1); grin: a wide, toothy smile;
+// shrug: shoulders up, brows raised, mouth pulled to one side (#618).
 export type Pose = {
   r: Arm;
   l: Arm;
@@ -34,6 +35,7 @@ export type Pose = {
   toe?: boolean;
   look?: number;
   grin?: boolean;
+  shrug?: boolean;
 };
 export const GW = 40;
 export const GH = 54;
@@ -144,7 +146,7 @@ export function render(pose: Pose, c: Colors, opts: { survival?: boolean; mitre?
   // Arms: wide yellow sleeves with a hand; the pointing hand has a finger.
   const drawArm = (side: number, arm: Arm) => {
     const sx = cx + side * 6 + hip * 0.1;
-    const sy = top + 2;
+    const sy = top + (pose.shrug ? 0 : 2);
     const hx = sx + arm.hand[0];
     const hy = sy + arm.hand[1];
     const sleeve = bare ? c.skin : c.robe;
@@ -153,9 +155,15 @@ export function render(pose: Pose, c: Colors, opts: { survival?: boolean; mitre?
       const ex = sx + arm.elbow[0];
       const ey = sy + arm.elbow[1];
       line(sx, sy, ex, ey, w, sleeve);
-      line(ex, ey, hx, hy, 3, sleeve);
+      // An open palm sits clear of the sleeve, which ends at the wrist.
+      line(ex, ey, arm.palm ? hx - side * 2 : hx, arm.palm ? hy + 1 : hy, 3, sleeve);
     } else line(sx, sy, hx, hy, w, sleeve);
-    rect(hx - 1, hy - 1, 3, 3, c.skin);
+    if (arm.palm) {
+      // An open hand, palm up: a flat palm tipped outwards, with the fingers' ends turned up.
+      rect(side > 0 ? hx - 1 : hx - 3, hy, 5, 2, c.skin);
+      set(hx + side * 3, hy - 1, c.skin);
+      set(hx - side, hy - 1, c.skin); // the thumb
+    } else rect(hx - 1, hy - 1, 3, 3, c.skin);
     if (arm.point) {
       const dx = Math.sign(arm.hand[0]) || 1;
       const dy = Math.sign(arm.hand[1]) || -1;
@@ -182,11 +190,15 @@ export function render(pose: Pose, c: Colors, opts: { survival?: boolean; mitre?
     if (pose.grin) {
       rect(hx - 2, hy + 5, 5, 1, '#b24a3a');
       rect(hx - 1, hy + 5, 3, 1, '#ffffff');
+    } else if (pose.shrug) {
+      rect(hx - 2, hy + 5, 3, 1, '#b24a3a');
+      set(hx + 1, hy + 4, '#b24a3a');
     } else rect(hx - 1, hy + 5, 3, 1, '#b24a3a');
     rect(hx - 4 + look, hy, 2, 2, '#1b1b1b');
     rect(hx + 3 + look, hy, 2, 2, '#1b1b1b');
-    rect(hx - 5, hy - 2, 3, 1, c.beard);
-    rect(hx + 3, hy - 2, 3, 1, c.beard);
+    const brow = hy - (pose.shrug ? 3 : 2);
+    rect(hx - 5, brow, 3, 1, c.beard);
+    rect(hx + 3, brow, 3, 1, c.beard);
   }
   if (opts.mitre) {
     // Papal mitre: a tall pointed hat, gold band down the middle and across, a gold rim.
