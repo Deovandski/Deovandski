@@ -584,6 +584,15 @@ also what `/code-review` and Code Review check (they read this file; `REVIEW.md`
   `npm run photos:resize` shrinks the ones that are, keeping the date taken; run `npm run photos:strip-gps` after it.
 - **Raise a budget only on purpose,** in the same PR, saying why. A page over budget is a finding in review.
 
+## Link previews (#619)
+
+A shared link shows the page's title and description over one picture, `public/link-preview.jpg` (1200 × 630, under 300 KB), from
+the `og:` tags in `Base.astro`.
+
+- **Change the picture** in `scripts/link-preview.html` (its first lines say how to save it), never in the JPEG.
+- **A page with a picture of its own** passes `image={{ src: '/my-preview.jpg', alt: '…' }}` to `Base`: same size, in `public/`.
+- **Translated pages** keep the picture; the title, description, address and the picture's alt text are theirs.
+
 ## Building
 
 ```sh
