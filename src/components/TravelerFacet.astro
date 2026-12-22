@@ -102,6 +102,17 @@ const grandTotal = tallyText(total);
     )
   }
 
+  <!-- Words the script writes, here so they're translated with the page (#623). Place names come from the list above. -->
+  <div class="trip__strings" hidden data-llms-skip>
+    <span data-k="place">{'{place}, {country}'}</span>
+    <span data-k="pinOne">{'{name}, 1 photo'}</span>
+    <span data-k="pin">{'{name}, {n} photos'}</span>
+    <span data-k="visited">Visited {'{years}'}</span>
+    <span data-k="photo">{'{name}, photo {n} of {total}'}</span>
+    <span data-k="show">Show photo {'{n}'}</span>
+    {places.filter((p) => p.caption).map((p) => <span data-k={`caption:${p.key}`}>{p.caption}</span>)}
+  </div>
+
   <dialog class="trip" aria-labelledby="trip-title">
     <div class="trip__head">
       <div>
@@ -119,7 +130,6 @@ const grandTotal = tallyText(total);
     <p class="trip__date"><span class="sr-only">Taken </span><time></time><span class="sr-only trip__unknown" hidden>Date unknown</span></p>
     <ul class="trip__thumbs"></ul>
   </dialog>
-</Base>
 
 <style is:global>
   @import 'leaflet/dist/leaflet.css';
@@ -299,9 +309,19 @@ const grandTotal = tallyText(total);
     const [y, m, d] = iso.split('-');
     return `${m}/${d}/${y}`;
   };
-  type Place = { key: string; country: string; name: string; pin: string; years: string | null; caption: string | null; lat: number; lng: number; photos: Photo[] };
+  type Place = { key: string; country: string; years: string | null; lat: number; lng: number; photos: Photo[] };
 
   const el = document.getElementById('map')!;
+  // The page's own words, translated with it: {name} slots are filled in here.
+  const msg = (k: string, vars: Record<string, string | number> = {}) =>
+    (document.querySelector(`.trip__strings [data-k="${k}"]`)?.textContent ?? '').replace(/\{(\w+)\}/g, (m, v) => String(vars[v] ?? m));
+  // A place's name as the list shows it ("Tokyo"), and in full with its country ("Tokyo, Japan").
+  const placeButton = (p: Place) => document.querySelector<HTMLElement>(`[data-open="${p.key}"]`);
+  const shortName = (p: Place) => placeButton(p)?.textContent?.trim() ?? '';
+  const fullName = (p: Place) => {
+    const country = placeButton(p)?.closest('.subs')?.closest('.country')?.querySelector('.row button, .country-name')?.textContent?.trim();
+    return country ? msg('place', { place: shortName(p), country }) : shortName(p);
+  };
   // Pins and photos come from /places.json the first time they're needed (map or list), not with the page.
   let places: Place[] = [];
   let visited = new Set<string>();
@@ -384,9 +404,9 @@ const grandTotal = tallyText(total);
     outlines?.setStyle(outlineStyle as Leaflet.StyleFunction);
     markers = places.map((p) => {
       const icon = L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
-      const m = L.marker([p.lat, p.lng], { icon, title: p.name, keyboard: true, alt: `${p.name}, ${p.photos.length} photos` })
+      const m = L.marker([p.lat, p.lng], { icon, title: fullName(p), keyboard: true, alt: msg(p.photos.length === 1 ? 'pinOne' : 'pin', { name: fullName(p), n: p.photos.length }) })
         .addTo(map!)
-        .bindTooltip(p.pin, { className: 'pin-label', direction: 'top', offset: [0, -12] });
+        .bindTooltip(shortName(p), { className: 'pin-label', direction: 'top', offset: [0, -12] });
       m.on('click', () => openTrip(p.key));
       return m;
     });
@@ -416,7 +436,7 @@ const grandTotal = tallyText(total);
     stage.src = p.full;
     stage.width = p.w;
     stage.height = p.h;
-    stage.alt = `${current.name}, photo ${index + 1} of ${current.photos.length}`;
+    stage.alt = msg('photo', { name: fullName(current), n: index + 1, total: current.photos.length });
     dateEl.textContent = formatPhotoDate(p.date);
     // Screen readers hear "Taken 12/10/2023", or "Taken Date unknown" instead of a row of dashes.
     if (p.date) dateEl.dateTime = p.date;
@@ -431,15 +451,15 @@ const grandTotal = tallyText(total);
     await loadPlaces();
     current = places.find((p) => p.key === key) ?? null;
     if (!current) return;
-    title.textContent = current.name;
-    years.textContent = current.years ? `Visited ${current.years}` : '';
-    caption.textContent = current.caption ?? '';
+    title.textContent = fullName(current);
+    years.textContent = current.years ? msg('visited', { years: current.years }) : '';
+    caption.textContent = msg(`caption:${key}`);
     thumbs.innerHTML = '';
     current.photos.forEach((p, i) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', `Show photo ${i + 1}`);
+      b.setAttribute('aria-label', msg('show', { n: i + 1 }));
       const img = document.createElement('img');
       img.src = p.thumb;
       img.alt = '';

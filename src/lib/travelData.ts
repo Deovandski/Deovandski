@@ -11,10 +11,8 @@ export async function travelPlacesData() {
     places.map(async (c) => ({
       key: c.key,
       country: c.country,
-      name: c.sub ? `${c.sub}, ${c.countryName}` : c.name,
-      pin: c.name,
+      name: c.sub ? `${c.sub}, ${c.countryName}` : c.name, // the Memory Match game shows it (the map uses the page's own, translated names)
       years: c.years ?? null,
-      caption: c.caption ?? null,
       lat: c.lat,
       lng: c.lng,
       photos: await Promise.all(
