@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "انسخها وعدّلها"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "تحتفظ غرفة التحكم الخاصة بـ GitHub بأرقامها في ملف مستقل، لذلك يحفظه العامل مع ساحة اللعب."
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "أن إحدى لافتتيه ظهرت من قبل (لا أيّهما)"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "الاسم، التبويب، رقم"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "أحجام النص تُفحص"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "أفضل سلسلة على الإيقاع لكل رقصة، الموسيقى مفعّلة أو معطّلة"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (خريطة السفر، تُحمّل فقط حين تفتح تبويب مسافر)، و<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (حدود الدول يقدّمها الموقع بنفسه، فلا تحتاج الخريطة خادم مربّعات خارجيًا)، و<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (يصغّر كل صورة)، و<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (صور iPhone)، و<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (يوم ميكو، كل 3/9، ولا يُحمّل إلا في ذلك اليوم)، و<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> و<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (للسكربتات التي تقرأ الصفحات المبنية). الخطوط: M PLUS Rounded 1c للعناوين (الحروف اللاتينية فقط: الصفحات الصينية واليابانية والكورية والتايلاندية والهندية والعربية تستخدم خطوط نظامك، فلا يضطر أحد لتنزيل خط ضخم) وAtkinson Hyperlegible لكل ما تقرأه."
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "الأحمر يعني أن شيئًا ما كان سيُعطّل الموقع"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "مشكلة واحدة، طلب سحب واحد"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "مقدمة كل تبويب بحجم النص الأساسي، والسطر الافتتاحي لكل صفحة أكبر بدرجة واحدة"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "لم يتغيّر شيء"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "يبنيه GitHub"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "(حاسوبي، في PowerShell، في أي وقت)"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "أين تذهب أعلى نتائجك"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "هل تقرأ بلغة أخرى؟ يحتفظ العامل بالصفحات نفسها بلغتك أيضًا. وإن لم تُحفظ إحداها من قبل، تحصل على نسختها الإنجليزية بدلًا من صفحة الخطأ في متصفحك."
  },
  "f4ccb030d473": {
   "en": "Node scripts",

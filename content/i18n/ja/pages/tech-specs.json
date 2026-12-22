@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "コピーして手直し"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "GitHub ミッションコントロールは数字を専用のファイルに入れているから、ワーカーはそれもプレイグラウンドと一緒に保存する。"
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "二つのバナーのどちらかがもう表示されたこと（どちらかは記録しない）"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "名前、タブ、番号"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "文字サイズをチェック"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "振り付けごとのリズムに合った最高連続、音楽のオン/オフ"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span>（旅行マップ。旅人タブを開いたときだけダウンロード）、<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span>（このサイトから配信する国の輪郭。だからマップに外部のタイルサーバーはいらない）、<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span>（すべての写真をリサイズ）、<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span>（iPhone の写真）、<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span>（毎年 3/9 のミクの日。その日だけダウンロード）、<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span>、そして<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>（スクリプトがビルド済みのページを読めるようにする）。フォント：見出しには M PLUS Rounded 1c（ラテン文字だけ。中国語、日本語、韓国語、タイ語、ヒンディー語、アラビア語のページは君のシステムのフォントを使うから、誰も巨大なフォントをダウンロードしない）、読む文字すべてには Atkinson Hyperlegible。"
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "赤なら、何かがサイトを壊すところだったということ"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "イシューひとつに、プルリクエストひとつ"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "どのタブの導入文も本文サイズ、どのページのリード文も一段大きく"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "何も変わらない"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "GitHub がビルド"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "（俺の PC、PowerShell で、いつでも）"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "君のハイスコアの行き先"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "別の言語で読んでいる？オフライン用ワーカーは、同じページをその言語でも保存しておく。一度も保存していないページは、ブラウザのエラー画面の代わりに英語版が開く。"
  },
  "f4ccb030d473": {
   "en": "Node scripts",

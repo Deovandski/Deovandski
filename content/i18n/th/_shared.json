@@ -15,6 +15,10 @@
   "en": "Open the Influencer tab",
   "t": "เปิดแท็บอินฟลูเอนเซอร์"
  },
+ "11c4a1ca81f1": {
+  "en": "GitHub builds: all passing",
+  "t": "บิลด์ GitHub: ผ่านทั้งหมด"
+ },
  "13df5e1e35b0": {
   "en": "Deovandski, home",
   "t": "Deovandski หน้าแรก"
@@ -51,9 +55,17 @@
   "en": "Open the Card Games tab",
   "t": "เปิดแท็บเกมการ์ด"
  },
+ "444f02365511": {
+  "en": "Happy Miku Day!",
+  "t": "สุขสันต์วันมิกุ!"
+ },
  "44b1c793d177": {
   "en": "Software Developer",
   "t": "นักพัฒนาซอฟต์แวร์"
+ },
+ "4a41848fe50b": {
+  "en": "Happy Bday",
+  "t": "สุขสันต์วันเกิด"
  },
  "57f5f5efbc59": {
   "en": "Menu",
@@ -167,6 +179,14 @@
   "en": "Open the Cycling tab",
   "t": "เปิดแท็บปั่นจักรยาน"
  },
+ "9d84012db67b": {
+  "en": "GitHub builds: {n} failing",
+  "t": "บิลด์ GitHub: ล้มเหลว {n}"
+ },
+ "9dc6129ee3ae": {
+  "en": "3/9 reads as mi-ku! Miku-chan (ミクちゃん) is a cornerstone of my life and is tattooed on my right forearm. She’s tied to the things that drive me: ambition, technology, collaboration and community.",
+  "t": "3/9 อ่านว่า มิ-กุ! มิกุจัง (ミクちゃん) คือรากฐานในชีวิตผม และผมสักเธอไว้ที่ท่อนแขนขวา เธอผูกพันกับสิ่งที่ขับเคลื่อนผม: ความทะเยอทะยาน เทคโนโลยี การร่วมมือกัน และชุมชน"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
@@ -238,6 +258,10 @@
  "c3850bab87fc": {
   "en": "Vraki mode <small data-astro-cid-pajorjl7=\"\">(read everything in the Vraki script)</small> <small class=\"vraki-note\" data-astro-cid-pajorjl7=\"\">Vraki mode works with the English text only.</small>",
   "t": "โหมดวรากี <small data-astro-cid-pajorjl7=\"\">(อ่านทุกอย่างเป็นอักษรวรากี)</small> <small class=\"vraki-note\" data-astro-cid-pajorjl7=\"\">โหมดวรากีใช้ได้กับข้อความภาษาอังกฤษเท่านั้น</small>"
+ },
+ "c5c741cdd12e": {
+  "en": "Hatsune Miku's birthday screen on Deo's TV: Miku with her arms up behind a strawberry cake, under a Magical Mirai 2014 towel",
+  "t": "หน้าจอวันเกิดของฮัตสึเนะ มิกุบนทีวีของ Deo: มิกุชูสองแขนอยู่หลังเค้กสตรอว์เบอร์รี ใต้ผ้าขนหนู Magical Mirai 2014"
  },
  "c7f73bb54d92": {
   "en": "Settings",

@@ -1,4 +1,8 @@
 {
+ "033e3da91a81": {
+  "en": "{place}, {country}",
+  "t": "{country}、{place}"
+ },
  "09e4e9b23b45": {
   "en": "7 countries · 6 states/provinces · 102 photos",
   "t": "7 か国 · 6 の州/省 · 写真 102 枚"
@@ -23,6 +27,10 @@
   "en": "3 countries · 27 states/provinces · 217 photos",
   "t": "3 か国 · 27 の州/省 · 写真 217 枚"
  },
+ "87d8b682055f": {
+  "en": "Show photo {n}",
+  "t": "{n}枚目の写真を表示"
+ },
  "883d17734b9b": {
   "en": " Where Deo has been? 17 countries · 44 states/provinces · 404 photos ",
   "t": "Deo はどこへ行った？ 17 か国 · 44 の州/省 · 写真 404 枚"
@@ -43,9 +51,21 @@
   "en": "Plenty of these trips once ended up on social media.",
   "t": "こうした旅の多くは、かつて SNS に載った。"
  },
+ "954ea05f7403": {
+  "en": "{name}, 1 photo",
+  "t": "{name}、写真1枚"
+ },
  "96bb2b01e801": {
   "en": "So many more countries to fish, so little time huehue. I’ve been to Thailand multiple times, but I haven’t hit up Monster Fishing Park in Phuket yet!",
   "t": "釣りたい国はまだまだあるのに、時間が足りない huehue。タイには何度も行ったのに、プーケットの Monster Fishing Park にはまだ行けていない！"
+ },
+ "a33a7254d947": {
+  "en": "{name}, photo {n} of {total}",
+  "t": "{name}、{total}枚中{n}枚目の写真"
+ },
+ "c6bdcdd2e556": {
+  "en": "Visited {years}",
+  "t": "訪れた年：{years}"
  },
  "da28e5010bcc": {
   "en": "Every trip is part of making the most of the time I have left: Lifemaxxing!",
@@ -54,6 +74,10 @@
  "db7181668e13": {
   "en": "Traveler, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "旅人、Deo の一面（探検家）：Deo が行く場所、そこで食べるもの、そして話す言葉。"
+ },
+ "e14baf17f2da": {
+  "en": "{name}, {n} photos",
+  "t": "{name}、写真{n}枚"
  },
  "ef0ebf9620de": {
   "en": "I shoot to freeze the exact moment, from the exact angle I saw it.",

@@ -1,7 +1,19 @@
 {
+ "01aa5237237d": {
+  "en": "Open the repo",
+  "t": "Abrir o repositório"
+ },
+ "07afcc09e25b": {
+  "en": "{n} words of English",
+  "t": "{n} palavras em inglês"
+ },
  "0bd6e2589819": {
   "en": "Not flipped yet",
   "t": "Ainda não virado"
+ },
+ "0c44559824c1": {
+  "en": "Merged",
+  "t": "Mesclado"
  },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
@@ -11,9 +23,37 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "O que eu acompanho fora da cabeça, para poder conferir, agir e voltar a olhar quando o meu eu do futuro não lembrar."
  },
+ "11782003d44a": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Every repo’s latest builds\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Os últimos builds de cada repositório"
+ },
+ "15a4d3162cdc": {
+  "en": "built {when}",
+  "t": "compilado {when}"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Issues, pull requests e builds abertos, ao vivo"
+ },
+ "1c9faa05b839": {
+  "en": "{n} behind",
+  "t": "{n} atrás"
+ },
+ "2181f599443f": {
+  "en": "Failing",
+  "t": "Falhando"
+ },
+ "21fb0a7c2ab6": {
+  "en": "No answer. Try again in a while.",
+  "t": "Sem resposta. Tente de novo daqui a pouco."
+ },
+ "22705e738a7a": {
+  "en": "Not checked",
+  "t": "Não conferido"
+ },
+ "23e685a0608a": {
+  "en": "Which pull request closes which issue",
+  "t": "Qual pull request fecha qual issue"
  },
  "24345a14377f": {
   "en": "Today",
@@ -22,6 +62,10 @@
  "2537cfe42b69": {
   "en": "Main entrance door",
   "t": "Porta da entrada principal"
+ },
+ "26a8483e2a5e": {
+  "en": "No builds",
+  "t": "Sem builds"
  },
  "285f12c3b4c6": {
   "en": "Undo {label}",
@@ -35,6 +79,14 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "Fica salvo no armazenamento local deste navegador, como tudo neste site, e nunca é enviado a lugar nenhum. Eu tenho o app instalado no celular, então só importa para mim que a minha garagem está fechada e que eu conferi. Se você também achar útil, use, ou clone o repositório e ajuste para você."
  },
+ "341147f98b57": {
+  "en": "GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.",
+  "t": "O limite do GitHub para esta conexão acabou, então isto cobre os sites da cópia noturna, de {time}."
+ },
+ "36c877047db4": {
+  "en": "{n} with a pull request",
+  "t": "{n} com pull request"
+ },
  "39d55202b146": {
   "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
   "t": "Toda vez que saio, vou à academia de manhã ou vou dormir, escolho o checklist e sigo em ordem, como um checklist na aviação. Segure um interruptor e arraste até o fim: ele registra a hora, e os últimos 3 dias ficam aqui embaixo, então quando eu fico na dúvida se a garagem está fechada, eu olho em vez de chutar. O porquê disso está na <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">dica de vida nº 4, Externalize a sua consciência</a>."
@@ -47,6 +99,10 @@
   "en": "Switch",
   "t": "Interruptor"
  },
+ "3e4c4fcf46af": {
+  "en": "Inspection Check",
+  "t": "Checagem de inspeção"
+ },
  "3e9bfc9e276c": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Luz da sala: </span>Desligado"
@@ -54,6 +110,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "Forno: Ligado → Desligado"
+ },
+ "417901e460cc": {
+  "en": "No pull request",
+  "t": "Sem pull request"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -67,6 +127,14 @@
   "en": "Living room door",
   "t": "Porta da sala"
  },
+ "46c891435f4a": {
+  "en": "Not an open issue here: closed, or in a repo this tracker doesn’t follow.",
+  "t": "Não é uma issue aberta aqui: já foi fechada, ou está em um repositório que este rastreador não acompanha."
+ },
+ "478648c51f35": {
+  "en": "{percent} on average, {n} sites",
+  "t": "{percent} em média, {n} sites"
+ },
  "47c8c4a50fac": {
   "en": "{to} at {time}",
   "t": "{to} às {time}"
@@ -75,37 +143,129 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Forno: </span>Ligado"
  },
+ "4bddfc727b04": {
+  "en": "not compared",
+  "t": "não comparado"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "Rastreador | Deovandski"
+ },
+ "4d3dc56fa664": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests with no linked issue\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests sem issue vinculada"
  },
  "4db3e083e07c": {
   "en": "Living room light",
   "t": "Luz da sala"
  },
+ "557b2a6144c7": {
+  "en": "Translation Trackers",
+  "t": "Rastreadores de tradução"
+ },
+ "59e709f274b1": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
+  "t": "Da cópia noturna, feita {when}. Buscar informações mais recentes consulta o GitHub ao vivo."
+ },
+ "5d35a045c005": {
+  "en": "{n} without a pull request",
+  "t": "{n} sem pull request"
+ },
+ "5df94babefce": {
+  "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
+  "t": "A média de tradução de todos os meus sites de uma vez. Ele percorre meus repositórios, fica com todo site traduzido do mesmo jeito que este e pergunta a cada um quanto do inglês já tem tradução. Abra um site para ver os idiomas dele."
+ },
+ "6107c0e91078": {
+  "en": "No branches besides main anywhere.",
+  "t": "Nenhum branch além do main em lugar nenhum."
+ },
+ "629cd7a357df": {
+  "en": "\nMy repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "Meus repositórios, direto do GitHub, em três rastreadores. Abra um, aperte Buscar informações mais recentes e veja as chamadas saindo."
+ },
+ "66acefed3984": {
+  "en": "translated on average, across {n} sites",
+  "t": "traduzido em média, em {n} sites"
+ },
+ "6755f1867bab": {
+  "en": "{items} open pull requests in {repos} repos close no issue.",
+  "t": "{items} pull requests abertos em {repos} repositórios não fecham nenhuma issue."
+ },
+ "6b7420023823": {
+  "en": "Main branch builds, passing or failing",
+  "t": "Builds do branch principal, passando ou falhando"
+ },
  "6db3760ebaef": {
   "en": "Grabbed",
   "t": "Peguei"
+ },
+ "73780d7f3b54": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
+  "t": "Da cópia noturna, feita {when}. Buscar informações mais recentes pergunta a cada site ao vivo."
+ },
+ "73989d9c5926": {
+  "en": "Running",
+  "t": "Rodando"
+ },
+ "73a4c3f9713f": {
+  "en": "even with {base}",
+  "t": "igual a {base}"
+ },
+ "7d5cbe3e2897": {
+  "en": " Builds, issues and pull requests, and branches, live ",
+  "t": "Builds, issues e pull requests, e branches, ao vivo"
  },
  "7daeb9976709": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Água: </span>Não peguei"
  },
+ "7ddde3e649ef": {
+  "en": "{items} branches besides main in {repos} repos",
+  "t": "{items} branches além do main em {repos} repositórios"
+ },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 Dormir"
+ },
+ "8016d93653ff": {
+  "en": "Which tracker",
+  "t": "Qual rastreador"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
   "t": "🏋️ Academia de manhã"
  },
+ "8667571f5fe1": {
+  "en": "No answer from {names}: left out of the average.",
+  "t": "Sem resposta de {names}: fora da média."
+ },
+ "87193126d5d3": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches besides main\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches além do main"
+ },
  "88d86b7721d5": {
   "en": "Closed",
   "t": "Fechada"
  },
+ "8e039d972abd": {
+  "en": "🌿 GitHub Branch Tracker",
+  "t": "🌿 Rastreador de branches do GitHub"
+ },
  "90af435e6084": {
   "en": "{done} of {total} done today",
   "t": "{done} de {total} feitos hoje"
+ },
+ "92cce657a7d1": {
+  "en": "{n} whose pull request is merged or closed",
+  "t": "{n} com o pull request mesclado ou fechado"
+ },
+ "938c5e224990": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Open issues and the pull requests that close them\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Issues abertas e os pull requests que as fecham"
+ },
+ "93f3abdee703": {
+  "en": "{repos} repos, main branch of each",
+  "t": "{repos} repositórios, branch principal de cada um"
  },
  "96b50f9cf5d7": {
   "en": "Which checklist",
@@ -114,6 +274,10 @@
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: desfeito"
+ },
+ "9d11581afb5a": {
+  "en": "Every open pull request closes an issue.",
+  "t": "Todo pull request aberto fecha uma issue."
  },
  "a05e6932bf2b": {
   "en": "Kitchen door: Unlocked → Locked",
@@ -139,13 +303,33 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} às {time}"
  },
+ "af30df6e8915": {
+  "en": "{n} ahead",
+  "t": "{n} à frente"
+ },
  "b2bc0c005f30": {
   "en": "Checked",
   "t": "Conferido"
  },
+ "b329d2784591": {
+  "en": "No pull request yet",
+  "t": "Ainda sem pull request"
+ },
+ "b4f8125d9d04": {
+  "en": "\nEach site counts the same in the average, whatever its size, and a site's number is the average of its languages. It\n      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,\n      straight from your browser, and saves nothing.\n",
+  "t": "Cada site conta igual na média, seja qual for o tamanho, e o número de um site é a média dos idiomas dele. Ele abre com uma cópia feita de madrugada. Buscar informações mais recentes pergunta ao GitHub quais repositórios têm site e depois pergunta a cada site, direto do seu navegador, sem salvar nada."
+ },
+ "b6671e9fc293": {
+  "en": "{n} fully translated",
+  "t": "{n} totalmente traduzidos"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "Garagem: Aberta → Fechada"
+ },
+ "b6e6fafb18f4": {
+  "en": "\nEvery open issue, with the open pull requests that close it right under it (\"Closes #12\" in the pull request, the\n          way GitHub reads it). Pull requests that close no issue are flagged at the end.\n",
+  "t": "Cada issue aberta, com os pull requests abertos que a fecham logo abaixo (\"Closes #12\" no pull request, do jeito que o GitHub lê). Pull requests que não fecham nenhuma issue são sinalizados no final."
  },
  "b79651824c95": {
   "en": "Living room light: Off → On",
@@ -167,9 +351,41 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porta da entrada principal: </span>Destrancada"
  },
+ "c214b202220f": {
+  "en": "🔀 GitHub Issue/PR Tracker",
+  "t": "🔀 Rastreador de issues/PRs do GitHub"
+ },
  "c3bad0688e1b": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
   "t": "Os rastreadores de Deovandski: os checklists de Saindo, Academia de manhã e Dormir para as portas, o gato Peeta, o forno, uma luz, a garagem e a água dele, e todas as issues e pull requests abertas nos repositórios dele no GitHub."
+ },
+ "c5f25fd23fa2": {
+  "en": "{n} without one yet",
+  "t": "{n} ainda sem"
+ },
+ "c78e14d85007": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
+  "t": "Os rastreadores de Deovandski: os checklists de Saindo, Academia de manhã e Dormir para as portas, o gato Peeta, o forno, uma luz, a garagem e a água dele; os builds do branch principal dos repositórios dele no GitHub, as issues abertas com os pull requests que as fecham e os branches; e quanto de cada site dele está traduzido."
+ },
+ "c8b6b3e39b29": {
+  "en": " How much of each of my sites is translated ",
+  "t": "Quanto de cada um dos meus sites está traduzido"
+ },
+ "cdf9a73525a9": {
+  "en": "\nEvery branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,\n          open, merged or closed, if it has one. A merged one is usually safe to delete.\n",
+  "t": "Todo branch além do main em cada repositório: quantos commits ele está à frente do main e atrás dele, e o pull request dele, aberto, mesclado ou fechado, se tiver um. Um que já foi mesclado geralmente pode ser apagado sem medo."
+ },
+ "ce676ad6b23f": {
+  "en": "Every branch besides main, ahead and behind",
+  "t": "Todo branch além do main, à frente e atrás"
+ },
+ "d08b5c22225e": {
+  "en": "🚦 GitHub Build Tracker",
+  "t": "🚦 Rastreador de builds do GitHub"
+ },
+ "d0d935abc4cd": {
+  "en": "Asking every site…",
+  "t": "Perguntando a cada site…"
  },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
@@ -183,6 +399,10 @@
   "en": "Yesterday",
   "t": "Ontem"
  },
+ "df4603bbe9d0": {
+  "en": "Passing",
+  "t": "Passando"
+ },
  "e0049a66519c": {
   "en": "On",
   "t": "Ligado"
@@ -195,13 +415,41 @@
   "en": "The last 3 days",
   "t": "Os últimos 3 dias"
  },
+ "e9fe383de1ed": {
+  "en": "{n} didn’t answer",
+  "t": "{n} não responderam"
+ },
+ "ec809dd7f18a": {
+  "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
+  "t": "A última execução de cada workflow no branch principal de cada repositório. O cartão no topo fica vermelho, e lista as execuções que falharam, quando algum branch principal está quebrado."
+ },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
   "t": "Água: Não peguei → Peguei"
  },
+ "ef0c350287ac": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says\n      what it skipped.\n",
+  "t": "Cada rastreador abre com uma cópia que o GitHub fez de madrugada (por volta das 3h, horário central dos EUA), servida por este site, então não gasta nenhuma chamada sua ao GitHub. Buscar informações mais recentes consulta a API pública do GitHub ao vivo, direto do seu navegador, e não salva nada. O GitHub permite 60 dessas chamadas por hora por conexão: o Rastreador de builds usa umas 20, o de Issues/PRs usa 1 (mais duas buscas, que têm limite próprio) e o de branches umas 40. Cada um só faz as chamadas que cabem e diz o que pulou."
+ },
+ "ef7b680a0416": {
+  "en": "{n} with gaps",
+  "t": "{n} com lacunas"
+ },
+ "effadc9e0579": {
+  "en": "{n} with an open pull request",
+  "t": "{n} com pull request aberto"
+ },
+ "f50eb6ce364f": {
+  "en": "Open the site",
+  "t": "Abrir o site"
+ },
  "f614ac324abb": {
   "en": "Garage",
   "t": "Garagem"
+ },
+ "f62a16968e03": {
+  "en": "{n} languages",
+  "t": "{n} idiomas"
  },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",

@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "Sao chép và chỉnh sửa"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "Trung tâm điều khiển GitHub giữ số liệu trong một tệp riêng, nên worker lưu tệp đó cùng với Sân chơi."
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "rằng một trong hai banner của nó đã hiện rồi (không ghi cái nào)"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "tên, tab, số thứ tự"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "Cỡ chữ được kiểm tra"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "chuỗi đúng nhịp tốt nhất cho mỗi bài nhảy, bật hay tắt nhạc"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (bản đồ du lịch, chỉ tải khi bạn mở tab Lữ khách), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (đường viền các nước do chính trang này cung cấp, nên bản đồ không cần máy chủ tile bên ngoài nào), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (thu nhỏ mọi ảnh), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (ảnh iPhone), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Ngày Miku, mỗi 3/9, và chỉ tải vào ngày đó), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> và <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (cho script đọc các trang đã build). Phông chữ: M PLUS Rounded 1c cho tiêu đề (chỉ phần chữ Latin: các trang tiếng Trung, Nhật, Hàn, Thái, Hindi và Ả Rập dùng phông của hệ thống bạn, nên chẳng ai phải tải một phông khổng lồ) và Atkinson Hyperlegible cho mọi thứ bạn đọc."
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "màu đỏ nghĩa là có thứ gì đó suýt làm hỏng trang"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "Một issue, một pull request"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "phần mở đầu của mọi thẻ dùng cỡ chữ thân bài, dòng dẫn của mọi trang lớn hơn một bậc"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "Không có gì thay đổi"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "GitHub build trang"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "(PC của tôi, trong PowerShell, lúc nào cũng được)"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "Điểm cao của bạn đi đâu"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "Đang đọc bằng ngôn ngữ khác? Worker cũng giữ những trang đó bằng ngôn ngữ của bạn. Nếu một trang chưa từng được lưu, bạn sẽ nhận bản tiếng Anh thay vì trang lỗi của trình duyệt."
  },
  "f4ccb030d473": {
   "en": "Node scripts",

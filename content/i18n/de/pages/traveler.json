@@ -1,4 +1,8 @@
 {
+ "033e3da91a81": {
+  "en": "{place}, {country}",
+  "t": "{place}, {country}"
+ },
  "09e4e9b23b45": {
   "en": "7 countries · 6 states/provinces · 102 photos",
   "t": "7 Länder · 6 Bundesstaaten/Provinzen · 102 Fotos"
@@ -23,6 +27,10 @@
   "en": "3 countries · 27 states/provinces · 217 photos",
   "t": "3 Länder · 27 Bundesstaaten/Provinzen · 217 Fotos"
  },
+ "87d8b682055f": {
+  "en": "Show photo {n}",
+  "t": "Foto {n} zeigen"
+ },
  "883d17734b9b": {
   "en": " Where Deo has been? 17 countries · 44 states/provinces · 404 photos ",
   "t": "Wo war Deo schon? 17 Länder · 44 Bundesstaaten/Provinzen · 404 Fotos"
@@ -43,9 +51,21 @@
   "en": "Plenty of these trips once ended up on social media.",
   "t": "Viele dieser Reisen sind einst in den sozialen Medien gelandet."
  },
+ "954ea05f7403": {
+  "en": "{name}, 1 photo",
+  "t": "{name}, 1 Foto"
+ },
  "96bb2b01e801": {
   "en": "So many more countries to fish, so little time huehue. I’ve been to Thailand multiple times, but I haven’t hit up Monster Fishing Park in Phuket yet!",
   "t": "So viele Länder zum Angeln, so wenig Zeit huehue. Ich war schon oft in Thailand, aber im Monster Fishing Park in Phuket war ich noch nicht!"
+ },
+ "a33a7254d947": {
+  "en": "{name}, photo {n} of {total}",
+  "t": "{name}, Foto {n} von {total}"
+ },
+ "c6bdcdd2e556": {
+  "en": "Visited {years}",
+  "t": "Besucht: {years}"
  },
  "da28e5010bcc": {
   "en": "Every trip is part of making the most of the time I have left: Lifemaxxing!",
@@ -54,6 +74,10 @@
  "db7181668e13": {
   "en": "Traveler, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "Reisender, eine von Deos Facetten (Entdecker): Wohin Deo reist, was er dort isst und welche Sprachen er spricht."
+ },
+ "e14baf17f2da": {
+  "en": "{name}, {n} photos",
+  "t": "{name}, {n} Fotos"
  },
  "ef0ebf9620de": {
   "en": "I shoot to freeze the exact moment, from the exact angle I saw it.",

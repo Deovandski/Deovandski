@@ -1,7 +1,19 @@
 {
+ "01aa5237237d": {
+  "en": "Open the repo",
+  "t": "Buka repo"
+ },
+ "07afcc09e25b": {
+  "en": "{n} words of English",
+  "t": "{n} kata bahasa Inggris"
+ },
  "0bd6e2589819": {
   "en": "Not flipped yet",
   "t": "Belum digeser"
+ },
+ "0c44559824c1": {
+  "en": "Merged",
+  "t": "Sudah di-merge"
  },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
@@ -11,9 +23,37 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "Hal-hal yang kulacak di luar kepala, supaya aku bisa mengecek silang, bertindak, dan melihatnya lagi saat diriku di masa depan tidak ingat."
  },
+ "11782003d44a": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Every repo’s latest builds\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Build terbaru setiap repo"
+ },
+ "15a4d3162cdc": {
+  "en": "built {when}",
+  "t": "di-build {when}"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Issue, pull request, dan build yang terbuka, langsung"
+ },
+ "1c9faa05b839": {
+  "en": "{n} behind",
+  "t": "{n} di belakang"
+ },
+ "2181f599443f": {
+  "en": "Failing",
+  "t": "Gagal"
+ },
+ "21fb0a7c2ab6": {
+  "en": "No answer. Try again in a while.",
+  "t": "Tidak ada jawaban. Coba lagi sebentar lagi."
+ },
+ "22705e738a7a": {
+  "en": "Not checked",
+  "t": "Belum dicek"
+ },
+ "23e685a0608a": {
+  "en": "Which pull request closes which issue",
+  "t": "Pull request mana yang menutup issue mana"
  },
  "24345a14377f": {
   "en": "Today",
@@ -22,6 +62,10 @@
  "2537cfe42b69": {
   "en": "Main entrance door",
   "t": "Pintu masuk utama"
+ },
+ "26a8483e2a5e": {
+  "en": "No builds",
+  "t": "Tanpa build"
  },
  "285f12c3b4c6": {
   "en": "Undo {label}",
@@ -35,6 +79,14 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "Ini disimpan di penyimpanan lokal browser ini, seperti semua hal lain di situs ini, dan tidak pernah dikirim ke mana pun. Aplikasinya terpasang di ponselku, jadi yang penting bagiku hanya garasiku tertutup dan aku sudah mengeceknya. Kalau kamu juga merasa ini berguna, pakai saja, atau clone repo-nya dan ubah sesuai kebutuhanmu."
  },
+ "341147f98b57": {
+  "en": "GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.",
+  "t": "Batas GitHub untuk koneksi ini sudah habis, jadi ini mencakup situs dari salinan malam, per {time}."
+ },
+ "36c877047db4": {
+  "en": "{n} with a pull request",
+  "t": "{n} dengan pull request"
+ },
  "39d55202b146": {
   "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
   "t": "Setiap kali keluar rumah, ke gym pagi-pagi, atau mau tidur, aku memilih daftar periksa lalu menjalankannya berurutan, seperti daftar periksa di penerbangan. Tahan sebuah sakelar lalu seret sampai ujung: waktunya tercatat, dan 3 hari terakhir tetap ada di bawah, jadi kalau aku ragu apakah garasi sudah tertutup, aku melihat alih-alih menebak. Alasannya ada di <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">trik hidup #4, Keluarkan kesadaranmu</a>."
@@ -47,6 +99,10 @@
   "en": "Switch",
   "t": "Sakelar"
  },
+ "3e4c4fcf46af": {
+  "en": "Inspection Check",
+  "t": "Cek inspeksi"
+ },
  "3e9bfc9e276c": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Lampu ruang tamu: </span>Mati"
@@ -54,6 +110,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "Oven: Nyala → Mati"
+ },
+ "417901e460cc": {
+  "en": "No pull request",
+  "t": "Tanpa pull request"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -67,6 +127,14 @@
   "en": "Living room door",
   "t": "Pintu ruang tamu"
  },
+ "46c891435f4a": {
+  "en": "Not an open issue here: closed, or in a repo this tracker doesn’t follow.",
+  "t": "Bukan issue terbuka di sini: sudah ditutup, atau ada di repo yang tidak diikuti pelacak ini."
+ },
+ "478648c51f35": {
+  "en": "{percent} on average, {n} sites",
+  "t": "rata-rata {percent}, {n} situs"
+ },
  "47c8c4a50fac": {
   "en": "{to} at {time}",
   "t": "{to} pukul {time}"
@@ -75,37 +143,129 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>Nyala"
  },
+ "4bddfc727b04": {
+  "en": "not compared",
+  "t": "tidak dibandingkan"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "Pelacak | Deovandski"
+ },
+ "4d3dc56fa664": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests with no linked issue\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull request tanpa issue terkait"
  },
  "4db3e083e07c": {
   "en": "Living room light",
   "t": "Lampu ruang tamu"
  },
+ "557b2a6144c7": {
+  "en": "Translation Trackers",
+  "t": "Pelacak Terjemahan"
+ },
+ "59e709f274b1": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
+  "t": "Dari salinan malam, dibuat {when}. Ambil Info Terbaru menanyai GitHub secara langsung."
+ },
+ "5d35a045c005": {
+  "en": "{n} without a pull request",
+  "t": "{n} tanpa pull request"
+ },
+ "5df94babefce": {
+  "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
+  "t": "Rata-rata terjemahan semua situsku sekaligus. Ia menelusuri repo-repoku, menyimpan setiap situs yang diterjemahkan dengan cara yang sama seperti situs ini, dan menanyai masing-masing seberapa banyak bahasa Inggrisnya sudah punya terjemahan. Buka sebuah situs untuk melihat bahasa-bahasanya."
+ },
+ "6107c0e91078": {
+  "en": "No branches besides main anywhere.",
+  "t": "Tidak ada cabang selain main di mana pun."
+ },
+ "629cd7a357df": {
+  "en": "\nMy repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "Repo-repoku, langsung dari GitHub, dalam tiga pelacak. Buka satu, tekan Ambil Info Terbaru, dan lihat panggilannya terkirim."
+ },
+ "66acefed3984": {
+  "en": "translated on average, across {n} sites",
+  "t": "diterjemahkan rata-rata, di {n} situs"
+ },
+ "6755f1867bab": {
+  "en": "{items} open pull requests in {repos} repos close no issue.",
+  "t": "{items} pull request terbuka di {repos} repo tidak menutup issue apa pun."
+ },
+ "6b7420023823": {
+  "en": "Main branch builds, passing or failing",
+  "t": "Build cabang utama, lulus atau gagal"
+ },
  "6db3760ebaef": {
   "en": "Grabbed",
   "t": "Sudah dibawa"
+ },
+ "73780d7f3b54": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
+  "t": "Dari salinan malam, dibuat {when}. Ambil Info Terbaru menanyai setiap situs secara langsung."
+ },
+ "73989d9c5926": {
+  "en": "Running",
+  "t": "Sedang berjalan"
+ },
+ "73a4c3f9713f": {
+  "en": "even with {base}",
+  "t": "sama dengan {base}"
+ },
+ "7d5cbe3e2897": {
+  "en": " Builds, issues and pull requests, and branches, live ",
+  "t": "Build, issue dan pull request, serta cabang, langsung"
  },
  "7daeb9976709": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Air minum: </span>Belum dibawa"
  },
+ "7ddde3e649ef": {
+  "en": "{items} branches besides main in {repos} repos",
+  "t": "{items} cabang selain main di {repos} repo"
+ },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 Tidur"
+ },
+ "8016d93653ff": {
+  "en": "Which tracker",
+  "t": "Pelacak yang mana"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
   "t": "🏋️ Gym pagi"
  },
+ "8667571f5fe1": {
+  "en": "No answer from {names}: left out of the average.",
+  "t": "Tidak ada jawaban dari {names}: tidak dihitung dalam rata-rata."
+ },
+ "87193126d5d3": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches besides main\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Cabang selain main"
+ },
  "88d86b7721d5": {
   "en": "Closed",
   "t": "Tertutup"
  },
+ "8e039d972abd": {
+  "en": "🌿 GitHub Branch Tracker",
+  "t": "🌿 Pelacak Cabang GitHub"
+ },
  "90af435e6084": {
   "en": "{done} of {total} done today",
   "t": "{done} dari {total} selesai hari ini"
+ },
+ "92cce657a7d1": {
+  "en": "{n} whose pull request is merged or closed",
+  "t": "{n} yang pull request-nya sudah di-merge atau ditutup"
+ },
+ "938c5e224990": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Open issues and the pull requests that close them\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Issue terbuka dan pull request yang menutupnya"
+ },
+ "93f3abdee703": {
+  "en": "{repos} repos, main branch of each",
+  "t": "{repos} repo, cabang utama masing-masing"
  },
  "96b50f9cf5d7": {
   "en": "Which checklist",
@@ -114,6 +274,10 @@
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: diurungkan"
+ },
+ "9d11581afb5a": {
+  "en": "Every open pull request closes an issue.",
+  "t": "Setiap pull request terbuka menutup sebuah issue."
  },
  "a05e6932bf2b": {
   "en": "Kitchen door: Unlocked → Locked",
@@ -139,13 +303,33 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} pukul {time}"
  },
+ "af30df6e8915": {
+  "en": "{n} ahead",
+  "t": "{n} di depan"
+ },
  "b2bc0c005f30": {
   "en": "Checked",
   "t": "Sudah dicek"
  },
+ "b329d2784591": {
+  "en": "No pull request yet",
+  "t": "Belum ada pull request"
+ },
+ "b4f8125d9d04": {
+  "en": "\nEach site counts the same in the average, whatever its size, and a site's number is the average of its languages. It\n      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,\n      straight from your browser, and saves nothing.\n",
+  "t": "Setiap situs dihitung sama dalam rata-rata, seberapa pun ukurannya, dan angka sebuah situs adalah rata-rata bahasanya. Ia terbuka dengan salinan yang dibuat semalam. Ambil Info Terbaru menanyai GitHub repo mana yang punya situs web, lalu menanyai setiap situs web langsung dari browsermu, dan tidak menyimpan apa pun."
+ },
+ "b6671e9fc293": {
+  "en": "{n} fully translated",
+  "t": "{n} sudah diterjemahkan penuh"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "Garasi: Terbuka → Tertutup"
+ },
+ "b6e6fafb18f4": {
+  "en": "\nEvery open issue, with the open pull requests that close it right under it (\"Closes #12\" in the pull request, the\n          way GitHub reads it). Pull requests that close no issue are flagged at the end.\n",
+  "t": "Setiap issue terbuka, dengan pull request terbuka yang menutupnya tepat di bawahnya (\"Closes #12\" di pull request, seperti cara GitHub membacanya). Pull request yang tidak menutup issue apa pun ditandai di akhir."
  },
  "b79651824c95": {
   "en": "Living room light: Off → On",
@@ -167,9 +351,41 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Pintu masuk utama: </span>Tidak terkunci"
  },
+ "c214b202220f": {
+  "en": "🔀 GitHub Issue/PR Tracker",
+  "t": "🔀 Pelacak Issue/PR GitHub"
+ },
  "c3bad0688e1b": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
   "t": "Pelacak milik Deovandski: daftar periksa Keluar, Gym pagi, dan Tidur untuk pintu, kucing Peeta, oven, lampu, garasi, dan air minumnya, serta setiap issue dan pull request yang masih terbuka di repo GitHub miliknya."
+ },
+ "c5f25fd23fa2": {
+  "en": "{n} without one yet",
+  "t": "{n} belum punya"
+ },
+ "c78e14d85007": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
+  "t": "Pelacak milik Deovandski: daftar periksa Keluar, Gym pagi, dan Tidur untuk pintu, kucing Peeta, oven, lampu, garasi, dan air minumnya, serta build cabang utama repo GitHub miliknya, issue terbuka dengan pull request yang menutupnya, dan cabang, serta seberapa banyak tiap situsnya sudah diterjemahkan."
+ },
+ "c8b6b3e39b29": {
+  "en": " How much of each of my sites is translated ",
+  "t": "Seberapa banyak tiap situsku sudah diterjemahkan"
+ },
+ "cdf9a73525a9": {
+  "en": "\nEvery branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,\n          open, merged or closed, if it has one. A merged one is usually safe to delete.\n",
+  "t": "Setiap cabang selain main di tiap repo: berapa commit ia di depan main dan di belakangnya, serta pull request-nya, terbuka, sudah di-merge, atau ditutup, kalau ada. Yang sudah di-merge biasanya aman dihapus."
+ },
+ "ce676ad6b23f": {
+  "en": "Every branch besides main, ahead and behind",
+  "t": "Setiap cabang selain main, di depan dan di belakang"
+ },
+ "d08b5c22225e": {
+  "en": "🚦 GitHub Build Tracker",
+  "t": "🚦 Pelacak Build GitHub"
+ },
+ "d0d935abc4cd": {
+  "en": "Asking every site…",
+  "t": "Menanyai setiap situs…"
  },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
@@ -183,6 +399,10 @@
   "en": "Yesterday",
   "t": "Kemarin"
  },
+ "df4603bbe9d0": {
+  "en": "Passing",
+  "t": "Lulus"
+ },
  "e0049a66519c": {
   "en": "On",
   "t": "Nyala"
@@ -195,13 +415,41 @@
   "en": "The last 3 days",
   "t": "3 hari terakhir"
  },
+ "e9fe383de1ed": {
+  "en": "{n} didn’t answer",
+  "t": "{n} tidak menjawab"
+ },
+ "ec809dd7f18a": {
+  "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
+  "t": "Proses terbaru setiap workflow di cabang utama tiap repo. Kartu di atas berubah merah, dan menampilkan proses yang gagal, saat ada cabang utama yang rusak."
+ },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
   "t": "Air minum: Belum dibawa → Sudah dibawa"
  },
+ "ef0c350287ac": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says\n      what it skipped.\n",
+  "t": "Setiap pelacak terbuka dengan salinan yang dibuat GitHub semalam (sekitar pukul 3 pagi Waktu Tengah AS), disajikan dari situs ini, jadi tidak memakai jatah panggilan GitHub-mu. Ambil Info Terbaru menanyai API publik GitHub secara langsung, dari browsermu sendiri, dan tidak menyimpan apa pun. GitHub mengizinkan 60 panggilan seperti itu per jam per koneksi: Pelacak Build memakai sekitar 20, Pelacak Issue/PR memakai 1 (ditambah dua pencarian, yang punya batas sendiri), dan Pelacak Cabang sekitar 40. Masing-masing hanya membuat panggilan yang masih muat dan memberi tahu apa yang dilewati."
+ },
+ "ef7b680a0416": {
+  "en": "{n} with gaps",
+  "t": "{n} masih ada celah"
+ },
+ "effadc9e0579": {
+  "en": "{n} with an open pull request",
+  "t": "{n} dengan pull request terbuka"
+ },
+ "f50eb6ce364f": {
+  "en": "Open the site",
+  "t": "Buka situs"
+ },
  "f614ac324abb": {
   "en": "Garage",
   "t": "Garasi"
+ },
+ "f62a16968e03": {
+  "en": "{n} languages",
+  "t": "{n} bahasa"
  },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",

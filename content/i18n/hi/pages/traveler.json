@@ -1,4 +1,8 @@
 {
+ "033e3da91a81": {
+  "en": "{place}, {country}",
+  "t": "{place}, {country}"
+ },
  "09e4e9b23b45": {
   "en": "7 countries · 6 states/provinces · 102 photos",
   "t": "7 देश · 6 राज्य/प्रांत · 102 तस्वीरें"
@@ -23,6 +27,10 @@
   "en": "3 countries · 27 states/provinces · 217 photos",
   "t": "3 देश · 27 राज्य/प्रांत · 217 तस्वीरें"
  },
+ "87d8b682055f": {
+  "en": "Show photo {n}",
+  "t": "फ़ोटो {n} दिखाओ"
+ },
  "883d17734b9b": {
   "en": " Where Deo has been? 17 countries · 44 states/provinces · 404 photos ",
   "t": "Deo कहाँ-कहाँ गए हैं? 17 देश · 44 राज्य/प्रांत · 404 तस्वीरें"
@@ -43,9 +51,21 @@
   "en": "Plenty of these trips once ended up on social media.",
   "t": "इनमें से कई यात्राएँ कभी सोशल मीडिया पर पहुँची थीं।"
  },
+ "954ea05f7403": {
+  "en": "{name}, 1 photo",
+  "t": "{name}, 1 फ़ोटो"
+ },
  "96bb2b01e801": {
   "en": "So many more countries to fish, so little time huehue. I’ve been to Thailand multiple times, but I haven’t hit up Monster Fishing Park in Phuket yet!",
   "t": "मछली पकड़ने के लिए इतने सारे देश, और वक़्त इतना कम huehue। मैं कई बार थाईलैंड गया हूँ, पर फुकेत का Monster Fishing Park अभी तक नहीं गया!"
+ },
+ "a33a7254d947": {
+  "en": "{name}, photo {n} of {total}",
+  "t": "{name}, {total} में से फ़ोटो {n}"
+ },
+ "c6bdcdd2e556": {
+  "en": "Visited {years}",
+  "t": "{years} में गए"
  },
  "da28e5010bcc": {
   "en": "Every trip is part of making the most of the time I have left: Lifemaxxing!",
@@ -54,6 +74,10 @@
  "db7181668e13": {
   "en": "Traveler, one of Deo's facets (Explorer): Where Deo goes, what he eats there, and the languages he speaks.",
   "t": "यात्री, Deo का एक पहलू (खोजी): Deo कहाँ जाते हैं, वहाँ क्या खाते हैं, और कौन-सी भाषाएँ बोलते हैं।"
+ },
+ "e14baf17f2da": {
+  "en": "{name}, {n} photos",
+  "t": "{name}, {n} फ़ोटो"
  },
  "ef0ebf9620de": {
   "en": "I shoot to freeze the exact moment, from the exact angle I saw it.",
