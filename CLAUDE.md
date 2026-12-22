@@ -128,6 +128,8 @@ top of [scripts/i18n.mjs](scripts/i18n.mjs).
 - **Text a script writes at run time** (game messages, counters) must be in the built page to be translated. Each reusable
   game keeps its words in a hidden `<div class="<name>__strings" hidden data-llms-skip>` of `<span data-k="key">` elements
   (with `{name}` slots) and reads them with a small `msg(key, vars)` helper; do the same for new script text (#234).
+  Words that sit on every page but almost never show (the Miku banner, #623) also get `data-i18n-uncounted`: they're
+  translated like the rest, but don't push small pages under the 90% below.
 - **The banner** on translated pages comes from `content/i18n/<lang>/meta.json`: "AI-Translated to <language> from
   Original work by Deovandski", with a one-click English link.
 - A language is offered to search engines (`hreflang`, the sitemap) and to the browser-language auto-select only once a

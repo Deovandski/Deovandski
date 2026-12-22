@@ -8,13 +8,28 @@
 import { getImage } from 'astro:assets';
 import birthday from '../assets/miku-birthday-2016-08-31.jpg';
 
-// Pictures for the dates in DATES (below), keyed by name; sized for the banner.
-const images = {
-  birthday: (await getImage({ src: birthday, width: 800, format: 'webp', quality: 80 })).src,
-};
+// The dates, as month and day (two digits each), and what the banner says on them. `jp` stays Japanese in every language;
+// `sub` and the picture are optional. The script reads them from the hidden block below, so they're
+// translated; data-i18n-uncounted keeps them out of each page's translated share, as they show two days a year.
+type Party = { date: string; title: string; jp?: string; sub?: string; image?: string; imageAlt?: string };
+const PARTIES: Party[] = [
+  {
+    date: '0309',
+    title: 'Happy Miku Day!',
+    jp: 'ミクの日',
+    sub: '3/9 reads as mi-ku! Miku-chan (ミクちゃん) is a cornerstone of my life and is tattooed on my right forearm. She’s tied to the things that drive me: ambition, technology, collaboration and community.',
+  },
+  {
+    date: '0831',
+    title: 'Happy Bday',
+    jp: '初音ミク!🩵',
+    image: (await getImage({ src: birthday, width: 800, format: 'webp', quality: 80 })).src,
+    imageAlt: "Hatsune Miku's birthday screen on Deo's TV: Miku with her arms up behind a strawberry cake, under a Magical Mirai 2014 towel",
+  },
+];
 ---
 
-<div class="miku" hidden role="status" aria-live="polite" data-images={JSON.stringify(images)}>
+<div class="miku" hidden role="status" aria-live="polite">
   <div class="miku__inner">
     <img class="miku__img" alt="" hidden />
     <p class="miku__title"></p>
@@ -23,6 +38,18 @@ const images = {
       <button type="button" class="miku__again">More confetti</button>
       <button type="button" class="miku__close" aria-label="Close the Miku Day banner">Close</button>
     </div>
+  </div>
+  <div class="miku__strings" hidden data-llms-skip data-i18n-uncounted>
+    {
+      PARTIES.map((p) => (
+        <div data-party={p.date} data-image={p.image}>
+          <span data-k="title">{p.title}</span>
+          {p.jp && <span data-k="jp" lang="ja" translate="no">{p.jp}</span>}
+          {p.sub && <span data-k="sub">{p.sub}</span>}
+          {p.imageAlt && <span data-k="imageAlt">{p.imageAlt}</span>}
+        </div>
+      ))
+    }
   </div>
 </div>
 
@@ -85,25 +112,20 @@ const images = {
   // canvas-confetti loads only on a party day (or ?miku), not on every page view.
   let confetti: typeof confettiFn;
 
-  // month is 1-12. `image` names a picture from `images` in the frontmatter; `sub` is optional.
-  type Party = { month: number; day: number; title: string; jp?: string; sub?: string; image?: string; imageAlt?: string };
-  const DATES: Party[] = [
-    {
-      month: 3,
-      day: 9,
-      title: 'Happy Miku Day!',
-      jp: 'ミクの日',
-      sub: '3/9 reads as mi-ku! Miku-chan (ミクちゃん) is a cornerstone of my life and is tattooed on my right forearm. She’s tied to the things that drive me: ambition, technology, collaboration and community.',
+  // The words are in the page (PARTIES in the frontmatter), so they're translated with it (#623).
+  const DATES = Array.from(document.querySelectorAll<HTMLElement>('.miku__strings [data-party]'), (el) => ({
+    month: Number(el.dataset.party!.slice(0, 2)),
+    day: Number(el.dataset.party!.slice(2)),
+    image: el.dataset.image,
+    text: (k: string) => el.querySelector(`[data-k="${k}"]`)?.textContent ?? '',
+    // Puts a line in the banner. One that still waits for its translation is marked lang="en" (and dir), so that goes along.
+    fill(to: HTMLElement, k: string) {
+      const from = el.querySelector(`[data-k="${k}"]`);
+      to.textContent = from?.textContent ?? '';
+      for (const a of ['lang', 'dir']) if (from?.hasAttribute(a)) to.setAttribute(a, from.getAttribute(a)!);
     },
-    {
-      month: 8,
-      day: 31,
-      title: 'Happy Bday',
-      jp: '初音ミク!🩵',
-      image: 'birthday',
-      imageAlt: "Hatsune Miku's birthday screen on Deo's TV: Miku with her arms up behind a strawberry cake, under a Magical Mirai 2014 towel",
-    },
-  ];
+  }));
+  type Party = (typeof DATES)[number];
 
   const COLORS = ['#39c5bb', '#e12885', '#bec8d1', '#137a7f', '#ffffff'];
 
@@ -133,23 +155,21 @@ const images = {
 
   if (party && banner) void import('canvas-confetti').then((m) => {
     confetti = m.default;
-    const titleEl = banner.querySelector('.miku__title')!;
-    titleEl.textContent = party.title;
-    if (party.jp) {
+    const titleEl = banner.querySelector<HTMLElement>('.miku__title')!;
+    party.fill(titleEl, 'title');
+    if (party.text('jp')) {
       const jp = document.createElement('span');
       jp.className = 'miku__jp';
-      jp.lang = 'ja';
-      jp.textContent = party.jp;
+      party.fill(jp, 'jp');
       titleEl.append(' ', jp);
     }
     const sub = banner.querySelector<HTMLElement>('.miku__sub')!;
-    sub.textContent = party.sub ?? '';
-    sub.hidden = !party.sub;
-    const images: Record<string, string> = JSON.parse(banner.dataset.images || '{}');
+    party.fill(sub, 'sub');
+    sub.hidden = !sub.textContent;
     const img = banner.querySelector<HTMLImageElement>('.miku__img')!;
-    if (party.image && images[party.image]) {
-      img.src = images[party.image];
-      img.alt = party.imageAlt ?? '';
+    if (party.image) {
+      img.src = party.image;
+      img.alt = party.text('imageAlt');
       img.hidden = false;
     }
     banner.hidden = false;

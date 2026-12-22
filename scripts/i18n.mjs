@@ -15,6 +15,8 @@
 //   <textarea>, <pre>, <code>, <script>, <style> and <svg> are never translated.
 // - Text a script writes at run time (game messages and the like) is translated only if it's in the built page: the
 //   reusable games keep theirs in a hidden `.<name>__strings` block of `<span data-k>` elements and read it from there.
+// - Text inside `data-i18n-uncounted` is translated like any other, but doesn't count toward a page's 90%: words on
+//   every page that readers almost never see (the Miku banner, two days a year, #623).
 //
 // Store layout (content/i18n/)
 //   config.json              the language order, the 90% rule and the "Want a language added?" link
@@ -135,6 +137,8 @@ function* segments(document) {
 }
 
 const textWords = (s) => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+/** Translated, but left out of a page's coverage. */
+const isUncounted = (el) => !!el.closest?.('[data-i18n-uncounted]');
 const isShared = (el) => !!el.closest?.(SHARED_SELECTOR);
 
 /** Pages Astro built: every index.html under dist/ and the 404 page (#618), except the language copies this script writes. */
@@ -149,15 +153,16 @@ function builtPages() {
 }
 const readPage = (page) => fs.readFileSync(path.join(DIST, page), 'utf8');
 
-/** hash -> {en, words, pages[], shared} for every segment of every built page. */
+/** hash -> {en, words, pages[], shared, counted: Set of the pages whose coverage it counts in} for every segment. */
 function inventory() {
   const segs = new Map();
   for (const page of builtPages()) {
     const { document } = parseHTML(readPage(page));
     for (const { el, en } of segments(document)) {
       const h = segHash(en);
-      const s = segs.get(h) ?? { en, words: textWords(en), pages: [], shared: false };
+      const s = segs.get(h) ?? { en, words: textWords(en), pages: [], shared: false, counted: new Set() };
       if (!s.pages.includes(page)) s.pages.push(page);
+      if (!isUncounted(el)) s.counted.add(page);
       s.shared ||= isShared(el);
       segs.set(h, s);
     }
@@ -192,7 +197,7 @@ function translatePage(src, page, lang) {
   let total = 0;
   let done = 0;
   for (const { el, attr, en } of [...segments(document)]) {
-    const w = textWords(en) || 1;
+    const w = isUncounted(el) ? 0 : textWords(en) || 1;
     total += w;
     const t = store.get(segHash(en));
     if (!t) {
@@ -321,7 +326,7 @@ export function languageStats() {
   const pages = builtPages();
   const words = [...segs.values()].reduce((n, s) => n + s.words, 0);
   const pageWords = new Map();
-  for (const s of segs.values()) for (const p of s.pages) pageWords.set(p, (pageWords.get(p) ?? 0) + s.words);
+  for (const s of segs.values()) for (const p of s.counted) pageWords.set(p, (pageWords.get(p) ?? 0) + s.words);
   return {
     english: { pages: pages.length, segments: segs.size, words },
     indexCoverage: INDEX_COVERAGE,
@@ -335,7 +340,7 @@ export function languageStats() {
         if (!st.has(h)) continue;
         doneWords += s.words;
         doneSegs++;
-        for (const p of s.pages) pageDone.set(p, (pageDone.get(p) ?? 0) + s.words);
+        for (const p of s.counted) pageDone.set(p, (pageDone.get(p) ?? 0) + s.words);
       }
       const indexed = pages.filter((p) => (pageDone.get(p) ?? 0) >= INDEX_COVERAGE * (pageWords.get(p) ?? 0)).length;
       return {
