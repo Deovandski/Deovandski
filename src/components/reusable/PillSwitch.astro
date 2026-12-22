@@ -46,7 +46,7 @@ const { label, options, selected = 0 } = Astro.props;
         role="tab"
         id={o.id}
         aria-controls={o.controls}
-        aria-selected={String(i === selected)}
+        aria-selected={i === selected ? 'true' : 'false'}
         tabindex={i === selected ? undefined : -1}
         data-switch-hash={o.hash}
       >

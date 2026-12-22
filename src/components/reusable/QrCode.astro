@@ -39,7 +39,7 @@ interface Props {
 }
 
 const { value, title, label, showValue = true, level = 'M', headingLevel = 2 } = Astro.props;
-const Heading = `h${headingLevel}`;
+const Heading = `h${headingLevel}` as 'h2';
 
 // A transparent background means qrcode writes only the module path (the tile's CSS background shows
 // through), and drawing the modules in currentColor lets CSS pick both colours.
