@@ -114,11 +114,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
               {outOf(i.id).map((l, n) => {
                 const t = byId.get(l.to)!;
                 return (
-                  <>
-                    {n > 0 && ', '}
-                    {t.href ? <a href={t.href}>{name(t)}</a> : name(t)}
-                    {isPair(l.from, l.to) && <span class="link-map__pair"> ⇄<span class="link-map__sr"> {words.pair}</span></span>}
-                  </>
+                  // On one line: Astro 7 keeps the line breaks as spaces, which showed before each comma.
+                  <>{n > 0 && ', '}{t.href ? <a href={t.href}>{name(t)}</a> : name(t)}{isPair(l.from, l.to) && <span class="link-map__pair"> ⇄<span class="link-map__sr"> {words.pair}</span></span>}</>
                 );
               })}
             </li>

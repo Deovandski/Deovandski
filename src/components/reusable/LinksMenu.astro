@@ -146,7 +146,7 @@ for (const item of items) if ('slot' in item && Astro.slots.has(item.slot)) slot
       // Every toggle on the page that names this box (its own button, or the page's).
       document.addEventListener('click', (e) => {
         const b = (e.target as Element).closest?.<HTMLButtonElement>('[data-links-toggle]');
-        if (b && b.dataset.linksToggle === panel.id) set(panel.hidden);
+        if (b && b.dataset.linksToggle === panel.id) set(!!panel.hidden);
       });
       document.addEventListener('links:close', (e) => {
         const want = (e as CustomEvent).detail?.id;
