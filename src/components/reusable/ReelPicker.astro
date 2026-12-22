@@ -70,7 +70,7 @@ const uid = `reel-${Math.random().toString(36).slice(2, 8)}`;
               data-index={i}
               id={first ? `${uid}-${i}` : undefined}
               role={first ? 'option' : undefined}
-              aria-selected={first ? String(i === selected) : undefined}
+              aria-selected={first ? (i === selected ? 'true' : 'false') : undefined}
               aria-hidden={first ? undefined : 'true'}
             >
               <span class:list={['reel__art', { 'reel__art--icon': items[i].icon }]} data-reel-art data-index={i} aria-hidden="true">{items[i].icon}</span>

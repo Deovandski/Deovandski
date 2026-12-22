@@ -64,7 +64,7 @@ const { label, options, selected = 0, class: className } = Astro.props;
         id={o.id}
         class="card-switch__card"
         aria-controls={o.controls}
-        aria-selected={String(i === selected)}
+        aria-selected={i === selected ? 'true' : 'false'}
         tabindex={i === selected ? undefined : -1}
       >
         {o.icon && (
