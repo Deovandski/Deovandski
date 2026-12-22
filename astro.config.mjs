@@ -7,7 +7,4 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://deovandski.com',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
-  vite: {
-    server: { fs: { allow: ['..'] } },
-  },
 });
