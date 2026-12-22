@@ -385,10 +385,10 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 
 ## Tracker (/tracker/, #554)
 
-What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Two cards on
-top (the reusable `CardSwitch`), **🔒 Inspection Check** and **🐙 GitHub**, pick what shows under them (Deo: cards instead of
-plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to a card's panel (`#inspection-check`,
-`#github-tracker`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
+What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Three cards on
+top (the reusable `CardSwitch`), **🔒 Inspection Check**, **🐙 GitHub** and **🌐 Translation Trackers** (#650), pick what shows
+under them (Deo: cards instead of plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to a card's
+panel (`#inspection-check`, `#github-tracker`, `#translation-trackers`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
 The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
 2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
 `/github-builds.json`, a few bytes the nightly deploy writes beside the GitHub trackers' copy (below). With no such file (a
@@ -416,6 +416,17 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
   (`#github-build-tracker`, open by default), 🔀 GitHub Issue/PR Tracker (`#github-issue-pr-tracker`) and 🌿 GitHub Branch
   Tracker (`#github-branch-tracker`). It had its own page until #554; `/github-tracker/` now forwards to
   `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the GitHub card.
+- **Translation Trackers** (`#translation-trackers`, #650): the translation average of every site of Deo's in one go, then each
+  site and its languages (the reusable `TranslationTracker`; the card's line shows the average once it's loaded).
+  - **Nobody lists the sites.** A repo counts when it's his own (no forks, not archived), has a website, and that site's
+    `stats.json` has `i18n.languages`, the file behind every /debug/ page. A repo made from the template joins by itself. So
+    keep `i18n.languages[].percent` in `stats.json` (`scripts/stats.mjs`), here and in the other repos.
+  - **The average:** a site's is the mean of its languages, the big one the mean of the sites, each counting the same. Rounded
+    down, so 100% means everything.
+  - **The nightly copy:** the deploy runs `scripts/translation-tracker.mjs` before the build and writes
+    `public/translation-tracker.json` (gitignored). This site's own numbers in it are the ones of the deploy before. Fetch
+    Latest Info asks GitHub for the repo list (one call), then every site. The script and the component find and read the
+    sites the same way: change them together.
 
 ## GitHub trackers (Tracker page, #526)
 

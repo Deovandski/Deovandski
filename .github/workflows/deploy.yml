@@ -51,6 +51,12 @@ jobs:
         run: node scripts/github-tracker.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # The Translation Trackers' overnight copy (Tracker page, #650): the stats.json of every one of Deo's sites, written to
+      # public/translation-tracker.json. The token is only for the list of repos. If it fails, it writes nothing and warns.
+      - name: Translation trackers' snapshot
+        run: node scripts/translation-tracker.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}

@@ -1,0 +1,496 @@
+---
+/**
+ * TranslationTracker: how much of every website of one GitHub account is translated, in one go (#650). On top, the average
+ * across all the sites; under it every site A to Z with its own average as a bar, opening to its languages.
+ *
+ *   ---
+ *   import TranslationTracker from './reusable/TranslationTracker.astro';
+ *   ---
+ *   <TranslationTracker user="Deovandski" snapshot="/translation-tracker.json" />
+ *
+ * Props:
+ *   user      the GitHub account whose own repos are looked through (forks and archived ones left out). Default "Deovandski".
+ *   snapshot  the address of a nightly copy of the same data (scripts/translation-tracker.mjs writes one). When set, it's
+ *             shown the first time the tracker comes into view. Default '' (starts empty).
+ *   class     extra class.
+ *
+ * Which sites: every repo with a website (GitHub Pages) whose `stats.json`, at the site's root, has `i18n.languages`:
+ * [{ code, name, percent }]. That's the file Deovandski-repo-template's build writes, and every site made like it.
+ * The averages: a site's is the mean of its languages' percents; the big one is the mean of the sites', so each site counts
+ * the same whatever its size. Numbers are rounded down, so 100% always means everything. A site that doesn't answer is
+ * named and left out of the average.
+ *
+ * Fetch Latest Info: the browser asks GitHub's public API for the repo list (one call, no key), then each website for its
+ * stats.json (GitHub Pages lets any page read them). A site is asked at the address the nightly copy found, else the one on
+ * its repo's page, else {user}.github.io/{repo}/. When GitHub's hourly limit is used up, it asks the sites the nightly copy
+ * knows. Nothing is saved, and nothing but those requests leaves the page.
+ *
+ * Events: `translationtracker:change` (bubbles) when numbers show: detail { average, sites, text }, where text is a short
+ * line in the page's language ("85% on average, 12 sites").
+ * Words live in the hidden `.trt__strings`, so a translated page translates them; repo and language names stay as written.
+ * Accessible: a real button, an aria-live status, a list of <details>; every bar has its number in text beside it.
+ * Theming: --trt-accent (#39c5bb), --trt-ink (#e6edf3), --trt-muted (#9aa8bb), --trt-track (the empty part of a bar),
+ * --trt-line.
+ * Reusable on purpose: no imports, safe several times on a page.
+ */
+interface Props {
+  user?: string;
+  snapshot?: string;
+  class?: string;
+}
+const { user = 'Deovandski', snapshot = '', class: className } = Astro.props;
+const strings: Record<string, string> = {
+  fetching: 'Asking every site…',
+  done: 'Up to date as of {time}.',
+  failed: 'No answer. Try again in a while.',
+  limited: 'GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.',
+  snapshot: 'From the nightly copy, taken {when}. Fetch Latest Info asks every site live.',
+  average: 'translated on average, across {n} sites',
+  short: '{percent} on average, {n} sites',
+  full: '{n} fully translated',
+  gaps: '{n} with gaps',
+  silent: '{n} didn’t answer',
+  silentList: 'No answer from {names}: left out of the average.',
+  languages: '{n} languages',
+  words: '{n} words of English',
+  built: 'built {when}',
+  site: 'Open the site',
+  repo: 'Open the repo',
+};
+---
+
+<div class:list={['trt', className]} data-trt data-user={user} data-snapshot={snapshot || undefined}>
+  <div class="trt__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
+  <div class="trt__bar">
+    <button type="button" class="trt__fetch"><span aria-hidden="true">⟳</span> Fetch Latest Info</button>
+    <p class="trt__status" aria-live="polite"></p>
+  </div>
+  <div class="trt__results" hidden>
+    <div class="trt__card">
+      <p class="trt__head"><strong class="trt__big"></strong> <span class="trt__of"></span></p>
+      <div class="trt__meter" aria-hidden="true"><span></span></div>
+      <p class="trt__chips"></p>
+      <p class="trt__silent" hidden></p>
+    </div>
+    <ul class="trt__sites"></ul>
+  </div>
+</div>
+
+<style>
+  .trt {
+    --_accent: var(--trt-accent, #39c5bb);
+    --_ink: var(--trt-ink, #e6edf3);
+    --_muted: var(--trt-muted, #9aa8bb);
+    --_line: var(--trt-line, rgba(57, 197, 187, 0.35));
+    --_track: var(--trt-track, rgba(154, 168, 187, 0.22));
+    color: var(--_ink);
+  }
+  .trt__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .trt__fetch {
+    padding: 0.6rem 1.3rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--_accent);
+    color: #070b1f;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--_accent) 45%, transparent);
+  }
+  .trt__fetch:hover,
+  .trt__fetch:focus-visible {
+    filter: brightness(1.1);
+  }
+  .trt__fetch:focus-visible {
+    outline: 2px dashed var(--_accent);
+    outline-offset: 3px;
+  }
+  .trt__fetch[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .trt__status {
+    margin: 0;
+    color: var(--_muted);
+  }
+
+  /* The average across every site. */
+  .trt__card {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border: 1px solid var(--_line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--_accent) 8%, transparent);
+  }
+  .trt__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    margin: 0 0 0.6rem;
+  }
+  .trt__big {
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+    line-height: 1.1;
+  }
+  .trt__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.9rem 0 0;
+  }
+  .trt__chips :global(span) {
+    padding: 0.05rem 0.6rem;
+    border: 1px solid var(--_line);
+    border-radius: 999px;
+    color: var(--_muted);
+    font-size: 0.85em;
+  }
+  .trt__silent {
+    margin: 0.75rem 0 0;
+    color: var(--_muted);
+    font-size: 0.9em;
+  }
+
+  /* Every bar: the filled part is what's translated. */
+  .trt :global(.trt__meter) {
+    height: 10px;
+    border-radius: 4px;
+    background: var(--_track);
+    overflow: hidden;
+  }
+  .trt :global(.trt__meter > span) {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+    background: var(--_accent);
+  }
+
+  .trt__sites {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .trt__sites :global(li) {
+    margin: 0;
+  }
+  .trt__sites > :global(li + li) {
+    border-top: 1px solid color-mix(in srgb, var(--_line) 45%, transparent);
+  }
+  .trt__sites :global(summary) {
+    display: grid;
+    grid-template-columns: 1em minmax(0, 19rem) minmax(4rem, 1fr) 4.2rem;
+    align-items: center;
+    gap: 0 0.75rem;
+    padding: 0.6rem 0.4rem;
+    border-radius: 8px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .trt__sites :global(summary::-webkit-details-marker) {
+    display: none;
+  }
+  .trt__sites :global(summary::before) {
+    content: '▸';
+    justify-self: center;
+    line-height: 1;
+    color: var(--_accent);
+    transition: transform 0.15s;
+  }
+  .trt__sites :global(details[open] > summary::before) {
+    transform: rotate(90deg);
+  }
+  .trt__sites :global(summary:hover),
+  .trt__sites :global(summary:focus-visible) {
+    background: color-mix(in srgb, var(--_accent) 12%, transparent);
+  }
+  .trt__sites :global(.trt__name) {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .trt__sites :global(.trt__num) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .trt__sites :global(summary .trt__num) {
+    font-weight: 700;
+  }
+  .trt__sites :global(.trt__more) {
+    padding-block: 0.2rem 1.1rem;
+    padding-inline: 2.1rem 0.4rem;
+  }
+  .trt__sites :global(.trt__meta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.1rem;
+    margin: 0 0 0.75rem;
+    color: var(--_muted);
+    font-size: 0.9em;
+  }
+  .trt__sites :global(.trt__langs) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.3rem 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9em;
+  }
+  .trt__sites :global(.trt__langs > li) {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(3rem, 1fr) 3.8rem;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .trt__sites :global(.trt__langs bdi) {
+    justify-self: start; /* العربية too starts where the others do */
+  }
+  .trt__sites :global(.trt__langs .trt__meter) {
+    height: 6px;
+    border-radius: 3px;
+  }
+  @media (max-width: 640px) {
+    /* The bar goes under the name, as wide as the row. */
+    .trt__sites :global(summary) {
+      grid-template-columns: 1em minmax(0, 1fr) auto;
+      gap: 0.3rem 0.6rem;
+    }
+    .trt__sites :global(summary .trt__meter) {
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+    .trt__sites :global(.trt__more) {
+      padding-inline: 1.9rem 0.4rem;
+    }
+  }
+  :global([dir='rtl']) .trt__sites :global(summary::before) {
+    content: '◂';
+  }
+  :global([dir='rtl']) .trt__sites :global(details[open] > summary::before) {
+    transform: rotate(-90deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trt__sites :global(summary::before) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Language = { code: string; name: string; percent: number };
+  type Site = { repo: string; html_url: string; url: string; built: string | null; words: number | null; languages: Language[] };
+  type Silent = { repo: string; html_url: string };
+  // The nightly copy (scripts/translation-tracker.mjs).
+  type Snap = { version: number; user: string; fetched: string; sites: Site[]; failed: Silent[] };
+  type Repo = { name: string; full_name: string; html_url: string; homepage: string | null; has_pages: boolean; fork: boolean; archived: boolean };
+  type Stats = { code?: { builtAt?: string }; i18n?: { english?: { words?: number }; languages?: { code: string; name?: string; percent?: number }[] } };
+
+  class Limited extends Error {}
+  const az = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' });
+  const mean = (list: number[]) => list.reduce((n, v) => n + v, 0) / Math.max(1, list.length);
+  const siteAverage = (s: Site) => mean(s.languages.map((l) => l.percent));
+  // One decimal, rounded down: 99.96 stays under 100. The tiny extra is for sums like 98.69999999.
+  const down = (v: number) => Math.floor(Math.min(100, Math.max(0, v)) * 10 + 1e-6) / 10;
+
+  function setup(root: HTMLElement) {
+    if (root.dataset.trtReady) return;
+    root.dataset.trtReady = '1';
+    const user = root.dataset.user || 'Deovandski';
+    const lang = document.documentElement.lang || 'en';
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const button = $<HTMLButtonElement>('.trt__fetch');
+    const status = $('.trt__status');
+    const msg = (key: string, vars: Record<string, string | number> = {}) =>
+      (root.querySelector(`.trt__strings [data-k="${key}"]`)?.textContent ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+    const nf = new Intl.NumberFormat(lang);
+    const pf = new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 });
+    const percent = (v: number) => pf.format(down(v) / 100);
+    const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+    const ago = (iso: string) => {
+      const s = (new Date(iso).getTime() - Date.now()) / 1000;
+      const steps: [Intl.RelativeTimeFormatUnit, number][] = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+      for (const [unit, size] of steps) if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit);
+      return rtf.format(Math.round(s), 'second');
+    };
+    const clock = () => new Date().toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+    const meter = (v: number) => {
+      const m = el('div', 'trt__meter');
+      m.setAttribute('aria-hidden', 'true');
+      const fill = el('span');
+      fill.style.width = `${down(v)}%`;
+      m.append(fill);
+      return m;
+    };
+    const link = (href: string, text: string) => {
+      const a = el('a', '', text);
+      a.href = href;
+      return a;
+    };
+
+    function siteRow(site: Site) {
+      const li = el('li');
+      const details = el('details');
+      const summary = el('summary');
+      const name = el('span', 'trt__name', site.repo);
+      name.translate = false;
+      const avg = siteAverage(site);
+      summary.append(name, meter(avg), el('span', 'trt__num', percent(avg)));
+      const more = el('div', 'trt__more');
+      const meta = el('p', 'trt__meta');
+      meta.append(link(site.url, msg('site')), link(site.html_url, msg('repo')), el('span', '', msg('languages', { n: nf.format(site.languages.length) })));
+      if (site.words) meta.append(el('span', '', msg('words', { n: nf.format(site.words) })));
+      if (site.built) meta.append(el('span', '', msg('built', { when: ago(site.built) })));
+      const langs = el('ul', 'trt__langs');
+      for (const l of site.languages) {
+        const item = el('li');
+        const label = el('bdi', '', l.name); // each language in its own name
+        label.lang = l.code;
+        label.translate = false;
+        item.append(label, meter(l.percent), el('span', 'trt__num', percent(l.percent)));
+        langs.append(item);
+      }
+      more.append(meta, langs);
+      details.append(summary, more);
+      li.append(details);
+      return li;
+    }
+
+    // Where the nightly copy found each site, for the ones on a domain of their own.
+    let known: Site[] = [];
+    function show(sites: Site[], silent: Silent[]) {
+      const average = mean(sites.map(siteAverage));
+      const full = sites.filter((s) => down(siteAverage(s)) >= 100).length;
+      $('.trt__big').textContent = percent(average);
+      $('.trt__of').textContent = msg('average', { n: nf.format(sites.length) });
+      $('.trt__card .trt__meter > span').style.width = `${down(average)}%`;
+      const chips = [msg('full', { n: nf.format(full) }), msg('gaps', { n: nf.format(sites.length - full) })];
+      if (silent.length) chips.push(msg('silent', { n: nf.format(silent.length) }));
+      $('.trt__chips').replaceChildren(...chips.map((text) => el('span', '', text)));
+      $('.trt__silent').hidden = !silent.length;
+      $('.trt__silent').textContent = silent.length ? msg('silentList', { names: silent.map((s) => s.repo).join(', ') }) : '';
+      $('.trt__sites').replaceChildren(...[...sites].sort((a, b) => az(a.repo, b.repo)).map(siteRow));
+      $('.trt__results').hidden = false;
+      const text = msg('short', { percent: percent(average), n: nf.format(sites.length) });
+      root.dispatchEvent(new CustomEvent('translationtracker:change', { bubbles: true, detail: { average, sites: sites.length, text } }));
+    }
+
+    // Every repo of the account with a website. The nightly script does the same: change both.
+    async function repos() {
+      const out: Repo[] = [];
+      for (let page = 1; page <= 10; page++) {
+        const r = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?type=owner&sort=full_name&per_page=100&page=${page}`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (r.status === 403 || r.status === 429) throw new Limited();
+        if (!r.ok) throw new Error(String(r.status));
+        const data: Repo[] = await r.json();
+        out.push(...data);
+        if (data.length < 100) break;
+      }
+      return out.filter((r) => !r.fork && !r.archived && r.has_pages);
+    }
+    function addresses(repo: Repo) {
+      const list = [`https://${repo.full_name.split('/')[0].toLowerCase()}.github.io/${repo.name}/`];
+      if (/^https:\/\//.test(repo.homepage ?? '')) list.unshift(repo.homepage!.replace(/\/*$/, '/'));
+      const found = known.find((s) => s.repo === repo.name);
+      if (found) list.unshift(found.url);
+      return [...new Set(list)];
+    }
+    // A site's numbers, null when it isn't a translated site; throws when it didn't answer.
+    async function read(repo: string, html_url: string, urls: string[]): Promise<Site | null> {
+      let error: unknown = null;
+      for (const url of urls) {
+        try {
+          const r = await fetch(`${url}stats.json`, { cache: 'no-cache', signal: AbortSignal.timeout(15_000) });
+          if (r.status === 404) continue;
+          if (!r.ok) throw new Error(String(r.status));
+          const stats: Stats = await r.json();
+          const languages = (stats.i18n?.languages ?? []).flatMap((l) => (typeof l.percent === 'number' ? [{ code: l.code, name: l.name ?? l.code, percent: l.percent }] : []));
+          if (!languages.length) continue;
+          return { repo, html_url, url, built: stats.code?.builtAt ?? null, words: stats.i18n?.english?.words ?? null, languages };
+        } catch (e) {
+          error = e;
+        }
+      }
+      if (error) throw error;
+      return null;
+    }
+
+    let live = false;
+    async function showSnapshot(url: string) {
+      const snap: Snap | null = await fetch(url, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null); // none: a local build, or a night GitHub failed
+      if (!snap || snap.version !== 1 || snap.user.toLowerCase() !== user.toLowerCase()) return;
+      known = snap.sites;
+      if (live || !snap.sites.length) return;
+      show(snap.sites, snap.failed);
+      status.textContent = msg('snapshot', { when: ago(snap.fetched) });
+    }
+    // The nightly copy loads the first time the tracker is on screen; a press on the button before that waits for it, since
+    // it says where the sites are.
+    let snapshot: Promise<void> | null = null;
+    const loadSnapshot = () => (snapshot ??= root.dataset.snapshot ? showSnapshot(root.dataset.snapshot) : Promise.resolve());
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen.disconnect();
+        loadSnapshot();
+      });
+      seen.observe(root);
+    }
+
+    button.addEventListener('click', async () => {
+      live = true;
+      button.disabled = true;
+      status.textContent = msg('fetching');
+      try {
+        await loadSnapshot();
+        let limited = false;
+        let asked: [string, string, string[]][];
+        try {
+          asked = (await repos()).map((r) => [r.name, r.html_url, addresses(r)]);
+        } catch (e) {
+          if (!(e instanceof Limited) || !known.length) throw e;
+          limited = true;
+          asked = known.map((s) => [s.repo, s.html_url, [s.url]]);
+        }
+        const silent: Silent[] = [];
+        const results = await Promise.all(
+          asked.map(([repo, html_url, urls]) =>
+            read(repo, html_url, urls).catch(() => {
+              silent.push({ repo, html_url });
+              return null;
+            }),
+          ),
+        );
+        const sites = results.filter((s): s is Site => !!s);
+        if (!sites.length) throw new Error('no site answered');
+        show(sites, silent.sort((a, b) => az(a.repo, b.repo)));
+        status.textContent = msg(limited ? 'limited' : 'done', { time: clock() });
+      } catch {
+        status.textContent = msg('failed');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  const setupAll = () => document.querySelectorAll<HTMLElement>('[data-trt]').forEach(setup);
+  setupAll();
+  document.addEventListener('panel:loaded', setupAll);
+</script>

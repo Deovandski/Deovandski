@@ -72,6 +72,12 @@ header shows whether any of my repos has a failing build from a small file on th
 when a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection's address and your browser); nothing else
 is sent, and nothing is saved.
 
+**Translation Trackers.** The Tracker page's third card shows how much of each of my sites is translated. It opens on a copy
+made overnight, read from this website (`translation-tracker.json`). Only when you press its Fetch Latest Info does your
+browser ask GitHub's public API (`api.github.com`) for my list of repositories, then each of my websites (on
+`deovandski.github.io`, www.husbandoutworld.com and this one) for its public build file (`stats.json`). They see those requests
+like any visit; nothing else is sent, and nothing is saved.
+
 **Stats for nerds.** The debug page (Settings › DEBUG, `/debug/`) shows what your browser tells the page about itself:
 browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.
 Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (`stats.json`) and
