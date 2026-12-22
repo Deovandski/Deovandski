@@ -1,7 +1,7 @@
-# Dependabot (Deovandski, 2026-12-18): once a week, one pull request that moves
-# the GitHub Actions in .github/workflows/ to their newer releases. Its pull
-# requests come from dependabot[bot] and aren't outside contributions
-# (CLAUDE.md, "Outside contributions"); Deovandski reviews and merges them.
+# Dependabot (Deovandski, 2026-12-18; npm since 2026-12-21, #627): once a week, one pull request that moves the GitHub
+# Actions in .github/workflows/ to their newer releases, and one that does the same for the npm packages in package.json.
+# Its pull requests come from dependabot[bot] and aren't outside contributions (CLAUDE.md, "Outside contributions");
+# Deovandski reviews and merges them. The same setup as Deovandski-repo-template.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -14,3 +14,27 @@ updates:
           - "*"
     commit-message:
       prefix: "Actions"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # A release waits a week before it's offered, so a bad or hijacked one has time to be noticed and pulled.
+    # Security fixes don't wait.
+    cooldown:
+      default-days: 7
+    # Small updates come together. A new major version (like Astro 8) gets a pull request of its own.
+    groups:
+      packages:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Astro's type checker (@astrojs/check) supports TypeScript 5 and 6 only, so npm ci fails with 7
+      # (Deovandski-repo-template#56). Delete this entry once `npm view @astrojs/check peerDependencies` lists 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "Packages"
