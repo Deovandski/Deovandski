@@ -7,7 +7,8 @@
  *
  *   view="builds"    Build Tracker: a card on top says whether any repo's main branch has a failing build (green when
  *                    none, red with each failing workflow and a link to its run), then a tree of every repo, each
- *                    workflow's latest run on the main branch a leaf (state, run number, when, linking to the run).
+ *                    workflow's latest finished run on the main branch a leaf (state, run number, when, linking to the
+ *                    run), and one running now another.
  *   view="issues"    Issue/PR Tracker: a tree of the repos with open issues, each issue a leaf with the open pull
  *                    requests that close it under it; then, at the end, the open pull requests that close no issue.
  *   view="branches"  Branch Tracker: every branch besides the main one, per repo, with how far it is ahead of and behind
@@ -571,6 +572,8 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
   type Snap = { version: number; user: string; fetched: string; repos: Repo[]; builds: Omit<Build, 'fails'>[]; issues: Item[]; pulls: Item[]; branches: Branch[] };
   const API = 'https://api.github.com';
   const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
+  // A finished run that says nothing about whether the code works.
+  const NO_RESULT = new Set(['cancelled', 'skipped', 'stale']);
   const az = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' });
 
   // Shared by every tracker on the page: the core API's calls left this hour (searches have their own, separate limit),
@@ -589,6 +592,20 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
     return shared.snaps.get(url)!;
   }
   const REPOS_FOR = 10 * 60_000;
+
+  // Each workflow's latest finished run and, above it, the one running now, so a build in progress never hides the failure
+  // before it (#625). `runs` come newest first. scripts/github-tracker.mjs has the same function: change both.
+  function latestRuns(runs: Run[]) {
+    const out: Run[] = [];
+    for (const id of new Set(runs.map((r) => r.workflow_id))) {
+      const mine = runs.filter((r) => r.workflow_id === id);
+      const done = mine.filter((r) => r.status === 'completed');
+      if (mine[0].status !== 'completed') out.push(mine[0]);
+      const last = done.find((r) => !NO_RESULT.has(r.conclusion ?? '')) ?? done[0];
+      if (last) out.push(last);
+    }
+    return out.sort((a, b) => az(a.name, b.name) || b.run_number - a.run_number);
+  }
 
   class Limited extends Error {
     constructor(public reset: Date) {
@@ -782,14 +799,12 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
     const section = (kind: string) => root.querySelector<HTMLElement>(`.ght__section[data-kind="${kind}"]`)!;
 
     // ---- Build Tracker ------------------------------------------------------------------------------------------------
-    // Each workflow's latest run on a repo's main (default) branch.
+    // Each workflow's latest finished run on a repo's main (default) branch, and the one running now.
     async function build(repo: Repo): Promise<Build> {
       const data = await get(
         `/repos/${repo.full_name}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&exclude_pull_requests=true&per_page=30`,
       );
-      const latest = new Map<number, Run>();
-      for (const run of data.workflow_runs as Run[]) if (!latest.has(run.workflow_id)) latest.set(run.workflow_id, run); // newest first
-      const runs = [...latest.values()].sort((a, b) => az(a.name, b.name));
+      const runs = latestRuns(data.workflow_runs);
       const fails = runs.filter(isFail);
       const state = fails.length ? 'fail' : runs.some((r) => r.status !== 'completed') ? 'running' : runs.length ? 'pass' : 'none';
       return { repo, state, runs, fails };
@@ -800,16 +815,19 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
       const count = (st: Build['state']) => results.filter((b) => b.state === st).length;
       const fails = results.filter((b) => b.state === 'fail').sort((a, b) => az(a.repo.name, b.repo.name));
       const withBuilds = count('pass') + count('fail') + count('running');
+      const unsure = !fails.length && skipped > 0; // nothing failed, but not every repo was checked: no ✓ (#625)
       card.classList.toggle('is-bad', fails.length > 0);
-      card.classList.toggle('is-none', !fails.length && !withBuilds);
-      card.querySelector('.ght__card-icon')!.textContent = fails.length ? '✗' : withBuilds ? '✓' : '–';
+      card.classList.toggle('is-none', !fails.length && (unsure || !withBuilds));
+      card.querySelector('.ght__card-icon')!.textContent = fails.length ? '✗' : unsure ? '?' : withBuilds ? '✓' : '–';
       card.querySelector('.ght__card-head')!.textContent = fails.length
         ? fails.length === 1
           ? msg('buildsBadOne')
           : msg('buildsBad', { n: fails.length })
-        : withBuilds
-          ? msg('buildsOk')
-          : msg('buildsNone');
+        : unsure
+          ? msg('notChecked', { n: skipped })
+          : withBuilds
+            ? msg('buildsOk')
+            : msg('buildsNone');
       const list: [string, string][] = [
         ['is-pass', msg('passing', { n: count('pass') })],
         ['is-fail', msg('failing', { n: fails.length })],
@@ -833,7 +851,8 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
       root.querySelector<HTMLElement>('.ght__builds')!.hidden = false;
     }
 
-    // Every repo, A to Z; failing and running ones open. Each workflow's latest run is a leaf.
+    // Every repo, A to Z; failing and running ones open. Each workflow's latest finished run is a leaf, and so is one
+    // running now.
     function renderRepos(results: Build[]) {
       const sec = section('repos');
       const icons: Record<Build['state'], [string, string, string]> = {

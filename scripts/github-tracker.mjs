@@ -11,7 +11,8 @@
 // fails, it writes nothing either: the build goes on, and the trackers say there's no snapshot.
 //
 // It works out the same things the reusable GitHubTracker does in the browser (keep the two in step):
-//   builds    each workflow's latest run on each repo's main (default) branch, archived repos skipped;
+//   builds    each workflow's latest finished run on each repo's main (default) branch, plus the one running now if there is
+//             one, archived repos skipped. The deploy that runs this script counts as passed: this copy only goes live if it does;
 //   issues    every open issue and pull request (search), and which issues each pull request closes, read from its
 //             description the way GitHub does ("Closes #12", "fixes owner/repo#12", an issue's URL);
 //   branches  every branch besides main, its pull request (the newest whose head is that branch, from this repo, any state)
@@ -25,6 +26,9 @@ const OUT = resolve(process.argv[2] || 'public/github-tracker.json');
 const API = 'https://api.github.com';
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
+// A finished run that says nothing about whether the code works.
+const NO_RESULT = new Set(['cancelled', 'skipped', 'stale']);
+const OWN_RUN = Number(process.env.GITHUB_RUN_ID) || 0;
 const az = (a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' });
 
 if (!token) {
@@ -77,6 +81,20 @@ const slimRun = (r) => ({ name: r.name, workflow_id: r.workflow_id, run_number: 
 const slimPull = (p) =>
   p && { number: p.number, title: p.title, html_url: p.html_url, state: p.state, draft: p.draft || undefined, merged_at: p.merged_at, updated_at: p.updated_at };
 
+// Each workflow's latest finished run and, above it, the one running now, so a build in progress never hides the failure
+// before it (#625). `runs` come newest first. The reusable GitHubTracker has the same function: change both.
+function latestRuns(runs) {
+  const out = [];
+  for (const id of new Set(runs.map((r) => r.workflow_id))) {
+    const mine = runs.filter((r) => r.workflow_id === id);
+    const done = mine.filter((r) => r.status === 'completed');
+    if (mine[0].status !== 'completed') out.push(mine[0]);
+    const last = done.find((r) => !NO_RESULT.has(r.conclusion)) ?? done[0];
+    if (last) out.push(last);
+  }
+  return out.sort((a, b) => az(a.name, b.name) || b.run_number - a.run_number);
+}
+
 async function main() {
   const all = [];
   for (let page = 1; page <= 10; page++) {
@@ -89,15 +107,14 @@ async function main() {
 
   // Build Tracker
   const builds = await pool(live, async (repo) => {
+    const path = `/repos/${repo.full_name}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&exclude_pull_requests=true&per_page=30`;
     let data;
     try {
-      data = await get(`/repos/${repo.full_name}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&exclude_pull_requests=true&per_page=30`);
+      data = await get(path).catch(() => new Promise((r) => setTimeout(r, 3000)).then(() => get(path))); // one more try
     } catch {
       return { repo: slimRepo(repo), state: 'skipped', runs: [] }; // shows "Not checked"
     }
-    const latest = new Map();
-    for (const run of data.workflow_runs) if (!latest.has(run.workflow_id)) latest.set(run.workflow_id, run);
-    const runs = [...latest.values()].sort((a, b) => az(a.name, b.name));
+    const runs = latestRuns(data.workflow_runs.map((r) => (r.id === OWN_RUN ? { ...r, status: 'completed', conclusion: 'success' } : r)));
     const failing = runs.some((r) => r.status === 'completed' && FAILED.has(r.conclusion ?? ''));
     const state = failing ? 'fail' : runs.some((r) => r.status !== 'completed') ? 'running' : runs.length ? 'pass' : 'none';
     return { repo: slimRepo(repo), state, runs: runs.map(slimRun) };
@@ -154,10 +171,13 @@ async function main() {
   writeFileSync(OUT, `${JSON.stringify(snapshot)}\n`);
   // The header's Tracker badge (StatusBadge, on every page) reads only this small summary, not the whole copy.
   const failing = builds.filter((b) => b.state === 'fail');
-  const summary = { fetched: snapshot.fetched, failing: failing.length, checked: builds.filter((b) => b.state !== 'skipped').length, failingRepos: failing.map((b) => b.repo.name) };
+  // `failing` is a count, or null when nothing failed but GitHub didn't answer for some repos: then there's no telling, and
+  // the badge stays hidden instead of showing a ✓ (#625).
+  const unchecked = builds.filter((b) => b.state === 'skipped').length;
+  const summary = { fetched: snapshot.fetched, failing: failing.length || (unchecked ? null : 0), checked: builds.length - unchecked, unchecked, failingRepos: failing.map((b) => b.repo.name) };
   writeFileSync(resolve(dirname(OUT), 'github-builds.json'), `${JSON.stringify(summary)}\n`);
   console.log(
-    `github-tracker: ${repos.length} repos, ${builds.filter((b) => b.state === 'fail').length} failing builds, ${issues.length} issues, ${pulls.length} pull requests, ${branches.length} branches; ${calls} calls → ${OUT}`,
+    `github-tracker: ${repos.length} repos, ${failing.length} failing builds${unchecked ? ` (${unchecked} repos not checked)` : ''}, ${issues.length} issues, ${pulls.length} pull requests, ${branches.length} branches; ${calls} calls → ${OUT}`,
   );
 }
 
