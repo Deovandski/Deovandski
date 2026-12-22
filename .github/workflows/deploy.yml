@@ -42,7 +42,7 @@ jobs:
       # Deo's rule (#373): no photo in the repo keeps its location. The build strips it from its own copy either way;
       # this only warns, so a photo uploaded with GPS gets noticed and cleaned (npm run photos:strip-gps).
       - name: Photos without a location
-        run: node scripts/strip-gps.mjs --check || echo "::warning::A photo in content/ still has a location (GPS). Run npm run photos:strip-gps and commit."
+        run: node scripts/strip-gps.mjs --check || echo "::warning::A photo still has a location (GPS), listed above. Run npm run photos:strip-gps and commit."
       # The GitHub trackers' overnight copy (Tracker page): every repo's main-branch builds, open issues and pull requests,
       # and branches, asked of GitHub with this run's token (1,000 calls an hour, where a visitor gets 60) and written to
       # public/github-tracker.json for the build to copy. If GitHub fails it writes nothing and warns; the trackers then

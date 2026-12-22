@@ -70,10 +70,16 @@ up: any `<img>` with alt text opens by itself, and so does a link straight to an
 Deo's rule (#373): no photo in the repo or on the site carries a location. Phones save GPS in every picture, so strip it
 from **every** new photo before committing, whatever the tab (travel, pets, cooking, galleries, anything under `content/`).
 
-- **`npm run photos:strip-gps`** removes only the GPS part of each JPEG's EXIF, in place and without re-encoding the picture,
-  so the date taken and the orientation keep working. It also runs before every build (npm's `prebuild`, after
-  `convert-heic`). `node scripts/strip-gps.mjs --check` changes nothing and fails if a photo still has a location; the deploy
-  runs it and warns.
+- **`npm run photos:strip-gps`** takes only the location out of every picture in the repo, wherever it is (`content/`, `src/`,
+  `public/`): JPEG, PNG, WebP, HEIC, AVIF, TIFF, GIF, SVG and more, in EXIF and XMP (#626). It works in place and without
+  re-encoding the picture, so the date taken and the orientation keep working. It also runs before every build (npm's
+  `prebuild`, after `convert-heic`).
+- **What it can't strip safely** (compressed details, the video inside a motion photo) it lists by name, and the build stops:
+  save that picture again without its location, or leave it out.
+- **`node scripts/strip-gps.mjs --check`** changes nothing and fails if a picture still has a location. Pull requests turn red
+  on it; the deploy runs it and warns.
+- **Not covered:** videos, and places written as words (a caption, a file name) or visible in the picture. Look for those
+  yourself.
 - Photos copied in from Deo's computer: strip them as you copy (`jpegtran -copy none`, turning the picture upright first
   if it relied on the EXIF orientation), or run the script before committing. Check before you push.
 - Never read a photo's location to place it anywhere (a pin, a caption). Travel pins come from the folders.
