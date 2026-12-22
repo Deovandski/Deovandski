@@ -1,7 +1,7 @@
 name: Pull request
 
 # Builds every pull request before it's merged (#624), so the checks that stop a build (tab links, text sizes, saves,
-# sub-tabs…) turn the pull request red instead of stopping the deploy after the merge. It never publishes anything.
+# sub-tabs…) and the type check turn the pull request red instead of stopping the deploy after the merge. It never publishes anything.
 #
 # Only pull requests from branches of this repository run (Dependabot's are). One from a fork is someone else's code, which
 # nobody runs until Deo has reviewed it (CLAUDE.md, "Outside contributions").
@@ -36,6 +36,8 @@ jobs:
             exit 1
           }
       - run: npm ci
+      - name: Type check
+        run: npm run check
       # The resized photos the last deploy saved (deploy.yml), so only new or changed ones get encoded. Read only: pull
       # requests don't save copies of their own, which would push the deploy's out of GitHub's 10 GB.
       - name: Restore resized photos from the last deploy

@@ -80,7 +80,7 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
   'balls-farm': (el) => {
     try {
       const farm = JSON.parse(read('balls-farm') ?? 'null');
-      const balls = farm ? Object.values(farm.bag ?? {}).reduce((a: number, n) => a + Number(n || 0), 0) : 0;
+      const balls = farm ? Object.values((farm.bag ?? {}) as Record<string, number>).reduce((a, n) => a + Number(n || 0), 0) : 0;
       return balls > 0 ? (balls === 1 ? word(el, 'bagOne', '{n} ball in the bag', 1) : word(el, 'bagMany', '{n} balls in the bag', balls)) : null;
     } catch {
       return null;

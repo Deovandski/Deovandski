@@ -94,7 +94,7 @@ const rtl = (lang?: string) => !!lang && /^(ar|he|fa|ur)\b/.test(lang);
     groups.length > 1 && (
       <div class="pshelf__groups" role="group" aria-label={label}>
         {groups.map((g) => (
-          <button type="button" class="pshelf__group" data-pshelf-group={g.id} aria-pressed={String(g.id === first?.group)}>
+          <button type="button" class="pshelf__group" data-pshelf-group={g.id} aria-pressed={g.id === first?.group ? 'true' : 'false'}>
             {g.label}
           </button>
         ))}
