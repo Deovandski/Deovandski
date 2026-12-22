@@ -381,8 +381,9 @@ plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to
 The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
 2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
 `/github-builds.json`, a few bytes the nightly deploy writes beside the GitHub trackers' copy (below). With no such file (a
-local build) it stays hidden. It's pinned to the top corner of the word Tracker like a phone's unread-notification badge
-(`corner`), in the row and in the opened drop-down; the closed drop-down's button shows only the current page, never the
+local build) it stays hidden, and also when nothing failed but GitHub didn't answer for some repos (`failing` is `null` then,
+#625). The deploy that writes the file counts as passed, since the file only goes live if it does. It's pinned to the top
+corner of the word Tracker like a phone's unread-notification badge (`corner`), in the row and in the opened drop-down; the closed drop-down's button shows only the current page, never the
 badge (Deo, 2026-12-20: "I want to click on the drop-down and then see the checkmark on the tracker").
 It's the **first shortcut** in the installed app's long-press menu (`src/pages/manifest.webmanifest.ts`, icon
 `public/icons/shortcut-tracker-96.png`) and one of the pages the offline worker keeps (`OFFLINE` in `public/sw.js`).
@@ -427,7 +428,8 @@ button in Project Management's Links box. Each is the reusable `GitHubTracker` w
   ones skipped, about 20). The card on top is green when every main branch with builds passes, red with each failing
   workflow (repo, workflow, run number, when) linking to its run; a repo fails when any workflow's latest finished run on
   the default branch failed, timed out or couldn't start; chips count passing, failing, running and repos without builds.
-  Under it, every repo A to Z with a state mark, each workflow's latest run a leaf (failing and running repos open).
+  Under it, every repo A to Z with a state mark, each workflow's latest finished run a leaf, with one running now
+  above it (failing and running repos open). Cancelled and skipped runs don't count as a result (#625).
 - **🔀 Issue/PR Tracker** (`view="issues"`): a search for open issues and one for open pull requests (searches have their
   own limit, so it costs 1 of the 60). A pull request belongs to an issue when its description closes it the way GitHub
   reads it ("Closes #12", "fixes owner/repo#12", an issue's URL; close/fix/resolve in any tense), which is why every PR here

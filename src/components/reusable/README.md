@@ -318,7 +318,7 @@ Apart from a `snapshot`, nothing is fetched until the visitor presses **Fetch La
 - **builds:** each repo's latest Actions runs on its default branch (`/repos/{repo}/actions/runs`, four at a time, archived
   repos skipped; about 20 calls for 21 repos). The **card** on top is green when every main branch with builds passes, red
   with each failing workflow linking to its run, and counts passing, failing, running and repos without builds. Under it,
-  every repo A to Z with a state mark (✓ ✗ ● –), each workflow's latest run a leaf; failing and running repos start open.
+  every repo A to Z with a state mark (✓ ✗ ● –), each workflow's latest finished run a leaf (one running now is another, above it); failing and running repos start open.
 - **issues:** `/search/issues` for open issues and for open pull requests (searches have their own limit, so this costs one
   call of the 60). A pull request belongs to an issue when its description closes it the way GitHub reads it ("Closes #12",
   "fixes owner/repo#12", an issue's URL; close, fix or resolve in any tense). Each open issue is a leaf with those pull
