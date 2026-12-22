@@ -2887,8 +2887,9 @@ const { only } = Astro.props;
     if (!linkOf(panel) && !inside() && !(owner.dataset.tab === 'pets') && !(target() && panel.contains(target()))) return false;
     openFacetFrom(owner, 'hash').then(() => {
       if (openFacet !== owner) return;
-      if (inside()) document.dispatchEvent(new CustomEvent('switch:select', { detail: { hash } }));
-      else if (owner.dataset.tab !== 'pets') target()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // A pet isn't a PillSwitch option, but PetsFacet hears the same event and picks it (#622).
+      if (inside() || owner.dataset.tab === 'pets') document.dispatchEvent(new CustomEvent('switch:select', { detail: { hash } }));
+      else target()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     return true;
   }
