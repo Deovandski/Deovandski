@@ -31,5 +31,10 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Astro's type checker (@astrojs/check) supports TypeScript 5 and 6 only, so npm ci fails with 7
+      # (Deovandski-repo-template#56). Delete this entry once `npm view @astrojs/check peerDependencies` lists 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "Packages"
