@@ -1053,8 +1053,12 @@ const strings: Record<string, string> = {
     const strobe = $('[data-strobe]');
     const led = $('[data-led]');
     let audio: AudioContext | null = null;
-    let stopFlag = false;
+    // Each signal gets its own number (#617). Starting another one, or Stop, moves `signal` on, so a signal that wakes up
+    // from a pause and finds its number gone ends there, instead of flashing over the new one.
+    let signal = 0;
+    let sending = false;
     let torchTrack: MediaStreamTrack | null = null;
+    let torchAsk: Promise<MediaStreamTrack | null> | null = null; // two quick presses share one camera request
     const tone = (freq: number, ms: number, vol = 0.3) => {
       audio ??= new AudioContext();
       const o = audio.createOscillator();
@@ -1066,8 +1070,7 @@ const strings: Record<string, string> = {
       o.stop(audio.currentTime + ms / 1000);
     };
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    async function getTorch(): Promise<MediaStreamTrack | null> {
-      if (torchTrack) return torchTrack;
+    async function askTorch(): Promise<MediaStreamTrack | null> {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
         const track = stream.getVideoTracks()[0];
@@ -1081,18 +1084,26 @@ const strings: Record<string, string> = {
         return null;
       }
     }
+    // The flashlight for signal `me`: null when there is none, undefined when the signal was replaced or stopped while
+    // the browser asked for the camera (then nobody may be left to turn the camera off, so do it here).
+    async function getTorch(me: number): Promise<MediaStreamTrack | null | undefined> {
+      const t = torchTrack ?? (await (torchAsk ??= askTorch().finally(() => (torchAsk = null))));
+      if (me === signal) return t;
+      if (!sending) releaseTorch();
+      return undefined;
+    }
     const light = async (on: boolean, useTorch: boolean) => {
       led.classList.toggle('is-on', on);
       if (useTorch && torchTrack) await torchTrack.applyConstraints({ advanced: [{ torch: on } as MediaTrackConstraintSet] }).catch(() => {});
       else strobe.classList.toggle('is-lit', on);
     };
-    async function send(code: string, opts: { torch: boolean; sound: boolean; loop: boolean }) {
-      stopFlag = false;
+    async function send(me: number, code: string, opts: { torch: boolean; sound: boolean; loop: boolean }) {
+      const over = () => me !== signal;
       const U = 300; // one Morse unit: under 2 flashes a second
       if (!opts.torch) strobe.hidden = false;
       do {
         for (const ch of code) {
-          if (stopFlag) break;
+          if (over()) return;
           if (ch === ' ') {
             await sleep(U * 2);
             continue;
@@ -1106,24 +1117,31 @@ const strings: Record<string, string> = {
           if (opts.sound) tone(700, len, 0.2);
           navigator.vibrate?.(len);
           await sleep(len);
+          if (over()) return; // whoever ended it already turned the light off
           await light(false, opts.torch);
           await sleep(U);
         }
-        if (opts.loop && !stopFlag) {
+        if (over()) return;
+        if (opts.loop) {
           if (!power) await sleep(U * 7);
           else {
             // Power save: rest 10 s between rounds, with the flashlight's camera off, then pick it up again.
             if (opts.torch) releaseTorch();
             const end = Date.now() + REST;
-            while (!stopFlag && Date.now() < end) await sleep(500);
-            if (opts.torch && !stopFlag && !(await getTorch())) {
-              opts.torch = false;
-              strobe.hidden = false;
+            while (!over() && Date.now() < end) await sleep(500);
+            if (over()) return;
+            if (opts.torch) {
+              const t = await getTorch(me);
+              if (t === undefined) return;
+              if (!t) {
+                opts.torch = false;
+                strobe.hidden = false;
+              }
             }
           }
         }
-      } while (opts.loop && !stopFlag);
-      stopSignals();
+      } while (opts.loop && !over());
+      if (!over()) stopSignals();
     }
     const REST = 10000;
     function releaseTorch() {
@@ -1133,11 +1151,18 @@ const strings: Record<string, string> = {
       torchTrack = null;
     }
     function stopSignals() {
-      stopFlag = true;
+      signal++;
+      sending = false;
       strobe.hidden = true;
       strobe.classList.remove('is-lit');
       led.classList.remove('is-on');
       releaseTorch();
+    }
+    // Ends whatever is being sent and gives the new signal its number.
+    function newSignal() {
+      stopSignals();
+      sending = true;
+      return signal;
     }
     strobe.addEventListener('click', () => {
       stopSignals();
@@ -1151,10 +1176,11 @@ const strings: Record<string, string> = {
         .map((w) => [...w].map((c) => MORSE[c] ?? '').filter(Boolean).join(' '))
         .join(' / ');
     $('[data-act="sos-light"]').addEventListener('click', async () => {
-      stopSignals();
-      const t = await getTorch();
+      const me = newSignal();
+      const t = await getTorch(me);
+      if (t === undefined) return;
       signalMsg.textContent = power ? (t ? '' : `${msg('noTorch')} `) + msg('sosRest', { s: REST / 1000 }) : t ? msg('torchOn') : `${msg('noTorch')} ${msg('screenOn')}`;
-      send(encode('SOS'), { torch: !!t, sound: false, loop: true });
+      send(me, encode('SOS'), { torch: !!t, sound: false, loop: true });
     });
     $('[data-act="whistle"]').addEventListener('click', async () => {
       for (let i = 0; i < 3; i++) {
@@ -1169,10 +1195,11 @@ const strings: Record<string, string> = {
     $('[data-act="morse-send"]').addEventListener('click', async () => {
       const code = encode(morseIn.value);
       if (!code) return (signalMsg.textContent = msg('morseEmpty'));
-      stopSignals();
-      const t = await getTorch();
+      const me = newSignal();
+      const t = await getTorch(me);
+      if (t === undefined) return;
       signalMsg.textContent = msg('sending', { code: code.replace(/\./g, '·').replace(/-/g, '—') });
-      send(code, { torch: !!t, sound: true, loop: false });
+      send(me, code, { torch: !!t, sound: true, loop: false });
     });
     $('[data-act="signal-stop"]').addEventListener('click', () => {
       stopSignals();
