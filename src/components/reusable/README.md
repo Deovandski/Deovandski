@@ -36,6 +36,7 @@ and a project without translations just shows the English.
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
 | [SeeAlso.astro](SeeAlso.astro) | A compact pointer to somewhere else on the site, in a dashed box: the target's icon and name as the link, ⇄ when the target links back, and a More button right of it that opens the context. Several inside a `.see-also-group` share one box, a row each. The standard for links between tabs (#475, #491, #497, #499). | Not used on this site since #548 (links between tabs moved to each tab's ⇄ Facets box, `TabFacets` over `LinksMenu`); kept for other repos |
 | [ShisaKanko.astro](ShisaKanko.astro) | Point and call (shisa kanko, 指差喚呼), the Japanese railway safety habit, as a game: a signal, a speed sign, a set of points or the doors comes up in a train cab's window. Point at it (tap, or Space), then call it out (one of three buttons, or 1, 2, 3) before the timer runs out; the timer shortens as the shift goes on. Calling before pointing, the wrong call or running out of time goes in a near-miss log read back at the end. Saved best shift. Everything drawn in code. | Life Architect tab ▶ Play and the Playground (#462) |
+| [ShrugDeo.astro](ShrugDeo.astro) | Pixel Deo in his yellow robes, shrugging: shoulders and open palms up, brows raised. The same sprite as every other pixel Deo (`pixel-deo/sprite.ts`; the two poses are in `pixel-deo/shrug.ts`), drawn at build time into one inline SVG with no image file and no script. Shrugs again every few seconds; holds still with reduced motion. | 404 page (#618) |
 | [BombDeck.astro](BombDeck.astro) | Defuse the deck: a push-your-luck card game in the spirit of the draw-until-it-blows-up party games, every card made up and drawn in code. Draw a card a turn; safe cards score, Peek, Shuffle and Skip go to your hand, a Defuse saves you from one bomb and lets you hide it back in the deck. A meter shows the odds that the next card is a bomb. Saved best run and wins. | Card Games tab ▶ Play and the Playground (#463) |
 | [WouldEat.astro](WouldEat.astro) | "Would Deo eat it?": famous dishes come out on a plate one at a time; guess whether the person would eat each one, say meh or pass (#469), then see the answer and, for a meh or a no, the reason. Rounds of 10 with at least 3 that aren't a yes, a saved best. Pictures are fetched only when their dish comes out. | Foodie tab ▶ Play and the Playground (#464) |
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
@@ -1909,6 +1910,23 @@ button (PhotoQuiz's helper).
 | `awake` | `false` | Start with the eyes open. Scripts set `data-awake="true"` to open them (while it talks). |
 
 Theme with `--hammock-sky`, `--hammock-cloth` and `--hammock-stripe`. Reduced motion: no swaying.
+
+## ShrugDeo
+
+```astro
+---
+import ShrugDeo from './reusable/ShrugDeo.astro';
+---
+<ShrugDeo label="Pixel Deo in his yellow robes and crown hat, shrugging" />
+```
+
+| Prop | Default | What it does |
+|---|---|---|
+| `label` | none | What it shows, for screen readers. Without one it's decorative and hidden from them. |
+| `colors` | the yellow robes | Any of the sprite's colours: `hat`, `hatTrim`, `skin`, `beard`, `robe`, `pattern`, `hem`, `boots`. |
+| `class` | none | Extra class. |
+
+Theming: `--shrug-width` (default `15rem`). To use it in another repo, copy it with `pixel-deo/sprite.ts` and `pixel-deo/shrug.ts`.
 
 ## SharePage
 
