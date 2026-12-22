@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "Le copier et l’adapter"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "Le centre de contrôle GitHub garde ses chiffres dans un fichier à part, donc le worker l’enregistre avec le Playground."
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "que l’une de ses deux bannières a déjà été montrée (pas laquelle)"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "son nom, son onglet, son numéro"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "Les tailles de texte sont vérifiées"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "meilleure série en rythme par chorégraphie, musique activée ou non"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (la carte des voyages, téléchargée seulement quand tu ouvres l’onglet Voyageur), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (les contours des pays servis depuis ce site, donc la carte n’a besoin d’aucun serveur de tuiles extérieur), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (redimensionne chaque photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (photos d’iPhone), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (le Jour de Miku, chaque 3/9, téléchargé seulement ce jour-là), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> et <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (permet aux scripts de lire les pages construites). Polices : M PLUS Rounded 1c pour les titres (juste ses lettres latines : les pages en chinois, japonais, coréen, thaï, hindi et arabe utilisent les polices de ton système, donc personne ne télécharge une police énorme) et Atkinson Hyperlegible pour tout ce que tu lis."
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "rouge veut dire que quelque chose aurait cassé le site"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "Une issue, une pull request"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "l’intro de chaque onglet à la taille du texte courant, le chapeau de chaque page un cran au-dessus"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "Rien ne change"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "GitHub le compile"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "(mon PC, dans PowerShell, n’importe quand)"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "Où va ton meilleur score"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "Tu lis dans une autre langue ? Le worker garde aussi ces mêmes pages dans ta langue. Si l’une n’a jamais été enregistrée, tu reçois sa copie en anglais au lieu de la page d’erreur de ton navigateur."
  },
  "f4ccb030d473": {
   "en": "Node scripts",

@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "Copia e adapta"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "O controle de missão do GitHub guarda os números em um arquivo próprio, então o worker salva esse arquivo junto com o Playground."
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "que um dos dois banners dela já apareceu (não qual)"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "o nome, a aba, o número"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "Os tamanhos de texto são conferidos"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "melhor sequência no ritmo por coreografia, música ligada ou desligada"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (o mapa de viagens, baixado só quando você abre a aba Viajante), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (contornos dos países servidos por este site, então o mapa não precisa de nenhum servidor de mapas de fora), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (redimensiona todas as fotos), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (fotos de iPhone), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (o Dia da Miku, todo 3/9, e baixado só nesse dia), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> e <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (deixa os scripts lerem as páginas geradas). Fontes: M PLUS Rounded 1c para os títulos (só as letras latinas: as páginas em chinês, japonês, coreano, tailandês, hindi e árabe usam as fontes do seu sistema, então ninguém baixa uma fonte enorme) e Atkinson Hyperlegible para tudo o que você lê."
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "vermelho significa que algo teria quebrado o site"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "Uma issue, um pull request"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "toda introdução de aba no tamanho do corpo do texto, toda linha de abertura de página um nível acima"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "Nada muda"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "O GitHub compila"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "(meu PC, no PowerShell, quando quiser)"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "Para onde vai o seu recorde"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "Lendo em outro idioma? O worker guarda essas mesmas páginas no seu idioma também. Se uma nunca foi salva, você recebe a cópia em inglês em vez da página de erro do navegador."
  },
  "f4ccb030d473": {
   "en": "Node scripts",

@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "คัดลอกและปรับแต่ง"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "ศูนย์ควบคุมภารกิจ GitHub เก็บตัวเลขไว้ในไฟล์ของตัวเอง ตัวช่วยออฟไลน์จึงบันทึกไฟล์นั้นไปพร้อมกับเพลย์กราวด์"
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "ว่าหนึ่งในสองแบนเนอร์ของมันแสดงไปแล้ว (ไม่ใช่ว่าอันไหน)"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "ชื่อ แท็บ หมายเลข"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "มีการตรวจขนาดตัวอักษร"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "สตรีคตรงจังหวะดีที่สุดของแต่ละท่าเต้น เปิดหรือปิดเพลง"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (แผนที่การเดินทาง โหลดเฉพาะตอนคุณเปิดแท็บนักเดินทาง), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (เส้นขอบประเทศที่เว็บไซต์นี้ให้บริการเอง แผนที่จึงไม่ต้องใช้เซิร์ฟเวอร์ไทล์ภายนอก), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (ย่อทุกรูป), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (รูป iPhone), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (วันมิกุ ทุก 3/9 และโหลดเฉพาะวันนั้น), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> และ <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (สำหรับสคริปต์ที่อ่านหน้าที่บิลด์แล้ว) ฟอนต์: M PLUS Rounded 1c สำหรับหัวเรื่อง (ตัวอักษรละตินเท่านั้น: หน้าภาษาจีน ญี่ปุ่น เกาหลี ไทย ฮินดี และอาหรับใช้ฟอนต์ของระบบคุณ จึงไม่มีใครต้องดาวน์โหลดฟอนต์ขนาดยักษ์) และ Atkinson Hyperlegible สำหรับทุกอย่างที่คุณอ่าน"
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "สีแดงแปลว่ามีบางอย่างที่จะทำให้เว็บพัง"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "หนึ่ง issue หนึ่ง pull request"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "บทนำของทุกแท็บใช้ขนาดเดียวกับเนื้อหา ส่วนประโยคเปิดของทุกหน้าใหญ่ขึ้นหนึ่งขั้น"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "ไม่มีอะไรเปลี่ยน"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "GitHub บิลด์ให้"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "(พีซีของผม ใน PowerShell ได้ทุกเมื่อ)"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "คะแนนสูงสุดของคุณไปอยู่ที่ไหน"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "อ่านเป็นภาษาอื่นอยู่หรือเปล่า? ตัวช่วยออฟไลน์เก็บหน้าเดียวกันนั้นไว้ในภาษาของคุณด้วย ถ้าหน้าไหนไม่เคยถูกบันทึก คุณจะได้ฉบับภาษาอังกฤษแทนหน้าแจ้งข้อผิดพลาดของเบราว์เซอร์"
  },
  "f4ccb030d473": {
   "en": "Node scripts",

@@ -1,7 +1,19 @@
 {
+ "01aa5237237d": {
+  "en": "Open the repo",
+  "t": "Mở repo"
+ },
+ "07afcc09e25b": {
+  "en": "{n} words of English",
+  "t": "{n} từ tiếng Anh"
+ },
  "0bd6e2589819": {
   "en": "Not flipped yet",
   "t": "Chưa gạt"
+ },
+ "0c44559824c1": {
+  "en": "Merged",
+  "t": "Đã merge"
  },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
@@ -11,9 +23,37 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "Những thứ tôi theo dõi bên ngoài đầu mình, để có thể kiểm tra chéo, hành động, và xem lại khi tôi của tương lai không nhớ."
  },
+ "11782003d44a": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Every repo’s latest builds\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Build mới nhất của mọi repo"
+ },
+ "15a4d3162cdc": {
+  "en": "built {when}",
+  "t": "build {when}"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "Issue, pull request và bản build đang mở, trực tiếp"
+ },
+ "1c9faa05b839": {
+  "en": "{n} behind",
+  "t": "sau {n}"
+ },
+ "2181f599443f": {
+  "en": "Failing",
+  "t": "Thất bại"
+ },
+ "21fb0a7c2ab6": {
+  "en": "No answer. Try again in a while.",
+  "t": "Không có phản hồi. Lát nữa hãy thử lại."
+ },
+ "22705e738a7a": {
+  "en": "Not checked",
+  "t": "Chưa kiểm tra"
+ },
+ "23e685a0608a": {
+  "en": "Which pull request closes which issue",
+  "t": "Pull request nào đóng issue nào"
  },
  "24345a14377f": {
   "en": "Today",
@@ -22,6 +62,10 @@
  "2537cfe42b69": {
   "en": "Main entrance door",
   "t": "Cửa chính"
+ },
+ "26a8483e2a5e": {
+  "en": "No builds",
+  "t": "Không có build"
  },
  "285f12c3b4c6": {
   "en": "Undo {label}",
@@ -35,6 +79,14 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "Nó được lưu trong bộ nhớ cục bộ của trình duyệt này, như mọi thứ khác trên trang, và không bao giờ được gửi đi đâu. Tôi đã cài ứng dụng trên điện thoại, nên với tôi chỉ cần gara đã đóng và tôi đã kiểm tra. Nếu bạn cũng thấy hữu ích, cứ dùng, hoặc clone repo và chỉnh cho hợp với bạn."
  },
+ "341147f98b57": {
+  "en": "GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.",
+  "t": "Đã hết giới hạn GitHub cho kết nối này, nên phần này chỉ gồm các trang từ bản sao hằng đêm, tính đến {time}."
+ },
+ "36c877047db4": {
+  "en": "{n} with a pull request",
+  "t": "{n} có pull request"
+ },
  "39d55202b146": {
   "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
   "t": "Mỗi lần ra ngoài, đi tập gym buổi sáng hoặc đi ngủ, tôi chọn danh sách kiểm tra và chạy theo thứ tự, như một danh sách kiểm tra trong hàng không. Giữ một công tắc rồi kéo hết cỡ: nó ghi lại thời gian, và 3 ngày gần nhất nằm bên dưới, nên khi tôi băn khoăn gara đã đóng chưa, tôi xem thay vì đoán. Lý do tôi làm vậy nằm ở <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">mẹo sống số 4, Đưa ý thức ra ngoài</a>."
@@ -47,6 +99,10 @@
   "en": "Switch",
   "t": "Công tắc"
  },
+ "3e4c4fcf46af": {
+  "en": "Inspection Check",
+  "t": "Kiểm tra định kỳ"
+ },
  "3e9bfc9e276c": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Đèn phòng khách: </span>Tắt"
@@ -54,6 +110,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "Lò nướng: Bật → Tắt"
+ },
+ "417901e460cc": {
+  "en": "No pull request",
+  "t": "Không có pull request"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -67,6 +127,14 @@
   "en": "Living room door",
   "t": "Cửa phòng khách"
  },
+ "46c891435f4a": {
+  "en": "Not an open issue here: closed, or in a repo this tracker doesn’t follow.",
+  "t": "Không phải issue đang mở ở đây: đã đóng, hoặc nằm trong repo mà trình theo dõi này không theo dõi."
+ },
+ "478648c51f35": {
+  "en": "{percent} on average, {n} sites",
+  "t": "trung bình {percent}, {n} trang"
+ },
  "47c8c4a50fac": {
   "en": "{to} at {time}",
   "t": "{to} lúc {time}"
@@ -75,37 +143,129 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Lò nướng: </span>Bật"
  },
+ "4bddfc727b04": {
+  "en": "not compared",
+  "t": "chưa so sánh"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "Trình theo dõi | Deovandski"
+ },
+ "4d3dc56fa664": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests with no linked issue\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull request không liên kết issue nào"
  },
  "4db3e083e07c": {
   "en": "Living room light",
   "t": "Đèn phòng khách"
  },
+ "557b2a6144c7": {
+  "en": "Translation Trackers",
+  "t": "Trình theo dõi bản dịch"
+ },
+ "59e709f274b1": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
+  "t": "Từ bản sao hằng đêm, tạo lúc {when}. Lấy thông tin mới nhất sẽ hỏi trực tiếp GitHub."
+ },
+ "5d35a045c005": {
+  "en": "{n} without a pull request",
+  "t": "{n} không có pull request"
+ },
+ "5df94babefce": {
+  "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
+  "t": "Mức dịch trung bình của mọi trang của tôi trong một lần xem. Nó duyệt qua các repo của tôi, giữ lại mọi trang được dịch theo cách của trang này, rồi hỏi từng trang xem bao nhiêu phần tiếng Anh đã có bản dịch. Mở một trang để xem các ngôn ngữ của nó."
+ },
+ "6107c0e91078": {
+  "en": "No branches besides main anywhere.",
+  "t": "Không đâu có nhánh nào ngoài main."
+ },
+ "629cd7a357df": {
+  "en": "\nMy repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "Các repo của tôi, lấy thẳng từ GitHub, trong ba trình theo dõi. Mở một cái, nhấn Lấy thông tin mới nhất và xem các lượt gọi được gửi đi."
+ },
+ "66acefed3984": {
+  "en": "translated on average, across {n} sites",
+  "t": "được dịch trung bình, trên {n} trang"
+ },
+ "6755f1867bab": {
+  "en": "{items} open pull requests in {repos} repos close no issue.",
+  "t": "{items} pull request đang mở trong {repos} repo không đóng issue nào."
+ },
+ "6b7420023823": {
+  "en": "Main branch builds, passing or failing",
+  "t": "Build trên nhánh chính, qua hay thất bại"
+ },
  "6db3760ebaef": {
   "en": "Grabbed",
   "t": "Đã lấy"
+ },
+ "73780d7f3b54": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
+  "t": "Từ bản sao hằng đêm, tạo lúc {when}. Lấy thông tin mới nhất sẽ hỏi trực tiếp mọi trang."
+ },
+ "73989d9c5926": {
+  "en": "Running",
+  "t": "Đang chạy"
+ },
+ "73a4c3f9713f": {
+  "en": "even with {base}",
+  "t": "ngang với {base}"
+ },
+ "7d5cbe3e2897": {
+  "en": " Builds, issues and pull requests, and branches, live ",
+  "t": "Build, issue và pull request, cùng các nhánh, trực tiếp"
  },
  "7daeb9976709": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Nước: </span>Chưa lấy"
  },
+ "7ddde3e649ef": {
+  "en": "{items} branches besides main in {repos} repos",
+  "t": "{items} nhánh ngoài main trong {repos} repo"
+ },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 Đi ngủ"
+ },
+ "8016d93653ff": {
+  "en": "Which tracker",
+  "t": "Trình theo dõi nào"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
   "t": "🏋️ Tập gym buổi sáng"
  },
+ "8667571f5fe1": {
+  "en": "No answer from {names}: left out of the average.",
+  "t": "Không có phản hồi từ {names}: không tính vào mức trung bình."
+ },
+ "87193126d5d3": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches besides main\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Các nhánh ngoài main"
+ },
  "88d86b7721d5": {
   "en": "Closed",
   "t": "Đóng"
  },
+ "8e039d972abd": {
+  "en": "🌿 GitHub Branch Tracker",
+  "t": "🌿 Trình theo dõi nhánh GitHub"
+ },
  "90af435e6084": {
   "en": "{done} of {total} done today",
   "t": "Hôm nay xong {done}/{total}"
+ },
+ "92cce657a7d1": {
+  "en": "{n} whose pull request is merged or closed",
+  "t": "{n} có pull request đã merge hoặc đã đóng"
+ },
+ "938c5e224990": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Open issues and the pull requests that close them\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Issue đang mở và các pull request đóng chúng"
+ },
+ "93f3abdee703": {
+  "en": "{repos} repos, main branch of each",
+  "t": "{repos} repo, nhánh chính của mỗi repo"
  },
  "96b50f9cf5d7": {
   "en": "Which checklist",
@@ -114,6 +274,10 @@
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: đã hoàn tác"
+ },
+ "9d11581afb5a": {
+  "en": "Every open pull request closes an issue.",
+  "t": "Mọi pull request đang mở đều đóng một issue."
  },
  "a05e6932bf2b": {
   "en": "Kitchen door: Unlocked → Locked",
@@ -139,13 +303,33 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} lúc {time}"
  },
+ "af30df6e8915": {
+  "en": "{n} ahead",
+  "t": "trước {n}"
+ },
  "b2bc0c005f30": {
   "en": "Checked",
   "t": "Đã kiểm tra"
  },
+ "b329d2784591": {
+  "en": "No pull request yet",
+  "t": "Chưa có pull request"
+ },
+ "b4f8125d9d04": {
+  "en": "\nEach site counts the same in the average, whatever its size, and a site's number is the average of its languages. It\n      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,\n      straight from your browser, and saves nothing.\n",
+  "t": "Mỗi trang được tính như nhau trong mức trung bình, dù lớn hay nhỏ, và con số của một trang là trung bình các ngôn ngữ của nó. Nó mở ra với bản sao tạo trong đêm. Lấy thông tin mới nhất sẽ hỏi GitHub những repo nào có trang web, rồi hỏi từng trang web ngay từ trình duyệt của bạn, và không lưu gì cả."
+ },
+ "b6671e9fc293": {
+  "en": "{n} fully translated",
+  "t": "{n} đã dịch hết"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "Gara: Mở → Đóng"
+ },
+ "b6e6fafb18f4": {
+  "en": "\nEvery open issue, with the open pull requests that close it right under it (\"Closes #12\" in the pull request, the\n          way GitHub reads it). Pull requests that close no issue are flagged at the end.\n",
+  "t": "Mọi issue đang mở, ngay bên dưới là các pull request đang mở sẽ đóng nó (\"Closes #12\" trong pull request, đúng cách GitHub đọc). Những pull request không đóng issue nào được đánh dấu ở cuối."
  },
  "b79651824c95": {
   "en": "Living room light: Off → On",
@@ -167,9 +351,41 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cửa chính: </span>Chưa khóa"
  },
+ "c214b202220f": {
+  "en": "🔀 GitHub Issue/PR Tracker",
+  "t": "🔀 Trình theo dõi issue/PR GitHub"
+ },
  "c3bad0688e1b": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
   "t": "Các trình theo dõi của Deovandski: danh sách kiểm tra khi ra ngoài, khi đi tập gym buổi sáng và khi đi ngủ cho các cửa, mèo Peeta, lò nướng, một bóng đèn, gara và nước uống của anh, cùng mọi issue và pull request đang mở trong các repo GitHub của anh."
+ },
+ "c5f25fd23fa2": {
+  "en": "{n} without one yet",
+  "t": "{n} chưa có"
+ },
+ "c78e14d85007": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
+  "t": "Các trình theo dõi của Deovandski: danh sách kiểm tra khi ra ngoài, khi đi tập gym buổi sáng và khi đi ngủ cho các cửa, mèo Peeta, lò nướng, một bóng đèn, gara và nước uống của anh, cùng các build trên nhánh chính của các repo GitHub, các issue đang mở với pull request đóng chúng, các nhánh, và mức độ dịch của từng trang của anh."
+ },
+ "c8b6b3e39b29": {
+  "en": " How much of each of my sites is translated ",
+  "t": "Mỗi trang của tôi đã được dịch bao nhiêu"
+ },
+ "cdf9a73525a9": {
+  "en": "\nEvery branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,\n          open, merged or closed, if it has one. A merged one is usually safe to delete.\n",
+  "t": "Mọi nhánh ngoài main trong mỗi repo: nó đi trước main và tụt sau main bao nhiêu commit, cùng pull request của nó nếu có, đang mở, đã merge hay đã đóng. Nhánh đã merge thường xóa được an toàn."
+ },
+ "ce676ad6b23f": {
+  "en": "Every branch besides main, ahead and behind",
+  "t": "Mọi nhánh ngoài main, đi trước và tụt sau"
+ },
+ "d08b5c22225e": {
+  "en": "🚦 GitHub Build Tracker",
+  "t": "🚦 Trình theo dõi build GitHub"
+ },
+ "d0d935abc4cd": {
+  "en": "Asking every site…",
+  "t": "Đang hỏi mọi trang…"
  },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
@@ -183,6 +399,10 @@
   "en": "Yesterday",
   "t": "Hôm qua"
  },
+ "df4603bbe9d0": {
+  "en": "Passing",
+  "t": "Qua"
+ },
  "e0049a66519c": {
   "en": "On",
   "t": "Bật"
@@ -195,13 +415,41 @@
   "en": "The last 3 days",
   "t": "3 ngày gần nhất"
  },
+ "e9fe383de1ed": {
+  "en": "{n} didn’t answer",
+  "t": "{n} không phản hồi"
+ },
+ "ec809dd7f18a": {
+  "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
+  "t": "Lần chạy mới nhất của mọi workflow trên nhánh chính của mỗi repo. Thẻ ở trên cùng chuyển sang đỏ và liệt kê các lần chạy thất bại khi có nhánh chính nào bị hỏng."
+ },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
   "t": "Nước: Chưa lấy → Đã lấy"
  },
+ "ef0c350287ac": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says\n      what it skipped.\n",
+  "t": "Mỗi trình theo dõi mở ra với một bản sao mà GitHub tạo trong đêm (khoảng 3 giờ sáng giờ miền Trung nước Mỹ), do trang này cung cấp, nên không tốn lượt gọi GitHub nào của bạn. Lấy thông tin mới nhất hỏi trực tiếp API công khai của GitHub, ngay từ trình duyệt của bạn, và không lưu gì cả. GitHub cho phép 60 lượt gọi như vậy mỗi giờ cho mỗi kết nối: Trình theo dõi build dùng khoảng 20, Trình theo dõi issue/PR dùng 1 (cộng hai lượt tìm kiếm có giới hạn riêng) và Trình theo dõi nhánh dùng khoảng 40. Mỗi cái chỉ gọi trong phần còn lại và cho biết đã bỏ qua gì."
+ },
+ "ef7b680a0416": {
+  "en": "{n} with gaps",
+  "t": "{n} còn thiếu"
+ },
+ "effadc9e0579": {
+  "en": "{n} with an open pull request",
+  "t": "{n} có pull request đang mở"
+ },
+ "f50eb6ce364f": {
+  "en": "Open the site",
+  "t": "Mở trang"
+ },
  "f614ac324abb": {
   "en": "Garage",
   "t": "Gara"
+ },
+ "f62a16968e03": {
+  "en": "{n} languages",
+  "t": "{n} ngôn ngữ"
  },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",

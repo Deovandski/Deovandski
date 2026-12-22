@@ -1,7 +1,19 @@
 {
+ "01aa5237237d": {
+  "en": "Open the repo",
+  "t": "रिपॉज़िटरी खोलो"
+ },
+ "07afcc09e25b": {
+  "en": "{n} words of English",
+  "t": "अंग्रेज़ी के {n} शब्द"
+ },
  "0bd6e2589819": {
   "en": "Not flipped yet",
   "t": "अभी पलटा नहीं"
+ },
+ "0c44559824c1": {
+  "en": "Merged",
+  "t": "मर्ज हुआ"
  },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
@@ -11,9 +23,37 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "जो मैं अपने दिमाग़ के बाहर ट्रैक करता हूँ, ताकि उसे क्रॉसचेक कर सकूँ, उस पर कदम उठा सकूँ, और जब भविष्य वाले मुझे याद न रहे तो उसे फिर देख सकूँ।"
  },
+ "11782003d44a": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Every repo’s latest builds\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> हर रिपॉज़िटरी के सबसे नए बिल्ड"
+ },
+ "15a4d3162cdc": {
+  "en": "built {when}",
+  "t": "{when} बना"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "खुले issue, पुल रिक्वेस्ट और बिल्ड, लाइव"
+ },
+ "1c9faa05b839": {
+  "en": "{n} behind",
+  "t": "{n} पीछे"
+ },
+ "2181f599443f": {
+  "en": "Failing",
+  "t": "फ़ेल"
+ },
+ "21fb0a7c2ab6": {
+  "en": "No answer. Try again in a while.",
+  "t": "कोई जवाब नहीं। थोड़ी देर में फिर कोशिश करो।"
+ },
+ "22705e738a7a": {
+  "en": "Not checked",
+  "t": "जाँचा नहीं"
+ },
+ "23e685a0608a": {
+  "en": "Which pull request closes which issue",
+  "t": "कौन-सा pull request कौन-सा issue बंद करता है"
  },
  "24345a14377f": {
   "en": "Today",
@@ -22,6 +62,10 @@
  "2537cfe42b69": {
   "en": "Main entrance door",
   "t": "मुख्य द्वार"
+ },
+ "26a8483e2a5e": {
+  "en": "No builds",
+  "t": "कोई बिल्ड नहीं"
  },
  "285f12c3b4c6": {
   "en": "Undo {label}",
@@ -35,6 +79,14 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "यह इस ब्राउज़र के लोकल स्टोरेज में सहेजा जाता है, इस साइट की बाक़ी हर चीज़ की तरह, और कहीं भेजा नहीं जाता। मेरे फ़ोन पर ऐप इंस्टॉल है, इसलिए मेरे लिए बस इतना मायने रखता है कि गैराज बंद है और मैंने उसे जाँचा। अगर तुम्हें भी यह काम का लगे, तो इस्तेमाल करो, या रिपॉज़िटरी क्लोन करके अपने हिसाब से बदल लो।"
  },
+ "341147f98b57": {
+  "en": "GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.",
+  "t": "इस कनेक्शन की GitHub सीमा ख़त्म हो गई, इसलिए इसमें रात की कॉपी वाली साइटें हैं, {time} तक की।"
+ },
+ "36c877047db4": {
+  "en": "{n} with a pull request",
+  "t": "{n} pull request के साथ"
+ },
  "39d55202b146": {
   "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
   "t": "हर बार बाहर जाते समय, सुबह जिम जाते समय या सोने से पहले, मैं चेकलिस्ट चुनकर उसे क्रम से चलाता हूँ, विमानन की चेकलिस्ट की तरह। किसी स्विच को दबाकर पूरा आख़िर तक खींचो: वह समय दर्ज करता है, और पिछले 3 दिन नीचे रहते हैं, तो जब मुझे शक होता है कि गैराज बंद है या नहीं, मैं अंदाज़ा लगाने के बजाय देख लेता हूँ। मैं ऐसा क्यों करता हूँ: <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">लाइफ़ हैक #4, अपनी चेतना को बाहर रखो</a>।"
@@ -47,6 +99,10 @@
   "en": "Switch",
   "t": "स्विच"
  },
+ "3e4c4fcf46af": {
+  "en": "Inspection Check",
+  "t": "निरीक्षण जाँच"
+ },
  "3e9bfc9e276c": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">लिविंग रूम की बत्ती: </span>बंद"
@@ -54,6 +110,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "ओवन: चालू → बंद"
+ },
+ "417901e460cc": {
+  "en": "No pull request",
+  "t": "कोई pull request नहीं"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -67,6 +127,14 @@
   "en": "Living room door",
   "t": "लिविंग रूम का दरवाज़ा"
  },
+ "46c891435f4a": {
+  "en": "Not an open issue here: closed, or in a repo this tracker doesn’t follow.",
+  "t": "यहाँ का खुला issue नहीं: बंद हो चुका है, या ऐसी रिपॉज़िटरी में है जिसे यह ट्रैकर नहीं देखता।"
+ },
+ "478648c51f35": {
+  "en": "{percent} on average, {n} sites",
+  "t": "औसतन {percent}, {n} साइटें"
+ },
  "47c8c4a50fac": {
   "en": "{to} at {time}",
   "t": "{time} पर {to}"
@@ -75,37 +143,129 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ओवन: </span>चालू"
  },
+ "4bddfc727b04": {
+  "en": "not compared",
+  "t": "तुलना नहीं हुई"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "ट्रैकर | Deovandski"
+ },
+ "4d3dc56fa664": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests with no linked issue\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> बिना जुड़े issue वाले pull request"
  },
  "4db3e083e07c": {
   "en": "Living room light",
   "t": "लिविंग रूम की बत्ती"
  },
+ "557b2a6144c7": {
+  "en": "Translation Trackers",
+  "t": "अनुवाद ट्रैकर"
+ },
+ "59e709f274b1": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
+  "t": "रात की कॉपी से, {when} की। “ताज़ा जानकारी लाओ” GitHub से लाइव पूछता है।"
+ },
+ "5d35a045c005": {
+  "en": "{n} without a pull request",
+  "t": "{n} बिना pull request"
+ },
+ "5df94babefce": {
+  "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
+  "t": "मेरी सारी साइटों के अनुवाद का औसत एक बार में। यह मेरी रिपॉज़िटरी देखता है, इस साइट की तरह अनुवाद होने वाली हर साइट को रखता है, और हर एक से पूछता है कि उसकी कितनी अंग्रेज़ी का अनुवाद हो चुका है। किसी साइट को खोलो और उसकी भाषाएँ देखो।"
+ },
+ "6107c0e91078": {
+  "en": "No branches besides main anywhere.",
+  "t": "कहीं भी main के अलावा कोई ब्रांच नहीं।"
+ },
+ "629cd7a357df": {
+  "en": "\nMy repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "मेरी रिपॉज़िटरी, सीधे GitHub से, तीन ट्रैकरों में। एक खोलो, “ताज़ा जानकारी लाओ” दबाओ और कॉल जाते हुए देखो।"
+ },
+ "66acefed3984": {
+  "en": "translated on average, across {n} sites",
+  "t": "औसतन अनुवादित, {n} साइटों में"
+ },
+ "6755f1867bab": {
+  "en": "{items} open pull requests in {repos} repos close no issue.",
+  "t": "{repos} रिपॉज़िटरी में {items} खुले pull request कोई issue बंद नहीं करते।"
+ },
+ "6b7420023823": {
+  "en": "Main branch builds, passing or failing",
+  "t": "मुख्य ब्रांच के बिल्ड, पास या फ़ेल"
+ },
  "6db3760ebaef": {
   "en": "Grabbed",
   "t": "ले लिया"
+ },
+ "73780d7f3b54": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
+  "t": "रात की कॉपी से, {when} की। “ताज़ा जानकारी लाओ” हर साइट से लाइव पूछता है।"
+ },
+ "73989d9c5926": {
+  "en": "Running",
+  "t": "चल रहा है"
+ },
+ "73a4c3f9713f": {
+  "en": "even with {base}",
+  "t": "{base} के बराबर"
+ },
+ "7d5cbe3e2897": {
+  "en": " Builds, issues and pull requests, and branches, live ",
+  "t": "बिल्ड, issue और pull request, और ब्रांच, लाइव"
  },
  "7daeb9976709": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">पानी: </span>नहीं लिया"
  },
+ "7ddde3e649ef": {
+  "en": "{items} branches besides main in {repos} repos",
+  "t": "{repos} रिपॉज़िटरी में main के अलावा {items} ब्रांच"
+ },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 सोना"
+ },
+ "8016d93653ff": {
+  "en": "Which tracker",
+  "t": "कौन-सा ट्रैकर"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
   "t": "🏋️ सुबह जिम"
  },
+ "8667571f5fe1": {
+  "en": "No answer from {names}: left out of the average.",
+  "t": "{names} से कोई जवाब नहीं: औसत में नहीं गिना गया।"
+ },
+ "87193126d5d3": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches besides main\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> main के अलावा ब्रांच"
+ },
  "88d86b7721d5": {
   "en": "Closed",
   "t": "बंद"
  },
+ "8e039d972abd": {
+  "en": "🌿 GitHub Branch Tracker",
+  "t": "🌿 GitHub ब्रांच ट्रैकर"
+ },
  "90af435e6084": {
   "en": "{done} of {total} done today",
   "t": "आज {total} में से {done} पूरे"
+ },
+ "92cce657a7d1": {
+  "en": "{n} whose pull request is merged or closed",
+  "t": "{n} जिनका pull request मर्ज या बंद हो चुका है"
+ },
+ "938c5e224990": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Open issues and the pull requests that close them\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> खुले issue और उन्हें बंद करने वाले pull request"
+ },
+ "93f3abdee703": {
+  "en": "{repos} repos, main branch of each",
+  "t": "{repos} रिपॉज़िटरी, हर एक की मुख्य ब्रांच"
  },
  "96b50f9cf5d7": {
   "en": "Which checklist",
@@ -114,6 +274,10 @@
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: वापस लिया"
+ },
+ "9d11581afb5a": {
+  "en": "Every open pull request closes an issue.",
+  "t": "हर खुला pull request एक issue बंद करता है।"
  },
  "a05e6932bf2b": {
   "en": "Kitchen door: Unlocked → Locked",
@@ -139,13 +303,33 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time} पर {to}"
  },
+ "af30df6e8915": {
+  "en": "{n} ahead",
+  "t": "{n} आगे"
+ },
  "b2bc0c005f30": {
   "en": "Checked",
   "t": "जाँच लिया"
  },
+ "b329d2784591": {
+  "en": "No pull request yet",
+  "t": "अभी कोई pull request नहीं"
+ },
+ "b4f8125d9d04": {
+  "en": "\nEach site counts the same in the average, whatever its size, and a site's number is the average of its languages. It\n      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,\n      straight from your browser, and saves nothing.\n",
+  "t": "औसत में हर साइट बराबर गिनी जाती है, चाहे कितनी भी बड़ी हो, और किसी साइट की संख्या उसकी भाषाओं का औसत है। यह रात में बनी कॉपी के साथ खुलता है। “ताज़ा जानकारी लाओ” GitHub से पूछता है कि किन रिपॉज़िटरी की वेबसाइट है, फिर सीधे तुम्हारे ब्राउज़र से हर वेबसाइट से पूछता है, और कुछ भी सेव नहीं करता।"
+ },
+ "b6671e9fc293": {
+  "en": "{n} fully translated",
+  "t": "{n} पूरी तरह अनुवादित"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "गैराज: खुला → बंद"
+ },
+ "b6e6fafb18f4": {
+  "en": "\nEvery open issue, with the open pull requests that close it right under it (\"Closes #12\" in the pull request, the\n          way GitHub reads it). Pull requests that close no issue are flagged at the end.\n",
+  "t": "हर खुला issue, और ठीक उसके नीचे वे खुले pull request जो उसे बंद करते हैं (pull request में “Closes #12”, जैसे GitHub इसे पढ़ता है)। जो pull request कोई issue बंद नहीं करते, वे आख़िर में झंडी के साथ दिखते हैं।"
  },
  "b79651824c95": {
   "en": "Living room light: Off → On",
@@ -167,9 +351,41 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">मुख्य द्वार: </span>ताला खुला"
  },
+ "c214b202220f": {
+  "en": "🔀 GitHub Issue/PR Tracker",
+  "t": "🔀 GitHub issue/PR ट्रैकर"
+ },
  "c3bad0688e1b": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
   "t": "Deovandski के ट्रैकर: दरवाज़ों, बिल्ली Peeta, ओवन, एक बत्ती, गैराज और उनके पानी के लिए उनकी बाहर जाने, सुबह जिम जाने और सोने की चेकलिस्ट, और उनकी GitHub रिपॉज़िटरी में हर खुला issue और पुल रिक्वेस्ट।"
+ },
+ "c5f25fd23fa2": {
+  "en": "{n} without one yet",
+  "t": "{n} अभी बिना"
+ },
+ "c78e14d85007": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
+  "t": "Deovandski के ट्रैकर: दरवाज़ों, बिल्ली Peeta, ओवन, एक बत्ती, गैराज और उनके पानी के लिए उनकी बाहर जाने, सुबह जिम जाने और सोने की चेकलिस्ट, उनकी GitHub रिपॉज़िटरी की मुख्य ब्रांच के बिल्ड, खुले issue और उन्हें बंद करने वाले pull request, ब्रांच, और उनकी हर साइट का कितना हिस्सा अनुवादित है।"
+ },
+ "c8b6b3e39b29": {
+  "en": " How much of each of my sites is translated ",
+  "t": "मेरी हर साइट का कितना हिस्सा अनुवादित है"
+ },
+ "cdf9a73525a9": {
+  "en": "\nEvery branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,\n          open, merged or closed, if it has one. A merged one is usually safe to delete.\n",
+  "t": "हर रिपॉज़िटरी में main के अलावा हर ब्रांच: वह main से कितने कमिट आगे है और कितने पीछे, और अगर उसका कोई pull request है तो वह खुला, मर्ज हुआ या बंद है। मर्ज हो चुकी ब्रांच आम तौर पर बेफ़िक्र हटाई जा सकती है।"
+ },
+ "ce676ad6b23f": {
+  "en": "Every branch besides main, ahead and behind",
+  "t": "main के अलावा हर ब्रांच, आगे और पीछे"
+ },
+ "d08b5c22225e": {
+  "en": "🚦 GitHub Build Tracker",
+  "t": "🚦 GitHub बिल्ड ट्रैकर"
+ },
+ "d0d935abc4cd": {
+  "en": "Asking every site…",
+  "t": "हर साइट से पूछ रहे हैं…"
  },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
@@ -183,6 +399,10 @@
   "en": "Yesterday",
   "t": "कल"
  },
+ "df4603bbe9d0": {
+  "en": "Passing",
+  "t": "पास"
+ },
  "e0049a66519c": {
   "en": "On",
   "t": "चालू"
@@ -195,13 +415,41 @@
   "en": "The last 3 days",
   "t": "पिछले 3 दिन"
  },
+ "e9fe383de1ed": {
+  "en": "{n} didn’t answer",
+  "t": "{n} ने जवाब नहीं दिया"
+ },
+ "ec809dd7f18a": {
+  "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
+  "t": "हर रिपॉज़िटरी की मुख्य ब्रांच पर हर वर्कफ़्लो का सबसे नया रन। कोई भी मुख्य ब्रांच टूटी हो, तो ऊपर का कार्ड लाल हो जाता है और फ़ेल हुए रन दिखाता है।"
+ },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
   "t": "पानी: नहीं लिया → ले लिया"
  },
+ "ef0c350287ac": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says\n      what it skipped.\n",
+  "t": "हर ट्रैकर उस कॉपी के साथ खुलता है जो GitHub ने रात में बनाई (अमेरिकी सेंट्रल समय के हिसाब से सुबह करीब 3 बजे) और जो इसी साइट से आती है, इसलिए तुम्हारी एक भी GitHub कॉल ख़र्च नहीं होती। “ताज़ा जानकारी लाओ” सीधे तुम्हारे ब्राउज़र से GitHub के सार्वजनिक API से लाइव पूछता है और कुछ भी सेव नहीं करता। GitHub हर कनेक्शन को घंटे में ऐसी 60 कॉल देता है: बिल्ड ट्रैकर करीब 20 लेता है, issue/PR ट्रैकर 1 (साथ में दो खोजें, जिनकी अपनी सीमा है) और ब्रांच ट्रैकर करीब 40। हर ट्रैकर उतनी ही कॉल करता है जितनी बची हों और बताता है कि क्या छोड़ा।"
+ },
+ "ef7b680a0416": {
+  "en": "{n} with gaps",
+  "t": "{n} में कमी बाक़ी"
+ },
+ "effadc9e0579": {
+  "en": "{n} with an open pull request",
+  "t": "{n} खुले pull request के साथ"
+ },
+ "f50eb6ce364f": {
+  "en": "Open the site",
+  "t": "साइट खोलो"
+ },
  "f614ac324abb": {
   "en": "Garage",
   "t": "गैराज"
+ },
+ "f62a16968e03": {
+  "en": "{n} languages",
+  "t": "{n} भाषाएँ"
  },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",

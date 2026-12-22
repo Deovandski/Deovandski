@@ -1,7 +1,19 @@
 {
+ "01aa5237237d": {
+  "en": "Open the repo",
+  "t": "저장소 열기"
+ },
+ "07afcc09e25b": {
+  "en": "{n} words of English",
+  "t": "영어 단어 {n}개"
+ },
  "0bd6e2589819": {
   "en": "Not flipped yet",
   "t": "아직 안 바꿈"
+ },
+ "0c44559824c1": {
+  "en": "Merged",
+  "t": "병합됨"
  },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
@@ -11,9 +23,37 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "머리 밖에서 추적하는 것들. 크로스체크하고, 행동하고, 미래의 내가 기억 못 할 때 다시 볼 수 있게."
  },
+ "11782003d44a": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Every repo’s latest builds\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> 모든 저장소의 최신 빌드"
+ },
+ "15a4d3162cdc": {
+  "en": "built {when}",
+  "t": "{when} 빌드"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "열린 이슈, 풀 리퀘스트, 빌드를 실시간으로"
+ },
+ "1c9faa05b839": {
+  "en": "{n} behind",
+  "t": "{n}개 뒤처짐"
+ },
+ "2181f599443f": {
+  "en": "Failing",
+  "t": "실패"
+ },
+ "21fb0a7c2ab6": {
+  "en": "No answer. Try again in a while.",
+  "t": "응답이 없어. 잠시 뒤에 다시 시도해 줘."
+ },
+ "22705e738a7a": {
+  "en": "Not checked",
+  "t": "확인 안 함"
+ },
+ "23e685a0608a": {
+  "en": "Which pull request closes which issue",
+  "t": "어떤 풀 리퀘스트가 어떤 이슈를 닫는지"
  },
  "24345a14377f": {
   "en": "Today",
@@ -22,6 +62,10 @@
  "2537cfe42b69": {
   "en": "Main entrance door",
   "t": "현관문"
+ },
+ "26a8483e2a5e": {
+  "en": "No builds",
+  "t": "빌드 없음"
  },
  "285f12c3b4c6": {
   "en": "Undo {label}",
@@ -35,6 +79,14 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "이 브라우저의 로컬 저장소에 저장되고, 이 사이트의 다른 모든 것처럼 어디에도 보내지지 않아. 나는 휴대폰에 앱을 설치해 뒀으니, 나한테 중요한 건 차고가 닫혀 있고 내가 그걸 확인했다는 것뿐이야. 너도 쓸모 있다면 써도 되고, 저장소를 클론해서 너한테 맞게 고쳐도 돼."
  },
+ "341147f98b57": {
+  "en": "GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.",
+  "t": "이 연결의 GitHub 한도를 다 써서, 이건 {time} 기준 야간 사본에 있는 사이트만 다뤄."
+ },
+ "36c877047db4": {
+  "en": "{n} with a pull request",
+  "t": "풀 리퀘스트 있음 {n}"
+ },
  "39d55202b146": {
   "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
   "t": "나갈 때마다, 아침에 헬스 갈 때마다, 잘 때마다 체크리스트를 골라 순서대로 돌려. 항공의 체크리스트처럼. 스위치를 누른 채 끝까지 끌면 시간이 기록되고, 최근 3일 기록이 아래에 남아. 그래서 차고가 닫혔는지 궁금하면 추측하지 않고 확인해. 왜 이렇게 하는지는 <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">라이프핵 #4, 의식을 밖으로 꺼내라</a>."
@@ -47,6 +99,10 @@
   "en": "Switch",
   "t": "스위치"
  },
+ "3e4c4fcf46af": {
+  "en": "Inspection Check",
+  "t": "점검 체크"
+ },
  "3e9bfc9e276c": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">거실 조명: </span>꺼짐"
@@ -54,6 +110,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "오븐: 켜짐 → 꺼짐"
+ },
+ "417901e460cc": {
+  "en": "No pull request",
+  "t": "풀 리퀘스트 없음"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -67,6 +127,14 @@
   "en": "Living room door",
   "t": "거실 문"
  },
+ "46c891435f4a": {
+  "en": "Not an open issue here: closed, or in a repo this tracker doesn’t follow.",
+  "t": "여기서 열린 이슈가 아니야: 닫혔거나, 이 트래커가 따라가지 않는 저장소에 있어."
+ },
+ "478648c51f35": {
+  "en": "{percent} on average, {n} sites",
+  "t": "평균 {percent}, 사이트 {n}곳"
+ },
  "47c8c4a50fac": {
   "en": "{to} at {time}",
   "t": "{time}에 {to}"
@@ -75,37 +143,129 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">오븐: </span>켜짐"
  },
+ "4bddfc727b04": {
+  "en": "not compared",
+  "t": "비교 안 함"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "트래커 | Deovandski"
+ },
+ "4d3dc56fa664": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests with no linked issue\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> 연결된 이슈가 없는 풀 리퀘스트"
  },
  "4db3e083e07c": {
   "en": "Living room light",
   "t": "거실 조명"
  },
+ "557b2a6144c7": {
+  "en": "Translation Trackers",
+  "t": "번역 트래커"
+ },
+ "59e709f274b1": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
+  "t": "{when}에 만든 야간 사본이야. 최신 정보 가져오기는 GitHub에 실시간으로 물어봐."
+ },
+ "5d35a045c005": {
+  "en": "{n} without a pull request",
+  "t": "풀 리퀘스트 없음 {n}"
+ },
+ "5df94babefce": {
+  "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
+  "t": "내 모든 사이트의 번역 평균을 한 번에. 내 저장소를 훑어서 이 사이트와 같은 방식으로 번역된 사이트를 모두 골라내고, 영어 중 얼마나 번역됐는지 각각 물어봐. 사이트를 열면 언어별로 볼 수 있어."
+ },
+ "6107c0e91078": {
+  "en": "No branches besides main anywhere.",
+  "t": "main 말고는 브랜치가 하나도 없어."
+ },
+ "629cd7a357df": {
+  "en": "\nMy repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "내 저장소를 GitHub에서 바로, 세 가지 트래커로. 하나를 열고 최신 정보 가져오기를 누른 다음 요청이 나가는 걸 지켜봐."
+ },
+ "66acefed3984": {
+  "en": "translated on average, across {n} sites",
+  "t": "평균 번역률, 사이트 {n}곳"
+ },
+ "6755f1867bab": {
+  "en": "{items} open pull requests in {repos} repos close no issue.",
+  "t": "저장소 {repos}곳의 열린 풀 리퀘스트 {items}개가 아무 이슈도 닫지 않아."
+ },
+ "6b7420023823": {
+  "en": "Main branch builds, passing or failing",
+  "t": "메인 브랜치 빌드, 통과인지 실패인지"
+ },
  "6db3760ebaef": {
   "en": "Grabbed",
   "t": "챙김"
+ },
+ "73780d7f3b54": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
+  "t": "{when}에 만든 야간 사본이야. 최신 정보 가져오기는 모든 사이트에 실시간으로 물어봐."
+ },
+ "73989d9c5926": {
+  "en": "Running",
+  "t": "실행 중"
+ },
+ "73a4c3f9713f": {
+  "en": "even with {base}",
+  "t": "{base}와 같음"
+ },
+ "7d5cbe3e2897": {
+  "en": " Builds, issues and pull requests, and branches, live ",
+  "t": "빌드, 이슈와 풀 리퀘스트, 브랜치를 실시간으로"
  },
  "7daeb9976709": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">물: </span>안 챙김"
  },
+ "7ddde3e649ef": {
+  "en": "{items} branches besides main in {repos} repos",
+  "t": "저장소 {repos}곳에 main 말고 브랜치 {items}개"
+ },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 취침"
+ },
+ "8016d93653ff": {
+  "en": "Which tracker",
+  "t": "어느 트래커"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
   "t": "🏋️ 아침 헬스"
  },
+ "8667571f5fe1": {
+  "en": "No answer from {names}: left out of the average.",
+  "t": "{names}에서 응답 없음: 평균에서 제외."
+ },
+ "87193126d5d3": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches besides main\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> main 말고 다른 브랜치"
+ },
  "88d86b7721d5": {
   "en": "Closed",
   "t": "닫힘"
  },
+ "8e039d972abd": {
+  "en": "🌿 GitHub Branch Tracker",
+  "t": "🌿 GitHub 브랜치 트래커"
+ },
  "90af435e6084": {
   "en": "{done} of {total} done today",
   "t": "오늘 {total}개 중 {done}개 완료"
+ },
+ "92cce657a7d1": {
+  "en": "{n} whose pull request is merged or closed",
+  "t": "풀 리퀘스트가 병합됐거나 닫힘 {n}"
+ },
+ "938c5e224990": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Open issues and the pull requests that close them\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> 열린 이슈와 그걸 닫는 풀 리퀘스트"
+ },
+ "93f3abdee703": {
+  "en": "{repos} repos, main branch of each",
+  "t": "저장소 {repos}곳, 각각의 메인 브랜치"
  },
  "96b50f9cf5d7": {
   "en": "Which checklist",
@@ -114,6 +274,10 @@
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: 되돌림"
+ },
+ "9d11581afb5a": {
+  "en": "Every open pull request closes an issue.",
+  "t": "열린 풀 리퀘스트가 전부 이슈를 닫아."
  },
  "a05e6932bf2b": {
   "en": "Kitchen door: Unlocked → Locked",
@@ -139,13 +303,33 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time}에 {to}"
  },
+ "af30df6e8915": {
+  "en": "{n} ahead",
+  "t": "{n}개 앞섬"
+ },
  "b2bc0c005f30": {
   "en": "Checked",
   "t": "확인함"
  },
+ "b329d2784591": {
+  "en": "No pull request yet",
+  "t": "아직 풀 리퀘스트 없음"
+ },
+ "b4f8125d9d04": {
+  "en": "\nEach site counts the same in the average, whatever its size, and a site's number is the average of its languages. It\n      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,\n      straight from your browser, and saves nothing.\n",
+  "t": "평균에서 모든 사이트는 크기에 상관없이 똑같이 치고, 사이트의 숫자는 그 언어들의 평균이야. 밤새 만든 사본으로 열려. 최신 정보 가져오기는 어느 저장소에 웹사이트가 있는지 GitHub에 묻고, 이어서 브라우저에서 바로 각 웹사이트에 물어보며, 아무것도 저장하지 않아."
+ },
+ "b6671e9fc293": {
+  "en": "{n} fully translated",
+  "t": "완전히 번역됨 {n}"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "차고: 열림 → 닫힘"
+ },
+ "b6e6fafb18f4": {
+  "en": "\nEvery open issue, with the open pull requests that close it right under it (\"Closes #12\" in the pull request, the\n          way GitHub reads it). Pull requests that close no issue are flagged at the end.\n",
+  "t": "열린 이슈 전부, 그리고 바로 아래에 그걸 닫는 열린 풀 리퀘스트(풀 리퀘스트에 적힌 \"Closes #12\", GitHub가 읽는 방식 그대로). 아무 이슈도 닫지 않는 풀 리퀘스트는 맨 끝에 표시돼."
  },
  "b79651824c95": {
   "en": "Living room light: Off → On",
@@ -167,9 +351,41 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">현관문: </span>잠금 해제"
  },
+ "c214b202220f": {
+  "en": "🔀 GitHub Issue/PR Tracker",
+  "t": "🔀 GitHub 이슈/PR 트래커"
+ },
  "c3bad0688e1b": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
   "t": "Deovandski의 트래커: 문, 고양이 Peeta, 오븐, 조명, 차고, 물을 확인하는 외출, 아침 헬스, 취침 체크리스트, 그리고 그의 GitHub 저장소 전체에서 열려 있는 모든 이슈와 풀 리퀘스트."
+ },
+ "c5f25fd23fa2": {
+  "en": "{n} without one yet",
+  "t": "아직 없음 {n}"
+ },
+ "c78e14d85007": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
+  "t": "Deovandski의 트래커: 문, 고양이 Peeta, 오븐, 조명, 차고, 물을 확인하는 외출, 아침 헬스, 취침 체크리스트, 그의 GitHub 저장소의 메인 브랜치 빌드, 열린 이슈와 그걸 닫는 풀 리퀘스트, 브랜치, 그리고 그의 사이트마다 얼마나 번역됐는지."
+ },
+ "c8b6b3e39b29": {
+  "en": " How much of each of my sites is translated ",
+  "t": "내 사이트마다 얼마나 번역됐는지"
+ },
+ "cdf9a73525a9": {
+  "en": "\nEvery branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,\n          open, merged or closed, if it has one. A merged one is usually safe to delete.\n",
+  "t": "각 저장소에서 main 말고 모든 브랜치: main보다 커밋이 몇 개 앞서고 몇 개 뒤처졌는지, 그리고 풀 리퀘스트가 있으면 그 상태(열림, 병합됨, 닫힘). 병합된 건 대개 지워도 안전해."
+ },
+ "ce676ad6b23f": {
+  "en": "Every branch besides main, ahead and behind",
+  "t": "main 말고 모든 브랜치, 앞선 만큼과 뒤처진 만큼"
+ },
+ "d08b5c22225e": {
+  "en": "🚦 GitHub Build Tracker",
+  "t": "🚦 GitHub 빌드 트래커"
+ },
+ "d0d935abc4cd": {
+  "en": "Asking every site…",
+  "t": "모든 사이트에 물어보는 중…"
  },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
@@ -183,6 +399,10 @@
   "en": "Yesterday",
   "t": "어제"
  },
+ "df4603bbe9d0": {
+  "en": "Passing",
+  "t": "통과"
+ },
  "e0049a66519c": {
   "en": "On",
   "t": "켜짐"
@@ -195,13 +415,41 @@
   "en": "The last 3 days",
   "t": "최근 3일"
  },
+ "e9fe383de1ed": {
+  "en": "{n} didn’t answer",
+  "t": "응답 없음 {n}"
+ },
+ "ec809dd7f18a": {
+  "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
+  "t": "각 저장소의 메인 브랜치에서 워크플로마다 가장 최근에 실행한 결과. 어느 메인 브랜치라도 깨져 있으면 맨 위 카드가 빨갛게 바뀌고 실패한 실행을 보여 줘."
+ },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
   "t": "물: 안 챙김 → 챙김"
  },
+ "ef0c350287ac": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says\n      what it skipped.\n",
+  "t": "각 트래커는 GitHub가 밤새(미국 중부 시간 새벽 3시쯤) 만들고 이 사이트가 제공하는 사본으로 열리니까, GitHub 요청이 하나도 들지 않아. 최신 정보 가져오기는 브라우저에서 바로 GitHub의 공개 API에 실시간으로 물어보고 아무것도 저장하지 않아. GitHub는 연결당 한 시간에 60번까지 허용해: 빌드 트래커는 약 20번, 이슈/PR 트래커는 1번(여기에 한도가 따로 있는 검색 두 번), 브랜치 트래커는 약 40번을 써. 각각 한도에 맞는 만큼만 요청하고 건너뛴 걸 알려 줘."
+ },
+ "ef7b680a0416": {
+  "en": "{n} with gaps",
+  "t": "빈틈 있음 {n}"
+ },
+ "effadc9e0579": {
+  "en": "{n} with an open pull request",
+  "t": "열린 풀 리퀘스트 있음 {n}"
+ },
+ "f50eb6ce364f": {
+  "en": "Open the site",
+  "t": "사이트 열기"
+ },
  "f614ac324abb": {
   "en": "Garage",
   "t": "차고"
+ },
+ "f62a16968e03": {
+  "en": "{n} languages",
+  "t": "언어 {n}개"
  },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",

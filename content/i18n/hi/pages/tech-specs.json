@@ -147,6 +147,10 @@
   "en": "Copy it and adapt it",
   "t": "कॉपी करें और ढालें"
  },
+ "1815932d7fa9": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.",
+  "t": "GitHub मिशन कंट्रोल अपने आँकड़े एक अलग फ़ाइल में रखता है, इसलिए वर्कर उसे प्लेग्राउंड के साथ सेव करता है।"
+ },
  "1a8f417d3eba": {
   "en": "that one of its two banners was already shown (not which one)",
   "t": "कि उसके दो बैनरों में से एक दिख चुका है (कौन-सा, यह नहीं)"
@@ -551,6 +555,10 @@
   "en": "its name, its tab, its number",
   "t": "नाम, टैब, एक संख्या"
  },
+ "605fbee5b1da": {
+  "en": "Text sizes are checked",
+  "t": "टेक्स्ट के आकार जाँचे जाते हैं"
+ },
  "612f662a4bac": {
   "en": "best on-beat streak per routine, music on or off",
   "t": "हर डांस का ताल पर सबसे लंबा सिलसिला, संगीत चालू या बंद"
@@ -682,6 +690,10 @@
  "7ea8eab41f39": {
   "en": " <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (the travel map, downloaded only when you open the Traveler tab), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (country outlines served from this site, so the map\n          needs no outside tile server), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (resizes every photo), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone photos),\n<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (Miku Day, every 3/9, and only downloaded that day), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> and <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span>\n(lets the scripts read the built pages). Fonts: M PLUS Rounded 1c for headings (just its Latin letters: the Chinese, Japanese, Korean, Thai, Hindi and Arabic pages\n          use your system's fonts, so nobody downloads a huge font) and Atkinson Hyperlegible for everything you read.\n",
   "t": "<span translate=\"no\" data-astro-cid-vqhy6gur=\"\">Leaflet</span> (यात्रा का नक़्शा, सिर्फ़ तब लोड होता है जब आप यात्री टैब खोलें), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">world-atlas</span> (देशों की सीमाएँ जो यह साइट ख़ुद देती है, इसलिए नक़्शे को किसी बाहरी टाइल सर्वर की ज़रूरत नहीं), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">sharp</span> (हर तस्वीर छोटी करता है), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">heic-convert</span> (iPhone की तस्वीरें), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">canvas-confetti</span> (मिकू दिवस, हर 3/9, और सिर्फ़ उसी दिन लोड होता है), <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">qrcode</span> और <span translate=\"no\" data-astro-cid-vqhy6gur=\"\">linkedom</span> (बने हुए पेज पढ़ने वाली स्क्रिप्ट के लिए)। फ़ॉन्ट: शीर्षकों के लिए M PLUS Rounded 1c (सिर्फ़ लैटिन अक्षर: चीनी, जापानी, कोरियाई, थाई, हिंदी और अरबी पेज आपके सिस्टम के फ़ॉन्ट इस्तेमाल करते हैं, ताकि किसी को भारी-भरकम फ़ॉन्ट डाउनलोड न करना पड़े) और आप जो कुछ पढ़ते हैं उसके लिए Atkinson Hyperlegible।"
+ },
+ "7efb6803445e": {
+  "en": "red means something would have broken the site",
+  "t": "लाल का मतलब है कि कुछ साइट को तोड़ देता"
  },
  "7f07d09baac5": {
   "en": "the new site is live in a minute or two",
@@ -926,6 +938,10 @@
  "af369236459f": {
   "en": "One issue, one pull request",
   "t": "एक issue, एक pull request"
+ },
+ "af978632a51e": {
+  "en": "every tab intro reads at body size, every page lede one step up",
+  "t": "हर टैब का परिचय मुख्य टेक्स्ट के आकार में, हर पेज की शुरुआती पंक्ति एक पायदान बड़ी"
  },
  "b0c797e5f272": {
   "en": "a country folder puts a pin on the travel map",
@@ -1191,6 +1207,10 @@
   "en": "Nothing changes",
   "t": "कुछ नहीं बदला"
  },
+ "d79c5cbea9bb": {
+  "en": "GitHub builds it",
+  "t": "GitHub इसे बनाता है"
+ },
  "d7b4a4f3427f": {
   "en": "(my PC, in PowerShell, whenever)",
   "t": "(मेरा पीसी, PowerShell में, कभी भी)"
@@ -1306,6 +1326,10 @@
  "f336cc67942a": {
   "en": "Where your high score goes",
   "t": "आपके हाई स्कोर कहाँ जाते हैं"
+ },
+ "f3cc5c547157": {
+  "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
+  "t": "किसी और भाषा में पढ़ रहे हो? वर्कर वही पेज तुम्हारी भाषा में भी रखता है। अगर कोई पेज कभी सेव नहीं हुआ, तो ब्राउज़र के एरर पेज की जगह उसकी अंग्रेज़ी कॉपी मिलती है।"
  },
  "f4ccb030d473": {
   "en": "Node scripts",

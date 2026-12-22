@@ -1,7 +1,19 @@
 {
+ "01aa5237237d": {
+  "en": "Open the repo",
+  "t": "เปิดรีโป"
+ },
+ "07afcc09e25b": {
+  "en": "{n} words of English",
+  "t": "ภาษาอังกฤษ {n} คำ"
+ },
  "0bd6e2589819": {
   "en": "Not flipped yet",
   "t": "ยังไม่ได้สลับ"
+ },
+ "0c44559824c1": {
+  "en": "Merged",
+  "t": "merge แล้ว"
  },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
@@ -11,9 +23,37 @@
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
   "t": "สิ่งที่ผมติดตามไว้นอกหัว เพื่อให้ตรวจสอบไขว้ ลงมือทำ และกลับมาดูได้เมื่อตัวผมในอนาคตจำไม่ได้"
  },
+ "11782003d44a": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> Every repo’s latest builds\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🏗️</span> บิลด์ล่าสุดของทุกรีโป"
+ },
+ "15a4d3162cdc": {
+  "en": "built {when}",
+  "t": "บิลด์เมื่อ {when}"
+ },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "issue, pull request และบิลด์ที่ยังเปิดอยู่ แบบสด"
+ },
+ "1c9faa05b839": {
+  "en": "{n} behind",
+  "t": "ตามหลัง {n}"
+ },
+ "2181f599443f": {
+  "en": "Failing",
+  "t": "ล้มเหลว"
+ },
+ "21fb0a7c2ab6": {
+  "en": "No answer. Try again in a while.",
+  "t": "ไม่มีคำตอบ ลองใหม่อีกสักพัก"
+ },
+ "22705e738a7a": {
+  "en": "Not checked",
+  "t": "ยังไม่ได้เช็ก"
+ },
+ "23e685a0608a": {
+  "en": "Which pull request closes which issue",
+  "t": "pull request ไหนปิด issue ไหน"
  },
  "24345a14377f": {
   "en": "Today",
@@ -22,6 +62,10 @@
  "2537cfe42b69": {
   "en": "Main entrance door",
   "t": "ประตูทางเข้าหลัก"
+ },
+ "26a8483e2a5e": {
+  "en": "No builds",
+  "t": "ไม่มีบิลด์"
  },
  "285f12c3b4c6": {
   "en": "Undo {label}",
@@ -35,6 +79,14 @@
   "en": "\nIt's saved in this browser's local storage, like everything else on this site, and never sent anywhere. I have the app\n        installed on my phone, so it only matters to me that my garage is closed and that I checked it. If you find it useful\n        too, use it, or clone the repo and tweak it for you.\n",
   "t": "มันถูกบันทึกในพื้นที่เก็บข้อมูลในเครื่องของเบราว์เซอร์นี้ เหมือนทุกอย่างบนเว็บไซต์นี้ และไม่ถูกส่งไปที่ไหนเลย ผมติดตั้งแอปไว้ในโทรศัพท์ สิ่งที่สำคัญสำหรับผมจึงมีแค่โรงรถปิดแล้วและผมได้เช็กแล้ว ถ้าคุณเห็นว่ามีประโยชน์ก็ใช้ได้เลย หรือจะโคลนรีโปไปปรับให้เข้ากับตัวคุณก็ได้"
  },
+ "341147f98b57": {
+  "en": "GitHub’s limit for this connection is used up, so this covers the sites from the nightly copy, as of {time}.",
+  "t": "โควตา GitHub ของการเชื่อมต่อนี้หมดแล้ว ข้อมูลนี้จึงครอบคลุมเว็บจากสำเนาประจำคืน ณ {time}"
+ },
+ "36c877047db4": {
+  "en": "{n} with a pull request",
+  "t": "มี pull request {n}"
+ },
  "39d55202b146": {
   "en": "\nEvery time I go out, head to the gym in the morning or go to sleep, I pick the checklist and run it in order, like a checklist in aviation. Hold a\n        switch and drag it all the way across: it records the time, and the last 3 days stay below, so when I wonder if the\n        garage is closed, I look instead of guessing. Why I do it is\n<a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">life hack #4, Externalize your conscience</a>.\n",
   "t": "ทุกครั้งที่ออกจากบ้าน ไปยิมตอนเช้า หรือเข้านอน ผมเลือกเช็กลิสต์แล้วไล่ตามลำดับ เหมือนเช็กลิสต์ในการบิน กดสวิตช์ค้างแล้วลากไปจนสุด: มันจะบันทึกเวลา และ 3 วันล่าสุดจะอยู่ด้านล่าง พอผมสงสัยว่าโรงรถปิดหรือยัง ผมก็ดูแทนการเดา ทำไมผมทำแบบนี้? <a href=\"/hacks/#hacks-externalize-your-conscience\" data-astro-cid-5ccq4fo7=\"\">ไลฟ์แฮ็ก #4 ย้ายจิตสำนึกออกมาข้างนอก</a>"
@@ -47,6 +99,10 @@
   "en": "Switch",
   "t": "สวิตช์"
  },
+ "3e4c4fcf46af": {
+  "en": "Inspection Check",
+  "t": "เช็กการตรวจตรา"
+ },
  "3e9bfc9e276c": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Living room light: </span>Off",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ไฟห้องนั่งเล่น: </span>ปิด"
@@ -54,6 +110,10 @@
  "3eb478541369": {
   "en": "Oven: On → Off",
   "t": "เตาอบ: เปิด → ปิด"
+ },
+ "417901e460cc": {
+  "en": "No pull request",
+  "t": "ไม่มี pull request"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -67,6 +127,14 @@
   "en": "Living room door",
   "t": "ประตูห้องนั่งเล่น"
  },
+ "46c891435f4a": {
+  "en": "Not an open issue here: closed, or in a repo this tracker doesn’t follow.",
+  "t": "ไม่ใช่ issue ที่เปิดอยู่ที่นี่: ปิดไปแล้ว หรืออยู่ในรีโปที่ตัวติดตามนี้ไม่ได้ตาม"
+ },
+ "478648c51f35": {
+  "en": "{percent} on average, {n} sites",
+  "t": "เฉลี่ย {percent} จาก {n} เว็บ"
+ },
  "47c8c4a50fac": {
   "en": "{to} at {time}",
   "t": "{to} เมื่อ {time}"
@@ -75,37 +143,129 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">เตาอบ: </span>เปิด"
  },
+ "4bddfc727b04": {
+  "en": "not compared",
+  "t": "ไม่ได้เทียบ"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "ตัวติดตาม | Deovandski"
+ },
+ "4d3dc56fa664": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> Pull requests with no linked issue\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🚩</span> pull request ที่ไม่มี issue เชื่อมไว้"
  },
  "4db3e083e07c": {
   "en": "Living room light",
   "t": "ไฟห้องนั่งเล่น"
  },
+ "557b2a6144c7": {
+  "en": "Translation Trackers",
+  "t": "ตัวติดตามการแปล"
+ },
+ "59e709f274b1": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
+  "t": "จากสำเนาประจำคืน ทำเมื่อ {when} ปุ่ม ดึงข้อมูลล่าสุด จะถาม GitHub แบบสด"
+ },
+ "5d35a045c005": {
+  "en": "{n} without a pull request",
+  "t": "ไม่มี pull request {n}"
+ },
+ "5df94babefce": {
+  "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
+  "t": "ค่าเฉลี่ยการแปลของทุกเว็บของผมในทีเดียว มันไล่ดูรีโปของผม เก็บทุกเว็บที่แปลด้วยวิธีเดียวกับเว็บนี้ แล้วถามแต่ละเว็บว่าภาษาอังกฤษมีคำแปลแล้วเท่าไร เปิดเว็บใดเว็บหนึ่งเพื่อดูแต่ละภาษา"
+ },
+ "6107c0e91078": {
+  "en": "No branches besides main anywhere.",
+  "t": "ไม่มีสาขานอกจาก main ที่ไหนเลย"
+ },
+ "629cd7a357df": {
+  "en": "\nMy repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "รีโปของผม ตรงจาก GitHub ในตัวติดตามสามตัว เปิดสักตัว กด ดึงข้อมูลล่าสุด แล้วดูคำขอวิ่งออกไป"
+ },
+ "66acefed3984": {
+  "en": "translated on average, across {n} sites",
+  "t": "แปลแล้วโดยเฉลี่ย จาก {n} เว็บ"
+ },
+ "6755f1867bab": {
+  "en": "{items} open pull requests in {repos} repos close no issue.",
+  "t": "{items} pull request ที่เปิดอยู่ใน {repos} รีโปไม่ได้ปิด issue ไหนเลย"
+ },
+ "6b7420023823": {
+  "en": "Main branch builds, passing or failing",
+  "t": "บิลด์ของสาขาหลัก ผ่านหรือล้มเหลว"
+ },
  "6db3760ebaef": {
   "en": "Grabbed",
   "t": "หยิบแล้ว"
+ },
+ "73780d7f3b54": {
+  "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
+  "t": "จากสำเนาประจำคืน ทำเมื่อ {when} ปุ่ม ดึงข้อมูลล่าสุด จะถามทุกเว็บแบบสด"
+ },
+ "73989d9c5926": {
+  "en": "Running",
+  "t": "กำลังรัน"
+ },
+ "73a4c3f9713f": {
+  "en": "even with {base}",
+  "t": "เท่ากับ {base}"
+ },
+ "7d5cbe3e2897": {
+  "en": " Builds, issues and pull requests, and branches, live ",
+  "t": "บิลด์ issue กับ pull request และสาขา แบบสด"
  },
  "7daeb9976709": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Water: </span>Not grabbed",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">น้ำ: </span>ยังไม่หยิบ"
  },
+ "7ddde3e649ef": {
+  "en": "{items} branches besides main in {repos} repos",
+  "t": "{items} สาขานอกจาก main ใน {repos} รีโป"
+ },
  "7f5fc93296a8": {
   "en": " 🌙 Sleep ",
   "t": "🌙 เข้านอน"
+ },
+ "8016d93653ff": {
+  "en": "Which tracker",
+  "t": "ตัวติดตามไหน"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
   "t": "🏋️ ยิมตอนเช้า"
  },
+ "8667571f5fe1": {
+  "en": "No answer from {names}: left out of the average.",
+  "t": "ไม่มีคำตอบจาก {names}: ไม่นับในค่าเฉลี่ย"
+ },
+ "87193126d5d3": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> Branches besides main\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🌿</span> สาขานอกจาก main"
+ },
  "88d86b7721d5": {
   "en": "Closed",
   "t": "ปิด"
  },
+ "8e039d972abd": {
+  "en": "🌿 GitHub Branch Tracker",
+  "t": "🌿 ตัวติดตามสาขา GitHub"
+ },
  "90af435e6084": {
   "en": "{done} of {total} done today",
   "t": "วันนี้เสร็จ {done} จาก {total}"
+ },
+ "92cce657a7d1": {
+  "en": "{n} whose pull request is merged or closed",
+  "t": "pull request ถูก merge หรือปิดแล้ว {n}"
+ },
+ "938c5e224990": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> Open issues and the pull requests that close them\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🐞</span> issue ที่เปิดอยู่และ pull request ที่ปิดมัน"
+ },
+ "93f3abdee703": {
+  "en": "{repos} repos, main branch of each",
+  "t": "{repos} รีโป สาขาหลักของแต่ละรีโป"
  },
  "96b50f9cf5d7": {
   "en": "Which checklist",
@@ -114,6 +274,10 @@
  "9c3d05d56a5c": {
   "en": "{label}: undone",
   "t": "{label}: เลิกทำแล้ว"
+ },
+ "9d11581afb5a": {
+  "en": "Every open pull request closes an issue.",
+  "t": "ทุก pull request ที่เปิดอยู่ปิด issue"
  },
  "a05e6932bf2b": {
   "en": "Kitchen door: Unlocked → Locked",
@@ -139,13 +303,33 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} เมื่อ {time}"
  },
+ "af30df6e8915": {
+  "en": "{n} ahead",
+  "t": "นำหน้า {n}"
+ },
  "b2bc0c005f30": {
   "en": "Checked",
   "t": "เช็กแล้ว"
  },
+ "b329d2784591": {
+  "en": "No pull request yet",
+  "t": "ยังไม่มี pull request"
+ },
+ "b4f8125d9d04": {
+  "en": "\nEach site counts the same in the average, whatever its size, and a site's number is the average of its languages. It\n      opens on a copy made overnight. Fetch Latest Info asks GitHub which repos have a website, then asks each website,\n      straight from your browser, and saves nothing.\n",
+  "t": "ทุกเว็บมีน้ำหนักเท่ากันในค่าเฉลี่ยไม่ว่าจะใหญ่แค่ไหน และตัวเลขของเว็บหนึ่งคือค่าเฉลี่ยของทุกภาษาในเว็บนั้น เปิดมาจะเห็นสำเนาที่ทำไว้ตอนกลางคืน ปุ่ม ดึงข้อมูลล่าสุด จะถาม GitHub ว่ารีโปไหนมีเว็บไซต์ แล้วถามแต่ละเว็บตรงจากเบราว์เซอร์ของคุณ โดยไม่บันทึกอะไร"
+ },
+ "b6671e9fc293": {
+  "en": "{n} fully translated",
+  "t": "แปลครบแล้ว {n}"
+ },
  "b667da838dd6": {
   "en": "Garage: Open → Closed",
   "t": "โรงรถ: เปิด → ปิด"
+ },
+ "b6e6fafb18f4": {
+  "en": "\nEvery open issue, with the open pull requests that close it right under it (\"Closes #12\" in the pull request, the\n          way GitHub reads it). Pull requests that close no issue are flagged at the end.\n",
+  "t": "ทุก issue ที่เปิดอยู่ พร้อม pull request ที่เปิดอยู่ซึ่งจะปิดมันอยู่ข้างใต้ (\"Closes #12\" ใน pull request ตามแบบที่ GitHub อ่าน) ส่วน pull request ที่ไม่ปิด issue ไหนเลยจะถูกติดธงไว้ท้ายสุด"
  },
  "b79651824c95": {
   "en": "Living room light: Off → On",
@@ -167,9 +351,41 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ประตูทางเข้าหลัก: </span>ไม่ได้ล็อก"
  },
+ "c214b202220f": {
+  "en": "🔀 GitHub Issue/PR Tracker",
+  "t": "🔀 ตัวติดตาม issue/PR ของ GitHub"
+ },
  "c3bad0688e1b": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and every open issue and pull request across his GitHub repos.",
   "t": "ตัวติดตามของ Deovandski: เช็กลิสต์ตอนออกจากบ้าน ตอนไปยิมตอนเช้า และตอนเข้านอนสำหรับประตู แมว Peeta เตาอบ ไฟ โรงรถ และน้ำของเขา และทุก issue กับ pull request ที่ยังเปิดอยู่ในรีโป GitHub ของเขา"
+ },
+ "c5f25fd23fa2": {
+  "en": "{n} without one yet",
+  "t": "ยังไม่มี {n}"
+ },
+ "c78e14d85007": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
+  "t": "ตัวติดตามของ Deovandski: เช็กลิสต์ตอนออกจากบ้าน ตอนไปยิมตอนเช้า และตอนเข้านอนสำหรับประตู แมว Peeta เตาอบ ไฟ โรงรถ และน้ำของเขา บิลด์ของสาขาหลักในรีโป GitHub ของเขา issue ที่เปิดอยู่พร้อม pull request ที่ปิด issue นั้น และสาขา รวมถึงแต่ละเว็บของเขาแปลไปแล้วเท่าไร"
+ },
+ "c8b6b3e39b29": {
+  "en": " How much of each of my sites is translated ",
+  "t": "แต่ละเว็บของผมแปลไปแล้วเท่าไร"
+ },
+ "cdf9a73525a9": {
+  "en": "\nEvery branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,\n          open, merged or closed, if it has one. A merged one is usually safe to delete.\n",
+  "t": "ทุกสาขานอกจาก main ในแต่ละรีโป: นำหน้า main อยู่กี่คอมมิตและตามหลังอยู่กี่คอมมิต พร้อม pull request ของมันถ้ามี ไม่ว่าจะเปิดอยู่ merge แล้ว หรือปิดแล้ว สาขาที่ merge แล้วมักลบได้อย่างปลอดภัย"
+ },
+ "ce676ad6b23f": {
+  "en": "Every branch besides main, ahead and behind",
+  "t": "ทุกสาขานอกจาก main นำหน้าและตามหลัง"
+ },
+ "d08b5c22225e": {
+  "en": "🚦 GitHub Build Tracker",
+  "t": "🚦 ตัวติดตามบิลด์ GitHub"
+ },
+ "d0d935abc4cd": {
+  "en": "Asking every site…",
+  "t": "กำลังถามทุกเว็บ…"
  },
  "d13ab5dff346": {
   "en": "Hold and drag to the end",
@@ -183,6 +399,10 @@
   "en": "Yesterday",
   "t": "เมื่อวาน"
  },
+ "df4603bbe9d0": {
+  "en": "Passing",
+  "t": "ผ่าน"
+ },
  "e0049a66519c": {
   "en": "On",
   "t": "เปิด"
@@ -195,13 +415,41 @@
   "en": "The last 3 days",
   "t": "3 วันล่าสุด"
  },
+ "e9fe383de1ed": {
+  "en": "{n} didn’t answer",
+  "t": "ไม่ตอบ {n}"
+ },
+ "ec809dd7f18a": {
+  "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
+  "t": "การรันล่าสุดของทุกเวิร์กโฟลว์บนสาขาหลักของแต่ละรีโป การ์ดด้านบนจะเปลี่ยนเป็นสีแดงและแสดงรายการรันที่ล้มเหลว เมื่อมีสาขาหลักใดพัง"
+ },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
   "t": "น้ำ: ยังไม่หยิบ → หยิบแล้ว"
  },
+ "ef0c350287ac": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says\n      what it skipped.\n",
+  "t": "ตัวติดตามแต่ละตัวเปิดด้วยสำเนาที่ GitHub ทำไว้ตอนกลางคืน (ราวตี 3 เวลาภาคกลางของสหรัฐฯ) ซึ่งเสิร์ฟจากเว็บนี้ จึงไม่ใช้โควตาคำขอ GitHub ของคุณเลย ปุ่ม ดึงข้อมูลล่าสุด จะถาม API สาธารณะของ GitHub แบบสดจากเบราว์เซอร์ของคุณโดยตรง และไม่บันทึกอะไร GitHub ให้คำขอแบบนี้ 60 ครั้งต่อชั่วโมงต่อการเชื่อมต่อ: ตัวติดตามบิลด์ใช้ราว 20 ตัวติดตาม issue/PR ใช้ 1 (บวกการค้นหาอีกสองครั้งซึ่งมีโควตาแยก) และตัวติดตามสาขาใช้ราว 40 แต่ละตัวส่งเฉพาะคำขอที่โควตายังพอ และบอกว่าข้ามอะไรไปบ้าง"
+ },
+ "ef7b680a0416": {
+  "en": "{n} with gaps",
+  "t": "ยังมีช่องว่าง {n}"
+ },
+ "effadc9e0579": {
+  "en": "{n} with an open pull request",
+  "t": "มี pull request ที่เปิดอยู่ {n}"
+ },
+ "f50eb6ce364f": {
+  "en": "Open the site",
+  "t": "เปิดเว็บ"
+ },
  "f614ac324abb": {
   "en": "Garage",
   "t": "โรงรถ"
+ },
+ "f62a16968e03": {
+  "en": "{n} languages",
+  "t": "{n} ภาษา"
  },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
