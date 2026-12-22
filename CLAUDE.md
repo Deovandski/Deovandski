@@ -531,6 +531,15 @@ FM 3-05.70, one file per chapter in `content/survival/`, each with a `SurvivalSc
   for anything new on these pages: no animation loops, nothing that listens or tracks when it isn't on screen. The
   guide's stars stand still (`stillStars`).
 
+## Link previews (#619)
+
+A shared link shows the page's title and description over one picture, `public/link-preview.jpg` (1200 × 630, under 300 KB), from
+the `og:` tags in `Base.astro`.
+
+- **Change the picture** in `scripts/link-preview.html` (its first lines say how to save it), never in the JPEG.
+- **A page with a picture of its own** passes `image={{ src: '/my-preview.jpg', alt: '…' }}` to `Base`: same size, in `public/`.
+- **Translated pages** keep the picture; the title, description, address and the picture's alt text are theirs.
+
 ## Performance
 
 The home page fetches each tab when it opens (see "Tabs load when they open"), but a tab's scripts still run for everyone

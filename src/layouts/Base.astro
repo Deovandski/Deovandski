@@ -13,6 +13,13 @@ import NavMenu from '../components/reusable/NavMenu.astro';
 import StatusBadge from '../components/reusable/StatusBadge.astro';
 import { url } from '../lib/url';
 
+// What a shared link shows (LinkedIn, WhatsApp, Discord…). Made from scripts/link-preview.html, which says how to change it.
+// Its alt text is the hero photo's (src/pages/index.astro), word for word, so it's already in every language: change both.
+const LINK_PREVIEW = {
+  src: '/link-preview.jpg',
+  alt: 'Deo in a gold imperial dragon robe and crown on a throne at the Imperial City in Huế, flanked by two attendants in blue áo dài',
+};
+
 interface Props {
   title?: string;
   description?: string;
@@ -21,12 +28,13 @@ interface Props {
   noindex?: boolean; // hidden pages (like /qr/ and /debug/): kept out of search engines and sitemap.xml
   bodyClass?: string; // a class on <body>, for a page that looks different (the black /debug/ page uses "page-terminal")
   stillStars?: boolean; // the starfield is drawn once and doesn't twinkle (the survival guide, #382)
+  image?: { src: string; alt: string }; // the picture a shared link shows (#619), 1200 x 630, from public/; the site's own by default
   livelyStars?: boolean; // more blinking, flares and shooting stars (the home page and the tab pages, #433)
   bare?: { href: string; label: string }; // a battery-light page (the Field kit's power save, #382): black, no starfield,
   // loader, confetti or footer; the header is one back link (href, label), so the translated pages' banner still has a place
 }
 
-const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, livelyStars = false, bare } = Astro.props;
+const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, livelyStars = false, bare, image = LINK_PREVIEW } = Astro.props;
 const pageTitle = title ? `${title} | Deovandski` : "Deovandski's Blog";
 
 const nav: { href: string; label: string; badge?: string }[] = [
@@ -44,6 +52,7 @@ const nav: { href: string; label: string; badge?: string }[] = [
 const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ''), '') || '/';
 // Pages are folders on GitHub Pages, so the canonical address ends in a slash (/Deovandski/, not /Deovandski).
 const canonicalPath = /\/$|\.[a-z0-9]+$/i.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = Astro.site && new URL(canonicalPath, Astro.site).href;
 const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' : here.startsWith(href.replace(/\/$/, '')));
 ---
 
@@ -80,9 +89,24 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     <link rel="alternate" type="text/markdown" href={url('/llms.txt')} title="llms.txt: index for AI tools" />
     <link rel="alternate" type="text/markdown" href={url('/llms-full.txt')} title="Every tab as plain text" />
     <link rel="sitemap" type="application/xml" href={url('/sitemap.xml')} />
-    {Astro.site && <link rel="canonical" href={new URL(canonicalPath, Astro.site).href} />}
+    {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Deovandski" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {/* Link previews need a full address, so the picture starts from the site's own (SITE_URL). */}
+    {
+      Astro.site && (
+        <Fragment>
+          <meta property="og:image" content={new URL(url(image.src), Astro.site).href} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={image.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </Fragment>
+      )
+    }
     <script is:inline>
       // Before first paint (#87): Vraki mode, and on a first visit the browser's language, once that language's
       // version of this page is 90% translated (scripts/i18n.mjs lists those in <html data-langs>).
