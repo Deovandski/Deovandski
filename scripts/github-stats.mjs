@@ -1,9 +1,9 @@
-// GitHub stats for the Management tab's ▶ Play (#334): a data pull, like Steam, Xbox and Google Takeout. Run it by hand
+// GitHub stats for GitHub Mission Control on the Tracker page (#334, #654): a data pull, like Steam, Xbox and Google Takeout. Run it by hand
 // (or ask Claude to): it lists every repo Deo owns (forks left out; content/pm/github-repos.json is the fallback list, and
 // its order comes first), reads each one from GitHub's REST API, crunches the numbers and
 // writes content/pm/github-stats.json, which is committed. The build only reads that file (no network at build time),
 // and the dashboard shows when it was pulled ("As of …"). Every repo counts the same (#336: active and
-// History folded together); "active" (pushed in the last 12 months) only lights that repo's lamp. All the repos are public; one pull uses about 100 requests.
+// History folded together); "active" (pushed in the last 12 months) only lights that repo's lamp. All the repos are public; one pull uses about 200 requests.
 //
 //   npm run github                     uses $GITHUB_TOKEN, or your `gh` login when it isn't set
 //   npm run github -- --overrides-only re-applies the overrides to the pulled file, without calling GitHub

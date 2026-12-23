@@ -241,7 +241,7 @@ const stats = [
                 {p.tabs.map((t, i) => (
                   <Fragment>
                     {i > 0 && ', '}
-                    <a href={url(`/#${t.id}`)}>{t.name}</a>
+                    <a href={url(t.href ?? `/#${t.id}`)}>{t.name}</a>
                   </Fragment>
                 ))}
               </p>
@@ -423,7 +423,7 @@ const stats = [
         Reading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy
         instead of your browser's error page.
       </p>
-      <p>GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Playground.</p>
+      <p>GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.</p>
       <p>
         Pages always try the network first, so the first visit after a deploy shows the new version. That's a lesson learned: the worker used to serve
         its saved copy first, and the Playground showed an old game after a deploy. It never saves gallery photos or anything from other websites,
@@ -550,7 +550,7 @@ const stats = [
       />
       <p>
         I'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude
-        worked on says so (Co-Authored-By: Claude), which is how the Management tab's mission control can count them. The rules Claude follows live in
+        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in
         the repo's <a href={file('CLAUDE.md')} translate="no">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its
         own work: a code review that checks the change against those same rules (plus <a href={file('REVIEW.md')} translate="no">REVIEW.md</a>), and a
         performance check that builds the site and weighs every page. Ideas and bugs are welcome as an

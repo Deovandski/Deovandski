@@ -9,7 +9,7 @@ export type Pull = {
   id: string;
   name: string;
   icon: string;
-  tabs: { id: string; name: string }[];
+  tabs: { id?: string; name: string; href?: string }[]; // href: a page that isn't a tab (the Tracker)
   source: string;
   command: string;
   where: string;

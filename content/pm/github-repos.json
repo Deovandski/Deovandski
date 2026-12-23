@@ -1,5 +1,5 @@
 {
-  "_about": "The repos the Management tab's ▶ Play shows (#334). scripts/github-stats.mjs (npm run github) lists every repo Deovandski owns, forks left out; this list sets the order (any repo not here comes after, newest push first) and is the whole list when the token can't list an account's repos. Repos pushed in the last 12 months are active; the rest go in History.",
+  "_about": "The repos GitHub Mission Control shows, on the Tracker page (#334). scripts/github-stats.mjs (npm run github) lists every repo Deovandski owns, forks left out; this list sets the order (any repo not here comes after, newest push first) and is the whole list when the token can't list an account's repos. Repos pushed in the last 12 months are active; the rest go in History.",
   "owner": "Deovandski",
   "repos": [
     "Deovandski",
@@ -10,6 +10,11 @@
     "Deovandski-repo-template",
     "gassy-donkey",
     "Superb-Hawk",
+    "Wizard-Deo-Solutions",
+    "HusbandOutWorld-SoundAlike",
+    "The-League-of-Stench",
+    "Vocaloid-Radio-Legacy",
+    "Deo-Scripts",
     "Deo-s-Framework16-LED-Matrix-Manager",
     "Deo-keyboard-tester",
     "deo-embercli-website",

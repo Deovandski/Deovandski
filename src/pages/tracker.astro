@@ -6,12 +6,14 @@
 //     (`inspection-check:going-out`, `inspection-check:am-gym`, `inspection-check:sleep`). Life Architect's life hack #4,
 //     Externalize your conscience, is the why. Its card shows today's count for the checklist on screen. It's the first
 //     shortcut in the installed app's long-press menu (manifest.webmanifest.ts), and the page works offline (public/sw.js).
-//   - 🐙 GitHub (#github-tracker): three FastTabs over the reusable GitHubTracker, one view each, live from GitHub: the
+//   - 🐙 GitHub (#github-tracker): four FastTabs. Three over the reusable GitHubTracker, one view each, live from GitHub: the
 //     Build Tracker (main branch builds, #github-build-tracker), the Issue/PR Tracker (which open pull request closes which
 //     open issue, and the ones that close none, #github-issue-pr-tracker) and the Branch Tracker (every branch besides
 //     main, ahead/behind and its pull request, #github-branch-tracker). Each opens on the overnight copy the deploy writes
 //     (/github-tracker.json, scripts/github-tracker.mjs); Fetch Latest Info asks GitHub live. The GitHub Tracker had its own page,
-//     /github-tracker/, which forwards to #github-tracker here (#526).
+//     /github-tracker/, which forwards to #github-tracker here (#526). The fourth is GitHub Mission Control
+//     (#github-mission-control, the reusable RepoPulse; Project Management's ▶ Play until #654): the big picture of every repo,
+//     from the numbers `npm run github` pulls (content/pm/github-stats.json), fetched the first time it's on screen.
 //   - 🌐 Translation Trackers (#translation-trackers, #650): the reusable TranslationTracker, the translation average of
 //     every site of his that follows this one's translation pattern, then each site and its languages. It opens on a nightly
 //     copy too (/translation-tracker.json, scripts/translation-tracker.mjs). Its card shows the average once it's loaded.
@@ -21,9 +23,11 @@ import Base from '../layouts/Base.astro';
 import FastTab from '../components/reusable/FastTab.astro';
 import SlideChecklist from '../components/reusable/SlideChecklist.astro';
 import GitHubTracker from '../components/reusable/GitHubTracker.astro';
+import RepoPulse from '../components/reusable/RepoPulse.astro';
 import TranslationTracker from '../components/reusable/TranslationTracker.astro';
 import PillSwitch from '../components/reusable/PillSwitch.astro';
 import CardSwitch from '../components/reusable/CardSwitch.astro';
+import githubStats from '../../content/pm/github-stats.json';
 import { url } from '../lib/url';
 
 // Deo's checklists (#554; AM Gym is #584), run in order like an aviation checklist. Each keeps its own record; a switch's `id` keys
@@ -109,7 +113,7 @@ const snapshot = url('/github-tracker.json');
 
   <section id="github-tracker" role="tabpanel" aria-labelledby="tracker-card-github" class="tracker-panel" hidden>
     <p class="intro">
-      My repos, straight from GitHub, in three trackers. Open one, press Fetch Latest Info and watch the calls go out.
+      My repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.
     </p>
     <p class="fine">
       Each tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no
@@ -139,6 +143,10 @@ const snapshot = url('/github-tracker.json');
           open, merged or closed, if it has one. A merged one is usually safe to delete.
         </p>
         <GitHubTracker user="Deovandski" view="branches" snapshot={snapshot} />
+      </FastTab>
+      <FastTab title="🛰️ GitHub Mission Control" summary="Every repo added together, from the first commit on" id="github-mission-control">
+        <p class="intro">Mission control for my GitHub: commits, issues, pull requests, languages and when I code, for every repo, pulled from GitHub.</p>
+        <RepoPulse data={githubStats} src={url('/github-stats.json')} label="Stats for my GitHub repos: commits, issues, pull requests, languages and when I code" />
       </FastTab>
     </div>
   </section>

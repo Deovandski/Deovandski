@@ -951,9 +951,6 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-pm" aria-labelledby="tab-pm" tabindex="0" data-panel="pm" hidden={only !== 'pm'}>
       {only === 'pm' ? (
       <Fragment>
-    <GimmickPlay tab="pm">
-      <p slot="intro">Mission control for my GitHub: commits, issues, pull requests, languages and when I code, for every repo, pulled from GitHub.</p>
-    </GimmickPlay>
     <LinksMenu id="pm-links" toggle="external" items={[{ links: pmLinks }]} />
     <TabFacets from="pm" />
     <div class="story">
