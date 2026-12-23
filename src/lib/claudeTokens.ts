@@ -1,15 +1,20 @@
 // The Claude AI tracker's numbers (Tracker page, #658): an average week, worked out when the site builds. Two accounts, two
 // ways of counting: work is a guesstimate (content/claude-tokens/work.json), personal is a data pull of the last 30 days
-// (content/claude-tokens/personal.json, scripts/claude-tokens.mjs). See content/claude-tokens/README.md.
+// of Claude Code on Deo's PC (content/claude-tokens/personal.json, scripts/claude-tokens.mjs) plus a week of his cloud threads
+// (content/claude-tokens/cloud.json, a floor). See content/claude-tokens/README.md.
 import work from '../../content/claude-tokens/work.json';
 import personalFile from '../../content/claude-tokens/personal.json';
+import cloud from '../../content/claude-tokens/cloud.json';
 
 type Tokens = { input: number; output: number; cacheWrite: number; cacheRead: number };
 const personal = personalFile as { pulled: string | null; perWeek: Record<string, Tokens> };
 
-const rows = Object.entries(personal.perWeek);
+const pcRows = Object.entries(personal.perWeek);
+const cloudRows: [string, Tokens][] = Object.entries(cloud.perWeek);
+const rows = [...pcRows, ...cloudRows];
 const all = (t: Tokens) => t.input + t.output + t.cacheWrite + t.cacheRead;
-const personalTotal = rows.reduce((n, [, t]) => n + all(t), 0);
+const sum = (list: [string, Tokens][]) => list.reduce((n, [, t]) => n + all(t), 0);
+const personalTotal = sum(rows);
 const personalWritten = rows.reduce((n, [, t]) => n + t.output, 0);
 const total = work.perWeek.total + personalTotal;
 
@@ -29,9 +34,9 @@ const PRICES: [RegExp, { out: number; read: number }][] = [
   [/sonnet/, { out: 10, read: 0.1 }],
   [/haiku/, { out: 0.5, read: 0.01 }],
 ];
-const floor = (model: string, sum: number, out: number) => {
+const floor = (model: string, tokens: number, out: number) => {
   const p = PRICES.find(([re]) => re.test(model))?.[1];
-  return p ? (out * p.out + (sum - out) * p.read) / 1e6 : 0;
+  return p ? (out * p.out + (tokens - out) * p.read) / 1e6 : 0;
 };
 const DEV_WEEK = 13 * 5;
 const dollars = floor('opus', work.perWeek.total, work.perWeek.output) + rows.reduce((n, [model, t]) => n + floor(model, all(t), t.output), 0);
@@ -40,7 +45,7 @@ export const claudeTokens = {
   total,
   written: work.perWeek.output + personalWritten,
   work: { total: work.perWeek.total, written: work.perWeek.output, proof: work.proof },
-  personal: { pulled: personal.pulled, total: personalTotal, written: personalWritten },
+  personal: { pc: sum(pcRows), cloud: sum(cloudRows), written: personalWritten },
   kwh: { mid: kwh(170), low: kwh(70), high: kwh(330) },
   homeDays: kwh(170) / HOME_DAY,
   devs: Math.floor(dollars / DEV_WEEK),

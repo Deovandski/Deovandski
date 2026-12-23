@@ -19,7 +19,8 @@
 //     copy too (/translation-tracker.json, scripts/translation-tracker.mjs). Its card shows the average once it's loaded.
 //   - 🤖 Claude AI (#claude-ai, #658): how many tokens Deo uses with Claude in an average week, work and personal, as a pile of
 //     paperbacks (the reusable PaperbackPile) over a till receipt (Receipt). Rough averages, worked out at build time by
-//     src/lib/claudeTokens.ts from content/claude-tokens/ (work is a guesstimate, personal a data pull). Nothing is live.
+//     src/lib/claudeTokens.ts from content/claude-tokens/ (work is a guesstimate, personal a data pull plus his cloud
+//     threads). Nothing is live.
 // A link to a card's panel or to a FastTab inside it picks that card (CardSwitch). In the header after Facet Charts; the
 // Project Management tab's Links box and card point to #github-tracker.
 import Base from '../layouts/Base.astro';
@@ -205,7 +206,11 @@ const perWeek = (a: { total: number; written: number }) => [
         { heading: 'Work account (guesstimate)', items: perWeek(ct.work) },
         {
           heading: 'Personal account',
-          items: ct.personal.pulled ? perWeek(ct.personal) : [{ label: 'Tokens a week', value: '?', note: 'Waiting for my first data pull' }],
+          items: [
+            { label: 'Cloud, at least', value: nf.format(ct.personal.cloud) },
+            { label: 'My PC', value: nf.format(ct.personal.pc) },
+            { label: 'Written by Claude', value: nf.format(ct.personal.written) },
+          ],
         },
       ]}
       total={{ label: 'TOKENS', value: nf.format(ct.total) }}
@@ -218,7 +223,7 @@ const perWeek = (a: { total: number; written: number }) => [
       barcode="CLAUDE-AI"
     />
     <div class="claude-notes">
-      <p class="fine"><strong>Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href={`${REPO}/blob/main/${ct.work.proof}`}>the proof</a>). My personal account is a <a href={url('/tech-specs/#pulls')}>data pull</a> of 30 days of Claude Code on my PC. Chats on claude.ai and cloud sessions aren't in it.</p>
+      <p class="fine"><strong>Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href={`${REPO}/blob/main/${ct.work.proof}`}>the proof</a>). My personal account mostly works in the cloud, where only this website's own threads could be counted, for the week up to December 23. The rest of it is a <a href={url('/tech-specs/#pulls')}>data pull</a> of 30 days of Claude Code on my PC. My other cloud sessions and chats on claude.ai aren't in it, so the real number is higher.</p>
       <p class="fine"><strong>Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from {tens(ct.kwh.low)} to {tens(ct.kwh.high)} kWh, going by <a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href="https://www.eia.gov/tools/faqs/faq.php?id=97&t=3">10,791 kWh a year</a>.</p>
       <p class="fine"><strong>Average devs.</strong> Companies pay <a href="https://code.claude.com/docs/en/costs">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Claude's list prices, taking the cheapest one for everything it read, and divided by five of those days.</p>
     </div>
