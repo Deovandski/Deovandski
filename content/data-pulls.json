@@ -239,7 +239,7 @@
      "href": "/tracker/#claude-ai"
     }
    ],
-   "source": "the session files Claude Code keeps on my PC for 30 days (personal account; my work account is a guesstimate)",
+   "source": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
    "command": "npm run claude-tokens",
    "where": "my PC, when I feel like it",
    "keeps": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",

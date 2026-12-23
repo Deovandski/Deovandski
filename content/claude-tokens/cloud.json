@@ -1,0 +1,10 @@
+{
+ "_about": "My personal account's cloud work (#659): the Usage panels of my five Claude projects on the day in `counted`, rounded and added up. One week, by type of token. The panels don't say which model; README.md has the numbers.",
+ "counted": "2026-12-23",
+ "perWeek": {
+  "input": 1500000,
+  "output": 8600000,
+  "cacheWrite": 43300000,
+  "cacheRead": 803500000
+ }
+}

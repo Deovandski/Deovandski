@@ -1,7 +1,7 @@
 // Claude tokens (Tracker page, Claude AI card, #658): a data pull, like Steam and Google Takeout. Run it by hand on the PC
 // where Claude Code uses Deo's personal account: it adds up the last 30 days of tokens in Claude Code's own session files and
 // writes them, as an average week, to content/claude-tokens/personal.json, which is committed. The work account isn't pulled:
-// it's a guesstimate in content/claude-tokens/work.json. The steps are in content/claude-tokens/README.md.
+// it's a guesstimate in content/claude-tokens/work.json. Cloud sessions aren't on the PC: they're in cloud.json, by hand. The steps are in content/claude-tokens/README.md.
 //
 //   npm run claude-tokens                  reads ~/.claude/projects (or $CLAUDE_CONFIG_DIR/projects)
 //   npm run claude-tokens -- <folder>      reads another folder of session files (.jsonl)

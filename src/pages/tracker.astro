@@ -19,7 +19,8 @@
 //     copy too (/translation-tracker.json, scripts/translation-tracker.mjs). Its card shows the average once it's loaded.
 //   - 🤖 Claude AI (#claude-ai, #658): how many tokens Deo uses with Claude in an average week, work and personal, as a pile of
 //     paperbacks (the reusable PaperbackPile) over a till receipt (Receipt). Rough averages, worked out at build time by
-//     src/lib/claudeTokens.ts from content/claude-tokens/ (work is a guesstimate, personal a data pull). Nothing is live.
+//     src/lib/claudeTokens.ts from content/claude-tokens/ (work is a guesstimate, personal a data pull plus his cloud
+//     projects' Usage panels). Nothing is live.
 // A link to a card's panel or to a FastTab inside it picks that card (CardSwitch). In the header after Facet Charts; the
 // Project Management tab's Links box and card point to #github-tracker.
 import Base from '../layouts/Base.astro';
@@ -57,6 +58,7 @@ const snapshot = url('/github-tracker.json');
 // The Claude AI card's numbers, rounded: they're rough averages.
 const nf = new Intl.NumberFormat('en-US');
 const tens = (n: number) => nf.format(Math.round(n / 10) * 10);
+const rough = (n: number) => nf.format(Math.round(n / 1e5) * 1e5);
 const perWeek = (a: { total: number; written: number }) => [
   { label: 'Tokens a week', value: nf.format(a.total) },
   { label: 'Written by Claude', value: nf.format(a.written) },
@@ -205,22 +207,26 @@ const perWeek = (a: { total: number; written: number }) => [
         { heading: 'Work account (guesstimate)', items: perWeek(ct.work) },
         {
           heading: 'Personal account',
-          items: ct.personal.pulled ? perWeek(ct.personal) : [{ label: 'Tokens a week', value: '?', note: 'Waiting for my first data pull' }],
+          items: [
+            { label: 'Cloud projects', value: rough(ct.personal.cloud) },
+            { label: 'My PC', value: rough(ct.personal.pc) },
+            { label: 'Written by Claude', value: rough(ct.personal.written) },
+          ],
         },
       ]}
-      total={{ label: 'TOKENS', value: nf.format(ct.total) }}
+      total={{ label: 'TOKENS', value: rough(ct.total) }}
       extra={[
         { label: 'Electricity, about', value: `${tens(ct.kwh.mid)} kWh` },
         { label: 'Average US home, days', value: nf.format(Math.round(ct.homeDays)) },
-        { label: 'Average devs, at least', value: nf.format(ct.devs) },
+        { label: 'Average devs, about', value: nf.format(ct.devs) },
       ]}
       footer={['Thank you, come again!']}
       barcode="CLAUDE-AI"
     />
     <div class="claude-notes">
-      <p class="fine"><strong>Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href={`${REPO}/blob/main/${ct.work.proof}`}>the proof</a>). My personal account is a <a href={url('/tech-specs/#pulls')}>data pull</a> of 30 days of Claude Code on my PC. Chats on claude.ai and cloud sessions aren't in it.</p>
+      <p class="fine"><strong>Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href={`${REPO}/blob/main/${ct.work.proof}`}>the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href={url('/tech-specs/#pulls')}>data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.</p>
       <p class="fine"><strong>Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from {tens(ct.kwh.low)} to {tens(ct.kwh.high)} kWh, going by <a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href="https://www.eia.gov/tools/faqs/faq.php?id=97&t=3">10,791 kWh a year</a>.</p>
-      <p class="fine"><strong>Average devs.</strong> Companies pay <a href="https://code.claude.com/docs/en/costs">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Claude's list prices, taking the cheapest one for everything it read, and divided by five of those days.</p>
+      <p class="fine"><strong>Average devs.</strong> Companies pay <a href="https://code.claude.com/docs/en/costs">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.</p>
     </div>
   </section>
 </Base>
