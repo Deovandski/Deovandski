@@ -34,6 +34,7 @@ and a project without translations just shows the English.
 | [PaperbackPile.astro](PaperbackPile.astro) | A number of AI tokens as a pile of paperbacks, one per 100,000. Visitors pick what the pile holds and the books fall and pile up; too many to draw come in boxes of 100, then pallets of 10,000. VhsPile's sibling. | Tracker page, Claude AI (#658) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
+| [WizardDeoCard.astro](WizardDeoCard.astro) + [wizard-deo-card/](wizard-deo-card/) | A card that sends people to the Wizard Deo Solutions website: the wizard cat, what the company does and one button, inside a gradient border. **A copy: don't edit it here.** The original is in [Wizard-Deo-Solutions](https://github.com/Deovandski/Wizard-Deo-Solutions/blob/main/src/components/reusable/WizardDeoCard.astro); change it there, then run the commands at the top of the file again. | Contact page (#664) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
 | [SeeAlso.astro](SeeAlso.astro) | A compact pointer to somewhere else on the site, in a dashed box: the target's icon and name as the link, ⇄ when the target links back, and a More button right of it that opens the context. Several inside a `.see-also-group` share one box, a row each. The standard for links between tabs (#475, #491, #497, #499). | Not used on this site since #548 (links between tabs moved to each tab's ⇄ Facets box, `TabFacets` over `LinksMenu`); kept for other repos |
 | [ShisaKanko.astro](ShisaKanko.astro) | Point and call (shisa kanko, 指差喚呼), the Japanese railway safety habit, as a game: a signal, a speed sign, a set of points or the doors comes up in a train cab's window. Point at it (tap, or Space), then call it out (one of three buttons, or 1, 2, 3) before the timer runs out; the timer shortens as the shift goes on. Calling before pointing, the wrong call or running out of time goes in a near-miss log read back at the end. Saved best shift. Everything drawn in code. | Life Architect tab ▶ Play and the Playground (#462) |
@@ -2274,6 +2275,27 @@ import PortalCard from './reusable/PortalCard.astro';
 | `class` | none | Extra class. |
 
 Theming: `--portal-accent`, `--portal-surface`, `--portal-text`, `--portal-on-accent`. No script; no hover lift with reduced motion.
+
+## WizardDeoCard
+
+A copy of the card in Wizard-Deo-Solutions, which has the original. The commands that pull a newer one are at the top of the file.
+
+```astro
+---
+import WizardDeoCard from './reusable/WizardDeoCard.astro';
+---
+<WizardDeoCard />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `title` | `Vibeslop fixer!` | Deo's words, from the Wizard Deo Solutions home page. |
+| `text` | `From F&O to PHP and React.js, Deo is here to make it happen!` | The line under the title, from the same place. |
+| `action` | `Visit the website` | The button's words. |
+| `href` | `https://www.wizarddeosolutions.com/` | Where the button goes. |
+| `class` | none | Extra class. |
+
+Theming, from around the card: `--wds-from`, `--wds-to`, `--wds-surface`, `--wds-on`, `--wds-text`, `--wds-muted`, `--wds-font` and `--wds-scale`. The Contact page sets only `--wds-font`. No script; no hover lift with reduced motion.
 
 ## ChurrascoRite
 
