@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { CLAUDE_PROFILE_URL } from '../lib/claudeProfile';
 
 const channels = [
   {
@@ -35,6 +36,10 @@ const channels = [
     <div>
       <dt>LinkedIn</dt>
       <dd><a href="https://www.linkedin.com/in/deovandski/">linkedin.com/in/deovandski</a></dd>
+    </div>
+    <div>
+      <dt>Claude</dt>
+      <dd><a href={CLAUDE_PROFILE_URL}>{CLAUDE_PROFILE_URL.replace('https://', '')}</a></dd>
     </div>
     <div>
       <dt>AI Lounge</dt>
