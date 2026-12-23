@@ -20,7 +20,8 @@
     "github": "node scripts/github-stats.mjs",
     "foodie": "node scripts/foodie.mjs",
     "mal": "node scripts/mal-anime.mjs",
-    "time-keeper": "node scripts/time-keeper.mjs"
+    "time-keeper": "node scripts/time-keeper.mjs",
+    "claude-tokens": "node scripts/claude-tokens.mjs"
   },
   "repository": {
     "type": "git",

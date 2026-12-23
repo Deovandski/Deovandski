@@ -1,5 +1,5 @@
 ---
-// Tracker (/tracker/, #554): what Deo tracks outside his head. Three cards on top (the reusable CardSwitch) pick what shows
+// Tracker (/tracker/, #554): what Deo tracks outside his head. Four cards on top (the reusable CardSwitch) pick what shows
 // under them:
 //   - 🔒 Inspection Check (picked by default, #inspection-check): Deo's Going out, AM Gym and Sleep checklists (a
 //     PillSwitch over three reusable SlideChecklists, numbered and run in order), saved in this browser only
@@ -17,6 +17,9 @@
 //   - 🌐 Translation Trackers (#translation-trackers, #650): the reusable TranslationTracker, the translation average of
 //     every site of his that follows this one's translation pattern, then each site and its languages. It opens on a nightly
 //     copy too (/translation-tracker.json, scripts/translation-tracker.mjs). Its card shows the average once it's loaded.
+//   - 🤖 Claude AI (#claude-ai, #658): how many tokens Deo uses with Claude in an average week, work and personal, as a pile of
+//     paperbacks (the reusable PaperbackPile) over a till receipt (Receipt). Rough averages, worked out at build time by
+//     src/lib/claudeTokens.ts from content/claude-tokens/ (work is a guesstimate, personal a data pull). Nothing is live.
 // A link to a card's panel or to a FastTab inside it picks that card (CardSwitch). In the header after Facet Charts; the
 // Project Management tab's Links box and card point to #github-tracker.
 import Base from '../layouts/Base.astro';
@@ -27,6 +30,10 @@ import RepoPulse from '../components/reusable/RepoPulse.astro';
 import TranslationTracker from '../components/reusable/TranslationTracker.astro';
 import PillSwitch from '../components/reusable/PillSwitch.astro';
 import CardSwitch from '../components/reusable/CardSwitch.astro';
+import PaperbackPile from '../components/reusable/PaperbackPile.astro';
+import Receipt from '../components/reusable/Receipt.astro';
+import { claudeTokens as ct } from '../lib/claudeTokens';
+import { REPO } from '../lib/pulls';
 import githubStats from '../../content/pm/github-stats.json';
 import { url } from '../lib/url';
 
@@ -47,9 +54,16 @@ const amGym = [sw.water, sw.peeta, sw.kitchenDoor, sw.garage];
 const sleep = [sw.garage, sw.kitchenDoor, sw.peeta, sw.oven, sw.livingDoor, sw.mainDoor];
 // The GitHub trackers' overnight copy: the deploy writes it every night (scripts/github-tracker.mjs, Deo, 2026-12-19).
 const snapshot = url('/github-tracker.json');
+// The Claude AI card's numbers, rounded: they're rough averages.
+const nf = new Intl.NumberFormat('en-US');
+const tens = (n: number) => nf.format(Math.round(n / 10) * 10);
+const perWeek = (a: { total: number; written: number }) => [
+  { label: 'Tokens a week', value: nf.format(a.total) },
+  { label: 'Written by Claude', value: nf.format(a.written) },
+];
 ---
 
-<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.">
+<Base title="Tracker" description="Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.">
   <h1>Tracker</h1>
   <p class="lede">What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.</p>
 
@@ -76,6 +90,13 @@ const snapshot = url('/github-tracker.json');
         icon: '🌐',
         title: 'Translation Trackers',
         text: 'How much of each of my sites is translated',
+      },
+      {
+        id: 'tracker-card-claude',
+        controls: 'claude-ai',
+        icon: '🤖',
+        title: 'Claude AI',
+        text: 'My tokens in an average week, as paperbacks',
       },
     ]}
   />
@@ -163,6 +184,45 @@ const snapshot = url('/github-tracker.json');
     </p>
     <TranslationTracker user="Deovandski" snapshot={url('/translation-tracker.json')} />
   </section>
+
+  <section id="claude-ai" role="tabpanel" aria-labelledby="tracker-card-claude" class="tracker-panel" hidden>
+    <p class="intro">How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.</p>
+    <p class="fine">Rough averages based on metric analysis of November and December 2026.</p>
+    <div class="claude-pile">
+      <PaperbackPile
+        modes={[
+          { key: 'wrote', name: 'What Claude wrote', tokens: ct.written },
+          { key: 'all', name: 'Everything it read, too', tokens: ct.total },
+        ]}
+      >
+        <p class="fine">A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.</p>
+      </PaperbackPile>
+    </div>
+    <Receipt
+      shop="Claude AI"
+      lines={['An average week']}
+      sections={[
+        { heading: 'Work account (guesstimate)', items: perWeek(ct.work) },
+        {
+          heading: 'Personal account',
+          items: ct.personal.pulled ? perWeek(ct.personal) : [{ label: 'Tokens a week', value: '?', note: 'Waiting for my first data pull' }],
+        },
+      ]}
+      total={{ label: 'TOKENS', value: nf.format(ct.total) }}
+      extra={[
+        { label: 'Electricity, about', value: `${tens(ct.kwh.mid)} kWh` },
+        { label: 'Average US home, days', value: nf.format(Math.round(ct.homeDays)) },
+        { label: 'Average devs, at least', value: nf.format(ct.devs) },
+      ]}
+      footer={['Thank you, come again!']}
+      barcode="CLAUDE-AI"
+    />
+    <div class="claude-notes">
+      <p class="fine"><strong>Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href={`${REPO}/blob/main/${ct.work.proof}`}>the proof</a>). My personal account is a <a href={url('/tech-specs/#pulls')}>data pull</a> of 30 days of Claude Code on my PC. Chats on claude.ai and cloud sessions aren't in it.</p>
+      <p class="fine"><strong>Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from {tens(ct.kwh.low)} to {tens(ct.kwh.high)} kWh, going by <a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href="https://www.eia.gov/tools/faqs/faq.php?id=97&t=3">10,791 kWh a year</a>.</p>
+      <p class="fine"><strong>Average devs.</strong> Companies pay <a href="https://code.claude.com/docs/en/costs">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Claude's list prices, taking the cheapest one for everything it read, and divided by five of those days.</p>
+    </div>
+  </section>
 </Base>
 
 <script>
@@ -211,6 +271,12 @@ const snapshot = url('/github-tracker.json');
   }
   .checklist-panel {
     margin-top: 1rem;
+  }
+  .claude-pile {
+    margin: 1.25rem 0 2rem;
+  }
+  .claude-notes {
+    margin-top: 2rem;
   }
   .intro {
     max-width: 44rem;

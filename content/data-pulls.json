@@ -228,6 +228,30 @@
     "field": "pulled"
    },
    "docs": "scripts/time-keeper.mjs"
+  },
+  {
+   "id": "claude-tokens",
+   "name": "Claude tokens",
+   "icon": "🤖",
+   "tabs": [
+    {
+     "name": "Tracker",
+     "href": "/tracker/#claude-ai"
+    }
+   ],
+   "source": "the session files Claude Code keeps on my PC for 30 days (personal account; my work account is a guesstimate)",
+   "command": "npm run claude-tokens",
+   "where": "my PC, when I feel like it",
+   "keeps": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+   "never": "prompts, answers, project names, file paths, single days",
+   "writes": [
+    "content/claude-tokens/personal.json"
+   ],
+   "date": {
+    "file": "content/claude-tokens/personal.json",
+    "field": "pulled"
+   },
+   "docs": "content/claude-tokens/README.md"
   }
  ]
 }
