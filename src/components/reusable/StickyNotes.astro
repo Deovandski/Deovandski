@@ -1,0 +1,1049 @@
+---
+/**
+ * StickyNotes: "Sticky Note Madness" (#660), the Project Management tab's ▶ Play. A desk covered in sticky notes, and four
+ * places they can go: the whiteboard, the board, the calendar and the trash. Put every note where it belongs before the day
+ * runs out, while more keep landing. A note in the wrong place comes back with a second one. Three days, each worse than the
+ * last (`days`). A pixel character sits at the desk (pixel-deo/sprite.ts) and reacts, and a cat walks through now and then and
+ * takes a note with him. The days cleared and the most time left on each are saved in this browser (saveKey).
+ *
+ * Reusable on purpose: it imports only pixel-deo/sprite.ts, from this folder; safe to use several times on a page. Nothing is
+ * dealt until it's first on screen, and nothing runs until Start is pressed. Its styles are inline (every class starts with
+ * sn__), so only a page that shows the game downloads them.
+ *
+ *   ---
+ *   import { notes } from '../../content/pm/sticky-notes.json';
+ *   ---
+ *   <StickyNotes notes={notes} cat={{ name: 'Peeta', shapes }} saveKey="sticky-notes" />
+ *
+ * Props:
+ *   notes    what's on the notes, by where they belong: { calendar: [], whiteboard: [], board: [], trash: [] }.
+ *   days     the days: { id, name, start (notes on the desk), seconds, every (seconds between new notes) }.
+ *   cat      the cat: { name, shapes }, shapes drawn on a 32 x 32 grid like PixelPet's. Leave it out for no cat.
+ *   colors   the character's outfit, any of pixel-deo's colours.
+ *   saveKey  local storage key ('' saves nothing).
+ *   label    what it is, for screen readers.
+ *
+ * Theming: --sn-wall, --sn-desk, --sn-note, --sn-ink (a note's text), --sn-text, --sn-accent.
+ *
+ * Accessible: drag a note, or press it and then a place, or pick it with the keyboard (Tab, Enter) and press 1 to 4. The notes
+ * and the places are real buttons, and what happened is announced politely and written out. Reduced motion: nothing slides,
+ * and the cat turns up beside his note instead of walking.
+ */
+import { DEFAULT_COLORS, GH, GW, render, type Colors, type Pose } from './pixel-deo/sprite';
+
+type Place = 'whiteboard' | 'board' | 'calendar' | 'trash';
+type Day = { id: string; name: string; start: number; seconds: number; every: number };
+type Shape =
+  | { t: 'ellipse'; cx: number; cy: number; rx: number; ry: number; c: string }
+  | { t: 'rect'; x: number; y: number; w: number; h: number; c: string }
+  | { t: 'poly'; pts: [number, number][]; c: string }
+  | { t: 'px'; pts: [number, number][]; c: string };
+interface Props {
+  notes: Record<Place, string[]>;
+  days?: Day[];
+  cat?: { name: string; shapes: Shape[] };
+  colors?: Partial<Colors>;
+  saveKey?: string;
+  label?: string;
+}
+const {
+  notes,
+  days = [
+    { id: 'monday', name: 'Monday', start: 12, seconds: 75, every: 8 },
+    { id: 'release', name: 'Release day', start: 20, seconds: 100, every: 7 },
+    { id: 'march', name: 'March 2023', start: 39, seconds: 170, every: 6 },
+  ],
+  cat,
+  colors = {},
+  saveKey = '',
+  label = 'Sticky Note Madness: sort the notes on a desk before the day runs out',
+} = Astro.props;
+
+const places: { id: Place; name: string; rule: string }[] = [
+  { id: 'whiteboard', name: 'Whiteboard', rule: 'Major goals, no date' },
+  { id: 'board', name: 'Board', rule: 'Work that needs a ticket' },
+  { id: 'calendar', name: 'Calendar', rule: 'Tied to a date' },
+  { id: 'trash', name: 'Trash', rule: 'Not worth doing' },
+];
+const strings: Record<string, string> = {
+  summary: 'Days cleared: {n} of ' + days.length,
+  ready: 'Drag a note where it belongs, or press the note and then the place.',
+  picked: '“{note}” goes where?',
+  filed: 'Filed: “{note}”',
+  back: '“{note}” came back, and brought a friend.',
+  'why-calendar': 'It has a date: calendar.',
+  'why-whiteboard': 'A major goal with no date: whiteboard.',
+  'why-board': 'That’s work. It needs a ticket: board.',
+  'why-trash': 'Not worth doing: trash.',
+  cat: '{name} took “{note}”. It’s his now.',
+  clear: 'Clear desk!',
+  clearText: '{day} is done with {n} seconds to spare.',
+  late: 'The day is over',
+  lateText: 'Notes still on the desk: {n}',
+  buried: 'Buried',
+  buriedText: 'You can’t see the desk anymore. Notes on it: {n}',
+  score: 'Filed: {n}. In the wrong place: {bad}.',
+  best: 'Your best {day}: {n} seconds to spare',
+  newBest: 'New best!',
+  log: 'What came back',
+  done: 'cleared',
+};
+
+// Pixel pictures as one <path> per colour, a strip per run of the same colour (like ShrugDeo).
+const toPaths = (grid: (string | null)[][]) => {
+  const paths = new Map<string, string>();
+  grid.forEach((row, y) => {
+    for (let x = 0; x < row.length; ) {
+      const c = row[x];
+      let end = x + 1;
+      while (end < row.length && row[end] === c) end++;
+      if (c) paths.set(c, `${paths.get(c) ?? ''}M${x} ${y}h${end - x}v1h${x - end}z`);
+      x = end;
+    }
+  });
+  return [...paths];
+};
+const down = { hand: [-5, 10] as [number, number], elbow: [-4, 6] as [number, number] };
+const poses: Record<string, Pose> = {
+  wave: { r: { hand: [9, -11] }, l: down, hip: 0, lean: 0, legs: 3, grin: true },
+  shrug: { r: { hand: [9, 0], elbow: [5, 7], palm: true }, l: { hand: [-9, 0], elbow: [-5, 7], palm: true }, hip: 0, lean: 1, legs: 3, shrug: true },
+  panic: { r: { hand: [3, -9], elbow: [7, -3], front: true }, l: { hand: [-3, -9], elbow: [-7, -3], front: true }, hip: 0, lean: 0, legs: 3 },
+};
+const people = Object.entries(poses).map(([id, pose]) => ({ id, paths: toPaths(render(pose, { ...DEFAULT_COLORS, ...colors })) }));
+
+const drawShapes = (shapes: Shape[]) => {
+  const g: (string | null)[][] = Array.from({ length: 32 }, () => Array(32).fill(null));
+  const set = (x: number, y: number, c: string) => {
+    if (g[y] && x >= 0 && x < 32) g[y][x] = c;
+  };
+  const inside = (x: number, y: number, pts: [number, number][]) => {
+    let hit = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, yi] = pts[i];
+      const [xj, yj] = pts[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+    }
+    return hit;
+  };
+  for (const s of shapes) {
+    if (s.t === 'px') s.pts.forEach(([x, y]) => set(x, y, s.c));
+    else
+      for (let y = 0; y < 32; y++)
+        for (let x = 0; x < 32; x++) {
+          if (s.t === 'rect' && x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h) set(x, y, s.c);
+          if (s.t === 'ellipse' && ((x - s.cx) / (s.rx + 0.4)) ** 2 + ((y - s.cy) / (s.ry + 0.4)) ** 2 <= 1) set(x, y, s.c);
+          if (s.t === 'poly' && inside(x + 0.5, y + 0.5, s.pts)) set(x, y, s.c);
+        }
+  }
+  // A light outline, so a black cat shows on a dark desk.
+  return g.map((row, y) => row.map((c, x) => c ?? (g[y - 1]?.[x] || g[y + 1]?.[x] || row[x - 1] || row[x + 1] ? '#cfd6e4' : null)));
+};
+const catPaths = cat ? toPaths(drawShapes(cat.shapes)) : [];
+---
+
+<section class="sn" data-sticky-notes data-save-key={saveKey} data-cat={cat?.name} aria-label={label}>
+  <div class="sn__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+    {places.flatMap((p) => notes[p.id].map((text) => <span data-note={p.id}>{text}</span>))}
+  </div>
+
+  <div class="sn__bar">
+    <span>Time <b data-time>–</b></span>
+    <span>On the desk <b data-left>–</b></span>
+    <button type="button" class="sn__quiet" data-stop hidden>Stop</button>
+  </div>
+
+  <div class="sn__room" data-room data-no-zoom>
+    <div class="sn__wall" role="group" aria-label="Places for the notes">
+      {
+        places.map((p, i) => (
+          <button type="button" class={`sn__place sn__place--${p.id}`} data-place={p.id} disabled>
+            <span class="sn__name">{p.name}</span>
+            <span class="sn__rule">{p.rule}</span>
+            <span class="sn__foot"><kbd aria-hidden="true">{i + 1}</kbd><b data-count>0</b></span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="sn__desk" data-desk>
+      <div class="sn__keys" aria-hidden="true"></div>
+      <div class="sn__mouse" aria-hidden="true"></div>
+      <svg class="sn__deo" data-deo="wave" viewBox={`0 0 ${GW} ${GH}`} shape-rendering="crispEdges" aria-hidden="true">
+        {people.map(({ id, paths }) => <g data-pose={id}>{paths.map(([fill, d]) => <path fill={fill} d={d} />)}</g>)}
+      </svg>
+    </div>
+    {
+      cat && (
+        <div class="sn__cat" data-cat-sprite aria-hidden="true" hidden>
+          <svg viewBox="0 0 32 32" shape-rendering="crispEdges">{catPaths.map(([fill, d]) => <path fill={fill} d={d} />)}</svg>
+        </div>
+      )
+    }
+
+    <div class="sn__cover" data-cover>
+      <div class="sn__card">
+        <div data-end hidden>
+          <p class="sn__big" data-end-title></p>
+          <p data-end-text></p>
+          <p data-end-score></p>
+          <p class="sn__best" data-end-best></p>
+          <details class="sn__log" data-end-log hidden><summary data-log-title></summary><ul data-log></ul></details>
+        </div>
+        <p data-how>Put every note where it belongs before the day runs out. More keep landing, and one in the wrong place comes back as two.</p>
+        <div class="sn__days" role="group" aria-label="Which day">
+          {
+            days.map((d, i) => (
+              <button type="button" data-day={d.id} data-start={d.start} data-seconds={d.seconds} data-every={d.every} aria-pressed={i ? 'false' : 'true'}>
+                <b data-day-name>{d.name}</b>
+                <span>{d.start} notes</span>
+                <span class="sn__done" data-done hidden></span>
+              </button>
+            ))
+          }
+        </div>
+        <button type="button" class="sn__go" data-go>Start the day</button>
+      </div>
+    </div>
+  </div>
+  <p class="sn__live" data-live role="status"></p>
+</section>
+
+<style is:inline>
+  .sn {
+    --_wall: var(--sn-wall, #26345f);
+    --_desk: var(--sn-desk, #2a1f24);
+    --_note: var(--sn-note, #c3e63c);
+    --_ink: var(--sn-ink, #17210a);
+    --_text: var(--sn-text, #eef2f7);
+    --_accent: var(--sn-accent, #39c5bb);
+    --_size: 7rem;
+    container-type: inline-size;
+    max-width: 62rem;
+    margin: 0 auto;
+    color: var(--_text);
+  }
+  .sn [hidden] {
+    display: none !important;
+  }
+  .sn button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .sn button:focus-visible,
+  .sn summary:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  .sn__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.4rem;
+    min-height: 44px;
+    margin-bottom: 0.4rem;
+  }
+  .sn__bar b {
+    font-size: 1.25em;
+    font-variant-numeric: tabular-nums;
+  }
+  .sn__bar .is-short {
+    color: #ff9db8;
+  }
+  .sn__quiet {
+    min-height: 44px;
+    margin-inline-start: auto;
+    padding: 0 1.1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+  }
+  .sn__room {
+    position: relative;
+    isolation: isolate;
+    height: 35rem;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(var(--_wall) 0 11.5rem, #100c10 11.5rem 11.8rem, var(--_desk) 11.8rem);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* The four places, on the wall behind the desk. */
+  .sn__wall {
+    display: grid;
+    grid-template-columns: 1.2fr 1.3fr 1fr 0.8fr;
+    gap: clamp(0.3rem, 2cqi, 1.6rem);
+    align-items: end;
+    height: 11.5rem;
+    padding: 0.8rem clamp(0.4rem, 2cqi, 1.4rem) 0.7rem;
+  }
+  .sn__place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    min-width: 0;
+    height: 100%;
+    padding: 0.85rem 0.35rem 0.5rem;
+    border: 0;
+    border-radius: 7px;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.12s;
+  }
+  .sn__place:disabled {
+    cursor: default;
+  }
+  .sn__place.is-over {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 4px var(--_note);
+  }
+  .sn__place.is-good {
+    box-shadow: 0 0 0 4px var(--_accent);
+  }
+  .sn__place.is-bad {
+    box-shadow: 0 0 0 4px #ff5f8d;
+  }
+  .sn__name {
+    max-width: 100%;
+    font-weight: 700;
+    font-size: clamp(0.8rem, 2.3cqi, 1.1rem);
+    overflow-wrap: anywhere;
+  }
+  .sn__rule {
+    font-size: 0.85rem;
+  }
+  .sn__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+  .sn__foot b {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .sn__foot kbd {
+    padding: 0 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font: 0.8rem/1.4 ui-monospace, Menlo, monospace;
+    opacity: 0.75;
+  }
+  .sn__place--whiteboard {
+    border: 6px solid #a9b5c0;
+    background: #f3f6f8;
+    color: #1c2b3a;
+  }
+  .sn__place--board {
+    border: 7px solid #05070c;
+    background: linear-gradient(90deg, transparent 32.8%, #1f3c50 33% 33.6%, transparent 33.8% 66.2%, #1f3c50 66.4% 67%, transparent 67.2%) 0 100% / 100% 46% no-repeat, #0c1c2c;
+    color: #a5f3ec;
+  }
+  .sn__place--calendar {
+    padding-top: 0;
+    background: #fff;
+    color: #222;
+    overflow: hidden;
+  }
+  .sn__place--calendar .sn__name {
+    align-self: stretch;
+    max-width: none;
+    margin: 0 -0.35rem 0.3rem;
+    padding: 0.5rem 0.2rem;
+    background: #c4166b;
+    color: #fff;
+  }
+  .sn__place--trash {
+    height: 88%;
+    background: repeating-linear-gradient(90deg, #56617b 0 8px, #4b556d 8px 16px);
+    color: #fff;
+    border-radius: 6px 6px 16px 16px;
+    border-top: 7px solid #8a96b0;
+  }
+
+  /* The desk: his keyboard and the red mouse, under the notes. */
+  .sn__keys {
+    position: absolute;
+    left: 50%;
+    bottom: 5.5rem;
+    width: min(23rem, 62cqi);
+    height: 8.5rem;
+    border: 8px solid #0b0b12;
+    border-radius: 10px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 1.45rem, #7a3fd1 1.45rem 1.6rem),
+      repeating-linear-gradient(0deg, transparent 0 1.45rem, #7a3fd1 1.45rem 1.6rem),
+      linear-gradient(90deg, #2e9f98 0 20%, #d8dde6 20% 78%, #2e9f98 78%);
+    transform: translateX(-62%) rotate(-7deg);
+    opacity: 0.75;
+  }
+  .sn__mouse {
+    position: absolute;
+    left: 70%;
+    bottom: 11rem;
+    width: 3rem;
+    height: 4.6rem;
+    border-radius: 45% 45% 48% 48%;
+    background: linear-gradient(90deg, transparent 48%, #0b0b12 48% 52%, transparent 52%) 0 0 / 100% 40% no-repeat, #a3182c;
+    transform: rotate(24deg);
+  }
+  .sn__deo {
+    position: absolute;
+    right: 1.2rem;
+    bottom: -5.6rem;
+    width: 10rem;
+    height: 13.5rem;
+  }
+  .sn__deo g {
+    visibility: hidden;
+  }
+  .sn__deo[data-deo='wave'] [data-pose='wave'],
+  .sn__deo[data-deo='shrug'] [data-pose='shrug'],
+  .sn__deo[data-deo='panic'] [data-pose='panic'] {
+    visibility: visible;
+  }
+
+  .sn .sn__note {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    width: var(--_size);
+    height: calc(var(--_size) * 0.93);
+    padding: 0.6rem;
+    border: 0;
+    border-radius: 1px 1px 15px 1px;
+    background: linear-gradient(170deg, color-mix(in srgb, var(--_note), #fff 18%), var(--_note) 40%, color-mix(in srgb, var(--_note), #000 10%));
+    box-shadow: 2px 5px 7px rgba(0, 0, 0, 0.5);
+    color: var(--_ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: grab;
+    touch-action: none;
+  }
+  .sn .sn__note.is-picked {
+    outline: 4px solid #fff;
+    outline-offset: 0;
+  }
+  .sn__note.is-gone {
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .sn__note.is-new {
+    animation: sn-land 0.25s ease-out;
+  }
+  .sn__cat {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 90000;
+    width: 6.5rem;
+    pointer-events: none;
+  }
+  .sn__cat svg {
+    display: block;
+    width: 100%;
+  }
+  .sn__cat.is-walking svg {
+    animation: sn-step 0.36s steps(2) infinite;
+  }
+  .sn__cat .sn__note {
+    left: 38%;
+    top: 58%;
+    transform: scale(0.6) rotate(8deg);
+    transform-origin: 0 0;
+  }
+
+  .sn__cover {
+    position: absolute;
+    inset: 0;
+    z-index: 100000;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem;
+    background: rgba(7, 11, 31, 0.55);
+  }
+  .sn__card {
+    width: min(100%, 30rem);
+    max-height: 100%;
+    overflow: auto;
+    padding: 1.1rem;
+    border-radius: 14px;
+    background: #0e1636;
+    text-align: center;
+  }
+  .sn__card p {
+    margin: 0 0 0.7rem;
+  }
+  .sn__big {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .sn__best {
+    color: var(--_note);
+    font-weight: 700;
+  }
+  .sn__days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.5rem;
+    margin: 0 0 0.9rem;
+  }
+  .sn__days button {
+    display: grid;
+    align-content: center;
+    min-height: 4.2rem;
+    padding: 0.4rem;
+    border: 2px solid #3b4a86;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    line-height: 1.3;
+  }
+  .sn__days span {
+    font-size: 0.9rem;
+  }
+  .sn__days [aria-pressed='true'] {
+    border-color: var(--_note);
+    background: rgba(195, 230, 60, 0.14);
+  }
+  .sn__done {
+    color: var(--_note);
+  }
+  .sn__go {
+    min-height: 48px;
+    padding: 0 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--_note);
+    color: var(--_ink);
+    font-weight: 800 !important;
+  }
+  .sn__log {
+    margin: 0 0 0.9rem;
+    text-align: start;
+    font-size: 0.95rem;
+  }
+  .sn__log summary {
+    min-height: 44px;
+    align-content: center;
+    cursor: pointer;
+  }
+  .sn__log ul {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+  }
+  .sn__live {
+    min-height: 3.2em;
+    margin: 0.6rem 0 0;
+  }
+  @keyframes sn-land {
+    from {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+  @keyframes sn-step {
+    to {
+      transform: translateY(-12%);
+    }
+  }
+  @container (max-width: 40rem) {
+    .sn__foot kbd {
+      display: none;
+    }
+    .sn__wall {
+      grid-template-columns: 1.35fr 1.25fr 1.1fr 1fr;
+    }
+    .sn__place {
+      padding-inline: 0.1rem;
+    }
+    .sn__place--calendar .sn__name {
+      margin-inline: -0.1rem;
+    }
+    .sn__name {
+      font-size: 0.8rem;
+    }
+    .sn__rule {
+      font-size: 0.78rem;
+    }
+    .sn__deo {
+      right: 0;
+      width: 7.5rem;
+      height: 10.1rem;
+      bottom: -4.4rem;
+    }
+    .sn__cat {
+      width: 5.2rem;
+    }
+  }
+  @media (hover: none) {
+    .sn__foot kbd {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sn__note.is-new,
+    .sn__cat.is-walking svg {
+      animation: none;
+    }
+    .sn__note.is-gone,
+    .sn__place {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Place = 'whiteboard' | 'board' | 'calendar' | 'trash';
+  type Text = { text: string; goes: Place };
+  type Note = Text & { el: HTMLButtonElement; x: number; y: number; tilt: number };
+  type Save = { best?: Record<string, number>; games?: number };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // This many notes over the day's starting pile and the desk is gone.
+  const BURIED = 12;
+  const rand = (n: number) => Math.random() * n;
+  const shuffle = <T,>(a: T[]) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(rand(i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-sticky-notes]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const words: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>('.sn__strings [data-k]').forEach((el) => (words[el.dataset.k!] = el.textContent ?? ''));
+    const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const all: Text[] = [...root.querySelectorAll<HTMLElement>('.sn__strings [data-note]')].map((el) => ({ text: el.textContent ?? '', goes: el.dataset.note as Place }));
+    const saveKey = root.dataset.saveKey ?? '';
+    const load = (): Save => {
+      if (!saveKey) return {};
+      try {
+        return JSON.parse(localStorage.getItem(saveKey) ?? '{}') ?? {};
+      } catch {
+        return {};
+      }
+    };
+    const store = (s: Save) => {
+      if (!saveKey) return;
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(s));
+      } catch {
+        /* private mode: play on without saving */
+      }
+    };
+
+    const room = $('[data-room]');
+    const desk = $('[data-desk]');
+    const deo = $<SVGElement>('[data-deo]');
+    const cat = root.querySelector<HTMLElement>('[data-cat-sprite]');
+    const live = $('[data-live]');
+    const cover = $('[data-cover]');
+    const places = [...root.querySelectorAll<HTMLButtonElement>('[data-place]')];
+    const days = [...root.querySelectorAll<HTMLButtonElement>('[data-day]')];
+    let day = days[0];
+    let notes: Note[] = [];
+    let deck: Text[] = [];
+    let picked: Note | null = null;
+    let playing = false;
+    let left = 0;
+    let filed = 0;
+    let bad = 0;
+    let log: string[] = [];
+    let layer = 1;
+    let timer = 0;
+    let mood = 0;
+    let nextNote = 0;
+    let nextCat = 0;
+    let walk: Animation | null = null;
+
+    const dayName = () => day.querySelector('[data-day-name]')!.textContent ?? '';
+    const showDays = () => {
+      const { best = {} } = load();
+      days.forEach((d) => {
+        d.setAttribute('aria-pressed', String(d === day));
+        const done = d.querySelector<HTMLElement>('[data-done]')!;
+        done.hidden = !(d.dataset.day! in best);
+        done.textContent = `✓ ${msg('done')}`;
+      });
+    };
+    const face = (pose: string, ms = 0) => {
+      clearTimeout(mood);
+      deo.dataset.deo = pose;
+      if (ms) mood = window.setTimeout(() => face(notes.length > Number(day.dataset.start) + BURIED / 2 ? 'panic' : 'wave'), ms);
+    };
+    const counts = () => {
+      const time = $('[data-time]');
+      time.textContent = String(left);
+      time.classList.toggle('is-short', playing && left <= 10);
+      $('[data-left]').textContent = String(notes.length);
+    };
+
+    // Where a note sits, in pixels from the room's top left corner.
+    const move = (n: Note, x: number, y: number) => {
+      n.x = x;
+      n.y = y;
+      n.el.style.transform = `translate(${x}px, ${y}px) rotate(${n.tilt}deg)`;
+    };
+    const area = (el: HTMLElement) => {
+      const w = room.clientWidth - el.offsetWidth - 16;
+      const top = places[0].parentElement!.offsetHeight + 14;
+      return { w: Math.max(0, w), top, h: Math.max(0, room.clientHeight - top - el.offsetHeight - 8) };
+    };
+    const draw = () => {
+      if (!deck.length) {
+        const out = new Set(notes.map((n) => n.text));
+        deck = shuffle(all.filter((t) => !out.has(t.text)));
+      }
+      return deck.pop() ?? all[0];
+    };
+    const land = (t: Text, at?: [number, number]) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'sn__note is-new';
+      el.textContent = t.text;
+      el.disabled = !playing;
+      el.style.zIndex = String(++layer);
+      desk.append(el);
+      const n: Note = { ...t, el, x: 0, y: 0, tilt: rand(16) - 8 };
+      const { w, top, h } = area(el);
+      const x = 8 + (at ? at[0] : Math.random()) * w;
+      let y = top + (at ? at[1] : Math.random()) * h;
+      // Not on top of the character: a note bound for his corner lands above his head.
+      const wall = room.getBoundingClientRect();
+      const him = deo.getBoundingClientRect();
+      if (x + el.offsetWidth > him.left - wall.left && x < him.right - wall.left) y = Math.min(y, Math.max(top, him.top - wall.top - el.offsetHeight - 6));
+      move(n, x, y);
+      notes.push(n);
+      listen(n);
+      counts();
+      return n;
+    };
+    const drop = (n: Note) => {
+      notes = notes.filter((o) => o !== n);
+      if (picked === n) pick(null);
+      counts();
+    };
+    const pick = (n: Note | null) => {
+      picked?.el.classList.remove('is-picked');
+      picked?.el.removeAttribute('aria-pressed');
+      picked = n;
+      if (!n) return;
+      n.el.classList.add('is-picked');
+      n.el.setAttribute('aria-pressed', 'true');
+      n.el.style.zIndex = String(++layer);
+      live.textContent = msg('picked', { note: n.text });
+    };
+
+    const flash = (p: HTMLElement, tone: string) => {
+      p.classList.add(tone);
+      setTimeout(() => p.classList.remove(tone), 350);
+    };
+    const file = (n: Note, p: HTMLButtonElement) => {
+      const hadFocus = root.contains(document.activeElement) && document.activeElement !== document.body;
+      drop(n);
+      if (p.dataset.place === n.goes) {
+        filed += 1;
+        const count = p.querySelector('[data-count]')!;
+        count.textContent = String(Number(count.textContent) + 1);
+        flash(p, 'is-good');
+        live.textContent = msg('filed', { note: n.text });
+        n.el.disabled = true;
+        n.el.classList.add('is-gone');
+        n.el.style.transform = `translate(${p.offsetLeft + p.offsetWidth / 2 - n.el.offsetWidth / 2}px, ${p.offsetTop + 30}px) scale(0.3)`;
+        setTimeout(() => n.el.remove(), 220);
+        if (!notes.length) return end('clear');
+      } else {
+        bad += 1;
+        n.el.remove();
+        log.push(`${msg('back', { note: n.text })} ${msg(`why-${n.goes}`)}`);
+        live.textContent = log[log.length - 1];
+        flash(p, 'is-bad');
+        face('shrug', 1600);
+        land(n);
+        land(draw());
+        if (tooMany()) return end('buried');
+      }
+      // The note that had the focus is gone: hand it to the one on top.
+      if (hadFocus) notes[notes.length - 1]?.el.focus({ preventScroll: true });
+    };
+    const tooMany = () => notes.length >= Number(day.dataset.start) + BURIED;
+
+    const under = (x: number, y: number) =>
+      places.find((p) => {
+        const r = p.getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      });
+    const listen = (n: Note) => {
+      const { el } = n;
+      let from: { px: number; py: number; x: number; y: number } | null = null;
+      let dragged = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (!playing || e.button) return;
+        el.setPointerCapture(e.pointerId);
+        from = { px: e.clientX, py: e.clientY, x: n.x, y: n.y };
+        dragged = false;
+        el.style.zIndex = String(++layer);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!from || !notes.includes(n)) return;
+        const dx = e.clientX - from.px;
+        const dy = e.clientY - from.py;
+        if (Math.hypot(dx, dy) > 6) dragged = true;
+        if (!dragged) return;
+        move(n, from.x + dx, from.y + dy);
+        const over = under(e.clientX, e.clientY);
+        places.forEach((p) => p.classList.toggle('is-over', p === over));
+      });
+      const letGo = (e: PointerEvent) => {
+        if (!from) return;
+        from = null;
+        places.forEach((p) => p.classList.remove('is-over'));
+        if (!dragged || !playing || !notes.includes(n)) return;
+        const over = e.type === 'pointerup' ? under(e.clientX, e.clientY) : undefined;
+        if (over) return file(n, over);
+        // Back onto the desk, wherever it was let go.
+        const { w, top, h } = area(el);
+        move(n, Math.min(Math.max(n.x, 8), 8 + w), Math.min(Math.max(n.y, top), top + h));
+      };
+      el.addEventListener('pointerup', letGo);
+      el.addEventListener('pointercancel', letGo);
+      el.addEventListener('click', () => {
+        if (dragged) {
+          dragged = false;
+          return;
+        }
+        if (playing) pick(picked === n ? null : n);
+      });
+    };
+
+    // The cat comes in from one side, picks up a note and leaves with it on the other.
+    const visit = () => {
+      if (!cat || walk || notes.length < 4) return;
+      const free = notes.filter((n) => n !== picked && !n.el.matches(':active'));
+      const n = free[Math.floor(rand(free.length))];
+      if (!n) return;
+      cat.hidden = false;
+      const y = Math.min(n.y, room.clientHeight - cat.offsetHeight - 4);
+      const out = room.clientWidth + 20;
+      const leftward = Math.random() < 0.5;
+      const start = leftward ? out : -cat.offsetWidth - 20;
+      const stop = leftward ? -cat.offsetWidth - 90 : out;
+      const go = (x0: number, x1: number) => {
+        cat.classList.add('is-walking');
+        walk = cat.animate([{ transform: `translate(${x0}px, ${y}px)` }, { transform: `translate(${x1}px, ${y}px)` }], { duration: Math.abs(x1 - x0) * 6, fill: 'forwards' });
+        return walk.finished;
+      };
+      const leave = () => {
+        walk?.cancel();
+        walk = null;
+        cat.hidden = true;
+        cat.querySelector('.sn__note')?.remove();
+      };
+      const take = () => {
+        // Never the last note: clearing the desk is the player's to do.
+        if (!playing || notes.length < 2 || !notes.includes(n) || n === picked || n.el.matches(':active')) return;
+        const copy = n.el.cloneNode(true) as HTMLElement;
+        copy.removeAttribute('style');
+        copy.setAttribute('tabindex', '-1');
+        copy.classList.remove('is-new');
+        const focused = document.activeElement === n.el;
+        drop(n);
+        n.el.remove();
+        cat.append(copy);
+        live.textContent = msg('cat', { name: root.dataset.cat ?? '', note: n.text });
+        if (focused) notes[notes.length - 1]?.el.focus({ preventScroll: true });
+      };
+      if (still.matches) {
+        walk = cat.animate([{ transform: `translate(${n.x}px, ${y}px)` }, { transform: `translate(${n.x}px, ${y}px)` }], { duration: 1500, fill: 'forwards' });
+        take();
+        walk.finished.then(leave, () => {});
+        return;
+      }
+      go(start, n.x)
+        .then(() => {
+          take();
+          walk?.cancel();
+          return go(n.x, stop);
+        })
+        .then(leave, () => {});
+    };
+    const shoo = () => {
+      walk?.cancel();
+      walk = null;
+      if (cat) {
+        cat.hidden = true;
+        cat.querySelector('.sn__note')?.remove();
+      }
+    };
+
+    // One tick a second, only while it's on screen in the front browser tab.
+    const tick = () => {
+      if (!playing || !root.offsetParent || document.hidden) return;
+      left -= 1;
+      nextNote -= 1;
+      nextCat -= 1;
+      counts();
+      if (left <= 0) return end('late');
+      if (nextNote <= 0) {
+        nextNote = Number(day.dataset.every);
+        land(draw());
+        if (tooMany()) return end('buried');
+        if (notes.length > Number(day.dataset.start) + BURIED / 2 && deo.dataset.deo === 'wave') face('panic');
+      }
+      if (nextCat <= 0) {
+        nextCat = 14 + Math.floor(rand(8));
+        visit();
+      }
+    };
+
+    const sweep = () => {
+      clearInterval(timer);
+      shoo();
+      pick(null);
+      desk.querySelectorAll('.sn__note').forEach((el) => el.remove());
+      notes = [];
+      deck = shuffle(all);
+      layer = 1;
+      filed = bad = 0;
+      log = [];
+      places.forEach((p) => (p.querySelector('[data-count]')!.textContent = '0'));
+      face('wave');
+    };
+    // The day's pile, spread over the desk instead of heaped wherever chance puts it.
+    const deal = () => {
+      sweep();
+      const n = Number(day.dataset.start);
+      const cols = room.clientWidth < 640 ? 4 : 7;
+      const rows = Math.ceil(n / cols);
+      left = Number(day.dataset.seconds);
+      shuffle([...Array(n).keys()]).forEach((i) => {
+        const jitter = () => (Math.random() - 0.5) * 0.12;
+        const clamp = (v: number) => Math.min(1, Math.max(0, v));
+        land(draw(), [clamp((i % cols) / (cols - 1) + jitter()), clamp(Math.floor(i / cols) / Math.max(1, rows - 1) + jitter())]);
+      });
+    };
+    const start = () => {
+      playing = true;
+      deal();
+      nextNote = Number(day.dataset.every);
+      nextCat = 9;
+      cover.hidden = true;
+      $('[data-stop]').hidden = false;
+      places.forEach((p) => (p.disabled = false));
+      live.textContent = msg('ready');
+      counts();
+      timer = window.setInterval(tick, 1000);
+      notes[notes.length - 1]?.el.focus({ preventScroll: true });
+    };
+    const rest = () => {
+      playing = false;
+      clearInterval(timer);
+      shoo();
+      pick(null);
+      notes.forEach((n) => (n.el.disabled = true));
+      places.forEach((p) => {
+        p.disabled = true;
+        p.classList.remove('is-over');
+      });
+      $('[data-stop]').hidden = true;
+      cover.hidden = false;
+      counts();
+    };
+    const end = (how: 'clear' | 'late' | 'buried') => {
+      rest();
+      const save = load();
+      const id = day.dataset.day!;
+      const before = save.best?.[id];
+      const best = { ...save.best };
+      if (how === 'clear') best[id] = Math.max(left, before ?? 0);
+      store({ best, games: (save.games ?? 0) + 1 });
+      face(how === 'clear' ? 'wave' : 'panic');
+      live.textContent = '';
+      $('[data-end-title]').textContent = msg(how);
+      $('[data-end-text]').textContent = msg(`${how}Text`, { day: dayName(), n: how === 'clear' ? left : notes.length });
+      $('[data-end-score]').textContent = msg('score', { n: filed, bad });
+      $('[data-end-best]').textContent = how === 'clear' && left > (before ?? -1) ? msg('newBest') : id in best ? msg('best', { day: dayName(), n: best[id] }) : '';
+      const box = $<HTMLDetailsElement>('[data-end-log]');
+      box.hidden = !log.length;
+      box.open = false;
+      $('[data-log-title]').textContent = msg('log');
+      $('[data-log]').replaceChildren(
+        ...log.map((line) => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          return li;
+        }),
+      );
+      // Cleared: offer the next day.
+      const next = days[days.indexOf(day) + 1];
+      if (how === 'clear' && next) day = next;
+      showDays();
+      $('[data-how]').hidden = true;
+      $('[data-end]').hidden = false;
+      $('.sn__card').scrollTop = 0;
+      $('[data-go]').focus({ preventScroll: true });
+    };
+
+    places.forEach((p) =>
+      p.addEventListener('click', () => {
+        if (playing && picked) file(picked, p);
+      }),
+    );
+    days.forEach((d) =>
+      d.addEventListener('click', () => {
+        day = d;
+        showDays();
+        deal();
+      }),
+    );
+    $('[data-go]').addEventListener('click', start);
+    $('[data-stop]').addEventListener('click', () => {
+      rest();
+      $('[data-how]').hidden = false;
+      $('[data-end]').hidden = true;
+      live.textContent = '';
+      $('[data-go]').focus({ preventScroll: true });
+    });
+    root.addEventListener('keydown', (e) => {
+      const p = places[Number(e.key) - 1];
+      if (!playing || !p || e.ctrlKey || e.metaKey || e.altKey) return;
+      const n = picked ?? notes.find((o) => o.el === document.activeElement);
+      if (!n) return;
+      e.preventDefault();
+      file(n, p);
+    });
+    // A new width (a turned phone, a resized window): bring back any note left outside.
+    let width = 0;
+    new ResizeObserver(() => {
+      if (!room.clientWidth || room.clientWidth === width) return;
+      width = room.clientWidth;
+      notes.forEach((n) => {
+        const { w, top, h } = area(n.el);
+        move(n, Math.min(n.x, 8 + w), Math.min(Math.max(n.y, top), top + h));
+      });
+    }).observe(room);
+
+    // The first pile is dealt when the game is first on screen.
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      showDays();
+      if (!playing) deal();
+    });
+    seen.observe(root);
+  });
+</script>

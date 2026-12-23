@@ -42,6 +42,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'photo-shoot', title: 'Photo shoot', tab: 'photographer', tabName: 'Photographer', n: 17 },
   { id: 'pixel-pets', title: 'Pixel pets', tab: 'pets', tabName: 'Pets', n: 11 },
   { id: 'saturday-night-fever', title: 'Saturday Night Fever', tab: 'concert', tabName: 'Concert', inline: true, n: 12 },
+  { id: 'sticky-notes', title: 'Sticky Note Madness', tab: 'pm', tabName: 'Project Management', inline: true, n: 37 },
   { id: 'stage-fright-karaoke', title: 'Stage Fright Karaoke', tab: 'theater', tabName: 'Theater & Opera', n: 30 },
   { id: 'tattoo-skin', title: 'Tattoo practice skin', tab: 'tattoo', tabName: 'Tattoo', n: 13 },
   { id: 'temple-keeper', title: 'Temple Keeper', tab: 'biomarkers', tabName: 'Biomarker Lab', n: 32 },

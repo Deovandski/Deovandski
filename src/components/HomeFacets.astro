@@ -951,6 +951,9 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-pm" aria-labelledby="tab-pm" tabindex="0" data-panel="pm" hidden={only !== 'pm'}>
       {only === 'pm' ? (
       <Fragment>
+    <GimmickPlay tab="pm">
+      <p slot="intro">My desk, March 2023. Tied to a date? Calendar. A major goal? Whiteboard. Work? It gets a ticket on the board. Not worth doing? Trash.</p>
+    </GimmickPlay>
     <LinksMenu id="pm-links" toggle="external" items={[{ links: pmLinks }]} />
     <TabFacets from="pm" />
     <div class="story">
