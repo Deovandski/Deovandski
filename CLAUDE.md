@@ -434,8 +434,8 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
   - **Averages, never a running total** (Deo, 2026-12-23), under his words: "Rough averages based on metric analysis of
     November and December 2026". A pull from other months needs new months there.
   - **Work is a guesstimate, typed by hand** (`work.json`, with a photo as proof); never pull it. **Personal is two
-    counts:** a data pull of 30 days, run by Deo on his PC (`npm run claude-tokens`), and one week of this project's cloud threads,
-    where most of it happens (`cloud.json`, a floor, so the receipt says "at least").
+    counts:** a data pull of 30 days, run by Deo on his PC (`npm run claude-tokens`), and one week of his cloud projects, where
+    most of it happens (`cloud.json`, typed by hand from each project's Usage panel).
   - **The employer isn't named** on the site or in the repo: it's "work account".
 
 ## GitHub trackers (Tracker page, #526)

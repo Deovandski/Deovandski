@@ -7,7 +7,7 @@ How many tokens I use with Claude in an average week, from two accounts counted 
 | Account | File | How |
 |---|---|---|
 | Work | [work.json](work.json) | A guesstimate: 4 billion tokens a week, 10 million of them written by Claude. Nothing is pulled from it. |
-| Personal, cloud | [cloud.json](cloud.json) | One week of this project's cloud threads, counted by Claude. A floor: other cloud sessions aren't in it |
+| Personal, cloud | [cloud.json](cloud.json) | The Usage panels of my five Claude projects, added up by hand: about 857 million a week |
 | Personal, PC | [personal.json](personal.json) | A data pull of the last 30 days, run by hand on my PC: `npm run claude-tokens` |
 
 ## Work: the proof
@@ -19,15 +19,26 @@ photo is cropped to the panel, so nothing else on that screen is in it, and it c
 
 To change the pace, change `perWeek` in `work.json` and add the new proof here.
 
-## Personal: the cloud threads
+## Personal: the cloud projects
 
-Most of my personal account's work runs in the cloud, so it never touches my PC. Every cloud session ends each turn with its
-own running total of tokens per model. On 2026-12-23 Claude added up the last total of this website project's main chat and its six
-threads: 46,097,493 tokens, all from December 22 and 23, nearly all Opus 5.6. It stands for one week as it is, with nothing
-added for the days or the sessions it couldn't see, so the page says "at least".
+Most of my personal account's work runs in the cloud, so it never touches my PC. Each Claude project has a **Usage** panel with its
+tokens. On 2026-12-23 I read out four of them, and Claude added up this site's own project from its threads' totals:
 
-To count again: in a project thread, ask Claude to add up the last `result` event's `modelUsage` of each thread from the last
-7 days, and write the sums to `cloud.json` with the day in `counted`.
+| Project | Total | Input | Output | Cache write | Cache read |
+|---|---|---|---|---|---|
+| 1 | 417.6M | 905.4K | 4.6M | 20.7M | 391.5M |
+| 2 | 237.3M | 295.1K | 1.3M | 11.1M | 224.7M |
+| 3 | 95.6M | 182.2K | 533.4K | 4.5M | 90.5M |
+| 4 | 60.1M | 9.2K | 1.9M | 5.2M | 53M |
+| This site | 46.1M | 143.7K | 272.1K | 1.8M | 43.8M |
+| **`cloud.json`, rounded** | **856.9M** | 1.5M | 8.6M | 43.3M | 803.5M |
+
+- **It stands for one week.** The panels show no dates; the projects are new and the work in them is from this week.
+- **Not in it:** projects I deleted, and cloud sessions outside these projects. I hit my plan's weekly limit three weeks in a row
+  before this, so a full week is probably higher.
+- **The panels don't name the models,** so the dev comparison prices all of it as Opus.
+
+To count again: open each project's Usage panel, add them up and change `cloud.json`, with the day in `counted`.
 
 ## Personal: the pull
 

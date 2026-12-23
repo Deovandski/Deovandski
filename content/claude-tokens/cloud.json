@@ -1,18 +1,10 @@
 {
- "_about": "My personal account's cloud sessions (#659), counted by Claude from the usage totals of one project's threads (this site's). Everything in the 7 days up to `counted`, not an average of several weeks. A floor: my other cloud sessions can't be counted.",
+ "_about": "My personal account's cloud work (#659): the Usage panels of my five Claude projects on the day in `counted`, rounded and added up. One week, by type of token. The panels don't say which model; README.md has the numbers.",
  "counted": "2026-12-23",
  "perWeek": {
-  "claude-haiku-5-5": {
-   "input": 139818,
-   "output": 8962,
-   "cacheWrite": 0,
-   "cacheRead": 0
-  },
-  "claude-opus-5-6": {
-   "input": 3921,
-   "output": 263178,
-   "cacheWrite": 1846684,
-   "cacheRead": 43834930
-  }
+  "input": 1500000,
+  "output": 8600000,
+  "cacheWrite": 43300000,
+  "cacheRead": 803500000
  }
 }
