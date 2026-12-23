@@ -89,8 +89,8 @@
    "icon": "🐙",
    "tabs": [
     {
-     "id": "pm",
-     "name": "Project Management"
+     "name": "Tracker",
+     "href": "/tracker/#github-mission-control"
     }
    ],
    "source": "GitHub's REST API, every public repo I own (forks left out)",

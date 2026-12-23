@@ -366,9 +366,10 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
   than the Western one, omega-3 vs omega-6 with both sides of the debate, and the science behind the game's no's.
 - Mentor and Life Architect link to each other the same way: Mentor (Philosophy) is how Deo thinks, Life Architect (Craft) is the tools he built to put it into practice (#459). So do Gamer and Game Developer, and Influencer and Foodie (#522).
 
-## GitHub stats (Project Management ▶ Play)
+## GitHub stats (GitHub Mission Control, Tracker page)
 
-The Project Management tab's GitHub mission control (`RepoPulse`, #334) reads `content/pm/github-stats.json`, a data pull like
+GitHub Mission Control (`RepoPulse`, #334), the fourth FastTab under the Tracker page's GitHub card
+(`/tracker/#github-mission-control`; Project Management's ▶ Play and on the Playground until #654), reads `content/pm/github-stats.json`, a data pull like
 Steam, Xbox and Takeout: run `npm run github` (it uses `$GITHUB_TOKEN`, or your `gh` login) and commit the file. Nothing
 calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows when it was pulled.
 
@@ -387,7 +388,7 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 
 What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Three cards on
 top (the reusable `CardSwitch`), **🔒 Inspection Check**, **🐙 GitHub** and **🌐 Translation Trackers** (#650), pick what shows
-under them (Deo: cards instead of plain FastTabs; Inspection Check gets no FastTabs, GitHub gets three). A link to a card's
+under them (Deo: cards instead of plain FastTabs; Inspection Check gets no FastTabs, GitHub gets four). A link to a card's
 panel (`#inspection-check`, `#github-tracker`, `#translation-trackers`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
 The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
 2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
@@ -412,9 +413,9 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
   `inspection-check:sleep`), never sent anywhere
   (Deo: "it only matters to me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4,
   Externalize your conscience. Changing a switch's `id` loses its record: keep them.
-- **GitHub** (`#github-tracker`): three FastTabs, one per GitHub tracker (below): 🚦 GitHub Build Tracker
+- **GitHub** (`#github-tracker`): four FastTabs, one per GitHub tracker (below): 🚦 GitHub Build Tracker
   (`#github-build-tracker`, open by default), 🔀 GitHub Issue/PR Tracker (`#github-issue-pr-tracker`) and 🌿 GitHub Branch
-  Tracker (`#github-branch-tracker`). It had its own page until #554; `/github-tracker/` now forwards to
+  Tracker (`#github-branch-tracker`), then 🛰️ GitHub Mission Control (`#github-mission-control`, #654; see "GitHub stats"). It had its own page until #554; `/github-tracker/` now forwards to
   `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the GitHub card.
 - **Translation Trackers** (`#translation-trackers`, #650): the translation average of every site of Deo's in one go, then each
   site and its languages (the reusable `TranslationTracker`; the card's line shows the average once it's loaded).
@@ -430,7 +431,7 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
 
 ## GitHub trackers (Tracker page, #526)
 
-Deo's own repos (forks left out), in three trackers: the FastTabs under the Tracker page's GitHub card, and the first
+Deo's own repos (forks left out), in three trackers: the first three FastTabs under the Tracker page's GitHub card, and the first
 button in Project Management's Links box. Each is the reusable `GitHubTracker` with a `view`.
 
 - **The overnight copy first** (Deo, 2026-12-19: "every day instead of every 30 minutes. Do it overnight"): the deploy runs

@@ -11,6 +11,7 @@
 // sideways 'only' for gimmicks that phones play sideways with no "Play upright instead" (the Holy Rite, #392).
 // n        its permanent number in the Playground's share code (?open=…, #316): which FastTabs are open. Never
 //          change or reuse one, or old links open the wrong games; a new gimmick takes the next free number.
+//          Retired: 20 (GitHub mission control, now a FastTab on the Tracker page, #654).
 export type GimmickInfo = { id: string; title: string; tab: string; tabName: string; inline?: boolean; sideways?: 'only'; n: number };
 
 export const GIMMICKS: GimmickInfo[] = [
@@ -40,7 +41,6 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'perfect-egg', title: 'Cook the perfect egg', tab: 'cooking', tabName: 'Cooking', inline: true, n: 18 },
   { id: 'photo-shoot', title: 'Photo shoot', tab: 'photographer', tabName: 'Photographer', n: 17 },
   { id: 'pixel-pets', title: 'Pixel pets', tab: 'pets', tabName: 'Pets', n: 11 },
-  { id: 'repo-pulse', title: 'GitHub mission control', tab: 'pm', tabName: 'Project Management', inline: true, n: 20 },
   { id: 'saturday-night-fever', title: 'Saturday Night Fever', tab: 'concert', tabName: 'Concert', inline: true, n: 12 },
   { id: 'stage-fright-karaoke', title: 'Stage Fright Karaoke', tab: 'theater', tabName: 'Theater & Opera', n: 30 },
   { id: 'tattoo-skin', title: 'Tattoo practice skin', tab: 'tattoo', tabName: 'Tattoo', n: 13 },
