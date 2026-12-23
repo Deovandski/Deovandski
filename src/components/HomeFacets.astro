@@ -52,6 +52,7 @@ import shotSoundAlike from '../assets/author/husbandoutworld-soundalike.png';
 import { SOUNDALIKE_URL, SOUNDALIKE_REPO_URL } from '../lib/soundalike';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import { SINOI_PLAY_URL, SINOI_REPO_URL } from '../lib/sinoi';
+import { CLAUDE_PROFILE_URL } from '../lib/claudeProfile';
 import shotLeague from '../assets/developer/the-league-of-stench.png';
 import shotWds from '../assets/developer/wizard-deo-solutions.jpg';
 import shotLedMatrix from '../assets/developer/led-matrix-manager.jpg';
@@ -133,7 +134,10 @@ const devLinks: LinkItem[] = [
   { href: 'https://www.linkedin.com/in/deovandski/', label: 'LinkedIn' },
   { href: 'https://github.com/Deovandski', label: 'GitHub' },
   { href: 'https://www.agensi.io/users/deovandski', label: 'Agensi' },
+  { href: CLAUDE_PROFILE_URL, label: 'My Claude profile' },
 ];
+// Game Developer tab's Links box (#655).
+const gamedevLinks: LinkItem[] = [{ href: CLAUDE_PROFILE_URL, label: 'My Claude profile' }];
 // Developer tab's cards (#294): on the Software side, the business, then the "Open Source Software" banner (#439), newest
 // to oldest by the year each project started (Deo-Scripts, the repo template (#444), the LED Matrix Manager (#298), the Keyboard Tester,
 // Fakktion, Vocaloid Radio Legacy; Vraki Language moved to Author in #477); the games (#431) on the Games side.
@@ -496,8 +500,6 @@ const theaterLinks = {
 // Life Architect's Links box, under "#4 - Externalize your conscience" (#554): the Tracker page, where that hack lives.
 const hacksTrackerLinks: LinkItem[] = [{ href: url('/tracker/'), label: 'Tracker' }];
 // Project Management's Links box: the GitHub Tracker first (#526; a FastTab on the Tracker page since #554), then OneCalendar.
-// Deo's public Claude profile (#601): the card in the Prototyping section and the Links box both use it.
-const CLAUDE_PROFILE_URL = 'https://claude.ai/u/deovandski';
 const pmLinks: LinkItem[] = [
   { href: url('/tracker/#github-tracker'), label: 'GitHub Tracker' },
   { href: 'https://www.onecalendar.nl/', label: 'OneCalendar' },
@@ -887,6 +889,7 @@ const { only } = Astro.props;
       {only === 'gamedev' ? (
       <Fragment>
     <GimmickPlay tab="gamedev" />
+    <LinksMenu id="gamedev-links" toggle="external" items={[{ links: gamedevLinks }]} />
     <TabFacets from="gamedev" />
       <div class="story">
         <p>
