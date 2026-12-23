@@ -38,6 +38,7 @@ and a project without translations just shows the English.
 | [SeeAlso.astro](SeeAlso.astro) | A compact pointer to somewhere else on the site, in a dashed box: the target's icon and name as the link, ⇄ when the target links back, and a More button right of it that opens the context. Several inside a `.see-also-group` share one box, a row each. The standard for links between tabs (#475, #491, #497, #499). | Not used on this site since #548 (links between tabs moved to each tab's ⇄ Facets box, `TabFacets` over `LinksMenu`); kept for other repos |
 | [ShisaKanko.astro](ShisaKanko.astro) | Point and call (shisa kanko, 指差喚呼), the Japanese railway safety habit, as a game: a signal, a speed sign, a set of points or the doors comes up in a train cab's window. Point at it (tap, or Space), then call it out (one of three buttons, or 1, 2, 3) before the timer runs out; the timer shortens as the shift goes on. Calling before pointing, the wrong call or running out of time goes in a near-miss log read back at the end. Saved best shift. Everything drawn in code. | Life Architect tab ▶ Play and the Playground (#462) |
 | [ShrugDeo.astro](ShrugDeo.astro) | Pixel Deo in his yellow robes, shrugging: shoulders and open palms up, brows raised. The same sprite as every other pixel Deo (`pixel-deo/sprite.ts`; the two poses are in `pixel-deo/shrug.ts`), drawn at build time into one inline SVG with no image file and no script. Shrugs again every few seconds; holds still with reduced motion. | 404 page (#618) |
+| [StickyNotes.astro](StickyNotes.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | Sticky Note Madness: a desk covered in sticky notes to sort into a whiteboard, a board, a calendar and a trash can before the day runs out, while more keep landing. A note in the wrong place comes back as two. Three days, each worse than the last. Drag and drop, press then press, or the keyboard. Pixel Deo reacts at the desk, and a cat walks through and takes a note. Saves the most time left on each day cleared. | Project Management tab ▶ Play and the Playground (#660) |
 | [BombDeck.astro](BombDeck.astro) | Defuse the deck: a push-your-luck card game in the spirit of the draw-until-it-blows-up party games, every card made up and drawn in code. Draw a card a turn; safe cards score, Peek, Shuffle and Skip go to your hand, a Defuse saves you from one bomb and lets you hide it back in the deck. A meter shows the odds that the next card is a bomb. Saved best run and wins. | Card Games tab ▶ Play and the Playground (#463) |
 | [WouldEat.astro](WouldEat.astro) | "Would Deo eat it?": famous dishes come out on a plate one at a time; guess whether the person would eat each one, say meh or pass (#469), then see the answer and, for a meh or a no, the reason. Rounds of 10 with at least 3 that aren't a yes, a saved best. Pictures are fetched only when their dish comes out. | Foodie tab ▶ Play and the Playground (#464) |
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
@@ -2183,6 +2184,30 @@ Nothing runs until Start is pressed, and the timer only counts while the game is
 | `label` | (a description) | What it is, for screen readers. |
 
 Theming: `--sk-cab`, `--sk-glass`, `--sk-ink`, `--sk-accent`, `--sk-good`, `--sk-bad`.
+
+## StickyNotes
+
+```astro
+---
+import StickyNotes from './reusable/StickyNotes.astro';
+import { notes } from '../../content/pm/sticky-notes.json';
+---
+<StickyNotes notes={notes} cat={{ name: 'Peeta', shapes }} saveKey="sticky-notes" />
+```
+
+The first pile is dealt when the game is first on screen; the clock runs only after Start, and only while it's on screen.
+Its styles are inline (`sn__` classes), so only pages that show it pay for them.
+
+| Prop | Default | |
+|---|---|---|
+| `notes` | (required) | What's on the notes, by where they belong: `{ calendar, whiteboard, board, trash }`, each a list of short texts. |
+| `days` | Monday, Release day, March 2023 | `{ id, name, start, seconds, every }`: the notes on the desk, the clock, and the seconds between new notes. An `id` keys that day's save, so keep it. |
+| `cat` | none | `{ name, shapes }`: a cat that takes a note now and then, drawn like `PixelPet`'s shapes on a 32 x 32 grid. |
+| `colors` | pixel Deo's | The character's outfit. |
+| `saveKey` | `''` | Local storage key for the best time per day and the games played (`''` saves nothing). |
+| `label` | (a description) | What it is, for screen readers. |
+
+Theming: `--sn-wall`, `--sn-desk`, `--sn-note`, `--sn-ink`, `--sn-text`, `--sn-accent`.
 
 ## BombDeck
 

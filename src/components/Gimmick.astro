@@ -23,6 +23,8 @@ import PortalCard from './reusable/PortalCard.astro';
 import TimeKeeper from './reusable/TimeKeeper.astro';
 import MacroGuess from './reusable/MacroGuess.astro';
 import ShisaKanko from './reusable/ShisaKanko.astro';
+import StickyNotes from './reusable/StickyNotes.astro';
+import { notes as stickyNotes } from '../../content/pm/sticky-notes.json';
 import BombDeck from './reusable/BombDeck.astro';
 import WouldEat from './reusable/WouldEat.astro';
 import wouldEat from '../../content/foodie/would-eat.json';
@@ -158,6 +160,8 @@ const dishes =
 {id === 'macro-guess' && <MacroGuess foods={macroFoods} saveKey="macro-guess" />}
 {/* Life Architect's ▶ Play (#462): Life hack #3, pointing and calling, as a train driver's shift. */}
 {id === 'shisa-kanko' && <ShisaKanko saveKey="shisa-kanko" />}
+{/* Project Management's ▶ Play (#660): the desk from the tab's March 2023 photo. The notes are in content/pm/sticky-notes.json. */}
+{id === 'sticky-notes' && <StickyNotes notes={stickyNotes} cat={{ name: 'Peeta', shapes: PIXEL_PETS.peeta.shapes }} saveKey="sticky-notes" />}
 {/* Card Games' ▶ Play (#463): a draw-until-it-blows-up card game, every card made up and drawn in code. */}
 {id === 'bomb-deck' && <BombDeck saveKey="bomb-deck" />}
 {/* Foodie's ▶ Play (#464): famous dishes, and whether Deo would eat them (his rule, in content/foodie/would-eat.json). */}

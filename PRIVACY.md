@@ -21,6 +21,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the Holy Rite's best score and rank per path, and its sound setting (`holy-rite`);
 - Whack-a-Miku's best score (`whack-a-miku`);
 - Point and call's best shift and how many shifts you've played (`shisa-kanko`);
+- Sticky Note Madness's days you've cleared, the most seconds you had left on each, and how many games you've played (`sticky-notes`);
 - Guess the macros' best round and how many rounds you've played (`macro-guess`);
 - Deo vs. the Crowd's best streak and how many runs you've played (`deo-vs-crowd`);
 - Would Deo eat it?'s best round and how many rounds you've played (`would-eat`);
