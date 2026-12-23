@@ -19,6 +19,7 @@ and on `/debug/` (the day it was last pulled).
 | YouTube watch history | BOTW | the top of [scripts/botw-from-history.mjs](scripts/botw-from-history.mjs) |
 | Google Maps reviews | Foodie | the top of [scripts/foodie.mjs](scripts/foodie.mjs) |
 | Time Keeper (from the #HusbandOutWorld lore site) | Author (▶ Play), Playground | the top of [scripts/time-keeper.mjs](scripts/time-keeper.mjs) |
+| Claude tokens (personal account) | Tracker (Claude AI) | [content/claude-tokens/README.md](content/claude-tokens/README.md) |
 
 (This table only points to the steps. The commands, what's kept and the dates come from `content/data-pulls.json`; change
 a pull there, and add or remove its row here.)

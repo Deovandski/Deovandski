@@ -31,6 +31,7 @@ and a project without translations just shows the English.
 | [WinLossMeter.astro](WinLossMeter.astro) | A win/loss record on a glass tube: a colour spectrum from Win to Loss, and an LED inside the glass where the record falls (a white-hot centre with a soft, diffuse glow in that spot's colour). Off: dim glass, no light. `role="meter"` with a spoken reading ("mostly losses"). | Board Games and Card Games tabs: inside each game's banner on a wide screen, under it on a phone (#364, #487) |
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
+| [PaperbackPile.astro](PaperbackPile.astro) | A number of AI tokens as a pile of paperbacks, one per 100,000. Visitors pick what the pile holds and the books fall and pile up; too many to draw come in boxes of 100, then pallets of 10,000. VhsPile's sibling. | Tracker page, Claude AI (#658) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
 | [MacroGuess.astro](MacroGuess.astro) | "Guess the macros": a food on a scanner screen, and three linked sliders (carbs, protein, fat) that always add up to 100% to guess where its calories come from. OK reveals the real split (bars, a mark and a ±10 band on each slider), the grams, the sugar and added sugar, and a gotcha badge for the foods that fool people. Rounds of 10 with a saved best. Built like the Field kit: a case, a screen, sliders under it and OK to the right. | Gym tab ▶ Play and the Playground (#379) |
@@ -685,6 +686,35 @@ Needs the `qrcode` npm package (`npm install qrcode`). Phones scan dark-on-light
 
 Theme with `--qr-dark` (modules, default `#000`), `--qr-light` (tile, default `#fff`), `--qr-size`
 (default `min(78vw, 320px)`), `--qr-title-color` and `--qr-value-color`.
+
+## PaperbackPile
+
+```astro
+---
+import PaperbackPile from './reusable/PaperbackPile.astro';
+---
+<PaperbackPile
+  modes={[
+    { key: 'wrote', name: 'What it wrote', tokens: 10_000_000 },
+    { key: 'all', name: 'Everything it read, too', tokens: 4_000_000_000 },
+  ]}
+>
+  <p>One paperback is 100,000 tokens.</p>
+</PaperbackPile>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `modes` | (required) | What the pile can hold: `{ key, name, tokens }`. |
+| `mode` | the first one | Key of the one picked at first. |
+| `perBook` | `100000` | Tokens in one paperback. |
+| `label` | `"What's in the pile"` | Legend of the picker. |
+| `books`, `boxes`, `pallets` | see the file | The line under the pile, by what is drawn. `{tokens}`, `{books}` and `{n}` are filled in. |
+| `locale` | `"en-US"` | Number formatting; a translated page uses its own language. |
+| `class` | none | Extra class, e.g. to theme it. |
+| slot | none | Text below that line. |
+
+Theme with the `--paperback-pile-*` properties at the top of the file. Reduced motion shows the finished pile.
 
 ## VhsPile
 

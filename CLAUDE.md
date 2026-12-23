@@ -386,10 +386,10 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 
 ## Tracker (/tracker/, #554)
 
-What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Three cards on
-top (the reusable `CardSwitch`), **🔒 Inspection Check**, **🐙 GitHub** and **🌐 Translation Trackers** (#650), pick what shows
+What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Four cards on
+top (the reusable `CardSwitch`), **🔒 Inspection Check**, **🐙 GitHub**, **🌐 Translation Trackers** (#650) and **🤖 Claude AI** (#658), pick what shows
 under them (Deo: cards instead of plain FastTabs; Inspection Check gets no FastTabs, GitHub gets four). A link to a card's
-panel (`#inspection-check`, `#github-tracker`, `#translation-trackers`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
+panel (`#inspection-check`, `#github-tracker`, `#translation-trackers`, `#claude-ai`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
 The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
 2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
 `/github-builds.json`, a few bytes the nightly deploy writes beside the GitHub trackers' copy (below). With no such file (a
@@ -428,6 +428,14 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
     `public/translation-tracker.json` (gitignored). This site's own numbers in it are the ones of the deploy before. Fetch
     Latest Info asks GitHub for the repo list (one call), then every site. The script and the component find and read the
     sites the same way: change them together.
+- **Claude AI** (`#claude-ai`, #658): how many tokens Deo uses with Claude in an average week, as paperbacks (`PaperbackPile`,
+  one per 100,000 tokens) over a `Receipt`. The numbers are in `content/claude-tokens/` (its README has the steps), worked
+  out at build time by `src/lib/claudeTokens.ts`.
+  - **Averages, never a running total** (Deo, 2026-12-23), under his words: "Rough averages based on metric analysis of
+    November and December 2026". A pull from other months needs new months there.
+  - **Work is a guesstimate, typed by hand** (`work.json`, with a photo as proof); never pull it. **Personal is a data pull**
+    of 30 days, run by Deo on his PC (`npm run claude-tokens`); until the first one the receipt says it's waiting.
+  - **The employer isn't named** on the site or in the repo: it's "work account".
 
 ## GitHub trackers (Tracker page, #526)
 

@@ -1,0 +1,7 @@
+{
+ "_about": "My work Claude account (#658): a guesstimate, not a data pull. perWeek is my own rough average; seen is the 7-day reading it rests on, from the photo in proof.",
+ "guesstimate": true,
+ "perWeek": { "total": 4000000000, "output": 10000000 },
+ "seen": { "on": "2026-12-23", "days": 7, "total": 4250000000, "output": 12000000, "models": { "Opus 5.5": 0.97, "Opus 5.6": 0.03 } },
+ "proof": "content/claude-tokens/2026-12-23-work-account-usage.jpg"
+}

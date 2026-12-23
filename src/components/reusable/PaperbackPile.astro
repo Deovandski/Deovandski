@@ -1,0 +1,386 @@
+---
+/**
+ * PaperbackPile: a number of AI tokens as a pile of paperbacks, one book per 100,000 tokens (about 75,000 words). Visitors
+ * pick what the pile holds (what the model wrote, or everything it read too), and the books fall from the top of the box and
+ * pile up. When there are too many books to draw they come in boxes of 100, then pallets of 10,000. VhsPile's sibling.
+ *
+ * Reusable on purpose: no imports, no site CSS needed, safe to use several times on a page.
+ * Copy this one file into any Astro project. See README.md in this folder.
+ *
+ *   <PaperbackPile
+ *     label="What's in the pile"
+ *     modes={[
+ *       { key: 'wrote', name: 'What it wrote', tokens: 10_000_000 },
+ *       { key: 'all', name: 'Everything it read, too', tokens: 4_000_000_000 },
+ *     ]}
+ *   >
+ *     <p>One paperback is 100,000 tokens.</p>
+ *   </PaperbackPile>
+ *
+ * Props:
+ *   modes    what the pile can hold: { key, name, tokens }. Required.
+ *   mode     key of the one picked at first. Default: the first one.
+ *   perBook  tokens in one paperback. Default: 100000.
+ *   label    legend of the picker (also read by screen readers). Default: "What's in the pile".
+ *   books, boxes, pallets  the line under the pile, by what is drawn; {tokens}, {books} and {n} (boxes or pallets) are filled in.
+ *   locale   for number formatting. Default: "en-US" (a translated page uses its own language).
+ *   Slot: text shown under the pile, below that line.
+ *
+ * Theming (CSS custom properties): --paperback-pile-height (default clamp(220px, 38vw, 360px)), --paperback-pile-accent
+ * (the picked button, default #39c5bb), --paperback-pile-text, --paperback-pile-muted, --paperback-pile-border,
+ * --paperback-pile-bg.
+ *
+ * Accessible: the picker is a group of radio buttons (arrow keys work), the picture has a text label, and the line under it is
+ * announced when the pick changes. People who prefer reduced motion see the finished pile with no falling.
+ */
+interface Mode {
+  key: string;
+  name: string;
+  tokens: number;
+}
+interface Props {
+  modes: Mode[];
+  mode?: string;
+  perBook?: number;
+  label?: string;
+  books?: string;
+  boxes?: string;
+  pallets?: string;
+  locale?: string;
+  class?: string;
+}
+
+const {
+  modes,
+  mode = modes[0].key,
+  perBook = 100_000,
+  label = "What's in the pile",
+  books = '{tokens} tokens: that’s {books} paperbacks.',
+  boxes = '{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.',
+  pallets = '{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.',
+  locale = 'en-US',
+  class: className,
+} = Astro.props;
+
+const uid = `paperback-pile-${Math.random().toString(36).slice(2, 8)}`;
+const picked = modes.find((m) => m.key === mode) ?? modes[0];
+// The words the script fills in. They live in the page so the site's translations reach them.
+const strings: Record<string, string> = { books, boxes, pallets };
+---
+
+<figure class:list={['paperback-pile', className]} data-modes={JSON.stringify(modes.map(({ key, tokens }) => ({ key, tokens })))} data-per-book={perBook} data-locale={locale}>
+  <div class="paperback-pile__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
+  <fieldset class="paperback-pile__modes">
+    <legend>{label}</legend>
+    {
+      modes.map((m) => (
+        <label>
+          <input type="radio" name={uid} value={m.key} checked={m.key === picked.key} />
+          <span>{m.name}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="paperback-pile__stage">
+    <canvas role="img" aria-label="A pile of paperbacks"></canvas>
+  </div>
+  <figcaption>
+    <p class="paperback-pile__summary" aria-live="polite"></p>
+    <slot />
+  </figcaption>
+</figure>
+
+<style>
+  .paperback-pile {
+    margin: 0;
+    color: var(--paperback-pile-text, inherit);
+  }
+  .paperback-pile__modes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
+  }
+  .paperback-pile__modes legend {
+    float: inline-start;
+    margin-inline-end: 0.4rem;
+    padding: 0;
+    color: var(--paperback-pile-muted, #9aa3b5);
+    font-size: 0.9em;
+  }
+  @media (max-width: 640px) {
+    .paperback-pile__modes legend {
+      float: none;
+      width: 100%;
+      margin: 0 0 0.35rem;
+    }
+  }
+  .paperback-pile__modes label {
+    position: relative;
+    cursor: pointer;
+  }
+  .paperback-pile__modes input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .paperback-pile__modes label > span {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--paperback-pile-border, rgba(190, 200, 209, 0.25));
+    border-radius: 999px;
+  }
+  .paperback-pile__modes input:checked + span {
+    border-color: var(--paperback-pile-accent, #39c5bb);
+    background: color-mix(in srgb, var(--paperback-pile-accent, #39c5bb) 18%, transparent);
+    color: var(--paperback-pile-accent, #39c5bb);
+    font-weight: 700;
+  }
+  .paperback-pile__modes input:focus-visible + span {
+    outline: 2px solid var(--paperback-pile-accent, #39c5bb);
+    outline-offset: 2px;
+  }
+  .paperback-pile__stage {
+    height: var(--paperback-pile-height, clamp(220px, 38vw, 360px));
+    border: 1px solid var(--paperback-pile-border, rgba(190, 200, 209, 0.15));
+    border-bottom: 6px solid #6b4a34;
+    border-radius: 14px;
+    background: var(--paperback-pile-bg, linear-gradient(180deg, rgba(7, 11, 31, 0.2), rgba(7, 11, 31, 0.6)));
+    overflow: hidden;
+  }
+  .paperback-pile__stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .paperback-pile figcaption {
+    margin-top: 0.75rem;
+  }
+  .paperback-pile__summary {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  // Every .paperback-pile on the page runs on its own: its own canvas, picker and animation.
+  type Mode = { key: string; tokens: number };
+  type Kind = 'books' | 'boxes' | 'pallets';
+  type Item = { x: number; y: number; rot: number; color: string; wide: number; spawn: number };
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COVERS = ['#39c5bb', '#e12885', '#bec8d1', '#137a7f', '#f0b95a', '#6f7fd8'];
+  const ASPECT = { books: 4.6, boxes: 1.5, pallets: 1.25 }; // width over height, seen from the side
+  const TALLEST = { books: 34, boxes: 64, pallets: 84 };
+  const MOST = 2000; // more than this to draw, and the next size up is used
+  const FALL = 520; // ms
+
+  // Seeded random numbers, so a pile looks the same every time it's drawn at a given size.
+  function random(seed: number) {
+    let s = seed % 2147483647 || 1;
+    return () => (s = (s * 16807) % 2147483647) / 2147483647;
+  }
+
+  function setup(pile: HTMLElement) {
+    const modes: Mode[] = JSON.parse(pile.dataset.modes!);
+    const perBook = Number(pile.dataset.perBook);
+    const words = (key: string) => pile.querySelector(`.paperback-pile__strings [data-k="${key}"]`)?.textContent ?? '';
+    // A translated copy of the page sets <html lang>; its numbers follow that language.
+    const pageLang = document.documentElement.lang;
+    const locale = pageLang && pageLang !== 'en' ? pageLang : pile.dataset.locale || 'en-US';
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+    const short = new Intl.NumberFormat(locale, { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 2 });
+    const stage = pile.querySelector<HTMLElement>('.paperback-pile__stage')!;
+    const canvas = stage.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const summary = pile.querySelector<HTMLElement>('.paperback-pile__summary')!;
+    const radios = Array.from(pile.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+    const settled = document.createElement('canvas'); // landed ones are drawn once, here
+    const sctx = settled.getContext('2d')!;
+
+    let mode = modes.find((m) => m.key === radios.find((r) => r.checked)?.value) ?? modes[0];
+    let W = 0;
+    let H = 0;
+    let w = 0;
+    let h = 0;
+    let kind: Kind = 'books';
+    let items: Item[] = [];
+    let landed = 0;
+    let start = 0;
+    let frame = 0;
+    let visible = false;
+
+    function count() {
+      const books = mode.tokens / perBook;
+      const [k, per]: [Kind, number] = books <= MOST ? ['books', 1] : books / 100 <= MOST ? ['boxes', 100] : ['pallets', 10_000];
+      return { books, kind: k, n: Math.max(1, Math.ceil(books / per)) };
+    }
+
+    // A heap: rows from the bottom, each a little narrower than the one below, at the largest size that fits them all.
+    function plan() {
+      const c = count();
+      kind = c.kind;
+      let rows: number[] = [];
+      for (h = Math.min(TALLEST[kind], H / 4); h > 1.5; h *= 0.95) {
+        w = h * ASPECT[kind];
+        rows = [];
+        let left = c.n;
+        const base = Math.max(1, Math.floor((W * 0.94) / (w * 1.04)));
+        const most = Math.floor((H * 0.92) / h);
+        for (let i = 0; left > 0 && i < most; i++) {
+          const k = Math.max(1, Math.min(left, Math.round(base * (1 - 0.8 * Math.pow(i / most, 1.6)))));
+          rows.push(k);
+          left -= k;
+        }
+        if (!left) break;
+      }
+      const rnd = random(c.n * 7919 + 7);
+      const tilt = kind === 'books' ? 0.09 : 0.04;
+      items = rows.flatMap((k, i) =>
+        Array.from({ length: k }, (_, j) => ({
+          x: W / 2 + (j - (k - 1) / 2) * w * 1.04 + (rnd() - 0.5) * w * 0.1,
+          y: H - h * (i + 0.5),
+          rot: (rnd() - 0.5) * tilt,
+          color: COVERS[Math.floor(rnd() * COVERS.length)],
+          wide: 0.84 + rnd() * 0.16,
+          spawn: 0,
+        })),
+      );
+      const span = Math.min(2600, 400 + items.length * 9);
+      items.forEach((it, i) => (it.spawn = (i / items.length) * span));
+    }
+
+    function draw(c: CanvasRenderingContext2D, it: Item, y: number, turn = 1) {
+      c.save();
+      c.translate(it.x, y);
+      c.rotate(it.rot * turn);
+      if (kind === 'books') {
+        // A paperback on its side: the cover, its shaded lower half, two bands and a title on the spine.
+        const bw = w * it.wide;
+        c.fillStyle = it.color;
+        c.fillRect(-bw / 2, -h / 2, bw, h * 0.94);
+        c.fillStyle = 'rgba(0, 0, 0, 0.25)';
+        c.fillRect(-bw / 2, h * 0.2, bw, h * 0.24);
+        c.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        c.fillRect(-bw * 0.4, -h / 2, bw * 0.03, h * 0.94);
+        c.fillRect(bw * 0.37, -h / 2, bw * 0.03, h * 0.94);
+        if (h > 7) c.fillRect(-bw * 0.22, -h * 0.14, bw * 0.4, h * 0.13);
+      } else if (kind === 'boxes') {
+        // A cardboard box with a strip of tape.
+        c.fillStyle = '#b98a55';
+        c.fillRect(-w / 2, -h / 2, w, h * 0.96);
+        c.fillStyle = '#8d6538';
+        c.fillRect(-w / 2, h * 0.2, w, h * 0.26);
+        c.fillStyle = '#e9d3ad';
+        c.fillRect(-w * 0.07, -h / 2, w * 0.14, h * 0.7);
+      } else {
+        // Two by two boxes, wrapped, on a wooden pallet.
+        c.fillStyle = '#b98a55';
+        c.fillRect(-w * 0.46, -h / 2, w * 0.92, h * 0.82);
+        c.fillStyle = '#8d6538';
+        c.fillRect(-w * 0.01, -h / 2, w * 0.02, h * 0.82);
+        c.fillRect(-w * 0.46, -h * 0.1, w * 0.92, h * 0.03);
+        c.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        c.fillRect(-w * 0.46, -h * 0.36, w * 0.92, h * 0.12);
+        c.fillStyle = '#6b4a34';
+        c.fillRect(-w / 2, h * 0.34, w, h * 0.06);
+        for (const x of [-0.5, -0.07, 0.36]) c.fillRect(w * x, h * 0.4, w * 0.14, h * 0.08);
+      }
+      c.restore();
+    }
+
+    function measure() {
+      W = stage.clientWidth;
+      H = stage.clientHeight;
+      if (!W || !H) return false;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      for (const [cv, c] of [[canvas, ctx], [settled, sctx]] as const) {
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      return true;
+    }
+
+    function still() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!measure()) return;
+      plan();
+      for (const it of items) draw(ctx, it, it.y);
+    }
+
+    function tick(now: number) {
+      const elapsed = now - start;
+      while (landed < items.length && elapsed >= items[landed].spawn + FALL) {
+        const it = items[landed++];
+        draw(sctx, it, it.y);
+      }
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(settled, 0, 0, W, H);
+      for (let i = landed; i < items.length; i++) {
+        const p = (elapsed - items[i].spawn) / FALL;
+        if (p < 0) break;
+        draw(ctx, items[i], -h + (items[i].y + h) * p * p, p); // falls faster and faster, like gravity
+      }
+      frame = landed < items.length ? requestAnimationFrame(tick) : 0;
+    }
+
+    function play() {
+      if (reduced) return still();
+      cancelAnimationFrame(frame);
+      if (!measure()) return;
+      plan();
+      landed = 0;
+      start = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function updateText() {
+      const c = count();
+      const text = words(c.kind)
+        .replace('{tokens}', short.format(mode.tokens))
+        .replace('{books}', nf.format(Math.ceil(c.books)))
+        .replace('{n}', nf.format(c.n));
+      summary.textContent = text;
+      canvas.setAttribute('aria-label', text);
+    }
+
+    for (const r of radios) {
+      r.addEventListener('change', () => {
+        if (!r.checked) return;
+        mode = modes.find((m) => m.key === r.value) ?? mode;
+        updateText();
+        play();
+      });
+    }
+    updateText();
+
+    // Falls every time the pile comes into view (opening its card, scrolling to it).
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting && !visible) play();
+        visible = e.isIntersecting;
+      }
+    }).observe(stage);
+
+    // A new width means new sizes: redraw the finished pile (or restart a fall in progress).
+    let lastW = 0;
+    new ResizeObserver(() => {
+      const now = stage.clientWidth;
+      if (!now || Math.abs(now - lastW) < 2) return;
+      const first = lastW === 0;
+      lastW = now;
+      if (first) return;
+      if (frame) play();
+      else still();
+    }).observe(stage);
+  }
+
+  document.querySelectorAll<HTMLElement>('.paperback-pile').forEach(setup);
+</script>
