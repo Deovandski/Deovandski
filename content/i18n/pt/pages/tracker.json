@@ -1,4 +1,8 @@
 {
+ "003411908f99": {
+  "en": "TOKENS",
+  "t": "TOKENS"
+ },
  "01aa5237237d": {
   "en": "Open the repo",
   "t": "Abrir o repositório"
@@ -15,9 +19,17 @@
   "en": "Merged",
   "t": "Mesclado"
  },
+ "0e0c6d0c3a10": {
+  "en": "My PC",
+  "t": "Meu PC"
+ },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
   "t": "🔒 Checagem de inspeção"
+ },
+ "0f934e6dbc15": {
+  "en": "A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.",
+  "t": "Um livro de bolso aqui tem cerca de 75.000 palavras. O total é muito maior porque o Claude relê a conversa inteira a cada passo, e cada leitura conta."
  },
  "112951c43696": {
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
@@ -30,6 +42,10 @@
  "15a4d3162cdc": {
   "en": "built {when}",
   "t": "compilado {when}"
+ },
+ "17d452fe43d4": {
+  "en": "What Claude wrote",
+  "t": "O que o Claude escreveu"
  },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
@@ -95,6 +111,14 @@
   "en": "\nUndo\n",
   "t": "Desfazer"
  },
+ "3a6cb581cca0": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">De onde vem.</strong> Minha conta de trabalho é um chute a partir do painel de uso dela (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">a prova</a>). Minha conta pessoal trabalha quase toda na nuvem: é o painel de uso de cada um dos meus cinco projetos no Claude, somados em 23 de dezembro para a semana. O resto dela é uma <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">importação de dados</a> de 30 dias do Claude Code no meu PC. Os projetos que apaguei e as conversas no claude.ai não entram."
+ },
+ "3bdcc961faa8": {
+  "en": "{tokens} tokens: that’s {books} paperbacks.",
+  "t": "{tokens} tokens: são {books} livros de bolso."
+ },
  "3e44c920427e": {
   "en": "Switch",
   "t": "Interruptor"
@@ -114,6 +138,14 @@
  "417901e460cc": {
   "en": "No pull request",
   "t": "Sem pull request"
+ },
+ "424d6271c742": {
+  "en": "A pile of paperbacks",
+  "t": "Uma pilha de livros de bolso"
+ },
+ "4366f37c44b1": {
+  "en": "Average US home, days",
+  "t": "Casa média nos EUA, em dias"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -143,6 +175,14 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Forno: </span>Ligado"
  },
+ "49dfa075131c": {
+  "en": " My tokens in an average week, as paperbacks ",
+  "t": "Meus tokens em uma semana média, em livros de bolso"
+ },
+ "4a809230ed07": {
+  "en": "How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.",
+  "t": "Quanto Claude eu gasto em uma semana média, no trabalho e em casa, se cada 100.000 tokens fossem um livro de bolso."
+ },
  "4bddfc727b04": {
   "en": "not compared",
   "t": "não comparado"
@@ -163,17 +203,33 @@
   "en": "Translation Trackers",
   "t": "Rastreadores de tradução"
  },
+ "5969fb0337e3": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.",
+  "t": "{tokens} tokens: são {books} livros de bolso, em {n} paletes de 10.000."
+ },
  "59e709f274b1": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
   "t": "Da cópia noturna, feita {when}. Buscar informações mais recentes consulta o GitHub ao vivo."
+ },
+ "5d050f703056": {
+  "en": "Every repo added together, from the first commit on",
+  "t": "Todos os repositórios somados, desde o primeiro commit"
  },
  "5d35a045c005": {
   "en": "{n} without a pull request",
   "t": "{n} sem pull request"
  },
+ "5df48d160590": {
+  "en": "Tokens a week",
+  "t": "Tokens por semana"
+ },
  "5df94babefce": {
   "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
   "t": "A média de tradução de todos os meus sites de uma vez. Ele percorre meus repositórios, fica com todo site traduzido do mesmo jeito que este e pergunta a cada um quanto do inglês já tem tradução. Abra um site para ver os idiomas dele."
+ },
+ "5f9085be769c": {
+  "en": "Personal account",
+  "t": "Conta pessoal"
  },
  "6107c0e91078": {
   "en": "No branches besides main anywhere.",
@@ -199,6 +255,10 @@
   "en": "Grabbed",
   "t": "Peguei"
  },
+ "6fba92eed0ea": {
+  "en": "260 kWh",
+  "t": "260 kWh"
+ },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
   "t": "Da cópia noturna, feita {when}. Buscar informações mais recentes pergunta a cada site ao vivo."
@@ -210,6 +270,10 @@
  "73a4c3f9713f": {
   "en": "even with {base}",
   "t": "igual a {base}"
+ },
+ "750aced444c1": {
+  "en": "An average week",
+  "t": "Uma semana média"
  },
  "7d5cbe3e2897": {
   "en": " Builds, issues and pull requests, and branches, live ",
@@ -230,6 +294,10 @@
  "8016d93653ff": {
   "en": "Which tracker",
   "t": "Qual rastreador"
+ },
+ "81454f31138c": {
+  "en": "Cloud projects",
+  "t": "Projetos na nuvem"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
@@ -267,9 +335,17 @@
   "en": "{repos} repos, main branch of each",
   "t": "{repos} repositórios, branch principal de cada um"
  },
+ "94f919a9bdc1": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Average devs.</strong> Companies pay <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Devs médios.</strong> As empresas pagam <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">cerca de US$ 13 por desenvolvedor por dia ativo</a> pelo Claude Code. Calculei meus tokens pelos preços de tabela do Opus, usando o mais barato para tudo o que ele leu, e dividi por cinco desses dias."
+ },
  "96b50f9cf5d7": {
   "en": "Which checklist",
   "t": "Qual checklist"
+ },
+ "9bdba0e24217": {
+  "en": "Everything it read, too",
+  "t": "Tudo o que ele leu também"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
@@ -303,9 +379,17 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} às {time}"
  },
+ "a9c78d35ba81": {
+  "en": "Electricity, about",
+  "t": "Eletricidade, cerca de"
+ },
  "af30df6e8915": {
   "en": "{n} ahead",
   "t": "{n} à frente"
+ },
+ "b1c02877b3e3": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.",
+  "t": "Os rastreadores de Deovandski: os checklists de Saindo, Academia de manhã e Dormir para as portas, o gato Peeta, o forno, uma luz, a garagem e a água dele; os builds do branch principal dos repositórios dele no GitHub, as issues abertas com os pull requests que as fecham e os branches; quanto de cada site dele está traduzido; e quantos tokens ele usa com o Claude."
  },
  "b2bc0c005f30": {
   "en": "Checked",
@@ -343,6 +427,10 @@
   "en": "Before I go out, hit the gym or go to sleep",
   "t": "Antes de sair, de ir à academia ou de dormir"
  },
+ "bb5124f3b5eb": {
+  "en": "Average devs, about",
+  "t": "Devs médios, cerca de"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "Forno"
@@ -350,6 +438,10 @@
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Porta da entrada principal: </span>Destrancada"
+ },
+ "bf45ed3f78f5": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from 110 to 500 kWh, going by <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh a year</a>.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Eletricidade.</strong> Ninguém publica quanto um token consome, então fica em algum ponto entre 110 e 500 kWh, segundo <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">a estimativa de Zeke Hausfather para o próprio uso do Claude Code</a>. Uma casa média nos EUA gasta <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10.791 kWh por ano</a>."
  },
  "c214b202220f": {
   "en": "🔀 GitHub Issue/PR Tracker",
@@ -362,6 +454,10 @@
  "c5f25fd23fa2": {
   "en": "{n} without one yet",
   "t": "{n} ainda sem"
+ },
+ "c75ebc49602e": {
+  "en": "Rough averages based on metric analysis of November and December 2026.",
+  "t": "Médias aproximadas, com base na análise das métricas de novembro e dezembro de 2026."
  },
  "c78e14d85007": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
@@ -379,6 +475,10 @@
   "en": "Every branch besides main, ahead and behind",
   "t": "Todo branch além do main, à frente e atrás"
  },
+ "ceae455e8b41": {
+  "en": "Work account (guesstimate)",
+  "t": "Conta de trabalho (chute)"
+ },
  "d08b5c22225e": {
   "en": "🚦 GitHub Build Tracker",
   "t": "🚦 Rastreador de builds do GitHub"
@@ -391,6 +491,10 @@
   "en": "Hold and drag to the end",
   "t": "Segure e arraste até o fim"
  },
+ "d3244a3e8fb0": {
+  "en": "\nMy repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "Meus repositórios, direto do GitHub: três rastreadores ao vivo e depois a Central de comando, com a visão geral. Abra um rastreador, aperte Buscar informações mais recentes e veja as chamadas saindo."
+ },
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 Saindo"
@@ -398,6 +502,14 @@
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "Ontem"
+ },
+ "dc1da68958f2": {
+  "en": "Written by Claude",
+  "t": "Escritos pelo Claude"
+ },
+ "deb1288d5aa0": {
+  "en": "What's in the pile",
+  "t": "O que tem na pilha"
  },
  "df4603bbe9d0": {
   "en": "Passing",
@@ -422,6 +534,10 @@
  "ec809dd7f18a": {
   "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
   "t": "A última execução de cada workflow no branch principal de cada repositório. O cartão no topo fica vermelho, e lista as execuções que falharam, quando algum branch principal está quebrado."
+ },
+ "ec9131542427": {
+  "en": "Claude AI",
+  "t": "Claude AI"
  },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
@@ -451,8 +567,16 @@
   "en": "{n} languages",
   "t": "{n} idiomas"
  },
+ "fa5da6ea6b0b": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
+  "t": "{tokens} tokens: são {books} livros de bolso, em {n} caixas de 100."
+ },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
   "t": "Porta da entrada principal: Destrancada → Trancada"
+ },
+ "fecf633438bf": {
+  "en": "🛰️ GitHub Mission Control",
+  "t": "🛰️ Central de comando do GitHub"
  }
 }

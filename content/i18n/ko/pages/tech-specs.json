@@ -139,6 +139,10 @@
   "en": "Back to the branch",
   "t": "브랜치로 돌아가기"
  },
+ "15c360ec2ea8": {
+  "en": "\nFeeds  <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "쓰이는 곳 <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">트래커</a>"
+ },
  "1609baf838e7": {
   "en": "How an English page becomes 14 more",
   "t": "영어 페이지 하나가 14개로 늘어나는 과정"
@@ -270,6 +274,10 @@
  "2fc97207e2d9": {
   "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
   "t": "홈페이지의 하늘이 제일 바쁩니다. 더 많이 반짝이고, 몇몇 별은 가장 밝을 때 번쩍이고, 가끔 별똥별도 지나갑니다. 탭을 열면 읽는 데 방해가 되지 않게 확 느려집니다. 게임을 하거나 생존 가이드를 읽으면 완전히 멈춰서, 게임이 CPU를 통째로 씁니다."
+ },
+ "30a22e7d7977": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.",
+  "t": "GitHub 미션 컨트롤은 숫자를 별도 파일에 보관하니까, 워커가 그 파일도 트래커와 함께 저장해."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -815,6 +823,10 @@
   "en": "Is the page 90% translated?",
   "t": "페이지가 90% 번역됐어?"
  },
+ "961632a32cff": {
+  "en": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
+  "t": "Claude Code가 내 PC에 30일 동안 보관하는 세션 파일 (개인 계정. 클라우드 프로젝트는 손으로 더했고, 업무 계정은 어림짐작이야)"
+ },
  "9630dd8694fe": {
   "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
   "t": "내 Google 지도 리뷰와 사진, takeout.google.com에서 (Maps + Maps (your places))"
@@ -822,6 +834,10 @@
  "97211a888812": {
   "en": "What",
   "t": "항목"
+ },
+ "9821d94687b9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "난 아키텍트고, 타이핑은 Claude Code가 많이 해. 모든 변경은 내가 직접 읽고 병합하는 풀 리퀘스트를 거치고, Claude가 작업한 커밋에는 전부 그렇게 적혀 있어(Co-Authored-By: Claude). 트래커 페이지의 미션 컨트롤이 그걸 셀 수 있는 이유야. Claude가 따르는 규칙은 저장소의 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>에 있으니까, 그것도 공개돼 있어. 풀 리퀘스트가 내게 오기 전에 Claude는 자기 작업을 리뷰해: 같은 규칙(그리고 <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>)에 비춰 변경을 확인하는 코드 리뷰와, 사이트를 빌드해서 모든 페이지의 무게를 재는 성능 점검. 아이디어와 버그는 <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>로 환영해. 내 <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a>에는 모든 저장소에서 아직 열려 있거나, 리뷰 중이거나, 빌드가 실패한 것이 전부 나와."
  },
  "98d79d85bc92": {
   "en": "Last pulled",
@@ -894,6 +910,10 @@
  "a3f4319eb5dd": {
   "en": "A change on a branch",
   "t": "브랜치의 변경"
+ },
+ "a41dd7e4ffa0": {
+  "en": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+  "t": "최근 30일을 평균 한 주로: 모델과 종류별 토큰 (입력, 출력, 캐시 쓰기, 캐시 읽기)"
  },
  "a4cadc581d1f": {
   "en": "Already saved?",
@@ -1131,6 +1151,10 @@
   "en": "Reusable components",
   "t": "재사용 컴포넌트"
  },
+ "cd92f5362dc9": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude tokens ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude 토큰"
+ },
  "ce39a49c8d06": {
   "en": "Build it so others can copy it",
   "t": "다른 사람도 복사할 수 있게 만들기"
@@ -1239,6 +1263,10 @@
   "en": "on GitHub, most of them opened through Claude",
   "t": "GitHub에서, 대부분 Claude를 통해 생성"
  },
+ "da063ce85837": {
+  "en": "the most seconds left on each day you cleared, and games played",
+  "t": "끝낸 날마다 가장 많이 남긴 초와 플레이한 횟수"
+ },
  "dbea81f26b2f": {
   "en": "The game itself",
   "t": "게임 자체"
@@ -1331,6 +1359,10 @@
   "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
   "t": "다른 언어로 읽고 있어? 워커는 같은 페이지를 네 언어로도 보관해. 한 번도 저장되지 않은 페이지라면 브라우저 오류 페이지 대신 영어 사본이 나와."
  },
+ "f3ccdf790282": {
+  "en": "\nFeeds  <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "쓰이는 곳 <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">트래커</a>"
+ },
  "f4ccb030d473": {
   "en": "Node scripts",
   "t": "Node 스크립트"
@@ -1394,6 +1426,10 @@
  "fca93a865483": {
   "en": "the page, its styles, the tree and the throne photo",
   "t": "페이지, 그 스타일, 트리, 그리고 왕좌 사진"
+ },
+ "fd061f51fd82": {
+  "en": "prompts, answers, project names, file paths, single days",
+  "t": "프롬프트, 답변, 프로젝트 이름, 파일 경로, 하루 단위 숫자"
  },
  "fda78f41d192": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",

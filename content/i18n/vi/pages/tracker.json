@@ -1,4 +1,8 @@
 {
+ "003411908f99": {
+  "en": "TOKENS",
+  "t": "TOKENS"
+ },
  "01aa5237237d": {
   "en": "Open the repo",
   "t": "Mở repo"
@@ -15,9 +19,17 @@
   "en": "Merged",
   "t": "Đã merge"
  },
+ "0e0c6d0c3a10": {
+  "en": "My PC",
+  "t": "PC của tôi"
+ },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
   "t": "🔒 Kiểm tra định kỳ"
+ },
+ "0f934e6dbc15": {
+  "en": "A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.",
+  "t": "Một cuốn sách bìa mềm ở đây khoảng 75.000 từ. Tổng số lớn hơn nhiều vì ở mỗi bước Claude lại đọc lại toàn bộ cuộc trò chuyện, và lần đọc nào cũng được tính."
  },
  "112951c43696": {
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
@@ -30,6 +42,10 @@
  "15a4d3162cdc": {
   "en": "built {when}",
   "t": "build {when}"
+ },
+ "17d452fe43d4": {
+  "en": "What Claude wrote",
+  "t": "Phần Claude viết"
  },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
@@ -95,6 +111,14 @@
   "en": "\nUndo\n",
   "t": "Hoàn tác"
  },
+ "3a6cb581cca0": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Số liệu từ đâu ra.</strong> Tài khoản công việc của tôi chỉ là ước chừng từ bảng mức sử dụng (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">bằng chứng</a>). Tài khoản cá nhân của tôi chủ yếu làm việc trên đám mây: đó là bảng mức sử dụng của từng dự án trong năm dự án Claude của tôi, cộng lại hôm 23 tháng 12 cho cả tuần. Phần còn lại là <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">dữ liệu lấy về</a> từ 30 ngày dùng Claude Code trên PC của tôi. Những dự án tôi đã xóa và các cuộc trò chuyện trên claude.ai không nằm trong đó."
+ },
+ "3bdcc961faa8": {
+  "en": "{tokens} tokens: that’s {books} paperbacks.",
+  "t": "{tokens} token: bằng {books} cuốn sách bìa mềm."
+ },
  "3e44c920427e": {
   "en": "Switch",
   "t": "Công tắc"
@@ -114,6 +138,14 @@
  "417901e460cc": {
   "en": "No pull request",
   "t": "Không có pull request"
+ },
+ "424d6271c742": {
+  "en": "A pile of paperbacks",
+  "t": "Một chồng sách bìa mềm"
+ },
+ "4366f37c44b1": {
+  "en": "Average US home, days",
+  "t": "Hộ gia đình Mỹ trung bình, số ngày"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -143,6 +175,14 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Lò nướng: </span>Bật"
  },
+ "49dfa075131c": {
+  "en": " My tokens in an average week, as paperbacks ",
+  "t": "Token của tôi trong một tuần trung bình, quy ra sách bìa mềm"
+ },
+ "4a809230ed07": {
+  "en": "How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.",
+  "t": "Tôi dùng bao nhiêu Claude trong một tuần trung bình, ở chỗ làm và ở nhà, nếu cứ 100.000 token là một cuốn sách bìa mềm."
+ },
  "4bddfc727b04": {
   "en": "not compared",
   "t": "chưa so sánh"
@@ -163,17 +203,33 @@
   "en": "Translation Trackers",
   "t": "Trình theo dõi bản dịch"
  },
+ "5969fb0337e3": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.",
+  "t": "{tokens} token: bằng {books} cuốn sách bìa mềm, xếp trên {n} pallet 10.000 cuốn."
+ },
  "59e709f274b1": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
   "t": "Từ bản sao hằng đêm, tạo lúc {when}. Lấy thông tin mới nhất sẽ hỏi trực tiếp GitHub."
+ },
+ "5d050f703056": {
+  "en": "Every repo added together, from the first commit on",
+  "t": "Mọi repo cộng lại, từ commit đầu tiên"
  },
  "5d35a045c005": {
   "en": "{n} without a pull request",
   "t": "{n} không có pull request"
  },
+ "5df48d160590": {
+  "en": "Tokens a week",
+  "t": "Token mỗi tuần"
+ },
  "5df94babefce": {
   "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
   "t": "Mức dịch trung bình của mọi trang của tôi trong một lần xem. Nó duyệt qua các repo của tôi, giữ lại mọi trang được dịch theo cách của trang này, rồi hỏi từng trang xem bao nhiêu phần tiếng Anh đã có bản dịch. Mở một trang để xem các ngôn ngữ của nó."
+ },
+ "5f9085be769c": {
+  "en": "Personal account",
+  "t": "Tài khoản cá nhân"
  },
  "6107c0e91078": {
   "en": "No branches besides main anywhere.",
@@ -199,6 +255,10 @@
   "en": "Grabbed",
   "t": "Đã lấy"
  },
+ "6fba92eed0ea": {
+  "en": "260 kWh",
+  "t": "260 kWh"
+ },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
   "t": "Từ bản sao hằng đêm, tạo lúc {when}. Lấy thông tin mới nhất sẽ hỏi trực tiếp mọi trang."
@@ -210,6 +270,10 @@
  "73a4c3f9713f": {
   "en": "even with {base}",
   "t": "ngang với {base}"
+ },
+ "750aced444c1": {
+  "en": "An average week",
+  "t": "Một tuần trung bình"
  },
  "7d5cbe3e2897": {
   "en": " Builds, issues and pull requests, and branches, live ",
@@ -230,6 +294,10 @@
  "8016d93653ff": {
   "en": "Which tracker",
   "t": "Trình theo dõi nào"
+ },
+ "81454f31138c": {
+  "en": "Cloud projects",
+  "t": "Dự án trên đám mây"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
@@ -267,9 +335,17 @@
   "en": "{repos} repos, main branch of each",
   "t": "{repos} repo, nhánh chính của mỗi repo"
  },
+ "94f919a9bdc1": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Average devs.</strong> Companies pay <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Lập trình viên trung bình.</strong> Các công ty trả <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">khoảng 13 đô la cho mỗi lập trình viên mỗi ngày làm việc</a> cho Claude Code. Tôi tính token của mình theo giá niêm yết của Opus, lấy mức rẻ nhất cho mọi thứ Claude đọc, rồi chia cho năm ngày như vậy."
+ },
  "96b50f9cf5d7": {
   "en": "Which checklist",
   "t": "Danh sách nào"
+ },
+ "9bdba0e24217": {
+  "en": "Everything it read, too",
+  "t": "Cả những gì Claude đọc"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
@@ -303,9 +379,17 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} lúc {time}"
  },
+ "a9c78d35ba81": {
+  "en": "Electricity, about",
+  "t": "Điện, khoảng"
+ },
  "af30df6e8915": {
   "en": "{n} ahead",
   "t": "trước {n}"
+ },
+ "b1c02877b3e3": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.",
+  "t": "Các trình theo dõi của Deovandski: danh sách kiểm tra khi ra ngoài, khi đi tập gym buổi sáng và khi đi ngủ cho các cửa, mèo Peeta, lò nướng, một bóng đèn, gara và nước uống của anh, cùng các build trên nhánh chính của các repo GitHub, các issue đang mở với pull request đóng chúng, các nhánh, mức độ dịch của từng trang của anh, và số token anh dùng với Claude."
  },
  "b2bc0c005f30": {
   "en": "Checked",
@@ -343,6 +427,10 @@
   "en": "Before I go out, hit the gym or go to sleep",
   "t": "Trước khi ra ngoài, đi tập gym hoặc đi ngủ"
  },
+ "bb5124f3b5eb": {
+  "en": "Average devs, about",
+  "t": "Lập trình viên trung bình, khoảng"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "Lò nướng"
@@ -350,6 +438,10 @@
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Cửa chính: </span>Chưa khóa"
+ },
+ "bf45ed3f78f5": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from 110 to 500 kWh, going by <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh a year</a>.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Điện.</strong> Không ai công bố một token tốn bao nhiêu điện, nên con số nằm đâu đó từ 110 đến 500 kWh, theo <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">ước tính của Zeke Hausfather cho việc dùng Claude Code của chính ông</a>. Một hộ gia đình Mỹ trung bình dùng <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10.791 kWh mỗi năm</a>."
  },
  "c214b202220f": {
   "en": "🔀 GitHub Issue/PR Tracker",
@@ -362,6 +454,10 @@
  "c5f25fd23fa2": {
   "en": "{n} without one yet",
   "t": "{n} chưa có"
+ },
+ "c75ebc49602e": {
+  "en": "Rough averages based on metric analysis of November and December 2026.",
+  "t": "Số trung bình ước lượng, dựa trên phân tích số liệu tháng 11 và tháng 12 năm 2026."
  },
  "c78e14d85007": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
@@ -379,6 +475,10 @@
   "en": "Every branch besides main, ahead and behind",
   "t": "Mọi nhánh ngoài main, đi trước và tụt sau"
  },
+ "ceae455e8b41": {
+  "en": "Work account (guesstimate)",
+  "t": "Tài khoản công việc (ước chừng)"
+ },
  "d08b5c22225e": {
   "en": "🚦 GitHub Build Tracker",
   "t": "🚦 Trình theo dõi build GitHub"
@@ -391,6 +491,10 @@
   "en": "Hold and drag to the end",
   "t": "Giữ và kéo hết cỡ"
  },
+ "d3244a3e8fb0": {
+  "en": "\nMy repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "Các repo của tôi, lấy thẳng từ GitHub: ba trình theo dõi trực tiếp, rồi đến Trung tâm điều khiển để nhìn toàn cảnh. Mở một trình theo dõi, nhấn Lấy thông tin mới nhất và xem các lượt gọi được gửi đi."
+ },
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 Ra ngoài"
@@ -398,6 +502,14 @@
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "Hôm qua"
+ },
+ "dc1da68958f2": {
+  "en": "Written by Claude",
+  "t": "Do Claude viết"
+ },
+ "deb1288d5aa0": {
+  "en": "What's in the pile",
+  "t": "Trong chồng sách có gì"
  },
  "df4603bbe9d0": {
   "en": "Passing",
@@ -422,6 +534,10 @@
  "ec809dd7f18a": {
   "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
   "t": "Lần chạy mới nhất của mọi workflow trên nhánh chính của mỗi repo. Thẻ ở trên cùng chuyển sang đỏ và liệt kê các lần chạy thất bại khi có nhánh chính nào bị hỏng."
+ },
+ "ec9131542427": {
+  "en": "Claude AI",
+  "t": "Claude AI"
  },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
@@ -451,8 +567,16 @@
   "en": "{n} languages",
   "t": "{n} ngôn ngữ"
  },
+ "fa5da6ea6b0b": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
+  "t": "{tokens} token: bằng {books} cuốn sách bìa mềm, xếp trong {n} thùng 100 cuốn."
+ },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
   "t": "Cửa chính: Chưa khóa → Đã khóa"
+ },
+ "fecf633438bf": {
+  "en": "🛰️ GitHub Mission Control",
+  "t": "🛰️ Trung tâm điều khiển GitHub"
  }
 }

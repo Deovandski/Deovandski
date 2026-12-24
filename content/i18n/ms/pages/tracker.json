@@ -1,4 +1,8 @@
 {
+ "003411908f99": {
+  "en": "TOKENS",
+  "t": "TOKENS"
+ },
  "01aa5237237d": {
   "en": "Open the repo",
   "t": "Buka repo"
@@ -15,9 +19,17 @@
   "en": "Merged",
   "t": "Digabungkan"
  },
+ "0e0c6d0c3a10": {
+  "en": "My PC",
+  "t": "PC saya"
+ },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
   "t": "🔒 Semakan pemeriksaan"
+ },
+ "0f934e6dbc15": {
+  "en": "A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.",
+  "t": "Sebuah buku kulit nipis di sini kira-kira 75,000 patah perkataan. Jumlahnya jauh lebih besar kerana Claude membaca semula seluruh perbualan pada setiap langkah, dan setiap bacaan dikira."
  },
  "112951c43696": {
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
@@ -30,6 +42,10 @@
  "15a4d3162cdc": {
   "en": "built {when}",
   "t": "dibina {when}"
+ },
+ "17d452fe43d4": {
+  "en": "What Claude wrote",
+  "t": "Yang ditulis Claude"
  },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
@@ -95,6 +111,14 @@
   "en": "\nUndo\n",
   "t": "Buat asal"
  },
+ "3a6cb581cca0": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Dari mana asalnya.</strong> Akaun kerja saya hanya anggaran kasar daripada panel penggunaannya (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">buktinya</a>). Akaun peribadi saya kebanyakannya bekerja di awan: itu panel penggunaan bagi setiap satu daripada lima projek Claude saya, dijumlahkan pada 23 Disember untuk minggu itu. Selebihnya ialah <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">pengambilan data</a> 30 hari Claude Code di PC saya. Projek yang saya padam dan sembang di claude.ai tidak termasuk."
+ },
+ "3bdcc961faa8": {
+  "en": "{tokens} tokens: that’s {books} paperbacks.",
+  "t": "{tokens} token: bersamaan {books} buku kulit nipis."
+ },
  "3e44c920427e": {
   "en": "Switch",
   "t": "Suis"
@@ -114,6 +138,14 @@
  "417901e460cc": {
   "en": "No pull request",
   "t": "Tiada pull request"
+ },
+ "424d6271c742": {
+  "en": "A pile of paperbacks",
+  "t": "Selonggok buku kulit nipis"
+ },
+ "4366f37c44b1": {
+  "en": "Average US home, days",
+  "t": "Rumah purata di AS, dalam hari"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -143,6 +175,14 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Ketuhar: </span>Hidup"
  },
+ "49dfa075131c": {
+  "en": " My tokens in an average week, as paperbacks ",
+  "t": "Token saya dalam seminggu purata, sebagai buku kulit nipis"
+ },
+ "4a809230ed07": {
+  "en": "How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.",
+  "t": "Berapa banyak Claude yang saya habiskan dalam seminggu purata, di tempat kerja dan di rumah, jika setiap 100,000 token ialah sebuah buku kulit nipis."
+ },
  "4bddfc727b04": {
   "en": "not compared",
   "t": "tidak dibandingkan"
@@ -163,17 +203,33 @@
   "en": "Translation Trackers",
   "t": "Penjejak Terjemahan"
  },
+ "5969fb0337e3": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.",
+  "t": "{tokens} token: bersamaan {books} buku kulit nipis, di atas {n} palet berisi 10,000."
+ },
  "59e709f274b1": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
   "t": "Daripada salinan malam, diambil {when}. Ambil Maklumat Terkini bertanya kepada GitHub secara langsung."
+ },
+ "5d050f703056": {
+  "en": "Every repo added together, from the first commit on",
+  "t": "Semua repo dijumlahkan, dari commit pertama"
  },
  "5d35a045c005": {
   "en": "{n} without a pull request",
   "t": "{n} tanpa pull request"
  },
+ "5df48d160590": {
+  "en": "Tokens a week",
+  "t": "Token seminggu"
+ },
  "5df94babefce": {
   "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
   "t": "Purata terjemahan semua laman saya sekali gus. Ia meneliti repo saya, menyimpan setiap laman yang diterjemah seperti laman ini, dan bertanya kepada setiap satu berapa banyak bahasa Inggerisnya sudah ada terjemahan. Buka satu laman untuk melihat bahasanya."
+ },
+ "5f9085be769c": {
+  "en": "Personal account",
+  "t": "Akaun peribadi"
  },
  "6107c0e91078": {
   "en": "No branches besides main anywhere.",
@@ -199,6 +255,10 @@
   "en": "Grabbed",
   "t": "Sudah diambil"
  },
+ "6fba92eed0ea": {
+  "en": "260 kWh",
+  "t": "260 kWh"
+ },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
   "t": "Daripada salinan malam, diambil {when}. Ambil Maklumat Terkini bertanya kepada setiap laman secara langsung."
@@ -210,6 +270,10 @@
  "73a4c3f9713f": {
   "en": "even with {base}",
   "t": "sama dengan {base}"
+ },
+ "750aced444c1": {
+  "en": "An average week",
+  "t": "Seminggu purata"
  },
  "7d5cbe3e2897": {
   "en": " Builds, issues and pull requests, and branches, live ",
@@ -230,6 +294,10 @@
  "8016d93653ff": {
   "en": "Which tracker",
   "t": "Penjejak yang mana"
+ },
+ "81454f31138c": {
+  "en": "Cloud projects",
+  "t": "Projek awan"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
@@ -267,9 +335,17 @@
   "en": "{repos} repos, main branch of each",
   "t": "{repos} repo, cabang utama setiap satu"
  },
+ "94f919a9bdc1": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Average devs.</strong> Companies pay <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Pembangun purata.</strong> Syarikat membayar <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">kira-kira $13 bagi setiap pembangun setiap hari aktif</a> untuk Claude Code. Saya mengira token saya pada harga senarai Opus, menggunakan yang termurah bagi semua yang dibacanya, dan membahagikannya dengan lima hari sedemikian."
+ },
  "96b50f9cf5d7": {
   "en": "Which checklist",
   "t": "Senarai semak mana"
+ },
+ "9bdba0e24217": {
+  "en": "Everything it read, too",
+  "t": "Semua yang dibacanya juga"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
@@ -303,9 +379,17 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} pada {time}"
  },
+ "a9c78d35ba81": {
+  "en": "Electricity, about",
+  "t": "Elektrik, kira-kira"
+ },
  "af30df6e8915": {
   "en": "{n} ahead",
   "t": "{n} di depan"
+ },
+ "b1c02877b3e3": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.",
+  "t": "Penjejak Deovandski: senarai semak Keluar, Gim pagi dan Tidur untuk pintu, kucing Peeta, ketuhar, lampu, garaj dan airnya, serta binaan cabang utama repo GitHub miliknya, isu terbuka dengan pull request yang menutupnya, dan cabang, berapa banyak setiap laman miliknya sudah diterjemah, dan berapa banyak token yang digunakannya dengan Claude."
  },
  "b2bc0c005f30": {
   "en": "Checked",
@@ -343,6 +427,10 @@
   "en": "Before I go out, hit the gym or go to sleep",
   "t": "Sebelum keluar, ke gim atau tidur"
  },
+ "bb5124f3b5eb": {
+  "en": "Average devs, about",
+  "t": "Pembangun purata, kira-kira"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "Ketuhar"
@@ -350,6 +438,10 @@
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Pintu masuk utama: </span>Tidak berkunci"
+ },
+ "bf45ed3f78f5": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from 110 to 500 kWh, going by <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh a year</a>.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">Elektrik.</strong> Tiada siapa menerbitkan berapa banyak elektrik yang digunakan oleh satu token, jadi ia berada di antara 110 hingga 500 kWh, mengikut <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">anggaran Zeke Hausfather bagi penggunaan Claude Code beliau sendiri</a>. Rumah purata di AS menggunakan <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh setahun</a>."
  },
  "c214b202220f": {
   "en": "🔀 GitHub Issue/PR Tracker",
@@ -362,6 +454,10 @@
  "c5f25fd23fa2": {
   "en": "{n} without one yet",
   "t": "{n} belum ada"
+ },
+ "c75ebc49602e": {
+  "en": "Rough averages based on metric analysis of November and December 2026.",
+  "t": "Purata kasar berdasarkan analisis metrik November dan Disember 2026."
  },
  "c78e14d85007": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
@@ -379,6 +475,10 @@
   "en": "Every branch besides main, ahead and behind",
   "t": "Setiap cabang selain main, di depan dan di belakang"
  },
+ "ceae455e8b41": {
+  "en": "Work account (guesstimate)",
+  "t": "Akaun kerja (anggaran kasar)"
+ },
  "d08b5c22225e": {
   "en": "🚦 GitHub Build Tracker",
   "t": "🚦 Penjejak Binaan GitHub"
@@ -391,6 +491,10 @@
   "en": "Hold and drag to the end",
   "t": "Tahan dan seret hingga ke hujung"
  },
+ "d3244a3e8fb0": {
+  "en": "\nMy repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "Repo saya, terus daripada GitHub: tiga penjejak langsung, kemudian Pusat kawalan untuk gambaran besar. Buka satu penjejak, tekan Ambil Maklumat Terkini dan lihat panggilannya dihantar."
+ },
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 Keluar"
@@ -398,6 +502,14 @@
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "Semalam"
+ },
+ "dc1da68958f2": {
+  "en": "Written by Claude",
+  "t": "Ditulis oleh Claude"
+ },
+ "deb1288d5aa0": {
+  "en": "What's in the pile",
+  "t": "Apa yang ada dalam longgokan"
  },
  "df4603bbe9d0": {
   "en": "Passing",
@@ -422,6 +534,10 @@
  "ec809dd7f18a": {
   "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
   "t": "Larian terbaharu setiap aliran kerja pada cabang utama setiap repo. Kad di atas bertukar merah, dan menyenaraikan larian yang gagal, apabila mana-mana cabang utama rosak."
+ },
+ "ec9131542427": {
+  "en": "Claude AI",
+  "t": "Claude AI"
  },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
@@ -451,8 +567,16 @@
   "en": "{n} languages",
   "t": "{n} bahasa"
  },
+ "fa5da6ea6b0b": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
+  "t": "{tokens} token: bersamaan {books} buku kulit nipis, dalam {n} kotak berisi 100."
+ },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
   "t": "Pintu masuk utama: Tidak berkunci → Berkunci"
+ },
+ "fecf633438bf": {
+  "en": "🛰️ GitHub Mission Control",
+  "t": "🛰️ Pusat kawalan GitHub"
  }
 }

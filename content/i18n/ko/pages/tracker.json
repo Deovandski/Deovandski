@@ -1,4 +1,8 @@
 {
+ "003411908f99": {
+  "en": "TOKENS",
+  "t": "TOKENS"
+ },
  "01aa5237237d": {
   "en": "Open the repo",
   "t": "저장소 열기"
@@ -15,9 +19,17 @@
   "en": "Merged",
   "t": "병합됨"
  },
+ "0e0c6d0c3a10": {
+  "en": "My PC",
+  "t": "내 PC"
+ },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
   "t": "🔒 점검 체크"
+ },
+ "0f934e6dbc15": {
+  "en": "A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.",
+  "t": "여기서 페이퍼백 한 권은 영어로 약 75,000단어야. 전부 합치면 훨씬 커지는 건, Claude가 단계마다 대화 전체를 다시 읽고 읽을 때마다 숫자에 들어가기 때문이야."
  },
  "112951c43696": {
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
@@ -30,6 +42,10 @@
  "15a4d3162cdc": {
   "en": "built {when}",
   "t": "{when} 빌드"
+ },
+ "17d452fe43d4": {
+  "en": "What Claude wrote",
+  "t": "Claude가 쓴 것"
  },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
@@ -95,6 +111,14 @@
   "en": "\nUndo\n",
   "t": "되돌리기"
  },
+ "3a6cb581cca0": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">숫자의 출처.</strong> 업무 계정은 사용량 패널을 보고 어림짐작한 거야(<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">증거</a>). 개인 계정은 대부분 클라우드에서 돌아가: 내 Claude 프로젝트 다섯 개의 사용량 패널을 12월 23일에 한 주 치로 더한 숫자야. 나머지는 내 PC에서 쓴 Claude Code 30일 치 <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">데이터 가져오기</a>야. 지운 프로젝트와 claude.ai의 채팅은 들어 있지 않아."
+ },
+ "3bdcc961faa8": {
+  "en": "{tokens} tokens: that’s {books} paperbacks.",
+  "t": "토큰 {tokens}개: 페이퍼백 {books}권이야."
+ },
  "3e44c920427e": {
   "en": "Switch",
   "t": "스위치"
@@ -114,6 +138,14 @@
  "417901e460cc": {
   "en": "No pull request",
   "t": "풀 리퀘스트 없음"
+ },
+ "424d6271c742": {
+  "en": "A pile of paperbacks",
+  "t": "페이퍼백 더미"
+ },
+ "4366f37c44b1": {
+  "en": "Average US home, days",
+  "t": "미국 평균 가정 기준 일수"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -143,6 +175,14 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">오븐: </span>켜짐"
  },
+ "49dfa075131c": {
+  "en": " My tokens in an average week, as paperbacks ",
+  "t": "평균 한 주의 내 토큰을 페이퍼백으로 치면"
+ },
+ "4a809230ed07": {
+  "en": "How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.",
+  "t": "토큰 10만 개를 페이퍼백 한 권으로 치면, 내가 평균 한 주에 회사와 집에서 Claude를 얼마나 쓰는지."
+ },
  "4bddfc727b04": {
   "en": "not compared",
   "t": "비교 안 함"
@@ -163,17 +203,33 @@
   "en": "Translation Trackers",
   "t": "번역 트래커"
  },
+ "5969fb0337e3": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.",
+  "t": "토큰 {tokens}개: 페이퍼백 {books}권, 10,000권짜리 팔레트로 {n}개야."
+ },
  "59e709f274b1": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
   "t": "{when}에 만든 야간 사본이야. 최신 정보 가져오기는 GitHub에 실시간으로 물어봐."
+ },
+ "5d050f703056": {
+  "en": "Every repo added together, from the first commit on",
+  "t": "모든 저장소를 합친 숫자, 첫 커밋부터"
  },
  "5d35a045c005": {
   "en": "{n} without a pull request",
   "t": "풀 리퀘스트 없음 {n}"
  },
+ "5df48d160590": {
+  "en": "Tokens a week",
+  "t": "주당 토큰"
+ },
  "5df94babefce": {
   "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
   "t": "내 모든 사이트의 번역 평균을 한 번에. 내 저장소를 훑어서 이 사이트와 같은 방식으로 번역된 사이트를 모두 골라내고, 영어 중 얼마나 번역됐는지 각각 물어봐. 사이트를 열면 언어별로 볼 수 있어."
+ },
+ "5f9085be769c": {
+  "en": "Personal account",
+  "t": "개인 계정"
  },
  "6107c0e91078": {
   "en": "No branches besides main anywhere.",
@@ -199,6 +255,10 @@
   "en": "Grabbed",
   "t": "챙김"
  },
+ "6fba92eed0ea": {
+  "en": "260 kWh",
+  "t": "260 kWh"
+ },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
   "t": "{when}에 만든 야간 사본이야. 최신 정보 가져오기는 모든 사이트에 실시간으로 물어봐."
@@ -210,6 +270,10 @@
  "73a4c3f9713f": {
   "en": "even with {base}",
   "t": "{base}와 같음"
+ },
+ "750aced444c1": {
+  "en": "An average week",
+  "t": "평균 한 주"
  },
  "7d5cbe3e2897": {
   "en": " Builds, issues and pull requests, and branches, live ",
@@ -230,6 +294,10 @@
  "8016d93653ff": {
   "en": "Which tracker",
   "t": "어느 트래커"
+ },
+ "81454f31138c": {
+  "en": "Cloud projects",
+  "t": "클라우드 프로젝트"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
@@ -267,9 +335,17 @@
   "en": "{repos} repos, main branch of each",
   "t": "저장소 {repos}곳, 각각의 메인 브랜치"
  },
+ "94f919a9bdc1": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Average devs.</strong> Companies pay <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">평균 개발자.</strong> 회사들은 Claude Code에 <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">개발자 한 명, 활동일 하루에 약 13달러</a>를 내. 내 토큰을 Opus 정가로 계산하고, 읽은 건 전부 가장 싼 단가로 잡은 다음, 그런 날 5일 치로 나눴어."
+ },
  "96b50f9cf5d7": {
   "en": "Which checklist",
   "t": "어떤 체크리스트"
+ },
+ "9bdba0e24217": {
+  "en": "Everything it read, too",
+  "t": "읽은 것까지 전부"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
@@ -303,9 +379,17 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time}에 {to}"
  },
+ "a9c78d35ba81": {
+  "en": "Electricity, about",
+  "t": "전기, 약"
+ },
  "af30df6e8915": {
   "en": "{n} ahead",
   "t": "{n}개 앞섬"
+ },
+ "b1c02877b3e3": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.",
+  "t": "Deovandski의 트래커: 문, 고양이 Peeta, 오븐, 조명, 차고, 물을 확인하는 외출, 아침 헬스, 취침 체크리스트, 그의 GitHub 저장소의 메인 브랜치 빌드, 열린 이슈와 그걸 닫는 풀 리퀘스트, 브랜치, 그의 사이트마다 얼마나 번역됐는지, 그리고 그가 Claude로 토큰을 얼마나 쓰는지."
  },
  "b2bc0c005f30": {
   "en": "Checked",
@@ -343,6 +427,10 @@
   "en": "Before I go out, hit the gym or go to sleep",
   "t": "나가기 전, 헬스 가기 전, 자기 전에"
  },
+ "bb5124f3b5eb": {
+  "en": "Average devs, about",
+  "t": "평균 개발자 수, 약"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "오븐"
@@ -350,6 +438,10 @@
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">현관문: </span>잠금 해제"
+ },
+ "bf45ed3f78f5": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from 110 to 500 kWh, going by <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh a year</a>.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">전기.</strong> 토큰 하나가 전기를 얼마나 쓰는지는 아무도 공개하지 않아. 그래서 <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather가 자기 Claude Code 사용량을 두고 낸 추정치</a>로 보면 110에서 500 kWh 사이 어딘가야. 미국 평균 가정은 <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">1년에 10,791 kWh</a>를 써."
  },
  "c214b202220f": {
   "en": "🔀 GitHub Issue/PR Tracker",
@@ -362,6 +454,10 @@
  "c5f25fd23fa2": {
   "en": "{n} without one yet",
   "t": "아직 없음 {n}"
+ },
+ "c75ebc49602e": {
+  "en": "Rough averages based on metric analysis of November and December 2026.",
+  "t": "2026년 11월과 12월의 지표 분석을 바탕으로 한 대략적인 평균."
  },
  "c78e14d85007": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
@@ -379,6 +475,10 @@
   "en": "Every branch besides main, ahead and behind",
   "t": "main 말고 모든 브랜치, 앞선 만큼과 뒤처진 만큼"
  },
+ "ceae455e8b41": {
+  "en": "Work account (guesstimate)",
+  "t": "업무 계정 (어림짐작)"
+ },
  "d08b5c22225e": {
   "en": "🚦 GitHub Build Tracker",
   "t": "🚦 GitHub 빌드 트래커"
@@ -391,6 +491,10 @@
   "en": "Hold and drag to the end",
   "t": "누른 채 끝까지 끌기"
  },
+ "d3244a3e8fb0": {
+  "en": "\nMy repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "내 저장소를 GitHub에서 바로: 실시간 트래커 세 개, 그다음 큰 그림을 보여 주는 미션 컨트롤. 트래커를 열고 최신 정보 가져오기를 누른 다음 요청이 나가는 걸 지켜봐."
+ },
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 외출"
@@ -398,6 +502,14 @@
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "어제"
+ },
+ "dc1da68958f2": {
+  "en": "Written by Claude",
+  "t": "Claude가 쓴 것"
+ },
+ "deb1288d5aa0": {
+  "en": "What's in the pile",
+  "t": "더미 속에 든 것"
  },
  "df4603bbe9d0": {
   "en": "Passing",
@@ -422,6 +534,10 @@
  "ec809dd7f18a": {
   "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
   "t": "각 저장소의 메인 브랜치에서 워크플로마다 가장 최근에 실행한 결과. 어느 메인 브랜치라도 깨져 있으면 맨 위 카드가 빨갛게 바뀌고 실패한 실행을 보여 줘."
+ },
+ "ec9131542427": {
+  "en": "Claude AI",
+  "t": "Claude AI"
  },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
@@ -451,8 +567,16 @@
   "en": "{n} languages",
   "t": "언어 {n}개"
  },
+ "fa5da6ea6b0b": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
+  "t": "토큰 {tokens}개: 페이퍼백 {books}권, 100권짜리 상자로 {n}개야."
+ },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
   "t": "현관문: 잠금 해제 → 잠김"
+ },
+ "fecf633438bf": {
+  "en": "🛰️ GitHub Mission Control",
+  "t": "🛰️ GitHub 미션 컨트롤"
  }
 }

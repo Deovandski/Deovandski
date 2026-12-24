@@ -1,4 +1,8 @@
 {
+ "003411908f99": {
+  "en": "TOKENS",
+  "t": "TOKENS"
+ },
  "01aa5237237d": {
   "en": "Open the repo",
   "t": "रिपॉज़िटरी खोलो"
@@ -15,9 +19,17 @@
   "en": "Merged",
   "t": "मर्ज हुआ"
  },
+ "0e0c6d0c3a10": {
+  "en": "My PC",
+  "t": "मेरा PC"
+ },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
   "t": "🔒 निरीक्षण जाँच"
+ },
+ "0f934e6dbc15": {
+  "en": "A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.",
+  "t": "यहाँ एक पेपरबैक क़रीब 75,000 शब्दों की है। कुल संख्या इतनी बड़ी इसलिए है कि Claude हर क़दम पर पूरी बातचीत दोबारा पढ़ता है, और हर बार का पढ़ना गिना जाता है।"
  },
  "112951c43696": {
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
@@ -30,6 +42,10 @@
  "15a4d3162cdc": {
   "en": "built {when}",
   "t": "{when} बना"
+ },
+ "17d452fe43d4": {
+  "en": "What Claude wrote",
+  "t": "जो Claude ने लिखा"
  },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
@@ -95,6 +111,14 @@
   "en": "\nUndo\n",
   "t": "वापस लें"
  },
+ "3a6cb581cca0": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">यह कहाँ से आता है।</strong> मेरा काम का खाता उसके यूसेज पैनल से लगाया मोटा अंदाज़ा है (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">सबूत</a>)। मेरा निजी खाता ज़्यादातर क्लाउड में काम करता है: यह मेरे पाँचों Claude प्रोजेक्ट का यूसेज पैनल है, जिसे 23 दिसंबर को पूरे हफ़्ते के लिए जोड़ा गया। बाक़ी हिस्सा मेरे PC पर Claude Code के 30 दिनों का <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">डेटा पुल</a> है। मेरे हटाए हुए प्रोजेक्ट और claude.ai की चैट इसमें नहीं हैं।"
+ },
+ "3bdcc961faa8": {
+  "en": "{tokens} tokens: that’s {books} paperbacks.",
+  "t": "{tokens} टोकन: यानी {books} पेपरबैक किताबें।"
+ },
  "3e44c920427e": {
   "en": "Switch",
   "t": "स्विच"
@@ -114,6 +138,14 @@
  "417901e460cc": {
   "en": "No pull request",
   "t": "कोई pull request नहीं"
+ },
+ "424d6271c742": {
+  "en": "A pile of paperbacks",
+  "t": "पेपरबैक किताबों का ढेर"
+ },
+ "4366f37c44b1": {
+  "en": "Average US home, days",
+  "t": "औसत अमेरिकी घर, दिनों में"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -143,6 +175,14 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">ओवन: </span>चालू"
  },
+ "49dfa075131c": {
+  "en": " My tokens in an average week, as paperbacks ",
+  "t": "एक औसत हफ़्ते के मेरे टोकन, पेपरबैक किताबों में"
+ },
+ "4a809230ed07": {
+  "en": "How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.",
+  "t": "अगर हर 100,000 टोकन एक पेपरबैक किताब हों, तो एक औसत हफ़्ते में काम पर और घर पर मैं कितना Claude ख़र्च करता हूँ।"
+ },
  "4bddfc727b04": {
   "en": "not compared",
   "t": "तुलना नहीं हुई"
@@ -163,17 +203,33 @@
   "en": "Translation Trackers",
   "t": "अनुवाद ट्रैकर"
  },
+ "5969fb0337e3": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.",
+  "t": "{tokens} टोकन: यानी {books} पेपरबैक किताबें, 10,000-10,000 के {n} पैलेट पर।"
+ },
  "59e709f274b1": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
   "t": "रात की कॉपी से, {when} की। “ताज़ा जानकारी लाओ” GitHub से लाइव पूछता है।"
+ },
+ "5d050f703056": {
+  "en": "Every repo added together, from the first commit on",
+  "t": "सारी रिपॉज़िटरी एक साथ, पहले commit से अब तक"
  },
  "5d35a045c005": {
   "en": "{n} without a pull request",
   "t": "{n} बिना pull request"
  },
+ "5df48d160590": {
+  "en": "Tokens a week",
+  "t": "हफ़्ते के टोकन"
+ },
  "5df94babefce": {
   "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
   "t": "मेरी सारी साइटों के अनुवाद का औसत एक बार में। यह मेरी रिपॉज़िटरी देखता है, इस साइट की तरह अनुवाद होने वाली हर साइट को रखता है, और हर एक से पूछता है कि उसकी कितनी अंग्रेज़ी का अनुवाद हो चुका है। किसी साइट को खोलो और उसकी भाषाएँ देखो।"
+ },
+ "5f9085be769c": {
+  "en": "Personal account",
+  "t": "निजी खाता"
  },
  "6107c0e91078": {
   "en": "No branches besides main anywhere.",
@@ -199,6 +255,10 @@
   "en": "Grabbed",
   "t": "ले लिया"
  },
+ "6fba92eed0ea": {
+  "en": "260 kWh",
+  "t": "260 kWh"
+ },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
   "t": "रात की कॉपी से, {when} की। “ताज़ा जानकारी लाओ” हर साइट से लाइव पूछता है।"
@@ -210,6 +270,10 @@
  "73a4c3f9713f": {
   "en": "even with {base}",
   "t": "{base} के बराबर"
+ },
+ "750aced444c1": {
+  "en": "An average week",
+  "t": "एक औसत हफ़्ता"
  },
  "7d5cbe3e2897": {
   "en": " Builds, issues and pull requests, and branches, live ",
@@ -230,6 +294,10 @@
  "8016d93653ff": {
   "en": "Which tracker",
   "t": "कौन-सा ट्रैकर"
+ },
+ "81454f31138c": {
+  "en": "Cloud projects",
+  "t": "क्लाउड प्रोजेक्ट"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
@@ -267,9 +335,17 @@
   "en": "{repos} repos, main branch of each",
   "t": "{repos} रिपॉज़िटरी, हर एक की मुख्य ब्रांच"
  },
+ "94f919a9bdc1": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Average devs.</strong> Companies pay <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">औसत डेवलपर।</strong> कंपनियाँ Claude Code के लिए <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">हर डेवलपर पर हर सक्रिय दिन क़रीब $13</a> देती हैं। मैंने अपने टोकन की क़ीमत Opus की सूची दरों पर लगाई, जो पढ़ा गया उस सब पर सबसे सस्ती दर ली, और ऐसे पाँच दिनों से भाग दिया।"
+ },
  "96b50f9cf5d7": {
   "en": "Which checklist",
   "t": "कौन-सी चेकलिस्ट"
+ },
+ "9bdba0e24217": {
+  "en": "Everything it read, too",
+  "t": "जो पढ़ा, वह सब भी"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
@@ -303,9 +379,17 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {time} पर {to}"
  },
+ "a9c78d35ba81": {
+  "en": "Electricity, about",
+  "t": "बिजली, क़रीब"
+ },
  "af30df6e8915": {
   "en": "{n} ahead",
   "t": "{n} आगे"
+ },
+ "b1c02877b3e3": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.",
+  "t": "Deovandski के ट्रैकर: दरवाज़ों, बिल्ली Peeta, ओवन, एक बत्ती, गैराज और उनके पानी के लिए उनकी बाहर जाने, सुबह जिम जाने और सोने की चेकलिस्ट, उनकी GitHub रिपॉज़िटरी की मुख्य ब्रांच के बिल्ड, खुले issue और उन्हें बंद करने वाले pull request, ब्रांच, उनकी हर साइट का कितना हिस्सा अनुवादित है, और वे Claude के साथ कितने टोकन इस्तेमाल करते हैं।"
  },
  "b2bc0c005f30": {
   "en": "Checked",
@@ -343,6 +427,10 @@
   "en": "Before I go out, hit the gym or go to sleep",
   "t": "बाहर जाने, जिम जाने या सोने से पहले"
  },
+ "bb5124f3b5eb": {
+  "en": "Average devs, about",
+  "t": "औसत डेवलपर, क़रीब"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "ओवन"
@@ -350,6 +438,10 @@
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">मुख्य द्वार: </span>ताला खुला"
+ },
+ "bf45ed3f78f5": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from 110 to 500 kWh, going by <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh a year</a>.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">बिजली।</strong> कोई नहीं बताता कि एक टोकन कितनी बिजली लेता है, इसलिए यह 110 से 500 kWh के बीच कहीं है, <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather के अपने Claude Code इस्तेमाल के अनुमान</a> के हिसाब से। एक औसत अमेरिकी घर <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">साल में 10,791 kWh</a> लेता है।"
  },
  "c214b202220f": {
   "en": "🔀 GitHub Issue/PR Tracker",
@@ -362,6 +454,10 @@
  "c5f25fd23fa2": {
   "en": "{n} without one yet",
   "t": "{n} अभी बिना"
+ },
+ "c75ebc49602e": {
+  "en": "Rough averages based on metric analysis of November and December 2026.",
+  "t": "नवंबर और दिसंबर 2026 के आँकड़ों के विश्लेषण पर आधारित मोटे औसत।"
  },
  "c78e14d85007": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
@@ -379,6 +475,10 @@
   "en": "Every branch besides main, ahead and behind",
   "t": "main के अलावा हर ब्रांच, आगे और पीछे"
  },
+ "ceae455e8b41": {
+  "en": "Work account (guesstimate)",
+  "t": "काम का खाता (मोटा अंदाज़ा)"
+ },
  "d08b5c22225e": {
   "en": "🚦 GitHub Build Tracker",
   "t": "🚦 GitHub बिल्ड ट्रैकर"
@@ -391,6 +491,10 @@
   "en": "Hold and drag to the end",
   "t": "दबाकर आख़िर तक खींचें"
  },
+ "d3244a3e8fb0": {
+  "en": "\nMy repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "मेरी रिपॉज़िटरी, सीधे GitHub से: तीन लाइव ट्रैकर, फिर पूरी तस्वीर के लिए मिशन कंट्रोल। कोई ट्रैकर खोलो, “ताज़ा जानकारी लाओ” दबाओ और कॉल जाते हुए देखो।"
+ },
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 बाहर जाना"
@@ -398,6 +502,14 @@
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "कल"
+ },
+ "dc1da68958f2": {
+  "en": "Written by Claude",
+  "t": "Claude के लिखे"
+ },
+ "deb1288d5aa0": {
+  "en": "What's in the pile",
+  "t": "ढेर में क्या है"
  },
  "df4603bbe9d0": {
   "en": "Passing",
@@ -422,6 +534,10 @@
  "ec809dd7f18a": {
   "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
   "t": "हर रिपॉज़िटरी की मुख्य ब्रांच पर हर वर्कफ़्लो का सबसे नया रन। कोई भी मुख्य ब्रांच टूटी हो, तो ऊपर का कार्ड लाल हो जाता है और फ़ेल हुए रन दिखाता है।"
+ },
+ "ec9131542427": {
+  "en": "Claude AI",
+  "t": "Claude AI"
  },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
@@ -451,8 +567,16 @@
   "en": "{n} languages",
   "t": "{n} भाषाएँ"
  },
+ "fa5da6ea6b0b": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
+  "t": "{tokens} टोकन: यानी {books} पेपरबैक किताबें, 100-100 के {n} डिब्बों में।"
+ },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
   "t": "मुख्य द्वार: ताला खुला → ताला लगा"
+ },
+ "fecf633438bf": {
+  "en": "🛰️ GitHub Mission Control",
+  "t": "🛰️ GitHub मिशन कंट्रोल"
  }
 }

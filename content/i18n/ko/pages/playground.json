@@ -23,6 +23,10 @@
   "en": "Arms",
   "t": "팔"
  },
+ "0484974dab0f": {
+  "en": "12 notes",
+  "t": "메모 12장"
+ },
  "0484ff792d58": {
   "en": "🎤 Sing into the mic (hard)",
   "t": "🎤 마이크로 노래하기 (어려움)"
@@ -38,6 +42,10 @@
  "067a144125d9": {
   "en": "the Starchy|the Mashed|the Unpeeled|the Magnificent|the Lumpy|the Baked|of the Fryer|the Sprouting|the Twice-Baked|the Golden",
   "t": "녹말왕|으깨진 자|껍질째|위대한 자|울퉁불퉁|구워진 자|튀김기의|싹 트는 자|두 번 구운|황금의"
+ },
+ "070616c1c750": {
+  "en": "Password is on the other note",
+  "t": "비밀번호는 다른 메모에 있음"
  },
  "077d38a02c6a": {
   "en": "Tip: turn the camera around. Every potato has a sticker on its back.",
@@ -71,6 +79,10 @@
   "en": "Clothes",
   "t": "옷"
  },
+ "0af8efb31892": {
+  "en": "Login page loads in 9 seconds",
+  "t": "로그인 페이지 로딩 9초"
+ },
  "0b5ad7f02623": {
   "en": "Hat",
   "t": "모자"
@@ -86,6 +98,10 @@
  "0c31b7d71f37": {
   "en": "Gamal",
   "t": "가말"
+ },
+ "0c86520a9f4a": {
+  "en": "Work that needs a ticket",
+  "t": "티켓이 필요한 일"
  },
  "0ccf90eb09d6": {
   "en": "Backpack",
@@ -103,9 +119,17 @@
   "en": "Round and round the water ring",
   "t": "물의 링을 빙글빙글"
  },
+ "0e893db036f6": {
+  "en": "Update the packages",
+  "t": "패키지 업데이트"
+ },
  "0edea17f7718": {
   "en": "Giselle · Adam, 1841",
   "t": "Giselle · Adam, 1841"
+ },
+ "0f36097c317e": {
+  "en": "Filed: {n}. In the wrong place: {bad}.",
+  "t": "정리함: {n}. 잘못된 곳: {bad}."
  },
  "0f5693aa0c48": {
   "en": "Next: Face paint",
@@ -171,6 +195,10 @@
   "en": "Brow height",
   "t": "눈썹 높이"
  },
+ "15b8d6300f2f": {
+  "en": "Spend less time on social media",
+  "t": "소셜 미디어 덜 하기"
+ },
  "16d5c0832fef": {
   "en": "Reset Legs",
   "t": "다리 초기화"
@@ -195,13 +223,29 @@
   "en": "Brow angle",
   "t": "눈썹 각도"
  },
+ "18e141054a69": {
+  "en": "Start the day",
+  "t": "하루 시작"
+ },
  "1930044fe898": {
   "en": "Previous: Ears",
   "t": "이전: 귀"
  },
+ "19b911072626": {
+  "en": "Lunch with the team, noon tomorrow",
+  "t": "팀 점심, 내일 정오"
+ },
  "19cf4a301984": {
   "en": "Tears",
   "t": "눈물"
+ },
+ "19fa806d1caf": {
+  "en": "You can’t see the desk anymore. Notes on it: {n}",
+  "t": "이제 책상이 안 보여. 위에 있는 메모: {n}"
+ },
+ "1a28e61a019e": {
+  "en": "“{note}” goes where?",
+  "t": "“{note}”, 어디로 갈까?"
  },
  "1adc09641d11": {
   "en": "Reset Eye spacing",
@@ -259,6 +303,14 @@
   "en": "Out",
   "t": "내밀기"
  },
+ "224e2ade34cd": {
+  "en": "“{note}” came back, and brought a friend.",
+  "t": "“{note}” 메모가 돌아왔어. 친구까지 데리고."
+ },
+ "2360446d9514": {
+  "en": "Not worth doing: trash.",
+  "t": "할 가치 없음: 휴지통."
+ },
  "23c0efad8d13": {
   "en": "Previous: Stand",
   "t": "이전: 받침"
@@ -278,6 +330,10 @@
  "244195529e30": {
   "en": "Fancy",
   "t": "멋쟁이"
+ },
+ "24a2d5b7cf5c": {
+  "en": "The cat sprite walks backwards",
+  "t": "고양이 스프라이트가 뒤로 걸음"
  },
  "26528381ea05": {
   "en": "Side",
@@ -314,6 +370,10 @@
  "2a7a63b7afcb": {
   "en": "Stage Fright Karaoke (<a href=\"/#theater\" data-astro-cid-5wq3ak55=\"\">Theater &amp; Opera</a> facet)\n",
   "t": "무대 공포증 노래방 (<a href=\"/#theater\" data-astro-cid-5wq3ak55=\"\">연극 &amp; 오페라</a> 면)"
+ },
+ "2a7dee1e3d17": {
+  "en": "Sticky Note Madness (<a href=\"/#pm\" data-astro-cid-rxmzdjr4=\"\">Project Management</a> facet)\n",
+  "t": "포스트잇 대소동 (<a href=\"/#pm\" data-astro-cid-rxmzdjr4=\"\">프로젝트 관리</a> 면)"
  },
  "2af4fc97b86a": {
   "en": "Wand",
@@ -359,6 +419,14 @@
   "en": "Barefoot",
   "t": "맨발"
  },
+ "2d8adef31104": {
+  "en": "Fewer sticky notes in my life",
+  "t": "내 인생에서 포스트잇 줄이기"
+ },
+ "2da668bfbf8b": {
+  "en": "Drag a note where it belongs, or press the note and then the place.",
+  "t": "메모를 맞는 곳으로 끌어다 놓거나, 메모를 누른 다음 장소를 눌러."
+ },
  "2db331cefa19": {
   "en": "Plate",
   "t": "접시"
@@ -371,6 +439,10 @@
   "en": "Polite applause.",
   "t": "예의상 박수."
  },
+ "2fc289f3df9b": {
+  "en": "Flight check-in, Sunday night",
+  "t": "항공편 체크인, 일요일 밤"
+ },
  "2ff606f5bbda": {
   "en": "Utah",
   "t": "유타"
@@ -382,6 +454,10 @@
  "305ac965d154": {
   "en": "Previous: Style",
   "t": "이전: 스타일"
+ },
+ "30ba4fe51e8f": {
+  "en": "A major goal with no date: whiteboard.",
+  "t": "날짜 없는 큰 목표: 화이트보드."
  },
  "313024ca58ab": {
   "en": "Previous: Shape",
@@ -467,6 +543,10 @@
   "en": "Name your spud first.",
   "t": "먼저 감자 이름을 지어 줘."
  },
+ "36f209014700": {
+  "en": "Learn one more language",
+  "t": "언어 하나 더 배우기"
+ },
  "370f525f3991": {
   "en": "Previous: Arms",
   "t": "이전: 팔"
@@ -506,6 +586,10 @@
  "392618f8df18": {
   "en": "Previous: Variety",
   "t": "이전: 품종"
+ },
+ "39416ae3f2a3": {
+  "en": "Time <b data-time=\"\">–</b>",
+  "t": "시간 <b data-time=\"\">–</b>"
  },
  "3a47350b7d7c": {
   "en": "Brown",
@@ -547,9 +631,17 @@
   "en": "Your best: {n}%",
   "t": "내 최고: {n}%"
  },
+ "3ccf41104858": {
+  "en": "Package arrives Wednesday",
+  "t": "택배 수요일 도착"
+ },
  "3cf7a09ec347": {
   "en": "Tap tap tap, the rain comes down",
   "t": "톡 톡 톡, 비가 내려"
+ },
+ "3d27a2fa55d4": {
+  "en": "Rest more. Really.",
+  "t": "더 쉬기. 진짜로."
  },
  "3d48962d5fc5": {
   "en": "Trim color",
@@ -603,6 +695,18 @@
   "en": "Eye spacing",
   "t": "눈 간격"
  },
+ "43a3163eafb7": {
+  "en": "Map button opens the wrong town",
+  "t": "지도 버튼이 엉뚱한 마을을 엶"
+ },
+ "4492339bfec5": {
+  "en": "Typo in the third paragraph",
+  "t": "세 번째 문단에 오타"
+ },
+ "44c433ca9608": {
+  "en": "Argue with a stranger online",
+  "t": "인터넷에서 모르는 사람과 싸우기"
+ },
  "44e218bf5fde": {
   "en": "Hair tips",
   "t": "머리끝"
@@ -610,6 +714,10 @@
  "458144849bd1": {
   "en": "Create-a-Spud: a character creator for a potato.",
   "t": "감자 캐릭터 만들기: 감자를 위한 캐릭터 생성기."
+ },
+ "4647d2918d4b": {
+  "en": "Concert tickets on sale Friday 10 AM",
+  "t": "콘서트 티켓 판매, 금요일 오전 10시"
  },
  "46de8428aceb": {
   "en": "Chef",
@@ -627,6 +735,14 @@
   "en": "{n} of {total} bars hit",
   "t": "막대 {total}개 중 {n}개 성공"
  },
+ "489a11c6bf3d": {
+  "en": "Find out who moved my pen",
+  "t": "내 펜 옮긴 사람 찾기"
+ },
+ "48be024e0efe": {
+  "en": "“Circle back”",
+  "t": "“나중에 다시 얘기하죠”"
+ },
  "490ef90656f8": {
   "en": "Stage Fright Karaoke: steer your pitch onto the bars while pixel Deo sings on stage.",
   "t": "무대 공포증 노래방: 픽셀 Deo가 무대에서 노래하는 동안 음높이를 막대에 맞추세요."
@@ -634,6 +750,10 @@
  "499279457f59": {
   "en": "Previous: Teeth",
   "t": "이전: 이"
+ },
+ "4a1129c2445e": {
+  "en": "Dentist, Tuesday 2 PM",
+  "t": "치과, 화요일 오후 2시"
  },
  "4a126f4379ee": {
   "en": "Sword",
@@ -663,6 +783,10 @@
   "en": "Sing!",
   "t": "노래해요!"
  },
+ "4baa371ce8da": {
+  "en": "It has a date: calendar.",
+  "t": "날짜가 있어: 달력."
+ },
  "4bbf5a8732d3": {
   "en": "Maid dress",
   "t": "메이드복"
@@ -675,6 +799,10 @@
   "en": "Play Sinoi the Fisherman! (<a href=\"/#gamedev\" data-astro-cid-5wq3ak55=\"\">Game Developer</a> facet)\n",
   "t": "Sinoi the Fisherman 플레이! (<a href=\"/#gamedev\" data-astro-cid-5wq3ak55=\"\">게임 개발자</a> 면)"
  },
+ "4c1707067720": {
+  "en": "Take better photos",
+  "t": "사진 더 잘 찍기"
+ },
  "4c2a320b746e": {
   "en": "Fur collar",
   "t": "털 깃"
@@ -683,6 +811,10 @@
   "en": "And then the ship appears.",
   "t": "그리고 배가 나타나요."
  },
+ "4c9cbfad8712": {
+  "en": "Dark text on a dark button",
+  "t": "어두운 버튼에 어두운 글자"
+ },
  "4cb8249b69e5": {
   "en": "Reset Sprouts",
   "t": "새싹 초기화"
@@ -690,6 +822,10 @@
  "4d6dcc21dc36": {
   "en": "Inspired by Cirque du Soleil’s O. Stand-in words.",
   "t": "Cirque du Soleil의 O에서 영감을 받았어요. 가사는 임시 가사예요."
+ },
+ "4d941f316254": {
+  "en": "March 2023",
+  "t": "2023년 3월"
  },
  "4da9c9af9631": {
   "en": "Camera",
@@ -707,6 +843,10 @@
   "en": "Next: Variety",
   "t": "다음: 품종"
  },
+ "4fc12c50df87": {
+  "en": "Peeta: vet on the 14th",
+  "t": "Peeta: 14일 동물병원"
+ },
  "4fc557ce4c05": {
   "en": "Standing ovation!",
   "t": "기립 박수!"
@@ -723,6 +863,10 @@
   "en": "Bravissimo!",
   "t": "브라비시모!"
  },
+ "50f1fae390dd": {
+  "en": "{name} took “{note}”. It’s his now.",
+  "t": "{name}, “{note}” 메모를 물고 갔어. 이제 걔 거야."
+ },
  "5118fd2bc466": {
   "en": "Next: Clothes",
   "t": "다음: 옷"
@@ -730,6 +874,10 @@
  "5136ae1b5bfe": {
   "en": "Pencil",
   "t": "연필 수염"
+ },
+ "51a89a70df7b": {
+  "en": "Rename the folder again",
+  "t": "폴더 이름 또 바꾸기"
  },
  "51b17fd35bc0": {
   "en": "Reset Pose",
@@ -743,9 +891,17 @@
   "en": "Tip: sliders past 1.00 void the warranty.",
   "t": "팁: 슬라이더를 1.00 넘게 올리면 보증이 무효야."
  },
+ "525930ef2142": {
+  "en": "Release Sinoi the Fisherman",
+  "t": "Sinoi the Fisherman 출시하기"
+ },
  "528fd8186b95": {
   "en": "Tattoo practice skin (<a href=\"/#tattoo\" data-astro-cid-5wq3ak55=\"\">Tattoo</a> facet)\n",
   "t": "타투 연습용 피부 (<a href=\"/#tattoo\" data-astro-cid-5wq3ak55=\"\">타투</a> 면)"
+ },
+ "529d93a03732": {
+  "en": "Sort sticky notes by color",
+  "t": "포스트잇 색깔별로 정리"
  },
  "53035702e7dc": {
   "en": "Reset Brow angle",
@@ -767,6 +923,10 @@
   "en": "Bateia: pan for gold (<a href=\"/#family\" data-astro-cid-5wq3ak55=\"\">Family</a> facet)\n",
   "t": "바테이아: 사금 채취(<a href=\"/#family\" data-astro-cid-5wq3ak55=\"\">가족</a> 면)"
  },
+ "553e746180f2": {
+  "en": "Read more books",
+  "t": "책 더 읽기"
+ },
  "565203d02848": {
   "en": "Peasant pas de deux",
   "t": "농부의 파드되"
@@ -787,17 +947,37 @@
   "en": "Bow tie",
   "t": "나비넥타이"
  },
+ "5cc5c714706f": {
+  "en": "On the desk <b data-left=\"\">–</b>",
+  "t": "책상 위 <b data-left=\"\">–</b>"
+ },
+ "5df1c0511574": {
+  "en": "Domain renewal, November 22",
+  "t": "도메인 갱신, 11월 22일"
+ },
  "5e62989fa7ad": {
   "en": "Eye color",
   "t": "눈 색"
+ },
+ "5e9c687cf483": {
+  "en": "Filed: “{note}”",
+  "t": "정리함: “{note}”"
  },
  "5f10b32d103a": {
   "en": "Character spuds drawn from the #HusbandOutWorld character sheets.",
   "t": "캐릭터 감자는 #HusbandOutWorld 캐릭터 시트를 보고 그렸어."
  },
+ "5f30d2755cb3": {
+  "en": "D&amp;D night, Saturday",
+  "t": "D&amp;D의 밤, 토요일"
+ },
  "5f3d84b818a3": {
   "en": "My spud",
   "t": "내 감자"
+ },
+ "60fe1bf83d48": {
+  "en": "Export to PDF cuts the last line",
+  "t": "PDF로 내보내면 마지막 줄이 잘림"
  },
  "61291cf32932": {
   "en": "Sinoi",
@@ -819,6 +999,22 @@
   "en": "Next: Hat",
   "t": "다음: 모자"
  },
+ "62138491bc9a": {
+  "en": "Call Mom on her birthday",
+  "t": "엄마 생신에 전화하기"
+ },
+ "62169dd26976": {
+  "en": "Write a test for the date bug",
+  "t": "날짜 버그 테스트 작성"
+ },
+ "622272e4e32c": {
+  "en": "Turn the clocks back on Sunday",
+  "t": "일요일에 시계 되돌리기"
+ },
+ "62a97508b842": {
+  "en": "Eat less junk",
+  "t": "정크푸드 덜 먹기"
+ },
  "62be7f51429e": {
   "en": " Eyes ",
   "t": "눈"
@@ -834,6 +1030,14 @@
  "6395e2f267a8": {
   "en": "Allow the microphone to sing. Your voice stays on this device: nothing is recorded or sent.",
   "t": "노래하려면 마이크를 허용하세요. 목소리는 이 기기 안에만 있어요. 녹음하거나 보내지 않아요."
+ },
+ "63acaa263161": {
+  "en": "Ice fishing trip, second weekend of January",
+  "t": "얼음낚시 여행, 1월 둘째 주말"
+ },
+ "64a01922649f": {
+  "en": "Brisket for Saturday: buy it Thursday",
+  "t": "토요일 브리스킷: 목요일에 사기"
  },
  "64bf1d0b8dde": {
   "en": "Confirm name",
@@ -875,13 +1079,33 @@
   "en": "Every seat is full tonight",
   "t": "오늘 밤은 전석 매진"
  },
+ "66ad910f1a98": {
+  "en": "Add durian to the food quiz",
+  "t": "음식 퀴즈에 두리안 추가"
+ },
+ "66b8c9e342ba": {
+  "en": "cleared",
+  "t": "끝냄"
+ },
  "6795f0871c62": {
   "en": "Eyeshadow",
   "t": "아이섀도"
  },
+ "67ddd56549bc": {
+  "en": "Pink sunrise photo is in there twice",
+  "t": "분홍빛 일출 사진이 두 번 들어감"
+ },
  "685b9b550e8b": {
   "en": "Potato eyes (buds)",
   "t": "감자 눈 (싹눈)"
+ },
+ "689a81ad0f7c": {
+  "en": "Miku concert, May 2",
+  "t": "미쿠 콘서트, 5월 2일"
+ },
+ "68cb8cb888ea": {
+  "en": "Back button closes the whole app",
+  "t": "뒤로 가기 버튼이 앱을 통째로 닫음"
  },
  "690e8aec1993": {
   "en": "Next: Mustache",
@@ -890,6 +1114,10 @@
  "6b817629a189": {
   "en": "Tip: a spud in armor is still a spud. A brave one.",
   "t": "팁: 갑옷 입은 감자도 감자야. 용감한 감자."
+ },
+ "6b9f6fbaeed6": {
+  "en": "Places for the notes",
+  "t": "메모가 갈 곳"
  },
  "6bc90498099b": {
   "en": "Reset Volume",
@@ -935,6 +1163,10 @@
   "en": "Open one to play. They save in this browser only, the same saves as on their tabs, and this page works offline once the app is installed.",
   "t": "하나를 열어서 플레이해 봐. 이 브라우저에만 저장되고, 각 탭과 같은 저장 데이터를 쓰며, 앱을 설치하면 이 페이지는 오프라인에서도 돼."
  },
+ "717d4bf3a27d": {
+  "en": "Your best {day}: {n} seconds to spare",
+  "t": "{day} 최고 기록: {n}초 남음"
+ },
  "717fac3eeb03": {
   "en": "Previous: Ribbon",
   "t": "이전: 리본"
@@ -958,6 +1190,10 @@
  "72d4d28ebe6d": {
   "en": "Fishing rod",
   "t": "낚싯대"
+ },
+ "72d6956ee559": {
+  "en": "Alphabetize the cables",
+  "t": "케이블 가나다순으로 정리"
  },
  "74278f2d8ea7": {
   "en": "Twigs",
@@ -1007,6 +1243,10 @@
   "en": "Flexing",
   "t": "근육 자랑"
  },
+ "7b996edbc95b": {
+  "en": "Check if the check was checked",
+  "t": "확인을 확인했는지 확인"
+ },
  "7bc3bde35606": {
   "en": "Reset Looking",
   "t": "시선 초기화"
@@ -1035,6 +1275,10 @@
   "en": "Blue",
   "t": "파랑"
  },
+ "7d46d81a29fa": {
+  "en": "Write the next arc",
+  "t": "다음 아크 쓰기"
+ },
  "7e0c37d47f0c": {
   "en": "Reset Lumpiness",
   "t": "울퉁불퉁함 초기화"
@@ -1047,6 +1291,10 @@
   "en": "Is “{name}” final? Once you confirm, it can never be changed. Ever.",
   "t": "‘{name}’(으)로 확정할까? 한 번 확정하면 절대 바꿀 수 없어. 영원히."
  },
+ "81abc4b473d3": {
+  "en": "Synergy???",
+  "t": "시너지???"
+ },
  "81adc8481eb5": {
   "en": "Polite applause",
   "t": "예의상 박수"
@@ -1054,6 +1302,10 @@
  "81ccea4506ac": {
   "en": "Tip: your spud saves itself. It remembers you.",
   "t": "팁: 네 감자는 알아서 저장돼. 널 기억하거든."
+ },
+ "82026c3aa089": {
+  "en": "Get a PM certification",
+  "t": "PM 자격증 따기"
  },
  "824762c08ee8": {
   "en": "Nose size",
@@ -1086,6 +1338,10 @@
  "846145824034": {
   "en": "Tip: no potatoes were harmed in the making of this creator. Several were judged.",
   "t": "팁: 이 생성기를 만드는 동안 다친 감자는 없어. 몇 개는 평가당했지만."
+ },
+ "84b361d8d508": {
+  "en": "Passport expires in June",
+  "t": "여권 6월 만료"
  },
  "84eac4af625b": {
   "en": "Reset Lump pattern",
@@ -1123,6 +1379,10 @@
   "en": "Oklahoma",
   "t": "오클라호마"
  },
+ "87a7451168a2": {
+  "en": "SOS light garbles if pressed twice",
+  "t": "SOS 불빛, 두 번 누르면 깨짐"
+ },
  "8803dbd5c567": {
   "en": "Fingerling",
   "t": "핑거링"
@@ -1130,6 +1390,10 @@
  "8827bf2e251b": {
   "en": "Sing louder, I can’t hear you!",
   "t": "더 크게, 안 들려요!"
+ },
+ "8853484cd211": {
+  "en": "Make games people remember",
+  "t": "사람들이 기억하는 게임 만들기"
  },
  "8865f660fb96": {
   "en": "Lofinghy",
@@ -1199,6 +1463,10 @@
   "en": "Beanie",
   "t": "비니"
  },
+ "8d994d20877e": {
+  "en": "Whiteboard",
+  "t": "화이트보드"
+ },
  "8e06ee90f7be": {
   "en": "Lights up, here we go!",
   "t": "조명 켜고, 시작!"
@@ -1227,9 +1495,21 @@
   "en": "Stopped.",
   "t": "멈췄어요."
  },
+ "900fc9101f6d": {
+  "en": "Reply-all: “Thanks!”",
+  "t": "전체 답장: “감사합니다!”"
+ },
  "901f515be068": {
   "en": "Reset Ancestral dirt",
   "t": "조상의 흙 초기화"
+ },
+ "9037b409e8a5": {
+  "en": "Make a list of my lists",
+  "t": "내 목록들의 목록 만들기"
+ },
+ "905471c963e3": {
+  "en": "Which day",
+  "t": "어느 날"
  },
  "9062edb563f0": {
   "en": "Reset Tilt",
@@ -1255,6 +1535,10 @@
   "en": "Reset Face paint",
   "t": "페이스 페인팅 초기화"
  },
+ "9237a876e64e": {
+  "en": "Tied to a date",
+  "t": "날짜가 정해진 일"
+ },
  "9248d4d85775": {
   "en": "Drawn on",
   "t": "그린 눈"
@@ -1278,6 +1562,10 @@
  "93bee167d819": {
   "en": "Next: Hairstyle",
   "t": "다음: 헤어스타일"
+ },
+ "9437209d42da": {
+  "en": "Get stronger",
+  "t": "더 강해지기"
  },
  "944b61abe715": {
   "en": "Cheek",
@@ -1327,6 +1615,10 @@
   "en": "Next: Ears",
   "t": "다음: 귀"
  },
+ "99977d7d921d": {
+  "en": "Taxes due April 15",
+  "t": "세금 신고 4월 15일까지"
+ },
  "99a0efc6cfd8": {
   "en": "Style",
   "t": "스타일"
@@ -1342,6 +1634,18 @@
  "9b5acc32d261": {
   "en": "Ancestral dirt",
   "t": "조상의 흙"
+ },
+ "9c0baaa8615f": {
+  "en": "Buried",
+  "t": "파묻힘"
+ },
+ "9c7406194d30": {
+  "en": "Put every note where it belongs before the day runs out. More keep landing, and one in the wrong place comes back as two.",
+  "t": "하루가 끝나기 전에 모든 메모를 맞는 곳에 넣어. 메모는 계속 떨어지고, 잘못 넣은 메모는 두 장이 되어 돌아와."
+ },
+ "9d0868a82fde": {
+  "en": "See more of the world",
+  "t": "세상을 더 보기"
  },
  "9d6b6047a3cf": {
   "en": "Aichi",
@@ -1359,6 +1663,18 @@
   "en": "Next: Ribbon",
   "t": "다음: 리본"
  },
+ "a0d70f404c2c": {
+  "en": "Major goals, no date",
+  "t": "날짜 없는 큰 목표"
+ },
+ "a3536f740d4c": {
+  "en": "Keep the family close",
+  "t": "가족과 가까이 지내기"
+ },
+ "a35f56ca81f0": {
+  "en": "Buy more sticky notes",
+  "t": "포스트잇 더 사기"
+ },
  "a44bc285fb9f": {
   "en": "Deo’s crown hat",
   "t": "Deo의 왕관 모자"
@@ -1375,6 +1691,14 @@
   "en": "Where in the World Was Deo? (<a href=\"/#traveler\" data-astro-cid-5wq3ak55=\"\">Traveler</a> facet)\n",
   "t": "Deo는 어디에 있었을까? (<a href=\"/#traveler\" data-astro-cid-5wq3ak55=\"\">여행자</a> 면)"
  },
+ "a4ad77f320f1": {
+  "en": "IMPORTANT!!! (no idea why)",
+  "t": "중요!!! (왜인지는 모름)"
+ },
+ "a5602fbb20c1": {
+  "en": "Arabic page: # on the wrong side",
+  "t": "아랍어 페이지: #이 반대쪽에 있음"
+ },
  "a56a0145780b": {
   "en": "Bow and quiver",
   "t": "활과 화살통"
@@ -1382,6 +1706,10 @@
  "a58ddf50c5ea": {
   "en": "Width",
   "t": "너비"
+ },
+ "a616bcf0ebd7": {
+  "en": "A sixth calendar",
+  "t": "여섯 번째 달력"
  },
  "a6436c4a7904": {
   "en": "Overalls",
@@ -1399,6 +1727,10 @@
   "en": "Wizard hat",
   "t": "마법사 모자"
  },
+ "a80154b29e3e": {
+  "en": "Ship something every year",
+  "t": "매년 뭔가 출시하기"
+ },
  "a82f212ea832": {
   "en": "Previous: Pose",
   "t": "이전: 포즈"
@@ -1410,6 +1742,10 @@
  "a9946ff3596a": {
   "en": "War stripes",
   "t": "전투 줄무늬"
+ },
+ "a9d6fdfe8444": {
+  "en": "Release day",
+  "t": "출시일"
  },
  "a9d8670946e9": {
   "en": "Saved {file}.",
@@ -1423,6 +1759,10 @@
   "en": "Hammer",
   "t": "망치"
  },
+ "ab881b834381": {
+  "en": "Rent a tux by the 20th",
+  "t": "20일까지 턱시도 빌리기"
+ },
  "abdfb9ee9d8a": {
   "en": "Sandals",
   "t": "샌들"
@@ -1431,6 +1771,10 @@
   "en": "Eyeliner",
   "t": "아이라이너"
  },
+ "ac33f145c7a9": {
+  "en": "Grow the business",
+  "t": "사업 키우기"
+ },
  "ac7f5054dd5a": {
   "en": "Dive into the deep blue night",
   "t": "깊고 푸른 밤으로 뛰어들어"
@@ -1438,6 +1782,10 @@
  "ad6a04135807": {
   "en": "Long and wavy",
   "t": "긴 웨이브"
+ },
+ "adab5090ac6a": {
+  "en": "Calendar",
+  "t": "달력"
  },
  "ae48c34ae743": {
   "en": "Ribbon",
@@ -1467,9 +1815,21 @@
   "en": "Character creator",
   "t": "캐릭터 생성"
  },
+ "b0b21ff8dffa": {
+  "en": "Win back my KitKot streak",
+  "t": "KitKot 연속 기록 되찾기"
+ },
+ "b1199ab9375a": {
+  "en": "Test if this pen works",
+  "t": "이 펜 나오는지 시험"
+ },
  "b11fcae574e0": {
   "en": "Googly",
   "t": "뱅글뱅글"
+ },
+ "b13ec27373ba": {
+  "en": "Volume slider goes to 110%",
+  "t": "볼륨 슬라이더가 110%까지 감"
  },
  "b157600fe920": {
   "en": "Reset Smile ↔ frown",
@@ -1510,6 +1870,10 @@
  "b44f21c2ac7d": {
   "en": "Reset Freckles",
   "t": "주근깨 초기화"
+ },
+ "b451696670af": {
+  "en": "Search finds nothing in Thai",
+  "t": "태국어로 검색하면 아무것도 안 나옴"
  },
  "b52b36b7269f": {
   "en": "Back",
@@ -1575,6 +1939,10 @@
   "en": "A ballet: no words. Follow the dance!",
   "t": "발레라서 가사가 없어요. 춤을 따라가세요!"
  },
+ "bd7627f80058": {
+  "en": "Sticky Note Madness: sort the notes on a desk before the day runs out",
+  "t": "포스트잇 대소동: 하루가 끝나기 전에 책상 위 메모를 분류해"
+ },
  "bf097e75d998": {
   "en": "Reset Variety",
   "t": "품종 초기화"
@@ -1595,6 +1963,10 @@
   "en": "Monocle",
   "t": "외알 안경"
  },
+ "c2f5c754b7b6": {
+  "en": "Get better at the drums",
+  "t": "드럼 더 잘 치기"
+ },
  "c3215b790917": {
   "en": "Farm",
   "t": "농장"
@@ -1611,9 +1983,17 @@
   "en": "Cork",
   "t": "코르크"
  },
+ "c3dd90debff8": {
+  "en": "What came back",
+  "t": "돌아온 메모"
+ },
  "c3f873fa5729": {
   "en": "Relaxed",
   "t": "편안히"
+ },
+ "c41a173ecc6d": {
+  "en": "Not worth doing",
+  "t": "할 가치 없음"
  },
  "c57604db5869": {
   "en": "Gold",
@@ -1626,6 +2006,18 @@
  "c6cfeb1da886": {
   "en": "Stubble",
   "t": "수염 자국"
+ },
+ "c6d05e4b99a0": {
+  "en": "404 page needs a picture",
+  "t": "404 페이지에 그림 필요"
+ },
+ "c74d0598fc0b": {
+  "en": "Notes still on the desk: {n}",
+  "t": "아직 책상에 있는 메모: {n}"
+ },
+ "c75cca8c6a8a": {
+  "en": "Footer too wide on phones",
+  "t": "휴대폰에서 푸터가 너무 넓음"
  },
  "c76e06b9372b": {
   "en": "Tip: a mustache adds 10 years and 20 dignity.",
@@ -1659,6 +2051,14 @@
   "en": "Reset Teeth",
   "t": "이 초기화"
  },
+ "cc27b1f1ef3c": {
+  "en": "Photo caption stays in English",
+  "t": "사진 설명이 영어로 남음"
+ },
+ "cc5f51c8dc5a": {
+  "en": "Days cleared: {n} of 3",
+  "t": "끝낸 날: 3일 중 {n}일"
+ },
  "cc9db3a79557": {
   "en": "Red",
   "t": "빨강"
@@ -1679,6 +2079,10 @@
   "en": "Reset Lighting",
   "t": "조명 초기화"
  },
+ "cec1cbf164b9": {
+  "en": "Teach someone what I know",
+  "t": "아는 걸 누군가에게 가르치기"
+ },
  "ceecea26b415": {
   "en": "Viking helmet",
   "t": "바이킹 투구"
@@ -1686,6 +2090,10 @@
  "cf9b77061f7b": {
   "en": "Open",
   "t": "벌림"
+ },
+ "cfa809f9996b": {
+  "en": "Egg timer beeps twice",
+  "t": "에그 타이머가 두 번 울림"
  },
  "d0887110b459": {
   "en": "Main color",
@@ -1695,6 +2103,10 @@
   "en": "Next: Legs",
   "t": "다음: 다리"
  },
+ "d0db8fad5ed4": {
+  "en": "Be a better mentor",
+  "t": "더 나은 멘토 되기"
+ },
  "d122c540cf33": {
   "en": "Previous: Mustache",
   "t": "이전: 콧수염"
@@ -1703,9 +2115,25 @@
   "en": "Reset Dirt",
   "t": "흙 초기화"
  },
+ "d21a722a551c": {
+  "en": "{day} is done with {n} seconds to spare.",
+  "t": "{day} 끝, {n}초 남았어."
+ },
+ "d21d069da40c": {
+  "en": "Laminate this note",
+  "t": "이 메모 코팅하기"
+ },
+ "d3a6615dc8fd": {
+  "en": "That’s work. It needs a ticket: board.",
+  "t": "그건 일이야. 티켓이 필요해: 보드."
+ },
  "d425274f1252": {
   "en": "Previous: Hat",
   "t": "이전: 모자"
+ },
+ "d47b599b416b": {
+  "en": "Ask him about the thing",
+  "t": "그 사람한테 그거 물어보기"
  },
  "d4ea5cda2d23": {
   "en": "Reset Eye height",
@@ -1719,6 +2147,10 @@
   "en": "Hands up, take it home!",
   "t": "손을 들고, 마무리!"
  },
+ "d6a1683e5f0c": {
+  "en": "Bike farther than last year",
+  "t": "작년보다 자전거로 더 멀리 가기"
+ },
  "d70593e58e01": {
   "en": "Passionate",
   "t": "열정"
@@ -1726,6 +2158,10 @@
  "d894de066514": {
   "en": "How you sing",
   "t": "노래하는 방법"
+ },
+ "d9aec925319b": {
+  "en": "39 notes",
+  "t": "메모 39장"
  },
  "d9c817293e0f": {
   "en": "Every game and toy from Deovandski's tabs in one place, plus UX prototypes and ideas.",
@@ -1743,6 +2179,10 @@
   "en": "Bob",
   "t": "단발"
  },
+ "da85dcc86873": {
+  "en": "Finish Vol 4",
+  "t": "4권 완성하기"
+ },
  "daaf17ba041f": {
   "en": "Wings",
   "t": "날개"
@@ -1750,6 +2190,10 @@
  "dac7609813a8": {
   "en": "Blush",
   "t": "볼터치"
+ },
+ "dafb1a128b52": {
+  "en": "Haircut, the 3rd at 4 PM",
+  "t": "이발, 3일 오후 4시"
  },
  "dbfe7362b2b8": {
   "en": "Cross",
@@ -1807,6 +2251,10 @@
   "en": "Reset Eyeshadow",
   "t": "아이섀도 초기화"
  },
+ "e0d5e240eb3c": {
+  "en": "Board game night, first Friday",
+  "t": "보드게임의 밤, 첫째 금요일"
+ },
  "e107e27263b4": {
   "en": "Around the World in 80 Gears (<a href=\"/#cycling\" data-astro-cid-5wq3ak55=\"\">Cycling</a> facet)\n",
   "t": "80단 기어로 세계 일주 (<a href=\"/#cycling\" data-astro-cid-5wq3ak55=\"\">사이클링</a> 면)"
@@ -1815,6 +2263,10 @@
   "en": " Limbs ",
   "t": "팔다리"
  },
+ "e1ebda02c4d5": {
+  "en": "Clear desk!",
+  "t": "책상이 깨끗해!"
+ },
  "e2cd416bd13a": {
   "en": "🎤 Take the stage",
   "t": "🎤 무대에 오르기"
@@ -1822,6 +2274,10 @@
  "e3752d4446e1": {
   "en": "Hat color",
   "t": "모자 색"
+ },
+ "e3bf62bb7f5a": {
+  "en": "Trash",
+  "t": "휴지통"
  },
  "e46bccb04b50": {
   "en": "Madama Butterfly · Puccini, 1904",
@@ -1871,6 +2327,14 @@
   "en": "Tilt",
   "t": "기울기"
  },
+ "e879b0be0190": {
+  "en": "Board",
+  "t": "보드"
+ },
+ "e8901066c790": {
+  "en": "Meeting to plan the meeting",
+  "t": "회의를 계획하는 회의"
+ },
  "e9b365b4878c": {
   "en": "■ Stop",
   "t": "■ 멈추기"
@@ -1878,6 +2342,10 @@
  "ea5c1a20b7cf": {
   "en": "Shape",
   "t": "모양"
+ },
+ "ea778858b5fe": {
+  "en": "Oil change, Monday 8 AM",
+  "t": "오일 교환, 월요일 오전 8시"
  },
  "eadb83a60cbe": {
   "en": "Boots",
@@ -1902,6 +2370,10 @@
  "ee0d5a52c71c": {
   "en": "Shoe color",
   "t": "신발 색"
+ },
+ "f0998718b5d3": {
+  "en": "(coffee stain)",
+  "t": "(커피 얼룩)"
  },
  "f1086eae19ce": {
   "en": "Reset Brow thickness",
@@ -1931,6 +2403,10 @@
   "en": "Big",
   "t": "큰"
  },
+ "f5ff287f83b7": {
+  "en": "Translate the new page",
+  "t": "새 페이지 번역"
+ },
  "f61e33bf74dc": {
   "en": "Dress",
   "t": "원피스"
@@ -1951,9 +2427,17 @@
   "en": "Mustache",
   "t": "콧수염"
  },
+ "f7270184a799": {
+  "en": "Main build is red",
+  "t": "메인 빌드가 빨간불"
+ },
  "f74b7d2b10e3": {
   "en": "Your spud, {name}: {parts}.",
   "t": "네 감자 {name}: {parts}."
+ },
+ "f7801532e691": {
+  "en": "Trash pickup moves to Friday",
+  "t": "쓰레기 수거 금요일로 변경"
  },
  "f79a70639819": {
   "en": "Previous: Tongue",
@@ -1962,6 +2446,10 @@
  "f7a190358ab0": {
   "en": "Reset Arm length",
   "t": "팔 길이 초기화"
+ },
+ "f7ad8b0f2f7f": {
+  "en": "Theater, Saturday 7:30 PM",
+  "t": "연극, 토요일 오후 7시 30분"
  },
  "f865ea6acc43": {
   "en": "Humming Chorus",
@@ -1978,6 +2466,10 @@
  "f988d8955026": {
   "en": "Lipstick",
   "t": "립스틱"
+ },
+ "f9f9f13f973a": {
+  "en": "20 notes",
+  "t": "메모 20장"
  },
  "fa19f61abd72": {
   "en": "Guess the macros (<a href=\"/#gym\" data-astro-cid-5wq3ak55=\"\">Gym</a> facet)\n",
@@ -2022,5 +2514,13 @@
  "fe43a6fe8bb3": {
   "en": "Scar",
   "t": "흉터"
+ },
+ "ff4216eed2a6": {
+  "en": "The day is over",
+  "t": "하루가 끝났어"
+ },
+ "ffb1b31a939f": {
+  "en": "Print the calendar",
+  "t": "달력 인쇄하기"
  }
 }

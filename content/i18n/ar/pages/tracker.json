@@ -1,4 +1,8 @@
 {
+ "003411908f99": {
+  "en": "TOKENS",
+  "t": "TOKENS"
+ },
  "01aa5237237d": {
   "en": "Open the repo",
   "t": "افتح المستودع"
@@ -15,9 +19,17 @@
   "en": "Merged",
   "t": "مدمج"
  },
+ "0e0c6d0c3a10": {
+  "en": "My PC",
+  "t": "حاسوبي"
+ },
  "0f1919198c11": {
   "en": "🔒 Inspection check",
   "t": "🔒 فحص التفتيش"
+ },
+ "0f934e6dbc15": {
+  "en": "A paperback here is about 75,000 words. Everything is so much bigger because Claude reads the whole conversation again at every step, and each reading counts.",
+  "t": "الكتاب الورقي هنا نحو 75,000 كلمة. والمجموع أكبر بكثير لأن Claude يعيد قراءة المحادثة كلها عند كل خطوة، وكل قراءة تُحسب."
  },
  "112951c43696": {
   "en": "What I track outside my head, so I can crosscheck it, act on it, and look back when my future self doesn't remember.",
@@ -30,6 +42,10 @@
  "15a4d3162cdc": {
   "en": "built {when}",
   "t": "بُني {when}"
+ },
+ "17d452fe43d4": {
+  "en": "What Claude wrote",
+  "t": "ما كتبه Claude"
  },
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
@@ -95,6 +111,14 @@
   "en": "\nUndo\n",
   "t": "تراجع"
  },
+ "3a6cb581cca0": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Where it comes from.</strong> My work account is a guesstimate from its usage panel (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">the proof</a>). My personal account mostly works in the cloud: that's the Usage panel of each of my five Claude projects, added up on December 23 for the week. The rest of it is a <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">data pull</a> of 30 days of Claude Code on my PC. Projects I deleted and chats on claude.ai aren't in it.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">من أين تأتي الأرقام.</strong> حساب العمل تقدير تقريبي من لوحة الاستخدام الخاصة به (<a href=\"https://github.com/Deovandski/Deovandski/blob/main/content/claude-tokens/2026-12-23-work-account-usage.jpg\" data-astro-cid-qxdrltfm=\"\">الدليل</a>). أما حسابي الشخصي فيعمل غالبًا في السحابة: وهو لوحة الاستخدام لكل مشروع من مشاريعي الخمسة على Claude، مجموعة في 23 ديسمبر لأسبوع كامل. والباقي <a href=\"/tech-specs/#pulls\" data-astro-cid-qxdrltfm=\"\">سحب بيانات</a> لثلاثين يومًا من Claude Code على حاسوبي. المشاريع التي حذفتها والمحادثات على claude.ai ليست ضمنه."
+ },
+ "3bdcc961faa8": {
+  "en": "{tokens} tokens: that’s {books} paperbacks.",
+  "t": "{tokens} رمز: أي {books} كتاب ورقي الغلاف."
+ },
  "3e44c920427e": {
   "en": "Switch",
   "t": "المفتاح"
@@ -114,6 +138,14 @@
  "417901e460cc": {
   "en": "No pull request",
   "t": "لا طلب سحب"
+ },
+ "424d6271c742": {
+  "en": "A pile of paperbacks",
+  "t": "كومة من الكتب الورقية"
+ },
+ "4366f37c44b1": {
+  "en": "Average US home, days",
+  "t": "منزل أمريكي متوسط، بالأيام"
  },
  "4575eec04c95": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Peeta: </span>Not checked",
@@ -143,6 +175,14 @@
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Oven: </span>On",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">الفرن: </span>تشغيل"
  },
+ "49dfa075131c": {
+  "en": " My tokens in an average week, as paperbacks ",
+  "t": "رموزي في أسبوع متوسط، بحساب الكتب الورقية"
+ },
+ "4a809230ed07": {
+  "en": "How much Claude I go through in an average week, at work and at home, if every 100,000 tokens were a paperback.",
+  "t": "كم أستهلك من Claude في أسبوع متوسط، في العمل وفي البيت، لو كان كل 100,000 رمز كتابًا ورقي الغلاف."
+ },
  "4bddfc727b04": {
   "en": "not compared",
   "t": "لم يُقارن"
@@ -163,17 +203,33 @@
   "en": "Translation Trackers",
   "t": "متتبّعات الترجمة"
  },
+ "5969fb0337e3": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, on {n} pallets of 10,000.",
+  "t": "{tokens} رمز: أي {books} كتاب ورقي الغلاف، على {n} منصة تحمل كل منها 10,000."
+ },
  "59e709f274b1": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks GitHub live.",
   "t": "من النسخة الليلية المأخوذة {when}. يسأل «جلب أحدث المعلومات» GitHub مباشرة."
+ },
+ "5d050f703056": {
+  "en": "Every repo added together, from the first commit on",
+  "t": "كل المستودعات مجموعة معًا، من أول commit"
  },
  "5d35a045c005": {
   "en": "{n} without a pull request",
   "t": "{n} بلا طلب سحب"
  },
+ "5df48d160590": {
+  "en": "Tokens a week",
+  "t": "الرموز في الأسبوع"
+ },
  "5df94babefce": {
   "en": "\nThe translation average of all my sites in one go. It goes through my repos, keeps every site translated the way this\n      one is, and asks each how much of its English has a translation. Open a site to see its languages.\n",
   "t": "متوسط ترجمة كل مواقعي دفعة واحدة. يمرّ على مستودعاتي، ويُبقي كل موقع مترجم بالطريقة نفسها التي تُرجم بها هذا الموقع، ويسأل كلًا منها كم من نصه الإنجليزي له ترجمة. افتح موقعًا لترى لغاته."
+ },
+ "5f9085be769c": {
+  "en": "Personal account",
+  "t": "الحساب الشخصي"
  },
  "6107c0e91078": {
   "en": "No branches besides main anywhere.",
@@ -199,6 +255,10 @@
   "en": "Grabbed",
   "t": "أُخذ"
  },
+ "6fba92eed0ea": {
+  "en": "260 kWh",
+  "t": "260 kWh"
+ },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
   "t": "من النسخة الليلية المأخوذة {when}. يسأل «جلب أحدث المعلومات» كل موقع مباشرة."
@@ -210,6 +270,10 @@
  "73a4c3f9713f": {
   "en": "even with {base}",
   "t": "مطابق لـ {base}"
+ },
+ "750aced444c1": {
+  "en": "An average week",
+  "t": "أسبوع متوسط"
  },
  "7d5cbe3e2897": {
   "en": " Builds, issues and pull requests, and branches, live ",
@@ -230,6 +294,10 @@
  "8016d93653ff": {
   "en": "Which tracker",
   "t": "أي متتبّع"
+ },
+ "81454f31138c": {
+  "en": "Cloud projects",
+  "t": "المشاريع السحابية"
  },
  "864037f0642b": {
   "en": " 🏋️ AM Gym ",
@@ -267,9 +335,17 @@
   "en": "{repos} repos, main branch of each",
   "t": "{repos} مستودعات، الفرع الرئيسي في كل منها"
  },
+ "94f919a9bdc1": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Average devs.</strong> Companies pay <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">about $13 per developer per active day</a> for Claude Code. I priced my tokens at Opus list prices, taking the cheapest one for everything it read, and divided by five of those days.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">المطورون المتوسطون.</strong> تدفع الشركات <a href=\"https://code.claude.com/docs/en/costs\" data-astro-cid-qxdrltfm=\"\">نحو 13 دولارًا لكل مطور عن كل يوم نشط</a> مقابل Claude Code. حسبت رموزي بأسعار Opus المعلنة، مع اعتماد الأرخص لكل ما قرأه، ثم قسمت الناتج على خمسة من تلك الأيام."
+ },
  "96b50f9cf5d7": {
   "en": "Which checklist",
   "t": "أي قائمة تحقق"
+ },
+ "9bdba0e24217": {
+  "en": "Everything it read, too",
+  "t": "وكل ما قرأه أيضًا"
  },
  "9c3d05d56a5c": {
   "en": "{label}: undone",
@@ -303,9 +379,17 @@
   "en": "{label}: {to} at {time}",
   "t": "{label}: {to} عند {time}"
  },
+ "a9c78d35ba81": {
+  "en": "Electricity, about",
+  "t": "الكهرباء، نحو"
+ },
  "af30df6e8915": {
   "en": "{n} ahead",
   "t": "متقدّم بـ {n}"
+ },
+ "b1c02877b3e3": {
+  "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, how much of each of his sites is translated, and how many tokens he uses with Claude.",
+  "t": "متتبّعات Deovandski: قوائم التحقق عند الخروج وعند الذهاب إلى النادي صباحًا وعند النوم للأبواب والقطّ Peeta والفرن وضوء والمرآب والماء، وبناءات الفرع الرئيسي في مستودعاته على GitHub، والمشكلات المفتوحة مع طلبات السحب التي تغلقها، والفروع، ومقدار ما تُرجم من كل موقع من مواقعه، وعدد الرموز التي يستخدمها مع Claude."
  },
  "b2bc0c005f30": {
   "en": "Checked",
@@ -343,6 +427,10 @@
   "en": "Before I go out, hit the gym or go to sleep",
   "t": "قبل الخروج أو الذهاب إلى النادي أو النوم"
  },
+ "bb5124f3b5eb": {
+  "en": "Average devs, about",
+  "t": "مطورون متوسطون، نحو"
+ },
  "bb5dfa1f480f": {
   "en": "Oven",
   "t": "الفرن"
@@ -350,6 +438,10 @@
  "bdcd8c0d057f": {
   "en": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">Main entrance door: </span>Unlocked",
   "t": "<span class=\"slide-checklist__ctx\" data-astro-cid-nlcofl36=\"\">الباب الرئيسي: </span>غير مقفل"
+ },
+ "bf45ed3f78f5": {
+  "en": "<strong data-astro-cid-qxdrltfm=\"\">Electricity.</strong> Nobody publishes how much a token uses, so it's somewhere from 110 to 500 kWh, going by <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">Zeke Hausfather's estimate for his own Claude Code use</a>. An average US home is <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh a year</a>.",
+  "t": "<strong data-astro-cid-qxdrltfm=\"\">الكهرباء.</strong> لا أحد ينشر مقدار ما يستهلكه الرمز الواحد، لذلك يتراوح الرقم بين 110 و500 kWh، استنادًا إلى <a href=\"https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai\" data-astro-cid-qxdrltfm=\"\">تقدير Zeke Hausfather لاستخدامه الشخصي لـ Claude Code</a>. ويستهلك المنزل الأمريكي المتوسط <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=97&t=3\" data-astro-cid-qxdrltfm=\"\">10,791 kWh في السنة</a>."
  },
  "c214b202220f": {
   "en": "🔀 GitHub Issue/PR Tracker",
@@ -362,6 +454,10 @@
  "c5f25fd23fa2": {
   "en": "{n} without one yet",
   "t": "{n} بلا طلب بعد"
+ },
+ "c75ebc49602e": {
+  "en": "Rough averages based on metric analysis of November and December 2026.",
+  "t": "متوسطات تقريبية مبنية على تحليل مقاييس نوفمبر وديسمبر 2026."
  },
  "c78e14d85007": {
   "en": "Deovandski's trackers: his Going out, AM Gym and Sleep checklists for the doors, Peeta the cat, the oven, a light, the garage and his water, and his GitHub repos' main branch builds, open issues with the pull requests that close them, and branches, and how much of each of his sites is translated.",
@@ -379,6 +475,10 @@
   "en": "Every branch besides main, ahead and behind",
   "t": "كل فرع غير main، متقدّمًا ومتأخرًا"
  },
+ "ceae455e8b41": {
+  "en": "Work account (guesstimate)",
+  "t": "حساب العمل (تقدير تقريبي)"
+ },
  "d08b5c22225e": {
   "en": "🚦 GitHub Build Tracker",
   "t": "🚦 متتبّع بناءات GitHub"
@@ -391,6 +491,10 @@
   "en": "Hold and drag to the end",
   "t": "اضغط واسحب حتى النهاية"
  },
+ "d3244a3e8fb0": {
+  "en": "\nMy repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "مستودعاتي مباشرة من GitHub: ثلاثة متتبّعات حيّة، ثم مركز القيادة للصورة الكبيرة. افتح متتبّعًا واضغط «جلب أحدث المعلومات» وشاهد الطلبات وهي تنطلق."
+ },
  "d4c4fed2ee52": {
   "en": " 🚪 Going out ",
   "t": "🚪 الخروج"
@@ -398,6 +502,14 @@
  "da24830f1f70": {
   "en": "Yesterday",
   "t": "أمس"
+ },
+ "dc1da68958f2": {
+  "en": "Written by Claude",
+  "t": "كتبها Claude"
+ },
+ "deb1288d5aa0": {
+  "en": "What's in the pile",
+  "t": "ما في الكومة"
  },
  "df4603bbe9d0": {
   "en": "Passing",
@@ -422,6 +534,10 @@
  "ec809dd7f18a": {
   "en": "\nThe latest run of every workflow on each repo's main branch. The card on top turns red, and lists the failing\n          runs, when any main branch is broken.\n",
   "t": "آخر تشغيل لكل سير عمل على الفرع الرئيسي في كل مستودع. تتحول البطاقة في الأعلى إلى الأحمر وتسرد عمليات التشغيل الفاشلة عندما يتعطل أي فرع رئيسي."
+ },
+ "ec9131542427": {
+  "en": "Claude AI",
+  "t": "Claude AI"
  },
  "ee431d331fc0": {
   "en": "Water: Not grabbed → Grabbed",
@@ -451,8 +567,16 @@
   "en": "{n} languages",
   "t": "{n} لغات"
  },
+ "fa5da6ea6b0b": {
+  "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
+  "t": "{tokens} رمز: أي {books} كتاب ورقي الغلاف، في {n} صندوق يتسع كل منها لـ 100."
+ },
  "fd9f55012389": {
   "en": "Main entrance door: Unlocked → Locked",
   "t": "الباب الرئيسي: غير مقفل → مقفل"
+ },
+ "fecf633438bf": {
+  "en": "🛰️ GitHub Mission Control",
+  "t": "🛰️ مركز قيادة GitHub"
  }
 }
