@@ -59,6 +59,7 @@ move its line to content/concerts.md.
 ## Rock & metal
 
 - Pitty
+- Rammstein
 - Sabaton
 - BLACKSHAPE
 - Dropkick Murphys
