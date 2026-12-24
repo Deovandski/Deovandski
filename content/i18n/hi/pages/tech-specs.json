@@ -139,6 +139,10 @@
   "en": "Back to the branch",
   "t": "वापस branch पर"
  },
+ "15c360ec2ea8": {
+  "en": "\nFeeds  <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "<a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">ट्रैकर</a> को डेटा देता है"
+ },
  "1609baf838e7": {
   "en": "How an English page becomes 14 more",
   "t": "एक अंग्रेज़ी पेज 14 और कैसे बनता है"
@@ -270,6 +274,10 @@
  "2fc97207e2d9": {
   "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
   "t": "होम पेज का आसमान सबसे ज़्यादा चहल-पहल वाला है: ज़्यादा तारे टिमटिमाते हैं, कुछ अपनी सबसे तेज़ चमक पर कौंधते हैं, और कभी-कभार एक टूटता तारा। कोई टैब खोलिए तो यह काफ़ी धीमा हो जाता है, ताकि आपकी नज़र पढ़ाई से न हटे। कोई गेम खेलिए, या सर्वाइवल गाइड पढ़िए, तो यह पूरी तरह रुक जाता है, ताकि गेम को पूरा CPU मिले।"
+ },
+ "30a22e7d7977": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.",
+  "t": "GitHub मिशन कंट्रोल अपने आँकड़े एक अलग फ़ाइल में रखता है, इसलिए वर्कर उसे ट्रैकर के साथ सेव करता है।"
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -815,6 +823,10 @@
   "en": "Is the page 90% translated?",
   "t": "पेज 90% अनूदित है?"
  },
+ "961632a32cff": {
+  "en": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
+  "t": "वे सेशन फ़ाइलें जो Claude Code मेरे PC पर 30 दिन रखता है (निजी खाता; मेरे क्लाउड प्रोजेक्ट हाथ से जोड़े गए हैं, और काम का खाता मोटा अंदाज़ा है)"
+ },
  "9630dd8694fe": {
   "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
   "t": "मेरे Google Maps रिव्यू और फ़ोटो, takeout.google.com से (Maps + Maps (your places))"
@@ -822,6 +834,10 @@
  "97211a888812": {
   "en": "What",
   "t": "चीज़"
+ },
+ "9821d94687b9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "मैं आर्किटेक्ट हूँ; Claude Code ज़्यादातर टाइपिंग करता है। हर बदलाव एक pull request से गुज़रता है जिसे मैं ख़ुद पढ़ता और merge करता हूँ, और हर commit जिसमें Claude ने मदद की वह ऐसे चिह्नित है (Co-Authored-By: Claude), इसीलिए ट्रैकर पेज का मिशन कंट्रोल उन्हें गिन पाता है। Claude जिन नियमों पर चलता है वे रिपो के <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a> में हैं, इसलिए वे भी सार्वजनिक हैं। pull request मुझ तक पहुँचने से पहले Claude अपना काम ख़ुद जाँचता है: एक कोड समीक्षा बदलाव को उन्हीं नियमों (और <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>) के मुक़ाबले पढ़ती है, और एक परफ़ॉर्मेंस जाँच साइट बनाकर हर पेज को तौलती है। विचारों और बग का <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a> के रूप में स्वागत है, और मेरा <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> मेरी सभी रिपॉज़िटरी में जो कुछ अब भी खुला है, रिव्यू में है या जिसका बिल्ड फ़ेल है, सब दिखाता है।"
  },
  "98d79d85bc92": {
   "en": "Last pulled",
@@ -894,6 +910,10 @@
  "a3f4319eb5dd": {
   "en": "A change on a branch",
   "t": "किसी branch पर एक बदलाव"
+ },
+ "a41dd7e4ffa0": {
+  "en": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+  "t": "पिछले 30 दिन एक औसत हफ़्ते के रूप में: मॉडल और प्रकार के हिसाब से टोकन (इनपुट, आउटपुट, कैश में लिखना, कैश से पढ़ना)"
  },
  "a4cadc581d1f": {
   "en": "Already saved?",
@@ -1131,6 +1151,10 @@
   "en": "Reusable components",
   "t": "दोबारा इस्तेमाल होने वाले कंपोनेंट"
  },
+ "cd92f5362dc9": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude tokens ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude टोकन"
+ },
  "ce39a49c8d06": {
   "en": "Build it so others can copy it",
   "t": "ऐसा बनाएँ कि दूसरे कॉपी कर सकें"
@@ -1239,6 +1263,10 @@
   "en": "on GitHub, most of them opened through Claude",
   "t": "GitHub पर, ज़्यादातर Claude के ज़रिए खोले गए"
  },
+ "da063ce85837": {
+  "en": "the most seconds left on each day you cleared, and games played",
+  "t": "हर पूरे किए दिन में बचे सबसे ज़्यादा सेकंड, और खेले गए गेम"
+ },
  "dbea81f26b2f": {
   "en": "The game itself",
   "t": "ख़ुद खेल"
@@ -1331,6 +1359,10 @@
   "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
   "t": "किसी और भाषा में पढ़ रहे हो? वर्कर वही पेज तुम्हारी भाषा में भी रखता है। अगर कोई पेज कभी सेव नहीं हुआ, तो ब्राउज़र के एरर पेज की जगह उसकी अंग्रेज़ी कॉपी मिलती है।"
  },
+ "f3ccdf790282": {
+  "en": "\nFeeds  <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "<a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">ट्रैकर</a> को डेटा देता है"
+ },
  "f4ccb030d473": {
   "en": "Node scripts",
   "t": "Node स्क्रिप्ट"
@@ -1394,6 +1426,10 @@
  "fca93a865483": {
   "en": "the page, its styles, the tree and the throne photo",
   "t": "पेज, उसकी स्टाइल, पेड़ और सिंहासन वाली तस्वीर"
+ },
+ "fd061f51fd82": {
+  "en": "prompts, answers, project names, file paths, single days",
+  "t": "प्रॉम्प्ट, जवाब, प्रोजेक्ट के नाम, फ़ाइल पाथ, अलग-अलग दिन"
  },
  "fda78f41d192": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",

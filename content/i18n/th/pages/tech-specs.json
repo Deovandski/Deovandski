@@ -139,6 +139,10 @@
   "en": "Back to the branch",
   "t": "กลับไปที่ branch"
  },
+ "15c360ec2ea8": {
+  "en": "\nFeeds  <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "ป้อนให้ <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">ตัวติดตาม</a>"
+ },
  "1609baf838e7": {
   "en": "How an English page becomes 14 more",
   "t": "หน้าอังกฤษหนึ่งหน้ากลายเป็นอีก 14 หน้าได้อย่างไร"
@@ -270,6 +274,10 @@
  "2fc97207e2d9": {
   "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
   "t": "ท้องฟ้าของหน้าแรกคึกคักที่สุด ดาวกะพริบมากขึ้น บางดวงเปล่งประกายตอนสว่างที่สุด และมีดาวตกเป็นครั้งคราว เปิดแท็บแล้วมันจะช้าลงมาก จะได้ไม่ดึงสายตาจากสิ่งที่คุณอ่าน เล่นเกม หรืออ่านคู่มือเอาตัวรอด แล้วมันจะหยุดสนิท ให้เกมได้ CPU ทั้งหมด"
+ },
+ "30a22e7d7977": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.",
+  "t": "ศูนย์ควบคุมภารกิจ GitHub เก็บตัวเลขไว้ในไฟล์ของตัวเอง ตัวช่วยออฟไลน์จึงบันทึกไฟล์นั้นไปพร้อมกับตัวติดตาม"
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -815,6 +823,10 @@
   "en": "Is the page 90% translated?",
   "t": "หน้านี้แปลแล้ว 90% หรือยัง?"
  },
+ "961632a32cff": {
+  "en": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
+  "t": "ไฟล์เซสชันที่ Claude Code เก็บไว้ใน PC ของผม 30 วัน (บัญชีส่วนตัว ส่วนโปรเจกต์บนคลาวด์บวกด้วยมือ และบัญชีที่ทำงานเป็นการกะคร่าว ๆ)"
+ },
  "9630dd8694fe": {
   "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
   "t": "รีวิวและรูปภาพบน Google Maps ของผม จาก takeout.google.com (Maps + Maps (your places))"
@@ -822,6 +834,10 @@
  "97211a888812": {
   "en": "What",
   "t": "รายการ"
+ },
+ "9821d94687b9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "ผมเป็นสถาปนิก Claude Code พิมพ์เยอะ ทุกการเปลี่ยนแปลงผ่าน pull request ที่ผมอ่านและ merge เอง และทุก commit ที่ Claude ช่วยถูกทำเครื่องหมายไว้ (Co-Authored-By: Claude) ซึ่งเป็นเหตุผลที่ศูนย์บัญชาการในหน้าตัวติดตามนับได้ กฎที่ Claude ทำตามอยู่ใน <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a> ของรีโป จึงเป็นสาธารณะเช่นกัน ก่อน pull request จะถึงมือผม Claude ตรวจงานของตัวเอง: รีวิวโค้ดอ่านการเปลี่ยนแปลงเทียบกับกฎชุดเดียวกัน (บวก <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>) และการตรวจประสิทธิภาพบิลด์เว็บไซต์และชั่งน้ำหนักทุกหน้า ยินดีรับไอเดียและบั๊กเป็น <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a> และ <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> ของผมจะแสดงทุกอย่างที่ยังเปิดอยู่ กำลังรีวิว หรือบิลด์ล้มเหลว ในทุกรีโปของผม"
  },
  "98d79d85bc92": {
   "en": "Last pulled",
@@ -894,6 +910,10 @@
  "a3f4319eb5dd": {
   "en": "A change on a branch",
   "t": "การเปลี่ยนแปลงบน branch"
+ },
+ "a41dd7e4ffa0": {
+  "en": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+  "t": "30 วันล่าสุดคิดเป็นสัปดาห์เฉลี่ย: โทเคนตามโมเดลและประเภท (อินพุต เอาต์พุต เขียนแคช อ่านแคช)"
  },
  "a4cadc581d1f": {
   "en": "Already saved?",
@@ -1131,6 +1151,10 @@
   "en": "Reusable components",
   "t": "คอมโพเนนต์ที่ใช้ซ้ำได้"
  },
+ "cd92f5362dc9": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude tokens ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> โทเคน Claude"
+ },
  "ce39a49c8d06": {
   "en": "Build it so others can copy it",
   "t": "สร้างให้คนอื่นคัดลอกได้"
@@ -1239,6 +1263,10 @@
   "en": "on GitHub, most of them opened through Claude",
   "t": "บน GitHub ส่วนใหญ่เปิดผ่าน Claude"
  },
+ "da063ce85837": {
+  "en": "the most seconds left on each day you cleared, and games played",
+  "t": "จำนวนวินาทีที่เหลือมากที่สุดในแต่ละวันที่คุณผ่าน และจำนวนเกมที่เล่น"
+ },
  "dbea81f26b2f": {
   "en": "The game itself",
   "t": "ตัวเกมเอง"
@@ -1331,6 +1359,10 @@
   "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
   "t": "อ่านเป็นภาษาอื่นอยู่หรือเปล่า? ตัวช่วยออฟไลน์เก็บหน้าเดียวกันนั้นไว้ในภาษาของคุณด้วย ถ้าหน้าไหนไม่เคยถูกบันทึก คุณจะได้ฉบับภาษาอังกฤษแทนหน้าแจ้งข้อผิดพลาดของเบราว์เซอร์"
  },
+ "f3ccdf790282": {
+  "en": "\nFeeds  <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "ป้อนให้ <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">ตัวติดตาม</a>"
+ },
  "f4ccb030d473": {
   "en": "Node scripts",
   "t": "สคริปต์ Node"
@@ -1394,6 +1426,10 @@
  "fca93a865483": {
   "en": "the page, its styles, the tree and the throne photo",
   "t": "หน้า สไตล์ของมัน ต้นไม้ และรูปบัลลังก์"
+ },
+ "fd061f51fd82": {
+  "en": "prompts, answers, project names, file paths, single days",
+  "t": "พรอมป์ คำตอบ ชื่อโปรเจกต์ พาธไฟล์ ข้อมูลรายวัน"
  },
  "fda78f41d192": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",

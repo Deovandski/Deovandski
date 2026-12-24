@@ -139,6 +139,10 @@
   "en": "Back to the branch",
   "t": "Quay lại nhánh"
  },
+ "15c360ec2ea8": {
+  "en": "\nFeeds  <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "Cung cấp cho <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Trình theo dõi</a>"
+ },
  "1609baf838e7": {
   "en": "How an English page becomes 14 more",
   "t": "Một trang tiếng Anh thành thêm 14 trang thế nào"
@@ -270,6 +274,10 @@
  "2fc97207e2d9": {
   "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
   "t": "Bầu trời ở trang chủ là nơi náo nhiệt nhất, sao nhấp nháy nhiều hơn, vài ngôi lóe sáng lúc rực nhất và thỉnh thoảng có sao băng. Mở một tab là nó chậm hẳn lại, để khỏi kéo mắt bạn khỏi thứ đang đọc. Chơi một trò chơi, hoặc đọc Cẩm nang sinh tồn, là nó dừng hẳn, để trò chơi được dùng trọn CPU."
+ },
+ "30a22e7d7977": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.",
+  "t": "Trung tâm điều khiển GitHub giữ số liệu trong một tệp riêng, nên worker lưu tệp đó cùng với Trình theo dõi."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -815,6 +823,10 @@
   "en": "Is the page 90% translated?",
   "t": "Trang đã dịch được 90% chưa?"
  },
+ "961632a32cff": {
+  "en": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
+  "t": "các tệp phiên mà Claude Code giữ trên PC của tôi trong 30 ngày (tài khoản cá nhân; các dự án trên đám mây được cộng tay, còn tài khoản công việc chỉ là ước chừng)"
+ },
  "9630dd8694fe": {
   "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
   "t": "các bài đánh giá và ảnh Google Maps của tôi, từ takeout.google.com (Maps + Maps (your places))"
@@ -822,6 +834,10 @@
  "97211a888812": {
   "en": "What",
   "t": "Mục"
+ },
+ "9821d94687b9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Tôi là kiến trúc sư; Claude Code gõ khá nhiều. Mọi thay đổi đều đi qua một pull request mà tôi tự đọc và merge, và mọi commit Claude có tham gia đều ghi rõ (Co-Authored-By: Claude), nhờ vậy Trung tâm điều khiển của trang Trình theo dõi mới đếm được chúng. Các quy tắc Claude tuân theo nằm trong <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a> của repo, nên chúng cũng công khai. Trước khi một pull request đến tay tôi, Claude xem lại công việc của chính mình: một lượt review code đối chiếu thay đổi với chính những quy tắc đó (cộng thêm <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), và một lượt kiểm tra hiệu năng build trang web rồi cân mọi trang. Ý tưởng và lỗi đều được hoan nghênh dưới dạng <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, và <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> của tôi hiển thị mọi thứ còn mở, đang review hoặc build lỗi trên tất cả repo của tôi."
  },
  "98d79d85bc92": {
   "en": "Last pulled",
@@ -894,6 +910,10 @@
  "a3f4319eb5dd": {
   "en": "A change on a branch",
   "t": "Một thay đổi trên một nhánh"
+ },
+ "a41dd7e4ffa0": {
+  "en": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+  "t": "30 ngày gần nhất tính thành một tuần trung bình: token theo mô hình và loại (đầu vào, đầu ra, ghi cache, đọc cache)"
  },
  "a4cadc581d1f": {
   "en": "Already saved?",
@@ -1131,6 +1151,10 @@
   "en": "Reusable components",
   "t": "Thành phần tái sử dụng"
  },
+ "cd92f5362dc9": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude tokens ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Token Claude"
+ },
  "ce39a49c8d06": {
   "en": "Build it so others can copy it",
   "t": "Làm sao cho người khác chép được"
@@ -1239,6 +1263,10 @@
   "en": "on GitHub, most of them opened through Claude",
   "t": "trên GitHub, phần lớn được mở qua Claude"
  },
+ "da063ce85837": {
+  "en": "the most seconds left on each day you cleared, and games played",
+  "t": "số giây dư nhiều nhất ở mỗi ngày bạn vượt qua, và số ván đã chơi"
+ },
  "dbea81f26b2f": {
   "en": "The game itself",
   "t": "Chính trò chơi"
@@ -1331,6 +1359,10 @@
   "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
   "t": "Đang đọc bằng ngôn ngữ khác? Worker cũng giữ những trang đó bằng ngôn ngữ của bạn. Nếu một trang chưa từng được lưu, bạn sẽ nhận bản tiếng Anh thay vì trang lỗi của trình duyệt."
  },
+ "f3ccdf790282": {
+  "en": "\nFeeds  <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "Cung cấp cho <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Trình theo dõi</a>"
+ },
  "f4ccb030d473": {
   "en": "Node scripts",
   "t": "Script Node"
@@ -1394,6 +1426,10 @@
  "fca93a865483": {
   "en": "the page, its styles, the tree and the throne photo",
   "t": "trang, kiểu dáng của nó, cây và ảnh ngai vàng"
+ },
+ "fd061f51fd82": {
+  "en": "prompts, answers, project names, file paths, single days",
+  "t": "prompt, câu trả lời, tên dự án, đường dẫn tệp, từng ngày riêng lẻ"
  },
  "fda78f41d192": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",

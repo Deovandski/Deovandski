@@ -139,6 +139,10 @@
   "en": "Back to the branch",
   "t": "Retour à la branche"
  },
+ "15c360ec2ea8": {
+  "en": "\nFeeds  <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "Alimente <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Suivi</a>"
+ },
  "1609baf838e7": {
   "en": "How an English page becomes 14 more",
   "t": "Comment une page en anglais en devient 14 de plus"
@@ -270,6 +274,10 @@
  "2fc97207e2d9": {
   "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
   "t": "Le ciel de la page d’accueil est le plus animé, avec plus d’étoiles qui scintillent, quelques-unes qui flamboient au plus fort de leur éclat et une étoile filante de temps en temps. Ouvre un onglet et il ralentit franchement, pour ne pas détourner ton regard de ce que tu lis. Joue à un jeu, ou lis le Guide de survie, et il s’arrête complètement, pour laisser tout le processeur au jeu."
+ },
+ "30a22e7d7977": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.",
+  "t": "Le centre de contrôle GitHub garde ses chiffres dans un fichier à part, donc le worker l’enregistre avec le Suivi."
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -815,6 +823,10 @@
   "en": "Is the page 90% translated?",
   "t": "La page est-elle traduite à 90 % ?"
  },
+ "961632a32cff": {
+  "en": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
+  "t": "les fichiers de session que Claude Code garde 30 jours sur mon PC (compte personnel ; mes projets dans le cloud sont additionnés à la main, et mon compte professionnel est estimé au doigt mouillé)"
+ },
  "9630dd8694fe": {
   "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
   "t": "mes avis et photos Google Maps, depuis takeout.google.com (Maps + Maps (your places))"
@@ -822,6 +834,10 @@
  "97211a888812": {
   "en": "What",
   "t": "Quoi"
+ },
+ "9821d94687b9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "Je suis l’architecte ; Claude Code tape beaucoup. Chaque changement passe par une pull request que je lis et fusionne moi-même, et chaque commit sur lequel Claude a travaillé le dit (Co-Authored-By: Claude), c’est comme ça que le Centre de contrôle de la page Suivi peut les compter. Les règles que Claude suit vivent dans le <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a> du repo, donc elles sont publiques aussi. Avant qu’une pull request m’arrive, Claude relit son propre travail : une revue de code qui vérifie le changement par rapport à ces mêmes règles (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), et un contrôle de performance qui construit le site et pèse chaque page. Les idées et les bugs sont les bienvenus sous forme d’<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, et mon <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> montre tout ce qui est encore ouvert, en revue ou en échec de build dans tous mes dépôts."
  },
  "98d79d85bc92": {
   "en": "Last pulled",
@@ -894,6 +910,10 @@
  "a3f4319eb5dd": {
   "en": "A change on a branch",
   "t": "Un changement sur une branche"
+ },
+ "a41dd7e4ffa0": {
+  "en": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+  "t": "les 30 derniers jours ramenés à une semaine moyenne : tokens par modèle et par type (entrée, sortie, écriture en cache, lecture du cache)"
  },
  "a4cadc581d1f": {
   "en": "Already saved?",
@@ -1131,6 +1151,10 @@
   "en": "Reusable components",
   "t": "Composants réutilisables"
  },
+ "cd92f5362dc9": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude tokens ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Tokens Claude"
+ },
  "ce39a49c8d06": {
   "en": "Build it so others can copy it",
   "t": "Le construire pour que d’autres puissent le copier"
@@ -1239,6 +1263,10 @@
   "en": "on GitHub, most of them opened through Claude",
   "t": "sur GitHub, la plupart ouvertes via Claude"
  },
+ "da063ce85837": {
+  "en": "the most seconds left on each day you cleared, and games played",
+  "t": "le plus de secondes d’avance pour chaque journée réussie, et le nombre de parties jouées"
+ },
  "dbea81f26b2f": {
   "en": "The game itself",
   "t": "Le jeu lui-même"
@@ -1331,6 +1359,10 @@
   "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
   "t": "Tu lis dans une autre langue ? Le worker garde aussi ces mêmes pages dans ta langue. Si l’une n’a jamais été enregistrée, tu reçois sa copie en anglais au lieu de la page d’erreur de ton navigateur."
  },
+ "f3ccdf790282": {
+  "en": "\nFeeds  <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "Alimente <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Suivi</a>"
+ },
  "f4ccb030d473": {
   "en": "Node scripts",
   "t": "Scripts Node"
@@ -1394,6 +1426,10 @@
  "fca93a865483": {
   "en": "the page, its styles, the tree and the throne photo",
   "t": "la page, ses styles, l’arbre et la photo du trône"
+ },
+ "fd061f51fd82": {
+  "en": "prompts, answers, project names, file paths, single days",
+  "t": "prompts, réponses, noms de projets, chemins de fichiers, jours isolés"
  },
  "fda78f41d192": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",

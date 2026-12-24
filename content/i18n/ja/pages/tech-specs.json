@@ -139,6 +139,10 @@
   "en": "Back to the branch",
   "t": "ブランチに戻る"
  },
+ "15c360ec2ea8": {
+  "en": "\nFeeds  <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "使い道 <a href=\"/tracker/#claude-ai\" data-astro-cid-mlhdqss3=\"\">トラッカー</a>"
+ },
  "1609baf838e7": {
   "en": "How an English page becomes 14 more",
   "t": "英語のページ 1 枚が、さらに 14 枚になるまで"
@@ -270,6 +274,10 @@
  "2fc97207e2d9": {
   "en": "\nThe home page's sky is the busy one, with more blinking, a few stars flaring at their brightest and the odd shooting star. Open a tab and it\n        slows right down so it doesn't pull your eye from what you're reading. Play a game, or read the Survival guide, and it stops completely,\n        so the game gets the whole CPU.\n",
   "t": "ホームページの空がいちばんにぎやか：もっとまたたいて、いくつかの星はいちばん明るいときにきらりと光り、ときどき流れ星も。タブを開くと、読んでいるものから目をそらさないように、ぐっとゆっくりになる。ゲームをしたりサバイバルガイドを読んだりすると完全に止まって、CPU はまるごとゲームのもの。"
+ },
+ "30a22e7d7977": {
+  "en": "GitHub mission control keeps its numbers in a file of its own, so the worker saves that one with the Tracker.",
+  "t": "GitHub ミッションコントロールは数字を専用のファイルに入れているから、ワーカーはそれもトラッカーと一緒に保存する。"
  },
  "32abe0174373": {
   "en": "with TypeScript",
@@ -815,6 +823,10 @@
   "en": "Is the page 90% translated?",
   "t": "ページの 90% が翻訳済み？"
  },
+ "961632a32cff": {
+  "en": "the session files Claude Code keeps on my PC for 30 days (personal account; my cloud projects are added up by hand, and my work account is a guesstimate)",
+  "t": "Claude Code が俺の PC に30日間残すセッションファイル（個人アカウント。クラウドのプロジェクトは手作業で足し合わせ、仕事用アカウントはざっくりした見積もり）"
+ },
  "9630dd8694fe": {
   "en": "my Google Maps reviews and photos, from takeout.google.com (Maps + Maps (your places))",
   "t": "Google マップのレビューと写真。takeout.google.com から（Maps + Maps (your places)）"
@@ -822,6 +834,10 @@
  "97211a888812": {
   "en": "What",
   "t": "内容"
+ },
+ "9821d94687b9": {
+  "en": "\nI'm the architect; Claude Code does a lot of the typing. Every change goes through a pull request I read and merge myself, and every commit Claude\n        worked on says so (Co-Authored-By: Claude), which is how the Tracker page's Mission Control can count them. The rules Claude follows live in\n        the repo's <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a>, so they're public too. Before a pull request reaches me, Claude reviews its\n        own work: a code review that checks the change against those same rules (plus <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>), and a\n        performance check that builds the site and weighs every page. Ideas and bugs are welcome as an\n<a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a>, and my <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> shows\n        everything still open, in review or failing to build, across all my repos.\n",
+  "t": "俺はアーキテクトで、Claude Code がタイピングの大部分をやる。どの変更も、俺が自分で読んでマージするプルリクエストを通るし、Claude が手がけたコミットにはすべてそう書いてある（Co-Authored-By: Claude）。トラッカーページのミッションコントロールがそれを数えられるのはそのおかげだ。Claude が従うルールはリポジトリの <a href=\"https://github.com/Deovandski/Deovandski/blob/main/CLAUDE.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">CLAUDE.md</a> にあるから、それも公開されている。プルリクエストが俺のところに届く前に、Claude は自分の仕事をレビューする：同じルール（それと <a href=\"https://github.com/Deovandski/Deovandski/blob/main/REVIEW.md\" translate=\"no\" data-astro-cid-mlhdqss3=\"\">REVIEW.md</a>）に照らして変更を確認するコードレビューと、サイトをビルドして全ページを量るパフォーマンスチェックだ。アイデアやバグの報告は <a href=\"https://github.com/Deovandski/Deovandski/issues\" data-astro-cid-mlhdqss3=\"\">issue</a> で歓迎する。俺の <a href=\"/tracker/#github-tracker\" data-astro-cid-mlhdqss3=\"\">GitHub Tracker</a> には、全リポジトリでまだ開いているもの、レビュー中のもの、ビルドに失敗しているものが全部出る。"
  },
  "98d79d85bc92": {
   "en": "Last pulled",
@@ -894,6 +910,10 @@
  "a3f4319eb5dd": {
   "en": "A change on a branch",
   "t": "ブランチでの変更"
+ },
+ "a41dd7e4ffa0": {
+  "en": "the last 30 days as an average week: tokens per model and type (input, output, cache write, cache read)",
+  "t": "直近30日を平均的な1週間に換算：モデル別・種類別のトークン（入力、出力、キャッシュ書き込み、キャッシュ読み取り）"
  },
  "a4cadc581d1f": {
   "en": "Already saved?",
@@ -1131,6 +1151,10 @@
   "en": "Reusable components",
   "t": "再利用コンポーネント"
  },
+ "cd92f5362dc9": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude tokens ",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-mlhdqss3=\"\">🤖</span> Claude のトークン"
+ },
  "ce39a49c8d06": {
   "en": "Build it so others can copy it",
   "t": "ほかの人がコピーできるように作る"
@@ -1239,6 +1263,10 @@
   "en": "on GitHub, most of them opened through Claude",
   "t": "GitHub 上で、ほとんどは Claude 経由で作成"
  },
+ "da063ce85837": {
+  "en": "the most seconds left on each day you cleared, and games played",
+  "t": "クリアした各日の最多残り秒数と、遊んだ回数"
+ },
  "dbea81f26b2f": {
   "en": "The game itself",
   "t": "ゲームそのもの"
@@ -1331,6 +1359,10 @@
   "en": "\nReading in another language? The worker keeps those same pages in your language too. If one was never saved, you get its English copy\n        instead of your browser's error page.\n",
   "t": "別の言語で読んでいる？オフライン用ワーカーは、同じページをその言語でも保存しておく。一度も保存していないページは、ブラウザのエラー画面の代わりに英語版が開く。"
  },
+ "f3ccdf790282": {
+  "en": "\nFeeds  <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">Tracker</a>  ",
+  "t": "使い道 <a href=\"/tracker/#github-mission-control\" data-astro-cid-mlhdqss3=\"\">トラッカー</a>"
+ },
  "f4ccb030d473": {
   "en": "Node scripts",
   "t": "Node スクリプト"
@@ -1394,6 +1426,10 @@
  "fca93a865483": {
   "en": "the page, its styles, the tree and the throne photo",
   "t": "ページ、そのスタイル、ツリー、玉座の写真"
+ },
+ "fd061f51fd82": {
+  "en": "prompts, answers, project names, file paths, single days",
+  "t": "プロンプト、回答、プロジェクト名、ファイルパス、1日ごとの数字"
  },
  "fda78f41d192": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🐙</span> GitHub ",
