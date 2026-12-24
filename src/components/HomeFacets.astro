@@ -60,6 +60,7 @@ import shotKeyboardTester from '../assets/developer/deo-keyboard-tester.png';
 import { Content as DeathSources } from '../../content/death-sources.md';
 import { Content as AviationSources } from '../../content/aviation-sources.md';
 import { Content as FamilyCrosscheckSources } from '../../content/family/crosscheck-sources.md';
+import { Content as LustAudhdSources } from '../../content/lust-audhd-sources.md';
 import { Content as LustSources } from '../../content/lust-sources.md';
 import { Content as LustGymSources } from '../../content/lust-gym-sources.md';
 import { Content as FishingStory } from '../../content/fishing/story.md';
@@ -1948,7 +1949,7 @@ const { only } = Astro.props;
       {only === 'lust' ? (
       <Fragment>
     <GimmickPlay tab="lust" />
-    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
+    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="AuDHD, desire and novelty"><LustAudhdSources /></SourceList><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
     <TabFacets from="lust" />
     <LustFacet />
   </Fragment>
