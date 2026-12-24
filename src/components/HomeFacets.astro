@@ -50,6 +50,8 @@ import shotVrakiWestMarch from '../assets/author/vraki-west-march.png';
 import shotHusbandOutWorld from '../assets/author/husbandoutworld-cast.jpg';
 import shotSoundAlike from '../assets/author/husbandoutworld-soundalike.png';
 import { SOUNDALIKE_URL, SOUNDALIKE_REPO_URL } from '../lib/soundalike';
+import shotVrakiAtlas from '../assets/author/vraki-atlas.jpg';
+import shotLenders from '../assets/developer/the-lenders-of-vraki.png';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import { SINOI_PLAY_URL, SINOI_REPO_URL } from '../lib/sinoi';
 import { CLAUDE_PROFILE_URL } from '../lib/claudeProfile';
@@ -216,9 +218,20 @@ const openSourceCards = [
   },
 ];
 // Developer › Games (#431): the real games under "Actual Games", everything else under "Experiments", newest to oldest
-// by the year each one started, like Software's Open Source Software (League of Stench 2026, Gassy Donkey 2016, Superb Hawk 2014).
+// by the year each one started, like Software's Open Source Software (Lenders of Vraki, December 2026, then Sinoi; League of Stench 2026, Gassy Donkey 2016, Superb Hawk 2014).
 const gameCards = {
   actual: [
+    {
+      title: 'The Lenders of Vraki',
+      date: 'Active development · early version playable now',
+      image: shotLenders,
+      alt: 'The Lenders of Vraki title over a pixel-art town at night: one bright lending office in the middle, lit homes on its left and boarded-up ones on its right',
+      text: 'An idle strategy game about running a loan shark business across the fantasy world of Vraki, from 700 to 1390 A.G. Lend fairly and grow slowly, or pile on the debt and draw ire, while factions rise and fall around you.',
+      links: [
+        { href: 'https://deovandski.github.io/The-Lenders-of-Vraki/', label: 'Play in your browser' },
+        { href: 'https://github.com/Deovandski/The-Lenders-of-Vraki', label: 'GitHub' },
+      ],
+    },
     {
       title: 'Sinoi the Fisherman',
       date: 'Active development · release planned for Q2 2027',
@@ -268,8 +281,19 @@ const gameCards = {
   ],
 };
 // Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's. Vraki Language for
-// Windows (2017) joined from Software Developer in #477. HusbandOutWorld Sound-Alike joined in #588.
+// Windows (2017) joined from Software Developer in #477. HusbandOutWorld Sound-Alike joined in #588, Vraki Atlas in #671.
 const authorCards = [
+  {
+    title: 'Vraki Atlas',
+    date: 'December 2026 – Present',
+    image: shotVrakiAtlas,
+    alt: 'The Vraki Atlas map editor: the world map of Vraki with its cities, villages and landmarks pinned, next to the list of layers to show',
+    text: 'The map editor behind the world of #HusbandOutWorld, right in the browser. I use it to place cities and villages, draw their streets, shape the zones and follow which faction holds what through the centuries. You can try everything: what you change stays in your browser, and the official map stays as it is.',
+    links: [
+      { href: 'https://deovandski.github.io/vraki-atlas/', label: 'Visit the website' },
+      { href: 'https://github.com/Deovandski/vraki-atlas', label: 'GitHub' },
+    ],
+  },
   {
     title: 'HusbandOutWorld Sound-Alike',
     date: 'December 2026 – Present',
