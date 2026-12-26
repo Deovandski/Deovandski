@@ -370,10 +370,16 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
 
 GitHub Mission Control (`RepoPulse`, #334), the last FastTab under the Tracker page's GitHub card
 (`/tracker/#github-mission-control`; Project Management's ▶ Play and on the Playground until #654), reads `content/pm/github-stats.json`, a data pull like
-Steam, Xbox and Takeout: run `npm run github` (it uses `$GITHUB_TOKEN`, or your `gh` login) and commit the file. Nothing
-calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows when it was pulled.
+Steam, Xbox and Takeout, except that it refreshes itself (below). By hand: `npm run github` (it uses `$GITHUB_TOKEN`, or your
+`gh` login), then commit the file. The dashboard shows "As of …" and /debug/ shows when it was pulled.
 
-- **Which repos:** every repo Deo owns, forks left out. `content/pm/github-repos.json` sets the order and is the whole list
+- **It refreshes itself** (#685; Deo, 2026-12-26: "at least once a week, whenever it builds, to check and add new repos that I
+  created"): before the build, every deploy (each push to main and every night) runs `scripts/github-stats.mjs --auto`. One
+  call lists the repos; a new, renamed or deleted one, or a last pull about a week old, pulls everything again (about 2
+  minutes). It commits nothing: the next deploy starts from the live site's `/github-stats.json`, or from the committed file
+  when that one is newer. If GitHub fails for any repo, the last good numbers stay and the next deploy tries again. **Changed
+  a field in the file?** Raise `VERSION` in the script, so it doesn't start from a live copy in the old shape.
+- **Which repos:** every repo Deo owns, forks left out. `content/pm/github-repos.json` only sets the order (a new repo doesn't need a line there) and is the whole list
   when the token can't list an account's repos (a Claude session). Every repo counts the same (#337 folded active and History
   together); a repo pushed in the last 12 months only gets a lit lamp under Fleet status.
 - **Public numbers only:** counts, dates, languages and weekly totals. No code, no file names, nobody else's details.

@@ -1,12 +1,19 @@
-// GitHub stats for GitHub Mission Control on the Tracker page (#334, #654): a data pull, like Steam, Xbox and Google Takeout. Run it by hand
-// (or ask Claude to): it lists every repo Deo owns (forks left out; content/pm/github-repos.json is the fallback list, and
+// GitHub stats for GitHub Mission Control on the Tracker page (#334, #654): a data pull, like Steam, Xbox and Google Takeout, that the
+// deploy keeps fresh by itself (#685); it can be run by hand too: it lists every repo Deo owns (forks left out; content/pm/github-repos.json is the fallback list, and
 // its order comes first), reads each one from GitHub's REST API, crunches the numbers and
-// writes content/pm/github-stats.json, which is committed. The build only reads that file (no network at build time),
+// writes content/pm/github-stats.json, which is committed. The build only reads that file,
 // and the dashboard shows when it was pulled ("As of …"). Every repo counts the same (#336: active and
 // History folded together); "active" (pushed in the last 12 months) only lights that repo's lamp. All the repos are public; one pull uses about 200 requests.
 //
 //   npm run github                     uses $GITHUB_TOKEN, or your `gh` login when it isn't set
 //   npm run github -- --overrides-only re-applies the overrides to the pulled file, without calling GitHub
+//   npm run github -- --auto           pulls only when there's a reason to (what the deploy runs, before the build)
+//
+// --auto (#685, Deo 2026-12-26: "at least once a week, whenever it builds, to check and add new repos that I created").
+// It starts from the newer of two copies: the committed file and the one on the live site ($LIVE_STATS_URL), where the last
+// deploy left its pull, since a deploy commits nothing. Then one call lists the repos, and it pulls everything again when
+// that list differs from the copy's (a repo is new, renamed or gone) or the copy is about a week old. If any repo fails, that
+// pull is dropped, the copy is used and the next deploy tries again. It never fails the deploy.
 //
 // Overrides (#336): "overrides" in content/pm/github-repos.json corrects a repo after counting. claudeShare sets the share
 // of commits made with Claude (Deo Keyboard Tester was all Claude Code, but its commits have no Co-Authored-By line).
@@ -24,7 +31,12 @@ import { execFileSync } from 'node:child_process';
 
 const OUT = resolve('content/pm/github-stats.json');
 const TZ = 'America/Chicago'; // Deo's time, for the weekday × hour chart, the weeks and the days
-const API = 'https://api.github.com';
+const API = process.env.GITHUB_API_URL || 'https://api.github.com';
+// The shape of the file. Raise it when a field changes, so --auto doesn't build on a live copy in the old shape.
+const VERSION = 1;
+const AUTO = process.argv.includes('--auto');
+// Just under 7 days, so the nightly deploy that lands on the seventh day counts.
+const MAX_AGE = 6.5 * 86400000;
 const ghToken = () => {
   try {
     return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim();
@@ -35,7 +47,7 @@ const ghToken = () => {
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ghToken();
 
 const config = JSON.parse(readFileSync(resolve('content/pm/github-repos.json'), 'utf8'));
-const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+let previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 
 // Per-repo corrections, matched by name (any case).
 const overrides = Object.fromEntries(Object.entries(config.overrides ?? {}).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k.toLowerCase(), v]));
@@ -59,7 +71,30 @@ if (process.argv.includes('--overrides-only')) {
   process.exit(0);
 }
 
+const save = (data) => writeFileSync(OUT, `${JSON.stringify(data)}\n`);
+const warn = (msg) => console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}github-stats: ${msg}`);
+
+if (AUTO && process.env.LIVE_STATS_URL) {
+  try {
+    const res = await fetch(process.env.LIVE_STATS_URL, { cache: 'no-store', signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    const live = await res.json();
+    if (live?.version === VERSION && live.repos?.length && Date.parse(live.fetched) > (Date.parse(previous?.fetched) || 0)) {
+      previous = live;
+      applyOverrides(previous.repos);
+      save(previous);
+      console.log(`github-stats: starting from the live site's pull of ${live.fetched}.`);
+    }
+  } catch (err) {
+    console.log(`github-stats: no live copy (${err.message}); starting from the committed file.`);
+  }
+}
+
 if (!token) {
+  if (AUTO) {
+    console.log('github-stats: no token, so no check for new repos.');
+    process.exit(0);
+  }
   console.error('github-stats: no token. Set GITHUB_TOKEN, or log in with `gh auth login`.');
   process.exit(1);
 }
@@ -70,18 +105,20 @@ async function get(path, { retry202 = false } = {}) {
     calls++;
     const res = await fetch(path.startsWith('http') ? path : `${API}${path}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'deovandski-site' },
+      signal: AbortSignal.timeout(30_000),
     });
     // Statistics are worked out in the background the first time: 202 means "ask again in a moment".
     if (res.status === 202 && retry202) {
       await new Promise((r) => setTimeout(r, Math.min(3000 * (attempt + 1), 15000)));
       continue;
     }
-    if (res.status === 202 || res.status === 204) return { data: null, next: null };
+    // 409: a repo with nothing in it yet has no commits to list.
+    if (res.status === 202 || res.status === 204 || res.status === 409) return { data: null, next: null };
     if (!res.ok) throw new Error(`${res.status} ${path}`);
     const next = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get('link') ?? '')?.[1] ?? null;
     return { data: await res.json(), next };
   }
-  return { data: null, next: null };
+  return { data: null, next: null, pending: true };
 }
 async function all(path) {
   const out = [];
@@ -135,12 +172,18 @@ const everyDay = []; // every commit day across every repo, for the overall stre
 async function repoStats(name) {
   const full = `${config.owner}/${name}`;
   const { data: repo } = await get(`/repos/${full}`);
-  const [{ data: langs }, commits, issues, { data: freq }] = await Promise.all([
+  const history = all(`/repos/${full}/commits?per_page=100`);
+  const [{ data: langs }, commits, issues, { data: freq, pending }] = await Promise.all([
     get(`/repos/${full}/languages`),
-    all(`/repos/${full}/commits?per_page=100`),
+    history,
     all(`/repos/${full}/issues?state=all&per_page=100`),
-    get(`/repos/${full}/stats/code_frequency`, { retry202: true }),
+    history.then((c) => (c.length ? get(`/repos/${full}/stats/code_frequency`, { retry202: true }) : { data: null })),
   ]);
+  if (pending) {
+    // Nobody looks at an automatic pull, so it doesn't pass off "still counting" as no lines at all.
+    if (AUTO) throw new Error('GitHub is still counting its lines');
+    console.warn(`github-stats: GitHub is still counting ${name}'s lines; they show as 0 until the next pull.`);
+  }
 
   const weeks = Array(52).fill(0);
   const punch = Array.from({ length: 7 }, () => Array(24).fill(0));
@@ -221,12 +264,32 @@ async function repoStats(name) {
 // Every repo Deo owns (no forks), the listed ones first in their order. Some tokens can't list an account's repos (a
 // Claude session, say): then the list in content/pm/github-repos.json is the whole list.
 let names = [...config.repos];
+let listed = false;
+const lower = (list) => new Set(list.map((n) => n.toLowerCase()));
 try {
-  const owned = (await all(`/users/${config.owner}/repos?type=owner&per_page=100`)).filter((r) => !r.fork).map((r) => r.name);
-  const known = new Set(names.map((n) => n.toLowerCase()));
-  names = [...names.filter((n) => owned.some((o) => o.toLowerCase() === n.toLowerCase())), ...owned.filter((o) => !known.has(o.toLowerCase()))];
+  const owned = (await all(`/users/${config.owner}/repos?type=owner&sort=pushed&per_page=100`)).filter((r) => !r.fork).map((r) => r.name);
+  const known = lower(names);
+  const mine = lower(owned);
+  names = [...names.filter((n) => mine.has(n.toLowerCase())), ...owned.filter((o) => !known.has(o.toLowerCase()))];
+  listed = names.length > 0;
 } catch (err) {
-  console.warn(`github-stats: couldn't list ${config.owner}'s repos (${err.message}); using content/pm/github-repos.json.`);
+  if (!AUTO) console.warn(`github-stats: couldn't list ${config.owner}'s repos (${err.message}); using content/pm/github-repos.json.`);
+  else warn(`couldn't list ${config.owner}'s repos (${err.message}); keeping the pull of ${previous?.fetched}.`);
+}
+
+if (AUTO) {
+  if (!listed) process.exit(0);
+  const had = lower((previous?.repos ?? []).map((r) => r.name));
+  const now = lower(names);
+  const added = names.filter((n) => !had.has(n.toLowerCase()));
+  const gone = [...had].filter((n) => !now.has(n));
+  const old = !(Date.now() - Date.parse(previous?.fetched) < MAX_AGE);
+  if (!added.length && !gone.length && !old) {
+    console.log(`github-stats: no new repos, and the pull of ${previous.fetched} is less than a week old. Nothing to do.`);
+    process.exit(0);
+  }
+  const why = [added.length && `new: ${added.join(', ')}`, gone.length && `gone: ${gone.join(', ')}`, old && 'the last pull is a week old'];
+  console.log(`github-stats: pulling again (${why.filter(Boolean).join('; ')}).`);
 }
 
 const repos = [];
@@ -234,6 +297,10 @@ for (const name of names) {
   try {
     repos.push(await repoStats(name));
   } catch (err) {
+    if (AUTO) {
+      warn(`${name} failed (${err.message}); keeping the pull of ${previous?.fetched}. The next deploy tries again.`);
+      process.exit(0);
+    }
     const old = previous?.repos?.find((r) => r.name === name);
     console.warn(`github-stats: ${name} failed (${err.message})${old ? ', keeping the last numbers' : ''}.`);
     if (old) repos.push({ ...old, stale: true });
@@ -246,6 +313,7 @@ if (!repos.length) {
 
 applyOverrides(repos);
 const out = {
+  version: VERSION,
   fetched: new Date().toISOString(),
   tz: TZ,
   owner: config.owner,
@@ -256,5 +324,5 @@ const out = {
   medianMergeHours: round1(median(mergeHours)),
   repos,
 };
-writeFileSync(OUT, `${JSON.stringify(out)}\n`);
+save(out);
 console.log(`github-stats: ${repos.length} repos, ${repos.reduce((a, r) => a + r.commits, 0)} commits, ${calls} API calls → ${OUT}`);

@@ -51,6 +51,16 @@ jobs:
         run: node scripts/github-tracker.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # GitHub Mission Control's numbers (Tracker page, #685): checks for new repos on every deploy, and pulls all the numbers
+      # again when it finds one or when the last pull is a week old (about 2 minutes, 200 calls). The pull isn't committed: the
+      # next deploy picks it up from the live site. When GitHub fails, the last good numbers stay and the deploy goes on.
+      - name: GitHub Mission Control's numbers
+        run: node scripts/github-stats.mjs --auto
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LIVE_STATS_URL: ${{ steps.pages.outputs.base_url }}/github-stats.json
       # The Translation Trackers' overnight copy (Tracker page, #650): the stats.json of every one of Deo's sites, written to
       # public/translation-tracker.json. The token is only for the list of repos. If it fails, it writes nothing and warns.
       - name: Translation trackers' snapshot

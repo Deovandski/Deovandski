@@ -1,7 +1,7 @@
 # Data pulls
 
 A data pull copies numbers from one of my accounts (Steam, Google, GitHub, MyAnimeList…) into a file in this repo. I run
-the script by hand, check what it wrote, and commit the file. Nothing calls those services when the site builds, so a
+the script by hand, check what it wrote, and commit the file. Nothing calls those services when the site builds (GitHub's own pull is the exception, below), so a
 build never breaks because a service is down, and nothing private ever leaves my computer by accident.
 
 **The list lives in one place: [content/data-pulls.json](content/data-pulls.json).** Add a pull there and it shows up
@@ -23,6 +23,10 @@ and on `/debug/` (the day it was last pulled).
 
 (This table only points to the steps. The commands, what's kept and the dates come from `content/data-pulls.json`; change
 a pull there, and add or remove its row here.)
+
+**GitHub refreshes itself** (#685). Every deploy checks for new repos, and pulls the numbers again when there's one or when the
+last pull is a week old. When GitHub doesn't answer, the last good numbers stay and the deploy goes on. Nothing to run or
+commit; `npm run github` still works by hand.
 
 ## Rules for every pull
 

@@ -1,4 +1,4 @@
-// Every data pull (#401): numbers copied from one of Deo's accounts into a file in this repo, by a script run by hand.
+// Every data pull (#401): numbers copied from one of Deo's accounts into a file in this repo, by a script run by hand (GitHub's runs itself on the deploy, #685).
 // The list lives once, in content/data-pulls.json, read by the Tech Specs page (a card per pull), scripts/stats.mjs
 // (the dates on /debug/) and DATA-PULLS.md (links). This file adds types and each pull's date, read at build time.
 import { readFileSync } from 'node:fs';

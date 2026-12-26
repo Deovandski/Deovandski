@@ -229,6 +229,7 @@ const stats = [
         it. The build never calls Steam or Google, so a service having a bad day can't break the site, and a key never ends up in a file. The tradeoff:
         the numbers are only as fresh as my last pull. Each card says when that was.
       </p>
+      <p>GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.</p>
       <ul class="pulls">
         {
           PULLS.map((p) => (
