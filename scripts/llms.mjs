@@ -159,7 +159,7 @@ const index = [
   '',
   `- [Tech Specs](${root}/tech-specs/): how the site is built and why, with flowcharts: the build, the stack, every data pull, translations, what's saved in the browser, the offline app and the workflow`,
   `- [Facet Charts](${root}/facet-charts/): how the tabs link to each other, every tab on both sides and every link between them`,
-  `- [Tracker](${root}/tracker/): Deo's Inspection Check (his Going out, AM Gym and Sleep checklists: slide switches for the doors, Peeta the cat, the oven, a light and the garage, saved only in the visitor's browser), and three GitHub trackers: main-branch builds, open issues with the pull requests that close them (and the ones that close none), and every branch besides main with its ahead/behind counts and pull request, across his repos, fetched live from GitHub when you press a button`,
+  `- [Tracker](${root}/tracker/): Deo's Inspection Check (his Going out, AM Gym and Sleep checklists: slide switches for the doors, Peeta the cat, the oven, a light and the garage, saved only in the visitor's browser), and four GitHub trackers: main-branch builds, open issues with the pull requests that close them (and the ones that close none), the open pull requests the GitHub Actions bot made, and every branch besides main with its ahead/behind counts and pull request, across his repos, fetched live from GitHub when you press a button`,
   `- [Playground](${root}/playground/): every game and toy from the tabs in one place`,
   `- [Survival guide](${root}/survival/): short chapters summarized from the U.S. Army survival manual, works offline`,
   '',

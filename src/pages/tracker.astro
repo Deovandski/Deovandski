@@ -6,12 +6,13 @@
 //     (`inspection-check:going-out`, `inspection-check:am-gym`, `inspection-check:sleep`). Life Architect's life hack #4,
 //     Externalize your conscience, is the why. Its card shows today's count for the checklist on screen. It's the first
 //     shortcut in the installed app's long-press menu (manifest.webmanifest.ts), and the page works offline (public/sw.js).
-//   - 🐙 GitHub (#github-tracker): four FastTabs. Three over the reusable GitHubTracker, one view each, live from GitHub: the
+//   - 🐙 GitHub (#github-tracker): five FastTabs. Four over the reusable GitHubTracker, one view each, live from GitHub: the
 //     Build Tracker (main branch builds, #github-build-tracker), the Issue/PR Tracker (which open pull request closes which
-//     open issue, and the ones that close none, #github-issue-pr-tracker) and the Branch Tracker (every branch besides
+//     open issue, and the ones that close none, #github-issue-pr-tracker), Bot Synch PRs (the open
+//     pull requests the GitHub Actions bot opened, #bot-synch-prs, #680) and the Branch Tracker (every branch besides
 //     main, ahead/behind and its pull request, #github-branch-tracker). Each opens on the overnight copy the deploy writes
 //     (/github-tracker.json, scripts/github-tracker.mjs); Fetch Latest Info asks GitHub live. The GitHub Tracker had its own page,
-//     /github-tracker/, which forwards to #github-tracker here (#526). The fourth is GitHub Mission Control
+//     /github-tracker/, which forwards to #github-tracker here (#526). The fifth is GitHub Mission Control
 //     (#github-mission-control, the reusable RepoPulse; Project Management's ▶ Play until #654): the big picture of every repo,
 //     from the numbers `npm run github` pulls (content/pm/github-stats.json), fetched the first time it's on screen.
 //   - 🌐 Translation Trackers (#translation-trackers, #650): the reusable TranslationTracker, the translation average of
@@ -136,14 +137,14 @@ const perWeek = (a: { total: number; written: number }) => [
 
   <section id="github-tracker" role="tabpanel" aria-labelledby="tracker-card-github" class="tracker-panel" hidden>
     <p class="intro">
-      My repos, straight from GitHub: three live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.
+      My repos, straight from GitHub: four live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.
     </p>
     <p class="fine">
       Each tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no
       GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub
       allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two
-      searches, which have their own limit) and the Branch Tracker about 40. Each one only makes the calls that fit and says
-      what it skipped.
+      searches, which have their own limit), Bot Synch PRs 1 (plus one search) and the Branch Tracker about 40. Each one
+      only makes the calls that fit and says what it skipped.
     </p>
     <div class="trackers">
       <FastTab title="🚦 GitHub Build Tracker" summary="Main branch builds, passing or failing" id="github-build-tracker" open>
@@ -159,6 +160,13 @@ const perWeek = (a: { total: number; written: number }) => [
           way GitHub reads it). Pull requests that close no issue are flagged at the end.
         </p>
         <GitHubTracker user="Deovandski" view="issues" snapshot={snapshot} />
+      </FastTab>
+      <FastTab title="🔄 Bot Synch PRs" summary="Open pull requests from the GitHub Actions bot" id="bot-synch-prs">
+        <p class="intro">
+          Every open pull request the GitHub Actions bot made in my repos, like the ones that carry new city views from one
+          repo to the next. They stay here until I merge or close them.
+        </p>
+        <GitHubTracker user="Deovandski" view="bots" snapshot={snapshot} />
       </FastTab>
       <FastTab title="🌿 GitHub Branch Tracker" summary="Every branch besides main, ahead and behind" id="github-branch-tracker">
         <p class="intro">
