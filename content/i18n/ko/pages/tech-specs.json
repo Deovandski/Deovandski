@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube 시청 기록 (Mentour Pilot)"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "(GitHub Actions, 사이트를 배포할 때 알아서: 새 저장소가 생겼을 때, 그리고 적어도 일주일에 한 번)"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "UI 조각이 두 번 쓸모 있을 것 같으면, 재사용 컴포넌트가 돼: 시계, 보드, 갤러리, 지도, 게임. 각각 혼자서 돌아가고, 키보드와 스크린 리더로 쓸 수 있고, 움직임을 끈 사람들에겐 차분해져. 내 다른 사이트들(#HusbandOutWorld, D&amp;D 캠페인, Sinoi the Fisherman, 브라키 문자 체계, 저장소 템플릿)도 같은 규칙을 따라서, 서로 빌려 써. 이 페이지의 흐름도도 그중 하나야."
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "쓰이는 곳 <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">게이머</a>"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "GitHub는 예외야. 스스로 데이터를 가져오거든. 사이트를 배포할 때마다 내가 새 저장소를 만들었는지 확인하고, 적어도 일주일에 한 번은 전부 다시 세. GitHub 상태가 안 좋은 날에는 마지막으로 정상이던 숫자가 그대로 남아."
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

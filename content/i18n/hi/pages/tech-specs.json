@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube देखने का इतिहास (Mentour Pilot)"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "(GitHub Actions, साइट डिप्लॉय होने पर अपने आप: जब मेरे पास नई रिपॉज़िटरी हो, और हफ़्ते में कम से कम एक बार)"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "अगर UI का कोई टुकड़ा दो बार काम आ सकता है, तो वह दोबारा इस्तेमाल होने वाला कंपोनेंट बनता है: घड़ी, बोर्ड, गैलरी, नक़्शा, खेल। हर एक अपने आप में पूरा है, कीबोर्ड और स्क्रीन रीडर के साथ काम करता है, और गति बंद रखने वालों के लिए शांत हो जाता है। मेरी दूसरी साइटें (#HusbandOutWorld, D&amp;D अभियान, Sinoi the Fisherman, व्राकी लिपि और रिपो टेम्पलेट) यही नियम मानती हैं, इसलिए एक-दूसरे से उधार लेती हैं। इस पेज के डायग्राम भी उन्हीं में से एक हैं।"
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "<a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">गेमर</a> को डेटा देता है"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "GitHub अपवाद है: यह अपना डेटा ख़ुद खींचता है। हर बार जब साइट डिप्लॉय होती है, यह देखता है कि मैंने कोई नई रिपॉज़िटरी बनाई या नहीं, और हफ़्ते में कम से कम एक बार सब कुछ दोबारा गिनता है। अगर GitHub का दिन ख़राब चल रहा हो, तो आख़िरी सही आँकड़े बने रहते हैं।"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

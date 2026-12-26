@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> Historique YouTube (Mentour Pilot)"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "(GitHub Actions, tout seul au déploiement du site : quand j’ai un nouveau dépôt, et au moins une fois par semaine)"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Si un bout d’interface peut servir deux fois, il devient un composant réutilisable : une horloge, un tableau, une galerie, une carte, un jeu. Chacun fonctionne seul, marche au clavier et avec un lecteur d’écran, et se calme pour les gens qui désactivent les animations. Mes autres sites (#HusbandOutWorld, la campagne D&amp;D, Sinoi the Fisherman, le système d’écriture Vraki et le modèle de repo) suivent la même règle, donc ils s’empruntent des choses les uns aux autres. Les organigrammes de cette page en sont un aussi."
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Alimente <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "GitHub est l’exception : il se met à jour tout seul. À chaque déploiement du site, il vérifie si j’ai créé un nouveau dépôt, et il recompte tout au moins une fois par semaine. Si GitHub est dans un mauvais jour, les derniers bons chiffres restent."
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

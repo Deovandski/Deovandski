@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> Histórico do YouTube (Mentour Pilot)"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "(GitHub Actions, sozinho quando o site é publicado: quando tenho um repositório novo e pelo menos uma vez por semana)"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Se um pedaço de interface pode ser útil duas vezes, ele vira um componente reutilizável: um relógio, um painel, uma galeria, um mapa, um jogo. Cada um funciona sozinho, funciona com teclado e leitor de tela, e se acalma para quem desliga as animações. Os meus outros sites (#HusbandOutWorld, a campanha de D&amp;D, Sinoi the Fisherman, o sistema de escrita Vraki e o template de repositório) seguem a mesma regra, então eles pegam emprestado uns dos outros. Os fluxogramas desta página também são um."
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Alimenta <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "O GitHub é a exceção: ele se atualiza sozinho. Toda vez que o site é publicado, ele verifica se criei um repositório novo, e conta tudo de novo pelo menos uma vez por semana. Se o GitHub estiver num dia ruim, os últimos números bons continuam lá."
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
