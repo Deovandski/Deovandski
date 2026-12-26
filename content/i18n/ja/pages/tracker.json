@@ -7,6 +7,10 @@
   "en": "Open the repo",
   "t": "リポジトリを開く"
  },
+ "05d83aff2ac5": {
+  "en": "Open pull requests from the GitHub Actions bot",
+  "t": "GitHub Actions のボットが出した未解決のプルリクエスト"
+ },
  "07afcc09e25b": {
   "en": "{n} words of English",
   "t": "英語 {n} 語"
@@ -50,6 +54,10 @@
  "195b22ccad4d": {
   "en": "Open issues, pull requests and builds, live",
   "t": "開いている issue、プルリクエスト、ビルドをライブで"
+ },
+ "1c5234e4822d": {
+  "en": " <span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🔄</span> Open pull requests from the bot\n",
+  "t": "<span aria-hidden=\"true\" data-astro-cid-2avdsxjo=\"\">🔄</span> ボットからの未解決のプルリクエスト"
  },
  "1c9faa05b839": {
   "en": "{n} behind",
@@ -187,6 +195,10 @@
   "en": "not compared",
   "t": "未比較"
  },
+ "4c6bc607755f": {
+  "en": "Open pull requests: {items}. Repos: {repos}.",
+  "t": "未解決のプルリクエスト：{items}。リポジトリ：{repos}。"
+ },
  "4cfaf00cb5e1": {
   "en": "Tracker | Deovandski",
   "t": "トラッカー | Deovandski"
@@ -255,9 +267,17 @@
   "en": "Grabbed",
   "t": "持参済み"
  },
+ "6f12d148d40c": {
+  "en": "\nEach tracker opens on a copy GitHub made overnight (around 3 AM Central), served from this site, so it costs you no\n      GitHub calls. Fetch Latest Info asks GitHub's public API live, straight from your browser, and saves nothing. GitHub\n      allows 60 of those calls an hour per connection: the Build Tracker uses about 20, the Issue/PR Tracker 1 (plus two\n      searches, which have their own limit), Bot Synch PRs 1 (plus one search) and the Branch Tracker about 40. Each one\n      only makes the calls that fit and says what it skipped.\n",
+  "t": "どのトラッカーも、GitHub が夜中（アメリカ中部時間の午前3時ごろ）に作り、このサイトが配信するコピーで開くから、GitHub のリクエストは消費しない。「最新情報を取得」は、ブラウザから直接 GitHub の公開 API にライブで問い合わせ、何も保存しない。GitHub が許すのは接続ごとに1時間60回まで：ビルドトラッカーは約20回、Issue/PR トラッカーは1回（ほかに検索2回、こちらは別枠）、Bot Synch PRs は1回（ほかに検索1回）、ブランチトラッカーは約40回使う。どれも残り枠に収まる分だけ問い合わせて、省いたものを知らせる。"
+ },
  "6fba92eed0ea": {
   "en": "260 kWh",
   "t": "260 kWh"
+ },
+ "719f101c368e": {
+  "en": "No open pull requests from the bot. Nothing to merge.",
+  "t": "ボットからの未解決のプルリクエストはない。マージするものはなし。"
  },
  "73780d7f3b54": {
   "en": "From the nightly copy, taken {when}. Fetch Latest Info asks every site live.",
@@ -318,6 +338,10 @@
  "8e039d972abd": {
   "en": "🌿 GitHub Branch Tracker",
   "t": "🌿 GitHub ブランチトラッカー"
+ },
+ "8e35afee9eee": {
+  "en": "\nMy repos, straight from GitHub: four live trackers, then Mission Control for the big picture. Open a tracker, press Fetch Latest Info and watch the calls go out.\n",
+  "t": "俺のリポジトリを GitHub から直接：ライブのトラッカーが4つ、それから全体を見渡すミッションコントロール。トラッカーを開いて「最新情報を取得」を押せば、リクエストが飛んでいくのが見える。"
  },
  "90af435e6084": {
   "en": "{done} of {total} done today",
@@ -555,6 +579,10 @@
   "en": "{n} with an open pull request",
   "t": "オープン中のプルリクエストあり {n}"
  },
+ "f4339f99001d": {
+  "en": "🔄 Bot Synch PRs",
+  "t": "🔄 Bot Synch PRs"
+ },
  "f50eb6ce364f": {
   "en": "Open the site",
   "t": "サイトを開く"
@@ -566,6 +594,10 @@
  "f62a16968e03": {
   "en": "{n} languages",
   "t": "{n} 言語"
+ },
+ "f6c705fa233f": {
+  "en": "\nEvery open pull request the GitHub Actions bot made in my repos, like the ones that carry new city views from one\n          repo to the next. They stay here until I merge or close them.\n",
+  "t": "GitHub Actions のボットが俺のリポジトリに出した、未解決のプルリクエスト全部。新しい都市ビューをリポジトリからリポジトリへ運ぶものなどだ。俺がマージするか閉じるまで、ここに残る。"
  },
  "fa5da6ea6b0b": {
   "en": "{tokens} tokens: that’s {books} paperbacks, in {n} boxes of 100.",
