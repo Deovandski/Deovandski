@@ -95,7 +95,7 @@
    ],
    "source": "GitHub's REST API, every public repo I own (forks left out)",
    "command": "npm run github",
-   "where": "my PC or a Claude session, whenever",
+   "where": "GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week",
    "keeps": "counts and dates: stars, issues, pull requests, commits per week, lines, languages, how many commits carry Co-Authored-By: Claude",
    "never": "code, file names, anybody else's details, the token",
    "writes": [
