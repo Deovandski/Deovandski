@@ -78,7 +78,7 @@ and a project without translations just shows the English.
 | [HoursOrbits.astro](HoursOrbits.astro) | Hours as a solar system: the total is the sun, each category a planet sized by its hours with its top items as moons; press a planet to fly in and see every item as a moon. | Gamer tab (a view of Hours by category) |
 | [DaysGrid.astro](DaysGrid.astro) | Hours turned into days: one square per day (24 h) of nonstop play, coloured by category and handed out to items in order, with a mark at each full year. | Gamer tab (a view of Hours by category) |
 | [CartridgeShelf.astro](CartridgeShelf.astro) | One shelf per category, one cartridge per item, each as wide as its hours (one scale for all); hover pulls a cartridge out, estimated ones are dashed. | Gamer tab (a view of Hours by category) |
-| [GitHubTracker.astro](GitHubTracker.astro) | One GitHub account's repos, live and on demand, in one of three views (`view`): **builds** (a card that says whether any repo's main branch has a failing build, then every repo's latest workflow runs), **issues** (each open issue with the open pull requests that close it under it, then the pull requests that close none, flagged) or **branches** (every branch besides main with how far it's ahead and behind, and its pull request). A Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), and trees per repo. Public API, no key, nothing saved; the views share the repo list and stay within the hourly limit. Built new here. | Tracker page, the GitHub card's three FastTabs (#526, #554) |
+| [GitHubTracker.astro](GitHubTracker.astro) | One GitHub account's repos, live and on demand, in one of four views (`view`): **builds** (a card that says whether any repo's main branch has a failing build, then every repo's latest workflow runs), **issues** (each open issue with the open pull requests that close it under it, then the pull requests that close none, flagged), **bots** (the open pull requests a bot opened, GitHub Actions unless `bot` says otherwise) or **branches** (every branch besides main with how far it's ahead and behind, and its pull request). A Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), and trees per repo. Public API, no key, nothing saved; the views share the repo list and stay within the hourly limit. Built new here. | Tracker page, the GitHub card's four live FastTabs (#526, #554, #680) |
 | [TranslationTracker.astro](TranslationTracker.astro) | How much of every website of one GitHub account is translated: the average across all of them on top, then each site A to Z with its own bar, opening to its languages. Finds the sites by itself (every repo with a website whose `stats.json` has translation numbers) and opens on a nightly copy; Fetch Latest Info asks the sites live. Nothing saved. Built new here. | Tracker page, the Translation Trackers card (#650) |
 | [SlideChecklist.astro](SlideChecklist.astro) | A daily checklist of slide-to-confirm switches: hold a knob and drag it to the far end to record the time (a tap or short drag springs back), Undo for today, and a table of the last few days. Can number the switches like a pilot's checklist. Saves only in the browser and prunes older days. Built new here. | Tracker page, Inspection check (#554) |
 | [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while a strip of smaller photos slides right to left behind it, wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into the main picture, light pulses running up them. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
@@ -304,13 +304,15 @@ import GitHubTracker from './reusable/GitHubTracker.astro';
 ---
 <GitHubTracker user="Deovandski" view="builds" />
 <GitHubTracker user="Deovandski" view="issues" />
+<GitHubTracker user="Deovandski" view="bots" />
 <GitHubTracker user="Deovandski" view="branches" />
 ```
 
 | Prop | Default | |
 |---|---|---|
 | `user` | `"Deovandski"` | The GitHub account whose own repos are tracked. |
-| `view` | `"builds"` | `"builds"`, `"issues"` or `"branches"` (below). |
+| `view` | `"builds"` | `"builds"`, `"issues"`, `"bots"` or `"branches"` (below). |
+| `bot` | `"github-actions"` | `view="bots"` only: the GitHub App whose pull requests show, by its slug. |
 | `forks` | `false` | Count forks too. |
 | `snapshot` | `''` | The address of a copy of the same data made with a token (this site: `/github-tracker.json`, written each night by `scripts/github-tracker.mjs`). Shown the first time the tracker comes into view, "From the nightly copy, taken …"; Fetch Latest Info still asks GitHub live. |
 | `class` | none | Extra class. |
@@ -328,6 +330,8 @@ Apart from a `snapshot`, nothing is fetched until the visitor presses **Fetch La
   "fixes owner/repo#12", an issue's URL; close, fix or resolve in any tense). Each open issue is a leaf with those pull
   requests under it (issues with one first), a pull request that closes an issue that isn't open gets a placeholder for
   that number, and the pull requests that close no issue are flagged in a list at the end.
+- **bots:** one search for open pull requests by the `bot` (`author:app/github-actions`), so it also costs one call of the 60.
+  Each repo with one is a branch, each pull request a leaf.
 - **branches:** `/repos/{repo}/branches` per repo, `/repos/{repo}/pulls?state=all` per repo with branches besides main (the
   newest pull request whose head is the branch, forks left out: open, draft, merged or closed; an older branch not among its
   100 latest asks `?head={owner}:{branch}`), and

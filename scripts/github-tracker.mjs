@@ -1,6 +1,6 @@
 // The GitHub trackers' nightly snapshot (Tracker page, #526, #554). Deo, 2026-12-19: "every day instead of every 30 minutes.
 // Do it overnight." The deploy runs this before the build, every night (and on every push to main), with the Actions token
-// (1,000 calls an hour, where a visitor's browser gets 60), and writes public/github-tracker.json. The three GitHub
+// (1,000 calls an hour, where a visitor's browser gets 60), and writes public/github-tracker.json. The four live GitHub
 // trackers read that file from this site the first time they show, so a visitor makes no GitHub calls at all; their
 // Fetch Latest Info button still asks GitHub live. Beside it goes github-builds.json, a few bytes saying how many repos
 // have a failing main-branch build, for the header's Tracker badge.
@@ -14,10 +14,12 @@
 //   builds    each workflow's latest finished run on each repo's main (default) branch, plus the one running now if there is
 //             one, archived repos skipped. The deploy that runs this script counts as passed: this copy only goes live if it does;
 //   issues    every open issue and pull request (search), and which issues each pull request closes, read from its
-//             description the way GitHub does ("Closes #12", "fixes owner/repo#12", an issue's URL);
+//             description the way GitHub does ("Closes #12", "fixes owner/repo#12", an issue's URL),
+//             and who opened it, so Bot Synch PRs can pick out the GitHub Actions bot's;
 //   branches  every branch besides main, its pull request (the newest whose head is that branch, from this repo, any state)
 //             and how many commits it is ahead of and behind main.
-// Public data only: names, numbers, titles, labels, states, dates and links. Pull request descriptions aren't kept.
+// Public data only: names, numbers, titles, labels, states, dates and links, and the login that opened a
+// pull request. Pull request descriptions aren't kept.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
@@ -133,7 +135,7 @@ async function main() {
     return out.filter((it) => keep.has(repoOf(it).toLowerCase()));
   }
   const issues = (await search('issue')).map(slimItem);
-  const pulls = (await search('pr')).map((pr) => ({ ...slimItem(pr), closes: closes(pr.body, repoOf(pr)) }));
+  const pulls = (await search('pr')).map((pr) => ({ ...slimItem(pr), author: pr.user?.login, closes: closes(pr.body, repoOf(pr)) }));
 
   // Branch Tracker
   const lists = await pool(live, async (repo) => {

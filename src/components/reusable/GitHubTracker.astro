@@ -1,7 +1,7 @@
 ---
 /**
- * GitHubTracker: one GitHub account's repos, live and on demand (#526), in one of three views (the Tracker page's three
- * GitHub FastTabs). Nothing is fetched until the visitor presses "Fetch Latest Info"; then the browser asks GitHub's
+ * GitHubTracker: one GitHub account's repos, live and on demand (#526), in one of four views (the Tracker page's four
+ * live GitHub FastTabs). Nothing is fetched until the visitor presses "Fetch Latest Info"; then the browser asks GitHub's
  * public API, and a debug-style terminal logs every call as it happens (address, status, time taken, items, the rate
  * limit left).
  *
@@ -11,6 +11,8 @@
  *                    run), and one running now another.
  *   view="issues"    Issue/PR Tracker: a tree of the repos with open issues, each issue a leaf with the open pull
  *                    requests that close it under it; then, at the end, the open pull requests that close no issue.
+ *   view="bots"      Bot Synch PRs: the open pull requests a bot opened (GitHub Actions unless `bot` says otherwise), per
+ *                    repo, such as the ones a sync workflow keeps up to date until someone merges them.
  *   view="branches"  Branch Tracker: every branch besides the main one, per repo, with how far it is ahead of and behind
  *                    main and the pull request it belongs to (open, draft, merged or closed), if any.
  *
@@ -19,11 +21,13 @@
  *   ---
  *   <GitHubTracker user="Deovandski" view="builds" />
  *   <GitHubTracker user="Deovandski" view="issues" />
+ *   <GitHubTracker user="Deovandski" view="bots" />
  *   <GitHubTracker user="Deovandski" view="branches" />
  *
  * Props:
  *   user      the GitHub account whose own repos are tracked (forks left out). Default "Deovandski".
- *   view      "builds", "issues" or "branches". Default "builds".
+ *   view      "builds", "issues", "bots" or "branches". Default "builds".
+ *   bot       view="bots" only: the GitHub App whose pull requests show, by its slug. Default "github-actions".
  *   forks     count forks too. Default false.
  *   snapshot  the address of a nightly copy of the same data (scripts/github-tracker.mjs writes one with a token, so no
  *             visitor spends their 60 calls). When set, the tracker shows it the first time it comes into view, with
@@ -42,6 +46,8 @@
  *               issue when its description closes it the way GitHub reads it: "Closes #12", "fixes owner/repo#12",
  *               "Resolves https://github.com/owner/repo/issues/12" (close, closes, closed, fix, fixes, fixed, resolve,
  *               resolves, resolved). One that closes nothing goes in the list at the end.
+ *   bots        GET /search/issues?q=user:{user}+is:pr+is:open+author:app/{bot} (one search, so it also costs one call of the
+ *               hourly 60).
  *   branches    GET /repos/{repo}/branches, one per repo (archived ones skipped); for each repo with branches besides
  *               main, GET /repos/{repo}/pulls?state=all (its 100 latest pull requests, to find each branch's), and
  *               GET /repos/{repo}/pulls?state=all&head={owner}:{branch} for an older branch that isn't among them; then
@@ -59,17 +65,18 @@
  * (#3ddc84), --ght-bad (#ff4d4d), --ght-warn (#ffb000), --ght-term-bg (#000), --ght-term-ink (#39ff14), --ght-term-dim
  * (#1f9e0e), --ght-term-amber (#ffb000), --ght-term-warn (#ff4d4d): the terminal uses the same colours as
  * TerminalScreen (/debug/).
- * Reusable on purpose: no imports, safe several times on a page (the three views share one page on /tracker/).
+ * Reusable on purpose: no imports, safe several times on a page (the four views share one page on /tracker/).
  */
-type View = 'builds' | 'issues' | 'branches';
+type View = 'builds' | 'issues' | 'bots' | 'branches';
 interface Props {
   user?: string;
   view?: View;
+  bot?: string;
   forks?: boolean;
   snapshot?: string;
   class?: string;
 }
-const { user = 'Deovandski', view = 'builds', forks = false, snapshot = '', class: className } = Astro.props;
+const { user = 'Deovandski', view = 'builds', bot = 'github-actions', forks = false, snapshot = '', class: className } = Astro.props;
 const common: Record<string, string> = {
   fetching: 'Asking GitHub…',
   done: 'Up to date as of {time}.',
@@ -108,6 +115,10 @@ const byView: Record<View, Record<string, string>> = {
     orphansSummary: '{items} open pull requests in {repos} repos close no issue.',
     noOrphans: 'Every open pull request closes an issue.',
   },
+  bots: {
+    botsSummary: 'Open pull requests: {items}. Repos: {repos}.',
+    noBots: 'No open pull requests from the bot. Nothing to merge.',
+  },
   branches: {
     branchesSummary: '{items} branches besides main in {repos} repos',
     noBranches: 'No branches besides main anywhere.',
@@ -129,7 +140,7 @@ const strings = { ...common, ...byView[view] };
 const id = (part: string) => `ght-${user}-${view}-${part}`;
 ---
 
-<div class:list={['ght', className]} data-ght data-user={user} data-view={view} data-forks={forks ? '1' : '0'} data-snapshot={snapshot || undefined}>
+<div class:list={['ght', className]} data-ght data-user={user} data-view={view} data-bot={bot} data-forks={forks ? '1' : '0'} data-snapshot={snapshot || undefined}>
   <div class="ght__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
   <div class="ght__bar">
     <button type="button" class="ght__fetch"><span aria-hidden="true">⟳</span> Fetch Latest Info</button>
@@ -188,6 +199,17 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
           <ul class="ght__tree" ></ul>
         </section>
       </>
+    )
+  }
+  {
+    view === 'bots' && (
+      <section class="ght__section" data-kind="bots" aria-labelledby={id('bots')} hidden>
+        <h2 id={id('bots')}>
+          <span aria-hidden="true">🔄</span> Open pull requests from the bot
+        </h2>
+        <p class="ght__summary" ></p>
+        <ul class="ght__tree" ></ul>
+      </section>
     )
   }
   {
@@ -562,6 +584,7 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
     draft?: boolean;
     labels: Label[];
     closes?: string[]; // "owner/repo#12" keys, already worked out in a snapshot
+    author?: string; // a snapshot's pull requests: the login that opened it ("github-actions[bot]")
   };
   type Repo = { full_name: string; name: string; fork: boolean; archived: boolean; default_branch: string; html_url: string };
   type Run = { id: number; run_number: number; name: string; workflow_id: number; status: string; conclusion: string | null; html_url: string; created_at: string };
@@ -642,6 +665,7 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
     root.dataset.ghtReady = '1';
     const user = root.dataset.user || 'Deovandski';
     const view = root.dataset.view || 'builds';
+    const bot = root.dataset.bot || 'github-actions';
     const withForks = root.dataset.forks === '1';
     const msg = (key: string, vars: Record<string, string | number> = {}) =>
       (root.querySelector(`.ght__strings [data-k="${key}"]`)?.textContent ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
@@ -745,9 +769,9 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
       return kept;
     }
 
-    async function search(kind: 'issue' | 'pr') {
+    async function search(kind: 'issue' | 'pr', extra = '') {
       const out: Item[] = [];
-      const q = encodeURIComponent(`user:${user} is:${kind} is:open`);
+      const q = encodeURIComponent(`user:${user} is:${kind} is:open${extra}`);
       for (let page = 1; page <= 10; page++) {
         const data = await get(`/search/issues?q=${q}&sort=updated&order=desc&per_page=100&page=${page}`);
         out.push(...data.items);
@@ -764,6 +788,15 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
       return rtf.format(Math.round(s), 'second');
     };
 
+    // Issues or pull requests as a tree: a repo per branch, A to Z.
+    function itemTree(target: Element, items: Item[]) {
+      const byRepo = new Map<string, Item[]>();
+      for (const it of items) byRepo.set(repoOf(it), [...(byRepo.get(repoOf(it)) ?? []), it]);
+      target.replaceChildren(
+        ...[...byRepo.keys()].sort(az).map((repo) => branch(repo.split('/')[1], String(byRepo.get(repo)!.length), byRepo.get(repo)!.map((it) => itemLeaf(it)))),
+      );
+      return byRepo.size;
+    }
     // A branch of a tree: a repo (details, open or not) with a count badge and its leaves.
     function branch(name: string, count: string, leaves: HTMLElement[], open = true, icon = '', iconCls = '') {
       const li = el('li');
@@ -982,19 +1015,27 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
 
       // At the end: open pull requests that close no issue, flagged.
       const end = section('orphans');
-      const byRepoPr = new Map<string, Item[]>();
-      for (const pr of orphans) {
-        if (!byRepoPr.has(repoOf(pr))) byRepoPr.set(repoOf(pr), []);
-        byRepoPr.get(repoOf(pr))!.push(pr);
-      }
+      const orphanRepos = itemTree(end.querySelector('.ght__tree')!, orphans);
       end.querySelector('.ght__summary')!.textContent = orphans.length
-        ? msg('orphansSummary', { items: orphans.length, repos: byRepoPr.size })
+        ? msg('orphansSummary', { items: orphans.length, repos: orphanRepos })
         : msg('noOrphans');
-      end.querySelector('.ght__tree')!.replaceChildren(
-        ...[...byRepoPr.keys()].sort(az).map((repo) => branch(repo.split('/')[1], String(byRepoPr.get(repo)!.length), byRepoPr.get(repo)!.map((pr) => itemLeaf(pr)))),
-      );
       end.classList.toggle('is-flagged', orphans.length > 0);
       end.hidden = false;
+    }
+
+    // ---- Bot Synch PRs ------------------------------------------------------------------------------------------------
+    async function runBots() {
+      const keep = new Set((await mine()).map((r) => r.full_name.toLowerCase()));
+      line(`-- open pull requests by ${bot}[bot]`, 'is-h');
+      const pulls = (await search('pr', ` author:app/${bot}`)).filter((it) => keep.has(repoOf(it).toLowerCase()));
+      showBots(pulls);
+      return `${pulls.length} pull requests`;
+    }
+    function showBots(pulls: Item[]) {
+      const sec = section('bots');
+      const repos = itemTree(sec.querySelector('.ght__tree')!, pulls);
+      sec.querySelector('.ght__summary')!.textContent = pulls.length ? msg('botsSummary', { items: pulls.length, repos }) : msg('noBots');
+      sec.hidden = false;
     }
 
     // ---- Branch Tracker -----------------------------------------------------------------------------------------------
@@ -1116,7 +1157,7 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
       sec.hidden = false;
     }
 
-    const runs: Record<string, () => Promise<string>> = { builds: runBuilds, issues: runIssues, branches: runBranches };
+    const runs: Record<string, () => Promise<string>> = { builds: runBuilds, issues: runIssues, bots: runBots, branches: runBranches };
     // The nightly copy, shown the first time the tracker comes into view (an open FastTab), unless a live fetch came first.
     let live = false;
     const snapUrl = root.dataset.snapshot || '';
@@ -1124,6 +1165,7 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
       const snap = await loadSnap(snapUrl);
       if (!snap || live || snap.version !== 1 || snap.user.toLowerCase() !== user.toLowerCase()) return;
       if (view === 'issues') showIssues(snap.repos, snap.issues, snap.pulls);
+      else if (view === 'bots') showBots(snap.pulls.filter((p) => p.author === `${bot}[bot]`));
       else if (view === 'branches') showBranches(snap.branches, 0);
       else showBuilds(snap.builds.map((b) => ({ ...b, fails: b.runs.filter(isFail) })));
       status.textContent = msg('snapshot', { when: ago(snap.fetched) });

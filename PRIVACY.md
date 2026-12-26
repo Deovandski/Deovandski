@@ -64,9 +64,9 @@ kept on this website, so opening it asks nothing of any other site; only its two
 **Photo shoot.** The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.
 Saving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.
 
-**GitHub trackers.** The three GitHub trackers on the Tracker page (`/tracker/`, the GitHub card) ask GitHub's public API
-(`api.github.com`) for my repositories, their latest builds on the main branch, their open issues and pull requests, and their
-branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a
+**GitHub trackers.** The four live GitHub trackers on the Tracker page (`/tracker/`, the GitHub card) ask GitHub's public API
+(`api.github.com`) for my repositories, their latest builds on the main branch, their open issues and pull
+requests (the GitHub Actions bot's have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a
 tracker's Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight
 for this site, read from this website (`github-tracker.json`), so opening it asks nothing of GitHub. The Tracker link in the
 header shows whether any of my repos has a failing build from a small file on this website (`github-builds.json`), read

@@ -368,7 +368,7 @@ The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm
 
 ## GitHub stats (GitHub Mission Control, Tracker page)
 
-GitHub Mission Control (`RepoPulse`, #334), the fourth FastTab under the Tracker page's GitHub card
+GitHub Mission Control (`RepoPulse`, #334), the last FastTab under the Tracker page's GitHub card
 (`/tracker/#github-mission-control`; Project Management's ▶ Play and on the Playground until #654), reads `content/pm/github-stats.json`, a data pull like
 Steam, Xbox and Takeout: run `npm run github` (it uses `$GITHUB_TOKEN`, or your `gh` login) and commit the file. Nothing
 calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows when it was pulled.
@@ -388,7 +388,7 @@ calls GitHub at build time; the dashboard shows "As of …" and /debug/ shows wh
 
 What Deo tracks outside his head, on one page (`src/pages/tracker.astro`), in the header after Facet Charts. Four cards on
 top (the reusable `CardSwitch`), **🔒 Inspection Check**, **🐙 GitHub**, **🌐 Translation Trackers** (#650) and **🤖 Claude AI** (#658), pick what shows
-under them (Deo: cards instead of plain FastTabs; Inspection Check gets no FastTabs, GitHub gets four). A link to a card's
+under them (Deo: cards instead of plain FastTabs; Inspection Check gets no FastTabs, GitHub gets five). A link to a card's
 panel (`#inspection-check`, `#github-tracker`, `#translation-trackers`, `#claude-ai`) or to a FastTab inside it picks that card, and picking a card puts its panel in the address.
 The header's Tracker link carries a **badge** (the reusable `StatusBadge`, through NavMenu's `badge` slot; Deo,
 2026-12-19): a green ✓ when no repo's main-branch build is failing, a red ✗ with the count when one is, read from
@@ -413,8 +413,8 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
   `inspection-check:sleep`), never sent anywhere
   (Deo: "it only matters to me that my garage is closed and I checked that"). Its why is Life Architect's life hack #4,
   Externalize your conscience. Changing a switch's `id` loses its record: keep them.
-- **GitHub** (`#github-tracker`): four FastTabs, one per GitHub tracker (below): 🚦 GitHub Build Tracker
-  (`#github-build-tracker`, open by default), 🔀 GitHub Issue/PR Tracker (`#github-issue-pr-tracker`) and 🌿 GitHub Branch
+- **GitHub** (`#github-tracker`): five FastTabs, one per GitHub tracker (below): 🚦 GitHub Build Tracker
+  (`#github-build-tracker`, open by default), 🔀 GitHub Issue/PR Tracker (`#github-issue-pr-tracker`), 🔄 Bot Synch PRs (`#bot-synch-prs`, #680) and 🌿 GitHub Branch
   Tracker (`#github-branch-tracker`), then 🛰️ GitHub Mission Control (`#github-mission-control`, #654; see "GitHub stats"). It had its own page until #554; `/github-tracker/` now forwards to
   `/tracker/#github-tracker` (`src/pages/github-tracker.astro`), and every link points to the GitHub card.
 - **Translation Trackers** (`#translation-trackers`, #650): the translation average of every site of Deo's in one go, then each
@@ -440,12 +440,12 @@ It's the **first shortcut** in the installed app's long-press menu (`src/pages/m
 
 ## GitHub trackers (Tracker page, #526)
 
-Deo's own repos (forks left out), in three trackers: the first three FastTabs under the Tracker page's GitHub card, and the first
+Deo's own repos (forks left out), in four trackers: the first four FastTabs under the Tracker page's GitHub card, and the first
 button in Project Management's Links box. Each is the reusable `GitHubTracker` with a `view`.
 
 - **The overnight copy first** (Deo, 2026-12-19: "every day instead of every 30 minutes. Do it overnight"): the deploy runs
   every night at 09:00 UTC (3 AM Central; `schedule` in `.github/workflows/deploy.yml`) and on every push to main, and before
-  the build `scripts/github-tracker.mjs` asks GitHub with the run's token (1,000 calls an hour) for all three trackers' data
+  the build `scripts/github-tracker.mjs` asks GitHub with the run's token (1,000 calls an hour) for all four trackers' data
   and writes `public/github-tracker.json`, plus `public/github-builds.json` (just the failing-build count, for the header's
   Tracker badge; both gitignored, never committed; with no token it writes nothing). Each tracker shows
   that copy (`snapshot` prop) the first time it comes into view, with "From the nightly copy, taken …", so a visitor makes no
@@ -454,7 +454,7 @@ button in Project Management's Links box. Each is the reusable `GitHubTracker` w
   change them together.
 - **Live on the button:** each tracker has its own "Fetch Latest Info", which makes the visitor's browser call GitHub's
   public API with no key (60 calls an hour, 10 searches a minute, per connection). The repo list (to leave forks out) is one
-  call, kept for 10 minutes and shared by the three trackers on the page. Nothing the visitor fetches is saved;
+  call, kept for 10 minutes and shared by the four trackers on the page. Nothing the visitor fetches is saved;
   PRIVACY.md says so. Each tracker makes only the calls the hourly limit leaves room for and says what it skipped.
 - **🚦 Build Tracker** (`view="builds"`): each repo's latest Actions runs on its main branch (one call per repo, archived
   ones skipped, about 20). The card on top is green when every main branch with builds passes, red with each failing
@@ -468,6 +468,10 @@ button in Project Management's Links box. Each is the reusable `GitHubTracker` w
   says `Closes #N`. Each open issue is a leaf with the pull requests that close it under it (issues with one first); a
   pull request that closes an issue that isn't open gets a placeholder for that number. **Pull requests that close no issue
   are flagged at the end**, per repo.
+- **🔄 Bot Synch PRs** (`view="bots"`, #680): the open pull requests `github-actions[bot]` opened in his repos, per repo: the
+  ones a workflow makes to carry something from one repo to another (HusbandOutWorld's city views from Vraki Atlas). One
+  search (`author:app/github-actions`), so it costs 1 of the 60. Dependabot's don't count. They usually close no issue, so the
+  Issue/PR Tracker flags them too.
 - **🌿 Branch Tracker** (`view="branches"`): every branch besides the default one, per repo: one call per repo for its
   branches, one per repo with extra branches for its 100 latest pull requests and one per older branch not among them (a
   branch's pull request is the newest whose head is that branch, forks left out: open, draft, merged or closed), and one compare per branch for how many commits it is
