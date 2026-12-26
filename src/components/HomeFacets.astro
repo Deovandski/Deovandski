@@ -361,9 +361,12 @@ const musicianTools: LinkItem[] = [
   { href: 'https://www.audacityteam.org/', label: 'Audacity' },
 ];
 
-// Author tab's Links box: only the series' final blog post (#477). The series, the campaign and Vraki are cards in the
-// #HusbandOutWorld banner instead.
-const authorLinks: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/blog/', label: '#HusbandOutWorld Final Blog Post' }];
+// Author tab's Links box: the Writers' Room (its story paragraph says "Check the links") and the series' final blog post
+// (#477). The series, the campaign and Vraki are cards in the #HusbandOutWorld banner instead.
+const authorLinks: LinkItem[] = [
+  { href: 'https://www.husbandoutworld.com/writers-room/', label: '#HusbandOutWorld Writers’ Room' },
+  { href: 'https://www.husbandoutworld.com/blog/', label: '#HusbandOutWorld Final Blog Post' },
+];
 
 // Biomarker Lab's Links box: where the dashed "men my age" lines come from (each line's link in
 // content/biomarkers/norms.json), then reading on why heart rate variability matters.
@@ -961,6 +964,7 @@ const { only } = Astro.props;
         jelly together: a West Marches D&amp;D campaign, built with Claude doing the admin work while I did the creative side,
         so people can party in my world.
       </p>
+      <p>Unlike most writers, who hide what they're working on and a lot of their behind-the-scenes documents like some sacred text, I decided to go the opposite way and do everything completely out in the open. People can see how the sausage is made! If you're a writer crawling through my stuff, looking for inspiration, or just trying to learn more about how I tick, then I have a page for you. Check the links.</p>
       <p>Found an issue or have an idea? Open an issue on the related GitHub project!</p>
     </div>
     <section class="dev-games__group" aria-labelledby="author-how">
