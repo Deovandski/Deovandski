@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> Riwayat tontonan YouTube (Mentour Pilot)"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "(GitHub Actions, dengan sendirinya saat situs di-deploy: saat aku punya repo baru, dan setidaknya sekali seminggu)"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "Kalau sepotong antarmuka bisa berguna dua kali, ia menjadi komponen yang bisa dipakai ulang: jam, papan, galeri, peta, permainan. Masing-masing berdiri sendiri, bisa dipakai dengan keyboard dan pembaca layar, dan menjadi tenang bagi orang yang mematikan animasi. Situs saya yang lain (#HusbandOutWorld, kampanye D&amp;D, Sinoi the Fisherman, aksara Vraki, dan template repo) mengikuti aturan yang sama, jadi mereka saling meminjam. Diagram di halaman ini juga salah satunya."
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "Mengisi <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "GitHub adalah pengecualian: ia menarik datanya sendiri. Setiap kali situs ini di-deploy, ia memeriksa apakah aku membuat repo baru, dan menghitung ulang semuanya setidaknya sekali seminggu. Kalau GitHub sedang bermasalah, angka terakhir yang benar tetap dipakai."
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

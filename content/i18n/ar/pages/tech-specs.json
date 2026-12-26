@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> سجل مشاهدة YouTube ‏(Mentour Pilot)"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "(GitHub Actions، من تلقاء نفسه عند نشر الموقع: حين يكون لديّ مستودع جديد، ومرة في الأسبوع على الأقل)"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "إن كانت قطعة من الواجهة قد تفيد مرتين، تصير مكوّنًا قابلًا لإعادة الاستخدام: ساعة، لوحة، معرض، خريطة، لعبة. كل منها قائم بذاته، ويعمل بلوحة المفاتيح وقارئ الشاشة، ويهدأ لمن يطفئ الحركة. مواقعي الأخرى (#HusbandOutWorld، وحملة D&amp;D، وSinoi the Fisherman، وخط فراكي، وقالب المستودع) تتبع القاعدة نفسها، فتستعير من بعضها. المخططات في هذه الصفحة واحدة منها."
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "يغذّي <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">لاعب</a>"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "GitHub هو الاستثناء: يسحب بياناته بنفسه. في كل مرة يُنشر فيها الموقع، يتحقق مما إذا كنت قد أنشأت مستودعًا جديدًا، ويعيد عدّ كل شيء مرة في الأسبوع على الأقل. وإن كان GitHub يمرّ بيوم سيئ، تبقى آخر الأرقام السليمة."
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",

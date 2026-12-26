@@ -607,6 +607,10 @@
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube watch history (Mentour Pilot) ",
   "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">✈️</span> YouTube 观看记录（Mentour Pilot）"
  },
+ "67ada09f4b94": {
+  "en": "(GitHub Actions, by itself when the site deploys: when I have a new repo, and at least once a week)",
+  "t": "（GitHub Actions，网站部署时自动进行：我有新仓库时，以及至少每周一次）"
+ },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
   "t": "如果一块界面可能用到两次，它就会变成可复用组件：时钟、看板、图库、地图、游戏。每个都能独立运作，能用键盘和屏幕阅读器操作，对关闭了动画的人也会安静下来。我的其他网站（#HusbandOutWorld、D&amp;D 战役、Sinoi the Fisherman、Vraki 文字系统和仓库模板）都遵守同样的规则，所以它们互相借用。这一页上的流程图也是其中之一。"
@@ -1026,6 +1030,10 @@
  "bc891452d719": {
   "en": "\nFeeds  <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">Gamer</a>  ",
   "t": "用于 <a href=\"/#gamer\" data-astro-cid-vqhy6gur=\"\">玩家</a>"
+ },
+ "bcf96883371f": {
+  "en": "GitHub is the exception: it pulls itself. Every time the site deploys, it checks if I created a new repo, and it counts everything again at least once a week. If GitHub is having a bad day, the last good numbers stay.",
+  "t": "GitHub 是个例外：它自己拉取。每次网站部署时，它都会检查我有没有新建仓库，并且至少每周把所有数字重新数一遍。要是 GitHub 那天状态不好，就保留上一次正常的数字。"
  },
  "be5e6aeaed1d": {
   "en": "desktop and phone, English and Arabic",
