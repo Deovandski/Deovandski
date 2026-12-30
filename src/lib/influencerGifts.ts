@@ -1,6 +1,6 @@
 // Gifts from "Influencer Deo" (#579): the old social videos Deo resurfaced as unlisted YouTube videos, one list for
 // every place that shows them. Each tab that holds one reads it from here (the "A gift from “Influencer Deo”" sections
-// on Author, Fishing, 初音ミク and Theater & Opera › Participated, the Ridin' with Peeta Short on Cycling, the Singapore flight on
+// on Author, Fishing, 初音ミク, Painting/Drawing and Theater & Opera › Participated, the Ridin' with Peeta Short on Cycling, the Singapore flight on
 // Aviation), and the Influencer tab's "Gifts from Influencer Deo" lists them all with the tab each lives on.
 //
 //   id      the YouTube id (youtube.com/shorts/<id> or youtu.be/<id>).
@@ -25,6 +25,7 @@ export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
   { id: 'JVSZyPdvjwI', title: 'Fishing, influencer style', facet: 'fishing', hash: '#fishing-gift', short: true },
   { id: 'qKd4PzPhbW0', title: 'Miku Expo 2024', facet: 'miku', hash: '#miku-gift', short: true },
   { id: 'LCINp0T8LzY', title: 'Miku Expo 2026', facet: 'miku', hash: '#miku-gift', short: true },
+  { id: '_CXDfs6LjcQ', title: 'Post-Modern Explosive Deo', facet: 'painting', hash: '#painting-gift' },
   { id: 'Qr3Fjz5ma8Y', title: 'The Book That Goes Wrong', facet: 'theater', hash: '#theater-participated', short: true },
 ];
 
