@@ -1680,6 +1680,7 @@ const { only } = Astro.props;
       <CriticAppraisal mood="bad" id="painting-critique-bad" summary="Zero chill, also by request"><PaintCritiqueBad /></CriticAppraisal>
     </div>
     <PhotoGrid photos={painting} name="painting" caption="date" empty="Paintings and drawings are on their way." />
+    <InfluencerGift id="painting-gift" facet="painting" />
   </Fragment>
       ) : (
         <PanelLink id="painting" />
