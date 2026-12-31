@@ -30,6 +30,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - Saturday Night Fever's best on-beat streak per routine and its music button (`saturday-night-fever`);
 - Dino Ambush's rounds won and lost (`dino-ambush`);
 - Type like a hacker's best words per minute and accuracy for 10, 20 and 30 words (`terminal-typer`);
+- the old PC's sound setting, on or off (`old-pc`; My old blog on the Playground);
 - the Field kit's marked spots (up to three, with their position, which never leaves your device) and a running timer (`field-kit`; the same save wherever the kit opens: Camping/Hiking's ▶ Play, the Playground, the survival guide and its power-save page);
 - the death clock's date, only if you tick "Remember my clock on this device" on the Death tab's ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (`death-clock`);
 - how many times you've seen Deo ride a shooting star across the home page's sky, a number and nothing else (`shooting-deo`);
@@ -51,6 +52,10 @@ your language when you read a translated page), with their styles, scripts and f
 
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from
 youtube-nocookie.com.
+
+**My old blog.** The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, its pictures on Imgur
+and a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that
+website for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.
 
 **Field kit.** The Field kit reads your position only when you press Get position (or Mark here), and the compass only
 after you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it's

@@ -30,6 +30,7 @@ import WouldEat from './reusable/WouldEat.astro';
 import wouldEat from '../../content/foodie/would-eat.json';
 import { existsSync } from 'node:fs';
 import HigherLower from './reusable/HigherLower.astro';
+import OldPc from './reusable/OldPc.astro';
 import MoodPhrasebook from './reusable/MoodPhrasebook.astro';
 import phrasebook from '../../content/multilingual/phrasebook.json';
 import { top39 } from '../lib/anime';
@@ -229,6 +230,8 @@ const dishes =
   )
 }
 {id === 'terminal-typer' && <TerminalTyper words={[...typingWords.husbandoutworld, ...typingWords.deovandski]} saveKey="terminal-typer" />}
+{/* My old blog (#711): the 2016 site, src/pages/old-blog.astro, on an old PC that boots Miku OS first. The address is the one it lived at. */}
+{id === 'old-blog' && <OldPc src={url('/old-blog/')} name="My old blog" address="http://deovandski.herokuapp.com" direct="Open my old blog without the PC" saveKey="old-pc" />}
 {id === 'tattoo-skin' && <DrawingPad label="Practice skin. Draw a tattoo on it with the tattoo pen." />}
 {
   id === 'vhs-pile' && (

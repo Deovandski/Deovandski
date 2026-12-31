@@ -35,6 +35,7 @@ export const SAVES: SaveInfo[] = [
   { key: 'saturday-night-fever', label: 'Night Fever', holds: 'best on-beat streak per routine, music on or off' },
   { key: 'dino-ambush', label: 'Dino Ambush', holds: 'rounds won and lost' },
   { key: 'terminal-typer', label: 'Type like a hacker', holds: 'best WPM and accuracy per length' },
+  { key: 'old-pc', label: 'My old blog', holds: 'the old PC’s sound on or off' },
   { key: 'field-kit', label: 'Field kit', holds: 'up to three marked spots (their position) and a running timer; shared with the power-save page (/field-kit/)' },
   { key: 'death-clock', label: 'Your death clock', holds: 'the date your clock runs out, only if you ticked "Remember my clock" (never your answers)' },
   { key: 'shooting-deo', label: 'Shooting Deo', holds: 'how many times you have seen Deo ride a shooting star' },

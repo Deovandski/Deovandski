@@ -1,0 +1,1077 @@
+---
+/**
+ * OldPc: an old school PC that opens a website (#711). Press its power button and it starts like one did: the BIOS counts
+ * the memory, "Miku OS" loads and logs in, and the website opens in its browser, about 15 seconds in all (Skip jumps to the
+ * end). The disk light blinks and the PC makes its noises. Then drag the mouse on the desk, with a real one or a finger, and
+ * the pointer on the CRT monitor follows; press its left button to click, its right one for a small menu, and roll its wheel
+ * to scroll. Pointing straight at the glass does nothing but shake the mouse.
+ *
+ * The site on the screen is any page of this same website (another site's can't be reached by the drawn mouse). Links,
+ * buttons, menus, checkboxes, lists and text fields work; its :hover styles follow the drawn pointer. Its window can be
+ * minimized and closed, and the Start menu turns the PC off. The page isn't fetched until the PC is turned on.
+ *
+ * Reusable on purpose: it imports only pixel-deo/sprite.ts and old-pc/, from this folder; safe to use several times on a page.
+ * Its styles are inline (every class starts with pc__), so only a page that shows the PC downloads them.
+ *
+ *   <OldPc src="/old-blog/" name="My old blog" address="http://deovandski.herokuapp.com" saveKey="old-pc" />
+ *
+ * Props:
+ *   src      the page to show. Same website.
+ *   name     what its icon and its Start menu line say.
+ *   address  what the address bar shows before the page's own path. Default: none, just the path.
+ *   os       the operating system. Default "Miku OS".
+ *   user     who logs in. Default "Deo".
+ *   brand    the name on the monitor. Default "DEOTRON".
+ *   bios     the lines of the BIOS screen; {n} counts up the memory. Made up, machine output, never translated.
+ *   label    what it is, for screen readers.
+ *   direct   the link to the page without the PC, seen only when reached with the keyboard or a screen reader.
+ *   saveKey  local storage key for sound on or off ('' saves nothing).
+ *
+ * The page can say where it is by setting window.pcPage = { address, canBack, canForward, back(), forward(), home() } and
+ * sending a `pc:page` event on its window when it changes. Without it the browser uses the page's own address and history.
+ * The PC sends `pc:sleep` to the page's window when the page is put away (time to pause a video).
+ *
+ * Theming: --pc-case, --pc-desk, --pc-pad, --pc-mouse, --pc-text, --pc-accent.
+ *
+ * Accessible: the mouse takes the arrow keys (Shift goes further), Enter or Space to click, Page Up and Page Down to scroll.
+ * The page on the screen is a real page: Tab walks into its links and fields. What the PC is doing is announced and written
+ * out. Reduced motion: no flash, sliding, shaking or blinking (the disk light stays on while it reads).
+ */
+import { DEFAULT_COLORS, GW, render } from './pixel-deo/sprite';
+
+interface Props {
+  src: string;
+  name: string;
+  address?: string;
+  os?: string;
+  user?: string;
+  brand?: string;
+  bios?: string[];
+  label?: string;
+  direct?: string;
+  saveKey?: string;
+}
+const {
+  src,
+  name,
+  address = '',
+  os = 'Miku OS',
+  user = 'Deo',
+  brand = 'DEOTRON',
+  bios = [
+    'DEOTRON Modular BIOS v3.9, A Leek Saver Ally',
+    'Copyright (C) 2007-2016, Deotron Software',
+    '',
+    'CV-01 CPU at 3900MHz',
+    'Memory Test : {n}K OK',
+    '',
+    'Primary Master   : DEO-HDD 39GB',
+    'Primary Slave    : LEEK-ROM 39X',
+    'Secondary Master : None',
+    'Mouse            : On the desk, use it',
+    '',
+    'Press DEL to enter SETUP',
+    '',
+    'Booting from Hard Disk...',
+  ],
+  label = `An old PC with a CRT monitor and a mouse to move by hand: ${name}`,
+  direct = 'Open this website without the PC',
+  saveKey = '',
+} = Astro.props;
+const strings: Record<string, string> = {
+  off: 'Press the power button on the PC to turn it on.',
+  bios: 'It’s starting. Old PCs take their time.',
+  splash: `${os} is loading.`,
+  login: `Logging in to ${os}.`,
+  hint: 'Drag the mouse on the desk to move the pointer. Press its left button to click and roll its wheel to scroll.',
+  glass: 'No touching the glass! Use the mouse on the desk.',
+  type: 'Type away: the keyboard is yours.',
+  tab: 'That link opened in a new tab.',
+  bye: `${os} is shutting down.`,
+  soundOn: 'Sound: on',
+  soundOff: 'Sound: off',
+};
+
+// Pixel Deo's head, for the login: a strip per run of the same colour.
+const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean: 0, legs: 2, grin: true }, DEFAULT_COLORS)
+  .slice(0, 26)
+  .flatMap((row, y) => {
+    const runs: [string, string][] = [];
+    for (let x = 0; x < GW; ) {
+      let end = x + 1;
+      while (end < GW && row[end] === row[x]) end++;
+      if (row[x]) runs.push([row[x]!, `M${x} ${y}h${end - x}v1h${x - end}z`]);
+      x = end;
+    }
+    return runs;
+  })
+  .reduce((all, [c, d]) => all.set(c, (all.get(c) ?? '') + d), new Map<string, string>());
+---
+
+<section class="pc" data-pc data-stage="off" data-src={src} data-address={address} data-save-key={saveKey} aria-label={label}>
+  <div class="pc__strings" hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+  </div>
+  <a class="pc__direct" href={src} hreflang="en">{direct}</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pc-logo" viewBox="0 0 64 64">
+      <path fill="#39c5bb" d="M15 14C2 19-1 42 6 62c3-8 9-11 9-20 0-8-1-15 3-20zM49 14c13 5 16 28 9 48-3-8-9-11-9-20 0-8 1-15-3-20z"></path>
+      <path fill="#2aa79f" d="M14 32C12 13 21 5 32 5s20 8 18 27l-5-9-5 8-4-9-6 10-5-9-5 8z"></path>
+      <path fill="#6fe3da" d="M20 15c3-5 8-6 13-6-5 2-8 5-9 9z"></path>
+      <path fill="#ff5f95" d="M11 11h8v8h-8zM45 11h8v8h-8z"></path>
+      <path fill="#22262b" d="M13 13h4v4h-4zM47 13h4v4h-4z"></path>
+    </symbol>
+    <symbol id="pc-face" viewBox="7 0 26 26" shape-rendering="crispEdges">{[...face].map(([c, d]) => <path fill={c} d={d} />)}</symbol>
+  </svg>
+
+  <div class="pc__room" data-no-zoom>
+    <div class="pc__set">
+      <div class="pc__case">
+        <div class="pc__screen" data-screen>
+          <div class="pc__view" data-view>
+            <div class="pc__desktop" data-desktop hidden>
+              <button type="button" class="pc__icon" data-act="open"><b aria-hidden="true">🌐</b><span>{name}</span></button>
+            </div>
+            <div class="pc__browser" data-browser hidden>
+              <div class="pc__title">
+                <span data-title translate="no"></span>
+                <button type="button" data-act="minimize" aria-label="Minimize">_</button>
+                <button type="button" data-act="close" aria-label="Close">×</button>
+              </div>
+              <div class="pc__bar">
+                <button type="button" data-act="back" aria-label="Back" disabled>◀</button>
+                <button type="button" data-act="forward" aria-label="Forward" disabled>▶</button>
+                <button type="button" data-act="home" aria-label="Home page">⌂</button>
+                <span class="pc__address" data-address-bar translate="no"></span>
+              </div>
+              <iframe data-frame title={name}></iframe>
+              <div class="pc__scroll" data-scroll>
+                <button type="button" data-act="up" aria-label="Scroll up">▲</button>
+                <div class="pc__track" data-act="track"><div data-thumb></div></div>
+                <button type="button" data-act="down" aria-label="Scroll down">▼</button>
+              </div>
+            </div>
+            <div class="pc__taskbar" data-taskbar hidden>
+              <button type="button" class="pc__start" data-act="start" aria-expanded="false"><svg aria-hidden="true"><use href="#pc-logo"></use></svg>start</button>
+              <button type="button" class="pc__task" data-act="task" data-task aria-pressed="true" hidden>{name}</button>
+              <span class="pc__clock" translate="no" aria-hidden="true">3:39 PM</span>
+            </div>
+            <div class="pc__startmenu" data-startmenu hidden>
+              <p><svg class="pc__avatar" aria-hidden="true"><use href="#pc-face"></use></svg><span translate="no">{user}</span></p>
+              <button type="button" data-act="open">🌐 {name}</button>
+              <button type="button" data-act="shutdown">⏻ Turn off computer</button>
+            </div>
+            <div class="pc__menu" data-menu hidden>
+              <button type="button" data-act="back">Back</button>
+              <button type="button" data-act="forward">Forward</button>
+              <button type="button" data-act="home">Home page</button>
+            </div>
+            <div class="pc__stage pc__stage--bios" aria-hidden="true">
+              <pre data-bios translate="no" data-lines={JSON.stringify(bios)}></pre>
+              <svg viewBox="0 0 64 64"><use href="#pc-logo"></use></svg>
+            </div>
+            <div class="pc__stage pc__stage--splash" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><use href="#pc-logo"></use></svg>
+              <span class="pc__os" translate="no">{os}<em>39</em></span>
+              <span class="pc__load"><i></i></span>
+            </div>
+            <div class="pc__stage pc__stage--login">
+              <div class="pc__brandside" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#pc-logo"></use></svg><span class="pc__os" translate="no">{os}</span></div>
+              <div class="pc__user">
+                <svg class="pc__avatar" aria-hidden="true"><use href="#pc-face"></use></svg>
+                <b translate="no">{user}</b>
+                <span class="pc__pass" data-pass aria-hidden="true"></span>
+                <span data-welcome hidden>Loading your personal settings…</span>
+              </div>
+            </div>
+            <div class="pc__stage pc__stage--bye"><span>{strings.bye}</span></div>
+            <svg class="pc__pointer" data-pointer="none" viewBox="0 0 24 24" aria-hidden="true">
+              <path data-shape="arrow" d="M2 1v17l4-4 3 7 3-1.3-3-6.7h6z"></path>
+              <path data-shape="hand" d="M8 1.5c1.1 0 1.8.7 1.8 1.8V9.5c.5-1.3 3-1.3 3.3.2.7-1.2 2.9-.9 3.1.6.9-.8 2.8-.3 2.8 1.3v4.4c0 2.5-1.5 3.7-1.7 6H8.8C8.5 19.5 4.5 16 3.3 13.7c-.7-1.5.9-2.7 2.1-1.6l.8.9V3.3c0-1.1.7-1.8 1.8-1.8z"></path>
+              <path data-shape="text" d="M4 1h3l1 1 1-1h3v2H9v14h3v2H9l-1-1-1 1H4v-2h3V3H4z"></path>
+            </svg>
+          </div>
+          <div class="pc__glass" data-glass></div>
+        </div>
+        <div class="pc__chin" aria-hidden="true"><span class="pc__brand" translate="no">{brand}</span><i class="pc__led"></i></div>
+      </div>
+      <div class="pc__foot" aria-hidden="true"></div>
+      <div class="pc__box">
+        <div class="pc__drives" aria-hidden="true"><span></span><span></span></div>
+        <div class="pc__vents" aria-hidden="true"></div>
+        <div class="pc__lights" translate="no" aria-hidden="true"><span class="pc__light--power">POWER <i></i></span><span class="pc__light--disk">DISK <i></i></span></div>
+        <button type="button" class="pc__power" data-power aria-pressed="false" aria-label="PC power button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7 6.2a7.5 7.5 0 1 0 10 0"></path></svg></button>
+      </div>
+    </div>
+
+    <div class="pc__desk" data-desk>
+      <div class="pc__pad" data-pad aria-hidden="true"></div>
+      <svg class="pc__cord" aria-hidden="true"><path data-cord></path></svg>
+      <div class="pc__mouse" data-mouse tabindex="0" role="application" aria-roledescription="mouse" aria-label="Mouse. Arrow keys move the pointer on the monitor, Enter clicks, Page Up and Page Down scroll.">
+        <span class="pc__button pc__button--left" data-part="left"></span>
+        <span class="pc__button pc__button--right" data-part="right"></span>
+        <span class="pc__wheel" data-part="wheel"><i></i></span>
+      </div>
+    </div>
+  </div>
+  <div class="pc__below">
+    <p class="pc__hint" data-hint role="status">{strings.off}</p>
+    <button type="button" data-skip hidden>Skip the startup</button>
+    <button type="button" data-sound aria-pressed="true">{strings.soundOn}</button>
+  </div>
+</section>
+
+<style is:inline>
+  .pc {
+    --_case: var(--pc-case, #cfc8b4);
+    --_dark: color-mix(in srgb, var(--_case), #000 22%);
+    --_desk: var(--pc-desk, #6b4a33);
+    --_wood: repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.09) 0 2px, transparent 2px 21px, rgba(255, 255, 255, 0.03) 21px 23px, transparent 23px 47px), var(--_desk);
+    --_pad: var(--pc-pad, #1d3f8f);
+    --_mouse: var(--pc-mouse, #ddd7c6);
+    --_text: var(--pc-text, #eef2f7);
+    --_accent: var(--pc-accent, #39c5bb);
+    container-type: inline-size;
+    max-width: 68rem;
+    margin: 0 auto;
+    color: var(--_text);
+  }
+  .pc [hidden] {
+    display: none !important;
+  }
+  .pc :focus-visible {
+    outline: 3px solid var(--_accent);
+    outline-offset: 2px;
+  }
+  .pc__direct:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pc__room {
+    direction: ltr;
+    text-align: left;
+    display: grid;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(#232b45, #171d33);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* The monitor. */
+  .pc__set {
+    padding: 0.9rem 0.6rem 0;
+  }
+  .pc__case {
+    position: relative;
+    z-index: 1;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4cqi 4cqi 0;
+    border-radius: 1.1rem 1.1rem 1.5rem 1.5rem;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--_case), #fff 30%), var(--_case) 45%, var(--_dark));
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.6), inset 0 -5px 9px rgba(0, 0, 0, 0.25), 0 14px 26px rgba(0, 0, 0, 0.45);
+  }
+  .pc__screen {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 2.6% / 3.4%;
+    background: #050706;
+    box-shadow: 0 0 0 0.45rem #24231f, 0 0 0 0.6rem rgba(0, 0, 0, 0.25);
+  }
+  .pc__view {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 800px;
+    height: 600px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: #000;
+    color: #111;
+    font: 13px/1.2 Tahoma, 'MS Sans Serif', Geneva, Verdana, sans-serif;
+  }
+  .pc__browser {
+    position: absolute;
+    inset: 0 0 30px;
+    display: grid;
+    grid-template: 26px 32px 1fr / 1fr 18px;
+    background: #ece9d8;
+  }
+  .pc__browser.is-opening {
+    animation: pc-open 0.25s ease-out;
+  }
+  @keyframes pc-open {
+    0% {
+      transform: scale(0.2);
+      opacity: 0.3;
+    }
+  }
+  .pc__view button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid;
+    border-color: #fff #8d8a7c #8d8a7c #fff;
+    border-radius: 0;
+    background: #ece9d8;
+    color: #111;
+    font: inherit;
+  }
+  .pc__view button:disabled {
+    color: #8b8f94;
+  }
+  .pc__view .pc__pointer[data-pointer='none'] {
+    visibility: hidden;
+  }
+  .pc__view .is-pressed {
+    border-color: #555 #fff #fff #555;
+  }
+  .pc__title {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 3px 0 10px;
+    background: linear-gradient(#2fc4bb, #0f8f8a 18%, #0b7f82 80%, #086a70);
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pc__title span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  }
+  .pc__view .pc__title button {
+    width: 26px;
+    height: 20px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(#54d6cc, #0f8f8a);
+    color: #fff;
+    font-weight: 700;
+  }
+  .pc__view .pc__title [data-act='close'] {
+    background: linear-gradient(#f08cae, #d1265f);
+  }
+
+  /* Miku OS. */
+  .pc__desktop {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(90px 22px at 22% 20%, rgba(255, 255, 255, 0.85), transparent 72%),
+      radial-gradient(130px 26px at 70% 14%, rgba(255, 255, 255, 0.8), transparent 72%),
+      radial-gradient(70px 16px at 82% 27%, rgba(255, 255, 255, 0.7), transparent 72%),
+      radial-gradient(75% 46% at 22% 104%, #7ad94a, #3f9d2e 72%, transparent 73%),
+      radial-gradient(95% 52% at 88% 108%, #a5e65a, #56b33a 74%, transparent 75%),
+      linear-gradient(#1a8fb0, #7fe0dd 68%);
+  }
+  .pc__view .pc__icon {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 86px;
+    padding: 6px 4px;
+    border: 1px solid transparent;
+    background: none;
+    color: #fff;
+    text-align: center;
+    text-shadow: 1px 1px 2px #000;
+  }
+  .pc__icon b {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+  .pc__view .pc__icon.is-over {
+    border: 1px dotted #fff;
+    background: rgba(10, 90, 110, 0.55);
+  }
+  .pc__taskbar {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    height: 30px;
+    background: linear-gradient(#43d3c8, #0f938e 12%, #0c8286 85%, #075f66);
+    color: #fff;
+  }
+  .pc__view .pc__start {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 16px 0 8px;
+    border: 0;
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(#f79abb, #d42c68 22%, #c0205a);
+    box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font: italic 700 17px/1 'Trebuchet MS', Verdana, sans-serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  }
+  .pc__start svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pc__view .pc__task {
+    flex: 0 1 180px;
+    overflow: hidden;
+    margin: 3px 0;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 3px;
+    background: #0a6a70;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+    color: #fff;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .pc__view .pc__task[aria-pressed='false'] {
+    background: #1fb0a8;
+    box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.5);
+  }
+  .pc__clock {
+    margin-inline-start: auto;
+    padding: 8px 12px 0;
+    background: linear-gradient(#5fe3da, #1aa9a4 14%, #1597a0);
+  }
+  .pc__startmenu {
+    position: absolute;
+    left: 0;
+    bottom: 30px;
+    display: grid;
+    width: 230px;
+    border: 2px solid #0c8286;
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+    overflow: hidden;
+  }
+  .pc__startmenu p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 7px 9px;
+    background: linear-gradient(#2fc4bb, #0b7f82);
+    color: #fff;
+    font-weight: 700;
+  }
+  .pc__view .pc__startmenu button {
+    justify-content: start;
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+  }
+  .pc__startmenu button:last-child {
+    border-top: 1px solid #b7c4c6 !important;
+  }
+  .pc__avatar {
+    width: 34px;
+    height: 34px;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    background: #ffd6e4;
+  }
+
+  /* What shows before it: the BIOS, the splash, the login and the shutdown. */
+  .pc__stage {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: #000;
+    color: #fff;
+  }
+  .pc[data-stage='bios'] .pc__stage--bios,
+  .pc[data-stage='splash'] .pc__stage--splash,
+  .pc[data-stage='login'] .pc__stage--login,
+  .pc[data-stage='bye'] .pc__stage--bye {
+    display: grid;
+  }
+  .pc__view pre {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: none;
+    color: #c9ced2;
+    font: 17px/1.36 'Courier New', Courier, monospace;
+    white-space: pre;
+  }
+  .pc__stage--bios {
+    align-content: start;
+    padding: 20px;
+  }
+  .pc__stage--bios svg {
+    position: absolute;
+    right: 22px;
+    top: 18px;
+    width: 92px;
+  }
+  .pc__stage--splash {
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+  }
+  .pc__stage--splash svg {
+    width: 150px;
+  }
+  .pc__os {
+    font: 700 46px/1 'Trebuchet MS', Verdana, sans-serif;
+  }
+  .pc__os em {
+    color: #ff6fa0;
+    font-size: 0.55em;
+    font-style: normal;
+    vertical-align: super;
+  }
+  .pc__load {
+    position: relative;
+    width: 190px;
+    height: 16px;
+    margin-top: 26px;
+    overflow: hidden;
+    border: 2px solid #9aa4a8;
+    border-radius: 6px;
+  }
+  .pc__load i {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 40px;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #39c5bb 0 11px, transparent 11px 14px);
+  }
+  .pc[data-stage='splash'] .pc__load i {
+    animation: pc-load 1.5s linear infinite;
+  }
+  @keyframes pc-load {
+    0% {
+      transform: translateX(-42px);
+    }
+    100% {
+      transform: translateX(190px);
+    }
+  }
+  .pc__stage--login,
+  .pc__stage--bye {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 26px;
+    background: linear-gradient(#064a52 0 13%, #f5a3c0 13% 13.4%, #1794a0 13.4% 86.6%, #f5a3c0 86.6% 87%, #064a52 87%);
+  }
+  .pc__stage--bye {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    font-size: 22px;
+  }
+  .pc__brandside {
+    justify-self: end;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding-right: 26px;
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .pc__brandside svg {
+    width: 96px;
+  }
+  .pc__brandside .pc__os {
+    font-size: 32px;
+  }
+  .pc__user {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 15px;
+  }
+  .pc__user .pc__avatar {
+    grid-row: span 2;
+    width: 66px;
+    height: 66px;
+  }
+  .pc__user b {
+    font-size: 21px;
+  }
+  .pc__pass {
+    width: 132px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 3px;
+    background: #fff;
+    color: #111;
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+  .pc__view[data-narrow] pre {
+    font-size: 11.5px;
+  }
+  .pc__view[data-narrow] .pc__stage--bios svg {
+    width: 52px;
+  }
+  .pc__view[data-narrow] .pc__stage--splash svg {
+    width: 84px;
+  }
+  .pc__view[data-narrow] .pc__stage--splash {
+    gap: 8px;
+  }
+  .pc__view[data-narrow] .pc__load {
+    margin-top: 12px;
+  }
+  .pc__view[data-narrow] .pc__os {
+    font-size: 32px;
+  }
+  .pc__view[data-narrow] :is(.pc__stage--login, .pc__brandside .pc__os) {
+    gap: 14px;
+    font-size: 21px;
+  }
+  .pc__view[data-narrow] .pc__brandside {
+    padding-right: 14px;
+  }
+  .pc__view[data-narrow] .pc__brandside svg {
+    width: 60px;
+  }
+  .pc__view[data-narrow] .pc__user .pc__avatar {
+    width: 46px;
+    height: 46px;
+  }
+  .pc__view[data-narrow] .pc__pass {
+    width: 104px;
+  }
+  .pc__bar {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 3px;
+    padding: 3px 8px;
+  }
+  .pc__bar button {
+    flex: 0 0 34px;
+  }
+  .pc__address {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 7px;
+    overflow: hidden;
+    border: 1px solid;
+    border-color: #555 #fff #fff #555;
+    background: #fff;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pc__view iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fff;
+  }
+  .pc__scroll {
+    display: grid;
+    grid-template-rows: 18px 1fr 18px;
+    min-height: 0;
+    background: #e4e6e8;
+  }
+  .pc__scroll button {
+    font-size: 9px;
+  }
+  .pc__track {
+    position: relative;
+  }
+  .pc__track div {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border: 1px solid;
+    border-color: #fff #8d8a7c #8d8a7c #fff;
+    background: #ece9d8;
+  }
+  .pc__menu {
+    position: absolute;
+    display: grid;
+    width: 130px;
+    padding: 2px;
+    border: 1px solid;
+    border-color: #fff #8d8a7c #8d8a7c #fff;
+    background: #ece9d8;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.4);
+  }
+  .pc__menu button {
+    justify-items: start;
+    justify-content: start;
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+  }
+  .pc__menu .is-over {
+    background: #0f8f8a;
+    color: #fff;
+  }
+  .pc__pointer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+  }
+  .pc__pointer path {
+    visibility: hidden;
+  }
+  .pc__pointer[data-pointer='arrow'] [data-shape='arrow'],
+  .pc__pointer[data-pointer='hand'] [data-shape='hand'],
+  .pc__pointer[data-pointer='text'] [data-shape='text'] {
+    visibility: visible;
+  }
+  /* The glass: scan lines, a rounder edge and a window's reflection. It also keeps the real pointer off the page. */
+  .pc__glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(118deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 26%, transparent 27%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 3.5rem rgba(0, 0, 0, 0.42), inset 0 0 0.5rem rgba(0, 0, 0, 0.55);
+    cursor: not-allowed;
+  }
+  .pc__view {
+    animation: pc-on 0.45s ease-out;
+  }
+  .pc[data-stage='off'] .pc__view {
+    visibility: hidden;
+    animation: none;
+  }
+  @keyframes pc-on {
+    0% {
+      clip-path: inset(49.7% 0 49.7% 0);
+      filter: brightness(5);
+    }
+    60% {
+      clip-path: inset(0);
+      filter: brightness(2);
+    }
+  }
+  .pc__chin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.2rem;
+    padding: 0.3rem 0.4rem 0;
+  }
+  .pc__brand {
+    color: #4b4638;
+    font: 700 0.8rem/1 'Arial Narrow', Arial, sans-serif;
+    letter-spacing: 0.25em;
+  }
+  .pc__led {
+    background: #ff9d1e;
+  }
+  .pc:not([data-stage='off']) .pc__led {
+    background: #47ff6a;
+    box-shadow: 0 0 7px #47ff6a;
+  }
+  .pc__power {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 3px solid rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fbf8ef, #b9b29c);
+    color: #2c2a24;
+    cursor: pointer;
+  }
+  .pc__power svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .pc__power:active {
+    transform: scale(0.94);
+  }
+  .pc[data-stage='off'] .pc__power {
+    animation: pc-press 1.6s ease-in-out infinite;
+  }
+  @keyframes pc-press {
+    50% {
+      box-shadow: 0 0 0 7px color-mix(in srgb, var(--_accent) 55%, transparent);
+    }
+  }
+  .pc__foot {
+    width: 46%;
+    height: 0.8rem;
+    margin: -0.2rem auto 0;
+    background: linear-gradient(color-mix(in srgb, var(--_case), #000 50%), var(--_dark));
+  }
+
+  /* The computer, lying under the monitor. */
+  .pc__box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0.55rem 0.8rem 0.65rem;
+    border-radius: 7px 7px 9px 9px;
+    background: linear-gradient(color-mix(in srgb, var(--_case), #fff 25%), var(--_case) 30%, var(--_dark));
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 9px 14px rgba(0, 0, 0, 0.45);
+  }
+  .pc__drives {
+    flex: 1;
+    display: grid;
+    gap: 5px;
+    max-width: 17rem;
+  }
+  .pc__drives span {
+    position: relative;
+    height: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    border-radius: 2px;
+    background: linear-gradient(color-mix(in srgb, var(--_case), #fff 18%), var(--_case));
+  }
+  .pc__drives span::before {
+    content: '';
+    position: absolute;
+    inset: 38% 12% auto 6%;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  .pc__drives span::after {
+    content: '';
+    position: absolute;
+    right: 4%;
+    top: 45%;
+    width: 9px;
+    height: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+  }
+  .pc__vents {
+    flex: 1;
+    align-self: stretch;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0 3px, transparent 3px 9px);
+    opacity: 0.6;
+  }
+  .pc__lights {
+    display: grid;
+    gap: 6px;
+    color: #423d30;
+    font: 700 0.62rem/1 'Arial Narrow', Arial, sans-serif;
+    letter-spacing: 0.08em;
+  }
+  .pc__lights span {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .pc__lights i,
+  .pc__led {
+    width: 10px;
+    height: 6px;
+    border-radius: 1px;
+    background: #55503f;
+  }
+  .pc:not([data-stage='off']) .pc__light--power i {
+    background: #47ff6a;
+    box-shadow: 0 0 7px #47ff6a;
+  }
+  .pc.is-reading .pc__light--disk i {
+    background: #ffb020;
+    box-shadow: 0 0 9px 1px #ffa000;
+  }
+
+  /* The desk, the pad and the mouse. */
+  .pc__desk {
+    position: relative;
+    height: 17rem;
+    margin-top: -0.7rem;
+    overflow: hidden;
+    border-top: 3px solid rgba(255, 255, 255, 0.14);
+    background: var(--_wood);
+  }
+  .pc__pad {
+    position: absolute;
+    border-radius: 12px;
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 5px), var(--_pad);
+    box-shadow: 0 2px 0 #0b0f1d, 0 5px 9px rgba(0, 0, 0, 0.4);
+  }
+  .pc__cord {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: #8f8977;
+    stroke-width: 5;
+    stroke-linecap: round;
+    filter: drop-shadow(1px 4px 2px rgba(0, 0, 0, 0.4));
+  }
+  .pc__mouse {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5.2rem;
+    height: 8rem;
+    border-radius: 46% 46% 48% 48% / 34% 34% 52% 52%;
+    background: radial-gradient(120% 90% at 35% 25%, color-mix(in srgb, var(--_mouse), #fff 55%), var(--_mouse) 55%, color-mix(in srgb, var(--_mouse), #000 24%));
+    box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.18), 0 6px 9px rgba(0, 0, 0, 0.5);
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  .pc__mouse.is-held {
+    cursor: grabbing;
+  }
+  .pc__button {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 45%;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+  }
+  .pc__button--left {
+    left: 0;
+    border-right: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 92% 0 0 0 / 76% 0 0 0;
+  }
+  .pc__button--right {
+    right: 0;
+    border-radius: 0 92% 0 0 / 0 76% 0 0;
+  }
+  .pc__button.is-pressed {
+    background: rgba(0, 0, 0, 0.17);
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+  }
+  .pc__wheel {
+    position: absolute;
+    left: 50%;
+    top: 9%;
+    width: 1.7rem;
+    height: 2.6rem;
+    margin-left: -0.85rem;
+    padding: 0 0.45rem;
+    cursor: ns-resize;
+  }
+  .pc__wheel i {
+    display: block;
+    height: 100%;
+    border: 1px solid #222;
+    border-radius: 0.5rem;
+    background: repeating-linear-gradient(#55524a 0 3px, #2b2a26 3px 6px) 0 var(--roll, 0);
+  }
+  .pc__below {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.8rem;
+    margin-top: 0.7rem;
+  }
+  .pc__hint {
+    flex: 1 1 100%;
+    min-height: 3em;
+    margin: 0;
+    padding: 0 0.6rem;
+    text-align: center;
+  }
+  .pc__below button {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid var(--_accent);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  @keyframes pc-shake {
+    25% {
+      margin-left: -7px;
+    }
+    75% {
+      margin-left: 7px;
+    }
+  }
+  .pc__mouse.is-shaking {
+    animation: pc-shake 0.16s linear 3;
+  }
+
+  /* Wide enough: the mouse sits beside the monitor, like on a real desk. */
+  @container (min-width: 50rem) {
+    .pc__room {
+      grid-template-columns: minmax(0, 1fr) 23rem;
+      background: var(--_wood);
+    }
+    .pc__set {
+      padding: 1.4rem 0.4rem 1.6rem 1.4rem;
+    }
+    .pc__case {
+      padding: 1.9rem 1.9rem 0;
+    }
+    .pc__desk {
+      height: auto;
+      margin: 0;
+      border: 0;
+      background: none;
+    }
+    .pc__mouse {
+      width: 6rem;
+      height: 9.4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pc .pc__view,
+    .pc .pc__browser,
+    .pc[data-stage] .pc__load i,
+    .pc[data-stage] .pc__power,
+    .pc__mouse.is-shaking {
+      animation: none;
+    }
+    .pc .pc__load i {
+      left: 70px;
+    }
+    .pc__mouse.is-shaking {
+      outline: 3px solid var(--_accent);
+      outline-offset: 3px;
+    }
+  }
+</style>
+
+<script>
+  // The PC's script waits until one is first on screen (and the page it opens, until it's turned on).
+  const wake = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      wake.unobserve(target);
+      import('./old-pc/pc').then(({ start }) => start(target as HTMLElement));
+    }
+  });
+  const find = () =>
+    document.querySelectorAll<HTMLElement>('[data-pc]:not([data-pc-ready])').forEach((el) => {
+      el.dataset.pcReady = '1';
+      wake.observe(el);
+    });
+  find();
+  document.addEventListener('panel:loaded', find);
+</script>

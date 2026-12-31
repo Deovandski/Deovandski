@@ -1,0 +1,98 @@
+---
+// My old blog on its own (/old-blog/, #711): the 2016 site the old PC on the Playground shows ("My old blog",
+// src/components/reusable/OldPc.astro). None of this site's layout, on purpose: it's the old site, in its own styles.
+// Its originals are in content/old-blog/ (see the README there); src/scripts/oldBlog.ts draws them. Its address keeps the
+// old page's: /old-blog/#/deoSpaceProgram/liftoffCalculator. English only and never indexed.
+import '../../content/old-blog/blog.css';
+import icon from '../../content/old-blog/assets/favicon-32x32.png';
+---
+
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>Deo's Website</title>
+    <meta name="description" content="A sort of portfolio showing Deo's skills in creating different types of websites." />
+    <link rel="icon" type="image/png" href={icon.src} />
+  </head>
+  <body translate="no">
+    <div id="old-blog"></div>
+    <noscript>This old website is drawn by a script, so it needs JavaScript.</noscript>
+    <script>
+      import '../scripts/oldBlog';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* The two fonts it used to fetch from Google, now from here. */
+  @font-face {
+    font-family: 'Orbitron';
+    font-weight: 500;
+    font-display: swap;
+    src: url('../../content/old-blog/fonts/orbitron-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Poiret One';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../content/old-blog/fonts/poiret-one-latin-400-normal.woff2') format('woff2');
+  }
+
+  /* A picture or video that waits for a press before it's fetched from another site. */
+  .later {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    max-width: 100%;
+    min-width: 10em;
+    min-height: 5.5em;
+    padding: 0.5em;
+    overflow: hidden;
+    border: 1px solid #999;
+    background: #eee;
+    color: #333;
+    font: 14px/1.3 'Trebuchet MS', Arial, Helvetica, sans-serif;
+    vertical-align: middle;
+  }
+  .later:hover {
+    background: #ddd;
+  }
+  .later small {
+    font-size: 12px;
+  }
+  .later--video,
+  .later--video:hover {
+    background: #000;
+    color: #fff;
+  }
+  .later--video span {
+    font-size: 32px;
+    line-height: 1;
+  }
+  .player {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .player iframe,
+  .player__cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: none;
+  }
+  /* Tables, code and wide pictures scroll or shrink instead of widening the page on a narrow screen. */
+  img {
+    max-width: 100%;
+  }
+  .liftoff_table {
+    max-width: 100%;
+  }
+</style>

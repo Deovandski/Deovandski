@@ -12,7 +12,8 @@
 // n        its permanent number in the Playground's share code (?open=…, #316): which FastTabs are open. Never
 //          change or reuse one, or old links open the wrong games; a new gimmick takes the next free number.
 //          Retired: 20 (GitHub mission control, now a FastTab on the Tracker page, #654).
-export type GimmickInfo = { id: string; title: string; tab: string; tabName: string; inline?: boolean; sideways?: 'only'; n: number };
+// playgroundOnly  true for one that's on the Playground alone: its tab's ▶ Play already opens another gimmick (#711).
+export type GimmickInfo = { id: string; title: string; tab: string; tabName: string; inline?: boolean; sideways?: 'only'; playgroundOnly?: true; n: number };
 
 export const GIMMICKS: GimmickInfo[] = [
   { id: 'around-the-world', title: 'Around the World in 80 Gears', tab: 'cycling', tabName: 'Cycling', inline: true, n: 1 },
@@ -36,6 +37,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'ice-fishing', title: 'Ice fishing', tab: 'fishing', tabName: 'Fishing', inline: true, n: 7 },
   { id: 'kitkot', title: 'KitKot', tab: 'influencer', tabName: 'Influencer', inline: true, n: 8 },
   { id: 'led-painting', title: 'LED painting', tab: 'painting', tabName: 'Painting', n: 9 },
+  { id: 'old-blog', title: 'My old blog', tab: 'dev', tabName: 'Software Developer', inline: true, playgroundOnly: true, n: 38 },
   { id: 'paper-plane', title: 'Paper plane', tab: 'aviation', tabName: 'Aviation', n: 10 },
   { id: 'shisa-kanko', title: 'Point and call (Shisa Kanko)', tab: 'hacks', tabName: 'Life Architect', inline: true, n: 34 },
   { id: 'perfect-egg', title: 'Cook the perfect egg', tab: 'cooking', tabName: 'Cooking', inline: true, n: 18 },
@@ -60,4 +62,4 @@ for (const g of GIMMICKS) {
   seen.add(g.n);
 }
 
-export const gimmickForTab = (tab: string) => GIMMICKS.find((g) => g.tab === tab);
+export const gimmickForTab = (tab: string) => GIMMICKS.find((g) => g.tab === tab && !g.playgroundOnly);
