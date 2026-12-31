@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Pasang laman ini sebagai aplikasi (gear › Aplikasi) dan pekerja luar talian yang kecil akan menyimpan beberapa halaman di telefon anda: Penjejak, panduan Survival dan kit lapangannya, Taman Permainan dan halaman kod QR. Ia dibuka tanpa isyarat, dan itulah tujuan panduan survival (dan tujuan menyemak garaj dari laluan masuk). Mana-mana tab yang pernah anda buka juga dibuka luar talian: halaman utama mengambil tab daripada halaman mereka sendiri, dan itu juga halaman seperti yang lain. Pekerja itu menunggu sehingga halaman yang anda perlukan selesai dimuatkan dan pelayar terluang, dan ia memuat turun setiap fail kongsi sekali, bukan sekali bagi setiap halaman. Jam poket Time Keeper di tab Penulis juga berfungsi luar talian: pekerja itu melayan failnya seperti halaman kerana namanya tidak pernah berubah."
+  "t": "Pasang laman ini sebagai aplikasi (gear › Aplikasi) dan pekerja luar talian yang kecil akan menyimpan beberapa halaman di telefon anda: Penjejak, panduan Survival dan kit lapangannya, Taman Permainan dan halaman kod QR. Ia dibuka tanpa isyarat, dan itulah tujuan panduan survival (dan tujuan menyemak garaj dari laluan masuk). Mana-mana tab yang pernah anda buka juga dibuka luar talian: halaman utama mengambil tab daripada halaman mereka sendiri, dan itu juga halaman seperti yang lain. Pekerja itu menunggu sehingga halaman yang anda perlukan selesai dimuatkan dan pelayar terluang, dan ia memuat turun setiap fail kongsi sekali, bukan sekali bagi setiap halaman. Jam poket penunjuk masa di tab Penulis juga berfungsi luar talian: pekerja itu melayan failnya seperti halaman kerana namanya tidak pernah berubah."
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "Time Keeper laman lore seadanya: skrip, helaian gaya, data, HTML dalam setiap bahasa, dan gambar jam poket"
+  "t": "penunjuk masa laman lore seadanya: skrip, helaian gaya, data, HTML dalam setiap bahasa, dan gambar jam poket"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "(mana-mana komputer, setiap kali laman lore mengubah Time Keeper)"
+  "t": "(mana-mana komputer, setiap kali laman lore mengubah penunjuk masa)"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Penunjuk masa"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "laman lore #HusbandOutWorld, yang menerbitkan Time Keepernya untuk laman lain (HusbandOutWorld#216)"
+  "t": "laman lore #HusbandOutWorld, yang menerbitkan penunjuk masanya untuk laman lain (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

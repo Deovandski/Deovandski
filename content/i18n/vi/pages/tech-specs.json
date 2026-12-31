@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Cài trang web như một ứng dụng (bánh răng › Ứng dụng) và một worker ngoại tuyến nhỏ sẽ giữ vài trang trên điện thoại của bạn: Trình theo dõi, cẩm nang Sinh tồn và bộ dụng cụ dã ngoại của nó, Sân chơi và trang mã QR. Chúng mở được khi không có sóng, và đó chính là mục đích của một cẩm nang sinh tồn (và của việc kiểm tra gara từ lối xe vào). Tab nào bạn đã mở trước đây cũng mở được khi ngoại tuyến: trang chủ lấy các tab từ trang riêng của chúng, và đó cũng là những trang như mọi trang khác. Worker đợi đến khi trang bạn cần tải xong và trình duyệt rảnh, và nó tải mỗi tệp dùng chung một lần, không phải mỗi trang một lần. Chiếc đồng hồ bỏ túi Time Keeper ở tab Tác giả cũng chạy ngoại tuyến: worker xử lý các tệp của nó như trang, vì tên của chúng không bao giờ đổi."
+  "t": "Cài trang web như một ứng dụng (bánh răng › Ứng dụng) và một worker ngoại tuyến nhỏ sẽ giữ vài trang trên điện thoại của bạn: Trình theo dõi, cẩm nang Sinh tồn và bộ dụng cụ dã ngoại của nó, Sân chơi và trang mã QR. Chúng mở được khi không có sóng, và đó chính là mục đích của một cẩm nang sinh tồn (và của việc kiểm tra gara từ lối xe vào). Tab nào bạn đã mở trước đây cũng mở được khi ngoại tuyến: trang chủ lấy các tab từ trang riêng của chúng, và đó cũng là những trang như mọi trang khác. Worker đợi đến khi trang bạn cần tải xong và trình duyệt rảnh, và nó tải mỗi tệp dùng chung một lần, không phải mỗi trang một lần. Chiếc đồng hồ bỏ túi ở tab Tác giả cũng chạy ngoại tuyến: worker xử lý các tệp của nó như trang, vì tên của chúng không bao giờ đổi."
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "Time Keeper của trang lore giữ nguyên: script, stylesheet, dữ liệu, HTML ở mọi ngôn ngữ và hình chiếc đồng hồ bỏ túi"
+  "t": "đồng hồ của trang lore giữ nguyên: script, stylesheet, dữ liệu, HTML ở mọi ngôn ngữ và hình chiếc đồng hồ bỏ túi"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "(máy tính nào cũng được, mỗi khi trang lore thay đổi Time Keeper)"
+  "t": "(máy tính nào cũng được, mỗi khi trang lore thay đổi đồng hồ)"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Đồng hồ"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "trang lore của #HusbandOutWorld, nơi công bố Time Keeper của mình cho các trang khác (HusbandOutWorld#216)"
+  "t": "trang lore của #HusbandOutWorld, nơi công bố đồng hồ của mình cho các trang khác (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

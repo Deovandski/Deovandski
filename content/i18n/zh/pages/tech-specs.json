@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "把网站安装成应用（齿轮 › 应用），一个小小的离线工作程序会在你的手机上保存几个页面：追踪器、求生指南及其野外工具包、游乐场和二维码页面。它们在没有信号时也能打开，而这正是求生指南的意义所在（也是在车道上查看车库的意义所在）。你以前打开过的任何标签页也能离线打开：主页从各标签页自己的页面获取它们，而那些页面和其他页面一样。工作程序会等你要看的页面加载完、浏览器空闲下来，而且每个共用文件只下载一次，而不是每个页面下载一次。 作家标签里的泰姆基珀怀表也能离线使用：它的文件名永远不变，所以离线程序把它们当作页面来处理。"
+  "t": "把网站安装成应用（齿轮 › 应用），一个小小的离线工作程序会在你的手机上保存几个页面：追踪器、求生指南及其野外工具包、游乐场和二维码页面。它们在没有信号时也能打开，而这正是求生指南的意义所在（也是在车道上查看车库的意义所在）。你以前打开过的任何标签页也能离线打开：主页从各标签页自己的页面获取它们，而那些页面和其他页面一样。工作程序会等你要看的页面加载完、浏览器空闲下来，而且每个共用文件只下载一次，而不是每个页面下载一次。 作家标签里的时计怀表也能离线使用：它的文件名永远不变，所以离线程序把它们当作页面来处理。"
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -617,7 +617,7 @@
  },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
-  "t": "如果一块界面可能用到两次，它就会变成可复用组件：时钟、看板、图库、地图、游戏。每个都能独立运作，能用键盘和屏幕阅读器操作，对关闭了动画的人也会安静下来。我的其他网站（#HusbandOutWorld、D&amp;D 战役、Sinoi the Fisherman、Vraki 文字系统和仓库模板）都遵守同样的规则，所以它们互相借用。这一页上的流程图也是其中之一。"
+  "t": "如果一块界面可能用到两次，它就会变成可复用组件：时钟、看板、图库、地图、游戏。每个都能独立运作，能用键盘和屏幕阅读器操作，对关闭了动画的人也会安静下来。我的其他网站（#HusbandOutWorld、D&amp;D 战役、Sinoi the Fisherman、弗拉基文字系统和仓库模板）都遵守同样的规则，所以它们互相借用。这一页上的流程图也是其中之一。"
  },
  "6ae3480330f4": {
   "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "设定网站的泰姆基珀原样照搬：它的脚本、样式表、数据、每种语言的 HTML，以及怀表的图片"
+  "t": "设定网站的时计原样照搬：它的脚本、样式表、数据、每种语言的 HTML，以及怀表的图片"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "（任何电脑，每当设定网站改动泰姆基珀时）"
+  "t": "（任何电脑，每当设定网站改动时计时）"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> 泰姆基珀"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> 时计"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "#HusbandOutWorld 设定网站，它把自己的泰姆基珀开放给其他网站使用（HusbandOutWorld#216）"
+  "t": "#HusbandOutWorld 设定网站，它把自己的时计开放给其他网站使用（HusbandOutWorld#216）"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",
@@ -1417,7 +1417,7 @@
  },
  "fa0e8afc65f3": {
   "en": "language and Vraki mode",
-  "t": "语言和 Vraki 模式"
+  "t": "语言和 弗拉基模式"
  },
  "fa2e5be854d0": {
   "en": "SPEC 11",

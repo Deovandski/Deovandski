@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Installe le site comme appli (roue dentée › Appli) et un petit worker hors ligne garde quelques pages sur ton téléphone : le Suivi, le guide de survie et son kit de terrain, le Playground et la page du QR code. Elles s’ouvrent sans réseau, ce qui est justement tout l’intérêt d’un guide de survie (et de vérifier le garage depuis l’allée). Tout onglet que tu as déjà ouvert s’ouvre aussi hors ligne : la page d’accueil va chercher les onglets sur leurs propres pages, et ce sont des pages comme les autres. Le worker attend que la page que tu es venu voir ait fini de charger et que ton navigateur soit au repos, et il télécharge chaque fichier partagé une seule fois, pas une fois par page. La montre à gousset Time Keeper de l’onglet Auteur marche aussi hors ligne : le worker traite ses fichiers comme des pages, car leurs noms ne changent jamais."
+  "t": "Installe le site comme appli (roue dentée › Appli) et un petit worker hors ligne garde quelques pages sur ton téléphone : le Suivi, le guide de survie et son kit de terrain, le Playground et la page du QR code. Elles s’ouvrent sans réseau, ce qui est justement tout l’intérêt d’un guide de survie (et de vérifier le garage depuis l’allée). Tout onglet que tu as déjà ouvert s’ouvre aussi hors ligne : la page d’accueil va chercher les onglets sur leurs propres pages, et ce sont des pages comme les autres. Le worker attend que la page que tu es venu voir ait fini de charger et que ton navigateur soit au repos, et il télécharge chaque fichier partagé une seule fois, pas une fois par page. La montre à gousset « garde-temps » de l’onglet Auteur marche aussi hors ligne : le worker traite ses fichiers comme des pages, car leurs noms ne changent jamais."
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -617,7 +617,7 @@
  },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
-  "t": "Si un bout d’interface peut servir deux fois, il devient un composant réutilisable : une horloge, un tableau, une galerie, une carte, un jeu. Chacun fonctionne seul, marche au clavier et avec un lecteur d’écran, et se calme pour les gens qui désactivent les animations. Mes autres sites (#HusbandOutWorld, la campagne D&amp;D, Sinoi the Fisherman, le système d’écriture Vraki et le modèle de repo) suivent la même règle, donc ils s’empruntent des choses les uns aux autres. Les organigrammes de cette page en sont un aussi."
+  "t": "Si un bout d’interface peut servir deux fois, il devient un composant réutilisable : une horloge, un tableau, une galerie, une carte, un jeu. Chacun fonctionne seul, marche au clavier et avec un lecteur d’écran, et se calme pour les gens qui désactivent les animations. Mes autres sites (#HusbandOutWorld, la campagne D&amp;D, Sinoi the Fisherman, le système d’écriture vraki et le modèle de repo) suivent la même règle, donc ils s’empruntent des choses les uns aux autres. Les organigrammes de cette page en sont un aussi."
  },
  "6ae3480330f4": {
   "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "le Time Keeper du site de lore tel quel : son script, sa feuille de style, ses données, son HTML dans chaque langue et l’image de la montre à gousset"
+  "t": "le garde-temps du site de lore tel quel : son script, sa feuille de style, ses données, son HTML dans chaque langue et l’image de la montre à gousset"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "(n’importe quel ordinateur, chaque fois que le site de lore change le Time Keeper)"
+  "t": "(n’importe quel ordinateur, chaque fois que le site de lore change le garde-temps)"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Garde-temps"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "le site de lore de #HusbandOutWorld, qui publie son Time Keeper pour d’autres sites (HusbandOutWorld#216)"
+  "t": "le site de lore de #HusbandOutWorld, qui publie son garde-temps pour d’autres sites (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

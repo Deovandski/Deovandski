@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Instale o site como app (engrenagem › App) e um pequeno worker offline guarda algumas páginas no seu celular: o Rastreador, o guia de Sobrevivência e o seu Kit de campo, o Playground e a página do QR Code. Elas abrem sem sinal, que é justamente o objetivo de um guia de sobrevivência (e de conferir a garagem da entrada de casa). Qualquer aba que você já abriu também abre offline: a página inicial busca as abas nas próprias páginas delas, e essas são páginas como qualquer outra. O worker espera a página que você veio ver terminar de carregar e o navegador ficar ocioso, e baixa cada arquivo compartilhado uma vez, não uma vez por página. O relógio de bolso Time Keeper da aba Autor também funciona offline: o worker trata os arquivos dele como páginas, porque os nomes nunca mudam."
+  "t": "Instale o site como app (engrenagem › App) e um pequeno worker offline guarda algumas páginas no seu celular: o Rastreador, o guia de Sobrevivência e o seu Kit de campo, o Playground e a página do QR Code. Elas abrem sem sinal, que é justamente o objetivo de um guia de sobrevivência (e de conferir a garagem da entrada de casa). Qualquer aba que você já abriu também abre offline: a página inicial busca as abas nas próprias páginas delas, e essas são páginas como qualquer outra. O worker espera a página que você veio ver terminar de carregar e o navegador ficar ocioso, e baixa cada arquivo compartilhado uma vez, não uma vez por página. O relógio de bolso da aba Autor também funciona offline: o worker trata os arquivos dele como páginas, porque os nomes nunca mudam."
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "o Time Keeper do site de lore como ele é: o script, a folha de estilos, os dados, o HTML em cada idioma e a imagem do relógio de bolso"
+  "t": "o relógio do site de lore como ele é: o script, a folha de estilos, os dados, o HTML em cada idioma e a imagem do relógio de bolso"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "(qualquer computador, sempre que o site de lore muda o Time Keeper)"
+  "t": "(qualquer computador, sempre que o site de lore muda o relógio)"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Relógio"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "o site de lore de #HusbandOutWorld, que publica o seu Time Keeper para outros sites (HusbandOutWorld#216)"
+  "t": "o site de lore de #HusbandOutWorld, que publica o seu relógio para outros sites (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

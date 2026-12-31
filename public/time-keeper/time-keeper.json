@@ -206,8 +206,7 @@
   "picked": "Half timehunk",
   "back": "Back to the time right now",
   "name": "Half Timehunk",
-  "compare": "Comparison",
-  "note": "It goes by your device’s clock. Nothing is saved or sent."
+  "compare": "Comparison"
  },
  "files": {
   "html": "https://www.husbandoutworld.com/data/time-keeper.html",
@@ -217,7 +216,7 @@
  },
  "languages": {
   "zh": {
-   "title": "泰姆基珀",
+   "title": "时计",
    "parts": [
     "白天",
     "夜晚"
@@ -243,7 +242,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.zh.html"
   },
   "ja": {
-   "title": "タイムキーパー",
+   "title": "時計",
    "parts": [
     "昼",
     "夜"
@@ -269,7 +268,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.ja.html"
   },
   "pt": {
-   "title": "Time Keeper",
+   "title": "Relógio",
    "parts": [
     "Dia",
     "Noite"
@@ -295,7 +294,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.pt.html"
   },
   "es": {
-   "title": "Time Keeper",
+   "title": "Reloj",
    "parts": [
     "Día",
     "Noche"
@@ -321,7 +320,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.es.html"
   },
   "ar": {
-   "title": "تايم كيبر",
+   "title": "حافظ الوقت",
    "parts": [
     "النهار",
     "الليل"
@@ -347,7 +346,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.ar.html"
   },
   "ko": {
-   "title": "타임 키퍼",
+   "title": "시계",
    "parts": [
     "낮",
     "밤"
@@ -373,7 +372,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.ko.html"
   },
   "ms": {
-   "title": "Time Keeper",
+   "title": "Penunjuk masa",
    "parts": [
     "Siang",
     "Malam"
@@ -399,7 +398,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.ms.html"
   },
   "th": {
-   "title": "ไทม์คีปเปอร์",
+   "title": "เครื่องบอกเวลา",
    "parts": [
     "กลางวัน",
     "กลางคืน"
@@ -425,7 +424,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.th.html"
   },
   "de": {
-   "title": "Time Keeper",
+   "title": "Zeitmesser",
    "parts": [
     "Tag",
     "Nacht"
@@ -451,7 +450,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.de.html"
   },
   "vi": {
-   "title": "Time Keeper",
+   "title": "Đồng hồ",
    "parts": [
     "Ban ngày",
     "Ban đêm"
@@ -477,7 +476,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.vi.html"
   },
   "it": {
-   "title": "Time Keeper",
+   "title": "Segnatempo",
    "parts": [
     "Giorno",
     "Notte"
@@ -503,7 +502,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.it.html"
   },
   "fr": {
-   "title": "Time Keeper",
+   "title": "Garde-temps",
    "parts": [
     "Jour",
     "Nuit"
@@ -529,7 +528,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.fr.html"
   },
   "hi": {
-   "title": "टाइम कीपर",
+   "title": "समयपाल",
    "parts": [
     "दिन",
     "रात"
@@ -555,7 +554,7 @@
    "html": "https://www.husbandoutworld.com/data/time-keeper.hi.html"
   },
   "id": {
-   "title": "Time Keeper",
+   "title": "Penunjuk waktu",
    "parts": [
     "Siang",
     "Malam"
