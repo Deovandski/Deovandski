@@ -15,7 +15,7 @@
 - Never wrestle with pigs. You both get dirty, and the pig likes it. <span class="newest">New</span>
 - I'm not dying in the waiting room of someone else's stagnant life. <span class="newest">New</span>
 - Action or inaction, it's all seed. Mistakes and lessons feed the next harvest. You eat what you grow, even when it tastes like shit! <span class="newest">New</span>
-- Weak men breed weak children. <span class="newest">New</span>
+- Weak men breed weak children! <span class="newest">New</span>
 
 </div>
 
