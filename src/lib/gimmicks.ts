@@ -1,10 +1,12 @@
 // Every interactive gimmick on the site, in one list. The home page reads it for each tab's ▶ Play button
-// (src/components/GimmickPlay.astro), and the Playground page (/playground/) lists them all as FastTabs.
+// (src/components/GimmickPlay.astro), and the Playground page (/playground/) lists them all as FastTabs, in two sections:
+// first the ones with no facet (no `tab`), then the ones linked to a facet.
 // To add one: a row here, its component in src/components/Gimmick.astro, and <GimmickPlay tab="…" /> in its panel.
 //
 // id       the gimmick's anchor and save-free name (/playground/#paper-plane).
 // title    the FastTab header.
-// tab      the home page tab it plays on (`#<tab>-play` opens it straight away).
+// tab      the home page tab it plays on (`#<tab>-play` opens it straight away). Leave out tab and tabName for one with no
+//          facet (My old blog, #711): it's on the Playground alone, in the first section, and no tab's ▶ Play opens it.
 // tabName  how the tab is called in text ("From the Aviation tab").
 // inline   true for gimmicks that open on phones exactly as on desktop, in the FastTab under the title
 //          (no full screen, no turning sideways). Leave it out and phones turn the gimmick sideways on Play.
@@ -12,8 +14,9 @@
 // n        its permanent number in the Playground's share code (?open=…, #316): which FastTabs are open. Never
 //          change or reuse one, or old links open the wrong games; a new gimmick takes the next free number.
 //          Retired: 20 (GitHub mission control, now a FastTab on the Tracker page, #654).
-// playgroundOnly  true for one that's on the Playground alone: its tab's ▶ Play already opens another gimmick (#711).
-export type GimmickInfo = { id: string; title: string; tab: string; tabName: string; inline?: boolean; sideways?: 'only'; playgroundOnly?: true; n: number };
+type Entry = { id: string; title: string; inline?: boolean; sideways?: 'only'; n: number };
+export type FacetGimmick = Entry & { tab: string; tabName: string };
+export type GimmickInfo = FacetGimmick | (Entry & { tab?: undefined; tabName?: undefined });
 
 export const GIMMICKS: GimmickInfo[] = [
   { id: 'around-the-world', title: 'Around the World in 80 Gears', tab: 'cycling', tabName: 'Cycling', inline: true, n: 1 },
@@ -37,7 +40,7 @@ export const GIMMICKS: GimmickInfo[] = [
   { id: 'ice-fishing', title: 'Ice fishing', tab: 'fishing', tabName: 'Fishing', inline: true, n: 7 },
   { id: 'kitkot', title: 'KitKot', tab: 'influencer', tabName: 'Influencer', inline: true, n: 8 },
   { id: 'led-painting', title: 'LED painting', tab: 'painting', tabName: 'Painting', n: 9 },
-  { id: 'old-blog', title: 'My old blog', tab: 'dev', tabName: 'Software Developer', inline: true, playgroundOnly: true, n: 38 },
+  { id: 'old-blog', title: 'My old blog', inline: true, n: 38 },
   { id: 'paper-plane', title: 'Paper plane', tab: 'aviation', tabName: 'Aviation', n: 10 },
   { id: 'shisa-kanko', title: 'Point and call (Shisa Kanko)', tab: 'hacks', tabName: 'Life Architect', inline: true, n: 34 },
   { id: 'perfect-egg', title: 'Cook the perfect egg', tab: 'cooking', tabName: 'Cooking', inline: true, n: 18 },
@@ -62,4 +65,7 @@ for (const g of GIMMICKS) {
   seen.add(g.n);
 }
 
-export const gimmickForTab = (tab: string) => GIMMICKS.find((g) => g.tab === tab && !g.playgroundOnly);
+/** Is it linked to a facet? */
+export const hasFacet = (g: GimmickInfo): g is FacetGimmick => g.tab !== undefined;
+
+export const gimmickForTab = (tab: string) => GIMMICKS.filter(hasFacet).find((g) => g.tab === tab);
