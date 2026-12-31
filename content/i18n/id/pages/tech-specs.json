@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "Pasang situs ini sebagai aplikasi (roda gigi › Aplikasi) dan worker offline yang kecil akan menyimpan beberapa halaman di ponselmu: Pelacak, panduan Survival dan perlengkapan lapangannya, Playground, dan halaman kode QR. Semuanya bisa dibuka tanpa sinyal, dan memang itulah gunanya panduan survival (dan gunanya mengecek garasi dari jalan masuk). Tab apa pun yang pernah kamu buka juga bisa dibuka offline: halaman utama mengambil tab dari halamannya masing-masing, dan itu juga halaman seperti yang lain. Worker menunggu sampai halaman yang kamu butuhkan selesai dimuat dan browser sedang senggang, dan ia mengunduh setiap file bersama sekali saja, bukan sekali per halaman. Jam saku Time Keeper di tab Penulis juga jalan offline: worker memperlakukan file-filenya seperti halaman, karena namanya tidak pernah berubah."
+  "t": "Pasang situs ini sebagai aplikasi (roda gigi › Aplikasi) dan worker offline yang kecil akan menyimpan beberapa halaman di ponselmu: Pelacak, panduan Survival dan perlengkapan lapangannya, Playground, dan halaman kode QR. Semuanya bisa dibuka tanpa sinyal, dan memang itulah gunanya panduan survival (dan gunanya mengecek garasi dari jalan masuk). Tab apa pun yang pernah kamu buka juga bisa dibuka offline: halaman utama mengambil tab dari halamannya masing-masing, dan itu juga halaman seperti yang lain. Worker menunggu sampai halaman yang kamu butuhkan selesai dimuat dan browser sedang senggang, dan ia mengunduh setiap file bersama sekali saja, bukan sekali per halaman. Jam saku penunjuk waktu di tab Penulis juga jalan offline: worker memperlakukan file-filenya seperti halaman, karena namanya tidak pernah berubah."
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -617,7 +617,7 @@
  },
  "685249edabe6": {
   "en": "\nIf a piece of UI could be useful twice, it becomes a reusable component: a clock, a board, a gallery, a map, a game. Each one works on its own,\n        works with a keyboard and a screen reader, and calms down for people who turn off motion. My other sites (#HusbandOutWorld, the D&amp;D campaign,\n        Sinoi the Fisherman, the Vraki writing system and the repo template) follow the same rule, so they borrow from each other. The flowcharts on\n        this page are one too.\n",
-  "t": "Kalau sepotong antarmuka bisa berguna dua kali, ia menjadi komponen yang bisa dipakai ulang: jam, papan, galeri, peta, permainan. Masing-masing berdiri sendiri, bisa dipakai dengan keyboard dan pembaca layar, dan menjadi tenang bagi orang yang mematikan animasi. Situs saya yang lain (#HusbandOutWorld, kampanye D&amp;D, Sinoi the Fisherman, aksara Vraki, dan template repo) mengikuti aturan yang sama, jadi mereka saling meminjam. Diagram di halaman ini juga salah satunya."
+  "t": "Kalau sepotong antarmuka bisa berguna dua kali, ia menjadi komponen yang bisa dipakai ulang: jam, papan, galeri, peta, permainan. Masing-masing berdiri sendiri, bisa dipakai dengan keyboard dan pembaca layar, dan menjadi tenang bagi orang yang mematikan animasi. Situs saya yang lain (#HusbandOutWorld, kampanye D&amp;D, Sinoi the Fisherman, tulisan Vraki, dan template repo) mengikuti aturan yang sama, jadi mereka saling meminjam. Diagram di halaman ini juga salah satunya."
  },
  "6ae3480330f4": {
   "en": "which of the 10- and 20-tab banners were already shown (never which tabs you opened)",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "Time Keeper situs lore apa adanya: skrip, stylesheet, data, HTML dalam setiap bahasa, dan gambar jam saku"
+  "t": "penunjuk waktu situs lore apa adanya: skrip, stylesheet, data, HTML dalam setiap bahasa, dan gambar jam saku"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "(komputer mana pun, setiap kali situs lore mengubah Time Keeper)"
+  "t": "(komputer mana pun, setiap kali situs lore mengubah penunjuk waktu)"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Penunjuk waktu"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "situs lore #HusbandOutWorld, yang menerbitkan Time Keeper-nya untuk situs lain (HusbandOutWorld#216)"
+  "t": "situs lore #HusbandOutWorld, yang menerbitkan penunjuk waktunya untuk situs lain (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "ثبّت الموقع كتطبيق (الترس › التطبيق) وسيحتفظ عامل صغير دون اتصال ببعض الصفحات على هاتفك: المتتبّع، ودليل النجاة وعدّته الميدانية، وساحة اللعب، وصفحة رمز QR. تُفتح بلا إشارة، وهذا هو الغرض من دليل النجاة (ومن التحقق من المرآب من ممر السيارات). أي تبويب فتحته من قبل يُفتح أيضًا دون اتصال: الصفحة الرئيسية تجلب التبويبات من صفحاتها الخاصة، وهي صفحات كغيرها. ينتظر العامل حتى تنتهي الصفحة التي تحتاجها من التحميل ويتفرّغ المتصفح، وينزّل كل ملف مشترك مرة واحدة، لا مرة لكل صفحة. ساعة الجيب تايم كيبر في تبويب الكاتب تعمل دون اتصال أيضًا: يعامل العامل ملفاتها كالصفحات لأن أسماءها لا تتغير أبدًا."
+  "t": "ثبّت الموقع كتطبيق (الترس › التطبيق) وسيحتفظ عامل صغير دون اتصال ببعض الصفحات على هاتفك: المتتبّع، ودليل النجاة وعدّته الميدانية، وساحة اللعب، وصفحة رمز QR. تُفتح بلا إشارة، وهذا هو الغرض من دليل النجاة (ومن التحقق من المرآب من ممر السيارات). أي تبويب فتحته من قبل يُفتح أيضًا دون اتصال: الصفحة الرئيسية تجلب التبويبات من صفحاتها الخاصة، وهي صفحات كغيرها. ينتظر العامل حتى تنتهي الصفحة التي تحتاجها من التحميل ويتفرّغ المتصفح، وينزّل كل ملف مشترك مرة واحدة، لا مرة لكل صفحة. ساعة الجيب «حافظ الوقت» في تبويب الكاتب تعمل دون اتصال أيضًا: يعامل العامل ملفاتها كالصفحات لأن أسماءها لا تتغير أبدًا."
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "تايم كيبر من موقع العالم كما هو: سكربته وورقة أنماطه وبياناته وHTML بكل لغة وصورة ساعة الجيب"
+  "t": "حافظ الوقت من موقع العالم كما هو: سكربته وورقة أنماطه وبياناته وHTML بكل لغة وصورة ساعة الجيب"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "(أي حاسوب، كلما غيّر موقع العالم تايم كيبر)"
+  "t": "(أي حاسوب، كلما غيّر موقع العالم حافظ الوقت)"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> تايم كيبر"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> حافظ الوقت"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "موقع عالم #HusbandOutWorld، الذي ينشر تايم كيبر الخاص به للمواقع الأخرى (HusbandOutWorld#216)"
+  "t": "موقع عالم #HusbandOutWorld، الذي ينشر حافظ الوقت الخاص به للمواقع الأخرى (HusbandOutWorld#216)"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",

@@ -221,7 +221,7 @@
  },
  "26a1daa1d31c": {
   "en": "\nInstall the site as an app (gear › App) and a small offline worker keeps a few pages on your phone: the Tracker, the Survival guide and its Field kit, the\n        Playground and the QR Code page. They open with no signal, which is the whole point of a survival guide (and of checking the garage from the driveway). Any tab you opened before opens\n        offline too: the home page fetches tabs from their own pages, and those are pages like any other, and so does the Time Keeper pocket watch\n        on the Author tab, whose files the worker treats like pages because their names never change. The worker waits until the page you\n        came for has loaded and your browser is idle, and it downloads each shared file once, not once per page.\n",
-  "t": "サイトをアプリとしてインストールすると（歯車 › アプリ）、小さなオフラインワーカーがいくつかのページをスマホに保存しておく：トラッカー、サバイバルガイドとそのフィールドキット、プレイグラウンド、QR コードのページ。電波がなくても開ける。それこそがサバイバルガイドの意味だ（車寄せからガレージを確かめる意味でもある）。前に開いたタブもオフラインで開ける：ホームページはタブをそれぞれ自分のページから取ってきていて、それらもほかと同じページだからだ。ワーカーは、君が目当てにしたページの読み込みが終わってブラウザーが手すきになるまで待ち、共有のファイルはページごとではなく一度だけダウンロードする。 作家タブのタイムキーパーの懐中時計もオフラインで動く。ファイル名が変わらないので、オフラインの仕組みはそれをページと同じように扱う。"
+  "t": "サイトをアプリとしてインストールすると（歯車 › アプリ）、小さなオフラインワーカーがいくつかのページをスマホに保存しておく：トラッカー、サバイバルガイドとそのフィールドキット、プレイグラウンド、QR コードのページ。電波がなくても開ける。それこそがサバイバルガイドの意味だ（車寄せからガレージを確かめる意味でもある）。前に開いたタブもオフラインで開ける：ホームページはタブをそれぞれ自分のページから取ってきていて、それらもほかと同じページだからだ。ワーカーは、君が目当てにしたページの読み込みが終わってブラウザーが手すきになるまで待ち、共有のファイルはページごとではなく一度だけダウンロードする。 作家タブの懐中時計もオフラインで動く。ファイル名が変わらないので、オフラインの仕組みはそれをページと同じように扱う。"
  },
  "273c7d705b7f": {
   "en": "with the day it was pulled",
@@ -653,7 +653,7 @@
  },
  "71c98bc805be": {
   "en": "the lore site's Time Keeper as it is: its script, stylesheet, data, its HTML in every language, and the watch's picture",
-  "t": "設定資料サイトのタイムキーパーをそのまま：スクリプト、スタイルシート、データ、各言語の HTML、懐中時計の画像"
+  "t": "設定資料サイトの時計をそのまま：スクリプト、スタイルシート、データ、各言語の HTML、懐中時計の画像"
  },
  "7591a1b960cb": {
   "en": "SPEC 06",
@@ -1053,7 +1053,7 @@
  },
  "bf066ab4b25d": {
   "en": "(any computer, whenever the lore site changes the Time Keeper)",
-  "t": "（どのパソコンでも。設定資料サイトがタイムキーパーを変えたとき）"
+  "t": "（どのパソコンでも。設定資料サイトが時計を変えたとき）"
  },
  "bfd74951d763": {
   "en": "llms.txt",
@@ -1317,7 +1317,7 @@
  },
  "e3a68479004e": {
   "en": " <span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> Time Keeper ",
-  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> タイムキーパー"
+  "t": "<span aria-hidden=\"true\" data-astro-cid-vqhy6gur=\"\">🕰️</span> 時計"
  },
  "e4e0bd9922d2": {
   "en": "\nThat's the tour. Questions, or think I picked wrong? <a href=\"/contact/\" data-astro-cid-vqhy6gur=\"\">Tell me</a>. The code is all\n<a href=\"https://github.com/Deovandski/Deovandski\" data-astro-cid-vqhy6gur=\"\">on GitHub</a>, huehuehue.\n",
@@ -1361,7 +1361,7 @@
  },
  "f00b77da9641": {
   "en": "the #HusbandOutWorld lore site, which publishes its Time Keeper for other sites (HusbandOutWorld#216)",
-  "t": "#HusbandOutWorld の設定資料サイト。自分のタイムキーパーをほかのサイト向けに公開している（HusbandOutWorld#216）"
+  "t": "#HusbandOutWorld の設定資料サイト。自分の時計をほかのサイト向けに公開している（HusbandOutWorld#216）"
  },
  "f336cc67942a": {
   "en": "Where your high score goes",
