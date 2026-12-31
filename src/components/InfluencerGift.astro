@@ -7,6 +7,7 @@
  * and centred; a tab with only landscape videos shows them wide, like Aviation's). The Influencer tab lists the same videos (InfluencerGiftList).
  *
  *   <InfluencerGift id="fishing-gift" facet="fishing" />
+ *   <InfluencerGift id="pets-peeta-gift" facet="pets" pet="peeta" />   (only that pet's videos, #653)
  *   <InfluencerGift id="theater-gift" facet="theater"><p slot="text">…</p><figure>…a clip…</figure></InfluencerGift>
  *
  * Anything in the default slot (a clip of the site's own, #579) sits in the row of videos, after the YouTube ones.
@@ -20,10 +21,12 @@ interface Props {
   id: string;
   /** The tab whose videos it shows (src/lib/influencerGifts.ts). */
   facet: string;
+  /** Pets tab only: the pet whose videos it shows (an id in src/lib/pets.ts). */
+  pet?: string;
 }
-const { id, facet } = Astro.props;
-const videos = giftsOn(facet);
-if (videos.length === 0) throw new Error(`InfluencerGift: no videos for "${facet}" in src/lib/influencerGifts.ts.`);
+const { id, facet, pet } = Astro.props;
+const videos = giftsOn(facet, pet);
+if (videos.length === 0) throw new Error(`InfluencerGift: no videos for "${pet ?? facet}" in src/lib/influencerGifts.ts.`);
 // Shorts sit in narrow columns; a landscape video would come out tiny in one (Painting/Drawing's, #690).
 const wide = videos.every((v) => !v.short);
 ---
