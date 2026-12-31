@@ -183,8 +183,13 @@ const refresh = () => {
   root.querySelectorAll('.dropdown.open, .navbar-collapse.in').forEach((el) => el.classList.remove('open', 'in'));
   [...next.childNodes].forEach((n, i) => (root.childNodes[i] ? patch(root.childNodes[i], n) : root.appendChild(n.cloneNode(true))));
 };
+// Every link that left the site goes to a page that says it's dead (src/pages/old-pc/dead-link.astro, #719): many are gone or
+// belong to a scam by now. On the PC that's a new tab of its browser, in the language of the page the PC is on.
+const { pathname } = window.parent.location;
+const language = inFrame && window.parent.document.documentElement.lang !== 'en' ? `/${pathname.split('/')[1]}` : '';
 const dressLinks = (el: Element) =>
   el.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+    a.href = `${language}/old-pc/dead-link/#${a.getAttribute('href')}`;
     a.target = '_blank';
     a.rel = 'noopener';
   });

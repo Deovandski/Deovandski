@@ -32,7 +32,9 @@ and a project without translations just shows the English.
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperbackPile.astro](PaperbackPile.astro) | A number of AI tokens as a pile of paperbacks, one per 100,000. Visitors pick what the pile holds and the books fall and pile up; too many to draw come in boxes of 100, then pallets of 10,000. VhsPile's sibling. | Tracker page, Claude AI (#658) |
-| [OldPc.astro](OldPc.astro) + [old-pc/](old-pc/) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | An old school PC with a CRT monitor that opens a website: press its power button, watch the BIOS, Miku OS and the login (about 15 seconds, or Skip), with a blinking disk light and noises, then drag the mouse on the desk to move the pointer on the screen. Click, right-click, scroll, type, minimize, close and turn it off. | Playground (My old blog) |
+| [PictureFolder.astro](PictureFolder.astro) | A folder of pictures like an old PC showed them: thumbnails with their file names; pressing one opens it bigger with its caption, a small line under it, Previous, Folder and Next. A page of its own, made for OldPc's window; works without JavaScript. | `/old-pc/pictures/`, the Pictures folder on the old PC (#718) |
+| [DeadDeo.astro](DeadDeo.astro) + [pixel-deo/dead.ts](pixel-deo/dead.ts) | Pixel Deo flat on his back with crosses for eyes, his soul rising out of him with a halo. The same sprite as every other pixel Deo (`pixel-deo/sprite.ts`), drawn at build time into two tiny inline PNGs. The soul hovers still with reduced motion. | `/old-pc/dead-link/`, where the old blog's links go (#719) |
+| [OldPc.astro](OldPc.astro) + [old-pc/](old-pc/) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | An old school PC with a CRT monitor that opens a website: press its power button, watch the BIOS, Miku OS and the login (about 15 seconds, or Skip), with a blinking disk light and noises, then drag the mouse on the desk to move the pointer on the screen. Click, right-click, scroll, type, minimize, close and turn it off. Links that ask for a new tab open one in its own browser, and its desktop can hold more than one icon. | Playground (My old blog) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
 | [WizardDeoCard.astro](WizardDeoCard.astro) + [wizard-deo-card/](wizard-deo-card/) | A card that sends people to the Wizard Deo Solutions website: the wizard cat, what the company does and one button, inside a gradient border. **A copy: don't edit it here.** The original is in [Wizard-Deo-Solutions](https://github.com/Deovandski/Wizard-Deo-Solutions/blob/main/src/components/reusable/WizardDeoCard.astro); change it there, then run the commands at the top of the file again. | Contact page (#664) |
@@ -2715,6 +2717,38 @@ It writes one tag, and once that's on screen loads `time-keeper.css`, `time-keep
 
 One per page (the lore site's rule). It reads the device's clock and nothing else; it saves and sends nothing.
 
+## PictureFolder
+
+```astro
+---
+import PictureFolder from './reusable/PictureFolder.astro';
+---
+<PictureFolder title="My Pictures" status="12 pictures" pictures={[
+  { id: 'mirror', file: 'just_woke_up.jpg', src: '/me.png', alt: 'Pixel Deo in a mirror', caption: 'Woke up like this.', note: 'Take 39.' },
+]} />
+```
+
+One per page: it's the whole page. `pixels` keeps small drawings crisp. In OldPc's window it keeps its own Back and Forward, so
+the visitor's Back button isn't filled up. Theme with `--folder-accent`. The old PC's pictures are drawn by
+`pixel-deo/selfies.ts` with SurvivalScene's brushes; their words are in `content/old-pc/pictures.json`.
+
+## DeadDeo
+
+```astro
+---
+import DeadDeo from './reusable/DeadDeo.astro';
+---
+<DeadDeo label="Pixel Deo flat on his back, his soul floating away" />
+```
+
+| Prop | Default | What it does |
+|---|---|---|
+| `label` | none | What it shows, for screen readers. Without one it's decorative and hidden from them. |
+| `class` | none | Extra class. |
+
+Theming: `--dead-width` (default `15rem`). Put it on a dark background: the soul is pale. To use it in another repo, copy it with
+`pixel-deo/dead.ts`, `pixel-deo/sprite.ts` and `pixel-deo/png.ts` (which needs `sharp`).
+
 ## OldPc
 
 An old school PC that opens a website on a CRT monitor (#711). The mouse on its desk is the only way to point: where it sits
@@ -2729,6 +2763,9 @@ on its pad is where the pointer sits on the screen.
 | `src` | (required) | The page to show. It must be on the same website: the drawn mouse can't reach into another one. |
 | `name` | (required) | What its icon and its Start menu line say. |
 | `address` | `''` | What the address bar shows before the page's own path. |
+| `icon` | `"🌐"` | Its icon on the desktop and in the Start menu. |
+| `hreflang` | none | The page's language when it's never translated (`"en"`), so translated pages still open it. |
+| `more` | `[]` | More things to open: `{ src, name, icon, address, direct, hreflang }`, each an icon and a Start menu line. One window: opening one puts it in place of the other. |
 | `os` | `"Miku OS"` | The operating system. |
 | `user` | `"Deo"` | Who logs in. |
 | `brand` | `"DEOTRON"` | The name on the monitor. |
@@ -2739,6 +2776,9 @@ on its pad is where the pointer sits on the screen.
 
 - **The page can say where it is:** set `window.pcPage = { address, canBack, canForward, back(), forward(), home() }` and send
   a `pc:page` event on its window when it changes. The PC sends `pc:sleep` when it puts the page away (pause a video).
+- **Tabs:** a link with `target="_blank"` to a page of the same website opens in a new tab of the PC's browser (up to four with
+  the first; the oldest goes). A link to another website would still open a real tab, so send those to a page of your own,
+  as My old blog does with `/old-pc/dead-link/`.
 - **What the drawn mouse can press:** links, buttons, menus, checkboxes, lists and text fields. The page's `:hover` styles
   follow it. A frame inside the page (a video) can't be pressed again once it's playing.
 - **Cost:** nothing runs and the page isn't fetched until the PC is on. The noises are made by the browser (Web Audio), so there

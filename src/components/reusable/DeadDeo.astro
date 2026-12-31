@@ -1,0 +1,66 @@
+---
+/**
+ * DeadDeo: pixel Deo dead on the ground, crosses for eyes, his soul on its way up (#719). Built for the old PC's dead links.
+ * The same sprite as every other pixel Deo (pixel-deo/sprite.ts, drawn in pixel-deo/dead.ts), two tiny pictures made at build
+ * time: no image file, no script. The soul rises, sways and fades, over and over; with prefers-reduced-motion it just hovers.
+ *
+ *   <DeadDeo label="Pixel Deo flat on his back, his soul floating away" />
+ *
+ * Props:
+ *   label   what it shows, for screen readers (role="img"). Without one it's decorative and hidden from them.
+ *   class   extra class.
+ *
+ * Theming: --dead-width (default 15rem). Height follows. It's drawn for a dark background: the soul is pale.
+ */
+import { BODY, SOUL } from './pixel-deo/dead';
+import { png } from './pixel-deo/png';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+const [body, soul] = await Promise.all([png(BODY), png(SOUL)]);
+---
+
+<div class:list={['dead-deo', className]} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} data-no-zoom>
+  <img class="dead-deo__body" src={body} alt="" width={BODY[0].length} height={BODY.length} />
+  <img class="dead-deo__soul" src={soul} alt="" width={SOUL[0].length} height={SOUL.length} />
+</div>
+
+<style>
+  .dead-deo {
+    position: relative;
+    width: var(--dead-width, 15rem);
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+  .dead-deo img {
+    position: absolute;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .dead-deo__body {
+    inset: auto 0 0;
+    width: 100%;
+    filter: drop-shadow(0 0.3rem 0 rgba(0, 0, 0, 0.35));
+  }
+  .dead-deo__soul {
+    left: 21%;
+    top: 0;
+    width: 52%;
+    opacity: 0.85;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dead-deo__soul {
+      animation: dead-deo-rise 6s linear infinite;
+    }
+  }
+  @keyframes dead-deo-rise {
+    0% { transform: translate(0, 45%) scale(0.75); opacity: 0; }
+    15% { transform: translate(5%, 30%) scale(0.85); opacity: 0.85; }
+    45% { transform: translate(-5%, 4%); }
+    75% { transform: translate(5%, -18%); opacity: 0.85; }
+    100% { transform: translate(0, -45%); opacity: 0; }
+  }
+</style>

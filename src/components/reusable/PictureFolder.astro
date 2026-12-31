@@ -1,0 +1,251 @@
+---
+/**
+ * PictureFolder: a folder of pictures from an old computer, as a whole page (#718). Every picture is a thumbnail with its
+ * file name; press one and it fills the window, with its caption, a line of small print, and Previous, Folder and Next.
+ * Made to be opened by the old PC (OldPc.astro): it tells the PC's window where it is, so Back and Forward work there.
+ *
+ *   <PictureFolder title="My Pictures" status="12 pictures" pictures={[{ id: 'mirror', file: 'just_woke_up.jpg', src, alt: '…', caption: '…', note: '…' }]} />
+ *
+ * Props:
+ *   title      the folder's name (also the page's h1).
+ *   status     a line about the folder, over the thumbnails.
+ *   pictures   { id, file, src, alt, caption, note? }: id is its address (#mirror) and must be unique; file is the name shown
+ *              (never translated); src can be a data: URL.
+ *   pixels     keep square pixels when a picture is scaled up. Default true.
+ *
+ * Theming: --folder-accent (the title and the picked file). Each picture is on the page once: its thumbnail grows (CSS
+ * :target), so it works without JavaScript. One per page: it takes over the page's address.
+ */
+interface Props {
+  title: string;
+  status?: string;
+  pictures: { id: string; file: string; src: string; alt: string; caption: string; note?: string }[];
+  pixels?: boolean;
+}
+const { title, status, pictures, pixels = true } = Astro.props;
+---
+
+<main class:list={['folder', { 'folder--pixels': pixels }]} id="folder" data-folder data-title={title}>
+  <header>
+    <h1>{title}</h1>
+    {status && <p>{status}</p>}
+  </header>
+  <ul>
+    {
+      pictures.map((p, i) => (
+        <li id={p.id} data-file={p.file}>
+          <a class="folder__file" href={`#${p.id}`}>
+            <img src={p.src} alt={p.alt} width="384" height="248" />
+            <span translate="no">{p.file}</span>
+          </a>
+          <div class="folder__view">
+            <p class="folder__caption">{p.caption}</p>
+            {p.note && <p class="folder__note">{p.note}</p>}
+            <nav>
+              <a href={`#${pictures.at(i - 1)!.id}`}>Previous</a>
+              <a href="#folder">Folder</a>
+              <a href={`#${pictures[(i + 1) % pictures.length].id}`}>Next</a>
+            </nav>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</main>
+
+<style>
+  .folder {
+    --_accent: var(--folder-accent, #0b7f82);
+    padding: 12px 14px 18px;
+    color: #1c2226;
+    font: 15px/1.35 Tahoma, Verdana, 'Segoe UI', sans-serif;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #b9c7c9;
+  }
+  h1 {
+    margin: 0;
+    color: var(--_accent);
+    font-size: 20px;
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .folder__file {
+    display: grid;
+    gap: 5px;
+    padding: 7px;
+    border: 1px solid transparent;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .folder__file:hover {
+    border-color: var(--_accent);
+    background: #dff4f2;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #8b979a;
+    box-sizing: border-box;
+  }
+  .folder--pixels img {
+    image-rendering: pixelated;
+  }
+  .folder__view {
+    display: none;
+  }
+
+  /* One picture open: the rest of the folder steps aside. */
+  .folder:has(li:target) {
+    padding-block: 8px;
+  }
+  .folder:has(li:target) :is(header, li:not(:target)) {
+    display: none;
+  }
+  .folder:has(li:target) ul {
+    display: block;
+  }
+  li:target {
+    text-align: center;
+  }
+  li:target .folder__file {
+    width: min(100%, max(214px, (100vh - 128px) * 96 / 62));
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+  li:target .folder__file span {
+    display: none;
+  }
+  li:target .folder__view {
+    display: grid;
+    gap: 3px;
+    margin-top: 6px;
+  }
+  .folder__caption {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .folder__note {
+    color: #4b565b;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  nav a {
+    padding: 4px 12px;
+    border: 1px solid;
+    border-color: #fff #8d8a7c #8d8a7c #fff;
+    background: #ece9d8;
+    color: #111;
+    text-decoration: none;
+  }
+  nav a:hover {
+    background: #cdeeea;
+  }
+  @media (max-width: 480px) {
+    ul {
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 4px;
+    }
+    .folder__file {
+      font-size: 11.5px;
+    }
+    li:target .folder__view {
+      gap: 0;
+      margin-top: 3px;
+    }
+    .folder__caption {
+      font-size: 15px;
+    }
+    .folder__note {
+      font-size: 13px;
+    }
+    nav {
+      margin-top: 3px;
+    }
+    nav a {
+      padding: 2px 10px;
+    }
+    .folder:has(li:target) {
+      padding-block: 4px;
+    }
+  }
+</style>
+
+<script>
+  // Its own Back and Forward, so opening pictures on the old PC leaves nothing in the visitor's Back button.
+  const folder = document.querySelector<HTMLElement>('[data-folder]')!;
+  const inFrame = window !== window.parent;
+  const trail = [location.hash];
+  let at = 0;
+  const tell = () => {
+    const file = folder.querySelector<HTMLElement>('li:target')?.dataset.file;
+    document.title = file ? `${file} - ${folder.dataset.title}` : folder.dataset.title!;
+    window.dispatchEvent(new Event('pc:page'));
+  };
+  const show = (hash: string) => {
+    // With the path: called by the PC's own buttons, a bare # would open the PC's page instead of this one.
+    location.replace(`${location.pathname}${hash || '#folder'}`);
+    window.scrollTo(0, 0);
+    tell();
+  };
+  const go = (by: number) => {
+    if (trail[at + by] === undefined) return;
+    at += by;
+    show(trail[at]);
+  };
+  const open = (hash: string) => {
+    if (hash === trail[at]) return;
+    trail.splice(++at, Infinity, hash);
+    show(hash);
+  };
+  if (inFrame)
+    folder.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+      e.preventDefault();
+      open(link.hash);
+    });
+  else window.addEventListener('hashchange', tell);
+  // What the old PC reads for its window (OldPc.astro).
+  (window as unknown as { pcPage: object }).pcPage = {
+    get address() {
+      const file = folder.querySelector<HTMLElement>('li:target')?.dataset.file;
+      return file ? `\\${file}` : '';
+    },
+    get canBack() {
+      return at > 0;
+    },
+    get canForward() {
+      return at < trail.length - 1;
+    },
+    back: () => go(-1),
+    forward: () => go(1),
+    home: () => open('#folder'),
+  };
+  tell();
+</script>

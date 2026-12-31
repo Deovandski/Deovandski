@@ -1,0 +1,87 @@
+---
+// Where every link that leaves my old blog goes (/old-pc/dead-link/#http://the.old/address, #719): many of them are dead or a
+// scam by now, so none is opened. The old PC (src/components/reusable/OldPc.astro) shows it in a tab of its browser. A page of
+// its own with none of this site's layout, never indexed, and translated like any page.
+import DeadDeo from '../../components/reusable/DeadDeo.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>Link is dead</title>
+    <meta name="description" content="Where the links of my old blog go now: pixel Deo, dead, his soul leaving." />
+  </head>
+  <body>
+    <main>
+      <DeadDeo label="Pixel Deo flat on his back with crosses for eyes, his soul floating away with a halo" />
+      <div class="words">
+        <h1>This link is dead.</h1>
+        <p class="address" id="address" translate="no"></p>
+        <p>It’s from 2016. By now it’s gone, or worse, a scam. Rest in peace.</p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  let said = location.hash.slice(1);
+  try {
+    said = decodeURI(said);
+  } catch {
+    // a stray %: shown as it is
+  }
+  if (!/^https?:\/\//.test(said)) said = '';
+  document.getElementById('address')!.textContent = said;
+  // What the old PC reads for its address bar (OldPc.astro).
+  (window as unknown as { pcPage: object }).pcPage = { address: said, canBack: false, canForward: false, back() {}, forward() {}, home() {} };
+</script>
+
+<style is:global>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 30% 45%, #2b3a63, #0c1022 75%) #0c1022;
+    color: #eef4ff;
+    font: 16px/1.4 Tahoma, Verdana, sans-serif;
+  }
+  main {
+    --dead-width: min(44vw, 74vh, 24rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 6%;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 0.8rem;
+    overflow: hidden;
+  }
+  .words {
+    flex: 0 1 44%;
+    min-width: 11rem;
+  }
+  h1 {
+    margin: 0 0 0.4rem;
+    color: #ff8fb4;
+    font-size: clamp(1.3rem, 5.5vw, 2.4rem);
+    line-height: 1.1;
+  }
+  p {
+    margin: 0 0 0.4rem;
+  }
+  .address {
+    color: #ffe37a;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  @media (max-width: 520px) and (orientation: landscape) {
+    body {
+      font-size: 14px;
+    }
+  }
+</style>

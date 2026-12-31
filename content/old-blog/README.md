@@ -18,6 +18,8 @@ PC on the Playground (#711) and at `/old-blog/`.
 
 - Videos, the slideshow and the 8 pictures other people made (four Miku wallpapers, a job chart, the Koala app, the CSS and Sass logos)
   load only when pressed, from where they were. Several of the videos are gone from YouTube.
+- Links to other websites go to a page that says the link is dead (`/old-pc/dead-link/`, #719), in a tab of the old PC's own
+  browser. Many of them are gone or belong to a scam by now, so none is opened. The address it had is shown there.
 - The liftoff calculator added engines one by one until the ship lifted off, which froze the page for a very heavy ship. The
   same number now comes from one division.
 

@@ -1,0 +1,35 @@
+---
+// The Pictures folder of the old PC on the Playground (/old-pc/pictures/, #718): pixel Deo's photos of himself. A page of
+// its own, opened in the PC's window (src/components/reusable/OldPc.astro), so none of this site's layout, and never
+// indexed. The words are in content/old-pc/pictures.json and are translated like any page; the pictures are drawn at build
+// time by src/components/reusable/pixel-deo/selfies.ts.
+import PictureFolder from '../../components/reusable/PictureFolder.astro';
+import { selfie } from '../../components/reusable/pixel-deo/selfies';
+import { png } from '../../components/reusable/pixel-deo/png';
+import words from '../../../content/old-pc/pictures.json';
+
+const pictures = await Promise.all(
+  words.map(async ({ drawing, file, alt, caption, truth }) => ({ id: drawing, file, alt, caption, note: truth, src: await png(selfie(drawing)) })),
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>My Pictures</title>
+    <meta name="description" content="The Pictures folder on Deo's old PC: pixel Deo, photographed by pixel Deo." />
+  </head>
+  <body>
+    <PictureFolder title="My Pictures" status={`${pictures.length} pictures of Deo, all by Deo`} pictures={pictures} />
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    background: #fff;
+  }
+</style>
