@@ -12,3 +12,11 @@ public/github-tracker.json
 public/github-builds.json
 # The Translation Trackers' overnight copy, the same way (scripts/translation-tracker.mjs)
 public/translation-tracker.json
+# Secrets and keys: never in git (the check on every pull request looks for them too)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer

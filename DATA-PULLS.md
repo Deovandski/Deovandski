@@ -32,7 +32,7 @@ commit; `npm run github` still works by hand.
 
 - **The raw download stays outside the repo** (Downloads is fine). Only the trimmed file the script writes is committed.
 - **Keys and tokens live in environment variables**, never in a file or a chat.
-- **No places and no medical records**, ever. See [TAKEOUT.md](TAKEOUT.md) and the photo rule in [CLAUDE.md](CLAUDE.md).
+- **No places and no medical records**, ever. See [TAKEOUT.md](TAKEOUT.md) and the photo rule in [pictures.md](.claude/rules/pictures.md).
   One exception, my call (#456): the Foodie map shows a dot for each place I reviewed, at a position rounded to about 1 km,
   with no name. Only my hand-picked top 10 (`content/foodie/top10.json`) are ever named.
 - **Each pull's file keeps the day it was pulled**, so the page and `/debug/` can show it.

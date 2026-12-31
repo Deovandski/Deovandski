@@ -3,7 +3,7 @@
 Components in this folder are built to be copied into other projects as they are. Each one is a
 single `.astro` file (plus a folder for any font or image it needs). It takes everything as props,
 imports nothing from this site, and themes itself with CSS custom properties. It also works when
-used several times on one page. See the componentization rule in [CLAUDE.md](../../../CLAUDE.md).
+used several times on one page. See the componentization rule in [components.md](../../../.claude/rules/components.md).
 
 Words a component's script writes while it runs (game messages, scores, labels it swaps) live in the page, in a
 hidden `<div class="<name>__strings" hidden data-llms-skip>` of `<span data-k="key">English with {slots}</span>`.
@@ -431,7 +431,7 @@ redraws only when its size changes (a ResizeObserver), respects reduced motion, 
 ## LinksMenu
 
 A drop-down box of link buttons, opened by one "Links" button, built from groups of buttons and
-separators. On this site it's the standard for every tab's links ("Tab links" in CLAUDE.md) and, with entries, for its
+separators. On this site it's the standard for every tab's links ("Tab links" in .claude/rules/tabs.md) and, with entries, for its
 ⇄ Facets box ("Links between tabs", #548).
 
 ```astro

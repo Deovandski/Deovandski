@@ -11,7 +11,7 @@
  *   - a line in src/lib/tabLinks.ts has no line back: every link goes both ways, so Facet Charts shows each tab on
  *     both sides (Deo, #560);
  *   - an old cross-link style (class="cross-link", "foodie-see-also", a see-also line in the text) is back.
- * The rules are in CLAUDE.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
+ * The rules are in .claude/rules/tabs.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -115,7 +115,7 @@ for (const l of seeAlso) {
 }
 
 if (problems.length) {
-  console.error(`check-tab-links: ${problems.length} problem(s) with the links between tabs (CLAUDE.md, "Links between tabs"):`);
+  console.error(`check-tab-links: ${problems.length} problem(s) with the links between tabs (.claude/rules/tabs.md, "Links between tabs"):`);
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }

@@ -11,7 +11,7 @@
  *   after  optional: a sentence or three more.
  *
  * A pair (two tabs pointing at each other) is worked out from the list and shows ⇄ on both entries. Each tab shows its
- * entries in its ⇄ Facets box (`<TabFacets from="cycling" />`, A to Z by target); the rules are in CLAUDE.md, "Links
+ * entries in its ⇄ Facets box (`<TabFacets from="cycling" />`, A to Z by target); the rules are in .claude/rules/tabs.md, "Links
  * between tabs". Keep the list grouped by `from`, A to Z.
  */
 export type TabLink = {
