@@ -21,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A cold build is about 10 minutes, and pulling GitHub's numbers again can take 10 more.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -71,7 +73,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
+      # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
       - name: Performance budget
         run: node scripts/perf-budget.mjs --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
       # How much of each language is translated (#87). It only reports: untranslated text shows in English.
@@ -80,6 +82,13 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # GitHub Pages warns past 1 GB and may refuse the deploy. scripts/prune-originals.mjs keeps unused originals out; this
+      # shows the size on every run, and warns early when it gets close.
+      - name: Site size
+        run: |
+          mb=$(du -sm dist | cut -f1)
+          echo "Deploying ${mb} MB (GitHub Pages limit: 1024 MB)." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$mb" -gt 800 ]; then echo "::warning::The site is ${mb} MB, close to GitHub Pages' 1 GB limit. See .claude/rules/publishing.md."; fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -87,6 +96,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

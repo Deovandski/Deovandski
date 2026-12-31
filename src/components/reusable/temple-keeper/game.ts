@@ -10,7 +10,17 @@ import { render, GW, GH, DEFAULT_COLORS, type Pose } from '../pixel-deo/sprite';
 type Cols = Record<string, (number | null)[]> & { dates: string[] };
 type Kind = 'rest' | 'walk' | 'bike' | 'cardio' | 'run' | 'other';
 type Bed = 'early' | 'mid' | 'late';
-type Morning = { i: number; kind: Kind; bed: Bed; rhr: number; hrv: number; sleepScore: number; sleepMin: number; score: number; p: Record<string, number> };
+type Morning = {
+  i: number;
+  kind: Kind;
+  bed: Bed;
+  rhr: number;
+  hrv: number;
+  sleepScore: number;
+  sleepMin: number;
+  score: number;
+  p: Record<string, number>;
+};
 
 const KIND_COLS: [Kind, string[]][] = [
   ['walk', ['exWalk']],
@@ -32,10 +42,25 @@ const MIN_POOL = 3;
 const loads = new Map<string, Promise<Cols>>();
 
 const POSES: Record<string, Pose> = {
-  stretch: { r: { elbow: [7, -6], hand: [5, -15] }, l: { elbow: [-7, -6], hand: [-5, -15] }, hip: 0, lean: 0, legs: 2, grin: true },
+  stretch: {
+    r: { elbow: [7, -6], hand: [5, -15] },
+    l: { elbow: [-7, -6], hand: [-5, -15] },
+    hip: 0,
+    lean: 0,
+    legs: 2,
+    grin: true,
+  },
   wave: { r: { elbow: [8, -1], hand: [11, -9] }, l: { hand: [-5, 10] }, hip: 0, lean: 0, legs: 2 },
   stand: { r: { hand: [5, 10] }, l: { hand: [-5, 10] }, hip: 0, lean: 0, legs: 2 },
-  wrecked: { r: { elbow: [6, 4], hand: [2, -4], front: true }, l: { hand: [-4, 11] }, hip: 1, lean: 2, legs: 2, bob: 2, look: -1 },
+  wrecked: {
+    r: { elbow: [6, 4], hand: [2, -4], front: true },
+    l: { hand: [-4, 11] },
+    hip: 1,
+    lean: 2,
+    legs: 2,
+    bob: 2,
+    look: -1,
+  },
 };
 const sprites = new Map<string, (string | null)[][]>();
 const sprite = (name: string) => {
@@ -48,15 +73,22 @@ export function setUp(root: HTMLElement) {
   root.dataset.tkReady = '1';
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const words: Record<string, string> = {};
-  for (const s of root.querySelectorAll<HTMLElement>('.tk__strings > [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
-  const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+  for (const s of root.querySelectorAll<HTMLElement>('.tk__strings > [data-k]'))
+    words[s.dataset.k!] = s.textContent ?? '';
+  const msg = (k: string, v: Record<string, string | number> = {}) =>
+    (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lang = document.documentElement.lang || 'en';
   const scene = $<HTMLCanvasElement>('[data-tk-scene]');
   const sc = scene.getContext('2d')!;
   const ecg = $<HTMLCanvasElement>('[data-tk-ecg]');
   const ec = ecg.getContext('2d')!;
-  const panels = { intro: $('[data-tk-intro]'), plan: $<HTMLFormElement>('[data-tk-plan]'), morning: $('[data-tk-morning]'), end: $('[data-tk-end]') };
+  const panels = {
+    intro: $('[data-tk-intro]'),
+    plan: $<HTMLFormElement>('[data-tk-plan]'),
+    morning: $('[data-tk-morning]'),
+    end: $('[data-tk-end]'),
+  };
   const status = $('[data-tk-status]');
   const saveKey = root.dataset.saveKey ?? '';
 
@@ -121,7 +153,12 @@ export function setUp(root: HTMLElement) {
       raw.push({ i: j, kind, bed, rhr, hrv, sleepScore: ss, sleepMin: sm });
     }
     const sorted = (k: 'rhr' | 'hrv' | 'sleepScore' | 'sleepMin') => raw.map((m) => m[k]).sort((a, b) => a - b);
-    const S = { rhr: sorted('rhr'), hrv: sorted('hrv'), sleepScore: sorted('sleepScore'), sleepMin: sorted('sleepMin') };
+    const S = {
+      rhr: sorted('rhr'),
+      hrv: sorted('hrv'),
+      sleepScore: sorted('sleepScore'),
+      sleepMin: sorted('sleepMin'),
+    };
     // Share of mornings this one beats (ties count half).
     const rank = (arr: number[], x: number, lowerBetter = false) => {
       let below = 0;
@@ -134,7 +171,12 @@ export function setUp(root: HTMLElement) {
       return lowerBetter ? 1 - p : p;
     };
     mornings = raw.map((m) => {
-      const p = { rhr: rank(S.rhr, m.rhr, true), hrv: rank(S.hrv, m.hrv), sleepScore: rank(S.sleepScore, m.sleepScore), sleepMin: rank(S.sleepMin, m.sleepMin) };
+      const p = {
+        rhr: rank(S.rhr, m.rhr, true),
+        hrv: rank(S.hrv, m.hrv),
+        sleepScore: rank(S.sleepScore, m.sleepScore),
+        sleepMin: rank(S.sleepMin, m.sleepMin),
+      };
       return { ...m, p, score: Math.round(((p.rhr + p.hrv + p.sleepScore + p.sleepMin) / 4) * 100) };
     });
   };
@@ -146,7 +188,9 @@ export function setUp(root: HTMLElement) {
       if (!groups.has(k)) groups.set(k, []);
       groups.get(k)!.push(m.score);
     }
-    const avg = [...groups].filter(([, s]) => s.length >= 8).map(([k, s]) => ({ k, n: Math.round(s.reduce((a, b) => a + b, 0) / s.length), count: s.length }));
+    const avg = [...groups]
+      .filter(([, s]) => s.length >= 8)
+      .map(([k, s]) => ({ k, n: Math.round(s.reduce((a, b) => a + b, 0) / s.length), count: s.length }));
     avg.sort((a, b) => b.n - a.n);
     return { best: avg[0], worst: avg[avg.length - 1] };
   };
@@ -179,14 +223,25 @@ export function setUp(root: HTMLElement) {
       sc.beginPath();
       sc.arc(wx + 62, 33, 7, 0, Math.PI * 2);
       sc.fill();
-      for (const [sx, sy] of [[10, 30], [24, 50], [40, 28], [70, 60], [16, 66]]) px(wx + sx, sy, 2, 2, '#fff');
+      for (const [sx, sy] of [
+        [10, 30],
+        [24, 50],
+        [40, 28],
+        [70, 60],
+        [16, 66],
+      ])
+        px(wx + sx, sy, 2, 2, '#fff');
     } else if (good) {
       sc.fillStyle = '#ffd94a';
       sc.beginPath();
       sc.arc(wx + 22, 40, 10, 0, Math.PI * 2);
       sc.fill();
     } else {
-      for (const [cx, cy] of [[20, 38], [50, 46], [36, 58]]) {
+      for (const [cx, cy] of [
+        [20, 38],
+        [50, 46],
+        [36, 58],
+      ]) {
         sc.fillStyle = '#c3c8cf';
         sc.beginPath();
         sc.arc(wx + cx, cy, 9, 0, Math.PI * 2);
@@ -215,7 +270,8 @@ export function setUp(root: HTMLElement) {
       sc.fillText('z', bx + 46, 56);
     } else {
       // Deo up and about, his mood on his face.
-      const pose = mode === 'idle' ? 'stand' : score >= 75 ? 'stretch' : score >= 55 ? 'wave' : score >= 35 ? 'stand' : 'wrecked';
+      const pose =
+        mode === 'idle' ? 'stand' : score >= 75 ? 'stretch' : score >= 55 ? 'wave' : score >= 35 ? 'stand' : 'wrecked';
       const g = sprite(pose);
       const S = 2;
       const ox = 300 - (GW * S) / 2 + 10;
@@ -331,9 +387,20 @@ export function setUp(root: HTMLElement) {
     const { m, size, few } = pick(kind, bed);
     week.push({ m, card: card.id });
     const cols = loadedCols!;
-    const date = new Date(`${cols.dates[m.i]}T12:00:00Z`).toLocaleDateString(lang, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    const date = new Date(`${cols.dates[m.i]}T12:00:00Z`).toLocaleDateString(lang, {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    });
     $('[data-tk-date]').textContent = msg('real', { date });
-    const val: Record<string, string> = { rhr: msg('bpm', { n: m.rhr }), hrv: msg('ms', { n: m.hrv }), sleepScore: String(m.sleepScore), sleepMin: fmtMin(m.sleepMin) };
+    const val: Record<string, string> = {
+      rhr: msg('bpm', { n: m.rhr }),
+      hrv: msg('ms', { n: m.hrv }),
+      sleepScore: String(m.sleepScore),
+      sleepMin: fmtMin(m.sleepMin),
+    };
     for (const k of ['rhr', 'hrv', 'sleepScore', 'sleepMin']) {
       root.querySelector<HTMLElement>(`[data-tk-v="${k}"]`)!.textContent = val[k];
       const p = Math.round(m.p[k] * 100);
@@ -344,7 +411,8 @@ export function setUp(root: HTMLElement) {
     $('[data-tk-score]').textContent = msg('score', { n: m.score });
     const mood = m.score >= 75 ? 3 : m.score >= 55 ? 2 : m.score >= 35 ? 1 : 0;
     $('[data-tk-mood]').textContent = msg(`mood-${mood}`);
-    $('[data-tk-note]').textContent = few >= 0 ? msg('poolFew', { n: few, kind: msg(`kind-${kind}`) }) : msg('pool', { n: size });
+    $('[data-tk-note]').textContent =
+      few >= 0 ? msg('poolFew', { n: few, kind: msg(`kind-${kind}`) }) : msg('pool', { n: size });
     $('[data-tk-next]').textContent = dayN >= 7 ? msg('seeWeek') : msg('nextDay');
     drawScene('morning', m.score);
     show('morning');

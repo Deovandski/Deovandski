@@ -190,16 +190,19 @@ const { label = 'Photo' } = Astro.props;
       );
     };
 
-    const usDate = (iso: string) => {
+    // MM/DD/YYYY in English, and written out in the page's own language on a translated page (3/4 is April in most of them).
+    const shownDate = (iso: string) => {
       const [y, m, d] = iso.split('-');
-      return `${m}/${d}/${y}`;
+      const lang = document.documentElement.lang || 'en';
+      if (lang.startsWith('en')) return `${m}/${d}/${y}`;
+      return new Date(+y, +m - 1, +d).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
     };
     function show(i: number) {
       index = (i + items.length) % items.length;
       const it = items[index];
       big.src = it.full;
       big.alt = it.alt;
-      const dateText = it.dateLabel ?? (it.date ? usDate(it.date) : '');
+      const dateText = it.dateLabel ?? (it.date ? shownDate(it.date) : '');
       // A gallery that only gave a caption (an older data-caption) shows it as is.
       text.textContent = it.alt || it.caption || '';
       text.hidden = !text.textContent;

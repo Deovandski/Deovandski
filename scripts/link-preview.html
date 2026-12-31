@@ -1,9 +1,7 @@
 <!doctype html>
 <!-- The picture shown when a link to the site is shared (#619): public/link-preview.jpg, 1200 x 630.
-     To change it: edit this page, then save it as a picture with Chrome from the repo folder (after npm install):
-       chrome --headless --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=link-preview.png scripts/link-preview.html
-       node -e "import('sharp').then(s=>s.default('link-preview.png').resize(1200,630).jpeg({quality:84,mozjpeg:true}).toFile('public/link-preview.jpg'))"
-     then delete link-preview.png. Keep it under 300 KB (WhatsApp skips bigger ones). Shared links keep the old picture
+     To change it: edit this page, then run `npm run link-preview` (after npm install; it needs Chrome).
+     Keep it under 300 KB (WhatsApp skips bigger ones). Shared links keep the old picture
      for a while: LinkedIn's Post Inspector (linkedin.com/post-inspector) fetches the new one. -->
 <html lang="en">
   <meta charset="utf-8" />

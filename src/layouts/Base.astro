@@ -108,12 +108,13 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
       )
     }
     <script is:inline>
-      // Before first paint (#87): Vraki mode, and on a first visit the browser's language, once that language's
+      // Before first paint (#87): Vraki mode, the text size, and on a first visit the browser's language, once that language's
       // version of this page is 90% translated (scripts/i18n.mjs lists those in <html data-langs>).
       // The saved choices live under <html data-store>, the same key src/scripts/settings.ts writes.
       try {
         var d = document.documentElement, s = JSON.parse(localStorage.getItem(d.dataset.store) || '{}');
         if (s.vraki && !d.dataset.lang) d.classList.add('vraki');
+        if (s.size) d.style.setProperty('--scale', s.size / 17);
         if (!d.dataset.lang) {
           var ok = (d.dataset.langs || '').split(' '), w = s.lang, n = navigator.languages || [navigator.language || ''];
           for (var i = 0; i < n.length && !w; i++) { var c = String(n[i]).toLowerCase().split('-')[0]; if (c === 'en' || ok.indexOf(c) >= 0) w = c; }
@@ -185,6 +186,8 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
         <footer class="site-footer">
           <div class="wrap">
             <p>Made by Deovandski Skibinski Junior cracking the whip on Claude huehuehue ;P · <a href={url('/llms.txt')}>llms.txt</a> · <a href={url('/llms-full.txt')}>llms-full.txt</a></p>
+            {/* A line of its own, so the one above keeps its translations. */}
+            <p class="site-footer__more"><a href={url('/privacy/')}>Privacy</a></p>
           </div>
         </footer>
       )
@@ -217,7 +220,7 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
     <script>
       import '../scripts/settings.ts';
     </script>
-    <!-- Every picture opens bigger here (the site's "pictures are clickable" rule; see CLAUDE.md). -->
+    <!-- Every picture opens bigger here (the site's "pictures are clickable" rule; see .claude/rules/pictures.md). -->
     {!bare && <PhotoViewer />}
     {!bare && <SurvivalNotice />}
   </body>
@@ -315,7 +318,8 @@ const isCurrent =(href: string) => (href === '/' ? here === '/' || here === '' :
   }
   /* The footer runs the screen's full width, like the header (#548): its line edge to edge, its text the page's width,
      not the 65ch reading width every other paragraph gets. */
-  .site-footer p { margin: 0; max-width: none; }
+  .site-footer p { display: inline; margin: 0; max-width: none; }
+  .site-footer__more::before { content: '· '; }
 
   @media (max-width: 640px) {
     .site-header__row { gap: 0.6rem; }

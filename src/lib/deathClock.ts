@@ -18,7 +18,16 @@ export const DEO_DEATH = '2076-03-09T03:39:39-05:00';
 
 export type Sex = 'male' | 'female';
 type Option = { id: string; label: string; hr?: number; max?: number };
-type Question = { id: string; kind: string; prompt: string; source: string; lifestyle?: boolean; noGift?: boolean; name?: string; options?: Option[] };
+type Question = {
+  id: string;
+  kind: string;
+  prompt: string;
+  source: string;
+  lifestyle?: boolean;
+  noGift?: boolean;
+  name?: string;
+  options?: Option[];
+};
 
 const table = data.lifeTable as { male: number[]; female: number[] };
 const questions = data.questions as Question[];
@@ -35,7 +44,8 @@ export function lifeExpectancy(qx: number[], age: number, hr: number) {
   return years;
 }
 
-const hrOf = (id: string, option: string) => questions.find((q) => q.id === id)!.options!.find((o) => o.id === option)!.hr!;
+const hrOf = (id: string, option: string) =>
+  questions.find((q) => q.id === id)!.options!.find((o) => o.id === option)!.hr!;
 const lifestyleScore = (answers: Record<string, string>) =>
   Object.entries(answers).reduce((s, [id, option]) => s + Math.log(hrOf(id, option)), 0);
 
@@ -68,7 +78,8 @@ export const calibration = { male: fit('male'), female: fit('female') };
   const check = (sex: Sex, answers: Record<string, string>, want: number) => {
     const { k, s0 } = calibration[sex];
     const got = lifeExpectancy(table[sex], cal.age, Math.exp(k * (lifestyleScore(answers) - s0)));
-    if (Math.abs(got - want) > 0.1) throw new Error(`Death clock: calibration is off for ${sex}: ${got.toFixed(2)} vs ${want}`);
+    if (Math.abs(got - want) > 0.1)
+      throw new Error(`Death clock: calibration is off for ${sex}: ${got.toFixed(2)} vs ${want}`);
   };
   for (const sex of ['male', 'female'] as Sex[]) {
     check(sex, cal.best, cal[sex].best);
@@ -76,7 +87,9 @@ export const calibration = { male: fit('male'), female: fit('female') };
   }
   const e0 = (sex: Sex) => lifeExpectancy(table[sex], 0, 1);
   if (Math.abs(e0('male') - 75.79) > 0.02 || Math.abs(e0('female') - 81.06) > 0.02) {
-    throw new Error(`Death clock: life table gives ${e0('male').toFixed(2)} / ${e0('female').toFixed(2)} at birth, SSA says 75.79 / 81.06`);
+    throw new Error(
+      `Death clock: life table gives ${e0('male').toFixed(2)} / ${e0('female').toFixed(2)} at birth, SSA says 75.79 / 81.06`,
+    );
   }
 }
 

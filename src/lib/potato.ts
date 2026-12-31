@@ -8,8 +8,26 @@ export type Series = { name: string; films: Title[] };
 
 /** The genres a title can have (IMDb's names). Add one here before using it in potato.json. */
 export const GENRES = [
-  'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy',
-  'Game Show', 'History', 'Horror', 'Music', 'Mystery', 'News', 'Reality', 'Sci-Fi', 'Talk Show', 'Thriller',
+  'Action',
+  'Adventure',
+  'Animation',
+  'Biography',
+  'Comedy',
+  'Crime',
+  'Documentary',
+  'Drama',
+  'Family',
+  'Fantasy',
+  'Game Show',
+  'History',
+  'Horror',
+  'Music',
+  'Mystery',
+  'News',
+  'Reality',
+  'Sci-Fi',
+  'Talk Show',
+  'Thriller',
 ];
 
 /** Titles whose name isn't English, so screen readers say them in the right language. */
@@ -22,11 +40,14 @@ const standalone = data.movies as Title[];
 
 function check(where: string, list: Title[]) {
   for (const x of list) {
-    if (!x.t || !Number.isInteger(x.y)) throw new Error(`content/potato/potato.json (${where}): "${x.t}" needs a title and a year.`);
+    if (!x.t || !Number.isInteger(x.y))
+      throw new Error(`content/potato/potato.json (${where}): "${x.t}" needs a title and a year.`);
     if (!x.g?.length) throw new Error(`content/potato/potato.json (${where}): "${x.t}" needs at least one genre.`);
     for (const g of x.g) {
       if (!GENRES.includes(g)) {
-        throw new Error(`content/potato/potato.json (${where}): "${x.t}" has the genre "${g}", which isn't in GENRES (src/lib/potato.ts).`);
+        throw new Error(
+          `content/potato/potato.json (${where}): "${x.t}" has the genre "${g}", which isn't in GENRES (src/lib/potato.ts).`,
+        );
       }
     }
   }

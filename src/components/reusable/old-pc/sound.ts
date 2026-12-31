@@ -136,7 +136,10 @@ export class Noises {
     this.#noise(0.07, 0.012, 0.35, 4200, 'bandpass', 2);
   }
   hello() {
-    if (this.#ready()) [523, 784, 988, 1175, 1568].forEach((hz, i) => (this.#tone(i * 0.17, hz, 1.5, 0.13, 'triangle'), this.#tone(i * 0.17, hz / 2, 1.3, 0.08)));
+    if (this.#ready())
+      [523, 784, 988, 1175, 1568].forEach(
+        (hz, i) => (this.#tone(i * 0.17, hz, 1.5, 0.13, 'triangle'), this.#tone(i * 0.17, hz / 2, 1.3, 0.08)),
+      );
   }
   bye() {
     if (this.#ready()) [1175, 988, 784, 523].forEach((hz, i) => this.#tone(i * 0.2, hz, 1.1, 0.12, 'triangle'));

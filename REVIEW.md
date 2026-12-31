@@ -1,7 +1,8 @@
 # Review instructions
 
-This is a personal static site (Astro, GitHub Pages). CLAUDE.md is the rulebook; treat a change that breaks one of its
-rules as a finding. These are the rules for reviews only.
+This is a personal static site (Astro, GitHub Pages). CLAUDE.md and the files in `.claude/rules/` (one per subject;
+CLAUDE.md lists them) are the rulebook: read the ones the change is about, and treat a change that breaks one of their rules
+as a finding. These are the rules for reviews only.
 
 ## What Important means here
 
@@ -9,7 +10,7 @@ Important: a tab, game or page that breaks; text a visitor sees that `scripts/i1
 its GPS; something saved in the browser that isn't in `src/lib/saves.ts` and PRIVACY.md; a page that goes over its
 performance budget (`perf-budget.json`) without the PR raising the budget and saying why. Style and naming are Nit at most.
 
-## Always check (performance, CLAUDE.md › Performance)
+## Always check (performance, `.claude/rules/performance.md`)
 
 - A new top-level `import` of a library in a component `<script>` that only one tab or game needs. It should be `import()`
   on open.
@@ -20,15 +21,15 @@ performance budget (`perf-budget.json`) without the PR raising the budget and sa
 - A fontsource stylesheet imported whole or as a single-subset file (no `unicode-range`) instead of faces with ranges, like `src/styles/fonts-mplus.css`.
 - New photos over 2400px on the long side under `content/`.
 - Opening text (a tab's intro, a page's lede) given its own font-size under a class name that doesn't end in `intro`,
-  `story` or `lede`, which `scripts/check-text-sizes.mjs` can't see (CLAUDE.md › Text sizes).
-- A component script that assumes every tab is on the page at load: tabs load when they open (CLAUDE.md › Tabs load when they
+  `story` or `lede`, which `scripts/check-text-sizes.mjs` can't see (`.claude/rules/site-parts.md`).
+- A component script that assumes every tab is on the page at load: tabs load when they open (`.claude/rules/tabs.md` › Tabs load when they
   open), so a component used by more than one tab must skip what it already set up and, if its script is a file, also pick up
   `panel:loaded`.
 
 ## Do not report
 
 - Anything the build already stops on (a missing save in PRIVACY.md, a broken sub-tab rule, a top-39 title missing from MAL).
-- Untranslated new English: translations come in batches (CLAUDE.md › Translations).
+- Untranslated new English: translations come in batches (`.claude/rules/translations.md`).
 - Files under `content/i18n/`, `content/**/*.json` data pulls, and `package-lock.json`.
 
 ## Cap the nits

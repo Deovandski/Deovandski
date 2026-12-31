@@ -8,14 +8,20 @@ export type RankedItem = { rank: number; name: string; value: number | null; tag
  * content/anime/top39.md.
  * Throws a readable error listing every bad line so the build tells you what to fix.
  */
-export function loadRanking(file: string, itemColumn: string, valueColumn: string | null, tagColumn?: string): RankedItem[] {
+export function loadRanking(
+  file: string,
+  itemColumn: string,
+  valueColumn: string | null,
+  tagColumn?: string,
+): RankedItem[] {
   const text = readFileSync(resolve(file), 'utf8');
   const rows = text
     .split(/\r?\n/)
     .map((line, i) => ({ line: line.trim(), n: i + 1 }))
     .filter(({ line }) => line.startsWith('|'));
 
-  if (rows.length < 3) throw new Error(`${file}: no table found. Expected a "| Rank | ${itemColumn} | ${valueColumn} |" table.`);
+  if (rows.length < 3)
+    throw new Error(`${file}: no table found. Expected a "| Rank | ${itemColumn} | ${valueColumn} |" table.`);
 
   const header = cells(rows[0].line).map((c) => c.toLowerCase());
   const col = {
@@ -26,7 +32,8 @@ export function loadRanking(file: string, itemColumn: string, valueColumn: strin
   };
   const labels = { rank: 'Rank', name: itemColumn, value: valueColumn, tag: tagColumn };
   for (const [key, idx] of Object.entries(col)) {
-    if (idx === -1) throw new Error(`${file}: the table header needs a "${labels[key as keyof typeof labels]}" column.`);
+    if (idx === -1)
+      throw new Error(`${file}: the table header needs a "${labels[key as keyof typeof labels]}" column.`);
   }
 
   const items: RankedItem[] = [];
@@ -37,9 +44,11 @@ export function loadRanking(file: string, itemColumn: string, valueColumn: strin
     const name = (c[col.name] ?? '').trim();
     const value = col.value >= 0 ? Number((c[col.value] ?? '').replace(/[,_\s]/g, '')) : null;
     const tag = col.tag >= 0 ? (c[col.tag] ?? '').trim() : undefined;
-    if (!Number.isInteger(rank) || rank < 1) errors.push(`line ${n}: rank "${c[col.rank]}" must be a whole number from 1.`);
+    if (!Number.isInteger(rank) || rank < 1)
+      errors.push(`line ${n}: rank "${c[col.rank]}" must be a whole number from 1.`);
     if (!name) errors.push(`line ${n}: ${itemColumn.toLowerCase()} name is empty.`);
-    if (value !== null && (!Number.isFinite(value) || value < 0)) errors.push(`line ${n}: ${valueColumn!.toLowerCase()} "${c[col.value]}" must be a number.`);
+    if (value !== null && (!Number.isFinite(value) || value < 0))
+      errors.push(`line ${n}: ${valueColumn!.toLowerCase()} "${c[col.value]}" must be a number.`);
     items.push({ rank, name, value: value === null ? null : Math.round(value), tag });
   }
 
@@ -54,7 +63,11 @@ export function loadRanking(file: string, itemColumn: string, valueColumn: strin
 }
 
 function cells(line: string): string[] {
-  return line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  return line
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim());
 }
 
 /**
@@ -84,7 +97,8 @@ export function loadRankedList(file: string, valueLabel?: string): RankedItem[] 
       const v = valueLabel && line.trim().match(new RegExp(`^${valueLabel}:\\s*(.*)$`, 'i'));
       if (v) {
         const n = Number(v[1].replace(/[,_\s]/g, ''));
-        if (!Number.isFinite(n) || n < 0) errors.push(`"${current.name}": ${valueLabel.toLowerCase()} "${v[1]}" must be a number.`);
+        if (!Number.isFinite(n) || n < 0)
+          errors.push(`"${current.name}": ${valueLabel.toLowerCase()} "${v[1]}" must be a number.`);
         else current.value = Math.round(n);
       } else desc.push(line.trim());
     }

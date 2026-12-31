@@ -11,7 +11,7 @@
  *   - a line in src/lib/tabLinks.ts has no line back: every link goes both ways, so Facet Charts shows each tab on
  *     both sides (Deo, #560);
  *   - an old cross-link style (class="cross-link", "foodie-see-also", a see-also line in the text) is back.
- * The rules are in CLAUDE.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
+ * The rules are in .claude/rules/tabs.md, "Links between tabs". `node scripts/check-tab-links.mjs` runs it on its own.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +25,7 @@ const homeSrc = fs.readFileSync(path.join(ROOT, 'src/components/HomeFacets.astro
 
 // The tabs (id, icon, label) and every sub-tab's link, read from the facet tree.
 const tabs = new Map();
-for (const m of facetsSrc.matchAll(/^ {2}\{ id: '([a-z]+)', icon: '([^']+)', label: '([^']+)'/gm)) tabs.set(m[1], { icon: m[2], label: m[3] });
+for (const m of facetsSrc.matchAll(/^ {2}\{\s+id: '([a-z]+)',\s+icon: '([^']+)',\s+label: '([^']+)'/gm)) tabs.set(m[1], { icon: m[2], label: m[3] });
 const subHashes = new Set([...facetsSrc.matchAll(/hash: '#([a-z-]+)'/g)].map((m) => m[1]));
 // Old links that still work: the `renamed` map in HomeFacets.astro.
 const renamedBlock = homeSrc.match(/const renamed[^=]*=\s*\{([^}]*)\}/)?.[1] ?? '';
@@ -115,7 +115,7 @@ for (const l of seeAlso) {
 }
 
 if (problems.length) {
-  console.error(`check-tab-links: ${problems.length} problem(s) with the links between tabs (CLAUDE.md, "Links between tabs"):`);
+  console.error(`check-tab-links: ${problems.length} problem(s) with the links between tabs (.claude/rules/tabs.md, "Links between tabs"):`);
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }

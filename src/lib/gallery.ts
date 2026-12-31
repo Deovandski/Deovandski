@@ -84,8 +84,18 @@ export function loadThemes(dir: string, fallbackAlt: string) {
     (covers[key] && photos.find((p) => p.file.replace(/\.[^.]+$/, '').endsWith(covers[key]))) || photos[0];
   const themes: GalleryTheme[] = folders.map((folder) => {
     const { photos } = loadGallery(`${dir}/${folder}`, fallbackAlt);
-    return { id: folder.replace(/^\d+[-_ ]*/, '').toLowerCase(), label: altFromFile(folder, folder), photos, cover: pick(photos, folder) };
+    return {
+      id: folder.replace(/^\d+[-_ ]*/, '').toLowerCase(),
+      label: altFromFile(folder, folder),
+      photos,
+      cover: pick(photos, folder),
+    };
   });
-  const everything = themes.flatMap((t) => t.photos).sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true }));
-  return { themes, all: { id: 'all', label: 'All', photos: everything, cover: pick(everything, 'all') } as GalleryTheme };
+  const everything = themes
+    .flatMap((t) => t.photos)
+    .sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true }));
+  return {
+    themes,
+    all: { id: 'all', label: 'All', photos: everything, cover: pick(everything, 'all') } as GalleryTheme,
+  };
 }

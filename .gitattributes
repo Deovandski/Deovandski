@@ -1,0 +1,20 @@
+# Text files are kept with LF line endings, on every computer.
+* text=auto eol=lf
+
+# Kept exactly as they came: the old blog's own files (content/old-blog/), and a font's license.
+content/old-blog/** -text
+src/components/reusable/fonts/DSEG-LICENSE.txt -text
+
+*.png   binary
+*.PNG   binary
+*.jpg   binary
+*.JPG   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.heic  binary
+*.mp4   binary
+*.pdf   binary diff=astextplain
+*.woff2 binary
+*.otf   binary
+*.ttf   binary

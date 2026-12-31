@@ -1,9 +1,9 @@
 # Privacy
 
 This website has no accounts, no ads, no analytics and no cookies. It doesn't send anything about you anywhere. What it
-keeps, it keeps in your own browser, and clearing the site's data removes all of it.
+keeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site's data.
 
-**Settings.** The Settings menu (the gear, top right) saves your Language and Vraki mode choices in your browser's local
+**Settings.** The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser's local
 storage, under `deovandski-site`, so they stick between visits.
 
 **Games.** Games behind ▶ Play keep what's worth keeping (high scores, progress, their own settings) in local storage,

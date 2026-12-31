@@ -8,7 +8,7 @@
  *     always `var(--step-1)`.
  * Only the rule's subject counts, so `.story :global(h2)` (a heading inside a story) is left alone. A deliberate
  * exception gets the comment `/* text-size: ok *\/` inside its rule, with the reason next to it.
- * The rules are in CLAUDE.md, "Text sizes". `node scripts/check-text-sizes.mjs` runs it on its own.
+ * The rules are in .claude/rules/site-parts.md, "Text sizes". `node scripts/check-text-sizes.mjs` runs it on its own.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,7 +60,7 @@ for (const file of astroFiles(path.join(root, 'src'))) {
 }
 
 if (problems.length) {
-  console.error(`Text sizes: ${problems.length} rule(s) break CLAUDE.md › Text sizes:\n  ${problems.join('\n  ')}`);
+  console.error(`Text sizes: ${problems.length} rule(s) break .claude/rules/site-parts.md › Text sizes:\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
 console.log('Text sizes: every intro, story and lede matches.');

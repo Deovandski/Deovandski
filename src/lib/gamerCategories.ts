@@ -39,11 +39,14 @@ const readEstimates = (file: string) => {
   const m = new Map<string, Estimate[]>();
   if (!existsSync(resolve(file))) return m;
   let platform = '';
-  for (const line of readFileSync(resolve(file), 'utf8').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+  for (const line of readFileSync(resolve(file), 'utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .split(/\r?\n/)) {
     const h = line.match(/^## +(.+)/);
     if (h) platform = h[1].trim();
     const b = platform && line.match(/^[-*] +(.+):\s*([\d.,]+)\s*h?\s*$/);
-    if (b) m.set(norm(b[1]), [...(m.get(norm(b[1])) ?? []), { platform, minutes: Number(b[2].replace(/,/g, '')) * 60 }]);
+    if (b)
+      m.set(norm(b[1]), [...(m.get(norm(b[1])) ?? []), { platform, minutes: Number(b[2].replace(/,/g, '')) * 60 }]);
   }
   return m;
 };
@@ -73,7 +76,11 @@ export function loadGamer(
   // Definitive Edition), so their minutes add up.
   const lookup = (line: string): GameItem | undefined => {
     const same = /\{same\}/i.test(line);
-    const names = line.replace(/\{[^}]*\}/g, '').split('|').map((n) => n.trim()).filter(Boolean);
+    const names = line
+      .replace(/\{[^}]*\}/g, '')
+      .split('|')
+      .map((n) => n.trim())
+      .filter(Boolean);
     const keys = [...new Set(names.map(norm))];
     const add = (map: Map<string, number>) => keys.reduce((t, k) => t + (map.get(k) ?? 0), 0);
     const s = add(steamMin);
@@ -110,7 +117,12 @@ export function loadGamer(
   const intro = preamble
     .split(/\r?\n/)
     .filter((l) => l.startsWith('>'))
-    .map((l) => l.replace(/^>\s?/, '').trim().replace(/\{updated\}/g, updated))
+    .map((l) =>
+      l
+        .replace(/^>\s?/, '')
+        .trim()
+        .replace(/\{updated\}/g, updated),
+    )
     .filter(Boolean);
 
   const categories = parts.map((part) => {
@@ -135,7 +147,9 @@ export function loadGamer(
     intro,
     updated,
     categories: categories.filter((c) => c.items.length),
-    totalHours: Math.round(([...steam.games, ...xbox.games].reduce((s, g) => s + g.minutes, 0) - doubleCounted + estimatedMin) / 60),
+    totalHours: Math.round(
+      ([...steam.games, ...xbox.games].reduce((s, g) => s + g.minutes, 0) - doubleCounted + estimatedMin) / 60,
+    ),
     played: [...steam.games, ...xbox.games].filter((g) => g.minutes > 0).length - merged + estimatedOnly,
     owned: steam.games.length,
   };
@@ -171,7 +185,14 @@ export function viewCategories(categories: GameCategory[], otherName = 'Other'):
   const out: ViewCategory[] = [];
   const folded = categories.filter((c) => !VIEW_COLORS[c.id]);
   for (const c of categories.filter((c) => VIEW_COLORS[c.id]))
-    out.push({ id: c.id, name: c.name, color: VIEW_COLORS[c.id], value: sum(c), excludable: c.excludable, items: c.items.map(({ name, value, estimated, chips }) => ({ name, value, estimated, chips })) });
+    out.push({
+      id: c.id,
+      name: c.name,
+      color: VIEW_COLORS[c.id],
+      value: sum(c),
+      excludable: c.excludable,
+      items: c.items.map(({ name, value, estimated, chips }) => ({ name, value, estimated, chips })),
+    });
   out.sort((a, b) => b.value - a.value);
   if (folded.length)
     out.push({
@@ -179,8 +200,13 @@ export function viewCategories(categories: GameCategory[], otherName = 'Other'):
       name: otherName,
       color: OTHER_COLOR,
       value: folded.reduce((s, c) => s + sum(c), 0),
-      items: folded.flatMap((c) => c.items).sort((a, b) => b.value - a.value).map(({ name, value, estimated, chips }) => ({ name, value, estimated, chips })),
-      parts: folded.map((c) => ({ name: c.name, value: sum(c), count: c.items.length })).sort((a, b) => b.value - a.value),
+      items: folded
+        .flatMap((c) => c.items)
+        .sort((a, b) => b.value - a.value)
+        .map(({ name, value, estimated, chips }) => ({ name, value, estimated, chips })),
+      parts: folded
+        .map((c) => ({ name: c.name, value: sum(c), count: c.items.length }))
+        .sort((a, b) => b.value - a.value),
     });
   return out;
 }

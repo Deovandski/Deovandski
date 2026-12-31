@@ -39,10 +39,12 @@ function parseItem(body: string): SectionItem {
   const meaning = m ? [m[2].trim()] : [];
   // Tags in braces after the name: "- Wardruna {FITM 2025 Favs}"
   const tags: string[] = [];
-  head = head.replace(/\s*\{([^}]+)\}/g, (_, t: string) => {
-    tags.push(t.trim());
-    return '';
-  }).trim();
+  head = head
+    .replace(/\s*\{([^}]+)\}/g, (_, t: string) => {
+      tags.push(t.trim());
+      return '';
+    })
+    .trim();
   const sym = head.match(/^(\S+)\s+(.+)$/);
   // A leading token with no Latin letters or digits (a rune, kanji, etc.) is the symbol.
   if (sym && !/[A-Za-z0-9]/.test(sym[1])) return { symbol: sym[1], vraki, name: sym[2], meaning, tags };
@@ -92,7 +94,16 @@ export function loadSections(file: string, photoDir: string): Sections {
       .map(([path, src]) => ({ src, file: path.split('/').pop()! }))
       .sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true }));
 
-    return { title, kicker, subtitle, slug, intro: sectionIntro, items, photos, hasSlot: photos.length > 0 || existsSync(resolve(`${photoDir}/${slug}`)) };
+    return {
+      title,
+      kicker,
+      subtitle,
+      slug,
+      intro: sectionIntro,
+      items,
+      photos,
+      hasSlot: photos.length > 0 || existsSync(resolve(`${photoDir}/${slug}`)),
+    };
   });
 
   return { intro, sections };

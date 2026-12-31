@@ -19,7 +19,15 @@ export const DEFAULT_PET = 'peeta';
  * { "Caesar": { "name": "Caesar a.k.a Big Poppa" } }. Pets without a name go in `Random-Encounters/`, whose banner
  * always comes last (#510).
  */
-export const PETS: { id: string; name: string; cover?: string; coverPosition?: string; hero?: string; heroAlt?: string; banners?: boolean }[] = [
+export const PETS: {
+  id: string;
+  name: string;
+  cover?: string;
+  coverPosition?: string;
+  hero?: string;
+  heroAlt?: string;
+  banners?: boolean;
+}[] = [
   {
     id: 'bidu',
     name: 'Bidu',
@@ -34,7 +42,8 @@ export const PETS: { id: string; name: string; cover?: string; coverPosition?: s
     cover: 'princess-fluffy-of-guama',
     coverPosition: '50% 22%',
     hero: 'princess-fluffy-of-guama',
-    heroAlt: 'Princess Fluffy of Guamá: Fluffy in a pink princess dress and a jeweled tiara, sitting in the back seat of a car',
+    heroAlt:
+      'Princess Fluffy of Guamá: Fluffy in a pink princess dress and a jeweled tiara, sitting in the back seat of a car',
   },
   {
     id: 'peeta',
@@ -42,7 +51,8 @@ export const PETS: { id: string; name: string; cover?: string; coverPosition?: s
     cover: 'lord-peeta-of-tuxford',
     coverPosition: '50% 18%',
     hero: 'lord-peeta-of-tuxford',
-    heroAlt: 'Lord Peeta of Tuxford: Peeta as a king in a royal red, blue and gold robe with an ermine-trimmed cape (AI-generated)',
+    heroAlt:
+      'Lord Peeta of Tuxford: Peeta as a king in a royal red, blue and gold robe with an ermine-trimmed cape (AI-generated)',
   },
   // Other people's pets Deo has met (#493): one banner per pet, from content/pets/others/<Pet>/.
   { id: 'others', name: 'Others', cover: 'cover', banners: true },
@@ -59,9 +69,16 @@ const inFolder = (id: string) => Object.entries(files).filter(([path]) => path.s
 const byName = (id: string, part?: string) => {
   if (!part) return undefined;
   const want = part.toLowerCase();
-  const stem = (path: string) => path.split('/').pop()!.replace(/\.[^.]+$/, '').replace(/^_/, '').toLowerCase();
+  const stem = (path: string) =>
+    path
+      .split('/')
+      .pop()!
+      .replace(/\.[^.]+$/, '')
+      .replace(/^_/, '')
+      .toLowerCase();
   const files = inFolder(id);
-  return (files.find(([path]) => stem(path) === want) ?? files.find(([path]) => path.split('/').pop()!.toLowerCase().includes(want)))?.[1];
+  return (files.find(([path]) => stem(path) === want) ??
+    files.find(([path]) => path.split('/').pop()!.toLowerCase().includes(want)))?.[1];
 };
 
 export type Pet = {
@@ -84,15 +101,28 @@ const RANDOM = 'random-encounters';
 function petGroups(id: string) {
   const dir = `content/pets/${id}`;
   const namesFile = resolve(dir, 'pets.json');
-  const names: Record<string, { name?: string }> = existsSync(namesFile) ? JSON.parse(readFileSync(namesFile, 'utf8')) : {};
+  const names: Record<string, { name?: string }> = existsSync(namesFile)
+    ? JSON.parse(readFileSync(namesFile, 'utf8'))
+    : {};
   const nameFor = (folder: string) => names[Object.keys(names).find((k) => k.toLowerCase() === folder) ?? '']?.name;
   return loadThemes(dir, 'A pet Deo met')
     .themes.map((t) => {
       const title = nameFor(t.id) ?? t.label;
       const named = t.id !== RANDOM;
-      return { id: t.id, title, photos: t.photos.map((p) => ({ ...p, alt: !named || p.alt.startsWith(t.label) ? p.alt : `${title}. ${p.alt}` })) };
+      return {
+        id: t.id,
+        title,
+        photos: t.photos.map((p) => ({
+          ...p,
+          alt: !named || p.alt.startsWith(t.label) ? p.alt : `${title}. ${p.alt}`,
+        })),
+      };
     })
-    .sort((a, b) => Number(a.id === RANDOM) - Number(b.id === RANDOM) || a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+    .sort(
+      (a, b) =>
+        Number(a.id === RANDOM) - Number(b.id === RANDOM) ||
+        a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }),
+    );
 }
 
 /** Paragraphs of content/pets/<id>/_outro.md (comments dropped), or none. */
@@ -116,7 +146,16 @@ export function loadPets(): Pet[] {
       const groups = petGroups(id);
       const photos = groups.flatMap((g) => g.photos);
       const cover = byName(id, coverName) ?? photos[0]?.src;
-      return { id, name, gallery: { photos, intro: loadGallery(`content/pets/${id}`, name).intro }, cover, coverPosition, heroAlt: name, outro: readOutro(id), groups };
+      return {
+        id,
+        name,
+        gallery: { photos, intro: loadGallery(`content/pets/${id}`, name).intro },
+        cover,
+        coverPosition,
+        heroAlt: name,
+        outro: readOutro(id),
+        groups,
+      };
     }
     const gallery = loadGallery(`content/pets/${id}`, name);
     const cover = byName(id, coverName) ?? byName(id, '_cover.') ?? gallery.photos[0]?.src;
