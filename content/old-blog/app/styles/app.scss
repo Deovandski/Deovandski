@@ -1,0 +1,30 @@
+/*	Global Setup: HTML, Body, Header and Footer.
+	
+	Project Style Setup Guidelines (must use <div>):
+
+	XXX_BG {
+		XXX__header {}
+		XXX__main {}
+	}
+*/
+
+/* Global Variables and setup. */
+@import "globals";
+
+/* Bootstrap */
+@import "bootstrap";
+
+/* Import all shared SCSS Tutorial codes */
+@import "sts_shared/imports";
+
+/* Project Variables and setup. */
+@import "dpw"; /* Deo's Personal Website */
+@import "sts"; /* SASS Tutorial Styles */
+@import "dsp"; /* Deo's Space Program */
+@import "ect"; /* Ember CLI Tutorial */
+@import "das"; /* Deo's Archives Styles */
+
+/* Make sure that footer will have its place on the page */
+body {
+	margin-bottom: 50px;
+}

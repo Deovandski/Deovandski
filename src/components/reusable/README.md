@@ -32,6 +32,7 @@ and a project without translations just shows the English.
 | [QrCode.astro](QrCode.astro) | A QR code drawn as SVG when the site builds (no JavaScript in the browser), with an optional title above it and the encoded link below it. | QR Code page (`/qr/`) |
 | [VhsPile.astro](VhsPile.astro) | A pile of VHS tapes holding a number of hours of video. Visitors pick the recording speed (SP, LP, EP) and the tapes fall from the top and pile up; they shrink to fit, so it can show a couple of thousand. Canvas, no libraries. | BOTW tab (watch time) |
 | [PaperbackPile.astro](PaperbackPile.astro) | A number of AI tokens as a pile of paperbacks, one per 100,000. Visitors pick what the pile holds and the books fall and pile up; too many to draw come in boxes of 100, then pallets of 10,000. VhsPile's sibling. | Tracker page, Claude AI (#658) |
+| [OldPc.astro](OldPc.astro) + [old-pc/](old-pc/) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | An old school PC with a CRT monitor that opens a website: press its power button, watch the BIOS, Miku OS and the login (about 15 seconds, or Skip), with a blinking disk light and noises, then drag the mouse on the desk to move the pointer on the screen. Click, right-click, scroll, type, minimize, close and turn it off. | Playground (My old blog) |
 | [PaperPlane.astro](PaperPlane.astro) | Fold a paper plane, then throw it: precision decides the distance | Aviation tab |
 | [PortalCard.astro](PortalCard.astro) | A card that sends the visitor to another website: a title, a line of text and one big button that opens it in a new tab. | Author and Game Developer tabs ▶ Play, and the Playground (#376, #459) |
 | [WizardDeoCard.astro](WizardDeoCard.astro) + [wizard-deo-card/](wizard-deo-card/) | A card that sends people to the Wizard Deo Solutions website: the wizard cat, what the company does and one button, inside a gradient border. **A copy: don't edit it here.** The original is in [Wizard-Deo-Solutions](https://github.com/Deovandski/Wizard-Deo-Solutions/blob/main/src/components/reusable/WizardDeoCard.astro); change it there, then run the commands at the top of the file again. | Contact page (#664) |
@@ -2713,3 +2714,36 @@ It writes one tag, and once that's on screen loads `time-keeper.css`, `time-keep
 | `style` | none | Theming: `--time-keeper-bg`, `-ink`, `-line`, `-accent`, `-muted`, `-link`, `-size`, `-gap`. |
 
 One per page (the lore site's rule). It reads the device's clock and nothing else; it saves and sends nothing.
+
+## OldPc
+
+An old school PC that opens a website on a CRT monitor (#711). The mouse on its desk is the only way to point: where it sits
+on its pad is where the pointer sits on the screen.
+
+```astro
+<OldPc src="/old-blog/" name="My old blog" address="http://deovandski.herokuapp.com" saveKey="old-pc" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `src` | (required) | The page to show. It must be on the same website: the drawn mouse can't reach into another one. |
+| `name` | (required) | What its icon and its Start menu line say. |
+| `address` | `''` | What the address bar shows before the page's own path. |
+| `os` | `"Miku OS"` | The operating system. |
+| `user` | `"Deo"` | Who logs in. |
+| `brand` | `"DEOTRON"` | The name on the monitor. |
+| `bios` | made up | The lines of the BIOS screen; `{n}` counts up the memory. Never translated. |
+| `label` | from `name` | What it is, for screen readers. |
+| `direct` | `"Open this website without the PC"` | A link to the page itself, seen only with the keyboard or a screen reader. |
+| `saveKey` | `''` | Local storage key for sound on or off (`''` saves nothing). |
+
+- **The page can say where it is:** set `window.pcPage = { address, canBack, canForward, back(), forward(), home() }` and send
+  a `pc:page` event on its window when it changes. The PC sends `pc:sleep` when it puts the page away (pause a video).
+- **What the drawn mouse can press:** links, buttons, menus, checkboxes, lists and text fields. The page's `:hover` styles
+  follow it. A frame inside the page (a video) can't be pressed again once it's playing.
+- **Cost:** nothing runs and the page isn't fetched until the PC is on. The noises are made by the browser (Web Audio), so there
+  are no sound files. They stop off screen and in a background tab.
+- **Keyboard:** arrow keys move the mouse (Shift goes further), Enter or Space clicks, Page Up and Page Down scroll.
+- **The times** of the startup are in `boot()` in `old-pc/pc.ts`.
+
+Theme with `--pc-case`, `--pc-desk`, `--pc-pad`, `--pc-mouse`, `--pc-text` and `--pc-accent`.

@@ -48,6 +48,7 @@ instead" (the Churrasco tab's Holy Rite, #392, which also asks an upright phone 
 **Everything behind a tab's ▶ Play is also on the Playground.** A tab's Play only ever opens an entry of
 `src/lib/gimmicks.ts` (through `<GimmickPlay tab="…" />`), and the Playground lists every entry there, so adding a
 gimmick to a tab adds it to the Playground in the same PR. Never put a game, toy or animation behind Play another way.
+The other way round, an entry with `playgroundOnly` is on the Playground and behind no tab's Play (My old blog, #711).
 
 ## Pictures are clickable
 
