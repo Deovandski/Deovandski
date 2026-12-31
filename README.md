@@ -10,11 +10,12 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 🌐 **Everything else lives on my site:** dev, author, mentor, traveler, gamer, anime, D&D, Miku, cat dad and more facets of my life at
 [deovandski.com](https://deovandski.com/)
 
-### 🌐 My site
+### 🌐 My sites
 
 | Repo | What it is | Tech stack | Related | Since |
 |---|---|---|---|---|
 | [Deovandski](https://github.com/Deovandski/Deovandski) | This profile and the source of my site: every facet of my life, with a game behind every tab | Astro, TypeScript, GitHub Pages | [deovandski.com](https://deovandski.com/) · [Tracker](https://deovandski.com/tracker/) | 2026 |
+| [Wizard-Deo-Solutions](https://github.com/Deovandski/Wizard-Deo-Solutions) | The website of Wizard Deo Solutions, my software company, with two minigames about squashing bugs | Astro, TypeScript, GitHub Pages | [wizarddeosolutions.com](https://www.wizarddeosolutions.com/) | 2026 |
 
 ### ✨ #HusbandOutWorld
 
@@ -25,6 +26,9 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 | [Vraki-West-March-Campaign-D-D](https://github.com/Deovandski/Vraki-West-March-Campaign-D-D) | A West Marches style D&D 5e campaign set in the #HusbandOutWorld world | Markdown, HTML, CSS, JavaScript | [Website](https://westmarch.husbandoutworld.com/) | 2026 |
 | [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | Godot 4.7 (GDScript), web (PWA) and Android exports; HTML, CSS, JavaScript (website) | [Website and play](https://sinoi.husbandoutworld.com/) | 2026 |
 | [HusbandOutWorld-SoundAlike](https://github.com/Deovandski/HusbandOutWorld-SoundAlike) | Your words, the way a #HusbandOutWorld character would say them: a small AI that runs in your own browser, guided by each character's real lines from the books | Astro, TypeScript, WebLLM on WebGPU, Transformers.js | [Website](https://soundalike.husbandoutworld.com/) | 2026 |
+| [vraki-atlas](https://github.com/Deovandski/vraki-atlas) | The map editor behind the world of #HusbandOutWorld: cities, streets, zones and which faction holds what through the centuries | Astro, TypeScript | [Website](https://atlas.husbandoutworld.com/) | 2026 |
+| [The-Lenders-of-Vraki](https://github.com/Deovandski/The-Lenders-of-Vraki) | An idle strategy game about running a loan shark business across the world of #HusbandOutWorld, from 700 to 1390 A.G. | Godot 4.7 (GDScript); Astro, TypeScript (website) | [Website and play](https://lenders.husbandoutworld.com/) | 2026 |
+| [Vraki-wanderer](https://github.com/Deovandski/Vraki-wanderer) | A first-person walk through the towns of #HusbandOutWorld, in a 3D engine written from scratch and built from Vraki Atlas data | Rust, WebAssembly, WebGL 2; Astro, TypeScript (website) | [Website and walk](https://wanderer.husbandoutworld.com/) | 2026 |
 
 ### 🛠️ Tools
 
