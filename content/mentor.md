@@ -15,6 +15,7 @@
 - Never wrestle with pigs. You both get dirty, and the pig likes it. <span class="newest">New</span>
 - I'm not dying in the waiting room of someone else's stagnant life. <span class="newest">New</span>
 - Action or inaction, it's all seed. Mistakes and lessons feed the next harvest. You eat what you grow, even when it tastes like shit! <span class="newest">New</span>
+- Weak men breed weak children. <span class="newest">New</span>
 
 </div>
 
@@ -29,6 +30,7 @@
 - **Peace is not passivity.** A boundary without enforcement is a request. Compassion can explain behavior without absorbing it, and standing idle while someone self-destructs is idiot compassion, not peace. Say your piece, then walk away.
 - Access is earned through behavior, never granted because someone asked. Time, attention and trust are finite; my attention is not public property. **I will meet you in the middle. I will not live there alone.**
 - **Full commitment is not eternal commitment.** If there's movement, I work with imperfection. When people prove unworthy of your love, losing faith isn't failure; it's clarity. I steward living systems for a better future, and erase dead ones after extracting a mental model to detect this kind of rot early.
+- Your children are a mirror of you. If what you see in them brings you grief, maybe even pain, maybe you're the one pushing them. **Look at yourself first, and fix your shit before you point the finger at your child and blame them for everything.** No scapegoats. No golden children. Nurture them. Challenge them. But first and above all, challenge yourself to do better.
 - Engineer and artist. Founder and teammate. Traveler and home-builder. Intense builder and quiet cat dad. **I refuse to amputate parts of myself to become easier to classify.**
 
 ## What I believe
