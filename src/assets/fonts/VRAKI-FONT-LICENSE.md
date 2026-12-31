@@ -4,7 +4,7 @@
 
 Copyright (c) 2024 Deovandski Skibinski Junior. All rights reserved, except for the permissions below.
 
-This license covers the font only. The code in this repository is under the [MIT license](../../LICENSE).
+This license covers the font only. The code in this repository is under the [MIT license](../../../LICENSE).
 
 ## Non-commercial use: free, with attribution
 
