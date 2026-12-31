@@ -8,6 +8,12 @@
 //   facet   the tab it lives on (an id in src/lib/facets.ts); the Influencer list shows that tab's icon and name.
 //   hash    where the Influencer list's link lands: the gift's own section, heading or sub-tab on that tab.
 //   short   a YouTube Short (9:16), and ratio when it isn't 9:16 (Ridin' with Peeta is square).
+//   pets    only on the Pets tab (#653): whose photos it sits under, by id in PETS (src/lib/pets.ts). A video with two
+//           pets names both and shows under each. Its hash is one of theirs, like #pets-peeta. The pet's section appears
+//           with its first video:
+//           { id: '…', title: '…', facet: 'pets', hash: '#pets-peeta', short: true, pets: ['peeta', 'fluffy'] }
+import { PETS } from './pets';
+
 export interface InfluencerVideo {
   id: string;
   title: string;
@@ -15,6 +21,7 @@ export interface InfluencerVideo {
   hash: string;
   short?: boolean;
   ratio?: '16:9' | '9:16' | '1:1';
+  pets?: string[];
 }
 
 export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
@@ -29,8 +36,17 @@ export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
   { id: 'Qr3Fjz5ma8Y', title: 'The Book That Goes Wrong', facet: 'theater', hash: '#theater-participated', short: true },
 ];
 
-/** The videos on one tab, in list order. */
-export const giftsOn = (facet: string) => INFLUENCER_VIDEOS.filter((v) => v.facet === facet);
+// A Pets video with no pet, or a misspelled one, would show nowhere on its tab, so the build stops instead.
+const petIds = PETS.filter((p) => !p.banners).map((p) => p.id);
+for (const v of INFLUENCER_VIDEOS.filter((x) => x.facet === 'pets')) {
+  const named = v.pets ?? [];
+  if (!named.length || named.some((p) => !petIds.includes(p)) || !named.some((p) => v.hash === `#pets-${p}`))
+    throw new Error(`influencerGifts: "${v.title}" needs pets (${petIds.join(', ')}) and a hash of #pets-<one of them>.`);
+}
+
+/** The videos on one tab, in list order; with a pet, only that pet's (#653). */
+export const giftsOn = (facet: string, pet?: string) =>
+  INFLUENCER_VIDEOS.filter((v) => v.facet === facet && (!pet || v.pets?.includes(pet)));
 
 /** One video's YouTube props, by id; the build stops if the id isn't in the list. */
 export function influencerVideo(id: string) {

@@ -2,7 +2,9 @@
 import { Image, getImage } from 'astro:assets';
 import PhotoGrid from './reusable/PhotoGrid.astro';
 import BannerGallery from './reusable/BannerGallery.astro';
+import InfluencerGift from './InfluencerGift.astro';
 import { DEFAULT_PET, loadPets } from '../lib/pets';
+import { giftsOn } from '../lib/influencerGifts';
 
 const pets = loadPets();
 // Big picture above a pet's grid (PETS `hero`); clicking it opens the photo viewer like the grid does.
@@ -65,6 +67,8 @@ const heroFull = Object.fromEntries(
         ) : (
           <PhotoGrid photos={pet.gallery.photos} intro={pet.gallery.intro} name={`pet-${pet.id}`} caption="text" empty={`${pet.name}'s photos are on their way.`} />
         )}
+        {/* The old videos with this pet (#653), once src/lib/influencerGifts.ts lists one. */}
+        {giftsOn('pets', pet.id).length > 0 && <InfluencerGift id={`pets-${pet.id}-gift`} facet="pets" pet={pet.id} />}
         {pet.outro.map((t) => <p class="pets__outro">{t}</p>)}
       </div>
     ))
