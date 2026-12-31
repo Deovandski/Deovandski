@@ -76,7 +76,7 @@ is sent, and nothing is saved.
 **Translation Trackers.** The Tracker page's third card shows how much of each of my sites is translated. It opens on a copy
 made overnight, read from this website (`translation-tracker.json`). Only when you press its Fetch Latest Info does your
 browser ask GitHub's public API (`api.github.com`) for my list of repositories, then each of my websites (on
-`deovandski.github.io`, www.husbandoutworld.com and this one) for its public build file (`stats.json`). They see those requests
+`deovandski.github.io`, husbandoutworld.com and its subdomains, and this one) for its public build file (`stats.json`). They see those requests
 like any visit; nothing else is sent, and nothing is saved.
 
 **Stats for nerds.** The debug page (Settings › DEBUG, `/debug/`) shows what your browser tells the page about itself:

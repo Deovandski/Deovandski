@@ -40,10 +40,13 @@ async function repos() {
   return out.filter((r) => !r.fork && !r.archived && r.has_pages).sort((a, b) => az(a.name, b.name));
 }
 
+/** GitHub writes a new custom domain as http://, which a page on https can't fetch. */
+const secure = (url) => url.replace(/^http:/, 'https:');
+
 /** Where a repo's website may be: the address on the repo's page (a custom domain), then GitHub's own. */
 function addresses(repo) {
   const list = [`https://${repo.full_name.split('/')[0].toLowerCase()}.github.io/${repo.name}/`];
-  if (/^https:\/\//.test(repo.homepage ?? '')) list.unshift(repo.homepage.replace(/\/*$/, '/'));
+  if (/^https?:\/\//.test(repo.homepage ?? '')) list.unshift(secure(repo.homepage).replace(/\/*$/, '/'));
   return [...new Set(list)];
 }
 
@@ -61,7 +64,7 @@ async function read(repo) {
       return {
         repo: repo.name,
         html_url: repo.html_url,
-        url: r.url.replace(/stats\.json$/, ''), // after any redirect to a custom domain
+        url: secure(r.url).replace(/stats\.json$/, ''), // after any redirect to a custom domain
         built: stats.code?.builtAt ?? null,
         words: stats.i18n.english?.words ?? null,
         languages: languages.map(({ code, name, percent }) => ({ code, name: name ?? code, percent })),

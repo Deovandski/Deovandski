@@ -405,7 +405,8 @@ const strings: Record<string, string> = {
     }
     function addresses(repo: Repo) {
       const list = [`https://${repo.full_name.split('/')[0].toLowerCase()}.github.io/${repo.name}/`];
-      if (/^https:\/\//.test(repo.homepage ?? '')) list.unshift(repo.homepage!.replace(/\/*$/, '/'));
+      // GitHub writes a new custom domain as http://, which a page on https can't fetch.
+      if (/^https?:\/\//.test(repo.homepage ?? '')) list.unshift(repo.homepage!.replace(/^http:/, 'https:').replace(/\/*$/, '/'));
       const found = known.find((s) => s.repo === repo.name);
       if (found) list.unshift(found.url);
       return [...new Set(list)];
