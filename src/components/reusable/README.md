@@ -2723,7 +2723,7 @@ One per page (the lore site's rule). It reads the device's clock and nothing els
 ---
 import PictureFolder from './reusable/PictureFolder.astro';
 ---
-<PictureFolder title="My Pictures" status="12 pictures" pictures={[
+<PictureFolder title="My Pictures" status="11 pictures" pictures={[
   { id: 'mirror', file: 'just_woke_up.jpg', src: '/me.png', alt: 'Pixel Deo in a mirror', caption: 'Woke up like this.', note: 'Take 39.' },
 ]} />
 ```

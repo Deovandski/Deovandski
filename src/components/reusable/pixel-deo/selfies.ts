@@ -300,48 +300,6 @@ const MAKERS: Record<string, () => Grid> = {
         p.rect(51, 35, 2, 3, SKIN);
       }),
     ),
-  // The best concert ever, on a small screen.
-  concert: () => {
-    const singer = (p: Paint, x: number, y: number) => {
-      p.rect(x - 1, y, 3, 3, SKIN);
-      p.rect(x - 2, y - 1, 5, 2, TEAL);
-      p.rect(x - 3, y, 1, 8, TEAL);
-      p.rect(x + 3, y, 1, 8, TEAL);
-      p.rect(x - 1, y + 3, 3, 4, '#5a6270');
-      p.rect(x - 1, y + 7, 1, 3, INK);
-      p.rect(x + 1, y + 7, 1, 3, INK);
-    };
-    return stack(
-      room('#1a1030', '#0f0a1c', 44, (p) => {
-        for (const [x, c] of [[8, '#3a2a7a'], [40, '#7a2a6a'], [86, '#1f5f74']] as [number, string][]) for (let y = 0; y < 38; y++) p.rect(x + (72 - x) * (y / 38) - y / 7, y, 1 + y / 3.5, 1, c);
-        p.rect(48, 36, 48, 3, '#6a5a9a');
-        p.rect(48, 39, 48, 6, '#2c2150');
-        for (let x = 50; x < 96; x += 5) p.rect(x, 37, 2, 1, '#ffd23f');
-      }),
-      flat((p) => singer(p, 72, 26)),
-      props((p) => {
-        // Everybody else's heads, and their phones.
-        for (const [x, y] of [[4, 56], [60, 55], [72, 58], [84, 55], [94, 58]]) {
-          p.ellipse(x, y, 5, 5, '#2a2140');
-          p.rect(x - 6, y + 5, 13, 6, '#2a2140');
-        }
-        for (const [x, y] of [[64, 45], [86, 44]]) {
-          p.rect(x, y, 7, 5, '#c8e4ff');
-          p.rect(x + 1, y + 5, 1, 7, '#2a2140');
-        }
-      }),
-      deo(12, { r: { hand: [7, -15] }, l: { hand: [-5, -13] }, back: true }, 13),
-      props((p) => {
-        p.rect(18, 1, 31, 15, '#0d0b10');
-        p.rect(20, 2, 27, 13, '#4a2a7a');
-      }),
-      flat((p) => {
-        singer(p, 34, 4);
-        p.rect(20, 14, 27, 1, '#ffd23f');
-        p.rect(44, 3, 2, 2, '#d8433a'); // recording
-      }),
-    );
-  },
   // Lost in a good book, held upside down.
   book: () =>
     stack(
