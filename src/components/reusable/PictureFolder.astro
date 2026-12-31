@@ -25,7 +25,7 @@ interface Props {
 const { title, status, pictures, pixels = true } = Astro.props;
 ---
 
-<main class:list={['folder', { 'folder--pixels': pixels }]} id="folder" data-folder data-title={title}>
+<main class:list={['folder', { 'folder--pixels': pixels }]} id="folder" data-folder>
   <header>
     <h1>{title}</h1>
     {status && <p>{status}</p>}
@@ -199,12 +199,13 @@ const { title, status, pictures, pixels = true } = Astro.props;
 <script>
   // Its own Back and Forward, so opening pictures on the old PC leaves nothing in the visitor's Back button.
   const folder = document.querySelector<HTMLElement>('[data-folder]')!;
+  const title = folder.querySelector('h1')!.textContent!; // the heading, because it's translated with the page
   const inFrame = window !== window.parent;
   const trail = [location.hash];
   let at = 0;
   const tell = () => {
     const file = folder.querySelector<HTMLElement>('li:target')?.dataset.file;
-    document.title = file ? `${file} - ${folder.dataset.title}` : folder.dataset.title!;
+    document.title = file ? `${file} - ${title}` : title;
     window.dispatchEvent(new Event('pc:page'));
   };
   const show = (hash: string) => {
