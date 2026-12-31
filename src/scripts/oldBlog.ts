@@ -69,7 +69,7 @@ const picture = (tag: string) => {
   const name = src.split('/').at(-1)!.replace(/\.\w+$/, '');
   const copy = assets.get(name);
   const alt = attr(tag, 'alt');
-  if (copy) return tag.replace(src, copy).replace(/^<img/, `<img${alt === undefined ? ' alt=""' : ''}`);
+  if (copy) return tag.replace(src, copy).replace(/^<img/, `<img loading="lazy"${alt === undefined ? ' alt=""' : ''}`);
   const real = src.replace(/^http:/, 'https:');
   if (loaded.has(real)) return tag.replace(src, real);
   const style = `width:${size(attr(tag, 'width'))};height:${attr(tag, 'width') ? 'auto' : size(attr(tag, 'height'))}`;
