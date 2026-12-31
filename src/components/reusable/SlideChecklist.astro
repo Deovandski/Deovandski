@@ -159,6 +159,7 @@ const numberedGroups = groups.map((g) => ({ ...g, items: g.items.map((it) => ({ 
     --_line: var(--slide-line, rgba(190, 200, 209, 0.25));
     --_muted: var(--slide-muted, #9aa3b5);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
   .slide-checklist__title {

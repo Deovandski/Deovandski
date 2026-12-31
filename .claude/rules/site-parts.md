@@ -31,11 +31,12 @@ same kind of text is the same size on every tab and page.
 ## Website settings
 
 The gear (top right of the header, `src/components/SettingsMenu.astro`) opens Settings: **Language**, "Want a language
-added?", **Vraki mode** (the English page in the Vraki script, like husbandoutworld.com; it's off on translated pages,
-because the Vraki script spells English letters), **App** (the Install app button, `src/components/reusable/InstallApp.astro`, #292, and, inside the installed app, **Share this page**, `src/components/reusable/SharePage.astro`, #452) and, last, **Stats for nerds**: a black
+added?" (the form in `.github/ISSUE_TEMPLATE/language-request.yml`), **Vraki mode** (the English page in the Vraki script, like husbandoutworld.com; it's off on translated pages,
+because the Vraki script spells English letters), **App** (the Install app button, `src/components/reusable/InstallApp.astro`, #292, and, inside the installed app, **Share this page**, `src/components/reusable/SharePage.astro`, #452), **Text size** (#724:
+13 to 23, 17 is normal; bigger ones made phones scroll sideways; it scales the page's `rem`, so write text sizes in `rem` or `--step-*`, not in px), **Stats for nerds**: a black
 DEBUG button (green text) that opens `/debug/` (see [debug-page.md](debug-page.md)). The × at the top right closes the menu (there is no Done button),
-and so does Esc. `src/scripts/settings.ts` saves the choices in `localStorage` under
-`deovandski-site` (`lang`, `vraki`); the inline script in `Base.astro` applies them before the page paints. The Multilingual
+and so does Esc. Last comes **Master reset** (see [saves.md](saves.md)). `src/scripts/settings.ts` saves the choices in `localStorage` under
+`deovandski-site` (`lang`, `size`, `vraki`); the inline script in `Base.astro` applies them before the page paints. The Multilingual
 tab's columns pick a language (or Vraki mode) too, with a cyan box on the current one. Add more settings to the same menu
 and the same storage key.
 
@@ -44,7 +45,7 @@ and the same storage key.
 A shared link shows the page's title and description over one picture, `public/link-preview.jpg` (1200 × 630, under 300 KB), from
 the `og:` tags in `Base.astro`.
 
-- **Change the picture** in `scripts/link-preview.html` (its first lines say how to save it), never in the JPEG.
+- **Change the picture** in `scripts/link-preview.html`, then `npm run link-preview`, never in the JPEG.
 - **A page with a picture of its own** passes `image={{ src: '/my-preview.jpg', alt: '…' }}` to `Base`: same size, in `public/`.
 - **Translated pages** keep the picture; the title, description, address and the picture's alt text are theirs.
 

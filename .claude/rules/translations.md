@@ -55,5 +55,5 @@ top of [scripts/i18n.mjs](../../scripts/i18n.mjs).
 - A language is offered to search engines (`hreflang`, the sitemap) and to the browser-language auto-select only once a
   page is 90% translated (`index_coverage` in `content/i18n/config.json`); until then its pages are `noindex`.
 - **Adding a language:** create `content/i18n/<code>/meta.json` and `glossary.json` (copy another language's), add the code
-  to `content/i18n/config.json`, then run the loop. Requests come in on #87, linked from Settings › "Want a language added?".
+  to `content/i18n/config.json`, then run the loop. Requests come in through a form (`.github/ISSUE_TEMPLATE/language-request.yml`), linked from Settings › "Want a language added?".
 - `npm run dev` shows English only. Translated pages exist only after `npm run build`.

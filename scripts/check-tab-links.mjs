@@ -25,7 +25,7 @@ const homeSrc = fs.readFileSync(path.join(ROOT, 'src/components/HomeFacets.astro
 
 // The tabs (id, icon, label) and every sub-tab's link, read from the facet tree.
 const tabs = new Map();
-for (const m of facetsSrc.matchAll(/^ {2}\{ id: '([a-z]+)', icon: '([^']+)', label: '([^']+)'/gm)) tabs.set(m[1], { icon: m[2], label: m[3] });
+for (const m of facetsSrc.matchAll(/^ {2}\{\s+id: '([a-z]+)',\s+icon: '([^']+)',\s+label: '([^']+)'/gm)) tabs.set(m[1], { icon: m[2], label: m[3] });
 const subHashes = new Set([...facetsSrc.matchAll(/hash: '#([a-z-]+)'/g)].map((m) => m[1]));
 // Old links that still work: the `renamed` map in HomeFacets.astro.
 const renamedBlock = homeSrc.match(/const renamed[^=]*=\s*\{([^}]*)\}/)?.[1] ?? '';

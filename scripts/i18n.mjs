@@ -102,14 +102,19 @@ function loadStore(code) {
   return out;
 }
 
-/** A stored translation with today's style ids: each tag takes the ids its twin has in the English on the page. */
+/** A stored translation with today's style ids: each tag takes the ids its twin has in the English on the page. When the
+ *  same tag is there more than once with different ids, they're handed out in order. */
 function withStyleIds({ en, t }, now) {
   if (!en || en === now) return t;
   // The same tag in both languages: its ids and its translated attributes don't count.
   const twin = (tag) => tag.replace(STYLE_IDS, '').replace(/ (?:alt|title|aria-label|placeholder|label|data-alt|data-date-label)="[^"]*"/g, '');
   const ids = new Map();
-  for (const [tag] of now.matchAll(TAG)) if (!ids.has(twin(tag))) ids.set(twin(tag), (tag.match(STYLE_IDS) ?? []).join(''));
-  return t.replace(TAG, (tag) => tag.replace(STYLE_IDS, '').replace(/\s*\/?>$/, (end) => (ids.get(twin(tag)) ?? '') + end));
+  for (const [tag] of now.matchAll(TAG)) ids.set(twin(tag), [...(ids.get(twin(tag)) ?? []), (tag.match(STYLE_IDS) ?? []).join('')]);
+  return t.replace(TAG, (tag) => {
+    const left = ids.get(twin(tag)) ?? [''];
+    const id = left.length > 1 ? left.shift() : left[0];
+    return tag.replace(STYLE_IDS, '').replace(/\s*\/?>$/, (end) => id + end);
+  });
 }
 
 /** "contact/index.html" -> "pages/contact.json"; "index.html" -> "pages/home.json". */
@@ -139,7 +144,12 @@ function* segments(document) {
   const title = document.querySelector('head title');
   if (title && LETTER.test(title.textContent)) yield { el: title, attr: null, en: title.innerHTML };
   function* walk(el) {
-    if (skipped(el)) return;
+    if (skipped(el)) {
+      // A drawing's own label is read aloud (<svg role="img" aria-label="…">), so it's translated; what's inside isn't (#724).
+      const label = el.tagName.toUpperCase() === 'SVG' && el.getAttribute('translate') !== 'no' && el.getAttribute('aria-label');
+      if (label && LETTER.test(label)) yield { el, attr: 'aria-label', en: label };
+      return;
+    }
     for (const a of ATTRS) {
       const v = el.getAttribute(a);
       if (v && LETTER.test(v)) yield { el, attr: a, en: v };

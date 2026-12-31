@@ -1,0 +1,23 @@
+---
+// The words are PRIVACY.md, at the top of the repository: one source for this page and for GitHub (#724, from
+// Deovandski-repo-template). The footer links here.
+import { Content } from '../../PRIVACY.md';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Privacy" description="What this website keeps in your browser, and what it never does.">
+  <article class="privacy"><Content /></article>
+</Base>
+
+<style>
+  .privacy {
+    max-width: var(--measure);
+    margin-inline: auto;
+  }
+  .privacy :global(li) {
+    margin-block: 0.35rem;
+  }
+  .privacy :global(code) {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -18,7 +18,8 @@
  *
  * Props:
  *   label     the switch's name for screen readers.
- *   options   [{ id, controls, label, hash? }] in order. id: the button's id. controls: its panel's id.
+ *   options   [{ id, controls, label, hash? }] in order. id: the button's id. controls: its panel's id, if it has one
+ *             (without panels it's a choice between ways something works: radio buttons to a screen reader).
  *             label: the button's text. hash: an optional link that should open this option (e.g. '#potato-movies').
  *   selected  the index of the option shown first. Default 0.
  *
@@ -33,20 +34,22 @@
  * --switch-text (#bec8d1), --switch-text-hover (#e6edf3), --switch-on-text (#070b1f), --switch-font (inherit), --switch-size (1rem).
  * Reusable on purpose: no imports, safe to use several times on a page.
  */
-interface Option { id: string; controls: string; label: string; hash?: string }
-interface Props { label: string; options: Option[]; selected?: number }
-const { label, options, selected = 0 } = Astro.props;
+interface Option { id: string; controls?: string; label: string; hash?: string }
+interface Props { label: string; options: Option[]; selected?: number; class?: string }
+const { label, options, selected = 0, class: className } = Astro.props;
+const tabs = options.some((o) => o.controls);
 ---
 
-<div class="pill-switch" role="tablist" aria-label={label} data-pill-switch>
+<div class:list={['pill-switch', className]} role={tabs ? 'tablist' : 'radiogroup'} aria-label={label} data-pill-switch>
   {
     options.map((o, i) => (
       <button
         type="button"
-        role="tab"
+        role={tabs ? 'tab' : 'radio'}
         id={o.id}
         aria-controls={o.controls}
-        aria-selected={i === selected ? 'true' : 'false'}
+        aria-selected={tabs ? (i === selected ? 'true' : 'false') : undefined}
+        aria-checked={tabs ? undefined : i === selected ? 'true' : 'false'}
         tabindex={i === selected ? undefined : -1}
         data-switch-hash={o.hash}
       >
@@ -85,7 +88,7 @@ const { label, options, selected = 0 } = Astro.props;
   }
   .pill-switch button:hover { color: var(--switch-text-hover, #e6edf3); }
   .pill-switch button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .pill-switch button[aria-selected='true'] {
+  .pill-switch button:is([aria-selected='true'], [aria-checked='true']) {
     color: var(--switch-on-text, #070b1f);
     background: var(--_accent);
     box-shadow: 0 0 18px color-mix(in srgb, var(--_accent) 35%, transparent);
@@ -96,11 +99,12 @@ const { label, options, selected = 0 } = Astro.props;
 </style>
 
 <script>
+  const OPTION = '[role="tab"], [role="radio"]';
   function select(button: HTMLButtonElement, source: 'user' | 'script', focus = false) {
     const root = button.closest<HTMLElement>('[data-pill-switch]')!;
-    for (const b of root.querySelectorAll<HTMLButtonElement>('[role="tab"]')) {
+    for (const b of root.querySelectorAll<HTMLButtonElement>(OPTION)) {
       const on = b === button;
-      b.setAttribute('aria-selected', String(on));
+      b.setAttribute(b.getAttribute('role') === 'radio' ? 'aria-checked' : 'aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(b.getAttribute('aria-controls') ?? '');
       if (panel) panel.hidden = !on;
@@ -112,7 +116,7 @@ const { label, options, selected = 0 } = Astro.props;
   function init(root: HTMLElement) {
     if (root.dataset.switchReady) return;
     root.dataset.switchReady = '1';
-    const tabs = () => Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const tabs = () => Array.from(root.querySelectorAll<HTMLButtonElement>(OPTION));
     for (const b of tabs()) {
       b.addEventListener('click', () => select(b, 'user'));
       b.addEventListener('keydown', (e) => {
@@ -134,7 +138,7 @@ const { label, options, selected = 0 } = Astro.props;
   document.querySelectorAll<HTMLElement>('[data-pill-switch]').forEach(init);
   document.addEventListener('switch:select', (e) => {
     const { hash, id } = (e as CustomEvent<{ hash?: string; id?: string }>).detail ?? {};
-    const button = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pill-switch] [role="tab"]')).find(
+    const button = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pill-switch] :is([role="tab"], [role="radio"])')).find(
       (b) => (hash && b.dataset.switchHash === hash) || (id && b.id === id),
     );
     if (button) select(button, 'script');

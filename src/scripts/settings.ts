@@ -1,9 +1,10 @@
-// The Settings menu (the gear in the header, src/components/SettingsMenu.astro): language and Vraki mode,
+// The Settings menu (the gear in the header, src/components/SettingsMenu.astro): language, text size and Vraki mode,
 // remembered in this browser (localStorage, key in <html data-store>). Adapted from Deovandski-repo-template's
 // src/scripts/settings.ts; Vraki mode works like husbandoutworld.com's. The inline script in Base.astro applies
 // the saved choices before the page paints. Add new settings to the same object.
 interface Saved {
   lang?: string;
+  size?: number;
   vraki?: boolean;
 }
 
@@ -77,6 +78,15 @@ if (langSelect) {
   langSelect.addEventListener('change', () => {
     if (langSelect.value !== 'en' && root.classList.contains('vraki')) setVraki(false);
     goLang(langSelect.value);
+  });
+}
+// Text size: 17 is the site's own, and everything on a page grows or shrinks with it (html in global.css).
+const sizeInput = dialog?.querySelector<HTMLInputElement>('[data-setting="size"]');
+if (sizeInput) {
+  sizeInput.value = String(load().size ?? 17);
+  sizeInput.addEventListener('input', () => {
+    root.style.setProperty('--scale', String(Number(sizeInput.value) / 17));
+    save({ size: Number(sizeInput.value) });
   });
 }
 const vrakiBox = dialog?.querySelector<HTMLInputElement>('[data-setting="vraki"]');

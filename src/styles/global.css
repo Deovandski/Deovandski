@@ -38,6 +38,8 @@
 
 
 html {
+  /* Settings › Text size (src/scripts/settings.ts). Sizes are in rem, so they all follow. */
+  font-size: calc(100% * var(--scale, 1));
   background:
     radial-gradient(1200px 600px at 85% -10%, rgba(57, 197, 187, 0.14), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgba(225, 40, 133, 0.08), transparent 60%),
@@ -62,6 +64,7 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
   margin: 0 0 0.5em;
   text-wrap: balance;
+  overflow-wrap: break-word; /* a long word at the biggest Text size */
 }
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-2); }

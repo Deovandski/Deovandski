@@ -1,6 +1,6 @@
 ---
 // The gear (top right of the header) and the Settings menu it opens: Language, "Want a language added?" and
-// Vraki mode (#87), App: the Install app button (#292) and, inside the installed app, Share this page (#452), and Stats for nerds: the DEBUG button, which opens /debug/ (#306,
+// Vraki mode (#87), Text size and Master reset (#724, from the template), App: the Install app button (#292) and, inside the installed app, Share this page (#452), and Stats for nerds: the DEBUG button, which opens /debug/ (#306,
 // from Deovandski-repo-template#19). The × at the top right closes it (a submit button in a method="dialog" form), and so
 // does Esc. Copied from Deovandski-repo-template's Gear.astro + SettingsDialog.astro and adapted; Vraki mode
 // works like husbandoutworld.com's. The behaviour is in src/scripts/settings.ts, and the inline script in
@@ -8,7 +8,9 @@
 // The Language list comes from content/i18n/<code>/meta.json, in the order of content/i18n/config.json.
 import config from '../../content/i18n/config.json';
 import InstallApp from './reusable/InstallApp.astro';
+import MasterReset from './reusable/MasterReset.astro';
 import SharePage from './reusable/SharePage.astro';
+import { SAVES } from '../lib/saves';
 import { url } from '../lib/url';
 
 interface LanguageMeta { name: string; html_lang?: string }
@@ -38,9 +40,16 @@ const languages = config.languages.filter((c) => byCode.has(c)).map((code) => ({
       <span>Vraki mode <small>(read everything in the Vraki script)</small> <small class="vraki-note">Vraki mode works with the English text only.</small></span>
       <input data-setting="vraki" type="checkbox" />
     </label>
+    <label class="setting" data-i18n-uncounted><span>Text size</span><input data-setting="size" type="range" min="13" max="23" step="1" value="17" /></label>
     <div class="setting"><span>App</span><div class="settings-app"><InstallApp class="settings-install" /><SharePage when="installed" class="settings-share" /></div></div>
     <p class="setting-link"><a href={url('/survival/')}>📴 Survival guide: works with no signal in the installed app</a></p>
     <div class="setting setting-debug"><span>Stats for nerds</span><a class="debug-btn" href={url('/debug/')} translate="no">DEBUG</a></div>
+    {/* Everything in src/lib/saves.ts, the visitor source (?src=…, Base.astro) and the offline copies (public/sw.js). */}
+    <div class="setting setting-reset" data-i18n-uncounted><span>Start as new</span>
+      <MasterReset prefix={[...SAVES.map((s) => s.key), 'src']} scope={url('/')} caches="deovandski-">
+        <p>That is your settings, every game's scores and progress, the Field kit's marks, the Inspection Check and the pages saved for offline.</p>
+      </MasterReset>
+    </div>
   </form>
 </dialog>
 
@@ -108,7 +117,20 @@ const languages = config.languages.filter((c) => byCode.has(c)).map((code) => ({
   .site-settings :global(.settings-share) { --share-muted: var(--muted); --share-accent: var(--teal); }
   .settings-app { display: grid; gap: 0.6rem; justify-items: start; }
   /* Stats for nerds: the DEBUG button looks like the terminal it opens (src/pages/debug.astro): black, green, monospace. */
-  .setting-debug { grid-template-columns: 1fr auto; align-items: center; gap: 1rem; margin: 0; }
+  .setting-debug, .setting-reset { grid-template-columns: 1fr auto; align-items: center; gap: 1rem; margin: 0; }
+  .setting-reset {
+    margin-top: 0.9rem;
+    --reset-bg: var(--night-2);
+    --reset-ink: var(--text);
+    --reset-muted: var(--muted);
+    --reset-line: rgba(190, 200, 209, 0.3);
+    --reset-hover: rgba(57, 197, 187, 0.14);
+    --reset-danger: #ff8a80;
+    --reset-on-danger: var(--night);
+    --reset-focus: var(--teal);
+    --reset-scale: var(--scale, 1);
+  }
+  .setting input[type='range'] { width: 100%; accent-color: var(--teal); }
   .debug-btn {
     font: 700 0.85rem/1 ui-monospace, 'Cascadia Mono', Consolas, monospace;
     letter-spacing: 0.12em;
