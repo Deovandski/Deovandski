@@ -53,7 +53,7 @@ your language when you read a translated page), with their styles, scripts and f
 **Videos.** Embedded YouTube videos load nothing from YouTube until you press play; then they play from
 youtube-nocookie.com.
 
-**My old blog.** The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, its pictures on Imgur
+**My old blog.** The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur
 and a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that
 website for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.
 

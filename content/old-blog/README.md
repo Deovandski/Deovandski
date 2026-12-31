@@ -11,15 +11,16 @@ PC on the Playground (#711) and at `/old-blog/`.
 | `app/styles` | The original Sass. |
 | `blog.css` | Made from `app/styles` (below). |
 | `assets/` | The two pictures the old repo had. |
-| `images/` | Copies of the pictures the old site showed from Imgur, named like there (`AbCd123.webp`). It doesn't exist yet: until a picture has a copy, the page shows a box that loads it from Imgur when pressed. A copy added here is used by itself. |
+| `images/` | Copies of the pictures Deo made for the old site and kept on Imgur, named like there (`AbCd123.webp`): his Kerbal Space Program shots, tutorial screenshots, diagram, banner and photo. A copy added here is used by itself. |
 | `fonts/` | Orbitron and Poiret One, which the old site took from Google Fonts. Both SIL Open Font License 1.1. |
 
 **Changed on the way to the screen, never in the files:**
 
-- Videos, Imgur pictures and the slideshow load only when pressed. Several of the videos are gone from YouTube.
+- Videos, the slideshow and the 8 pictures other people made (four Miku wallpapers, a job chart, the Koala app, the CSS and Sass logos)
+  load only when pressed, from where they were. Several of the videos are gone from YouTube.
 - The liftoff calculator added engines one by one until the ship lifted off, which froze the page for a very heavy ship. The
   same number now comes from one division.
 
 **How `blog.css` was made:** `app/styles` and Bootstrap 3 (`bootstrap-sass` 3.3.6) compiled with `sass` 1.32.13, then PurgeCSS
 took out what no template uses. The Google Fonts import, Bootstrap's icon font and its print styles were left out, and the four
-Imgur backgrounds became variables (`--bg-…`) that stay empty until `images/` has a copy.
+Imgur backgrounds became variables (`--bg-…`) that `src/scripts/oldBlog.ts` fills from `images/`.
