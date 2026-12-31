@@ -18,7 +18,8 @@ export const GET: APIRoute = () => {
     for (const poly of polys) for (const ring of poly) unwrap(ring);
   }
   // Two decimals (~1 km) is finer than the 1:110m outlines themselves; full precision tripled the file.
-  const round = (c: unknown): unknown => (typeof c === 'number' ? Math.round(c * 100) / 100 : (c as unknown[]).map(round));
+  const round = (c: unknown): unknown =>
+    typeof c === 'number' ? Math.round(c * 100) / 100 : (c as unknown[]).map(round);
   for (const f of geo.features) f.geometry.coordinates = round(f.geometry.coordinates);
   return new Response(JSON.stringify(geo), { headers: { 'Content-Type': 'application/json' } });
 };

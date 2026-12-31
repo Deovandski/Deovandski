@@ -10,10 +10,13 @@ const SUBDIVISION_DIR = /^([a-z0-9]{1,3})-[a-z0-9-]+$/;
 const IMAGE = /\.(jpe?g|png|webp|avif)$/i;
 
 // Vite bundles every photo so Astro can resize it at build time.
-const photoModules = import.meta.glob<ImageMetadata>('/content/travel/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
-  eager: true,
-  import: 'default',
-});
+const photoModules = import.meta.glob<ImageMetadata>(
+  '/content/travel/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+  {
+    eager: true,
+    import: 'default',
+  },
+);
 
 export type Place = {
   key: string; // unique id, e.g. "jp" or "jp-13"
@@ -97,7 +100,16 @@ export function loadPlaces(): Place[] {
 
       const photos = photosIn(countryPath, `${TRAVEL_DIR}/${region}/${folder}`);
       if (photos.length) {
-        result.push({ ...base, key: code, name: countryName, lat: ref.latlng[0], lng: ref.latlng[1], years: countryInfo.years, caption: countryInfo.caption, photos });
+        result.push({
+          ...base,
+          key: code,
+          name: countryName,
+          lat: ref.latlng[0],
+          lng: ref.latlng[1],
+          years: countryInfo.years,
+          caption: countryInfo.caption,
+          photos,
+        });
       }
 
       for (const subFolder of readdirSync(countryPath).sort()) {
@@ -106,7 +118,9 @@ export function loadPlaces(): Place[] {
         const sm = subFolder.match(SUBDIVISION_DIR);
         const state = sm ? State.getStateByCodeAndCountry(sm[1].toUpperCase(), code.toUpperCase()) : undefined;
         if (!state) {
-          problems.push(`${region}/${folder}/${subFolder}: use a code from SUBDIVISION_CODES.md, e.g. "tx-texas" or "13-tokyo".`);
+          problems.push(
+            `${region}/${folder}/${subFolder}: use a code from SUBDIVISION_CODES.md, e.g. "tx-texas" or "13-tokyo".`,
+          );
           continue;
         }
         const subPhotos = photosIn(subPath, `${TRAVEL_DIR}/${region}/${folder}/${subFolder}`);

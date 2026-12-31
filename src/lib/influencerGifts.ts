@@ -27,13 +27,31 @@ export interface InfluencerVideo {
 export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
   { id: 'M02y93MtIwY', title: 'Anime Fargo 2024 Opening Ceremony', facet: 'author', hash: '#author-gift', short: true },
   { id: 'uC_iUYgBuWE', title: 'Anime Fargo 2024 After Dark Panel', facet: 'author', hash: '#author-gift', short: true },
-  { id: 'QprnoS8PatE', title: 'Capt. Deovandski – Flight Experience Singapore', facet: 'aviation', hash: '#aviation-video' },
-  { id: 'Ez7ppSYdJmI', title: "Ridin' with Peeta", facet: 'cycling', hash: '#cycling-peeta', short: true, ratio: '1:1' },
+  {
+    id: 'QprnoS8PatE',
+    title: 'Capt. Deovandski – Flight Experience Singapore',
+    facet: 'aviation',
+    hash: '#aviation-video',
+  },
+  {
+    id: 'Ez7ppSYdJmI',
+    title: "Ridin' with Peeta",
+    facet: 'cycling',
+    hash: '#cycling-peeta',
+    short: true,
+    ratio: '1:1',
+  },
   { id: 'JVSZyPdvjwI', title: 'Fishing, influencer style', facet: 'fishing', hash: '#fishing-gift', short: true },
   { id: 'qKd4PzPhbW0', title: 'Miku Expo 2024', facet: 'miku', hash: '#miku-gift', short: true },
   { id: 'LCINp0T8LzY', title: 'Miku Expo 2026', facet: 'miku', hash: '#miku-gift', short: true },
   { id: '_CXDfs6LjcQ', title: 'Post-Modern Explosive Deo', facet: 'painting', hash: '#painting-gift' },
-  { id: 'Qr3Fjz5ma8Y', title: 'The Book That Goes Wrong', facet: 'theater', hash: '#theater-participated', short: true },
+  {
+    id: 'Qr3Fjz5ma8Y',
+    title: 'The Book That Goes Wrong',
+    facet: 'theater',
+    hash: '#theater-participated',
+    short: true,
+  },
 ];
 
 // A Pets video with no pet, or a misspelled one, would show nowhere on its tab, so the build stops instead.
@@ -41,7 +59,9 @@ const petIds = PETS.filter((p) => !p.banners).map((p) => p.id);
 for (const v of INFLUENCER_VIDEOS.filter((x) => x.facet === 'pets')) {
   const named = v.pets ?? [];
   if (!named.length || named.some((p) => !petIds.includes(p)) || !named.some((p) => v.hash === `#pets-${p}`))
-    throw new Error(`influencerGifts: "${v.title}" needs pets (${petIds.join(', ')}) and a hash of #pets-<one of them>.`);
+    throw new Error(
+      `influencerGifts: "${v.title}" needs pets (${petIds.join(', ')}) and a hash of #pets-<one of them>.`,
+    );
 }
 
 /** The videos on one tab, in list order; with a pet, only that pet's (#653). */

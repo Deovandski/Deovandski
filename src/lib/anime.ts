@@ -28,12 +28,23 @@ export const malExported = malData.exported;
 export const counts = malData.counts;
 
 const byId = new Map(shows.map((s) => [s.id, s]));
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
 // ---------------------------------------------------------------- my top 39, matched to the list
 
-export type TopEntry = { rank: number; name: string; description?: string; ids: number[]; you: number | null; mal: number | null };
+export type TopEntry = {
+  rank: number;
+  name: string;
+  description?: string;
+  ids: number[];
+  you: number | null;
+  mal: number | null;
+};
 
 /** A top 39 title is "Romaji (English)" or one name. It matches a show whose MAL title is the Romaji, or whose English
  *  title is the English. Entries that are a whole series are linked by hand in content/anime/top39-series.json. */
@@ -43,7 +54,9 @@ function match(name: string): number[] {
   const m = name.match(/^(.*?)\s*\((.*)\)$/);
   const romaji = norm(m ? m[1] : name);
   const english = norm(m ? m[2] : name);
-  return shows.filter((s) => norm(s.title) === romaji || norm(s.title) === norm(name) || (s.en && norm(s.en) === english)).map((s) => s.id);
+  return shows
+    .filter((s) => norm(s.title) === romaji || norm(s.title) === norm(name) || (s.en && norm(s.en) === english))
+    .map((s) => s.id);
 }
 
 export const top39: TopEntry[] = loadRankedList('content/anime/top39.md').map((item) => {
@@ -111,7 +124,9 @@ export const taste = {
     a[0].localeCompare(b[0]),
   ),
   /** How many shows got each score, 10 down to 1. */
-  scores: Array.from({ length: 10 }, (_, i) => 10 - i).map((n) => [String(n), scored.filter((s) => s.score === n).length] as [string, number]),
+  scores: Array.from({ length: 10 }, (_, i) => 10 - i).map(
+    (n) => [String(n), scored.filter((s) => s.score === n).length] as [string, number],
+  ),
 };
 
 // ---------------------------------------------------------------- the game

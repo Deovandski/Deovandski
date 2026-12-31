@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // vraki: the native name is written in the Vraki script (a `[vraki]` prefix in the Native cell).
-export type Language = { name: string; native: string; level: number; color: 'green' | 'yellow' | 'red'; note: string; vraki: boolean };
+export type Language = {
+  name: string;
+  native: string;
+  level: number;
+  color: 'green' | 'yellow' | 'red';
+  note: string;
+  vraki: boolean;
+};
 
 const FILE = 'content/languages.md';
 const COLORS = ['green', 'yellow', 'red'] as const;
@@ -15,14 +22,24 @@ export function loadLanguages(): Language[] {
     .filter(({ line }) => line.startsWith('|'));
   if (rows.length < 3) throw new Error(`${FILE}: no table found.`);
 
-  const cells = (l: string) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const cells = (l: string) =>
+    l
+      .replace(/^\||\|$/g, '')
+      .split('|')
+      .map((c) => c.trim());
   const header = cells(rows[0].line).map((h) => h.toLowerCase());
   const col = (name: string) => {
     const i = header.indexOf(name);
     if (i === -1) throw new Error(`${FILE}: the table header needs a "${name}" column.`);
     return i;
   };
-  const c = { name: col('language'), native: col('native'), level: col('level'), color: col('color'), note: col('note') };
+  const c = {
+    name: col('language'),
+    native: col('native'),
+    level: col('level'),
+    color: col('color'),
+    note: col('note'),
+  };
 
   const errors: string[] = [];
   const langs = rows.slice(2).map(({ line, n }) => {
@@ -30,7 +47,8 @@ export function loadLanguages(): Language[] {
     const level = Number(r[c.level]);
     const color = (r[c.color] ?? '').toLowerCase() as Language['color'];
     if (!r[c.name]) errors.push(`line ${n}: language is empty.`);
-    if (!Number.isInteger(level) || level < 1 || level > 10) errors.push(`line ${n}: level "${r[c.level]}" must be 1 to 10.`);
+    if (!Number.isInteger(level) || level < 1 || level > 10)
+      errors.push(`line ${n}: level "${r[c.level]}" must be 1 to 10.`);
     if (!COLORS.includes(color)) errors.push(`line ${n}: color "${r[c.color]}" must be green, yellow or red.`);
     const rawNative = r[c.native] ?? '';
     const vraki = /^\[vraki\]\s*/i.test(rawNative);

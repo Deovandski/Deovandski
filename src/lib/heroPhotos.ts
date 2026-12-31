@@ -92,8 +92,19 @@ export async function heroPool(): Promise<{ src: string; caption: string; group:
       const folder = path.split('/')[2];
       const id = FOLDER_TO_FACET[folder] ?? folder;
       const facet = facets.find((f) => f.id === id);
-      if (!facet) throw new Error(`heroPhotos: ${path} is in content/${folder}/, which matches no facet (add it to FOLDER_TO_FACET)`);
-      const img = await getImage({ src: mod.default, width: 300, height: 380, fit: 'cover', position: 'top', format: 'webp', quality: 72 });
+      if (!facet)
+        throw new Error(
+          `heroPhotos: ${path} is in content/${folder}/, which matches no facet (add it to FOLDER_TO_FACET)`,
+        );
+      const img = await getImage({
+        src: mod.default,
+        width: 300,
+        height: 380,
+        fit: 'cover',
+        position: 'top',
+        format: 'webp',
+        quality: 72,
+      });
       return { src: img.src, caption: facet.label, group: id };
     }),
   );

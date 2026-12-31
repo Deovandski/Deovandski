@@ -16,8 +16,27 @@ const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
 export function start(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
-  const [screen, view, glass, desk, pad, mouse, menu, scroll, thumb, hint] = ['screen', 'view', 'glass', 'desk', 'pad', 'mouse', 'menu', 'scroll', 'thumb', 'hint'].map((n) => $(n));
-  const [desktop, browser, taskbar, startMenu, task, power, skip] = ['desktop', 'browser', 'taskbar', 'startmenu', 'task', 'power', 'skip'].map((n) => $(n));
+  const [screen, view, glass, desk, pad, mouse, menu, scroll, thumb, hint] = [
+    'screen',
+    'view',
+    'glass',
+    'desk',
+    'pad',
+    'mouse',
+    'menu',
+    'scroll',
+    'thumb',
+    'hint',
+  ].map((n) => $(n));
+  const [desktop, browser, taskbar, startMenu, task, power, skip] = [
+    'desktop',
+    'browser',
+    'taskbar',
+    'startmenu',
+    'task',
+    'power',
+    'skip',
+  ].map((n) => $(n));
   const startButton = taskbar.querySelector<HTMLElement>('[data-act="start"]')!;
   const layers = [menu, startMenu, taskbar, browser, desktop]; // front to back
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,7 +85,11 @@ export function start(root: HTMLElement) {
     const f = frame.getBoundingClientRect();
     const s = screen.getBoundingClientRect();
     const scale = s.width / wide;
-    return { el: d.elementFromPoint((s.left + x * s.width - f.left) / scale, (s.top + y * s.height - f.top) / scale) ?? undefined };
+    return {
+      el:
+        d.elementFromPoint((s.left + x * s.width - f.left) / scale, (s.top + y * s.height - f.top) / scale) ??
+        undefined,
+    };
   };
   const hover = () => {
     if (!on()) return pointer.setAttribute('data-pointer', 'none');
@@ -78,7 +101,15 @@ export function start(root: HTMLElement) {
     for (const e of now) e.classList.add('pc-hover');
     hovered = now;
     const typed = el?.closest('input:not([type=checkbox]):not([type=radio]):not([type=button]), textarea');
-    pointer.setAttribute('data-pointer', typed ? 'text' : (act && act.dataset.act !== 'track') || el?.closest('a, button, label, select, input, [role=button], [data-pc-option]') ? 'hand' : 'arrow');
+    pointer.setAttribute(
+      'data-pointer',
+      typed
+        ? 'text'
+        : (act && act.dataset.act !== 'track') ||
+            el?.closest('a, button, label, select, input, [role=button], [data-pc-option]')
+          ? 'hand'
+          : 'arrow',
+    );
   };
   const place = (nx = x, ny = y) => {
     x = clamp(nx);
@@ -105,8 +136,18 @@ export function start(root: HTMLElement) {
     const room = { width: desk.clientWidth - mw - 24, height: desk.clientHeight - mh * 0.72 - 30 };
     const width = Math.min(room.width, (room.height * 4) / 3);
     const height = (width * 3) / 4;
-    travel = { width, height, left: (desk.clientWidth - mw - width) / 2, top: 26 + Math.max(0, (room.height - height) / 2) };
-    Object.assign(pad.style, { left: `${travel.left - 6}px`, top: `${travel.top - 10}px`, width: `${width + mw + 12}px`, height: `${height + mh * 0.8}px` });
+    travel = {
+      width,
+      height,
+      left: (desk.clientWidth - mw - width) / 2,
+      top: 26 + Math.max(0, (room.height - height) / 2),
+    };
+    Object.assign(pad.style, {
+      left: `${travel.left - 6}px`,
+      top: `${travel.top - 10}px`,
+      width: `${width + mw + 12}px`,
+      height: `${height + mh * 0.8}px`,
+    });
     place();
     bars();
   };
@@ -231,7 +272,8 @@ export function start(root: HTMLElement) {
     tab.frame.remove();
     tab.label.remove();
     drawTabs();
-    if (focused) (strip.hidden ? mouse : strip.querySelector<HTMLElement>('.is-current button')!).focus({ preventScroll: true });
+    if (focused)
+      (strip.hidden ? mouse : strip.querySelector<HTMLElement>('.is-current button')!).focus({ preventScroll: true });
     bars();
   };
   const closeTabs = () => {
@@ -305,7 +347,8 @@ export function start(root: HTMLElement) {
     const copy = (list: CSSStyleSheet | CSSGroupingRule) => {
       for (let i = list.cssRules.length - 1; i >= 0; i--) {
         const rule = list.cssRules[i];
-        if ('selectorText' in rule && (rule as CSSStyleRule).selectorText.includes(':hover')) list.insertRule(rule.cssText.replace(/:hover/g, '.pc-hover'), i + 1);
+        if ('selectorText' in rule && (rule as CSSStyleRule).selectorText.includes(':hover'))
+          list.insertRule(rule.cssText.replace(/:hover/g, '.pc-hover'), i + 1);
         else if ('cssRules' in rule) copy(rule as CSSGroupingRule);
       }
     };
@@ -323,7 +366,8 @@ export function start(root: HTMLElement) {
       const d = inside.document;
       if (!d?.body || inside.location.href === 'about:blank') return;
       const style = d.createElement('style');
-      style.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}.pc-list{position:absolute;z-index:9999;box-sizing:border-box;overflow:auto;border:1px solid #333;background:#fff;color:#111;font:15px/1.2 Tahoma,Verdana,sans-serif}.pc-list div{padding:6px 10px}.pc-list .pc-hover{background:#0a246a;color:#fff}';
+      style.textContent =
+        'html{scrollbar-width:none}::-webkit-scrollbar{display:none}.pc-list{position:absolute;z-index:9999;box-sizing:border-box;overflow:auto;border:1px solid #333;background:#fff;color:#111;font:15px/1.2 Tahoma,Verdana,sans-serif}.pc-list div{padding:6px 10px}.pc-list .pc-hover{background:#0a246a;color:#fff}';
       d.head.append(style);
       hoverRules(d);
       inside.addEventListener('pc:page', () => {
@@ -360,7 +404,11 @@ export function start(root: HTMLElement) {
     const [over, beneath] = [r.top - 4, frame.clientHeight - r.bottom - 4];
     const below = beneath >= Math.min(box.offsetHeight, 220) || beneath >= over;
     box.style.maxHeight = `${Math.min(220, below ? beneath : over)}px`;
-    Object.assign(box.style, { left: `${r.left + win()!.scrollX}px`, top: `${(below ? r.bottom : r.top - box.offsetHeight) + win()!.scrollY}px`, minWidth: `${r.width}px` });
+    Object.assign(box.style, {
+      left: `${r.left + win()!.scrollX}px`,
+      top: `${(below ? r.bottom : r.top - box.offsetHeight) + win()!.scrollY}px`,
+      minWidth: `${r.width}px`,
+    });
     list = { box, select };
   };
   let list: { box: HTMLElement; select: HTMLSelectElement } | null = null;
@@ -385,7 +433,8 @@ export function start(root: HTMLElement) {
       const option = el?.closest<HTMLElement>('[data-pc-option]');
       if (option) {
         listed.select.selectedIndex = Number(option.dataset.pcOption);
-        for (const type of ['input', 'change']) listed.select.dispatchEvent(new (win()!.Event)(type, { bubbles: true }));
+        for (const type of ['input', 'change'])
+          listed.select.dispatchEvent(new (win()!.Event)(type, { bubbles: true }));
       }
       return hover();
     }
@@ -397,7 +446,9 @@ export function start(root: HTMLElement) {
     act();
     if (!el) return;
     const select = el.closest('select');
-    const field = el.closest<HTMLElement>('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea');
+    const field = el.closest<HTMLElement>(
+      'input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea',
+    );
     if (select) openList(select);
     else if (field) {
       field.focus({ preventScroll: true });
@@ -431,7 +482,12 @@ export function start(root: HTMLElement) {
     if (e.button === 2) return; // `contextmenu`, below
     mouse.setPointerCapture(e.pointerId);
     mouse.classList.add('is-held');
-    holds.set(e.pointerId, { x: e.clientX, y: e.clientY, part: (e.target as Element).closest<HTMLElement>('[data-part]')?.dataset.part, moved: false });
+    holds.set(e.pointerId, {
+      x: e.clientX,
+      y: e.clientY,
+      part: (e.target as Element).closest<HTMLElement>('[data-part]')?.dataset.part,
+      moved: false,
+    });
   });
   mouse.addEventListener('pointermove', (e) => {
     const h = holds.get(e.pointerId);
@@ -469,7 +525,12 @@ export function start(root: HTMLElement) {
   );
   mouse.addEventListener('keydown', (e) => {
     const by = e.shiftKey ? 60 : 12;
-    const move: Record<string, [number, number]> = { ArrowLeft: [-by, 0], ArrowRight: [by, 0], ArrowUp: [0, -by], ArrowDown: [0, by] };
+    const move: Record<string, [number, number]> = {
+      ArrowLeft: [-by, 0],
+      ArrowRight: [by, 0],
+      ArrowUp: [0, -by],
+      ArrowDown: [0, by],
+    };
     if (move[e.key]) place(x + move[e.key][0] / wide, y + move[e.key][1] / high);
     else if (e.key === 'Enter' || e.key === ' ') click();
     else if (e.key === 'PageDown') roll(frame.clientHeight * 0.85);
@@ -508,7 +569,8 @@ export function start(root: HTMLElement) {
   /** Waits, unless Skip was pressed. False when the PC was turned off meanwhile. */
   const wait = async (ms: number, mine: number) => {
     const until = performance.now() + ms;
-    while (!hurry && mine === run && performance.now() < until) await new Promise((done) => setTimeout(done, Math.min(60, until - performance.now())));
+    while (!hurry && mine === run && performance.now() < until)
+      await new Promise((done) => setTimeout(done, Math.min(60, until - performance.now())));
     return mine === run;
   };
   const stage = (name: string) => {
@@ -629,7 +691,8 @@ export function start(root: HTMLElement) {
   new IntersectionObserver(([entry]) => {
     noises.rest(!entry.isIntersecting);
     // Its box closed: a playing video stops too. Scrolling past doesn't stop one.
-    if (!entry.isIntersecting && !(root.checkVisibility?.() ?? root.offsetParent)) win()?.dispatchEvent(new Event('pc:sleep'));
+    if (!entry.isIntersecting && !(root.checkVisibility?.() ?? root.offsetParent))
+      win()?.dispatchEvent(new Event('pc:sleep'));
   }).observe(root);
   document.addEventListener('visibilitychange', () => noises.rest(document.hidden));
   fit();

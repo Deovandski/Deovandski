@@ -12,14 +12,52 @@
 import { Controller } from './ember2016';
 
 const ROOT = '/content/old-blog/app/';
-const glob = <T,>(files: Record<string, T>, dir: string, ext: string) =>
+const glob = <T>(files: Record<string, T>, dir: string, ext: string) =>
   new Map(Object.entries(files).map(([path, value]) => [path.slice(ROOT.length + dir.length + 1, -ext.length), value]));
-const templates = glob(import.meta.glob<string>('/content/old-blog/app/templates/**/*.hbs', { eager: true, query: '?raw', import: 'default' }), 'templates', '.hbs');
-const routes = glob(import.meta.glob<string>('/content/old-blog/app/routes/**/*.js', { eager: true, query: '?raw', import: 'default' }), 'routes', '.js');
-const definitions = glob(import.meta.glob<Record<string, unknown>>('/content/old-blog/app/controllers/**/*.js', { eager: true, import: 'default' }), 'controllers', '.js');
-const helpers = glob(import.meta.glob<(args: unknown[]) => unknown>('/content/old-blog/app/helpers/*.js', { eager: true, import: 'default' }), 'helpers', '.js');
+const templates = glob(
+  import.meta.glob<string>('/content/old-blog/app/templates/**/*.hbs', {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  }),
+  'templates',
+  '.hbs',
+);
+const routes = glob(
+  import.meta.glob<string>('/content/old-blog/app/routes/**/*.js', { eager: true, query: '?raw', import: 'default' }),
+  'routes',
+  '.js',
+);
+const definitions = glob(
+  import.meta.glob<Record<string, unknown>>('/content/old-blog/app/controllers/**/*.js', {
+    eager: true,
+    import: 'default',
+  }),
+  'controllers',
+  '.js',
+);
+const helpers = glob(
+  import.meta.glob<(args: unknown[]) => unknown>('/content/old-blog/app/helpers/*.js', {
+    eager: true,
+    import: 'default',
+  }),
+  'helpers',
+  '.js',
+);
 const assets = new Map(
-  Object.entries(import.meta.glob<string>('/content/old-blog/{assets,images}/*.{png,jpg,webp}', { eager: true, query: '?url', import: 'default' })).map(([path, url]) => [path.split('/').at(-1)!.replace(/\.\w+$/, ''), url]),
+  Object.entries(
+    import.meta.glob<string>('/content/old-blog/{assets,images}/*.{png,jpg,webp}', {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    }),
+  ).map(([path, url]) => [
+    path
+      .split('/')
+      .at(-1)!
+      .replace(/\.\w+$/, ''),
+    url,
+  ]),
 );
 
 const root = document.getElementById('old-blog')!;
@@ -29,9 +67,18 @@ if (inFrame) document.documentElement.classList.add('in-pc');
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 /** 'emberTutorial.installation' or 'emberTutorial/installation' -> 'ember-tutorial/installation' */
-const fileOf = (route: string) => route.split(/[./]/).filter((s) => s && s !== 'index').map(kebab).join('/');
+const fileOf = (route: string) =>
+  route
+    .split(/[./]/)
+    .filter((s) => s && s !== 'index')
+    .map(kebab)
+    .join('/');
 /** 'emberTutorial.index' -> 'emberTutorial' (its address) */
-const pathOf = (route: string) => route.split('.').filter((s) => s !== 'index').join('/');
+const pathOf = (route: string) =>
+  route
+    .split('.')
+    .filter((s) => s !== 'index')
+    .join('/');
 
 // ---------------------------------------------------------------- controllers
 
@@ -43,7 +90,17 @@ const controller = (file: string): Controller => {
     // The original adds engines one at a time until the ship lifts off. A billion tons on the tiniest engine is billions of
     // rounds, which freezes the tab, so this works out the same number in one go.
     if ('calculateEnginesReqs' in c) {
-      c.calculateEnginesReqs = (mass: number, flow: number, vac: number, atm: number, burn: number, twr: number, ship: number, gravity: number, type: number) => {
+      c.calculateEnginesReqs = (
+        mass: number,
+        flow: number,
+        vac: number,
+        atm: number,
+        burn: number,
+        twr: number,
+        ship: number,
+        gravity: number,
+        type: number,
+      ) => {
         const added = ((mass / 1000 + flow * burn) * 9.80665) / 1000;
         const thrust = [atm, vac, (atm + vac) / 2][type] ?? 0;
         return thrust * 0.95 > added ? Math.max(0, Math.ceil((ship * gravity * twr) / (thrust - added))) : -1;
@@ -58,15 +115,29 @@ const controller = (file: string): Controller => {
 
 const loaded = new Set<string>(); // pictures and videos the visitor pressed
 const copies = new Set(assets.values());
-const attr = (tag: string, name: string) => new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`).exec(tag)?.slice(1).find((v) => v !== undefined);
+const attr = (tag: string, name: string) =>
+  new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`)
+    .exec(tag)
+    ?.slice(1)
+    .find((v) => v !== undefined);
 const size = (v?: string) => (v ? (/^\d+$/.test(v) ? `${v}px` : v) : 'auto');
-const siteOf = (src: string) => (/youtube/.test(src) ? 'YouTube' : /imgur/.test(src) ? 'Imgur' : /google/.test(src) ? 'Google Slides' : new URL(src).hostname);
+const siteOf = (src: string) =>
+  /youtube/.test(src)
+    ? 'YouTube'
+    : /imgur/.test(src)
+      ? 'Imgur'
+      : /google/.test(src)
+        ? 'Google Slides'
+        : new URL(src).hostname;
 
 /** A picture from another site: its copy here, the real one once it's pressed, or a box that says what it is. */
 const picture = (tag: string) => {
   const src = attr(tag, 'src') ?? '';
   if (copies.has(src)) return tag; // drawn already, by a page inside this one
-  const name = src.split('/').at(-1)!.replace(/\.\w+$/, '');
+  const name = src
+    .split('/')
+    .at(-1)!
+    .replace(/\.\w+$/, '');
   const copy = assets.get(name);
   const alt = attr(tag, 'alt');
   if (copy) return tag.replace(src, copy).replace(/^<img/, `<img loading="lazy"${alt === undefined ? ' alt=""' : ''}`);
@@ -79,10 +150,17 @@ const video = (tag: string) => {
   const src = attr(tag, 'src') ?? '';
   const style = `width:${size(attr(tag, 'width') ?? '300')};height:${size(attr(tag, 'height') ?? '150')}`;
   const site = siteOf(src);
-  if (!loaded.has(src)) return `<button type="button" class="later later--video" data-load="${esc(src)}" style="${style}"><span>▶</span><small>Press to load it from ${site}</small></button>`;
-  const player = site === 'YouTube' ? `${src.replace('www.youtube.com', 'www.youtube-nocookie.com')}?autoplay=1&rel=0&enablejsapi=1` : src;
+  if (!loaded.has(src))
+    return `<button type="button" class="later later--video" data-load="${esc(src)}" style="${style}"><span>▶</span><small>Press to load it from ${site}</small></button>`;
+  const player =
+    site === 'YouTube'
+      ? `${src.replace('www.youtube.com', 'www.youtube-nocookie.com')}?autoplay=1&rel=0&enablejsapi=1`
+      : src;
   // On the CRT a click can't reach inside another site's player, so a clear button over it plays and pauses.
-  const cover = inFrame && site === 'YouTube' ? '<button type="button" class="player__cover" data-player="playing" aria-label="Pause or play"></button>' : '';
+  const cover =
+    inFrame && site === 'YouTube'
+      ? '<button type="button" class="player__cover" data-player="playing" aria-label="Pause or play"></button>'
+      : '';
   return `<span class="player" style="${style}"><iframe src="${esc(player)}" title="${site}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${cover}</span>`;
 };
 
@@ -90,7 +168,13 @@ const linkTo = (args: string, inner: string) => {
   const route = /'([^']+)'/.exec(args)![1];
   const path = pathOf(route);
   const off = /disabled=true/.test(args);
-  const classes = [attr(` ${args}`, 'class'), here.path === path || here.path.startsWith(`${path}/`) ? 'active' : '', off ? 'disabled' : ''].filter(Boolean).join(' ');
+  const classes = [
+    attr(` ${args}`, 'class'),
+    here.path === path || here.path.startsWith(`${path}/`) ? 'active' : '',
+    off ? 'disabled' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const id = attr(` ${args}`, 'id');
   return `<a href="#/${path}" data-route="${path}"${off ? ' data-off' : ''}${id ? ` id="${id}"` : ''} class="${classes}">${inner}</a>`;
 };
@@ -163,12 +247,14 @@ const settle = () => {
 
 /** Changes only what's different, so the field being typed in and a playing video stay as they are. */
 const patch = (now: Node, next: Node) => {
-  if (now.nodeType !== next.nodeType || now.nodeName !== next.nodeName) return void now.parentNode!.replaceChild(next.cloneNode(true), now);
+  if (now.nodeType !== next.nodeType || now.nodeName !== next.nodeName)
+    return void now.parentNode!.replaceChild(next.cloneNode(true), now);
   if (now.nodeType === 3 && now.nodeValue !== next.nodeValue) now.nodeValue = next.nodeValue;
   if (now instanceof Element && next instanceof Element) {
     if (now.matches('[data-toggle], .player__cover')) return;
     for (const { name } of [...now.attributes]) if (!next.hasAttribute(name)) now.removeAttribute(name);
-    for (const { name, value } of [...next.attributes]) if (now.getAttribute(name) !== value) now.setAttribute(name, value);
+    for (const { name, value } of [...next.attributes])
+      if (now.getAttribute(name) !== value) now.setAttribute(name, value);
   }
   const a = [...now.childNodes];
   const b = [...next.childNodes];
@@ -181,7 +267,9 @@ const refresh = () => {
   dressLinks(next);
   // The menus' open state is the page's own, not the template's.
   root.querySelectorAll('.dropdown.open, .navbar-collapse.in').forEach((el) => el.classList.remove('open', 'in'));
-  [...next.childNodes].forEach((n, i) => (root.childNodes[i] ? patch(root.childNodes[i], n) : root.appendChild(n.cloneNode(true))));
+  [...next.childNodes].forEach((n, i) =>
+    root.childNodes[i] ? patch(root.childNodes[i], n) : root.appendChild(n.cloneNode(true)),
+  );
 };
 // Every link that left the site goes to a page that says it's dead (src/pages/old-pc/dead-link.astro, #719): many are gone or
 // belong to a scam by now. On the PC that's a new tab of its browser, in the language of the page the PC is on.
@@ -212,7 +300,8 @@ const show = () => {
   dressLinks(root);
   const file = fileOf(here.path);
   const titleIn = (f: string) => /title: "(.*)"/.exec(routes.get(f) ?? '')?.[1];
-  document.title = titleIn(file || 'index') ?? titleIn(`${file}/index`) ?? titleIn(file.replace(/\/[^/]*$/, '')) ?? "Deo's Website";
+  document.title =
+    titleIn(file || 'index') ?? titleIn(`${file}/index`) ?? titleIn(file.replace(/\/[^/]*$/, '')) ?? "Deo's Website";
   const spot = here.spot && document.getElementById(here.spot);
   if (spot) spot.scrollIntoView();
   else window.scrollTo(0, here.y);
@@ -247,7 +336,9 @@ root.addEventListener('click', (e) => {
   root.querySelectorAll('.dropdown.open').forEach((d) => d !== menu && d.classList.remove('open'));
   if (toggle) {
     e.preventDefault();
-    const open = menu ? menu.classList.toggle('open') : root.querySelector(toggle.getAttribute('data-target')!)!.classList.toggle('in');
+    const open = menu
+      ? menu.classList.toggle('open')
+      : root.querySelector(toggle.getAttribute('data-target')!)!.classList.toggle('in');
     toggle.setAttribute('aria-expanded', String(open));
     return;
   }
@@ -277,11 +368,16 @@ root.addEventListener('input', (e) => {
 
 const play = (cover: HTMLElement, on: boolean) => {
   const frame = cover.parentElement!.querySelector('iframe')!;
-  frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: on ? 'playVideo' : 'pauseVideo', args: [] }), 'https://www.youtube-nocookie.com');
+  frame.contentWindow?.postMessage(
+    JSON.stringify({ event: 'command', func: on ? 'playVideo' : 'pauseVideo', args: [] }),
+    'https://www.youtube-nocookie.com',
+  );
   cover.dataset.player = on ? 'playing' : 'paused';
 };
 // The monitor was switched off or its box closed.
-window.addEventListener('pc:sleep', () => root.querySelectorAll<HTMLElement>('[data-player="playing"]').forEach((c) => play(c, false)));
+window.addEventListener('pc:sleep', () =>
+  root.querySelectorAll<HTMLElement>('[data-player="playing"]').forEach((c) => play(c, false)),
+);
 
 // ---------------------------------------------------------------- the backgrounds of Deo's Space Program, when their pictures are here
 

@@ -2,7 +2,10 @@
 // remembered in this browser (localStorage, key in <html data-store>). Adapted from Deovandski-repo-template's
 // src/scripts/settings.ts; Vraki mode works like husbandoutworld.com's. The inline script in Base.astro applies
 // the saved choices before the page paints. Add new settings to the same object.
-interface Saved { lang?: string; vraki?: boolean }
+interface Saved {
+  lang?: string;
+  vraki?: boolean;
+}
 
 const root = document.documentElement;
 const KEY = root.dataset.store ?? 'deovandski-site';
@@ -10,10 +13,18 @@ const BASE = root.dataset.base ?? '';
 const LANG = root.dataset.lang ?? ''; // "" on English pages, "ja", "pt", ... on translated ones
 
 function load(): Saved {
-  try { return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved; } catch { return {}; }
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || '{}') as Saved;
+  } catch {
+    return {};
+  }
 }
 function save(patch: Saved): void {
-  try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...patch })); } catch { /* private mode: lasts for this page only */ }
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...load(), ...patch }));
+  } catch {
+    /* private mode: lasts for this page only */
+  }
 }
 
 /** The same page in another language: /ja/contact/ <-> /contact/ (the hash, like #multilingual, comes along). */
@@ -37,7 +48,9 @@ function setVraki(on: boolean): void {
 const dialog = document.querySelector<HTMLDialogElement>('#site-settings');
 document.querySelector('#gear')?.addEventListener('click', () => dialog?.showModal());
 // A click on the dark area around the menu closes it too.
-dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+dialog?.addEventListener('click', (e) => {
+  if (e.target === dialog) dialog.close();
+});
 
 // The banner's "English" link, the Multilingual tab's languages, and anything with data-lang-switch remember the choice.
 document.addEventListener('click', (e) => {
@@ -45,7 +58,10 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   e.preventDefault();
   if (el.dataset.vrakiSwitch !== undefined) {
-    if (LANG) { save({ vraki: true }); goLang('en'); } // Vraki mode needs the English page
+    if (LANG) {
+      save({ vraki: true });
+      goLang('en');
+    } // Vraki mode needs the English page
     else setVraki(!root.classList.contains('vraki'));
     return;
   }
@@ -68,5 +84,7 @@ if (vrakiBox) {
   vrakiBox.checked = root.classList.contains('vraki');
   vrakiBox.disabled = !!LANG;
   vrakiBox.addEventListener('change', () => setVraki(vrakiBox.checked));
-  document.addEventListener('vraki-change', () => { vrakiBox.checked = root.classList.contains('vraki'); });
+  document.addEventListener('vraki-change', () => {
+    vrakiBox.checked = root.classList.contains('vraki');
+  });
 }

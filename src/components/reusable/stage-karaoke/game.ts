@@ -14,8 +14,30 @@ const FLOOR = 204;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
 
-type Bar = { t: number; d: number; p: number; s: string; vib: boolean; line: number; idx: number; great: number; good: number; grade: '' | 'great' | 'good' | 'miss' };
-type Fx = { x: number; y: number; vx: number; vy: number; life: number; kind: 'confetti' | 'tomato' | 'rose'; color: string; tx?: number; ty?: number; t0?: number };
+type Bar = {
+  t: number;
+  d: number;
+  p: number;
+  s: string;
+  vib: boolean;
+  line: number;
+  idx: number;
+  great: number;
+  good: number;
+  grade: '' | 'great' | 'good' | 'miss';
+};
+type Fx = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  kind: 'confetti' | 'tomato' | 'rose';
+  color: string;
+  tx?: number;
+  ty?: number;
+  t0?: number;
+};
 
 // Pixel Deo's poses, all holding the mic in his right hand by his mouth.
 const MIC = { elbow: [5, 6] as [number, number], hand: [-1, -5] as [number, number], front: true };
@@ -37,8 +59,10 @@ export function setUp(root: HTMLElement) {
   root.dataset.skReady = '1';
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const words: Record<string, string> = {};
-  for (const s of root.querySelectorAll<HTMLElement>('.sk__strings > [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
-  const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+  for (const s of root.querySelectorAll<HTMLElement>('.sk__strings > [data-k]'))
+    words[s.dataset.k!] = s.textContent ?? '';
+  const msg = (k: string, v: Record<string, string | number> = {}) =>
+    (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
   const canvas = $<HTMLCanvasElement>('[data-sk-canvas]');
   const ctx = canvas.getContext('2d')!;
   const status = $('[data-sk-status]');
@@ -79,7 +103,12 @@ export function setUp(root: HTMLElement) {
   const showBests = () => {
     root.querySelectorAll<HTMLElement>('[data-best]').forEach((el) => {
       const id = el.dataset.best!;
-      const top = Math.max(0, ...Object.entries(save.best).filter(([k]) => k.startsWith(id + '|')).map(([, v]) => v));
+      const top = Math.max(
+        0,
+        ...Object.entries(save.best)
+          .filter(([k]) => k.startsWith(id + '|'))
+          .map(([, v]) => v),
+      );
       el.textContent = top ? `★ ${top}%` : '';
     });
   };
@@ -98,7 +127,8 @@ export function setUp(root: HTMLElement) {
       };
       b.addEventListener('click', pick);
       b.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        const d =
+          e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
         if (!d) return;
         e.preventDefault();
         const next = bs[(i + d + bs.length) % bs.length];
@@ -175,7 +205,8 @@ export function setUp(root: HTMLElement) {
 
   const ensureAudio = () => {
     if (!ac) {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AC =
+        window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       ac = new AC();
       master = ac.createGain();
       master.connect(ac.destination);
@@ -220,7 +251,8 @@ export function setUp(root: HTMLElement) {
   const sfx = (kind: 'clap' | 'cheer' | 'boo' | 'cricket' | 'splat') => {
     if (!ac || !save.sound) return;
     const t = ac.currentTime;
-    if (kind === 'clap') for (let i = 0; i < 6; i++) burst(t + i * 0.05 + Math.random() * 0.03, 0.06, 0.12, 1500 + Math.random() * 1500);
+    if (kind === 'clap')
+      for (let i = 0; i < 6; i++) burst(t + i * 0.05 + Math.random() * 0.03, 0.06, 0.12, 1500 + Math.random() * 1500);
     if (kind === 'cheer') {
       burst(t, 0.9, 0.18, 900, 0.5);
       for (let i = 0; i < 12; i++) burst(t + i * 0.06, 0.05, 0.1, 2000);
@@ -259,7 +291,8 @@ export function setUp(root: HTMLElement) {
           const n = b % 2 ? root + 7 : root;
           tone('triangle', hz(n - 12), t, spb * 0.9, 0.22);
           const tones = kinds[kind];
-          for (let e = 0; e < 2; e++) tone('square', hz(root + 12 + tones[(b * 2 + e) % tones.length]), t + e * spb * 0.5, spb * 0.4, 0.035);
+          for (let e = 0; e < 2; e++)
+            tone('square', hz(root + 12 + tones[(b * 2 + e) % tones.length]), t + e * spb * 0.5, spb * 0.4, 0.035);
           burst(t, 0.03, b % 2 ? 0.05 : 0.08, b % 2 ? 6000 : 120, b % 2 ? 1 : 0.6);
         }
       }
@@ -271,7 +304,9 @@ export function setUp(root: HTMLElement) {
   // ------------------------------------------------------------------ microphone pitch (on the device)
   const startMic = async () => {
     try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false },
+      });
       const src = ac!.createMediaStreamSource(micStream);
       analyser = ac!.createAnalyser();
       analyser.fftSize = 2048;
@@ -352,7 +387,11 @@ export function setUp(root: HTMLElement) {
     const beams = tr >= 4 ? 3 : tr >= 3 ? 2 : tr >= 2 ? 1 : 0;
     ctx.globalAlpha = 0.16 + (tr >= 4 ? 0.08 : 0);
     ctx.fillStyle = '#fff6c8';
-    const from = [[200, 0], [40, 0], [360, 0]];
+    const from = [
+      [200, 0],
+      [40, 0],
+      [360, 0],
+    ];
     for (let i = 0; i < beams; i++) {
       const [sx, sy] = from[i];
       ctx.beginPath();
@@ -364,7 +403,19 @@ export function setUp(root: HTMLElement) {
     }
     ctx.globalAlpha = 1;
     // Pixel Deo with the mic.
-    const pose = !playing ? 'sing' : tr >= 4 ? 'belt' : tr >= 3 ? (Math.floor(t * (1 / spb)) % 2 ? 'sway' : 'sing') : tr >= 2 ? 'sing' : tr >= 1 ? 'nervous' : 'duck';
+    const pose = !playing
+      ? 'sing'
+      : tr >= 4
+        ? 'belt'
+        : tr >= 3
+          ? Math.floor(t * (1 / spb)) % 2
+            ? 'sway'
+            : 'sing'
+          : tr >= 2
+            ? 'sing'
+            : tr >= 1
+              ? 'nervous'
+              : 'duck';
     const g = sprite(pose);
     const S = 2;
     const ox = 200 - (GW * S) / 2;
@@ -459,14 +510,24 @@ export function setUp(root: HTMLElement) {
     // The lane: a dark band across the top with faint pitch lines.
     ctx.fillStyle = 'rgba(8,4,12,0.72)';
     ctx.fillRect(0, LANE_TOP - 6, W, LANE_BOTTOM - LANE_TOP + 12);
-    for (let p = Math.ceil(lo); p <= hi; p++) px(0, yOf(p), W, 1, p % 12 === 0 ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.04)');
+    for (let p = Math.ceil(lo); p <= hi; p++)
+      px(0, yOf(p), W, 1, p % 12 === 0 ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.04)');
     px(NOW_X, LANE_TOP - 6, 1, LANE_BOTTOM - LANE_TOP + 12, 'rgba(242,193,78,0.7)');
     for (const b of bars) {
       const x = NOW_X + (b.t - t) * PPS;
       const w = b.d * PPS - 2;
       if (x > W || x + w < 0) continue;
       const active = t >= b.t && t < b.t + b.d;
-      const col = b.grade === 'great' ? '#5fd068' : b.grade === 'good' ? '#f2c14e' : b.grade === 'miss' ? '#a8433a' : active ? '#fff2c4' : '#d9a441';
+      const col =
+        b.grade === 'great'
+          ? '#5fd068'
+          : b.grade === 'good'
+            ? '#f2c14e'
+            : b.grade === 'miss'
+              ? '#a8433a'
+              : active
+                ? '#fff2c4'
+                : '#d9a441';
       if (b.vib && diff === 'passionate') {
         for (let i = 0; i < w; i += 2) {
           const yy = yOf(b.p + 0.5 * Math.sin((b.t + i / PPS) * Math.PI * 2 * 5)) - 3;
@@ -501,7 +562,11 @@ export function setUp(root: HTMLElement) {
       ctx.font = 'bold 22px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#f2c14e';
-      ctx.fillText(left > song.beatsPerBar ? msg('ready') : left > 0 ? String(left) : msg('go'), W / 2 + 40, LANE_TOP + 44);
+      ctx.fillText(
+        left > song.beatsPerBar ? msg('ready') : left > 0 ? String(left) : msg('go'),
+        W / 2 + 40,
+        LANE_TOP + 44,
+      );
     }
   };
 
@@ -541,7 +606,8 @@ export function setUp(root: HTMLElement) {
     hype = Math.max(0, Math.min(100, v));
     peak = Math.max(peak, hype);
   };
-  const pop = (text: string, color: string, x = 200 + (Math.random() - 0.5) * 300, y = 200) => pops.push({ text, x, y, life: 1, color });
+  const pop = (text: string, color: string, x = 200 + (Math.random() - 0.5) * 300, y = 200) =>
+    pops.push({ text, x, y, life: 1, color });
   const judge = (b: Bar) => {
     const g = b.great / b.d;
     const ok = (b.great + b.good) / b.d;
@@ -588,7 +654,8 @@ export function setUp(root: HTMLElement) {
     } else {
       const raw = detect();
       const bar = bars.find((b) => now >= b.t && now < b.t + b.d) ?? bars.find((b) => b.t > now);
-      if (raw !== null && bar) micPitch = raw + 12 * Math.round((bar.p - raw) / 12); // sing in any octave
+      if (raw !== null && bar)
+        micPitch = raw + 12 * Math.round((bar.p - raw) / 12); // sing in any octave
       else micPitch = raw === null ? null : micPitch;
     }
     const mp = mode === 'mic' ? micPitch : marker;
@@ -629,9 +696,19 @@ export function setUp(root: HTMLElement) {
       }
       mood = tr;
     }
-    if (mode === 'mic' && micPitch === null && bars.some((b) => now >= b.t && now < b.t + b.d) && frame % 90 === 0) status.textContent = msg('micQuiet');
+    if (mode === 'mic' && micPitch === null && bars.some((b) => now >= b.t && now < b.t + b.d) && frame % 90 === 0)
+      status.textContent = msg('micQuiet');
     // Effects.
-    if (!reduced() && tr >= 4 && Math.random() < 0.5) fx.push({ x: Math.random() * W, y: -4, vx: (Math.random() - 0.5) * 20, vy: 30 + Math.random() * 30, life: 6, kind: 'confetti', color: ['#f2c14e', '#ff6fa8', '#7cc7ff', '#5fd068', '#fff'][Math.floor(Math.random() * 5)] });
+    if (!reduced() && tr >= 4 && Math.random() < 0.5)
+      fx.push({
+        x: Math.random() * W,
+        y: -4,
+        vx: (Math.random() - 0.5) * 20,
+        vy: 30 + Math.random() * 30,
+        life: 6,
+        kind: 'confetti',
+        color: ['#f2c14e', '#ff6fa8', '#7cc7ff', '#5fd068', '#fff'][Math.floor(Math.random() * 5)],
+      });
     if (tr === 0 && now > intro) {
       tomatoTimer -= dt;
       if (tomatoTimer <= 0) {
@@ -688,7 +765,19 @@ export function setUp(root: HTMLElement) {
     let t = intro;
     song.lines.forEach((l, li) => {
       for (const [p, beats, s, vib] of l.notes) {
-        if (p) bars.push({ t, d: beats * spb, p, s: s ?? '', vib: !!vib, line: li, idx: bars.length, great: 0, good: 0, grade: '' });
+        if (p)
+          bars.push({
+            t,
+            d: beats * spb,
+            p,
+            s: s ?? '',
+            vib: !!vib,
+            line: li,
+            idx: bars.length,
+            great: 0,
+            good: 0,
+            grade: '',
+          });
         t += beats * spb;
       }
       t += (l.rest ?? 0) * spb;
@@ -709,7 +798,9 @@ export function setUp(root: HTMLElement) {
       const ok = await startMic();
       if (!ok) {
         mode = 'slide';
-        root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === 'slide')));
+        root
+          .querySelectorAll<HTMLButtonElement>('[data-mode]')
+          .forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === 'slide')));
         status.textContent = msg('micNo');
       } else status.textContent = '';
     } else status.textContent = '';
@@ -799,9 +890,21 @@ export function setUp(root: HTMLElement) {
     stopBtn.hidden = true;
     endEl.hidden = false;
     // The curtain call: roses on a great night, a last volley of tomatoes on a terrible one.
-    if (rank >= 4 && !reduced()) for (let i = 0; i < 24; i++) fx.push({ x: 40 + Math.random() * 320, y: 200 + Math.random() * 40, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 40, life: 1.4, kind: 'rose', color: '#e0315a' });
+    if (rank >= 4 && !reduced())
+      for (let i = 0; i < 24; i++)
+        fx.push({
+          x: 40 + Math.random() * 320,
+          y: 200 + Math.random() * 40,
+          vx: (Math.random() - 0.5) * 40,
+          vy: -60 - Math.random() * 40,
+          life: 1.4,
+          kind: 'rose',
+          color: '#e0315a',
+        });
     if (rank >= 4) sfx('cheer');
-    if (rank <= 1) for (let i = 0; i < 8; i++) splats.push({ x: 160 + Math.random() * 80, y: 110 + Math.random() * 90, r: 3 + Math.random() * 3 });
+    if (rank <= 1)
+      for (let i = 0; i < 8; i++)
+        splats.push({ x: 160 + Math.random() * 80, y: 110 + Math.random() * 90, r: 3 + Math.random() * 3 });
     let last = 0;
     const outro = (ts: number) => {
       const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
@@ -866,4 +969,3 @@ export function setUp(root: HTMLElement) {
   // Loaded once it's on screen (StageKaraoke.astro), so draw the closed-curtain stage now.
   drawIdle();
 }
-

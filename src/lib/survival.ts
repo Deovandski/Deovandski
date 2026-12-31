@@ -2,7 +2,15 @@
 // page (/survival/); the Camping/Hiking tab's ▶ Play links to it through the banner below (#360).
 import type { MarkdownInstance } from 'astro';
 
-export type Chapter = { n: number; id: string; title: string; tagline: string; scene: string; alt: string; source: string };
+export type Chapter = {
+  n: number;
+  id: string;
+  title: string;
+  tagline: string;
+  scene: string;
+  alt: string;
+  source: string;
+};
 
 const files = import.meta.glob<MarkdownInstance<Chapter>>('/content/survival/[0-9]*.md', { eager: true });
 export const chapters = Object.values(files).sort((a, b) => a.frontmatter.n - b.frontmatter.n);

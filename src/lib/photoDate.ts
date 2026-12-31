@@ -72,7 +72,10 @@ function readExifDate(buf: Buffer): string | null {
   };
   const ascii = (t?: { type: number; count: number; value: number }) => {
     if (!t || t.type !== 2 || t.count < 10 || !inBounds(t.value, t.count)) return null;
-    return buf.subarray(base + t.value, base + t.value + t.count).toString('latin1').replace(/\0+$/, '');
+    return buf
+      .subarray(base + t.value, base + t.value + t.count)
+      .toString('latin1')
+      .replace(/\0+$/, '');
   };
 
   const ifd0 = readIfd(u32(4));

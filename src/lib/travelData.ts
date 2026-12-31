@@ -22,7 +22,13 @@ export async function travelPlacesData() {
             getImage({ src: p.src, width: Math.min(360, p.src.width), format: 'webp', quality: 70 }),
             photoDate(p.path, p.file), // read from the original, before resizing drops the metadata
           ]);
-          return { full: full.src, thumb: thumb.src, w: full.attributes.width ?? p.src.width, h: full.attributes.height ?? p.src.height, date };
+          return {
+            full: full.src,
+            thumb: thumb.src,
+            w: full.attributes.width ?? p.src.width,
+            h: full.attributes.height ?? p.src.height,
+            date,
+          };
         }),
       ),
     })),
