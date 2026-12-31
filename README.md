@@ -61,4 +61,4 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 | [fakktion](https://github.com/Deovandski/fakktion) | The Fakktion Blog: a prototype blogging app built on relational design | Ruby on Rails, Ember | — | 2015 |
 | [Vocaloid-Radio-Legacy](https://github.com/Deovandski/Vocaloid-Radio-Legacy) | The source of my 2013–2014 Vocaloid Radio apps (Windows Phone, Windows 8.1, Android, Windows 7), made open, with a website that rebuilds them so the radio still plays | C#, XAML, Xamarin, HTML and JavaScript (originals); Astro, TypeScript (website) | [Website](https://deovandski.github.io/Vocaloid-Radio-Legacy/) · [Listen](https://deovandski.github.io/Vocaloid-Radio-Legacy/radio/) | 2013 |
 
-<sub>This repo also holds the source for my site. See [SITE.md](./SITE.md).</sub>
+<sub>This repo also holds the source for my site. See [SITE.md](./SITE.md). The code is [MIT](./LICENSE) © 2026 Deovandski Skibinski Junior; my photos, art, stories and data are not covered: see the end of [LICENSE](./LICENSE).</sub>
