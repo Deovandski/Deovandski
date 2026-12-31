@@ -7,7 +7,7 @@
  *   const s = scene('fire'); // { w, h, base, fx: [frameA, frameB] }: grids of colours (or null), drawn at build time
  *
  * base is the still picture; fx holds two frames of the moving bits (flames, waves, snow), swapped by CSS when motion
- * is allowed. No imports from the site and no DOM, so it works at build time.
+ * is allowed. selfies.ts (the old PC's Pictures folder, #718) draws with the same brushes. No imports from the site and no DOM, so it works at build time.
  */
 import { render, DEFAULT_COLORS, type Pose } from './sprite';
 
@@ -59,9 +59,9 @@ const C = {
   itch: '#e0605a',
 };
 
-const blank = (): Grid => Array.from({ length: H }, () => Array(W).fill(null));
+export const blank = (): Grid => Array.from({ length: H }, () => Array(W).fill(null));
 
-function painter(g: Grid) {
+export function painter(g: Grid) {
   const set = (x: number, y: number, c: string) => {
     x = Math.round(x);
     y = Math.round(y);
@@ -82,14 +82,14 @@ function painter(g: Grid) {
 }
 
 // A black outline around everything drawn on a layer, like the sprite's.
-function outline(g: Grid): Grid {
+export function outline(g: Grid): Grid {
   const out = g.map((r) => r.slice());
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) if (!g[y][x] && (g[y - 1]?.[x] || g[y + 1]?.[x] || g[y][x - 1] || g[y][x + 1])) out[y][x] = C.ink;
   return out;
 }
 // Later layers paint over earlier ones.
-function stack(...layers: Grid[]): Grid {
+export function stack(...layers: Grid[]): Grid {
   const out = blank();
   for (const l of layers) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (l[y][x]) out[y][x] = l[y][x];
   return out;
@@ -97,7 +97,7 @@ function stack(...layers: Grid[]): Grid {
 
 type Sky = 'day' | 'dusk' | 'night' | 'desert';
 type Ground = 'grass' | 'sand' | 'snow' | 'water' | 'river';
-function backdrop(sky: Sky, ground: Ground): Grid {
+export function backdrop(sky: Sky, ground: Ground): Grid {
   const g = blank();
   const p = painter(g);
   const top = sky === 'night' ? C.night : sky === 'dusk' ? C.dusk : C.sky;
@@ -111,7 +111,7 @@ function backdrop(sky: Sky, ground: Ground): Grid {
 }
 
 // Pixel Deo in survival mode, standing at x (his left edge), with a pose.
-function deo(x: number, pose: Partial<Pose> = {}, dy = 4): Grid {
+export function deo(x: number, pose: Partial<Pose> = {}, dy = 4): Grid {
   const p: Pose = { r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean: 0, legs: 2, ...pose };
   const sprite = render(p, DEFAULT_COLORS, { survival: true });
   const g = blank();
@@ -120,7 +120,7 @@ function deo(x: number, pose: Partial<Pose> = {}, dy = 4): Grid {
 }
 
 // Props, each drawn on its own layer then outlined.
-function props(draw: (p: ReturnType<typeof painter>) => void, withOutline = true): Grid {
+export function props(draw: (p: ReturnType<typeof painter>) => void, withOutline = true): Grid {
   const g = blank();
   draw(painter(g));
   return withOutline ? outline(g) : g;

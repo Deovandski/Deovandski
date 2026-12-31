@@ -8,7 +8,8 @@
  *
  * The site on the screen is any page of this same website (another site's can't be reached by the drawn mouse). Links,
  * buttons, menus, checkboxes, lists and text fields work; its :hover styles follow the drawn pointer. Its window can be
- * minimized and closed, and the Start menu turns the PC off. The page isn't fetched until the PC is turned on.
+ * minimized and closed, and the Start menu turns the PC off. The page isn't fetched until the PC is turned on. A link that
+ * asks for a new tab (target="_blank") to a page of this website gets one in the PC's own browser (#719), up to four.
  *
  * Reusable on purpose: it imports only pixel-deo/sprite.ts and old-pc/, from this folder; safe to use several times on a page.
  * Its styles are inline (every class starts with pc__), so only a page that shows the PC downloads them.
@@ -16,8 +17,11 @@
  *   <OldPc src="/old-blog/" name="My old blog" address="http://deovandski.herokuapp.com" saveKey="old-pc" />
  *
  * Props:
- *   src      the page to show. Same website.
+ *   src      the page to show. Same website. It opens by itself once the PC is on.
  *   name     what its icon and its Start menu line say.
+ *   more     more icons for the desktop and the Start menu: { src, name, icon, address, direct, hreflang }[], like a folder of
+ *            pictures (PictureFolder.astro). One window: opening one puts it in place of the other.
+ *   hreflang the page's language when it's never translated ('en'), so translated pages still open it.
  *   address  what the address bar shows before the page's own path. Default: none, just the path.
  *   os       the operating system. Default "Miku OS".
  *   user     who logs in. Default "Deo".
@@ -39,22 +43,30 @@
  */
 import { DEFAULT_COLORS, GW, render } from './pixel-deo/sprite';
 
-interface Props {
+interface Program {
   src: string;
   name: string;
+  icon?: string;
   address?: string;
+  direct?: string;
+  hreflang?: string;
+}
+interface Props extends Program {
+  more?: Program[];
   os?: string;
   user?: string;
   brand?: string;
   bios?: string[];
   label?: string;
-  direct?: string;
   saveKey?: string;
 }
 const {
   src,
   name,
+  icon = '🌐',
   address = '',
+  hreflang,
+  more = [],
   os = 'Miku OS',
   user = 'Deo',
   brand = 'DEOTRON',
@@ -78,6 +90,7 @@ const {
   direct = 'Open this website without the PC',
   saveKey = '',
 } = Astro.props;
+const programs: Program[] = [{ src, name, icon, address, direct, hreflang }, ...more];
 const strings: Record<string, string> = {
   off: 'Press the power button on the PC to turn it on.',
   bios: 'It’s starting. Old PCs take their time.',
@@ -85,8 +98,10 @@ const strings: Record<string, string> = {
   login: `Logging in to ${os}.`,
   hint: 'Drag the mouse on the desk to move the pointer. Press its left button to click and roll its wheel to scroll.',
   glass: 'No touching the glass! Use the mouse on the desk.',
+  desktop: 'That’s the desktop. Press an icon to open it.',
   type: 'Type away: the keyboard is yours.',
   tab: 'That link opened in a new tab.',
+  closeTab: 'Close tab',
   bye: `${os} is shutting down.`,
   soundOn: 'Sound: on',
   soundOff: 'Sound: off',
@@ -108,11 +123,11 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
   .reduce((all, [c, d]) => all.set(c, (all.get(c) ?? '') + d), new Map<string, string>());
 ---
 
-<section class="pc" data-pc data-stage="off" data-src={src} data-address={address} data-save-key={saveKey} aria-label={label}>
+<section class="pc" data-pc data-stage="off" data-save-key={saveKey} aria-label={label}>
   <div class="pc__strings" hidden data-llms-skip>
     {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
   </div>
-  <a class="pc__direct" href={src} hreflang="en">{direct}</a>
+  {programs.map((p) => <a class="pc__direct" href={p.src} hreflang={p.hreflang} data-program={p.address ?? ''}>{p.direct ?? p.name}</a>)}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="pc-logo" viewBox="0 0 64 64">
       <path fill="#39c5bb" d="M15 14C2 19-1 42 6 62c3-8 9-11 9-20 0-8-1-15 3-20zM49 14c13 5 16 28 9 48-3-8-9-11-9-20 0-8 1-15-3-20z"></path>
@@ -130,7 +145,7 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
         <div class="pc__screen" data-screen>
           <div class="pc__view" data-view>
             <div class="pc__desktop" data-desktop hidden>
-              <button type="button" class="pc__icon" data-act="open"><b aria-hidden="true">🌐</b><span>{name}</span></button>
+              {programs.map((p, i) => <button type="button" class="pc__icon" data-act="open" data-n={i}><b aria-hidden="true">{p.icon}</b><span>{p.name}</span></button>)}
             </div>
             <div class="pc__browser" data-browser hidden>
               <div class="pc__title">
@@ -138,6 +153,7 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
                 <button type="button" data-act="minimize" aria-label="Minimize">_</button>
                 <button type="button" data-act="close" aria-label="Close">×</button>
               </div>
+              <div class="pc__tabs" data-tabs hidden></div>
               <div class="pc__bar">
                 <button type="button" data-act="back" aria-label="Back" disabled>◀</button>
                 <button type="button" data-act="forward" aria-label="Forward" disabled>▶</button>
@@ -158,7 +174,7 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
             </div>
             <div class="pc__startmenu" data-startmenu hidden>
               <p><svg class="pc__avatar" aria-hidden="true"><use href="#pc-face"></use></svg><span translate="no">{user}</span></p>
-              <button type="button" data-act="open">🌐 {name}</button>
+              {programs.map((p, i) => <button type="button" data-act="open" data-n={i}><b aria-hidden="true">{p.icon}</b><span>{p.name}</span></button>)}
               <button type="button" data-act="shutdown">⏻ Turn off computer</button>
             </div>
             <div class="pc__menu" data-menu hidden>
@@ -299,7 +315,7 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
     position: absolute;
     inset: 0 0 30px;
     display: grid;
-    grid-template: 26px 32px 1fr / 1fr 18px;
+    grid-template: 26px auto 32px 1fr / 1fr 18px;
     background: #ece9d8;
   }
   .pc__browser.is-opening {
@@ -367,6 +383,10 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
   .pc__desktop {
     position: absolute;
     inset: 0;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 16px;
     background:
       radial-gradient(90px 22px at 22% 20%, rgba(255, 255, 255, 0.85), transparent 72%),
       radial-gradient(130px 26px at 70% 14%, rgba(255, 255, 255, 0.8), transparent 72%),
@@ -376,9 +396,7 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
       linear-gradient(#1a8fb0, #7fe0dd 68%);
   }
   .pc__view .pc__icon {
-    position: absolute;
-    left: 16px;
-    top: 16px;
+    align-content: start;
     width: 86px;
     padding: 6px 4px;
     border: 1px solid transparent;
@@ -466,7 +484,9 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
     font-weight: 700;
   }
   .pc__view .pc__startmenu button {
+    grid-auto-flow: column;
     justify-content: start;
+    gap: 7px;
     height: 38px;
     padding: 0 14px;
     border: 0;
@@ -648,8 +668,51 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
   .pc__view[data-narrow] .pc__pass {
     width: 104px;
   }
+  /* Its tabs, once there's more than one. */
+  .pc__tabs {
+    grid-area: 2 / 1 / auto / -1;
+    display: flex;
+    gap: 2px;
+    padding: 3px 4px 0;
+    background: #b9d9d6;
+  }
+  .pc__tab {
+    display: flex;
+    flex: 0 1 190px;
+    min-width: 0;
+    height: 23px;
+    border: 1px solid #7f9c99;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: #d5e4e1;
+    overflow: hidden;
+  }
+  .pc__tab.is-current {
+    background: #ece9d8;
+    font-weight: 700;
+  }
+  .pc__view .pc__tab button {
+    display: block;
+    flex: 1;
+    overflow: hidden;
+    padding: 0 7px;
+    border: 0;
+    background: none;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pc__view .pc__tab [data-act='closetab'] {
+    flex: 0 0 24px;
+    padding: 0;
+    font-size: 16px;
+    text-align: center;
+  }
+  .pc__view .pc__tab .is-over {
+    background: #fff;
+  }
   .pc__bar {
-    grid-column: 1 / -1;
+    grid-area: 3 / 1 / auto / -1;
     display: flex;
     gap: 3px;
     padding: 3px 8px;
@@ -669,12 +732,14 @@ const face = render({ r: { hand: [4, 10] }, l: { hand: [-4, 10] }, hip: 0, lean:
     white-space: nowrap;
   }
   .pc__view iframe {
+    grid-area: 4 / 1;
     width: 100%;
     height: 100%;
     border: 0;
     background: #fff;
   }
   .pc__scroll {
+    grid-area: 4 / 2;
     display: grid;
     grid-template-rows: 18px 1fr 18px;
     min-height: 0;

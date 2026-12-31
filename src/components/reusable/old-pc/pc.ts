@@ -11,6 +11,7 @@ type FrameWindow = Window & typeof globalThis & { pcPage?: PcPage };
 const TAP = 6; // px a press may wander and still count as a press
 const WIDE = [800, 600];
 const NARROW = [420, 315]; // a phone: fewer, bigger letters
+const MOST_TABS = 4;
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
 export function start(root: HTMLElement) {
@@ -21,10 +22,18 @@ export function start(root: HTMLElement) {
   const layers = [menu, startMenu, taskbar, browser, desktop]; // front to back
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const noises = new Noises();
-  const frame = $<HTMLIFrameElement>('frame');
+  const main = $<HTMLIFrameElement>('frame');
+  let frame = main; // the page in front: the program's own, or one of the tabs its links opened
   const pointer = $<SVGElement>('pointer');
   const cord = $<SVGPathElement>('cord');
-  const acts = [...view.querySelectorAll<HTMLElement>('[data-act]')];
+  // What it can open: the page's address, in the visitor's language when it has one, and what the address bar puts in front.
+  const programs = [...root.querySelectorAll<HTMLAnchorElement>('[data-program]')].map((link, n) => ({
+    src: link.href,
+    address: link.dataset.program!,
+    name: desktop.querySelector(`[data-n="${n}"] span`)!.textContent!,
+  }));
+  let program = programs[0];
+  let acts = [...view.querySelectorAll<HTMLElement>('[data-act]')];
   const part = (name: string) => mouse.querySelector<HTMLElement>(`[data-part="${name}"]`)!;
   const say = (key: string) => (hint.textContent = root.querySelector(`[data-k="${key}"]`)?.textContent ?? '');
 
@@ -121,11 +130,12 @@ export function start(root: HTMLElement) {
     if (!d) return;
     const p = page();
     $('title').textContent = d.title;
-    $('address-bar').textContent = (root.dataset.address ?? '') + (p?.address ?? win()!.location.pathname);
+    $('address-bar').textContent = (frame === main ? program.address : '') + (p?.address ?? win()!.location.pathname);
     for (const a of acts as HTMLButtonElement[]) {
       if (a.dataset.act === 'back') a.disabled = p ? !p.canBack : false;
       if (a.dataset.act === 'forward') a.disabled = p ? !p.canForward : false;
     }
+    drawTabs();
     bars();
     hover();
   };
@@ -137,11 +147,11 @@ export function start(root: HTMLElement) {
     bars();
     hover();
   };
-  const act = (name?: string) => {
+  const act = (name?: string, n = 0) => {
     startMenu.hidden = name !== 'start' || !startMenu.hidden;
     startButton.setAttribute('aria-expanded', String(!startMenu.hidden));
     menu.hidden = true;
-    if (name === 'open') open();
+    if (name === 'open') open(programs[n]);
     if (name === 'minimize') put(true);
     if (name === 'close') put(false);
     if (name === 'task') browser.hidden ? show() : put(true);
@@ -149,7 +159,10 @@ export function start(root: HTMLElement) {
     const screenful = frame.clientHeight * 0.85;
     if (name === 'back') page() ? page()!.back() : win()?.history.back();
     if (name === 'forward') page() ? page()!.forward() : win()?.history.forward();
-    if (name === 'home') page() ? page()!.home() : win()?.location.assign(root.dataset.src!);
+    if (name === 'tab') select(tabs[n].frame);
+    if (name === 'closetab') closeTab(n);
+    if (name === 'home') select(main); // the home page is in the first tab
+    if (name === 'home') page() ? page()!.home() : win()?.location.assign(program.src);
     if (name === 'up') roll(-90);
     if (name === 'down') roll(90);
     if (name === 'track') {
@@ -161,7 +174,85 @@ export function start(root: HTMLElement) {
     }
   };
   // Keyboard and screen reader presses land on the real buttons.
-  for (const a of acts) a.addEventListener('click', () => act(a.dataset.act));
+  view.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLElement>('[data-act]');
+    if (a) act(a.dataset.act, Number(a.dataset.n ?? 0));
+  });
+
+  // ---------------------------------------------------------------- its tabs
+
+  const strip = $('tabs');
+  type Tab = { frame: HTMLIFrameElement; label: HTMLElement };
+  const label = () => {
+    const el = document.createElement('span');
+    el.className = 'pc__tab';
+    for (const name of ['tab', 'closetab']) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.act = name;
+      el.append(button);
+    }
+    const x = el.lastElementChild!;
+    x.textContent = '×';
+    x.setAttribute('aria-label', root.querySelector('[data-k="closeTab"]')!.textContent!);
+    return el;
+  };
+  const tabs: Tab[] = [{ frame: main, label: label() }];
+  tabs[0].label.lastElementChild!.remove(); // the window's own × closes that one
+  const drawTabs = () => {
+    strip.hidden = tabs.length < 2;
+    tabs.forEach((tab, n) => {
+      if (tab.label.parentNode !== strip) strip.append(tab.label);
+      tab.label.classList.toggle('is-current', tab.frame === frame);
+      const [open, close] = tab.label.children as unknown as HTMLElement[];
+      open.dataset.n = String(n);
+      open.setAttribute('aria-pressed', String(tab.frame === frame));
+      open.textContent = tab.frame.contentDocument?.title || '…';
+      if (close) close.dataset.n = String(n);
+    });
+    acts = [...view.querySelectorAll<HTMLElement>('[data-act]')];
+  };
+  const select = (next: HTMLIFrameElement) => {
+    if (next === frame) return;
+    win()?.dispatchEvent(new Event('pc:sleep'));
+    closeList();
+    const typing = document.activeElement === frame;
+    frame = next;
+    for (const tab of tabs) tab.frame.hidden = tab.frame !== frame;
+    disk(400);
+    read();
+    // Whoever walked into the page with the keyboard goes on from the tab they're on now.
+    if (typing) strip.querySelector<HTMLElement>('.is-current button')!.focus({ preventScroll: true });
+  };
+  const closeTab = (n: number) => {
+    const [tab] = tabs.splice(n, 1);
+    const focused = tab.label.contains(document.activeElement);
+    if (tab.frame === frame) select(tabs[n - 1].frame);
+    tab.frame.remove();
+    tab.label.remove();
+    drawTabs();
+    if (focused) (strip.hidden ? mouse : strip.querySelector<HTMLElement>('.is-current button')!).focus({ preventScroll: true });
+    bars();
+  };
+  const closeTabs = () => {
+    while (tabs.length > 1) closeTab(tabs.length - 1);
+  };
+  const openTab = (address: string) => {
+    let tab = tabs.find((t) => t.frame !== main && t.frame.src === address);
+    if (!tab) {
+      if (tabs.length === MOST_TABS) closeTab(1);
+      const page = document.createElement('iframe');
+      page.title = main.title;
+      page.hidden = true;
+      page.src = address;
+      tab = { frame: page, label: label() };
+      tabs.push(tab);
+      watch(page);
+      main.after(page);
+    }
+    select(tab.frame);
+    say('tab');
+  };
 
   // ---------------------------------------------------------------- the browser's window
 
@@ -181,22 +272,33 @@ export function start(root: HTMLElement) {
     task.hidden = !keep;
     task.setAttribute('aria-pressed', 'false');
     closeList();
-    if (!keep) unload();
+    if (!keep) {
+      closeTabs();
+      unload();
+    }
+    say('desktop');
     hover();
   };
-  const open = () => {
-    if (!browser.hidden) return;
+  const open = (next: typeof program) => {
+    if (next === program && !browser.hidden) return select(main);
     disk(900);
-    if (task.hidden) load();
+    if (next !== program || task.hidden) {
+      win()?.dispatchEvent(new Event('pc:sleep'));
+      closeTabs();
+      closeList();
+      program = next;
+      load();
+    }
     show();
   };
   browser.addEventListener('animationend', hover); // it's at its real size now
   // Replacing the address leaves nothing in the visitor's own Back button.
   const load = () => {
-    if (!frame.src) frame.src = root.dataset.src!;
-    else win()?.location.replace(new URL(root.dataset.src!, location.href).href);
+    task.textContent = main.title = program.name;
+    if (!main.src) main.src = program.src;
+    else main.contentWindow?.location.replace(program.src);
   };
-  const unload = () => frame.src && win()?.location.replace('about:blank');
+  const unload = () => main.src && main.contentWindow?.location.replace('about:blank');
 
   /** The page's own :hover rules, again for the drawn pointer. */
   const hoverRules = (d: Document) => {
@@ -215,22 +317,31 @@ export function start(root: HTMLElement) {
       }
     }
   };
-  frame.addEventListener('load', () => {
-    const d = doc();
-    if (!d || win()!.location.href === 'about:blank') return;
-    const style = d.createElement('style');
-    style.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}.pc-list{position:absolute;z-index:9999;box-sizing:border-box;overflow:auto;border:1px solid #333;background:#fff;color:#111;font:15px/1.2 Tahoma,Verdana,sans-serif}.pc-list div{padding:6px 10px}.pc-list .pc-hover{background:#0a246a;color:#fff}';
-    d.head.append(style);
-    hoverRules(d);
-    win()!.addEventListener('pc:page', () => {
-      disk(350);
-      closeList();
+  const watch = (box: HTMLIFrameElement) =>
+    box.addEventListener('load', () => {
+      const inside = box.contentWindow as FrameWindow;
+      const d = inside.document;
+      if (!d?.body || inside.location.href === 'about:blank') return;
+      const style = d.createElement('style');
+      style.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}.pc-list{position:absolute;z-index:9999;box-sizing:border-box;overflow:auto;border:1px solid #333;background:#fff;color:#111;font:15px/1.2 Tahoma,Verdana,sans-serif}.pc-list div{padding:6px 10px}.pc-list .pc-hover{background:#0a246a;color:#fff}';
+      d.head.append(style);
+      hoverRules(d);
+      inside.addEventListener('pc:page', () => {
+        disk(350);
+        closeList();
+        read();
+      });
+      inside.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[target="_blank"]');
+        if (!a || e.defaultPrevented || a.origin !== location.origin) return;
+        e.preventDefault();
+        openTab(a.href);
+      });
+      inside.addEventListener('scroll', bars, { passive: true });
+      new inside.ResizeObserver(bars).observe(d.body);
       read();
     });
-    win()!.addEventListener('scroll', bars, { passive: true });
-    new (win()!.ResizeObserver)(bars).observe(d.body);
-    read();
-  });
+  watch(main);
 
   /** A list opens as part of the page: the browser's own would open outside the monitor. */
   const openList = (select: HTMLSelectElement) => {
@@ -280,7 +391,7 @@ export function start(root: HTMLElement) {
     }
     if (button) {
       flash(button);
-      if (!(button as HTMLButtonElement).disabled) act(button.dataset.act);
+      if (!(button as HTMLButtonElement).disabled) act(button.dataset.act, Number(button.dataset.n ?? 0));
       return hover();
     }
     act();
@@ -440,6 +551,7 @@ export function start(root: HTMLElement) {
 
     // About 4 seconds: Miku OS loads, and the page behind it.
     stage('splash');
+    program = programs[0];
     load();
     if (!(await wait(4100, mine))) return;
 
@@ -468,6 +580,7 @@ export function start(root: HTMLElement) {
     busyUntil = 0;
     root.classList.remove('is-reading');
     win()?.dispatchEvent(new Event('pc:sleep'));
+    closeTabs();
     unload();
     for (const el of [desktop, browser, taskbar, startMenu, menu, task]) el.hidden = true;
     closeList();

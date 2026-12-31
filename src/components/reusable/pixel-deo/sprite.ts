@@ -22,7 +22,8 @@ export type Arm = { hand: [number, number]; elbow?: [number, number]; point?: bo
 // A pose: arms, hip shift, head lean, leg spread, whether we see the back (the turn), a bob up or down;
 // kick: which leg (1 right, -1 left) swings out and up; toe: up on the toes (the body rises);
 // look: the eyes glance left (-1) or right (1); grin: a wide, toothy smile;
-// shrug: shoulders up, brows raised, mouth pulled to one side (#618).
+// shrug: shoulders up, brows raised, mouth pulled to one side (#618);
+// eyes: 'x' crossed out (dead) or 'shut' (at peace), for DeadDeo (#719).
 export type Pose = {
   r: Arm;
   l: Arm;
@@ -36,6 +37,7 @@ export type Pose = {
   look?: number;
   grin?: boolean;
   shrug?: boolean;
+  eyes?: 'x' | 'shut';
 };
 export const GW = 40;
 export const GH = 54;
@@ -120,9 +122,11 @@ export function render(pose: Pose, c: Colors, opts: { survival?: boolean; mitre?
       const half = 5 + Math.sin(k * Math.PI) * 1.6;
       for (let x = Math.round(cx - half + hip * k); x <= Math.round(cx + half + hip * k); x++) set(x, y, c.skin);
     }
-    set(cx + Math.round(hip * 0.6), top + 9, '#c99a7c'); // belly button
-    set(cx - 3, top + 3, '#c99a7c'); // a hint of chest
-    set(cx + 3, top + 3, '#c99a7c');
+    if (!pose.back) {
+      set(cx + Math.round(hip * 0.6), top + 9, '#c99a7c'); // belly button
+      set(cx - 3, top + 3, '#c99a7c'); // a hint of chest
+      set(cx + 3, top + 3, '#c99a7c');
+    }
     const lx = cx + Math.round(hip * 0.9);
     const ly = 36 + bob;
     ellipse(lx, ly + 2, 3, 3, LEAF);
@@ -194,11 +198,16 @@ export function render(pose: Pose, c: Colors, opts: { survival?: boolean; mitre?
       rect(hx - 2, hy + 5, 3, 1, '#b24a3a');
       set(hx + 1, hy + 4, '#b24a3a');
     } else rect(hx - 1, hy + 5, 3, 1, '#b24a3a');
-    rect(hx - 4 + look, hy, 2, 2, '#1b1b1b');
-    rect(hx + 3 + look, hy, 2, 2, '#1b1b1b');
+    for (const ex of [hx - 4 + look, hx + 3 + look]) {
+      if (pose.eyes === 'x') for (const [dx, dy] of [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]]) set(ex + dx, hy + dy, '#1b1b1b');
+      else if (pose.eyes === 'shut') rect(ex - 1, hy + 1, 3, 1, '#1b1b1b');
+      else rect(ex, hy, 2, 2, '#1b1b1b');
+    }
     const brow = hy - (pose.shrug ? 3 : 2);
-    rect(hx - 5, brow, 3, 1, c.beard);
-    rect(hx + 3, brow, 3, 1, c.beard);
+    if (pose.eyes !== 'x') {
+      rect(hx - 5, brow, 3, 1, c.beard);
+      rect(hx + 3, brow, 3, 1, c.beard);
+    }
   }
   if (opts.mitre) {
     // Papal mitre: a tall pointed hat, gold band down the middle and across, a gold rim.

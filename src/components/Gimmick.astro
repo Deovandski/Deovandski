@@ -231,7 +231,7 @@ const dishes =
 }
 {id === 'terminal-typer' && <TerminalTyper words={[...typingWords.husbandoutworld, ...typingWords.deovandski]} saveKey="terminal-typer" />}
 {/* My old blog (#711): the 2016 site, src/pages/old-blog.astro, on an old PC that boots Miku OS first. The address is the one it lived at. */}
-{id === 'old-blog' && <OldPc src={url('/old-blog/')} name="My old blog" address="http://deovandski.herokuapp.com" direct="Open my old blog without the PC" saveKey="old-pc" />}
+{id === 'old-blog' && <OldPc src={url('/old-blog/')} name="My old blog" address="http://deovandski.herokuapp.com" direct="Open my old blog without the PC" hreflang="en" more={[{ src: url('/old-pc/pictures/'), name: 'Pictures', icon: '📁', address: 'C:\\Deo\\My Pictures', direct: 'Open the pictures without the PC' }]} saveKey="old-pc" />}
 {id === 'tattoo-skin' && <DrawingPad label="Practice skin. Draw a tattoo on it with the tattoo pen." />}
 {
   id === 'vhs-pile' && (
