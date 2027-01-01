@@ -25,7 +25,7 @@ also what `/code-review` and Code Review check (`REVIEW.md` sends them here and 
 - **Pictures:** every `<img>` that isn't in the first screen gets `loading="lazy"` (Astro's `<Image>` does it by default;
   don't override it with `eager` inside a tab). Make a copy of an image with `document.createElement('img')` and set
   `loading` before `src`; `cloneNode` copies `src` first and downloads at once (`ThemeGallery`). SVG `<image>` never lazy-loads:
-  give it `data-href` and set `href` when it's on screen (`GymFacet`).
+  give it `data-href` and set `href` when it's on screen (`MovementFacet`).
 - **Data:** more than a few KB of JSON doesn't go in an HTML attribute (it's copied into every language). Serve it from an
   endpoint in `src/pages/*.json.ts` and fetch it when needed (`world.json`, `places.json`, `anime-duels.json`, `github-stats.json`). When the game works with
   no signal, name the file in `data-offline-src`: the offline worker then saves it with the page (`public/sw.js`, #628).

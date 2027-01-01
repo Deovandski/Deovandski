@@ -40,8 +40,8 @@ A night belongs to the day you wake up. Times, checked against the November 2026
 per day; steps and zone minutes are per minute in UTC (the script adds them up by day in `America/Chicago`, or
 `BIOMARKERS_TZ`); a sleep with a `+00:00` offset is already in local time (2023 to mid 2025), any other offset means UTC.
 
-**Body fat** isn't in the lab: the script writes one average per year to `content/gym/body-fat.json`, and the Gym tab
-draws it under the weight chart. Weight stays the Gym tab's own hand-written table.
+**Body fat** isn't in the lab: the script writes one average per year to `content/gym/body-fat.json`, and the Movement tab
+draws it under the weight chart. Weight stays the Movement tab's own hand-written table.
 
 ## Updating it
 

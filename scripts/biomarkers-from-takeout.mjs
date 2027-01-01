@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the Biomarker Lab's data (content/biomarkers/daily.json) and the Gym tab's yearly body fat
+// Builds the Biomarker Lab's data (content/biomarkers/daily.json) and the Movement tab's yearly body fat
 // (content/gym/body-fat.json) from a Google Takeout export of Google Health. See content/biomarkers/README.md.
 //
 //   node scripts/biomarkers-from-takeout.mjs ~/Downloads/Takeout [more folders…]
@@ -13,7 +13,7 @@
 // skin temperature, stress score, sleep (minutes, bedtime, score, deep, REM), steps, active
 // zone minutes, and minutes of exercise by kind (walk, bike, cardio machine, run, strength, other) from the watch's
 // exercise log. Dates and numbers only: no places (the exercise log's location_metadata column is never read). Weight and body fat stay out of daily.json; body fat leaves the
-// script only as one average per year, for the Gym chart.
+// script only as one average per year, for the Movement chart.
 //
 // Times, checked against the November 2026 export:
 //   - Daily summaries (resting heart rate, HRV, …) are one row per day, stamped "YYYY-MM-DDT00:00:00Z": that date is the day.
@@ -45,7 +45,7 @@ const PER_MINUTE = { Steps: ['steps', 'steps'], 'Active Zone Minutes': ['azm', '
 const READ = new Set([...Object.keys(DAILY), ...Object.keys(PER_MINUTE), 'Body Fat']);
 const FILES = [/^Stress Score\.csv$/i, /^UserSleeps_.*\.csv$/i, /^UserSleepScores_.*\.csv$/i, /^UserExercises_.*\.csv$/i];
 
-// Exercise kinds, from the log's activity_name. Bike rides count as "bike" only when logged (TRACKER), as on the Cycling
+// Exercise kinds, from the log's activity_name. Bike rides count as "bike" only when logged (TRACKER), as on the Movement
 // tab: the ones the watch caught on its own were mostly Peeta's stroller or the elliptical, so they're "other".
 // Sessions under 10 minutes or over 6 hours (a log left running) don't count.
 function exerciseKind(name, logType) {

@@ -12,7 +12,7 @@ ADHD scores high on novelty seeking, autism scores lower, and people with both l
 
 ## Coping
 
-With all the masking neurodivergent people do, something has to give to deal with the anxiety and the energy drain. I never had a chemical addiction, but I did fall into eating disorders, as you can see in my Gym facet. While I kept focusing on that, another coping mechanism developed: lust. This facet is here because I acknowledge its nature: the natural side, but also what happened in 2026, when I went as far as pleasing and being pleased by six women at the same time...
+With all the masking neurodivergent people do, something has to give to deal with the anxiety and the energy drain. I never had a chemical addiction, but I did fall into eating disorders, as you can see in my Movement facet. While I kept focusing on that, another coping mechanism developed: lust. This facet is here because I acknowledge its nature: the natural side, but also what happened in 2026, when I went as far as pleasing and being pleased by six women at the same time...
 
 So my best guess is that you have to pay attention to why you crave something, and learn whether you're masking, and by how much.
 

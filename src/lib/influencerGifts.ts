@@ -1,6 +1,6 @@
 // Gifts from "Influencer Deo" (#579): the old social videos Deo resurfaced as unlisted YouTube videos, one list for
 // every place that shows them. Each tab that holds one reads it from here (the "A gift from “Influencer Deo”" sections
-// on Author, Fishing, 初音ミク, Painting/Drawing and Theater & Opera › Participated, the Ridin' with Peeta Short on Cycling, the Singapore flight on
+// on Author, Fishing, 初音ミク, Painting/Drawing and Theater & Opera › Participated, the Ridin' with Peeta Short on Movement, the Singapore flight on
 // Aviation), and the Influencer tab's "Gifts from Influencer Deo" lists them all with the tab each lives on.
 //
 //   id      the YouTube id (youtube.com/shorts/<id> or youtu.be/<id>).
@@ -36,8 +36,8 @@ export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
   {
     id: 'Ez7ppSYdJmI',
     title: "Ridin' with Peeta",
-    facet: 'cycling',
-    hash: '#cycling-peeta',
+    facet: 'movement',
+    hash: '#movement-peeta',
     short: true,
     ratio: '1:1',
   },

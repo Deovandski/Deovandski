@@ -171,7 +171,7 @@ const { label = 'Photo' } = Astro.props;
         const d = el.dataset;
         return { el, full: d.full!, alt: d.alt ?? '', date: d.date, dateLabel: d.dateLabel, caption: d.caption };
       }
-      // A link: an HTML <a>, or an SVG <a> (like the Gym timeline's photo pins, #328), whose .href isn't a string.
+      // A link: an HTML <a>, or an SVG <a> (like the Movement timeline's photo pins, #328), whose .href isn't a string.
       if (el.matches('a')) {
         const img = el.querySelector('img');
         const full = new URL(el.getAttribute('href') ?? '', location.href).href;

@@ -1,4 +1,4 @@
-<!-- Cycling tab. Plain Markdown; edit and push. The numbers and the planet come from rides.json and estimated.md. -->
+<!-- The Movement tab's cycling section. Plain Markdown; edit and push. The numbers and the planet come from rides.json and estimated.md. -->
 
 ## Why it's in Philosophy
 

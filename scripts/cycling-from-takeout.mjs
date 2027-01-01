@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds content/cycling/rides.json (the Cycling tab's ride log) from a Google Takeout export of Google Health (the
+// Builds content/cycling/rides.json (the Movement tab's ride log) from a Google Takeout export of Google Health (the
 // app that used to be Fitbit) and, if it's there, Google Fit. See content/cycling/README.md for how to get the export.
 //
 //   node scripts/cycling-from-takeout.mjs ~/Downloads/Takeout [more folders…]
@@ -19,7 +19,7 @@
 // A ride with no distance at all (most auto-detected ones: no GPS) gets one estimated from its time, at the median speed
 // of the rides that were measured; it's marked "estimated": true.
 //
-// Auto-detected rides are written with "how": "auto". The Cycling tab doesn't count them as rides (most were Peeta's
+// Auto-detected rides are written with "how": "auto". The Movement tab doesn't count them as rides (most were Peeta's
 // stroller or the elliptical); it only counts them in its "Ridin' with Peeta" section.
 //
 // Privacy: rides.json keeps each ride's day, start hour, minutes, distance, kind, and the watch's summary numbers (average

@@ -1,12 +1,15 @@
 ---
 import { Content as Story } from '../../content/cycling/story.md';
+import Gimmick from './Gimmick.astro';
 import YouTube from './reusable/YouTube.astro';
 import { influencerVideo } from '../lib/influencerGifts';
 import PhotoGrid from './reusable/PhotoGrid.astro';
 import { loadGallery } from '../lib/gallery';
 
-// ---- data: src/lib/cycling.ts (rides.json, estimated.md, cities.json), shared with the tab's ▶ Play map ----
-import { log, MILE, estimates, rides, caught, caughtHours, outdoor, guessed, guessedKm, estimatedKm, totalKm, star, places, totalMi, passed, ahead, EARTH_MI } from '../lib/cycling';
+// The cycling part of the Movement tab (its own tab until Gym and Cycling became one). The planet shows right away, next to the
+// ride numbers, instead of behind ▶ Play (`inText` in src/lib/gimmicks.ts).
+// ---- data: src/lib/cycling.ts (rides.json, estimated.md, cities.json), shared with the planet ----
+import { log, MILE, estimates, rides, caught, caughtHours, outdoor, guessed, guessedKm, estimatedKm, totalKm, star, places, totalMi, passed, ahead } from '../lib/cycling';
 import type { Ride } from '../lib/cycling';
 
 const hours = rides.reduce((s, r) => s + r.minutes, 0) / 60;
@@ -35,34 +38,37 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
 ---
 
 <div class="cycling">
-  <!-- See-also lines (#499): first, since the tab opens with its map, not a story. -->
-  <slot />
-  <section class="cycling__world" aria-labelledby="cycling-world">
-    <h2 id="cycling-world">Around the World in 80 Gears</h2>
-    <p class="cycling__lap">
-      {n0.format(totalMi)} mi{star} on the bike: <strong>{n1.format((totalMi / EARTH_MI) * 100)}%</strong> of the way around the world.
-      Press <strong>▶ Play</strong> to ride it on the map.
-    </p>
-    {
-      totalMi > 0 && (passed || ahead) && (
-        <p class="cycling__compare">
-          {passed && <>That's farther than {places.start.name} to {passed.label} ({n0.format(passed.distance)} mi as the crow flies). </>}
-          {ahead && <>Next stop: {ahead.label}, {n0.format(ahead.distance - totalMi)} mi to go.</>}
-        </p>
-      )
-    }
+  <section class="cycling__world" aria-labelledby="movement-cycling">
+    <h2 id="movement-cycling">Around the World in 80 Gears</h2>
+    <div class="cycling__ride">
+      <Gimmick id="around-the-world" />
+      <div>
+        {
+          totalMi > 0 && (passed || ahead) && (
+            <p class="cycling__compare">
+              {passed && <>That's farther than {places.start.name} to {passed.label} ({n0.format(passed.distance)} mi as the crow flies). </>}
+              {ahead && <>Next stop: {ahead.label}, {n0.format(ahead.distance - totalMi)} mi to go.</>}
+            </p>
+          )
+        }
+        {
+          rides.length > 0 && (
+            <dl class="cycling__stats">
+              <div><dt>Rides</dt><dd>{n0.format(rides.length)}</dd></div>
+              <div><dt>Distance</dt><dd>{n0.format(totalKm / MILE)} mi{star} <span>({n0.format(totalKm)} km)</span></dd></div>
+              <div><dt>In the saddle</dt><dd>{n1.format(hours)} h</dd></div>
+              {longest && <div><dt>Longest ride</dt><dd>{n1.format(longest.km / MILE)} mi <span>({usDate(longest.date)})</span></dd></div>}
+              {mountain > 0 && <div><dt>Mountain rides</dt><dd>{n0.format(mountain)}</dd></div>}
+            </dl>
+          )
+        }
+      </div>
+    </div>
     {
       rides.length === 0 && estimates.length === 0 ? (
         <p class="cycling__empty">The ride log is on its way: it comes from my Google Health export.</p>
       ) : (
         <>
-          <dl class="cycling__stats">
-            <div><dt>Rides</dt><dd>{n0.format(rides.length)}</dd></div>
-            <div><dt>Distance</dt><dd>{n0.format(totalKm / MILE)} mi{star} <span>({n0.format(totalKm)} km)</span></dd></div>
-            <div><dt>In the saddle</dt><dd>{n1.format(hours)} h</dd></div>
-            {longest && <div><dt>Longest ride</dt><dd>{n1.format(longest.km / MILE)} mi <span>({usDate(longest.date)})</span></dd></div>}
-            {mountain > 0 && <div><dt>Mountain rides</dt><dd>{n0.format(mountain)}</dd></div>}
-          </dl>
           {
             years.length > 1 && (
               <ul class="cycling__years" aria-label="Distance by year">
@@ -88,8 +94,8 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
   </section>
   {
     caught.length > 0 && (
-      <section class="cycling__peeta" aria-labelledby="cycling-peeta">
-        <h2 id="cycling-peeta">Ridin' with Peeta</h2>
+      <section class="cycling__peeta" aria-labelledby="movement-peeta">
+        <h2 id="movement-peeta">Ridin' with Peeta</h2>
         <p>
           My watch logged {n0.format(caught.length)} more "bike rides" on its own ({n0.format(caughtHours)} hours of them). Most of those
           were me pushing my cat, Peeta, in his stroller, or me on the elliptical when it's too cold outside, so
@@ -104,17 +110,25 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
 </div>
 
 <style>
-  .cycling { max-width: 52rem; }
-  .cycling__lap { font-weight: 700; }
+  .cycling { --cycling-measure: 52rem; }
+  .cycling__peeta,
+  .cycling__story { max-width: var(--cycling-measure); }
   .cycling h2,
   .cycling :global(h2) {
+    scroll-margin-top: 6rem;
     font-size: var(--step-2);
     color: var(--text);
     margin: 2.4em 0 0.6em;
     padding-top: 1.1em;
     border-top: 1px solid rgba(225, 40, 133, 0.35);
   }
-  .cycling__world h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+  /* The planet with its numbers next to it, or under it on phones and narrow screens. The years go below both. */
+  .cycling__world { container-type: inline-size; }
+  .cycling__ride { display: grid; gap: 1.25rem 2.5rem; align-items: start; }
+  .cycling__ride > * { min-width: 0; }
+  @container (min-width: 56rem) {
+    .cycling__ride { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  }
   .cycling__compare { margin: 0.35rem 0 0; color: var(--text); }
   .cycling__empty,
   .cycling__foot { color: var(--muted); font-size: var(--step--1); margin: 0.5rem 0 0; }
@@ -133,7 +147,7 @@ const mtb = loadGallery('content/cycling/mountain-biking', 'Mountain biking');
   .cycling__stats dt { color: var(--muted); font-size: var(--step--1); }
   .cycling__stats dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); color: var(--text); }
   .cycling__stats dd span { display: block; font-family: inherit; font-weight: 400; font-size: var(--step--1); color: var(--muted); }
-  .cycling__years { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+  .cycling__years { list-style: none; max-width: var(--cycling-measure); margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
   .cycling__years li { display: grid; grid-template-columns: 3.5rem 1fr 5.5rem; align-items: center; gap: 0.6rem; }
   .cycling__year { color: var(--muted); font-variant-numeric: tabular-nums; }
   .cycling__bars { display: flex; gap: 2px; }
