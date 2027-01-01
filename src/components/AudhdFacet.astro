@@ -6,6 +6,7 @@ import FacetLink from './FacetLink.astro';
 import { PERSONAL_EMAIL } from '../lib/contact';
 import { Content as Why } from '../../content/audhd/why.md';
 import { Content as Loop } from '../../content/audhd/loop.md';
+import { Content as AfterTheMask } from '../../content/audhd/after-the-mask.md';
 import { Content as CozyCap } from '../../content/audhd/cozy-cap.md';
 import { Content as Research } from '../../content/audhd/research.md';
 import { Content as Researchers } from '../../content/audhd/researchers.md';
@@ -78,6 +79,11 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
     <Loop />
   </section>
 
+  <section class="audhd__prose">
+    <h2 id="audhd-after">After the mask</h2>
+    <AfterTheMask />
+  </section>
+
   <section>
     <h2 id="audhd-patches">The patches</h2>
     <p>What keeps the system running.</p>
@@ -111,7 +117,7 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
     </ul>
   </section>
 
-  <section class="audhd__research">
+  <section class="audhd__prose">
     <h2 id="audhd-research">What the research says</h2>
     <Research />
   </section>
@@ -162,9 +168,9 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
   .audhd__patches li { padding: 1rem 1.1rem 1.1rem; border: 1px solid rgba(190, 200, 209, 0.22); border-radius: 16px; }
   .audhd__patches p { margin-bottom: 0.6rem; }
 
-  .audhd__research :global(h3) { margin-top: 1.5rem; }
-  .audhd__research :global(ul), .audhd__invite :global(ul) { max-width: var(--measure); padding-inline-start: 1.25rem; list-style: disc; }
-  .audhd__research :global(li + li), .audhd__invite :global(li + li) { margin-top: 0.4rem; }
+  .audhd__prose :global(h3) { margin-top: 1.5rem; }
+  .audhd__prose :global(ul), .audhd__invite :global(ul) { max-width: var(--measure); padding-inline-start: 1.25rem; list-style: disc; }
+  .audhd__prose :global(li + li), .audhd__invite :global(li + li) { margin-top: 0.4rem; }
 
   .audhd__invite { padding: 1.5rem; border: 2px solid var(--teal); border-radius: 20px; background: rgba(57, 197, 187, 0.07); }
   .audhd__email {
