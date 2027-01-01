@@ -49,15 +49,15 @@ The health numbers come from Deo's Google Health export, refreshed about once a 
 
 The Foodie tab (Explorer) shows eating out, from Deo's Google Maps reviews. `npm run foodie -- <Takeout folder>`
 (`scripts/foodie.mjs`) reads a Takeout with **Maps** and **Maps (your places)** and writes `content/foodie/reviews.json`;
-`content/foodie/profile.json` (his Local Guide level, points, contributions and views, and his profile link) and
-`content/foodie/top10.json` (his top 10 places) are written by hand. `src/lib/foodie.ts` is the one source for the tab
-(`FoodieFacet.astro`, with the reusable `DotMap`, `Receipt` and `PlateRings`).
+`content/foodie/profile.json` (his Local Guide level, points, contributions and views, and his profile link) is written by
+hand. `src/lib/foodie.ts` is the one source for the tab (`FoodieFacet.astro`, with the reusable `DotMap`, `Receipt` and
+`PlateRings`).
 
 - **Food only:** a review counts as food when Google's restaurant questions came with it (a Food rating, a Meal type or an
   Order type); hotels answer "Rooms" instead.
-- **No names but the top 10:** the pull never keeps place names, review text, addresses, links, the photos or where they
-  were taken, the Saved lists or "My labeled places" (home). Only `top10.json` names places, and its section stays
-  hidden while it's empty.
+- **No names at all:** the pull never keeps place names, review text, addresses, links, the photos or where they were
+  taken, the Saved lists or "My labeled places" (home). There's no top 10 either (Deo, #708: "People can just go to my GMaps
+  profile and lurk there").
 - **The map's one exception to "no places"** (Deo, #456): each food review keeps its place's position rounded to about
   1 km, drawn as a nameless dot. Nothing on the map can be pressed.
 - **Views:** the tab shows his profile's number (`profile.json`), not the export's photo-view sum, which runs a bit lower.

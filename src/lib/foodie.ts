@@ -1,10 +1,8 @@
-// The Foodie tab's numbers (#456), worked out once at build time from three files:
+// The Foodie tab's numbers (#456), worked out once at build time from two files:
 //   content/foodie/reviews.json  the data pull (`npm run foodie -- <Takeout folder>`): food reviews, no names or text
 //   content/foodie/profile.json  his Google Maps profile numbers, typed in by hand
-//   content/foodie/top10.json    his top 10 places, by hand (the only places named on the site; hidden while empty)
 import reviews from '../../content/foodie/reviews.json';
 import profile from '../../content/foodie/profile.json';
-import top10 from '../../content/foodie/top10.json';
 
 type Review = (typeof reviews.food)[number];
 const food: Review[] = reviews.food;
@@ -35,7 +33,6 @@ const countries = new Set(food.map((r) => r.country).filter(Boolean));
 export const foodie = {
   pulled: reviews.pulled,
   profile,
-  top10: top10.places as { name: string; city?: string; why?: string }[],
   reviews: reviews.reviews, // { all, food }
   photos: reviews.photos, // { count, views } from the export
   countries: countries.size,

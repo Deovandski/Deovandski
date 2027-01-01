@@ -13,8 +13,8 @@
 //     tab's map;
 //   - the number of Maps photos and videos, and the sum of their views.
 // What it never keeps: place names, review text, addresses, Google Maps links, the photos or their positions, the
-// "Saved" lists, "My labeled places" (home), or anything about other people. Only Deo's top 10 places are named on the
-// site, and those come from content/foodie/top10.json, written by hand.
+// "Saved" lists, "My labeled places" (home), or anything about other people. The site names no
+// place at all: whoever wants names finds them on Deo's Google Maps profile (#708).
 import fs from 'node:fs';
 import path from 'node:path';
 

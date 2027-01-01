@@ -1,6 +1,6 @@
 ---
 // The Foodie tab (#456): eating out, from Deo's Google Maps reviews. Every number comes from src/lib/foodie.ts (the
-// data pull plus his typed-in profile). Only his top 10 places are ever named; the map shows dots, nothing to press.
+// data pull plus his typed-in profile). No place is ever named (#708); the map shows dots, nothing to press.
 // Cooking (making it at home) and this tab link to each other.
 import DotMap from './reusable/DotMap.astro';
 import Receipt from './reusable/Receipt.astro';
@@ -37,7 +37,7 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
     <h3 id="foodie-map-title">Where I've eaten</h3>
     <p class="foodie-note">
       {foodie.reviews.food} food reviews in {foodie.countries} countries, {span}. A dot per place, bigger where I've reviewed more than one
-      nearby. No names here: those are only for my top 10.
+      nearby. No names here: for those, go lurk on my Google Maps profile.
     </p>
     <DotMap points={foodie.points} label={`World map: ${foodie.points.length} places I've reviewed on Google Maps, in ${foodie.countries} countries`} />
   </section>
@@ -83,24 +83,6 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
       />
     </section>
   </div>
-
-  {
-    foodie.top10.length > 0 && (
-      <section class="foodie-top" aria-labelledby="foodie-top-title">
-        <h3 id="foodie-top-title">My top {foodie.top10.length}</h3>
-        <ol>
-          {foodie.top10.map((t) => (
-            <li>
-              <strong>{t.name}</strong>
-              {t.city && <span class="foodie-top__city"> · {t.city}</span>}
-              {t.why && <p>{t.why}</p>}
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
-
 </div>
 
 <style>
@@ -193,18 +175,6 @@ const span = foodie.first === foodie.last ? foodie.first : `${foodie.first}–${
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     align-items: start;
-  }
-  .foodie-top ol {
-    margin: 0;
-    padding-inline-start: 1.4rem;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .foodie-top p {
-    margin: 0.15rem 0 0;
-  }
-  .foodie-top__city {
-    color: var(--muted, #9aa6b8);
   }
   @media (max-width: 760px) {
     .foodie-pair {
