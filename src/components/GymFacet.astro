@@ -48,6 +48,14 @@ const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.year).toFixed(1)},${y(p
 // Label only the start, the lowest point and the latest point.
 const lowest = points.reduce((a, b) => (b.weight < a.weight ? b : a));
 const labeled = new Set([points[0].year, lowest.year, points[points.length - 1].year]);
+// The latest label sits left of its dot. When the line climbs to that dot, the left side holds the line and the year
+// before's photo, so the label goes under the dot instead, up to the chart's right edge.
+const endsOnRise = points[points.length - 1].weight > points[points.length - 2].weight;
+const labelAt = (p: { year: number; px: number; py: number; above: boolean }) => {
+  if (p.year !== y1) return { x: p.px + 10, y: p.py + (p.above ? 18 : -12), anchor: 'start' };
+  if (endsOnRise && p.above) return { x: W - 2, y: p.py + 24, anchor: 'end' };
+  return { x: p.px - 10, y: p.py + (p.above ? 18 : -12), anchor: 'end' };
+};
 
 // Portrait photo pins with rounded corners, in the photos' 3:4-ish shape.
 const PIN_W = 34, PIN_H = 44, PIN_RX = 6;
@@ -155,7 +163,7 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
             <circle class="hit" cx={p.px} cy={p.py} r="16" />
             <circle class="dot" cx={p.px} cy={p.py} r="5" />
             {labeled.has(p.year) && (
-              <text class="value" x={p.year === y1 ? p.px - 10 : p.px + 10} text-anchor={p.year === y1 ? 'end' : 'start'} y={p.py + (p.above ? 18 : -12)}>{p.weight} lb</text>
+              <text class="value" x={labelAt(p).x} text-anchor={labelAt(p).anchor} y={labelAt(p).y}>{p.weight} lb</text>
             )}
           </g>
         ))}
