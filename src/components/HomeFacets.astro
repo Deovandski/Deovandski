@@ -1371,7 +1371,7 @@ const { only } = Astro.props;
     <GimmickPlay tab="dnd" />
     <LinksMenu id="dnd-links" toggle="external" items={[{ links: dndLinks }]} />
     <TabFacets from="dnd" />
-    <Sections data={dnd} id="dnd" slots={1} empty="D&D adventures are on their way." photoAlt={(t) => `Party art for D&D ${t}`} />
+    <Sections data={dnd} id="dnd" slots={1} hideEmpty empty="D&D adventures are on their way." photoAlt={(t) => `Party art for D&D ${t}`} />
   </Fragment>
       ) : (
         <PanelLink id="dnd" />
