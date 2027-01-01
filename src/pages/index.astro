@@ -69,8 +69,10 @@ const hypeComments = [
   .hero {
     display: grid;
     gap: 1.25rem;
-    padding-block: 1.5rem 3rem;
+    padding-block: 0 3rem;
   }
+  /* The animation starts right under the header, with no gap: the other pages keep their room there. */
+  :global(main.site-main:has(> .hero)) { padding-top: 0; }
   /* The hero runs the page's full width (#536): the King fishing in the middle, the strips of photos on both sides of him (one row under him on phones). */
   .king { width: 100%; }
   :global(.sinoi-alert) { margin: -1.5rem 0 2rem; }
