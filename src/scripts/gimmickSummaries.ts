@@ -53,6 +53,7 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
     ),
   'temple-keeper': (el) => fromSave(el, 'temple-keeper', (s) => s.best),
   concentration: (el) => fromSave(el, 'memory-match', (s) => s.wins),
+  'brain-chemistry': (el) => fromSave(el, 'brain-chemistry', (s) => s.best),
   'bomb-deck': (el) => fromSave(el, 'bomb-deck', (s) => s.best),
   'stage-fright-karaoke': (el) =>
     fromSave(el, 'stage-karaoke', (s) =>
