@@ -1,6 +1,8 @@
 <!doctype html>
 <!-- The picture shown when a link to the site is shared (#619): public/link-preview.jpg, 1200 x 630.
-     To change it: edit this page, then run `npm run link-preview` (after npm install; it needs Chrome).
+     To change it: edit this page, then run `npm run link-preview` (after npm install; it needs Chrome). SCENE is filled in
+     by it: the home page's own fishing Deo (src/components/reusable/fishing-deo/), five screen pixels to a game pixel.
+     The line under the name is the site's description too (SITE_DESCRIPTION in src/lib/site.ts): change both.
      Keep it under 300 KB (WhatsApp skips bigger ones). Shared links keep the old picture
      for a while: LinkedIn's Post Inspector (linkedin.com/post-inspector) fetches the new one. -->
 <html lang="en">
@@ -9,6 +11,7 @@
   <style>
     @font-face { font-family: M; font-weight: 800; src: url(../node_modules/@fontsource/m-plus-rounded-1c/files/m-plus-rounded-1c-latin-800-normal.woff2); }
     @font-face { font-family: A; src: url(../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2); }
+    @font-face { font-family: A; font-weight: 700; src: url(../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2); }
     * { box-sizing: border-box; margin: 0; }
     body {
       position: relative; width: 1200px; height: 630px; overflow: hidden; color: #e6edf3;
@@ -19,17 +22,21 @@
         radial-gradient(1.5px 1.5px at 220px 130px, #fff, transparent), radial-gradient(1.5px 1.5px at 445px 470px, #fff, transparent),
         radial-gradient(700px 420px at 0 0, rgba(57, 197, 187, .2), transparent 70%), linear-gradient(#070b1f, #0e1636);
     }
-    img { position: absolute; right: -96px; top: 0; height: 630px; -webkit-mask-image: linear-gradient(90deg, transparent 3%, #000 27%); mask-image: linear-gradient(90deg, transparent 3%, #000 27%); }
+    .scene { position: absolute; right: 0; top: 0; width: 740px; height: 630px; image-rendering: pixelated; -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%); mask-image: linear-gradient(90deg, transparent, #000 20%); }
+    .bubble { position: absolute; left: 640px; top: 196px; padding: 8px 24px 10px; border: 5px solid #262b44; background: #f4f4f4; color: #262b44; font: 700 36px/1.25 A; }
+    .bubble::before, .bubble::after { content: ''; position: absolute; left: 50px; top: 100%; border: solid transparent; border-width: 24px 16px 0; border-top-color: #262b44; }
+    .bubble::after { left: 56px; top: calc(100% - 2px); border-width: 17px 10px 0; border-top-color: #f4f4f4; }
     .words { position: absolute; left: 64px; top: 0; height: 630px; width: 460px; display: flex; flex-direction: column; justify-content: center; }
     h1 { font: 800 74px/1.05 M; letter-spacing: -.02em; color: #39c5bb; text-shadow: 0 2px 24px #070b1f; }
     p { margin-top: 20px; font: 34px/1.35 A; text-shadow: 0 1px 14px #070b1f; }
     .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, #39c5bb, #e12885); }
   </style>
   <body>
-    <img src="../src/assets/king-of-hues.jpg" alt="" />
+    <img class="scene" src="SCENE" alt="" />
+    <div class="bubble">Howdy there partner!</div>
     <div class="words">
       <h1>Deovandski</h1>
-      <p>Software, books,<br />travel and games.</p>
+      <p>AuDHD dev, author,<br />mentor and world traveler.</p>
     </div>
     <div class="bar"></div>
   </body>

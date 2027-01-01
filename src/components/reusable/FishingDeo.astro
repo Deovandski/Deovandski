@@ -1,0 +1,238 @@
+---
+/**
+ * FishingDeo: pixel Deo in his king's robes and crown hat, lying in a hammock on a pier at sunset with a rod in his
+ * hand. He says hello, dozes off, gets a bite, fights the fish, holds it up, lets it go and casts again (about 20
+ * seconds), with another fish each time. Made for the home page's hero.
+ *
+ * From Sinoi the Fisherman (Deovandski/Sinoi-the-fisherman): its Dev Mode opens on this pier (#622 there), drawn by
+ * game/scripts/ui/dev_mode_header.gd with menu/dev_pier.png, and its hammock came from this site's PixelHammock. Here
+ * the pier, the sunset and the fish are the game's own pictures (fishing-deo/pier.png, a cut of dev_pier.png, and
+ * fish.png, five fish of Sanbi Bay), and the hammock is the drawing PixelHammock uses (pixel-deo/hammock.ts).
+ *
+ * Reusable: copy this file, fishing-deo/, and pixel-deo/hammock.ts and png.ts. Several on a page work.
+ *
+ *   <FishingDeo label="Pixel Deo fishing from a hammock on a pier" hello="Howdy there partner!" cheer="huehuehue" />
+ *
+ * Props:
+ *   label     what's on screen, for screen readers.
+ *   hello     the words in his bubble while he waits for a bite. '' for none.
+ *   cheer     the words in his bubble while he holds a fish up (written as it is, never translated). '' for none.
+ *   frameMs   the time between two frames. Default 66 (15 a second, plenty for pixels this big).
+ *   paceFrom  an attribute on an element around it that holds its speed: 1 is normal, 0.12 slow, 0 stands still
+ *             (HeroCarousel's data-hc-pace). Default '' (always 1).
+ *
+ * It fills its parent's width, 144 x 125 in shape (--fishing-ratio). Every game pixel is a whole number of screen pixels,
+ * so the picture is always crisp: a narrower or wider frame shows a little less or more of the sea. Off screen or in a
+ * background browser tab it stands still. Reduced motion: one still picture, saying hello. Without JavaScript the same
+ * still picture shows (drawn by the build, in the page itself). Theme the bubble with --fishing-paper (#f4f4f4) and
+ * --fishing-ink (#262b44).
+ */
+import pierFile from './fishing-deo/pier.png?inline';
+import { DEO, VIEW } from './fishing-deo/scene';
+import { pierPixels, still } from './fishing-deo/still';
+
+interface Props {
+  label: string;
+  hello?: string;
+  cheer?: string;
+  frameMs?: number;
+  paceFrom?: string;
+}
+const { label, hello = '', cheer = '', frameMs = 66, paceFrom = '' } = Astro.props;
+const src = await still(await pierPixels(Buffer.from(pierFile.split(',')[1], 'base64')));
+// Where his hat is in the still picture, for the bubble. The script says it again for the size it draws.
+const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 2 };
+---
+
+<div
+  class="fishing"
+  data-fishing
+  data-frame-ms={frameMs}
+  data-pace-from={paceFrom}
+  style={`--hat-x:${((hat.x / VIEW.w) * 100).toFixed(2)}%;--hat-y:${((hat.y / VIEW.h) * 100).toFixed(2)}%`}
+>
+  <img class="fishing__still" src={src} alt={label} width={VIEW.w} height={VIEW.h} data-no-zoom />
+  <canvas class="fishing__canvas" aria-hidden="true"></canvas>
+  {hello && <span class="fishing__bubble" data-says="hello">{hello}</span>}
+  {cheer && <span class="fishing__bubble" data-says="cheer" translate="no" data-llms-skip hidden>{cheer}</span>}
+</div>
+
+<style>
+  .fishing {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--fishing-ratio, 144 / 125);
+    overflow: hidden;
+    background: #3a4466;
+  }
+  .fishing__still {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+    image-rendering: pixelated;
+  }
+  .fishing__canvas {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    image-rendering: pixelated;
+  }
+  .fishing__canvas:not([data-drawn]) { display: none; }
+  .fishing__bubble {
+    position: absolute;
+    left: calc(var(--hat-x) - 2.2em);
+    bottom: calc(var(--hat-y) + 0.75em);
+    max-width: 78%;
+    padding: 0.25em 0.75em 0.3em;
+    border: 0.14em solid var(--fishing-ink, #262b44);
+    background: var(--fishing-paper, #f4f4f4);
+    color: var(--fishing-ink, #262b44);
+    font-weight: 700;
+    font-size: clamp(1rem, 5cqi, 2rem);
+    line-height: 1.25;
+    text-align: center;
+  }
+  /* His bubble's tail: a dark triangle, and a light one over it that opens into the box. */
+  .fishing__bubble::before,
+  .fishing__bubble::after {
+    content: '';
+    position: absolute;
+    left: 1.5em;
+    top: 100%;
+    border: solid transparent;
+    border-width: 0.62em 0.42em 0;
+    border-top-color: var(--fishing-ink, #262b44);
+  }
+  .fishing__bubble::after {
+    left: 1.66em;
+    top: calc(100% - 0.06em);
+    border-width: 0.44em 0.26em 0;
+    border-top-color: var(--fishing-paper, #f4f4f4);
+  }
+  .fishing__bubble[hidden] { display: none; }
+</style>
+
+<script>
+  import pierFile from './fishing-deo/pier.png?inline';
+  import fishFile from './fishing-deo/fish.png?inline';
+  import { renderHammock } from './pixel-deo/hammock';
+  import { DEO, FISH, PIER, VIEW, sceneAt, type Dot } from './fishing-deo/scene';
+
+  const picture = async (src: string) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return img;
+  };
+
+  async function setup(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const bubbles = [...root.querySelectorAll<HTMLElement>('[data-says]')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frameMs = Number(root.dataset.frameMs) || 66;
+    const from = root.dataset.paceFrom ? root.closest<HTMLElement>(`[${root.dataset.paceFrom}]`) : null;
+    const [pier, fish] = await Promise.all([picture(pierFile), picture(fishFile)]);
+
+    // The hammock is drawn once for each way it can look.
+    const hammocks = new Map<string, HTMLCanvasElement>();
+    const hammock = (sway: number, awake: boolean) => {
+      const key = `${sway}${awake}`;
+      let drawn = hammocks.get(key);
+      if (!drawn) {
+        drawn = document.createElement('canvas');
+        [drawn.width, drawn.height] = [DEO.w, DEO.h];
+        const c = drawn.getContext('2d')!;
+        renderHammock({ sway, awake, posts: 'poles', rod: true }).forEach((row, y) =>
+          row.forEach((color, x) => {
+            if (!color) return;
+            c.fillStyle = color;
+            c.fillRect(x, y, 1, 1);
+          }),
+        );
+        hammocks.set(key, drawn);
+      }
+      return drawn;
+    };
+
+    let left = 0, top = 0, t = 1, seen = '', visible = false, timer = 0, before = 0;
+
+    // Whole screen pixels for every game pixel: the canvas covers the frame, and shows a little more or less of the sea.
+    function fit() {
+      const dpr = devicePixelRatio || 1;
+      const [w, h] = [root.clientWidth * dpr, root.clientHeight * dpr];
+      if (!w || !h) return;
+      const size = Math.max(1, Math.round(w / VIEW.w), Math.ceil(w / PIER.w), Math.ceil(h / PIER.h));
+      const [gw, gh] = [Math.min(PIER.w, Math.ceil(w / size)), Math.min(PIER.h, Math.ceil(h / size))];
+      [canvas.width, canvas.height] = [gw, gh];
+      canvas.style.width = `${(gw * size) / dpr}px`;
+      canvas.style.height = `${(gh * size) / dpr}px`;
+      left = Math.max(PIER.x, Math.min(PIER.x + PIER.w - gw, VIEW.mid - Math.floor(gw / 2)));
+      top = VIEW.bottom - gh;
+      root.style.setProperty('--hat-x', `${((DEO.x + 16 - left) * size) / dpr}px`);
+      root.style.setProperty('--hat-y', `${((VIEW.bottom - DEO.y - 2) * size) / dpr}px`);
+      seen = '';
+      paint();
+    }
+
+    function paint() {
+      const s = sceneAt(t);
+      const key = JSON.stringify(s);
+      if (key === seen) return; // nothing moved since the last frame
+      seen = key;
+      const dots = (list: Dot[]) => {
+        for (const [x, y, color] of list) {
+          ctx.fillStyle = color;
+          ctx.fillRect(x - left, y - top, 1, 1);
+        }
+      };
+      ctx.drawImage(pier, left - PIER.x, s.water * PIER.h + top - PIER.y, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+      dots(s.behind);
+      ctx.drawImage(hammock(s.sway, s.awake), DEO.x - left, DEO.y - top);
+      if (s.fish) {
+        ctx.save();
+        ctx.translate(Math.round(s.fish.x) - left, Math.round(s.fish.y) - top);
+        ctx.rotate({ right: 0, up: -Math.PI / 2, down: Math.PI / 2 }[s.fish.looks]);
+        ctx.drawImage(fish, s.fish.n * FISH.size, 0, FISH.size, FISH.size, -FISH.size / 2, -FISH.size / 2, FISH.size, FISH.size);
+        ctx.restore();
+      }
+      dots(s.front);
+      for (const b of bubbles) b.hidden = b.dataset.says !== s.says;
+      root.dataset.phase = s.phase;
+      canvas.dataset.drawn = '';
+    }
+
+    const pace = () => (calm || !visible || document.hidden ? 0 : from ? Number(from.getAttribute(root.dataset.paceFrom!)) : 1);
+    function tick() {
+      timer = 0;
+      const now = performance.now(), speed = pace();
+      if (!speed) return;
+      t += (Math.min(now - before, 250) / 1000) * speed;
+      before = now;
+      paint();
+      next(speed);
+    }
+    // Slowed down it needs fewer frames too.
+    const next = (speed: number) => (timer = window.setTimeout(() => requestAnimationFrame(tick), speed < 1 ? frameMs * 3 : frameMs));
+    function wake() {
+      if (timer || !pace()) return;
+      before = performance.now();
+      next(1);
+    }
+
+    new ResizeObserver(fit).observe(root);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      wake();
+    }).observe(root);
+    document.addEventListener('visibilitychange', wake);
+    if (from) new MutationObserver(wake).observe(from, { attributeFilter: [root.dataset.paceFrom!] });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-fishing]').forEach(setup);
+</script>

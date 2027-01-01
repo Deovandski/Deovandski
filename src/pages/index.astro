@@ -1,14 +1,14 @@
 ---
-import { Image } from 'astro:assets';
+import FishingDeo from '../components/reusable/FishingDeo.astro';
 import HeroCarousel from '../components/reusable/HeroCarousel.astro';
 import { MOTION, MOTION_EVENTS, PLAYING, TAB_OPEN } from '../lib/motion';
 import Base from '../layouts/Base.astro';
 import HomeFacets from '../components/HomeFacets.astro';
 import AlertLink from '../components/reusable/AlertLink.astro';
 import { SINOI_PLAY_URL } from '../lib/sinoi';
-import kingOfHues from '../assets/king-of-hues.jpg';
 import { heroPool } from '../lib/heroPhotos';
-// The hero's strip (#536, #542): a pool of photos from every tab that has some; one per tab shows, picked on each visit.
+import { HERO_ALT } from '../lib/site';
+// The hero's strips (#536, #542): a pool of photos from every tab that has some; one per tab shows, picked on each visit.
 const stripPhotos = await heroPool();
 // The easter egg's words (1 in 39): kept as written ("keep") except the one sentence.
 const hypeComments = [
@@ -34,7 +34,7 @@ const hypeComments = [
       <HeroCarousel
         photos={stripPhotos}
         perGroup={1}
-        ratio={kingOfHues.height / kingOfHues.width}
+        ratio={125 / 144}
         speed={MOTION.hero.stripSpeed}
         pulsesPerSecond={MOTION.hero.pulsesPerSecond}
         pulseSeconds={MOTION.hero.pulseSeconds}
@@ -50,14 +50,7 @@ const hypeComments = [
         slowPace={MOTION.tabOpenPace}
         recheckOn={MOTION_EVENTS}
       >
-      <Image
-        src={kingOfHues}
-        alt="Deo in a gold imperial dragon robe and crown on a throne at the Imperial City in Huế, flanked by two attendants in blue áo dài"
-        widths={[480, 760, 1120]}
-        sizes="(max-width: 640px) 50vw, 544px"
-        loading="eager"
-        fetchpriority="high"
-      />
+        <FishingDeo label={HERO_ALT} hello="Howdy there partner!" cheer="huehuehue" frameMs={MOTION.hero.fishingFrameMs} paceFrom="data-hc-pace" />
       </HeroCarousel>
       <figcaption>
         <strong>King of Hues.</strong> Crowned in Huế, fluent in <abbr title="How Brazilians laugh online">huehuehue</abbr>.
@@ -78,19 +71,10 @@ const hypeComments = [
     gap: 1.25rem;
     padding-block: 1.5rem 3rem;
   }
-  /* The hero runs the page's full width (#536): the King in the middle, the strip of photos behind him. */
+  /* The hero runs the page's full width (#536): the King fishing in the middle, the strips of photos on both sides of him. */
   .king { width: 100%; }
   :global(.sinoi-alert) { margin: -1.5rem 0 2rem; }
   .king { margin: 0; }
-  .king img {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    box-shadow:
-      0 0 0 1px rgba(57, 197, 187, 0.45),
-      0 0 60px rgba(57, 197, 187, 0.28),
-      0 30px 60px rgba(0, 0, 0, 0.5);
-  }
   .king figcaption {
     max-width: 46rem;
     margin: 0.75rem auto 0;
