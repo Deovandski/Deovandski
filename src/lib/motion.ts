@@ -26,16 +26,18 @@ export const MOTION = {
     meteorGapSpreadMs: 3500,
   },
 
-  /** The King of Hues hero on the home page (HeroCarousel). */
+  /** The King of Hues hero on the home page (HeroCarousel, with FishingDeo in the middle). */
   hero: {
-    /** How fast the photo strip slides, right to left, in CSS pixels a second (Deo, #536: 39). */
+    /** How fast the two photo strips slide, in CSS pixels a second (Deo, #536: 39). */
     stripSpeed: 39,
-    /** Light pulses sent up the traces into the King, per second (Deo, #536: 3). */
+    /** Light pulses sent along the traces to the King, per second (Deo, #536: 3). */
     pulsesPerSecond: 3,
     /** How long one pulse takes to travel its trace, in seconds. */
     pulseSeconds: 2.8,
     /** Traces on each side of the King. */
     tracesPerSide: 5,
+    /** Milliseconds between two frames of the King fishing (he keeps the strips' pace: slow with a tab open, still in a game). */
+    fishingFrameMs: 66,
     /** How often the hype comments roll their 1 in `eggOdds`, in milliseconds (3.9 s: about one show every 2½ minutes). */
     eggEveryMs: 3900,
     /** How long one comment takes to cross the hero, in seconds. */

@@ -36,7 +36,7 @@
   },
   "homepage": "https://github.com/Deovandski/deovandski#readme",
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/im-fell-english": "^5.3.1",
     "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "@fontsource/unifrakturmaguntia": "^5.3.1",
@@ -59,10 +59,10 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
-    "@emnapi/runtime": "2.0.0-beta.3",
+    "@emnapi/runtime": "2.0.0-rc.1",
     "@types/canvas-confetti": "^1.9.0",
     "@types/leaflet": "^1.9.23",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/topojson-client": "^3.1.5",
     "linkedom": "^0.18.15",
     "prettier": "^3.10.3",

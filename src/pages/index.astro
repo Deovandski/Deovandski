@@ -1,14 +1,14 @@
 ---
-import { Image } from 'astro:assets';
+import FishingDeo from '../components/reusable/FishingDeo.astro';
 import HeroCarousel from '../components/reusable/HeroCarousel.astro';
 import { MOTION, MOTION_EVENTS, PLAYING, TAB_OPEN } from '../lib/motion';
 import Base from '../layouts/Base.astro';
 import HomeFacets from '../components/HomeFacets.astro';
 import AlertLink from '../components/reusable/AlertLink.astro';
 import { SINOI_PLAY_URL } from '../lib/sinoi';
-import kingOfHues from '../assets/king-of-hues.jpg';
 import { heroPool } from '../lib/heroPhotos';
-// The hero's strip (#536, #542): a pool of photos from every tab that has some; one per tab shows, picked on each visit.
+import { HERO_ALT } from '../lib/site';
+// The hero's strips (#536, #542): a pool of photos from every tab that has some; one per tab shows, picked on each visit.
 const stripPhotos = await heroPool();
 // The easter egg's words (1 in 39): kept as written ("keep") except the one sentence.
 const hypeComments = [
@@ -34,7 +34,7 @@ const hypeComments = [
       <HeroCarousel
         photos={stripPhotos}
         perGroup={1}
-        ratio={kingOfHues.height / kingOfHues.width}
+        ratio={125 / 144}
         speed={MOTION.hero.stripSpeed}
         pulsesPerSecond={MOTION.hero.pulsesPerSecond}
         pulseSeconds={MOTION.hero.pulseSeconds}
@@ -50,18 +50,17 @@ const hypeComments = [
         slowPace={MOTION.tabOpenPace}
         recheckOn={MOTION_EVENTS}
       >
-      <Image
-        src={kingOfHues}
-        alt="Deo in a gold imperial dragon robe and crown on a throne at the Imperial City in Huế, flanked by two attendants in blue áo dài"
-        widths={[480, 760, 1120]}
-        sizes="(max-width: 640px) 50vw, 544px"
-        loading="eager"
-        fetchpriority="high"
-      />
+        <FishingDeo label={HERO_ALT} hello="Howdy there partner!" cheer="huehuehue" frameMs={MOTION.hero.fishingFrameMs} paceFrom="data-hc-pace" />
       </HeroCarousel>
       <figcaption>
-        <strong>King of Hues.</strong> Crowned in Huế, fluent in <abbr title="How Brazilians laugh online">huehuehue</abbr>.
-        <em>I take life as seriously as I laugh at how absurd, finite and fickle it all is.</em>
+        <!-- Just his title until it's pressed; then the words open below it. -->
+        <details>
+          <summary translate="no">
+            King of Hues
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </summary>
+          <p>Crowned in Huế, fluent in <abbr title="How Brazilians laugh online">huehuehue</abbr>. <em>I take life as seriously as I laugh at how absurd, finite and fickle it all is.</em></p>
+        </details>
       </figcaption>
     </figure>
   </section>
@@ -76,34 +75,47 @@ const hypeComments = [
   .hero {
     display: grid;
     gap: 1.25rem;
-    padding-block: 1.5rem 3rem;
+    padding-block: 0 3rem;
   }
-  /* The hero runs the page's full width (#536): the King in the middle, the strip of photos behind him. */
+  /* The animation starts right under the header, with no gap: the other pages keep their room there. */
+  :global(main.site-main:has(> .hero)) { padding-top: 0; }
+  /* The hero runs the page's full width (#536): the King fishing in the middle, the strips of photos on both sides of him (one row under him on phones). */
   .king { width: 100%; }
   :global(.sinoi-alert) { margin: -1.5rem 0 2rem; }
   .king { margin: 0; }
-  .king img {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    box-shadow:
-      0 0 0 1px rgba(57, 197, 187, 0.45),
-      0 0 60px rgba(57, 197, 187, 0.28),
-      0 30px 60px rgba(0, 0, 0, 0.5);
-  }
   .king figcaption {
     max-width: 46rem;
-    margin: 0.75rem auto 0;
+    margin: 0.25rem auto 0;
     color: var(--silver);
     font-size: var(--step--1);
   }
   .king abbr { text-decoration: underline dotted; cursor: help; }
-  .king figcaption strong {
+  /* His title sits centred under the picture, its arrow beside it, so the arrow doesn't push it off centre. */
+  .king summary {
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+    padding: 0.5rem 1.5rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
     font-family: var(--font-display);
     font-weight: 800;
     font-size: var(--step-0);
     color: var(--teal);
   }
+  .king summary::-webkit-details-marker { display: none; }
+  .king summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .king summary svg {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    transition: transform 0.2s;
+  }
+  .king details[open] summary svg { transform: rotate(180deg); }
+  .king details p { max-width: none; margin: 0.25rem 0 0; }
+  @media (prefers-reduced-motion: reduce) { .king summary svg { transition: none; } }
 
   @media (max-width: 820px) {
     .hero { padding-bottom: 2rem; }
