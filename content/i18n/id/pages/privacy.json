@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "jumlah kata per menit dan akurasi terbaik Mengetik ala hacker untuk 10, 20, dan 30 kata (<code>terminal-typer</code>);"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "sif terbaik Tunjuk dan sebut dan berapa sif yang sudah Anda mainkan (<code>shisa-kanko</code>);"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "hari-hari yang sudah Anda selesaikan di Kegilaan Sticky Note, sisa detik terbanyak di masing-masing hari, dan berapa kali Anda bermain (<code>sticky-notes</code>);"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "ronde terbaik Tebak makronya dan berapa ronde yang sudah Anda mainkan (<code>macro-guess</code>);"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>Statistik untuk nerd.</strong> Halaman debug (Pengaturan › DEBUG, <code>/debug/</code>) menampilkan apa yang diberitahukan peramban Anda kepada halaman tentang dirinya: peramban dan perangkat, layar, pemakaian penyimpanan, koneksi, waktu muat halaman. Halaman itu membacanya hanya untuk menampilkannya kepada Anda di sana. Tidak ada yang disimpan dan tidak ada yang dikirim ke mana pun; halaman itu hanya meminta berkas build (<code>stats.json</code>) dari situs web ini dan mengukur waktu tiga permintaan kecil kepadanya."
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>Video.</strong> Video YouTube yang disematkan tidak memuat apa pun dari YouTube sampai Anda menekan putar; setelah itu video diputar dari youtube-nocookie.com."
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "rentetan terbaik Deo vs Orang Banyak dan berapa kali Anda bermain (<code>deo-vs-crowd</code>);"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "botol emas Bateia (miligram, dulang, dan butiran yang sudah Anda dapatkan), perolehan terbaik Anda, dan apakah Anda mengizinkannya memakai gerakan ponsel (<code>bateia</code>; sensor gerak hanya dibaca selagi Anda mendulang, dan tidak ada yang dikirim);"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "berapa kali Anda melihat komentar heboh (“huehuehue”, “39!”) lewat di bawah King of Hues di bagian atas beranda, satu angka dan tidak ada yang lain (<code>hype-comments</code>);"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>Pelacak GitHub.</strong> Keempat pelacak GitHub langsung di halaman Pelacak (<code>/tracker/</code>, kartu GitHub) meminta repositori saya, build terbarunya di branch utama, issue dan pull request yang terbuka (milik bot GitHub Actions punya pelacak sendiri), serta branch beserta pull request dan jumlah commit yang menyertainya kepada API publik GitHub (<code>api.github.com</code>), langsung dari browser Anda, tetapi hanya saat Anda menekan Ambil Info Terbaru di sebuah pelacak. Sebelum itu, setiap pelacak menampilkan salinan data publik yang sama yang dibuat GitHub semalam untuk situs ini, dibaca dari situs web ini (<code>github-tracker.json</code>), jadi membukanya tidak meminta apa pun dari GitHub. Tautan Pelacak di header menunjukkan apakah ada repo saya yang build-nya gagal, dari berkas kecil di situs web ini (<code>github-builds.json</code>) yang dibaca saat halaman dibuka; itu juga tidak meminta apa pun dari GitHub. GitHub melihat permintaan itu seperti kunjungan mana pun ke github.com (alamat koneksi dan browser Anda); tidak ada hal lain yang dikirim, dan tidak ada yang disimpan."
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "bahwa tab Nafsu sudah menampilkan salah satu dari dua spanduknya kepada Anda, supaya keduanya tidak muncul lagi; tidak disebutkan yang mana (<code>lust-banner-seen</code>);"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "spanduk mana untuk membuka 10 dan 20 tab berbeda yang sudah Anda lihat, supaya masing-masing hanya muncul sekali; tidak pernah tab mana yang Anda buka (<code>facet-milestones</code>);"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "permainan terbaik Jinakkan dek, berapa dek yang sudah Anda habiskan, dan berapa kali Anda bermain (<code>bomb-deck</code>);"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>Pelacak Terjemahan.</strong> Kartu ketiga di halaman Pelacak menampilkan seberapa banyak dari setiap situs saya yang sudah diterjemahkan. Kartu itu terbuka dengan salinan yang dibuat semalam, dibaca dari situs web ini (<code>translation-tracker.json</code>). Hanya saat Anda menekan Ambil Info Terbaru miliknya, browser Anda meminta daftar repositori saya kepada API publik GitHub (<code>api.github.com</code>), lalu meminta berkas build publik (<code>stats.json</code>) kepada setiap situs web saya (di <code>deovandski.github.io</code>, husbandoutworld.com dan subdomainnya, serta situs ini). Mereka melihat permintaan itu seperti kunjungan mana pun; tidak ada hal lain yang dikirim, dan tidak ada yang disimpan."
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "Privasi | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "Situs web ini juga tersedia dalam bahasa lain. Versi-versi itu diterjemahkan lebih dulu oleh AI (Claude) dari teks asli bahasa Inggris dan menyatakannya dalam spanduk di bagian atas."
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "percobaan dan waktu terbaik Permainan Memori untuk setiap pengaturan, berapa kali Anda menang, dan pengaturan terakhir yang Anda pilih (<code>memory-match</code>);"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>Perlengkapan lapangan.</strong> Perlengkapan lapangan hanya membaca posisi Anda saat Anda menekan Cari posisi (atau Tandai di sini), dan kompasnya hanya setelah Anda menekan Mulai. Jika browser Anda membagikannya, perlengkapan ini menampilkan tingkat baterai, untuk menyarankan Hemat daya saat baterai lemah. Semua itu tidak dikirim ke mana pun, dan hanya tempat yang ditandai serta satu timer yang berjalan yang disimpan (di atas)."
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>Salinan offline.</strong> Supaya situs (dan aplikasinya, kalau Anda memasangnya) bisa dibuka tanpa koneksi, sebuah service worker menyimpan salinan beranda serta halaman Pelacak, kode QR, Playground, Panduan bertahan hidup, dan hemat daya Perlengkapan lapangan (dalam bahasa Inggris, dan dalam bahasa Anda saat Anda membaca halaman terjemahan), beserta gaya, skrip, dan fontnya, di Cache Storage browser Anda, juga berkas Penunjuk waktu (termasuk gambarnya) setelah Anda membukanya sekali. Foto galeri dan apa pun dari situs web lain tidak pernah disimpan. Salinan itu tetap berada di perangkat Anda."
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "pengaturan suara PC lama, nyala atau mati (<code>old-pc</code>; Blog lama saya di Playground);"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "Apa yang disimpan situs web ini di browser Anda, dan apa yang tidak pernah dilakukannya."
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "skor terbaik Karaoke Demam Panggung per lagu, tingkat kesulitan, dan kontrol, serta pengaturan suaranya (<code>stage-karaoke</code>; saat Anda bernyanyi ke mikrofon, suara Anda hanya didengarkan oleh browser untuk mencari nadanya: tidak pernah direkam, disimpan, atau dikirim);"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "kentang terakhir dari Bikin Kentang (setiap penggeser dan pilihan) beserta namanya (<code>spud-creator</code>; gambar yang Anda unduh dibuat di browser Anda dan tidak pernah diunggah);"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "hewan piksel (<code>pixel-pet:&lt;name&gt;</code>);"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "jumlah ikan yang tertangkap di Memancing di es, yang terbesar, serta tombol suara dan balik arah gulirnya (<code>ice-fishing</code>);"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>Pengaturan.</strong> Menu Pengaturan (roda gigi, kanan atas) menyimpan pilihan Bahasa, Ukuran teks, dan mode Vraki Anda di penyimpanan lokal browser, dengan nama <code>deovandski-site</code>, supaya tetap sama di setiap kunjungan."
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "Situs web ini tidak punya akun, iklan, analitik, maupun cookie. Situs ini tidak mengirim apa pun tentang Anda ke mana pun. Yang disimpannya ada di browser Anda sendiri. Pengaturan › Atur ulang total menghapus semuanya, begitu juga menghapus data situs."
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "Statistik untuk nerd (Pengaturan › DEBUG, <code>/debug/</code>) mendaftar semuanya, beserta apa yang disimpan browser ini untuk masing-masing."
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "tanggal Jam kematian, hanya jika Anda mencentang “Ingat jamku di perangkat ini” di ▶ Main pada tab Kematian. Jawaban Anda (tanggal lahir, merokok, berat badan, dan lainnya) tidak pernah disimpan atau dikirim: jamnya dihitung di browser Anda dan dilupakan saat Anda pergi (<code>death-clock</code>);"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>Penunjuk waktu.</strong> Jam saku #HusbandOutWorld (▶ Main di tab Penulis dan Playground) membaca jam perangkat Anda untuk menyalakan setengah timehunk saat ini, dan tidak ada yang lain. Tidak ada yang disimpan dan tidak ada yang dikirim. Berkasnya adalah salinan yang ada di situs web ini, jadi membukanya tidak meminta apa pun dari situs lain; hanya dua tautannya (Cara membaca penunjuk waktu, #HusbandOutWorld) yang menuju <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>."
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "skor dan peringkat terbaik Ritus Suci per jalur, serta pengaturan suaranya (<code>holy-rite</code>);"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>Sesi foto.</strong> Kamera di tab Fotografer hanya menyimpan foto yang Anda ambil di halaman yang terbuka, sampai Anda meninggalkannya. Menyimpan satu foto atau seluruh rol (.zip) mengunduhnya ke perangkat Anda. Tidak ada yang disimpan di browser atau dikirim ke mana pun."
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "ronde terbaik Apakah Deo mau makan? dan berapa ronde yang sudah Anda mainkan (<code>would-eat</code>);"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "rentetan terbaik sesuai irama di Saturday Night Fever per tarian dan tombol musiknya (<code>saturday-night-fever</code>);"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "jarak terjauh pesawat kertas (<code>paper-plane-best</code>);"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "Cek inspeksi di halaman Pelacak: waktu Anda mengubah setiap sakelar (pintu, kucing Peeta, oven, lampu, garasi, air), untuk hari ini dan 2 hari sebelumnya, satu simpanan per daftar periksa; hari yang lebih lama dihapus (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "bahwa aplikasi yang terpasang sudah menampilkan catatan “panduan bertahan hidup bisa dipakai offline” kepada Anda, supaya hanya muncul sekali (<code>survival-notice</code>)."
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>Blog lama saya.</strong> PC lama di Playground menampilkan situs web saya dari 2016, yang menyimpan videonya di YouTube, beberapa gambar di Imgur, dan satu salindia di Google Slides. Masing-masing hanya kotak polos sampai Anda menekannya, dan baru saat itulah browser Anda memintanya dari situs web tersebut. Yang Anda ketik di kalkulator lepas landas lama tetap di halaman dan hilang saat Anda pergi."
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "skor terbaik Whack-a-Miku (<code>whack-a-miku</code>);"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "skor mingguan terbaik Penjaga Kuil dan berapa minggu yang sudah Anda mainkan (<code>temple-keeper</code>; game ini membaca angka milik Lab Biomarker sendiri dan tidak menyimpan apa pun tentang tubuh Anda);"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "berapa kali Anda melihat Deo melintasi langit beranda sambil menunggangi bintang jatuh, satu angka dan tidak ada yang lain (<code>shooting-deo</code>);"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "ronde yang dimenangkan dan dikalahkan di Dino Ambush (<code>dino-ambush</code>);"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>Game.</strong> Game di balik ▶ Main menyimpan hal-hal yang layak disimpan (skor terbaik, kemajuan, pengaturannya sendiri) di penyimpanan lokal, hanya di browser ini: tidak pernah di cookie, tidak pernah dikirim ke mana pun. Saat ini berupa:"
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "skor terbaik Deo pernah ke mana saja? (<code>where-was-deo</code>);"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "tempat-tempat yang ditandai di Perlengkapan lapangan (sampai tiga, beserta posisinya, yang tidak pernah meninggalkan perangkat Anda) dan satu timer yang berjalan (<code>field-kit</code>; simpanannya sama di mana pun perlengkapan dibuka: ▶ Main di Berkemah/Mendaki, Playground, panduan bertahan hidup dan halaman hemat dayanya);"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "kebun bola (<code>balls-farm</code>);"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "nilai terbaik per telur di Masak telur yang sempurna dan pengaturan suaranya (<code>perfect-egg</code>);"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>Dari mana Anda datang.</strong> Tautan dengan <code>?src=…</code> (seperti <code>?src=LinkedIn</code>) diingat selama kunjungan di penyimpanan sesi (<code>src</code>), supaya halaman bisa menampilkan atau menyembunyikan beberapa hal untuk pengunjung itu. Tautan itu dilupakan saat Anda menutup tab."
+ }
+}

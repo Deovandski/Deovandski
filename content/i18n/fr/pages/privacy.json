@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "le meilleur nombre de mots par minute et la meilleure précision de Tape comme un hacker pour 10, 20 et 30 mots (<code>terminal-typer</code>) ;"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "le meilleur service de Pointer et annoncer et le nombre de services joués (<code>shisa-kanko</code>) ;"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "les journées que vous avez réussies dans Folie des post-it, le plus de secondes d’avance pour chacune et le nombre de parties jouées (<code>sticky-notes</code>) ;"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "la meilleure manche de Devine les macros et le nombre de manches jouées (<code>macro-guess</code>) ;"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>Statistiques pour les geeks.</strong> La page de débogage (Paramètres › DEBUG, <code>/debug/</code>) montre ce que votre navigateur dit de lui-même à la page : navigateur et appareil, écran, stockage utilisé, connexion, temps de chargement de la page. Elle ne lit cela que pour vous le montrer sur cette page. Rien n’est enregistré et rien n’est envoyé où que ce soit ; la page demande seulement à ce site son fichier de build (<code>stats.json</code>) et chronomètre trois petites requêtes vers lui."
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>Vidéos.</strong> Les vidéos YouTube intégrées ne chargent rien depuis YouTube tant que vous n’avez pas lancé la lecture ; elles sont alors lues depuis youtube-nocookie.com."
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "la meilleure série de Deo contre la foule et le nombre de parties jouées (<code>deo-vs-crowd</code>) ;"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "la fiole d’or de Bateia (les milligrammes, les batées et les points que vous avez récoltés), votre meilleure récupération et si vous la laissez utiliser les mouvements de votre téléphone (<code>bateia</code> ; les capteurs de mouvement ne sont lus que pendant que vous orpaillez, et rien n’est envoyé) ;"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "combien de fois vous avez vu les commentaires survoltés (« huehuehue », « 39! ») défiler sous le King of Hues en haut de la page d’accueil, un nombre et rien d’autre (<code>hype-comments</code>) ;"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>Suivis GitHub.</strong> Les quatre suivis GitHub en direct de la page Suivi (<code>/tracker/</code>, la carte GitHub) demandent à l’API publique de GitHub (<code>api.github.com</code>) mes dépôts, leurs derniers builds sur la branche principale, leurs issues et pull requests ouvertes (celles du bot GitHub Actions ont leur propre suivi), et leurs branches avec les pull requests et les nombres de commits qui vont avec, directement depuis votre navigateur, mais seulement quand vous appuyez sur Récupérer les dernières infos dans un suivi. Avant cela, chaque suivi montre une copie des mêmes données publiques que GitHub a préparée pendant la nuit pour ce site, lue sur ce site (<code>github-tracker.json</code>), donc l’ouvrir ne demande rien à GitHub. Le lien Suivi de l’en-tête indique si l’un de mes dépôts a un build en échec, à partir d’un petit fichier de ce site (<code>github-builds.json</code>), lu à l’ouverture d’une page ; cela ne demande rien à GitHub non plus. GitHub voit ces requêtes comme n’importe quelle visite sur github.com (l’adresse de votre connexion et votre navigateur) ; rien d’autre n’est envoyé, et rien n’est enregistré."
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "que l’onglet Luxure vous a déjà montré l’une de ses deux bannières, pour qu’aucune ne revienne ; sans dire laquelle (<code>lust-banner-seen</code>) ;"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "lesquelles des bannières pour l’ouverture de 10 et 20 onglets différents vous avez déjà vues, pour que chacune ne s’affiche qu’une fois ; jamais quels onglets vous avez ouverts (<code>facet-milestones</code>) ;"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "la meilleure partie de Désamorce le paquet, le nombre de paquets que vous avez vidés et le nombre de parties jouées (<code>bomb-deck</code>) ;"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>Suivis des traductions.</strong> La troisième carte de la page Suivi montre quelle part de chacun de mes sites est traduite. Elle s’ouvre sur une copie faite pendant la nuit, lue sur ce site (<code>translation-tracker.json</code>). C’est seulement quand vous appuyez sur son bouton Récupérer les dernières infos que votre navigateur demande à l’API publique de GitHub (<code>api.github.com</code>) la liste de mes dépôts, puis à chacun de mes sites (sur <code>deovandski.github.io</code>, husbandoutworld.com et ses sous-domaines, et celui-ci) son fichier de build public (<code>stats.json</code>). Ils voient ces requêtes comme n’importe quelle visite ; rien d’autre n’est envoyé, et rien n’est enregistré."
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "Confidentialité | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "Le site est aussi proposé dans d’autres langues. Ces versions ont été traduites à l’avance par une IA (Claude) à partir de l’original anglais, et un bandeau en haut de page l’indique."
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "les meilleurs essais et le meilleur temps du Jeu des paires pour chaque réglage, le nombre de parties gagnées et les derniers réglages choisis (<code>memory-match</code>) ;"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>Kit de terrain.</strong> Le Kit de terrain ne lit votre position que lorsque vous appuyez sur Obtenir la position (ou Repérer ici), et la boussole seulement après un appui sur Commencer. Quand votre navigateur le communique, le kit affiche le niveau de la batterie, pour proposer l’Économie d’énergie quand il est bas. Rien de tout cela n’est envoyé où que ce soit, et seuls les endroits marqués et un minuteur en cours sont enregistrés (voir plus haut)."
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>Copies hors connexion.</strong> Pour que le site (et l’application, si vous l’installez) s’ouvre sans connexion, un service worker enregistre dans le Cache Storage de votre navigateur des copies de la page d’accueil et des pages Suivi, QR code, Playground, Guide de survie et économie d’énergie du Kit de terrain (en anglais, et dans votre langue quand vous lisez une page traduite), avec leurs styles, leurs scripts et leurs polices, ainsi que les fichiers du Garde-temps (image comprise) une fois que vous l’avez ouvert. Les photos de la galerie et tout ce qui vient d’autres sites ne sont jamais enregistrés. Les copies restent sur votre appareil."
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "le réglage du son du vieux PC, activé ou non (<code>old-pc</code> ; Mon ancien blog sur le Playground) ;"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "Ce que ce site conserve dans votre navigateur, et ce qu’il ne fait jamais."
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "le meilleur score du Karaoké du trac par chanson, difficulté et commande, et son réglage du son (<code>stage-karaoke</code> ; quand vous chantez dans le micro, votre voix n’est écoutée que par votre navigateur pour en trouver la hauteur : elle n’est jamais enregistrée, conservée ni envoyée) ;"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "la dernière patate de Crée ta patate (chaque curseur et chaque choix) et son nom (<code>spud-creator</code> ; l’image que vous téléchargez est fabriquée dans votre navigateur et n’est jamais mise en ligne) ;"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "les animaux en pixels (<code>pixel-pet:&lt;name&gt;</code>) ;"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "le nombre de poissons attrapés à la Pêche blanche, le plus gros, et ses boutons de son et d’inversion du défilement (<code>ice-fishing</code>) ;"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>Paramètres.</strong> Le menu Paramètres (l’engrenage, en haut à droite) enregistre vos choix de Langue, de Taille du texte et de mode Vraki dans le stockage local de votre navigateur, sous <code>deovandski-site</code>, pour qu’ils restent d’une visite à l’autre."
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "Ce site n’a ni comptes, ni publicités, ni mesure d’audience, ni cookies. Il n’envoie rien sur vous où que ce soit. Ce qu’il conserve, il le conserve dans votre propre navigateur. Paramètres › Réinitialisation totale supprime tout, et effacer les données du site aussi."
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "Statistiques pour les geeks (Paramètres › DEBUG, <code>/debug/</code>) en donne la liste complète, avec ce que ce navigateur conserve pour chacun."
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "la date de l’horloge de la mort, seulement si vous cochez « Retenir mon horloge sur cet appareil » dans le ▶ Jouer de l’onglet Mort. Vos réponses (anniversaire, tabac, poids et le reste) ne sont jamais enregistrées ni envoyées : l’horloge est calculée dans votre navigateur et oubliée quand vous partez (<code>death-clock</code>) ;"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>Garde-temps.</strong> La montre à gousset de #HusbandOutWorld (le ▶ Jouer de l’onglet Auteur et le Playground) lit l’horloge de votre appareil pour éclairer le demi-timehunk en cours, et rien d’autre. Rien n’est enregistré et rien n’est envoyé. Ses fichiers sont une copie gardée sur ce site, donc l’ouvrir ne demande rien à aucun autre site ; seuls ses deux liens (Comment lire un garde-temps, #HusbandOutWorld) mènent à <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>."
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "le meilleur score et le meilleur rang du Rite sacré par voie, et son réglage du son (<code>holy-rite</code>) ;"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>Séance photo.</strong> L’appareil photo de l’onglet Photographe ne garde les photos que vous prenez que dans la page ouverte, jusqu’à ce que vous la quittiez. Enregistrer une photo ou la pellicule (.zip) la télécharge sur votre appareil. Rien n’est stocké dans le navigateur ni envoyé où que ce soit."
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "la meilleure manche de Deo le mangerait-il ? et le nombre de manches jouées (<code>would-eat</code>) ;"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "la meilleure série en rythme de La Fièvre du samedi soir par chorégraphie et son bouton de musique (<code>saturday-night-fever</code>) ;"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "la meilleure distance de l’avion en papier (<code>paper-plane-best</code>) ;"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "le Contrôle d’inspection de la page Suivi : l’heure à laquelle vous avez basculé chaque interrupteur (portes, le chat Peeta, le four, une lumière, le garage, l’eau), pour aujourd’hui et les 2 jours d’avant, une sauvegarde par check-list ; les jours plus anciens sont supprimés (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>) ;"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "que l’appli installée vous a déjà montré la note disant que le guide de survie marche hors ligne, pour qu’elle ne s’affiche qu’une fois (<code>survival-notice</code>)."
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>Mon ancien blog.</strong> Le vieux PC du Playground affiche mon site de 2016, qui gardait ses vidéos sur YouTube, quelques images sur Imgur et un diaporama sur Google Slides. Chacun n’est qu’un simple cadre tant que vous n’appuyez pas dessus, et c’est seulement là que votre navigateur le demande à ce site. Ce que vous tapez dans l’ancien calculateur de décollage reste sur la page et disparaît quand vous partez."
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "le meilleur score de Whack-a-Miku (<code>whack-a-miku</code>) ;"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "le meilleur score de la semaine de Gardien du Temple et le nombre de semaines jouées (<code>temple-keeper</code> ; il lit les chiffres du Labo des biomarqueurs lui-même et n’enregistre rien sur votre corps) ;"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "combien de fois vous avez vu Deo traverser le ciel de la page d’accueil à cheval sur une étoile filante, un nombre et rien d’autre (<code>shooting-deo</code>) ;"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "les manches gagnées et perdues de Dino Ambush (<code>dino-ambush</code>) ;"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>Jeux.</strong> Les jeux derrière ▶ Jouer gardent ce qui vaut la peine d’être gardé (meilleurs scores, progression, leurs propres réglages) dans le stockage local, dans ce navigateur seulement : jamais dans un cookie, jamais envoyé où que ce soit. Aujourd’hui, il s’agit de :"
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "le meilleur score de Où était Deo ? (<code>where-was-deo</code>) ;"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "les endroits marqués du Kit de terrain (jusqu’à trois, avec leur position, qui ne quitte jamais votre appareil) et un minuteur en cours (<code>field-kit</code> ; la même sauvegarde où que le kit s’ouvre : le ▶ Jouer de Camping/Randonnée, le Playground, le guide de survie et sa page économie d’énergie) ;"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "la ferme à boules (<code>balls-farm</code>) ;"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "la meilleure note par œuf de Cuisine l’œuf parfait et son réglage du son (<code>perfect-egg</code>) ;"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>D’où vous venez.</strong> Un lien avec <code>?src=…</code> (comme <code>?src=LinkedIn</code>) est retenu le temps de la visite dans le stockage de session (<code>src</code>), pour que la page puisse montrer ou cacher quelques éléments à ce public. Il est oublié quand vous fermez l’onglet."
+ }
+}

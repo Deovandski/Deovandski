@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "จำนวนคำต่อนาทีและความแม่นยำที่ดีที่สุดของ “พิมพ์แบบแฮกเกอร์” สำหรับ 10, 20 และ 30 คำ (<code>terminal-typer</code>);"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "กะที่ดีที่สุดของ “ชี้แล้วขาน” และจำนวนกะที่คุณเล่น (<code>shisa-kanko</code>);"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "วันที่คุณผ่านได้ใน “กระดาษโน้ตป่วน” จำนวนวินาทีที่เหลือมากที่สุดของแต่ละวัน และจำนวนเกมที่คุณเล่น (<code>sticky-notes</code>);"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "รอบที่ดีที่สุดของ “ทายสารอาหารหลัก” และจำนวนรอบที่คุณเล่น (<code>macro-guess</code>);"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>สถิติสำหรับคนเนิร์ด</strong> หน้าดีบัก (การตั้งค่า › DEBUG, <code>/debug/</code>) แสดงสิ่งที่เบราว์เซอร์บอกหน้าเว็บเกี่ยวกับตัวมันเอง ได้แก่ เบราว์เซอร์และอุปกรณ์ หน้าจอ การใช้พื้นที่จัดเก็บ การเชื่อมต่อ และเวลาของหน้าเว็บ หน้านี้อ่านข้อมูลเหล่านี้เพียงเพื่อแสดงให้คุณเห็นบนหน้านั้น ไม่มีการบันทึกและไม่มีการส่งสิ่งใดไปที่ใด หน้านี้เพียงขอไฟล์บิลด์ (<code>stats.json</code>) จากเว็บไซต์นี้ และจับเวลาคำขอเล็ก ๆ สามครั้งที่ส่งไปยังเว็บไซต์นี้"
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>วิดีโอ</strong> วิดีโอ YouTube ที่ฝังไว้จะไม่โหลดอะไรจาก YouTube จนกว่าคุณจะกดเล่น จากนั้นจึงเล่นจาก youtube-nocookie.com"
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "สถิติต่อเนื่องที่ดีที่สุดของ “Deo ปะทะมหาชน” และจำนวนครั้งที่คุณเล่น (<code>deo-vs-crowd</code>);"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "ขวดทองของบาเตยา (จำนวนมิลลิกรัม ถาด และเม็ดทองที่คุณร่อนได้) อัตราเก็บทองที่ดีที่สุด และคุณอนุญาตให้ใช้การเคลื่อนไหวของโทรศัพท์หรือไม่ (<code>bateia</code>; เซ็นเซอร์การเคลื่อนไหวจะถูกอ่านเฉพาะตอนที่คุณร่อนทอง และไม่มีการส่งอะไรออกไป);"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "จำนวนครั้งที่คุณเห็นคอมเมนต์เชียร์ (“huehuehue”, “39!”) ลอยผ่านใต้ King of Hues ที่ด้านบนของหน้าแรก เป็นตัวเลขตัวเดียวและไม่มีอย่างอื่น (<code>hype-comments</code>);"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>ตัวติดตาม GitHub</strong> ตัวติดตาม GitHub แบบสดทั้งสี่ตัวในหน้าตัวติดตาม (<code>/tracker/</code>, การ์ด GitHub) ขอข้อมูลจาก API สาธารณะของ GitHub (<code>api.github.com</code>) เกี่ยวกับรีโพซิทอรีของผม บิลด์ล่าสุดบนแบรนช์หลัก อิชชูและพูลรีเควสต์ที่เปิดอยู่ (ของบอต GitHub Actions มีตัวติดตามแยกต่างหาก) และแบรนช์พร้อมพูลรีเควสต์กับจำนวนคอมมิตที่เกี่ยวข้อง โดยตรงจากเบราว์เซอร์ของคุณ แต่เฉพาะเมื่อคุณกด “ดึงข้อมูลล่าสุด” ในตัวติดตามเท่านั้น ก่อนหน้านั้น ตัวติดตามแต่ละตัวจะแสดงสำเนาของข้อมูลสาธารณะชุดเดียวกันที่ GitHub สร้างไว้ข้ามคืนให้เว็บไซต์นี้ โดยอ่านจากเว็บไซต์นี้ (<code>github-tracker.json</code>) การเปิดจึงไม่ขออะไรจาก GitHub ลิงก์ตัวติดตามที่ส่วนหัวแสดงว่ามีรีโพของผมที่บิลด์ล้มเหลวหรือไม่ จากไฟล์เล็ก ๆ ในเว็บไซต์นี้ (<code>github-builds.json</code>) ซึ่งอ่านเมื่อเปิดหน้า และก็ไม่ขออะไรจาก GitHub เช่นกัน GitHub เห็นคำขอเหล่านั้นเหมือนการเข้าชม github.com ทั่วไป (ที่อยู่ของการเชื่อมต่อและเบราว์เซอร์ของคุณ) ไม่มีการส่งอย่างอื่น และไม่มีการบันทึกอะไร"
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "ว่าแท็บราคะแสดงแบนเนอร์หนึ่งในสองอันให้คุณเห็นแล้ว เพื่อไม่ให้อันใดอันหนึ่งขึ้นมาอีก; ไม่ระบุว่าเป็นอันไหน (<code>lust-banner-seen</code>);"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "แบนเนอร์สำหรับการเปิด 10 และ 20 แท็บที่ต่างกันอันไหนบ้างที่คุณเห็นแล้ว เพื่อให้แต่ละอันแสดงเพียงครั้งเดียว; ไม่เก็บว่าคุณเปิดแท็บไหนเด็ดขาด (<code>facet-milestones</code>);"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "รอบที่ดีที่สุดของ “ปลดชนวนสำรับ” จำนวนสำรับที่คุณเคลียร์ได้ และจำนวนเกมที่คุณเล่น (<code>bomb-deck</code>);"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>ตัวติดตามการแปล</strong> การ์ดที่สามในหน้าตัวติดตามแสดงว่าแต่ละเว็บไซต์ของผมแปลไปแล้วเท่าไร โดยเปิดมาด้วยสำเนาที่สร้างไว้ข้ามคืน ซึ่งอ่านจากเว็บไซต์นี้ (<code>translation-tracker.json</code>) เฉพาะเมื่อคุณกด “ดึงข้อมูลล่าสุด” ของการ์ดเท่านั้น เบราว์เซอร์ของคุณจึงจะขอรายการรีโพซิทอรีของผมจาก API สาธารณะของ GitHub (<code>api.github.com</code>) แล้วขอไฟล์บิลด์สาธารณะ (<code>stats.json</code>) จากแต่ละเว็บไซต์ของผม (บน <code>deovandski.github.io</code>, husbandoutworld.com และโดเมนย่อย รวมถึงเว็บไซต์นี้) เว็บไซต์เหล่านั้นเห็นคำขอเหมือนการเข้าชมทั่วไป ไม่มีการส่งอย่างอื่น และไม่มีการบันทึกอะไร"
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "ความเป็นส่วนตัว | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "เว็บไซต์นี้มีให้บริการในภาษาอื่นด้วย เวอร์ชันเหล่านั้นแปลไว้ล่วงหน้าโดย AI (Claude) จากต้นฉบับภาษาอังกฤษ และระบุไว้ในแบนเนอร์ด้านบน"
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "จำนวนครั้งที่ลองและเวลาที่ดีที่สุดของ “เกมจับคู่ภาพ” ในแต่ละการตั้งค่า จำนวนเกมที่คุณชนะ และการตั้งค่าล่าสุดที่คุณเลือก (<code>memory-match</code>);"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>ชุดอุปกรณ์ภาคสนาม</strong> ชุดอุปกรณ์ภาคสนามอ่านตำแหน่งของคุณเฉพาะเมื่อคุณกด “หาตำแหน่ง” (หรือ “ปักหมุดที่นี่”) และอ่านเข็มทิศหลังจากที่คุณกด “เริ่ม” เท่านั้น หากเบราว์เซอร์ของคุณเปิดเผยข้อมูลนี้ ชุดอุปกรณ์จะแสดงระดับแบตเตอรี่ เพื่อแนะนำให้ประหยัดพลังงานเมื่อแบตเตอรี่เหลือน้อย ข้อมูลทั้งหมดนี้ไม่ถูกส่งไปที่ไหน และบันทึกเฉพาะสถานที่ที่ปักหมุดไว้กับตัวจับเวลาที่กำลังทำงานหนึ่งตัว (ดูด้านบน)"
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>สำเนาออฟไลน์</strong> เพื่อให้เว็บไซต์ (และแอป หากคุณติดตั้ง) เปิดได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต service worker จะบันทึกสำเนาของหน้าแรก และหน้าตัวติดตาม คิวอาร์โค้ด เพลย์กราวด์ คู่มือเอาตัวรอด และหน้าประหยัดแบตเตอรี่ของชุดอุปกรณ์ภาคสนาม (เป็นภาษาอังกฤษ และเป็นภาษาของคุณเมื่อคุณอ่านหน้าที่แปลแล้ว) พร้อมสไตล์ สคริปต์ และฟอนต์ ไว้ใน Cache Storage ของเบราว์เซอร์ รวมถึงไฟล์ของเครื่องบอกเวลา (รวมรูปภาพ) เมื่อคุณเปิดใช้แล้วหนึ่งครั้ง รูปในแกลเลอรีและสิ่งใด ๆ จากเว็บไซต์อื่นจะไม่ถูกบันทึกเด็ดขาด สำเนาเหล่านี้อยู่ในอุปกรณ์ของคุณเท่านั้น"
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "การตั้งค่าเสียงของพีซีเก่า เปิดหรือปิด (<code>old-pc</code>; “บล็อกเก่าของผม” ในเพลย์กราวด์);"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "เว็บไซต์นี้เก็บอะไรไว้ในเบราว์เซอร์ของคุณ และสิ่งที่ไม่ทำเด็ดขาด"
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "คะแนนที่ดีที่สุดของ “คาราโอเกะประหม่าบนเวที” ตามเพลง ระดับความยาก และวิธีควบคุม รวมถึงการตั้งค่าเสียง (<code>stage-karaoke</code>; เมื่อคุณร้องเพลงใส่ไมโครโฟน มีเพียงเบราว์เซอร์ของคุณเท่านั้นที่ฟังเสียงเพื่อหาระดับเสียง: ไม่มีการอัด บันทึก หรือส่งออกไปเด็ดขาด);"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "มันฝรั่งตัวล่าสุดจาก “สร้างตัวละครมันฝรั่ง” (แถบเลื่อนและตัวเลือกทุกอัน) พร้อมชื่อ (<code>spud-creator</code>; รูปที่คุณดาวน์โหลดสร้างขึ้นในเบราว์เซอร์ของคุณ และไม่มีการอัปโหลดเด็ดขาด);"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "สัตว์เลี้ยงพิกเซล (<code>pixel-pet:&lt;name&gt;</code>);"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "จำนวนปลาที่จับได้ใน “ตกปลาบนน้ำแข็ง” ตัวที่ใหญ่ที่สุด และปุ่มเสียงกับปุ่มกลับทิศการเลื่อน (<code>ice-fishing</code>);"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>การตั้งค่า</strong> เมนูการตั้งค่า (รูปเฟืองที่มุมขวาบน) บันทึกตัวเลือกภาษา ขนาดตัวอักษร และโหมดวรากีของคุณไว้ในพื้นที่จัดเก็บในเครื่องของเบราว์เซอร์ ภายใต้ชื่อ <code>deovandski-site</code> เพื่อให้คงอยู่ในการเข้าชมครั้งต่อไป"
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "เว็บไซต์นี้ไม่มีบัญชีผู้ใช้ ไม่มีโฆษณา ไม่มีการวิเคราะห์การเข้าชม และไม่มีคุกกี้ เว็บไซต์ไม่ส่งข้อมูลใด ๆ เกี่ยวกับคุณไปที่ไหนทั้งสิ้น สิ่งที่เก็บไว้จะอยู่ในเบราว์เซอร์ของคุณเอง การตั้งค่า › รีเซ็ตทั้งหมด จะลบออกทั้งหมด และการล้างข้อมูลของเว็บไซต์ก็ให้ผลเช่นเดียวกัน"
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "สถิติสำหรับคนเนิร์ด (การตั้งค่า › DEBUG, <code>/debug/</code>) แสดงรายการทั้งหมดนี้ พร้อมสิ่งที่เบราว์เซอร์นี้เก็บไว้สำหรับแต่ละรายการ"
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "วันที่ของนาฬิกาความตาย เฉพาะเมื่อคุณเลือก “จำนาฬิกาของผมไว้ในอุปกรณ์นี้” ใน ▶ เล่น ของแท็บความตาย คำตอบของคุณ (วันเกิด การสูบบุหรี่ น้ำหนัก และอื่น ๆ) ไม่ถูกบันทึกหรือส่งออกไปเด็ดขาด: นาฬิกาคำนวณในเบราว์เซอร์ของคุณและจะถูกลืมเมื่อคุณออกไป (<code>death-clock</code>);"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>เครื่องบอกเวลา</strong> นาฬิกาพกของ #HusbandOutWorld (▶ เล่น ของแท็บนักเขียน และเพลย์กราวด์) อ่านนาฬิกาในอุปกรณ์ของคุณเพื่อจุดไฟครึ่ง timehunk ปัจจุบัน และไม่มีอย่างอื่น ไม่มีการบันทึกและไม่มีการส่งอะไรออกไป ไฟล์ของมันเป็นสำเนาที่เก็บไว้ในเว็บไซต์นี้ การเปิดจึงไม่ขออะไรจากเว็บไซต์อื่น มีเพียงสองลิงก์ของมัน (วิธีอ่านเครื่องบอกเวลา, #HusbandOutWorld) ที่ไปยัง <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>"
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "คะแนนและอันดับที่ดีที่สุดของ “พิธีศักดิ์สิทธิ์” ในแต่ละเส้นทาง และการตั้งค่าเสียง (<code>holy-rite</code>);"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>ถ่ายภาพ</strong> กล้องในแท็บช่างภาพเก็บรูปที่คุณถ่ายไว้ในหน้าที่เปิดอยู่เท่านั้น จนกว่าคุณจะออกจากหน้า การบันทึกรูปหรือทั้งม้วนฟิล์ม (.zip) จะดาวน์โหลดลงในอุปกรณ์ของคุณ ไม่มีการเก็บอะไรไว้ในเบราว์เซอร์หรือส่งไปที่ไหน"
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "รอบที่ดีที่สุดของ “Deo จะกินไหม?” และจำนวนรอบที่คุณเล่น (<code>would-eat</code>);"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "จำนวนครั้งที่ตรงจังหวะต่อเนื่องมากที่สุดของ Saturday Night Fever ในแต่ละท่าเต้น และปุ่มเพลง (<code>saturday-night-fever</code>);"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "ระยะทางไกลที่สุดของเครื่องบินกระดาษ (<code>paper-plane-best</code>);"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "เช็กการตรวจตราในหน้าตัวติดตาม: เวลาที่คุณสับสวิตช์แต่ละตัว (ประตู แมว Peeta เตาอบ ไฟหนึ่งดวง โรงรถ น้ำ) ของวันนี้และ 2 วันก่อนหน้า หนึ่งข้อมูลบันทึกต่อหนึ่งเช็กลิสต์; วันที่เก่ากว่านั้นจะถูกลบ (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "ว่าแอปที่ติดตั้งไว้แสดงข้อความ “คู่มือเอาตัวรอดใช้แบบออฟไลน์ได้” ให้คุณเห็นแล้ว เพื่อให้แสดงเพียงครั้งเดียว (<code>survival-notice</code>)"
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>บล็อกเก่าของผม</strong> พีซีเก่าในเพลย์กราวด์แสดงเว็บไซต์ของผมจากปี 2016 ซึ่งเก็บวิดีโอไว้ที่ YouTube รูปบางส่วนไว้ที่ Imgur และสไลด์โชว์หนึ่งชุดไว้ที่ Google Slides แต่ละอันเป็นเพียงกล่องธรรมดาจนกว่าคุณจะกด และเมื่อนั้นเบราว์เซอร์ของคุณจึงจะขอข้อมูลจากเว็บไซต์นั้น สิ่งที่คุณพิมพ์ในเครื่องคำนวณการทะยานขึ้นเก่าจะอยู่แค่ในหน้าเว็บและหายไปเมื่อคุณออกไป"
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "คะแนนที่ดีที่สุดของ “ตีมิกุ” (<code>whack-a-miku</code>);"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "คะแนนรายสัปดาห์ที่ดีที่สุดของ “ผู้พิทักษ์วิหาร” และจำนวนสัปดาห์ที่คุณเล่น (<code>temple-keeper</code>; เกมอ่านตัวเลขของห้องแล็บไบโอมาร์กเกอร์เอง และไม่บันทึกอะไรเกี่ยวกับร่างกายของคุณ);"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "จำนวนครั้งที่คุณเห็น Deo ขี่ดาวตกข้ามท้องฟ้าในหน้าแรก เป็นตัวเลขตัวเดียวและไม่มีอย่างอื่น (<code>shooting-deo</code>);"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "จำนวนรอบที่ชนะและแพ้ใน “ซุ่มโจมตีไดโน” (<code>dino-ambush</code>);"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>เกม</strong> เกมที่อยู่หลังปุ่ม ▶ เล่น จะเก็บสิ่งที่ควรเก็บ (คะแนนสูงสุด ความคืบหน้า และการตั้งค่าของเกมเอง) ไว้ในพื้นที่จัดเก็บในเครื่อง เฉพาะในเบราว์เซอร์นี้เท่านั้น: ไม่เก็บในคุกกี้ และไม่ส่งไปที่ไหนเด็ดขาด ปัจจุบันได้แก่:"
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "คะแนนที่ดีที่สุดของ “Deo เคยไปที่ไหน?” (<code>where-was-deo</code>);"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "สถานที่ที่ปักหมุดไว้ในชุดอุปกรณ์ภาคสนาม (ไม่เกินสามแห่ง พร้อมตำแหน่ง ซึ่งไม่ออกจากอุปกรณ์ของคุณเด็ดขาด) และตัวจับเวลาที่กำลังทำงานหนึ่งตัว (<code>field-kit</code>; เป็นข้อมูลชุดเดียวกันไม่ว่าจะเปิดชุดอุปกรณ์จากที่ไหน: ▶ เล่น ของแคมป์ปิง/เดินป่า เพลย์กราวด์ คู่มือเอาตัวรอด และหน้าประหยัดแบตเตอรี่);"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "ฟาร์มบอล (<code>balls-farm</code>);"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "คะแนนประเมินที่ดีที่สุดของไข่แต่ละแบบใน “ทำไข่ให้สมบูรณ์แบบ” และการตั้งค่าเสียง (<code>perfect-egg</code>);"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>คุณมาจากไหน</strong> ลิงก์ที่มี <code>?src=…</code> (เช่น <code>?src=LinkedIn</code>) จะถูกจำไว้ตลอดการเข้าชมในพื้นที่จัดเก็บของเซสชัน (<code>src</code>) เพื่อให้หน้าเว็บแสดงหรือซ่อนบางอย่างสำหรับผู้ชมกลุ่มนั้นได้ และจะถูกลืมเมื่อคุณปิดแท็บ"
+ }
+}

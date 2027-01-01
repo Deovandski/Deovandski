@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "“像黑客一样打字”中 10、20 和 30 个单词的最佳每分钟字数和准确率（<code>terminal-typer</code>）；"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "“指差确认”的最佳一班，以及你玩过多少班（<code>shisa-kanko</code>）；"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "“便利贴狂潮”中你通关的日子、每一天剩下的最多秒数，以及你玩过多少局（<code>sticky-notes</code>）；"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "“猜猜宏量营养素”的最佳一轮，以及你玩过多少轮（<code>macro-guess</code>）；"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>详细统计信息。</strong>调试页面（“设置”› DEBUG，<code>/debug/</code>）显示你的浏览器告诉页面的自身信息：浏览器和设备、屏幕、存储用量、连接、页面耗时。它读取这些只是为了在那个页面上显示给你看。什么都不保存，也不向任何地方发送；页面只向本网站请求它的构建文件（<code>stats.json</code>），并为发往本网站的三个小请求计时。"
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>视频。</strong>嵌入的 YouTube 视频在你按下播放之前不会从 YouTube 加载任何内容；之后它们从 youtube-nocookie.com 播放。"
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "“Deo 对决大众”的最佳连胜，以及你玩过多少局（<code>deo-vs-crowd</code>）；"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "Bateia 的金子小瓶（你淘到的毫克数、盘数和粒数）、你的最佳回收率，以及你是否允许它使用手机的动作（<code>bateia</code>；只有在你淘金时才会读取动作传感器，什么都不会发送）；"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "你看到起哄弹幕（“huehuehue”、“39!”）从首页顶部的 King of Hues 下方飘过的次数，只有一个数字，别无其他（<code>hype-comments</code>）；"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>GitHub 追踪器。</strong>追踪器页面（<code>/tracker/</code>，GitHub 卡片）上的四个实时 GitHub 追踪器会直接从你的浏览器向 GitHub 的公开 API（<code>api.github.com</code>）请求我的仓库、它们主分支上的最新构建、未关闭的议题和拉取请求（GitHub Actions 机器人的有自己的追踪器），以及它们的分支和相关的拉取请求与提交数，但只有在你按下某个追踪器的“获取最新信息”时才会这样做。在那之前，每个追踪器显示的是 GitHub 每晚为本站制作的同一份公开数据的副本，从本网站读取（<code>github-tracker.json</code>），所以打开它不会向 GitHub 请求任何内容。页眉中的追踪器链接会根据本网站上的一个小文件（<code>github-builds.json</code>）显示我的仓库中是否有构建失败，该文件在页面打开时读取；这同样不会向 GitHub 请求任何内容。GitHub 看到这些请求就像看到任何对 github.com 的访问一样（你的网络地址和你的浏览器）；不会发送其他内容，也不会保存任何内容。"
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "“欲望”标签页已经向你显示过它的两个横幅之一，这样两个都不会再出现；不记录是哪一个（<code>lust-banner-seen</code>）；"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "打开 10 个和 20 个不同标签页的横幅中，哪些你已经看过，这样每条只显示一次；绝不记录你打开了哪些标签页（<code>facet-milestones</code>）；"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "“拆弹牌堆”的最佳一局、你清空过多少副牌，以及你玩过多少局（<code>bomb-deck</code>）；"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>翻译追踪器。</strong>追踪器页面的第三张卡片显示我的每个网站翻译了多少。它打开时显示的是每晚制作的副本，从本网站读取（<code>translation-tracker.json</code>）。只有在你按下它的“获取最新信息”时，你的浏览器才会向 GitHub 的公开 API（<code>api.github.com</code>）请求我的仓库列表，然后向我的每个网站（位于 <code>deovandski.github.io</code>、husbandoutworld.com 及其子域名，以及本站）请求其公开的构建文件（<code>stats.json</code>）。它们看到这些请求就像看到任何访问一样；不会发送其他内容，也不会保存任何内容。"
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "隐私 | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "本网站还提供其他语言版本。那些版本由 AI（Claude）根据英文原文预先翻译，并在页面顶部的横幅中注明。"
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "“记忆翻牌”中每种设置的最佳次数和用时、你赢了多少局，以及你上次选的设置（<code>memory-match</code>）；"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>野外工具包。</strong>野外工具包只有在你按下“获取位置”（或“标记这里”）时才会读取你的位置，指南针只有在你按下“开始”之后才会读取。如果你的浏览器提供电量信息，工具包会显示你的电量，以便在电量低时建议你开启省电。这些都不会发送到任何地方，只有标记的地点和正在运行的计时器会保存（见上文）。"
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>离线副本。</strong>为了让网站（以及应用，如果你安装了它）在没有网络时也能打开，一个 Service Worker 会把首页以及追踪器、二维码、游乐场、求生指南和野外工具包省电页面的副本（英文版，以及你阅读翻译页面时你所用语言的版本）连同样式、脚本和字体保存在浏览器的 Cache Storage 中；你打开过时计之后，它的文件（包括图片）也会保存。图库照片和来自其他网站的内容从不保存。这些副本留在你的设备上。"
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "旧电脑的声音设置，开或关（<code>old-pc</code>；游乐场里的“我的旧博客”）；"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "本网站在你的浏览器中保留什么，以及它绝不会做什么。"
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "“怯场卡拉OK”中每首歌、每个难度和每种操作的最佳分数，以及声音设置（<code>stage-karaoke</code>；对着麦克风唱歌时，只有你的浏览器在听你的声音，用来判断音高：绝不会录音、保存或发送）；"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "“捏个土豆人”里你上次捏的土豆（每个滑块和选项）及其名字（<code>spud-creator</code>；你下载的图片是在你的浏览器里生成的，绝不会上传）；"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "像素宠物（<code>pixel-pet:&lt;name&gt;</code>）；"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "“冰钓”钓到的鱼的数量、最大的一条，以及声音和反转滚动按钮（<code>ice-fishing</code>）；"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>设置。</strong>设置菜单（右上角的齿轮）把你选择的语言、文字大小和弗拉基模式保存在浏览器的本地存储中，键名为 <code>deovandski-site</code>，这样下次访问时仍然有效。"
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "本网站没有账号，没有广告，没有统计分析，也没有 Cookie。它不会把任何关于你的信息发送到任何地方。它保留的东西，都保留在你自己的浏览器里。“设置 › 全部重置”会把它们全部删除，清除本网站的数据也一样。"
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "“详细统计信息”（设置 › DEBUG，<code>/debug/</code>）会列出其中的每一项，以及这个浏览器为每一项保存了什么。"
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "死亡时钟的日期，只有你在“死亡”标签页的 ▶ 玩 里勾选了“在这台设备上记住我的时钟”才会保存。你的回答（生日、吸烟、体重等等）绝不会保存或发送：时钟是在你的浏览器里算出来的，你一离开就会忘掉（<code>death-clock</code>）；"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>时计。</strong>#HusbandOutWorld 的怀表（“作家”标签页的 ▶ 玩 和游乐场）会读取你设备的时钟，用来点亮当前的半 timehunk，仅此而已。什么都不保存，什么都不发送。它的文件是保存在本网站上的副本，所以打开它不会向任何其他网站请求内容；只有它的两个链接（如何读时计、#HusbandOutWorld）通向 <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>。"
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "“神圣仪式”中每条路线的最佳分数和等级，以及声音设置（<code>holy-rite</code>）；"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>拍照现场。</strong>“摄影师”标签页上的相机只把你拍的照片保留在打开的页面里，直到你离开。保存一张照片或整卷胶卷（.zip）会把它下载到你的设备。浏览器里什么都不存储，也不会发送到任何地方。"
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "“Deo 会吃吗？”的最佳一轮，以及你玩过多少轮（<code>would-eat</code>）；"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "“周末夜狂热”中每套舞步的最佳踩点连击，以及音乐按钮（<code>saturday-night-fever</code>）；"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "纸飞机的最远距离（<code>paper-plane-best</code>）；"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "追踪器页面的日常巡检：你拨动每个开关（门、猫咪 Peeta、烤箱、一盏灯、车库、水）的时间，保留今天和前 2 天，每份检查单一个存档；更早的日子会被删除（<code>inspection-check:going-out</code>、<code>inspection-check:am-gym</code>、<code>inspection-check:sleep</code>）；"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "已安装的应用已经向你显示过“求生指南可以离线使用”的提示，这样它只出现一次（<code>survival-notice</code>）。"
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>我的旧博客。</strong>游乐场里的旧电脑展示的是我 2016 年的网站，它的视频放在 YouTube 上，部分图片放在 Imgur 上，还有一个幻灯片放在 Google Slides 上。在你按下之前，它们每一个都只是一个普通的方框，按下之后你的浏览器才会向那个网站请求内容。你在旧的发射计算器里输入的内容只留在页面上，你离开后就没了。"
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "“打地鼠·初音未来”的最佳分数（<code>whack-a-miku</code>）；"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "“神殿守护者”的最佳单周得分，以及你玩过多少周（<code>temple-keeper</code>；它读取的是生物指标实验室自己的数字，不会保存任何关于你身体的信息）；"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "你看到 Deo 骑着流星飞过首页天空的次数，只有一个数字，别无其他（<code>shooting-deo</code>）；"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "“恐龙伏击”的胜负回合数（<code>dino-ambush</code>）；"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>游戏。</strong>▶ 玩 里的游戏会把值得保留的东西（最高分、进度、各自的设置）保存在本地存储中，只在这个浏览器里：绝不存进 Cookie，绝不发送到任何地方。目前包括："
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "“Deo 去过哪儿？”的最佳分数（<code>where-was-deo</code>）；"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "野外工具包里标记的地点（最多三个，包括其位置，位置绝不会离开你的设备）和一个正在运行的计时器（<code>field-kit</code>；无论从哪里打开工具包，用的都是同一份存档：露营/徒步的 ▶ 玩、游乐场、求生指南及其省电页面）；"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "球球农场（<code>balls-farm</code>）；"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "“做出完美的蛋”中每种蛋的最佳评分及其声音设置（<code>perfect-egg</code>）；"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>你从哪里来。</strong>带有 <code>?src=…</code> 的链接（例如 <code>?src=LinkedIn</code>）会在本次访问期间记在会话存储中（<code>src</code>），这样页面就能为那批访客显示或隐藏几样东西。你关闭标签页后它就会被忘掉。"
+ }
+}

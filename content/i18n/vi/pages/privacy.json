@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "số từ mỗi phút và độ chính xác cao nhất trong Gõ phím như hacker cho 10, 20 và 30 từ (<code>terminal-typer</code>);"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "ca làm tốt nhất trong Chỉ tay và hô và số ca bạn đã chơi (<code>shisa-kanko</code>);"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "những ngày bạn đã vượt qua trong Cơn điên giấy ghi chú, số giây còn dư nhiều nhất ở mỗi ngày và số ván bạn đã chơi (<code>sticky-notes</code>);"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "vòng chơi tốt nhất trong Đoán macro và số vòng bạn đã chơi (<code>macro-guess</code>);"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>Thống kê cho dân kỹ thuật.</strong> Trang gỡ lỗi (Cài đặt › DEBUG, <code>/debug/</code>) hiển thị những gì trình duyệt cho trang biết về chính nó: trình duyệt và thiết bị, màn hình, dung lượng lưu trữ đã dùng, kết nối, thời gian tải trang. Trang chỉ đọc những thông tin này để hiển thị cho bạn trên trang đó. Không có gì được lưu và không có gì được gửi đi đâu; trang chỉ xin trang web này tệp bản dựng (<code>stats.json</code>) và đo thời gian ba yêu cầu nhỏ gửi đến nó."
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>Video.</strong> Video YouTube được nhúng không tải gì từ YouTube cho đến khi bạn nhấn phát; sau đó chúng phát từ youtube-nocookie.com."
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "chuỗi dài nhất trong Deo đấu Đám đông và số lượt bạn đã chơi (<code>deo-vs-crowd</code>);"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "lọ vàng của Bateia (số miligam, số lần đãi và số hạt bạn đã đãi được), tỉ lệ thu hồi cao nhất, và việc bạn có cho phép nó dùng chuyển động của điện thoại hay không (<code>bateia</code>; cảm biến chuyển động chỉ được đọc trong lúc bạn đãi vàng, và không có gì được gửi đi);"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "số lần bạn đã thấy những bình luận cuồng nhiệt (“huehuehue”, “39!”) trôi qua dưới King of Hues ở đầu trang chủ, một con số và không gì khác (<code>hype-comments</code>);"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>Trình theo dõi GitHub.</strong> Bốn trình theo dõi GitHub trực tiếp trên trang Trình theo dõi (<code>/tracker/</code>, thẻ GitHub) hỏi API công khai của GitHub (<code>api.github.com</code>) về các kho mã của tôi, bản build mới nhất trên nhánh chính, các issue và pull request đang mở (những cái của bot GitHub Actions có trình theo dõi riêng), và các nhánh cùng pull request và số commit đi kèm, trực tiếp từ trình duyệt của bạn, nhưng chỉ khi bạn nhấn Lấy thông tin mới nhất trên một trình theo dõi. Trước đó, mỗi trình theo dõi hiện một bản sao của chính dữ liệu công khai ấy, do GitHub tạo qua đêm cho trang này và được đọc từ trang web này (<code>github-tracker.json</code>), nên mở nó không hỏi gì GitHub. Liên kết Trình theo dõi ở đầu trang cho biết có kho nào của tôi bị lỗi build hay không, từ một tệp nhỏ trên trang web này (<code>github-builds.json</code>), được đọc khi một trang mở ra; việc đó cũng không hỏi gì GitHub. GitHub thấy những yêu cầu đó như mọi lượt ghé thăm github.com (địa chỉ kết nối và trình duyệt của bạn); không có gì khác được gửi đi, và không có gì được lưu."
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "việc tab Dục vọng đã cho bạn xem một trong hai biểu ngữ của nó, để không cái nào hiện lại; không ghi là cái nào (<code>lust-banner-seen</code>);"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "bạn đã thấy những biểu ngữ nào trong số các biểu ngữ hiện ra khi mở 10 và 20 tab khác nhau, để mỗi cái chỉ hiện một lần; không bao giờ lưu bạn đã mở tab nào (<code>facet-milestones</code>);"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "lượt chơi tốt nhất trong Gỡ bom bộ bài, số bộ bài bạn đã dọn sạch và số ván bạn đã chơi (<code>bomb-deck</code>);"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>Trình theo dõi bản dịch.</strong> Thẻ thứ ba trên trang Trình theo dõi cho biết mỗi trang web của tôi đã được dịch bao nhiêu. Nó mở ra với một bản sao được tạo qua đêm, đọc từ trang web này (<code>translation-tracker.json</code>). Chỉ khi bạn nhấn Lấy thông tin mới nhất của nó, trình duyệt của bạn mới hỏi API công khai của GitHub (<code>api.github.com</code>) về danh sách kho mã của tôi, rồi hỏi từng trang web của tôi (trên <code>deovandski.github.io</code>, husbandoutworld.com và các tên miền phụ, cùng trang này) về tệp build công khai của nó (<code>stats.json</code>). Họ thấy những yêu cầu đó như mọi lượt ghé thăm; không có gì khác được gửi đi, và không có gì được lưu."
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "Quyền riêng tư | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "Trang web này cũng có bằng các ngôn ngữ khác. Các phiên bản đó được AI (Claude) dịch sẵn từ bản gốc tiếng Anh và có ghi rõ điều này trong biểu ngữ ở đầu trang."
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "số lần thử và thời gian tốt nhất trong Lật thẻ ghép đôi cho từng cài đặt, số ván bạn đã thắng và các cài đặt bạn chọn gần nhất (<code>memory-match</code>);"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>Bộ đồ nghề dã ngoại.</strong> Bộ đồ nghề dã ngoại chỉ đọc vị trí của bạn khi bạn nhấn Lấy vị trí (hoặc Đánh dấu ở đây), và chỉ đọc la bàn sau khi bạn nhấn Bắt đầu. Nếu trình duyệt của bạn chia sẻ thông tin này, bộ đồ nghề hiện mức pin để gợi ý Tiết kiệm pin khi pin yếu. Không có gì trong số đó được gửi đi đâu, và chỉ những nơi được đánh dấu cùng một đồng hồ hẹn giờ đang chạy được lưu (xem ở trên)."
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>Bản sao ngoại tuyến.</strong> Để trang web (và ứng dụng, nếu bạn cài) mở được khi không có mạng, một service worker lưu bản sao của trang chủ và các trang Trình theo dõi, mã QR, Sân chơi, Cẩm nang sinh tồn và trang tiết kiệm pin của Bộ đồ nghề dã ngoại (bằng tiếng Anh, và bằng ngôn ngữ của bạn khi bạn đọc trang đã dịch), cùng kiểu trình bày, tập lệnh và phông chữ của chúng, trong Cache Storage của trình duyệt, và cả các tệp của Đồng hồ (gồm cả hình) sau khi bạn đã mở nó một lần. Ảnh trong bộ sưu tập và bất cứ thứ gì từ trang web khác không bao giờ được lưu. Các bản sao nằm lại trên thiết bị của bạn."
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "cài đặt âm thanh của chiếc PC cũ, bật hay tắt (<code>old-pc</code>; Blog cũ của tôi ở Sân chơi);"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "Trang web này lưu gì trong trình duyệt của bạn, và những gì nó không bao giờ làm."
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "điểm cao nhất trong Karaoke Run Sân Khấu theo bài hát, độ khó và cách điều khiển, cùng cài đặt âm thanh của nó (<code>stage-karaoke</code>; khi bạn hát vào micro, chỉ trình duyệt của bạn nghe giọng bạn để tìm cao độ: giọng hát không bao giờ được ghi âm, lưu hay gửi đi);"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "củ khoai gần nhất trong Tạo khoai tây (mọi thanh trượt và lựa chọn) cùng tên của nó (<code>spud-creator</code>; bức hình bạn tải xuống được tạo trong trình duyệt của bạn và không bao giờ được tải lên);"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "thú cưng pixel (<code>pixel-pet:&lt;name&gt;</code>);"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "số cá bắt được trong Câu cá trên băng, con lớn nhất, cùng nút âm thanh và nút đảo chiều cuộn (<code>ice-fishing</code>);"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>Cài đặt.</strong> Menu Cài đặt (bánh răng, góc trên bên phải) lưu lựa chọn Ngôn ngữ, Cỡ chữ và chế độ Vraki của bạn trong bộ nhớ cục bộ của trình duyệt, dưới tên <code>deovandski-site</code>, để chúng vẫn giữ nguyên ở những lần ghé sau."
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "Trang web này không có tài khoản, không quảng cáo, không phân tích truy cập và không cookie. Nó không gửi bất cứ điều gì về bạn đi đâu cả. Những gì nó lưu đều nằm trong chính trình duyệt của bạn. Cài đặt › Đặt lại toàn bộ sẽ xóa hết, và việc xóa dữ liệu trang web cũng vậy."
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "Thống kê cho dân kỹ thuật (Cài đặt › DEBUG, <code>/debug/</code>) liệt kê tất cả, cùng những gì trình duyệt này đang lưu cho từng mục."
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "ngày trên Đồng hồ tử thần, chỉ khi bạn đánh dấu “Nhớ đồng hồ của tôi trên thiết bị này” trong ▶ Chơi ở tab Cái chết. Các câu trả lời của bạn (ngày sinh, hút thuốc, cân nặng và những thứ khác) không bao giờ được lưu hay gửi đi: đồng hồ được tính trong trình duyệt của bạn và bị quên khi bạn rời đi (<code>death-clock</code>);"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>Đồng hồ.</strong> Chiếc đồng hồ bỏ túi của #HusbandOutWorld (▶ Chơi ở tab Tác giả và Sân chơi) đọc giờ trên thiết bị của bạn để thắp sáng nửa timehunk hiện tại, và không gì khác. Không có gì được lưu và không có gì được gửi đi. Các tệp của nó là bản sao đặt trên trang web này, nên mở nó không yêu cầu gì từ trang nào khác; chỉ hai liên kết của nó (Cách đọc đồng hồ, #HusbandOutWorld) dẫn đến <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>."
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "điểm và hạng cao nhất trong Nghi lễ Thánh theo từng con đường, cùng cài đặt âm thanh của nó (<code>holy-rite</code>);"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>Buổi chụp ảnh.</strong> Máy ảnh ở tab Nhiếp ảnh gia chỉ giữ những bức ảnh bạn chụp trong trang đang mở, cho đến khi bạn rời trang. Lưu một bức ảnh hay cả cuộn phim (.zip) sẽ tải nó xuống thiết bị của bạn. Không có gì được lưu trong trình duyệt hay gửi đi đâu."
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "vòng chơi tốt nhất trong Deo có ăn không? và số vòng bạn đã chơi (<code>would-eat</code>);"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "chuỗi đúng nhịp dài nhất trong Saturday Night Fever theo từng điệu nhảy và nút nhạc của nó (<code>saturday-night-fever</code>);"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "quãng bay xa nhất của máy bay giấy (<code>paper-plane-best</code>);"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "phần Kiểm tra định kỳ trên trang Trình theo dõi: thời điểm bạn gạt từng công tắc (cửa, mèo Peeta, lò nướng, một bóng đèn, nhà xe, nước), cho hôm nay và 2 ngày trước đó, mỗi danh sách một bản lưu; những ngày cũ hơn bị xóa (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "việc ứng dụng đã cài đặt từng cho bạn xem ghi chú “cẩm nang sinh tồn dùng được khi ngoại tuyến”, để nó chỉ hiện một lần (<code>survival-notice</code>)."
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>Blog cũ của tôi.</strong> Chiếc PC cũ ở Sân chơi hiện trang web năm 2016 của tôi, với video để trên YouTube, vài hình trên Imgur và một bài trình chiếu trên Google Slides. Mỗi thứ chỉ là một ô trống cho đến khi bạn nhấn vào, và chỉ lúc đó trình duyệt của bạn mới yêu cầu nó từ trang web kia. Những gì bạn gõ vào máy tính cất cánh cũ chỉ ở trên trang và mất đi khi bạn rời khỏi."
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "điểm cao nhất trong Đập Miku (<code>whack-a-miku</code>);"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "điểm tuần cao nhất trong Người giữ đền và số tuần bạn đã chơi (<code>temple-keeper</code>; nó đọc chính các con số của Phòng thí nghiệm chỉ số sinh học và không lưu gì về cơ thể bạn);"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "số lần bạn đã thấy Deo cưỡi sao băng bay ngang bầu trời trang chủ, một con số và không gì khác (<code>shooting-deo</code>);"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "số vòng thắng và thua trong Phục kích Khủng long (<code>dino-ambush</code>);"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>Trò chơi.</strong> Các trò chơi sau nút ▶ Chơi lưu những gì đáng lưu (điểm cao nhất, tiến trình, cài đặt riêng) trong bộ nhớ cục bộ, chỉ trong trình duyệt này: không bao giờ trong cookie, không bao giờ gửi đi đâu. Hiện nay gồm có:"
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "điểm cao nhất trong Deo đã ở đâu? (<code>where-was-deo</code>);"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "những nơi được đánh dấu trong Bộ đồ nghề dã ngoại (tối đa ba nơi, kèm vị trí, và vị trí không bao giờ rời khỏi thiết bị của bạn) và một đồng hồ hẹn giờ đang chạy (<code>field-kit</code>; cùng một bản lưu dù bộ đồ nghề được mở ở đâu: ▶ Chơi của Cắm trại/Leo núi, Sân chơi, cẩm nang sinh tồn và trang tiết kiệm pin của nó);"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "nông trại bi (<code>balls-farm</code>);"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "xếp hạng cao nhất cho từng quả trứng trong Nấu quả trứng hoàn hảo và cài đặt âm thanh của nó (<code>perfect-egg</code>);"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>Bạn đến từ đâu.</strong> Liên kết có <code>?src=…</code> (như <code>?src=LinkedIn</code>) được nhớ trong suốt lần ghé thăm ở bộ nhớ phiên (<code>src</code>), để trang có thể hiện hoặc ẩn vài thứ cho nhóm người xem đó. Nó bị quên khi bạn đóng tab."
+ }
+}

@@ -51,6 +51,10 @@
   "en": "Open the Biomarker Lab tab",
   "t": "バイオマーカー・ラボタブを開く"
  },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "文字サイズ"
+ },
  "3dac6c4a08ee": {
   "en": "Open the Card Games tab",
   "t": "カードゲームタブを開く"
@@ -66,6 +70,14 @@
  "4a41848fe50b": {
   "en": "Happy Bday",
   "t": "ハッピーバースデー"
+ },
+ "5109a4cb080f": {
+  "en": "This removes everything this website keeps in this browser. It then opens as if for the first time. It can’t be undone.",
+  "t": "このサイトがこのブラウザに保存しているものをすべて削除します。その後は、初めて訪れたときと同じ状態で開きます。元に戻すことはできません。"
+ },
+ "554ec65970f7": {
+  "en": "There is no connection, and the website can’t open again without one. Nothing was removed.",
+  "t": "接続がありません。接続がないと、サイトをもう一度開くことができません。何も削除されていません。"
  },
  "57f5f5efbc59": {
   "en": "Menu",
@@ -142,6 +154,10 @@
  "89b86ab0e66f": {
   "en": "Language",
   "t": "言語"
+ },
+ "89cce8c8a597": {
+  "en": "Reset everything",
+  "t": "すべてリセット"
  },
  "8ad1f5b120c2": {
   "en": "Open the Board Games tab",
@@ -267,6 +283,10 @@
   "en": "Settings",
   "t": "設定"
  },
+ "c88a312fc445": {
+  "en": "Start as new",
+  "t": "はじめからやり直す"
+ },
  "c9f6d99ae49d": {
   "en": "Open the Painting/Drawing tab",
   "t": "絵画/スケッチタブを開く"
@@ -278,6 +298,14 @@
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "インストールするには、このページを Chrome、Edge、Samsung Internet で開いてください。iPhone・iPad では：共有 → ホーム画面に追加。"
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "プライバシー"
+ },
+ "cfcc82e728f4": {
+  "en": "Reset everything?",
+  "t": "すべてリセットしますか？"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -311,6 +339,10 @@
   "en": "Open the Potato tab",
   "t": "ポテトタブを開く"
  },
+ "eac9ced8adf0": {
+  "en": "That is your settings, every game's scores and progress, the Field kit's marks, the Inspection Check and the pages saved for offline.",
+  "t": "つまり、あなたの設定、すべてのゲームのスコアと進み具合、フィールドキットのマーク、点検チェック、そしてオフライン用に保存されたページです。"
+ },
  "ebc564cc4294": {
   "en": "Open the Gamer tab",
   "t": "ゲーマータブを開く"
@@ -326,6 +358,18 @@
  "f594ebd9b2d0": {
   "en": "Open the Tattoo tab",
   "t": "タトゥータブを開く"
+ },
+ "f6f551093606": {
+  "en": "Keep everything",
+  "t": "すべて残す"
+ },
+ "f87f7bf69fdc": {
+  "en": "The browser refused, so some things may still be there. Clearing the site’s data in the browser’s own settings removes them.",
+  "t": "ブラウザに拒否されたため、一部がまだ残っているかもしれません。ブラウザ自体の設定でこのサイトのデータを消去すると削除されます。"
+ },
+ "fbb688209bea": {
+  "en": "Master reset",
+  "t": "完全リセット"
  },
  "fc4a695f02a8": {
   "en": "App",
