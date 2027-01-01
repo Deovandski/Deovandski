@@ -1,5 +1,7 @@
 # Running and editing the site
 
+[![Tests](https://raw.githubusercontent.com/Deovandski/Deovandski/badges/tests.svg)](https://github.com/Deovandski/Deovandski/actions/workflows/badges.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deovandski/badges/coverage.svg)](https://github.com/Deovandski/Deovandski/actions/workflows/badges.yml)
+
 The site is built with [Astro](https://astro.build) and published to GitHub
 Pages by `.github/workflows/deploy.yml` on every push to `main`.
 

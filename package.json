@@ -17,6 +17,7 @@
     "perf": "node scripts/perf-budget.mjs",
     "check": "astro sync && tsc --noEmit --runExternalCode",
     "test": "node --test \"scripts/test-*.mjs\"",
+    "test:report": "node --test --experimental-test-coverage --test-coverage-include=\"**/scripts/*.mjs\" --test-coverage-include=\"**/src/**/*.ts\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=tests.xml --test-reporter=lcov --test-reporter-destination=coverage.lcov \"scripts/test-*.mjs\"",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
     "check:text": "node scripts/check-text-sizes.mjs",

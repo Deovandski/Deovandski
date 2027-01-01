@@ -1,6 +1,10 @@
 node_modules/
 dist/
 .astro/
+# Test results, for the badges in SITE.md (npm run test:report)
+/tests.xml
+/coverage.lcov
+/pills/
 .DS_Store
 # Google Takeout exports (your whole watch history): never commit
 watch-history.json

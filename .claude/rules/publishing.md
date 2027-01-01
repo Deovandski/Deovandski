@@ -34,6 +34,10 @@ red one isn't merged. Pull requests from forks don't run (see "Outside contribut
   in `tsconfig.json`, as in the template). `@emnapi/runtime` is in `devDependencies` only for it: without that version at the top
   of `node_modules`, the mapper says "convertToTsx is not a function". Try without it when Astro updates the mapper.
 - **The tests** are `scripts/test-*.mjs`: these rules, the workflows and the stored translations.
+- **The badges in [SITE.md](../../SITE.md)** say how many tests pass and how much of `src/` and `scripts/` they run, and are drawn
+  again after each merge (`.github/workflows/badges.yml`). They are there and not in README.md, because that one is Deo's GitHub
+  profile. A file no test touches counts as 0%. The script is [Repo-Badges](https://github.com/Deovandski/Repo-Badges), shared by
+  every repo; the pictures are on the `badges` branch, so never delete it. `npm run test:report` measures it on your computer.
 - **The layout** (Prettier, `.prettierrc.json`) covers the `.ts` files in `src/`. Drawings and songs written as rows keep their
   shape (`.prettierignore`).
 
