@@ -539,6 +539,13 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'influencer',
+    to: 'pets',
+    hash: '#pets-peeta',
+    lead: 'Was Peeta used for clicks and views?',
+    after: 'But of course, but also because I wanted to share his shenanigans!',
+  },
+  {
+    from: 'influencer',
     to: 'theater',
     hash: '#theater-participated',
     lead: 'One of my gifts lives on Theater’s Participated tab.',
@@ -813,6 +820,13 @@ export const TAB_LINKS: TabLink[] = [
     from: 'pets',
     to: 'audhd',
     lead: 'What the research says about autistic people and their pets.',
+  },
+  {
+    from: 'pets',
+    to: 'influencer',
+    hash: '#influencer-gifts',
+    lead: 'Because of course Peeta would be plastered all over my social media!',
+    after: 'I even made a few hundred from him on Jukin Media, which was used exclusively to buy cat treats.',
   },
   {
     from: 'pets',
