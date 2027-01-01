@@ -1,6 +1,6 @@
 ---
 name: perf-review
-description: Review a change to this site for performance before opening or merging a pull request (new or changed components, games, pages, photos, fonts, scripts or the build). Builds, runs the budget, and walks the CLAUDE.md › Performance checklist.
+description: Review a change to this site for performance before opening or merging a pull request (new or changed components, games, pages, photos, fonts, scripts or the build). Builds, runs the budget, and walks the .claude/rules/performance.md checklist.
 ---
 
 # Performance review for Deovandski's site
@@ -21,7 +21,7 @@ node scripts/strip-gps.mjs --check
 Compare `npm run perf` with the same command on `main` (stash or a second worktree) and note what moved. A page over
 budget is a finding unless the PR raises the budget in `perf-budget.json` and says why.
 
-## 2. Read the diff for these (CLAUDE.md › Performance has the reasons)
+## 2. Read the diff for these (.claude/rules/performance.md has the reasons)
 
 1. **Libraries:** a top-level `import` of a library in a component `<script>` that only one tab or game uses → `import()`
    when it opens.

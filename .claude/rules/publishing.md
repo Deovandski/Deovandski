@@ -1,0 +1,40 @@
+---
+paths:
+  - ".github/**"
+  - "astro.config.mjs"
+  - "package.json"
+  - "scripts/**"
+  - "tsconfig.json"
+---
+# Building and publishing
+
+## Building
+
+```sh
+npm install
+npm run build        # builds dist/, llms.txt, the translated pages (dist/<lang>/) and stats.json
+```
+
+The build ends with `scripts/prune-originals.mjs`, which deletes the original photos Astro copies into
+`dist/_astro/` that no page uses. GitHub Pages refuses sites over 1 GB, and those originals were most of it.
+So never link or show an imported picture's original (`photo.src`). Use `<Image>` for the page and a
+`getImage()` webp copy (up to 1800px, quality 72) for a link or the photo viewer's `data-full`. That copy is what ships.
+Those copies are most of the deploy (#406: quality 80 to 72 took them from about 231 MB to about 180 MB), so keep new ones
+at the same settings: `width: Math.min(1800, src.width), format: 'webp', quality: 72`.
+
+The deploy restores Astro's image cache (`node_modules/.astro`) from the last run, so only new or changed photos are
+encoded; a cold build (a fresh clone, or a cleared cache) takes about 5 minutes on two cores, a warm one under a minute.
+
+**Every pull request is built before it's merged** (`.github/workflows/ci.yml`, #624): the photo location check, no secrets or
+keys, the type check (`npm run check`), the tests (`npm test`), the layout (`npm run format:check`), then the whole build with
+everything that stops one, then the performance budget and the translation status in the run's summary. It publishes nothing. A
+red one isn't merged. Pull requests from forks don't run (see "Outside contributions" in [CLAUDE.md](../../CLAUDE.md)).
+
+- **The type check** is TypeScript's own `tsc`, which reads `.astro` files through `@astrojs/ts-content-mapper` (`contentMappers`
+  in `tsconfig.json`, as in the template). `@emnapi/runtime` is in `devDependencies` only for it: without that version at the top
+  of `node_modules`, the mapper says "convertToTsx is not a function". Try without it when Astro updates the mapper.
+- **The tests** are `scripts/test-*.mjs`: these rules, the workflows and the stored translations.
+- **The layout** (Prettier, `.prettierrc.json`) covers the `.ts` files in `src/`. Drawings and songs written as rows keep their
+  shape (`.prettierignore`).
+
+Check changes at desktop (1280px) and phone (412px) widths before opening a PR.

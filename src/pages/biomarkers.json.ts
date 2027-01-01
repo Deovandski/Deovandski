@@ -8,7 +8,22 @@ import { resolve } from 'node:path';
 // plus exMin, the day's total, as a metric of its own. Dates and numbers only. Served as its own file so the home page
 // stays light: the lab fetches it the first time it's opened.
 type Day = { date: string } & Record<string, number>;
-const KEYS = ['rhr', 'hrv', 'sleepMin', 'bedH', 'sleepScore', 'deep', 'rem', 'resp', 'spo2', 'skinC', 'steps', 'azm', 'stress', 'ready'];
+const KEYS = [
+  'rhr',
+  'hrv',
+  'sleepMin',
+  'bedH',
+  'sleepScore',
+  'deep',
+  'rem',
+  'resp',
+  'spo2',
+  'skinC',
+  'steps',
+  'azm',
+  'stress',
+  'ready',
+];
 const KINDS = ['exWalk', 'exBike', 'exCardio', 'exRun', 'exStrength', 'exOther'];
 
 export const GET: APIRoute = () => {
@@ -25,7 +40,9 @@ export const GET: APIRoute = () => {
   // Cardio fitness, estimated each day from that day's resting heart rate (the heart rate ratio method, Uth et al. 2004:
   // VO2 max ≈ 15.3 × HRmax / HRrest for men), with HRmax from age (Tanaka et al. 2001: 208 − 0.7 × age). Age counts
   // from the middle of the birth year in content/biomarkers/norms.json; the exact birthday stays out of the repo.
-  const { bornYear } = JSON.parse(readFileSync(resolve('content/biomarkers/norms.json'), 'utf8')) as { bornYear: number };
+  const { bornYear } = JSON.parse(readFileSync(resolve('content/biomarkers/norms.json'), 'utf8')) as {
+    bornYear: number;
+  };
   const born = Date.UTC(bornYear, 6, 1);
   out.vo2 = days.map((d) => {
     if (!d.rhr) return null;

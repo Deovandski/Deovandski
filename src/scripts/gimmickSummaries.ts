@@ -31,7 +31,9 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
   'perfect-egg': (el) => {
     try {
       const best = Object.values(JSON.parse(read('perfect-egg') ?? '{}').best ?? {}).map(Number);
-      return best.length ? word(el, 'summary', 'Best egg: {n} of 3 stars', Math.round(Math.max(...best) * 10) / 10) : null;
+      return best.length
+        ? word(el, 'summary', 'Best egg: {n} of 3 stars', Math.round(Math.max(...best) * 10) / 10)
+        : null;
     } catch {
       return null;
     }
@@ -45,11 +47,17 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
       return null;
     }
   },
-  'holy-rite': (el) => fromSave(el, 'holy-rite', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
+  'holy-rite': (el) =>
+    fromSave(el, 'holy-rite', (s) =>
+      Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number)),
+    ),
   'temple-keeper': (el) => fromSave(el, 'temple-keeper', (s) => s.best),
   concentration: (el) => fromSave(el, 'memory-match', (s) => s.wins),
   'bomb-deck': (el) => fromSave(el, 'bomb-deck', (s) => s.best),
-  'stage-fright-karaoke': (el) => fromSave(el, 'stage-karaoke', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
+  'stage-fright-karaoke': (el) =>
+    fromSave(el, 'stage-karaoke', (s) =>
+      Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number)),
+    ),
   'macro-guess': (el) => fromSave(el, 'macro-guess', (s) => s.best),
   'shisa-kanko': (el) => fromSave(el, 'shisa-kanko', (s) => s.best),
   'sticky-notes': (el) => fromSave(el, 'sticky-notes', (s) => Object.keys((s.best ?? {}) as object).length),
@@ -65,7 +73,10 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
   'where-was-deo': (el) => fromSave(el, 'where-was-deo', (s) => s.best),
   'would-eat': (el) => fromSave(el, 'would-eat', (s) => s.best),
   'ice-fishing': (el) => fromSave(el, 'ice-fishing', (s) => s.total),
-  'saturday-night-fever': (el) => fromSave(el, 'saturday-night-fever', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number))),
+  'saturday-night-fever': (el) =>
+    fromSave(el, 'saturday-night-fever', (s) =>
+      Math.max(0, ...Object.values((s.best ?? {}) as Record<string, number>).map(Number)),
+    ),
   'dino-ambush': (el) => fromSave(el, 'dino-ambush', (s) => s.won),
   'death-clock': (el) => {
     try {
@@ -77,12 +88,20 @@ const live: Record<string, (el: HTMLElement) => string | null> = {
   },
   'field-kit': (el) => fromSave(el, 'field-kit', (s) => (Array.isArray(s.marks) ? s.marks.length : 0)),
   'terminal-typer': (el) =>
-    fromSave(el, 'terminal-typer', (s) => Math.max(0, ...Object.values((s.best ?? {}) as Record<string, { wpm: number }>).map((b) => Number(b.wpm)))),
+    fromSave(el, 'terminal-typer', (s) =>
+      Math.max(0, ...Object.values((s.best ?? {}) as Record<string, { wpm: number }>).map((b) => Number(b.wpm))),
+    ),
   'balls-farm': (el) => {
     try {
       const farm = JSON.parse(read('balls-farm') ?? 'null');
-      const balls = farm ? Object.values((farm.bag ?? {}) as Record<string, number>).reduce((a, n) => a + Number(n || 0), 0) : 0;
-      return balls > 0 ? (balls === 1 ? word(el, 'bagOne', '{n} ball in the bag', 1) : word(el, 'bagMany', '{n} balls in the bag', balls)) : null;
+      const balls = farm
+        ? Object.values((farm.bag ?? {}) as Record<string, number>).reduce((a, n) => a + Number(n || 0), 0)
+        : 0;
+      return balls > 0
+        ? balls === 1
+          ? word(el, 'bagOne', '{n} ball in the bag', 1)
+          : word(el, 'bagMany', '{n} balls in the bag', balls)
+        : null;
     } catch {
       return null;
     }

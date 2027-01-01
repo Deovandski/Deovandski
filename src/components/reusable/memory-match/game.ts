@@ -12,8 +12,10 @@ export function setUp(root: HTMLElement) {
   root.dataset.mmReady = '1';
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const words: Record<string, string> = {};
-  for (const s of root.querySelectorAll<HTMLElement>('.mm__strings > [data-k]')) words[s.dataset.k!] = s.textContent ?? '';
-  const msg = (k: string, v: Record<string, string | number> = {}) => (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+  for (const s of root.querySelectorAll<HTMLElement>('.mm__strings > [data-k]'))
+    words[s.dataset.k!] = s.textContent ?? '';
+  const msg = (k: string, v: Record<string, string | number> = {}) =>
+    (words[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
   const setup = $<HTMLFormElement>('[data-mm-setup]');
   const countSel = $<HTMLSelectElement>('[data-mm-count]');
   const timeSel = $<HTMLSelectElement>('[data-mm-time]');
@@ -53,7 +55,8 @@ export function setUp(root: HTMLElement) {
   const fitTries = () => {
     const pairs = Number(countSel.value) / 2;
     for (const o of triesSel.options) o.disabled = Number(o.value) !== 0 && Number(o.value) < pairs;
-    if (triesSel.selectedOptions[0]?.disabled) triesSel.value = [...triesSel.options].find((o) => !o.disabled && o.value !== '0')?.value ?? '0';
+    if (triesSel.selectedOptions[0]?.disabled)
+      triesSel.value = [...triesSel.options].find((o) => !o.disabled && o.value !== '0')?.value ?? '0';
   };
   countSel.addEventListener('change', fitTries);
   fitTries();
@@ -93,7 +96,7 @@ export function setUp(root: HTMLElement) {
       );
     return loads.get(url)!;
   };
-  const shuffle = <T,>(a: T[]) => {
+  const shuffle = <T>(a: T[]) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
@@ -112,10 +115,16 @@ export function setUp(root: HTMLElement) {
       ),
     );
 
-  const label = (c: Card, i: number) => c.el.setAttribute('aria-label', c.up || c.matched ? msg('up', { n: i + 1, place: picks[c.pair].name }) : msg('down', { n: i + 1 }));
+  const label = (c: Card, i: number) =>
+    c.el.setAttribute(
+      'aria-label',
+      c.up || c.matched ? msg('up', { n: i + 1, place: picks[c.pair].name }) : msg('down', { n: i + 1 }),
+    );
   const hudText = () => {
     $('[data-mm-pairs]').textContent = msg('pairs', { n: found, total: picks.length });
-    $('[data-mm-tries-left]').textContent = maxTries ? msg('triesOf', { n: tries, max: maxTries }) : msg('tries', { n: tries });
+    $('[data-mm-tries-left]').textContent = maxTries
+      ? msg('triesOf', { n: tries, max: maxTries })
+      : msg('tries', { n: tries });
   };
   const tick = () => {
     if (!playing) return;
@@ -264,9 +273,13 @@ export function setUp(root: HTMLElement) {
     cards.forEach((c) => !c.matched && show(c, true));
     $('[data-mm-result]').textContent = msg(how === 'win' ? 'win' : how === 'time' ? 'timeUp' : 'outOfTries');
     $('[data-mm-stats]').textContent =
-      how === 'win' ? msg('stats', { pairs: picks.length, tries, time: fmt(ms) }) : msg('lost', { n: found, total: picks.length });
+      how === 'win'
+        ? msg('stats', { pairs: picks.length, tries, time: fmt(ms) })
+        : msg('lost', { n: found, total: picks.length });
     $('[data-mm-best]').textContent = bestLine;
-    const matched = cards.filter((c, i, all) => c.matched && all.findIndex((x) => x.pair === c.pair) === i).map((c) => picks[c.pair]);
+    const matched = cards
+      .filter((c, i, all) => c.matched && all.findIndex((x) => x.pair === c.pair) === i)
+      .map((c) => picks[c.pair]);
     $('[data-mm-matched-h]').textContent = matched.length ? msg('matched') : '';
     const list = $('[data-mm-matched]');
     list.textContent = '';
@@ -331,4 +344,3 @@ export function setUp(root: HTMLElement) {
     }
   });
 }
-

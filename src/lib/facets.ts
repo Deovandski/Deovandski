@@ -15,10 +15,15 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
   { id: 'camping', icon: '⛺', label: 'Camping/Hiking' },
   { id: 'cardgames', icon: '🃏', label: 'Card Games' },
   { id: 'churrasco', icon: '🥩', label: 'Churrasco' },
-  { id: 'concert', icon: '🤘', label: 'Concert', subs: [
-    { id: 'seen', icon: '🤘', label: 'Seen live', hash: '#concert' },
-    { id: 'wishlist', icon: '📝', label: 'Wishlist', hash: '#concert-wishlist' },
-  ] },
+  {
+    id: 'concert',
+    icon: '🤘',
+    label: 'Concert',
+    subs: [
+      { id: 'seen', icon: '🤘', label: 'Seen live', hash: '#concert' },
+      { id: 'wishlist', icon: '📝', label: 'Wishlist', hash: '#concert-wishlist' },
+    ],
+  },
   { id: 'cooking', icon: '🍳', label: 'Cooking' },
   { id: 'cycling', icon: '🚴', label: 'Cycling' },
   { id: 'dnd', icon: '🎲', label: 'D&D' },
@@ -41,16 +46,26 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
   { id: 'painting', icon: '🖌️', label: 'Painting/Drawing' },
   { id: 'pets', icon: '🐾', label: 'Pets' },
   { id: 'photographer', icon: '📷', label: 'Photographer' },
-  { id: 'potato', icon: '🥔', label: 'Potato', subs: [
-    { id: 'movies', icon: '🎬', label: 'Movies', hash: '#potato-movies' },
-    { id: 'tv', icon: '📺', label: 'TV shows', hash: '#potato' },
-  ] },
+  {
+    id: 'potato',
+    icon: '🥔',
+    label: 'Potato',
+    subs: [
+      { id: 'movies', icon: '🎬', label: 'Movies', hash: '#potato-movies' },
+      { id: 'tv', icon: '📺', label: 'TV shows', hash: '#potato' },
+    ],
+  },
   { id: 'tattoo', icon: '🖋️', label: 'Tattoo' },
-  { id: 'theater', icon: '🎭', label: 'Theater & Opera', subs: [
-    { id: 'participated', icon: '🌟', label: 'Participated', hash: '#theater-participated' },
-    { id: 'seen', icon: '🎭', label: 'Seen live', hash: '#theater' },
-    { id: 'wishlist', icon: '📝', label: 'Wishlist', hash: '#theater-wishlist' },
-  ] },
+  {
+    id: 'theater',
+    icon: '🎭',
+    label: 'Theater & Opera',
+    subs: [
+      { id: 'participated', icon: '🌟', label: 'Participated', hash: '#theater-participated' },
+      { id: 'seen', icon: '🎭', label: 'Seen live', hash: '#theater' },
+      { id: 'wishlist', icon: '📝', label: 'Wishlist', hash: '#theater-wishlist' },
+    ],
+  },
   { id: 'traveler', icon: '🗺️', label: 'Traveler' },
 ];
 
@@ -59,12 +74,49 @@ export const facets: { id: string; icon: string; label: string; sortAs?: string;
 // below sorts them, so the order of these lists doesn't matter; they're kept A to Z anyway so they read the same.
 // No facet opens by default: visitors grow a branch, then pick a facet.
 export const branches = [
-  { id: 'craft', icon: '💼', label: 'Craft', blurb: 'What Deo builds, writes, shares and manages, games and life included.', facets: ['author', 'dev', 'gamedev', 'hacks', 'influencer', 'pm'] },
-  { id: 'explorer', icon: '🌏', label: 'Explorer', blurb: 'Where Deo goes, what he eats there, and the languages he speaks.', facets: ['camping', 'fishing', 'foodie', 'multilingual', 'photographer', 'traveler'] },
-  { id: 'frontrow', icon: '🎟️', label: 'Front Row', blurb: 'What Deo watches: live shows, the diva herself, anime, and the movies and TV worth (or not worth) the time.', facets: ['anime', 'botw', 'concert', 'miku', 'potato', 'theater'] },
-  { id: 'hearth', icon: '🏡', label: 'Hearth', blurb: 'Family, pets, flying, the grill, the kitchen, and the body that carries it all.', facets: ['aviation', 'biomarkers', 'churrasco', 'cooking', 'family', 'pets'] },
-  { id: 'philosophy', icon: '🧭', label: 'Philosophy', blurb: 'How Deo thinks: mortality, mentoring, discipline, desire and ink.', facets: ['cycling', 'death', 'gym', 'lust', 'mentor', 'tattoo'] },
-  { id: 'play', icon: '🕹️', label: 'Play', blurb: 'Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.', facets: ['boardgames', 'cardgames', 'dnd', 'gamer', 'musician', 'painting'] },
+  {
+    id: 'craft',
+    icon: '💼',
+    label: 'Craft',
+    blurb: 'What Deo builds, writes, shares and manages, games and life included.',
+    facets: ['author', 'dev', 'gamedev', 'hacks', 'influencer', 'pm'],
+  },
+  {
+    id: 'explorer',
+    icon: '🌏',
+    label: 'Explorer',
+    blurb: 'Where Deo goes, what he eats there, and the languages he speaks.',
+    facets: ['camping', 'fishing', 'foodie', 'multilingual', 'photographer', 'traveler'],
+  },
+  {
+    id: 'frontrow',
+    icon: '🎟️',
+    label: 'Front Row',
+    blurb:
+      'What Deo watches: live shows, the diva herself, anime, and the movies and TV worth (or not worth) the time.',
+    facets: ['anime', 'botw', 'concert', 'miku', 'potato', 'theater'],
+  },
+  {
+    id: 'hearth',
+    icon: '🏡',
+    label: 'Hearth',
+    blurb: 'Family, pets, flying, the grill, the kitchen, and the body that carries it all.',
+    facets: ['aviation', 'biomarkers', 'churrasco', 'cooking', 'family', 'pets'],
+  },
+  {
+    id: 'philosophy',
+    icon: '🧭',
+    label: 'Philosophy',
+    blurb: 'How Deo thinks: mortality, mentoring, discipline, desire and ink.',
+    facets: ['cycling', 'death', 'gym', 'lust', 'mentor', 'tattoo'],
+  },
+  {
+    id: 'play',
+    icon: '🕹️',
+    label: 'Play',
+    blurb: 'Games at the table and on the screen, cards included, plus the music and art Deo makes for fun.',
+    facets: ['boardgames', 'cardgames', 'dnd', 'gamer', 'musician', 'painting'],
+  },
 ];
 
 // Every facet must sit in exactly one branch, and a branch holds at most 6 (one row of the tree).
@@ -75,34 +127,49 @@ export const branches = [
   const twice = placed.filter((id, i) => placed.indexOf(id) !== i);
   const tooBig = branches.filter((b) => b.facets.length > 6).map((b) => b.id);
   if (missing.length || unknown.length || twice.length || tooBig.length) {
-    throw new Error(`Facet tree: missing ${missing}, unknown ${unknown}, listed twice ${twice}, over 6 facets ${tooBig}`);
+    throw new Error(
+      `Facet tree: missing ${missing}, unknown ${unknown}, listed twice ${twice}, over 6 facets ${tooBig}`,
+    );
   }
   // Sub-tabs: 2 to 6 per facet, one of them opened by the facet's own link, and every link used once.
-  const hashes = facets.flatMap((f) => [`#${f.id}`, ...(f.subs ?? []).filter((s) => s.hash !== `#${f.id}`).map((s) => s.hash)]);
+  const hashes = facets.flatMap((f) => [
+    `#${f.id}`,
+    ...(f.subs ?? []).filter((s) => s.hash !== `#${f.id}`).map((s) => s.hash),
+  ]);
   const badSubs = facets
-    .filter((f) => f.subs && (f.subs.length < 2 || f.subs.length > 6 || f.subs.filter((s) => s.hash === `#${f.id}`).length !== 1 || new Set(f.subs.map((s) => s.id)).size !== f.subs.length))
+    .filter(
+      (f) =>
+        f.subs &&
+        (f.subs.length < 2 ||
+          f.subs.length > 6 ||
+          f.subs.filter((s) => s.hash === `#${f.id}`).length !== 1 ||
+          new Set(f.subs.map((s) => s.id)).size !== f.subs.length),
+    )
     .map((f) => f.id);
   const twiceHash = hashes.filter((h, i) => hashes.indexOf(h) !== i);
   if (badSubs.length || twiceHash.length) {
-    throw new Error(`Facet tree: sub-tabs need 2 to 6, one opened by #<facet>, unique ids (${badSubs}); links used twice: ${twiceHash}`);
+    throw new Error(
+      `Facet tree: sub-tabs need 2 to 6, one opened by #<facet>, unique ids (${badSubs}); links used twice: ${twiceHash}`,
+    );
   }
 }
 export const facetById = new Map(facets.map((f) => [f.id, f]));
 // A to Z by the English label (what the tab shows), ignoring case, accents, emoji and punctuation, so "D&D" sorts as
 // "dd" and "Painting/Drawing" as "paintingdrawing". A label in another script sorts by its `sortAs` (初音ミク as Hatsune Miku).
 export const alphaKey = (x: { label: string; sortAs?: string }) =>
-  (x.sortAs ?? x.label).normalize('NFD').replace(/[^\p{L}\p{N} ]/gu, '').toLowerCase();
-export const byAlpha = <T extends { label: string; sortAs?: string }>(a: T, b: T) => alphaKey(a).localeCompare(alphaKey(b), 'en');
-export const tree = [...branches]
-  .sort(byAlpha)
-  .map((b) => ({
-    ...b,
-    items: b.facets
-      .map((id) => facetById.get(id)!)
-      .sort(byAlpha)
-      .map((f) => ({ ...f, subs: f.subs ? [...f.subs].sort(byAlpha) : undefined })),
-  }));
+  (x.sortAs ?? x.label)
+    .normalize('NFD')
+    .replace(/[^\p{L}\p{N} ]/gu, '')
+    .toLowerCase();
+export const byAlpha = <T extends { label: string; sortAs?: string }>(a: T, b: T) =>
+  alphaKey(a).localeCompare(alphaKey(b), 'en');
+export const tree = [...branches].sort(byAlpha).map((b) => ({
+  ...b,
+  items: b.facets
+    .map((id) => facetById.get(id)!)
+    .sort(byAlpha)
+    .map((f) => ({ ...f, subs: f.subs ? [...f.subs].sort(byAlpha) : undefined })),
+}));
 
 /** The branch a facet sits in. */
 export const branchOf = (facetId: string) => branches.find((b) => b.facets.includes(facetId))!;
-

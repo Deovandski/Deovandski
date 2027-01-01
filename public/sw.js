@@ -27,8 +27,14 @@
 // npm run time-keeper, so their names never change) come from the network first, like pages, and are saved once seen,
 // picture included, so the watch also works offline and a new pull shows on the next visit.
 //
+// Saved first: only Astro's own files (_astro/), whose names change whenever they do. A file that keeps its name from build
+// to build (the manifest, an icon, a game's data) is network first like a page, or its saved copy would never change (#724).
+//
 // Change VERSION to throw away everything saved and start over.
-const VERSION = 'v12'; // v12: the data files games name in data-offline-src (#628)
+// v12: the data files games name in data-offline-src (#628).
+// v13: files that keep their name are network first, and when an address has moved the browser follows the move by itself: a
+//      page that a worker fetched through a redirect is refused, so the visitor got an error or an old copy (#724).
+const VERSION = 'v13';
 const CACHE = `deovandski-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const QR = new URL('qr/', SCOPE).href;
@@ -38,6 +44,7 @@ const FIELD_KIT = new URL('field-kit/', SCOPE).href; // the Field kit in power s
 const TRACKER = new URL('tracker/', SCOPE).href; // the Inspection check, the installed app's first shortcut (#554)
 const OFFLINE = [TRACKER, QR, PLAYGROUND, SURVIVAL, FIELD_KIT]; // pages that must work offline
 const PAGES = [SCOPE.href, ...OFFLINE];
+const HASHED = new URL('_astro/', SCOPE).href; // Astro's build files: a new name whenever their content changes
 // A translated page's address and its English one: /ja/survival/ <-> /survival/. Every language code is two letters
 // (content/i18n/config.json); so are two pages of the site's own, /pm/ and /qr/, which aren't languages.
 const inLanguage = (page, lang) => SCOPE.href + lang + '/' + page.slice(SCOPE.href.length);
@@ -134,7 +141,8 @@ async function networkFirst(request, key) {
   // no-cache: always ask the server whether the page changed (a cheap 304 when it hasn't), instead of
   // reusing the browser's own copy, which GitHub Pages lets it keep for up to 10 minutes. (A page request
   // can't be copied with new options, so it's fetched again by its address.)
-  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
+  const redirect = request.mode === 'navigate' ? 'manual' : 'follow'; // a page that moved: the browser goes there itself
+  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin', redirect }).then((res) => {
     if (res.ok) cache.put(key, res.clone());
     return res;
   });
@@ -174,8 +182,7 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       const saved = await cache.match(request, { ignoreSearch: true });
-      // A saved data file keeps its name from build to build, so it's network first too, or it would never change.
-      if (saved && url.pathname.endsWith('.json')) return networkFirst(request, pageKey(url));
+      if (saved && !url.href.startsWith(HASHED)) return networkFirst(request, pageKey(url));
       if (saved) return saved;
       const res = await fetch(request);
       if (res.ok && ['style', 'script', 'font', 'manifest'].includes(request.destination)) cache.put(request, res.clone());

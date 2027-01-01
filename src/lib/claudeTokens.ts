@@ -39,7 +39,9 @@ const price = (model: string, tokens: number, out: number) => {
   return p ? (out * p.out + (tokens - out) * p.read) / 1e6 : 0;
 };
 const DEV_WEEK = 13 * 5;
-const dollars = price('opus', work.perWeek.total, work.perWeek.output) + rows.reduce((n, [model, t]) => n + price(model, all(t), t.output), 0);
+const dollars =
+  price('opus', work.perWeek.total, work.perWeek.output) +
+  rows.reduce((n, [model, t]) => n + price(model, all(t), t.output), 0);
 
 export const claudeTokens = {
   total,

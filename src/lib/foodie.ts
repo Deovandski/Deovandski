@@ -13,7 +13,7 @@ const avg = (xs: (number | null)[]) => {
   const v = xs.filter((x): x is number => typeof x === 'number');
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
 };
-const count = <T,>(xs: T[]) => {
+const count = <T>(xs: T[]) => {
   const m = new Map<T, number>();
   for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1);
   return m;
@@ -21,7 +21,8 @@ const count = <T,>(xs: T[]) => {
 
 /** Price bands in US dollars, cheapest first; every other currency is counted as "abroad". */
 const usd = [...count(food.map((r) => r.price).filter((p): p is string => !!p && p.startsWith('$'))).entries()].sort(
-  (a, b) => parseInt(a[0].slice(1)) - parseInt(b[0].slice(1)) || parseInt(a[0].split('–')[1]) - parseInt(b[0].split('–')[1]),
+  (a, b) =>
+    parseInt(a[0].slice(1)) - parseInt(b[0].slice(1)) || parseInt(a[0].split('–')[1]) - parseInt(b[0].split('–')[1]),
 );
 const abroadPrices = food.filter((r) => r.price && !r.price.startsWith('$')).length;
 

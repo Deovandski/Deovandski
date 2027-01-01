@@ -1,0 +1,6 @@
+# Drawings: rows of characters or coordinates that read as a picture, so they keep the shape they were written in.
+src/components/reusable/pixel-deo/
+src/lib/pixelPets.ts
+src/components/reusable/spud/draw.ts
+# Songs: rows of notes, one row per phrase.
+src/components/reusable/stage-karaoke/songs.ts

@@ -1,7 +1,7 @@
 name: Pull request
 
 # Builds every pull request before it's merged (#624), so the checks that stop a build (tab links, text sizes, saves,
-# sub-tabs…) and the type check turn the pull request red instead of stopping the deploy after the merge. It never publishes anything.
+# sub-tabs…), the type check and the tests turn the pull request red instead of stopping the deploy after the merge. It never publishes anything.
 #
 # Only pull requests from branches of this repository run (Dependabot's are). One from a fork is someone else's code, which
 # nobody runs until Deo has reviewed it (CLAUDE.md, "Outside contributions").
@@ -35,9 +35,22 @@ jobs:
             echo "::error::A photo still has a location (GPS), listed above. Run npm run photos:strip-gps and commit it. The branch keeps the old copy: tell Deo before merging."
             exit 1
           }
+      - name: No secrets or keys
+        run: |
+          bad=$(git ls-files | grep -Ei '(^|/)\.env(\.|$)|\.(pfx|cer|pem|key|p12)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::These files must not be committed:"
+            echo "$bad"
+            exit 1
+          fi
       - run: npm ci
+      # The type check, the tests and the layout take seconds, so they come before the build.
       - name: Type check
         run: npm run check
+      - name: Tests (scripts/test-*.mjs)
+        run: npm test
+      - name: The TypeScript is laid out the same way everywhere (npm run format fixes it)
+        run: npm run format:check
       # The resized photos the last deploy saved (deploy.yml), so only new or changed ones get encoded. Read only: pull
       # requests don't save copies of their own, which would push the deploy's out of GitHub's 10 GB.
       - name: Restore resized photos from the last deploy

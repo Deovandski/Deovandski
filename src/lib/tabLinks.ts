@@ -11,7 +11,7 @@
  *   after  optional: a sentence or three more.
  *
  * A pair (two tabs pointing at each other) is worked out from the list and shows ⇄ on both entries. Each tab shows its
- * entries in its ⇄ Facets box (`<TabFacets from="cycling" />`, A to Z by target); the rules are in CLAUDE.md, "Links
+ * entries in its ⇄ Facets box (`<TabFacets from="cycling" />`, A to Z by target); the rules are in .claude/rules/tabs.md, "Links
  * between tabs". Keep the list grouped by `from`, A to Z.
  */
 export type TabLink = {
@@ -79,7 +79,8 @@ export const TAB_LINKS: TabLink[] = [
     to: 'hacks',
     hash: '#hacks-externalize-your-conscience',
     lead: 'A plane is a flying pile of systems with firm rules.',
-    after: 'Crosschecks, workflows and steps keep it in the air, and they’re how I externalize my conscience on the ground: life hack #4.',
+    after:
+      'Crosschecks, workflows and steps keep it in the air, and they’re how I externalize my conscience on the ground: life hack #4.',
   },
   {
     from: 'aviation',
@@ -193,7 +194,8 @@ export const TAB_LINKS: TabLink[] = [
     from: 'death',
     to: 'miku',
     lead: 'Song #1 at my funeral is sung by Hatsune Miku.',
-    after: 'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since long before I first saw her live at Mikunopolis 2011.',
+    after:
+      'Shi no Aria comes from THE END, the first Vocaloid opera: a whole show about what death and endings mean. Fitting, for the diva who’s been with me since long before I first saw her live at Mikunopolis 2011.',
   },
   {
     from: 'death',
@@ -393,7 +395,8 @@ export const TAB_LINKS: TabLink[] = [
     from: 'hacks',
     to: 'miku',
     lead: 'Something new, or “work” under a different paradigm, is what adds bandwidth back to the soul.',
-    after: 'Nothing refills my tank like a Miku concert. Two in one year felt like a bellows pushing fresh air into the fire within my soul.',
+    after:
+      'Nothing refills my tank like a Miku concert. Two in one year felt like a bellows pushing fresh air into the fire within my soul.',
   },
   {
     from: 'hacks',
@@ -423,7 +426,8 @@ export const TAB_LINKS: TabLink[] = [
     from: 'influencer',
     to: 'miku',
     lead: 'This facet was born at my first Miku show, with an unnecessarily large light stick.',
-    after: 'Back then I didn’t know I had an attention whore side. To the people who were behind me at the show: I am sorry.',
+    after:
+      'Back then I didn’t know I had an attention whore side. To the people who were behind me at the show: I am sorry.',
   },
   {
     from: 'influencer',
@@ -532,13 +536,15 @@ export const TAB_LINKS: TabLink[] = [
     from: 'miku',
     to: 'death',
     lead: 'The first song at my funeral is the diva’s own:',
-    after: 'Shi no Aria (Aria of Death) comes from THE END, the first Vocaloid opera, where Hatsune Miku asks what death and endings even are.',
+    after:
+      'Shi no Aria (Aria of Death) comes from THE END, the first Vocaloid opera, where Hatsune Miku asks what death and endings even are.',
   },
   {
     from: 'miku',
     to: 'dev',
     lead: 'One of my first apps out in the wild was for Vocaloid Radio.',
-    after: 'It taught me to work with others, build a community and design for real people, putting what I learned in college to work. And it spread the joy of Vocaloid, the very reason I went for computer science. Make an impact!',
+    after:
+      'It taught me to work with others, build a community and design for real people, putting what I learned in college to work. And it spread the joy of Vocaloid, the very reason I went for computer science. Make an impact!',
   },
   {
     from: 'miku',
@@ -557,7 +563,8 @@ export const TAB_LINKS: TabLink[] = [
     to: 'hacks',
     hash: '#hacks-energy-bandwidth',
     lead: 'Survival mode, mixed with starting to pay the cost of masking:',
-    after: 'That was my 2021. Now I audit what drains my energy and what fills it back up, and a Miku concert is pure inflow.',
+    after:
+      'That was my 2021. Now I audit what drains my energy and what fills it back up, and a Miku concert is pure inflow.',
   },
   {
     from: 'miku',
@@ -568,7 +575,8 @@ export const TAB_LINKS: TabLink[] = [
     from: 'miku',
     to: 'mentor',
     lead: 'Like a bellows pushing fresh air into the fire within my soul:',
-    after: 'The concerts keep the fire lit; the mantras point it somewhere. Engineer and artist, founder and teammate, weeb included.',
+    after:
+      'The concerts keep the fire lit; the mantras point it somewhere. Engineer and artist, founder and teammate, weeb included.',
   },
   {
     from: 'miku',

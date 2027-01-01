@@ -3,7 +3,7 @@
 Components in this folder are built to be copied into other projects as they are. Each one is a
 single `.astro` file (plus a folder for any font or image it needs). It takes everything as props,
 imports nothing from this site, and themes itself with CSS custom properties. It also works when
-used several times on one page. See the componentization rule in [CLAUDE.md](../../../CLAUDE.md).
+used several times on one page. See the componentization rule in [components.md](../../../.claude/rules/components.md).
 
 Words a component's script writes while it runs (game messages, scores, labels it swaps) live in the page, in a
 hidden `<div class="<name>__strings" hidden data-llms-skip>` of `<span data-k="key">English with {slots}</span>`.
@@ -63,6 +63,9 @@ and a project without translations just shows the English.
 | [PlanetLap.astro](PlanetLap.astro) | How far around a planet a distance goes, Reus-style (the planet cut in half, seen side on), animated like an in-flight map: a little cyclist rides from the start flag, then the map keeps zooming in and out between the nearest places and the far ones, with a next-stop panel and distances to go, fossils under the surface, and an optional chaser that runs after the rider. | Cycling tab (from Fargo, ND), with Ursu Sintasus giving chase |
 | [PhotoQuiz.astro](PhotoQuiz.astro) | Guess where a photo was taken: rounds of photos (10 by default) with multiple-choice answers, a score card, and a helper slot under it who gives one freebie per game (narrows the answers to two), chats now and then, and shares fun facts after some answers. Every word is in the page, so it gets translated. | Traveler tab (Where in the World Was Deo?, #290) |
 | [PixelHammock.astro](PixelHammock.astro) | The chibi pixel character from StageDancer, chilling in a hammock between two palm trees, swaying; opens its eyes while it talks (`data-awake`). Drawn in code, outfit colours as props. | Traveler tab (the game's helper) |
+| [MasterReset.astro](MasterReset.astro) + [master-reset.ts](master-reset.ts) | A button that removes everything a site keeps in this browser (its own local and session storage, offline copies and service worker), so it opens as on a first visit. Asks first, can offer to save a copy of work that only the browser has, and restarts the site's other open tabs too. Usage and options are at its top. From vraki-atlas, by way of Deovandski-repo-template. | Settings (#724) |
+| [WelcomeDialog.astro](WelcomeDialog.astro) | A short welcome that opens by itself on someone's first visit and never again in that browser: a title, a few lines, links and one button. Waits for the loading screen to lift. Usage and options are at its top. From vraki-atlas, by way of the template. | Nothing yet |
+| [pan-zoom.ts](pan-zoom.ts) | Moves and zooms a big SVG drawing (a map, a plan): drag, wheel, pinch, buttons and keys, with hooks so the page can take a press for itself. Usage and options are at its top. From vraki-atlas, by way of the template. | Nothing yet |
 | [SharePage.astro](SharePage.astro) | A "Share this page" button: the device's share sheet with the page's title and address, or, where there is none, it copies the address and says so. `when="installed"` shows it only inside the installed app (no address bar there). Saves and sends nothing. | Settings menu, in the installed app (#452) |
 | [InstallApp.astro](InstallApp.astro) | An "Install app" button for an installable site (PWA): shown only when the browser can install it right now, otherwise a short line on how (open in Chrome on Android, Share → Add to Home Screen on iPhone), and "You're using the installed app" inside the app. | Settings menu (#292) |
 | [TimeKeeper.astro](TimeKeeper.astro) | The #HusbandOutWorld Time Keeper, a pocket watch that tells the time in half timehunks, on another site: writes the tag and loads the lore site's own script and stylesheet (HusbandOutWorld#216), in the page's language, once it's on screen. A wrapper, never a second copy. | Author ▶ Play, under the Playground link, and the Playground (#550) |
@@ -431,7 +434,7 @@ redraws only when its size changes (a ResizeObserver), respects reduced motion, 
 ## LinksMenu
 
 A drop-down box of link buttons, opened by one "Links" button, built from groups of buttons and
-separators. On this site it's the standard for every tab's links ("Tab links" in CLAUDE.md) and, with entries, for its
+separators. On this site it's the standard for every tab's links ("Tab links" in .claude/rules/tabs.md) and, with entries, for its
 ⇄ Facets box ("Links between tabs", #548).
 
 ```astro
