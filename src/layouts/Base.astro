@@ -11,13 +11,13 @@ import { PIXEL_PETS } from '../lib/pixelPets';
 import SettingsMenu from '../components/SettingsMenu.astro';
 import NavMenu from '../components/reusable/NavMenu.astro';
 import StatusBadge from '../components/reusable/StatusBadge.astro';
+import { HERO_ALT, SITE_DESCRIPTION } from '../lib/site';
 import { url } from '../lib/url';
 
 // What a shared link shows (LinkedIn, WhatsApp, Discord…). Made from scripts/link-preview.html, which says how to change it.
-// Its alt text is the hero photo's (src/pages/index.astro), word for word, so it's already in every language: change both.
 const LINK_PREVIEW = {
   src: '/link-preview.jpg',
-  alt: 'Deo in a gold imperial dragon robe and crown on a throne at the Imperial City in Huế, flanked by two attendants in blue áo dài',
+  alt: HERO_ALT,
 };
 
 interface Props {
@@ -34,7 +34,7 @@ interface Props {
   // loader, confetti or footer; the header is one back link (href, label), so the translated pages' banner still has a place
 }
 
-const { title, description = "Deovandski's hub: software, books, travel and games.", wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, livelyStars = false, bare, image = LINK_PREVIEW } = Astro.props;
+const { title, description = SITE_DESCRIPTION, wide = false, hideBrand = false, noindex = false, bodyClass, stillStars = false, livelyStars = false, bare, image = LINK_PREVIEW } = Astro.props;
 const pageTitle = title ? `${title} | Deovandski` : "Deovandski's Blog";
 
 const nav: { href: string; label: string; badge?: string }[] = [

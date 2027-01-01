@@ -87,7 +87,8 @@ and a project without translations just shows the English.
 | [GitHubTracker.astro](GitHubTracker.astro) | One GitHub account's repos, live and on demand, in one of four views (`view`): **builds** (a card that says whether any repo's main branch has a failing build, then every repo's latest workflow runs), **issues** (each open issue with the open pull requests that close it under it, then the pull requests that close none, flagged), **bots** (the open pull requests a bot opened, GitHub Actions unless `bot` says otherwise) or **branches** (every branch besides main with how far it's ahead and behind, and its pull request). A Fetch Latest Info button, a debug terminal that logs each API call live (address, status, time, rate limit), and trees per repo. Public API, no key, nothing saved; the views share the repo list and stay within the hourly limit. Built new here. | Tracker page, the GitHub card's four live FastTabs (#526, #554, #680) |
 | [TranslationTracker.astro](TranslationTracker.astro) | How much of every website of one GitHub account is translated: the average across all of them on top, then each site A to Z with its own bar, opening to its languages. Finds the sites by itself (every repo with a website whose `stats.json` has translation numbers) and opens on a nightly copy; Fetch Latest Info asks the sites live. Nothing saved. Built new here. | Tracker page, the Translation Trackers card (#650) |
 | [SlideChecklist.astro](SlideChecklist.astro) | A daily checklist of slide-to-confirm switches: hold a knob and drag it to the far end to record the time (a tap or short drag springs back), Undo for today, and a table of the last few days. Can number the switches like a pilot's checklist. Saves only in the browser and prunes older days. Built new here. | Tracker page, Inspection check (#554) |
-| [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while a strip of smaller photos slides right to left behind it, wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into the main picture, light pulses running up them. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
+| [FishingDeo.astro](FishingDeo.astro) | Pixel Deo fishing from his hammock on a pier at sunset, as in Sinoi the Fisherman's Dev Mode: he says hello, dozes, gets a bite, fights the fish, holds it up, lets it go and casts again. The pier and the fish are the game's own pictures, the hammock is PixelHammock's drawing. | Home page, in the King of Hues hero |
+| [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while two strips of smaller photos slide past it, in columns on its left and right (one row below it on phones), wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into a border beside the main picture, light pulses running along them. With a mouse the photos sit in a shadow; pointing at one stops its strip, lights it up and lets you press it. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
 | [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481); and every tab's ⇄ Facets box (entries, through `TabFacets`, #548) |
 | [Breadcrumb.astro](Breadcrumb.astro) | A one-line breadcrumb trail that fits its width: the text shrinks to fit, and below a smallest size (11px) the items are cut with "…" instead (full text on hover). Drawn from `items`, or filled by a script. | The home page tab header (#266) |
@@ -2658,16 +2659,44 @@ guess. Inside a link its words join the link's name. Its words live in a hidden 
 them. Theme with `--badge-ok`, `--badge-bad`, `--badge-on-ok`, `--badge-on-bad`, `--badge-size` and `--badge-ring`. In a
 `NavMenu`, pass it with `corner` through an item's `badge` slot.
 
+## FishingDeo
+
+Pixel Deo in his king's robes and crown hat, fishing from a hammock on a pier at sunset: the opening picture of Sinoi the
+Fisherman's Dev Mode (Deovandski/Sinoi-the-fisherman#622), moving. One lap takes about 20 seconds: hello, a doze, nibbles, a
+bite, the fight, the catch held up, back into the sea, a new cast; then the next of five fish. `fishing-deo/scene.ts` says what
+happens when, `fishing-deo/pier.png` and `fish.png` are cut from the game's own pictures, and the hammock is
+`pixel-deo/hammock.ts`, the drawing PixelHammock uses too.
+
+```astro
+<FishingDeo label="Pixel Deo fishing from a hammock on a pier" hello="Howdy there partner!" cheer="huehuehue" />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `label` | (required) | What's on screen, for screen readers. |
+| `hello` | `''` | The words in his bubble while he waits for a bite. |
+| `cheer` | `''` | The words in his bubble while he holds a fish up (`translate="no"`). |
+| `frameMs` | `66` | The time between two frames. It paints only when a pixel moved. |
+| `paceFrom` | `''` | An attribute on an element around it that holds its speed (1, slower, 0 for still), such as HeroCarousel's `data-hc-pace`. |
+
+It fills its parent's width at 144 × 125 (`--fishing-ratio`). Every game pixel is a whole number of screen pixels, so it's
+crisp at any size. Theme the bubble with `--fishing-paper` and `--fishing-ink`. Off screen or in a background tab it stands
+still; with reduced motion or without JavaScript it's one still picture, drawn by the build.
+
 ## HeroCarousel
 
-The home page's King of Hues (#536). The main picture goes in the slot and stays in the middle; `photos` slide right to left
-behind it, each with a trace up to a bus line, and fixed traces run from the bus into the main picture's sides with light
-pulses travelling up them. One roll in `eggOdds` (every `eggEveryMs`, only while it's on screen and moving) sends a few
-`comments` across under the main picture. Phones (under 640px) get a main picture half the width so more of the strip shows.
-The layout is CSS (container queries): it shows and doesn't shift without JavaScript. The script draws the traces (again
-only when the size changes) and runs the rules: off screen or in a background tab nothing moves; while an element matching
-`pauseWhen` is visible everything stops; while `slowWhen` is on `<html>` everything slows to `slowPace`. Reduced motion:
-the strip stands still, with no pulses and no comments. Its state is on the root as `data-hc-state`.
+The home page's King of Hues (#536). The main picture goes in the slot and stays in the middle; `photos` slide past it in two
+strips, each photo with a trace to its strip's bus line, and fixed traces run from the bus into a border beside the main
+picture with light pulses travelling along them. On a wide page the strips are columns: the left one goes up, the right one
+down. Under 640px wide the main picture takes the full width, with one row of every photo below it (going right). With a mouse,
+every photo sits in a shadow: pointing at a strip stops it, and the photo under the pointer comes out of the shadow and opens its
+`href` when pressed. A touch screen gets no shadow, and a tap opens it.
+One roll in `eggOdds` (every `eggEveryMs`, only while it's on screen and moving) sends a few `comments` across under the main
+picture. The layout is CSS (container queries): it shows and doesn't shift without JavaScript. The script draws the traces
+(again only when the size changes) and runs the rules: off screen or in a background tab nothing moves; while an element
+matching `pauseWhen` is visible everything stops; while `slowWhen` is on `<html>` everything slows to `slowPace`. Reduced
+motion: the strips stand still, with no pulses and no comments. Its state is on the root as `data-hc-state`, and its speed as
+`data-hc-pace` (1, `slowPace` or 0), which something moving in the slot can follow (FishingDeo does).
 
 ```astro
 <HeroCarousel photos={[{ src: stripA.src, caption: 'Miku Expo' }, …]} comments={[{ text: 'huehuehue', keep: true }]}
@@ -2678,11 +2707,11 @@ the strip stands still, with no pulses and no comments. Its state is on the root
 
 | Prop | Default | |
 |---|---|---|
-| `photos` | (required) | `[{ src, caption?, group? }]`, already sized (about 300 × 380). Shown twice for the loop; decoration (hidden from screen readers and the photo viewer). |
+| `photos` | (required) | `[{ src, caption?, group?, href? }]`, already sized (about 300 × 380), half in each strip. Shown twice for the loop; decoration (hidden from screen readers, the Tab key and the photo viewer), so what `href` opens must be reachable another way too. |
 | `perGroup` | `0` | `0`: every photo, in order. A number: that many photos from each `group`, picked at random on every visit, groups in a random order (#542). The pool rides in the page as hidden text, so its captions are translated; a small inline script swaps the picks in before any photo loads. Without JavaScript, the first of each group shows. |
 | `ratio` | `0.75` | The main picture's height ÷ width. |
-| `speed` | `39` | The strip's speed, CSS pixels a second. `0` stands it still. |
-| `pulsesPerSecond` | `3` | Light pulses sent up the traces a second. `0` for none. |
+| `speed` | `39` | The strips' speed, CSS pixels a second. `0` stands them still. |
+| `pulsesPerSecond` | `3` | Light pulses sent along the traces a second. `0` for none. |
 | `pulseSeconds` | `2.8` | How long one pulse takes to travel. |
 | `tracesPerSide` | `5` | Traces on each side of the main picture. |
 | `comments` | `[]` | `[{ text, tone?: 'teal' \| 'pink' \| 'gold', keep? }]`: the easter egg's words, kept in the page so they're translated (`keep` marks one `translate="no"`). Empty: no easter egg. |
@@ -2696,8 +2725,8 @@ the strip stands still, with no pulses and no comments. Its state is on the root
 | `slowPace` | `0.12` | |
 | `recheckOn` | `[]` | Events after which `pauseWhen` and `slowWhen` are checked again. |
 
-Theme with `--hc-trace`, `--hc-trace-2`, `--hc-bg`, `--hc-card`, `--hc-text`, `--hc-pink` and `--hc-max` (the main
-picture's widest, 544px). On this site every number comes from `src/lib/motion.ts`, the settings the starfield shares.
+Theme with `--hc-trace`, `--hc-trace-2`, `--hc-bg`, `--hc-card`, `--hc-text`, `--hc-pink`, `--hc-edge` (the border's
+thickness) and `--hc-max` (the main picture's widest, 576px). On this site every number comes from `src/lib/motion.ts`, the settings the starfield shares.
 
 ## TimeKeeper
 

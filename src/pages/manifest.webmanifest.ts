@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { SITE_DESCRIPTION } from '../lib/site';
 
 // The web app manifest: what Android (and desktop Chrome) need to install the site as an app.
 // Every address starts with the base path (/Deovandski/ on GitHub Pages), so it's built here, not in public/.
@@ -10,7 +11,7 @@ export const GET: APIRoute = () => {
     id: base,
     name: "Deovandski's Blog",
     short_name: 'Deovandski',
-    description: "Deovandski's hub: software, books, travel and games.",
+    description: SITE_DESCRIPTION,
     start_url: base,
     scope: base,
     display: 'standalone',
