@@ -1,4 +1,4 @@
-// The Cycling tab's numbers, in one place: the tab (src/components/CyclingFacet.astro) and its ▶ Play map
+// The cycling numbers, in one place: the Movement tab (src/components/MovementCycling.astro) and its map
 // (the "around-the-world" gimmick in src/components/Gimmick.astro) both read them.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

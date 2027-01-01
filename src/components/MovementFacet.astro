@@ -4,6 +4,11 @@ import { resolve } from 'node:path';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { Content as Story } from '../../content/gym/story.md';
+import { Content as Future } from '../../content/gym/future.md';
+import MovementCycling from './MovementCycling.astro';
+
+// The Movement tab (Gym and Cycling were two tabs until they became this one): the weight and body fat charts, the gym story,
+// the cycling part (MovementCycling.astro), then what's next.
 
 // ---- data: content/gym/weights.md ----
 const FILE = 'content/gym/weights.md';
@@ -105,8 +110,6 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
 ---
 
 <div class="gym">
-  <!-- See-also lines first (#475): the tab opens with its chart, not a story. -->
-  <slot />
   <p class="goal-callout">Onward to {goal} lb!</p>
 
   <figure class="chart">
@@ -213,7 +216,10 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
   <div class="story">
     <Story />
   </div>
-  <!-- See-also lines (#499), after the story. -->
+  <MovementCycling />
+  <div class="story story--future">
+    <Future />
+  </div>
 </div>
 
 <style>

@@ -33,7 +33,7 @@ which field holds the day it was pulled, and the file with the full steps. The T
 to each pull's steps. **New pull?** Add it to `content/data-pulls.json` and a row to DATA-PULLS.md, and have its file keep
 the day it was pulled.
 
-## Google Takeout data (Cycling, Biomarker Lab, Gym)
+## Google Takeout data (Movement, Biomarker Lab)
 
 The health numbers come from Deo's Google Health export, refreshed about once a year with `npm run takeout`.
 [TAKEOUT.md](../../TAKEOUT.md) has the steps, including how Claude runs it on Deo's computer.

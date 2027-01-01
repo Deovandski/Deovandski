@@ -1,11 +1,11 @@
-# Cycling tab
+# Cycling (the Movement tab)
 
-The Cycling tab (Philosophy) shows my rides: totals, distance by year, and how far around the world they add up to
+The cycling section of the Movement tab (Philosophy) shows my rides: totals, distance by year, and how far around the world they add up to
 (the half-planet, like the game Reus).
 
 | File | What it holds |
 |---|---|
-| `story.md` | The tab's text. Edit it by hand. (The "Ridin' with Peeta" section, with its count and video, is in `src/components/CyclingFacet.astro`.) |
+| `story.md` | The section's text. Edit it by hand. (The "Ridin' with Peeta" section, with its count and video, is in `src/components/MovementCycling.astro`.) |
 | `rides.json` | One line per ride: day, start hour, minutes, distance (km, `estimated` when there was no GPS), kind (`outdoor`, `mountain`, `indoor`), whether the watch caught it on its own (`how: auto`), where it came from, and the watch's average heart rate, calories and climb. Written by `scripts/cycling-from-takeout.mjs`; don't edit it by hand. |
 | `estimated.md` | Riding from before the tracking, with distances I estimated: `- Summer 2019 rides: 300 mi`. Edit it by hand. |
 | `sources.md` | The studies in the tab's Links box ("Shoulders I stand on"). |
@@ -39,7 +39,7 @@ get the data out, **Google Takeout** is the one that gets everything in one go, 
    node scripts/cycling-from-takeout.mjs ~/Downloads/Takeout
    ```
 
-   (Or `npm run takeout -- ~/Downloads/Takeout`, which also refreshes the Biomarker Lab and the Gym body fat and checks
+   (Or `npm run takeout -- ~/Downloads/Takeout`, which also refreshes the Biomarker Lab and the Movement tab's body fat and checks
    the files for privacy: see [TAKEOUT.md](../../TAKEOUT.md).)
 
    (Several folders are fine, if Google split the export: `node scripts/cycling-from-takeout.mjs ~/Downloads/Takeout ~/Downloads/Takeout-2`.)
@@ -62,7 +62,7 @@ pushing Peeta in his stroller, or the elliptical when it's too cold outside. The
 Only rides recorded with GPS have a distance. Logged rides without one get a distance estimated from their time at the
 median speed of the measured rides (about 13.9 km/h, 8.6 mph); they're marked `"estimated": true`, drawn lighter in the
 tab's bars, and explained in its footnote.
-6. `npm run build` and open the Cycling tab. Then open a PR with `rides.json`.
+6. `npm run build` and open the Movement tab. Then open a PR with `rides.json`.
 
 **Privacy:** `rides.json` keeps each ride's day, start hour, time, distance, kind and the watch's summary numbers
 (average heart rate, calories, climb). No GPS points, routes or places: the export itself never goes in the repo.

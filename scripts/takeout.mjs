@@ -3,9 +3,9 @@
 //
 //   npm run takeout -- ~/Downloads/Takeout [more folders…]
 //
-// 1. scripts/cycling-from-takeout.mjs    → content/cycling/rides.json      (Cycling tab)
+// 1. scripts/cycling-from-takeout.mjs    → content/cycling/rides.json      (Movement tab)
 // 2. scripts/biomarkers-from-takeout.mjs → content/biomarkers/daily.json   (Biomarker Lab tab)
-//                                        → content/gym/body-fat.json       (Gym chart)
+//                                        → content/gym/body-fat.json       (Movement chart)
 // 3. A privacy check on those three files: only the keys we expect, nothing that looks like a place. If anything
 //    else turns up (a new field, a latitude), it stops with an error and the files must not be committed.
 //
@@ -62,4 +62,4 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`\nPrivacy check passed: ${Object.values(out).join(', ')} hold dates and numbers only.`);
-if (!outDir && !checkOnly) console.log('Next: npm run build, look at the Cycling, Biomarker Lab and Gym tabs, then open a PR with those three files.');
+if (!outDir && !checkOnly) console.log('Next: npm run build, look at the Movement and Biomarker Lab tabs, then open a PR with those three files.');

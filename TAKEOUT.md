@@ -1,7 +1,7 @@
 # Refreshing the health data from Google Takeout
 
-Three tabs read numbers from my Google Health (ex-Fitbit) export: **Cycling** (Philosophy), **Biomarker Lab** (Hearth)
-and the body fat chart on **Gym** (Philosophy). About once a year, get a new export and run one command.
+Two tabs read numbers from my Google Health (ex-Fitbit) export: **Movement** (Philosophy), for the bike rides and the
+body fat chart, and **Biomarker Lab** (Hearth). About once a year, get a new export and run one command.
 
 | Script | Writes | Details |
 |---|---|---|
@@ -33,7 +33,7 @@ and the body fat chart on **Gym** (Philosophy). About once a year, get a new exp
   distance, on your computer. Only the total leaves it.
 - **Medical records:** blood glucose, insulin resistance, blood pressure, ECG and AFib, surveys, moods, journal, food
   and nutrition logs. `biomarkers-from-takeout.mjs` reads an allowlist of folders and never opens these.
-- Weight stays the Gym tab's own hand-written table. Body fat leaves the scripts only as one average per year.
+- Weight stays the Movement tab's own hand-written table. Body fat leaves the scripts only as one average per year.
 
 The privacy check (`npm run takeout -- --check` on its own) fails on any field it doesn't know, or anything named like a
 place or a medical record.
@@ -57,8 +57,8 @@ Claude works in the cloud; the export stays on Deo's computer. So the scripts go
 4. **Bring back only the three output files.** Copy them into a `_for-claude` folder inside the export (so they can
    be staged), stage those three, and put them in `content/cycling/rides.json`, `content/biomarkers/daily.json` and
    `content/gym/body-fat.json`. Run `npm run takeout -- --check` in the repo too.
-5. **Build and look:** compare the counts with the last PR (rides, days, years), open the Cycling, Biomarker Lab and
-   Gym tabs at 1280px and 412px, then open the PR. Tell Deo the `_for-claude` folder can be deleted.
+5. **Build and look:** compare the counts with the last PR (rides, days, years), open the Movement and
+   Biomarker Lab tabs at 1280px and 412px, then open the PR. Tell Deo the `_for-claude` folder can be deleted.
 
 ### If the export changed
 

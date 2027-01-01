@@ -8,6 +8,8 @@
 // tab      the home page tab it plays on (`#<tab>-play` opens it straight away). Leave out tab and tabName for one with no
 //          facet (My old blog, #711): it's on the Playground alone, in the first section, and no tab's ▶ Play opens it.
 // tabName  how the tab is called in text ("From the Aviation tab").
+// inText   true for a gimmick that shows in its tab's own text instead of behind ▶ Play (Movement's planet, next to the ride
+//          numbers). The tab's Play button then opens the tab's other gimmick. It's still on the Playground.
 // inline   true for gimmicks that open on phones exactly as on desktop, in the FastTab under the title
 //          (no full screen, no turning sideways). Leave it out and phones turn the gimmick sideways on Play.
 // sideways 'only' for gimmicks that phones play sideways with no "Play upright instead" (the Holy Rite, #392).
@@ -15,15 +17,16 @@
 //          change or reuse one, or old links open the wrong games; a new gimmick takes the next free number.
 //          Retired: 20 (GitHub mission control, now a FastTab on the Tracker page, #654).
 type Entry = { id: string; title: string; inline?: boolean; sideways?: 'only'; n: number };
-export type FacetGimmick = Entry & { tab: string; tabName: string };
+export type FacetGimmick = Entry & { tab: string; tabName: string; inText?: boolean };
 export type GimmickInfo = FacetGimmick | (Entry & { tab?: undefined; tabName?: undefined });
 
 export const GIMMICKS: GimmickInfo[] = [
   {
     id: 'around-the-world',
     title: 'Around the World in 80 Gears',
-    tab: 'cycling',
-    tabName: 'Cycling',
+    tab: 'movement',
+    tabName: 'Movement',
+    inText: true,
     inline: true,
     n: 1,
   },
@@ -44,7 +47,7 @@ export const GIMMICKS: GimmickInfo[] = [
     inline: true,
     n: 28,
   },
-  { id: 'macro-guess', title: 'Guess the macros', tab: 'gym', tabName: 'Gym', inline: true, n: 23 },
+  { id: 'macro-guess', title: 'Guess the macros', tab: 'movement', tabName: 'Movement', inline: true, n: 23 },
   { id: 'holy-rite', title: 'The Holy Rite', tab: 'churrasco', tabName: 'Churrasco', sideways: 'only', n: 25 },
   {
     id: 'sinoi-play',
@@ -117,4 +120,5 @@ for (const g of GIMMICKS) {
 /** Is it linked to a facet? */
 export const hasFacet = (g: GimmickInfo): g is FacetGimmick => g.tab !== undefined;
 
-export const gimmickForTab = (tab: string) => GIMMICKS.filter(hasFacet).find((g) => g.tab === tab);
+/** The gimmick behind a tab's ▶ Play. */
+export const gimmickForTab = (tab: string) => GIMMICKS.filter(hasFacet).find((g) => g.tab === tab && !g.inText);

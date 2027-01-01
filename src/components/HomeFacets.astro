@@ -17,8 +17,7 @@ import Sections from './Sections.astro';
 import ChurrascoFacet from './ChurrascoFacet.astro';
 import LifeHacksFacet from './LifeHacksFacet.astro';
 import FamilyFacet from './FamilyFacet.astro';
-import GymFacet from './GymFacet.astro';
-import CyclingFacet from './CyclingFacet.astro';
+import MovementFacet from './MovementFacet.astro';
 import AnimeFacet from './AnimeFacet.astro';
 import PotatoFacet from './PotatoFacet.astro';
 import BiomarkersFacet from './BiomarkersFacet.astro';
@@ -534,7 +533,7 @@ const pmLinks: LinkItem[] = [
   { href: 'https://www.onecalendar.nl/', label: 'OneCalendar' },
   { href: CLAUDE_PROFILE_URL, label: 'My Claude profile' },
 ];
-const gymLinks: LinkItem[] = [
+const movementLinks: LinkItem[] = [
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
   { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-1-afterword-2022', label: 'Vol. 1 afterword' },
 ];
@@ -1480,30 +1479,16 @@ const { only } = Astro.props;
       )}
     </section>
 
-  <section class="panel" role="region" id="panel-gym" aria-labelledby="tab-gym" tabindex="0" data-panel="gym" hidden={only !== 'gym'}>
-      {only === 'gym' ? (
+  <section class="panel" role="region" id="panel-movement" aria-labelledby="tab-movement" tabindex="0" data-panel="movement" hidden={only !== 'movement'}>
+      {only === 'movement' ? (
       <Fragment>
-    <GimmickPlay tab="gym" />
-    <LinksMenu id="gym-links" toggle="external" items={[{ separator: 'From my afterwords' }, { links: gymLinks }]} />
-    <TabFacets from="gym" />
-    <GymFacet />
+    <GimmickPlay tab="movement" />
+    <LinksMenu id="movement-links" toggle="external" items={[{ separator: 'From my afterwords' }, { links: movementLinks }]}><SourceList title="Shoulders I stand on"><CyclingSources /></SourceList></LinksMenu>
+    <TabFacets from="movement" />
+    <MovementFacet />
   </Fragment>
       ) : (
-        <PanelLink id="gym" />
-      )}
-    </section>
-
-  <section class="panel" role="region" id="panel-cycling" aria-labelledby="tab-cycling" tabindex="0" data-panel="cycling" hidden={only !== 'cycling'}>
-      {only === 'cycling' ? (
-      <Fragment>
-    <GimmickPlay tab="cycling" />
-    <LinksMenu id="cycling-links" toggle="external"><SourceList title="Shoulders I stand on"><CyclingSources /></SourceList></LinksMenu>
-    <TabFacets from="cycling" />
-    <CyclingFacet>
-    </CyclingFacet>
-  </Fragment>
-      ) : (
-        <PanelLink id="cycling" />
+        <PanelLink id="movement" />
       )}
     </section>
 
@@ -2101,7 +2086,7 @@ const { only } = Astro.props;
 
   .facet-head { scroll-margin-top: 6rem; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 0; border-top: 1px solid rgba(57, 197, 187, 0.2); }
   .facet-head[hidden], .facet-head [hidden] { display: none; }
-  #panel-death, #panel-mentor, #panel-cycling {
+  #panel-death, #panel-mentor, #panel-movement {
     --sources-title: var(--silver);
     --sources-title-font: var(--font-display);
     --sources-text: var(--muted);
@@ -2884,8 +2869,8 @@ const { only } = Astro.props;
     if (source === 'user' && hash) history.replaceState(history.state, '', hash); // keeps the tab's back entry
   });
 
-  // Old links: #weeb is now #anime, #drummer is now #musician, #biomarkers-rides is now #biomarkers-exercise; #sex is now #lust; #developer (the tab's new name) opens #dev; #dev-games and #life-hacks (sub-tabs until #459) open #gamedev and #hacks; #tv and #movie (the old TV/Movie Potato tabs) open the Potato switch.
-  const renamed: Record<string, string> = { '#weeb': '#anime', '#tv': '#potato', '#movie': '#potato-movies', '#cat': '#pets-peeta', '#sex': '#lust', '#drummer': '#musician', '#biomarkers-rides': '#biomarkers-exercise', '#developer': '#dev', '#dev-games': '#gamedev', '#life-hacks': '#hacks', '#mtg': '#cardgames' };
+  // Old links: #weeb is now #anime, #drummer is now #musician, #biomarkers-rides is now #biomarkers-exercise; #sex is now #lust; #developer (the tab's new name) opens #dev; #dev-games and #life-hacks (sub-tabs until #459) open #gamedev and #hacks; #tv and #movie (the old TV/Movie Potato tabs) open the Potato switch; #gym and #cycling (two tabs until Movement) open #movement and its cycling part.
+  const renamed: Record<string, string> = { '#weeb': '#anime', '#tv': '#potato', '#movie': '#potato-movies', '#cat': '#pets-peeta', '#sex': '#lust', '#drummer': '#musician', '#biomarkers-rides': '#biomarkers-exercise', '#developer': '#dev', '#dev-games': '#gamedev', '#life-hacks': '#hacks', '#mtg': '#cardgames', '#gym': '#movement', '#gym-play': '#movement-play', '#cycling': '#movement-cycling', '#cycling-play': '#movement-cycling', '#cycling-peeta': '#movement-peeta' };
   // Opens the facet a link like #death points to, growing its branch. Returns false if the hash isn't a facet.
   function openFromHash(rawHash: string): boolean {
     const hash = renamed[rawHash] ?? rawHash;

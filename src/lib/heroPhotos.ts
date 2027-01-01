@@ -83,7 +83,13 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
 );
 
 /** content/<folder>/ → the facet it belongs to, where the names differ. */
-const FOLDER_TO_FACET: Record<string, string> = { travel: 'traveler', photography: 'photographer', tattoos: 'tattoo' };
+const FOLDER_TO_FACET: Record<string, string> = {
+  cycling: 'movement',
+  gym: 'movement',
+  photography: 'photographer',
+  tattoos: 'tattoo',
+  travel: 'traveler',
+};
 
 /** The pool, ready for HeroCarousel: each photo cut to 300 × 380 (twice the card on desktop), grouped by facet. */
 export async function heroPool(): Promise<{ src: string; caption: string; group: string }[]> {

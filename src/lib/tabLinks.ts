@@ -11,7 +11,7 @@
  *   after  optional: a sentence or three more.
  *
  * A pair (two tabs pointing at each other) is worked out from the list and shows ⇄ on both entries. Each tab shows its
- * entries in its ⇄ Facets box (`<TabFacets from="cycling" />`, A to Z by target); the rules are in .claude/rules/tabs.md, "Links
+ * entries in its ⇄ Facets box (`<TabFacets from="movement" />`, A to Z by target); the rules are in .claude/rules/tabs.md, "Links
  * between tabs". Keep the list grouped by `from`, A to Z.
  */
 export type TabLink = {
@@ -92,11 +92,11 @@ export const TAB_LINKS: TabLink[] = [
     to: 'traveler',
     lead: 'I may not fly the plane yet, but I sure ride a lot of them.',
   },
-  { from: 'biomarkers', to: 'gym', lead: 'Where the training happens.' },
   {
     from: 'biomarkers',
-    to: 'cycling',
-    lead: 'The bike rides I logged count toward my exercise minutes here.',
+    to: 'movement',
+    lead: 'Where the training happens.',
+    after: 'The bike rides I logged count toward my exercise minutes here.',
   },
   { from: 'boardgames', to: 'cardgames', lead: 'Same table, fewer pieces.' },
   {
@@ -153,36 +153,8 @@ export const TAB_LINKS: TabLink[] = [
   },
   { from: 'cooking', to: 'foodie', lead: 'Eating out instead?' },
   {
-    from: 'cycling',
-    to: 'biomarkers',
-    hash: '#biomarkers-exercise',
-    lead: 'How my nights after exercise, rides included, compare with rest days.',
-  },
-  {
-    from: 'cycling',
-    to: 'gym',
-    lead: 'Cycling is here for the same reason as the Gym:',
-    after: 'AuDHD people tend to get stuck inside their own homes and fall behind socially.',
-  },
-  {
-    from: 'cycling',
-    to: 'mentor',
-    lead: 'Cycling is my Mentor tab, applied to myself: comfort may visit me, but it will never become my god.',
-  },
-  {
-    from: 'cycling',
-    to: 'painting',
-    lead: 'I was not born with high dexterity, as you can clearly see in my paintings.',
-  },
-  {
-    from: 'cycling',
-    to: 'pets',
-    hash: '#pets-peeta',
-    lead: 'Most of my watch’s other “rides” were me pushing Peeta in his stroller.',
-  },
-  {
     from: 'death',
-    to: 'gym',
+    to: 'movement',
     lead: '2016 nearly took everything I had worked so hard for. The gym is how I rebuilt.',
   },
   {
@@ -353,38 +325,6 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Rock Band guitars inspired my high school mock play.',
   },
   {
-    from: 'gym',
-    to: 'biomarkers',
-    lead: 'What the training does to my sleep and heart, in numbers.',
-  },
-  {
-    from: 'gym',
-    to: 'cycling',
-    lead: 'Same reason, on two wheels: AuDHD people tend to get stuck inside their own homes.',
-  },
-  {
-    from: 'gym',
-    to: 'death',
-    lead: '2016 nearly drove me to end it all, as I talk about on the Death tab.',
-  },
-  {
-    from: 'gym',
-    to: 'miku',
-    lead: 'What’s in my headphones while I lift? Miku.',
-    after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
-  },
-  {
-    from: 'gym',
-    to: 'lust',
-    lead: 'Steady gym going is more fuel on a fire that already burns high.',
-    after: 'As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either.',
-  },
-  {
-    from: 'gym',
-    to: 'influencer',
-    lead: 'Hypervigilance from chasing external validation as an influencer was part of the overload.',
-  },
-  {
     from: 'hacks',
     to: 'aviation',
     lead: 'Life hack #4 is, in a way, related to aviation.',
@@ -463,7 +403,7 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'influencer',
-    to: 'gym',
+    to: 'movement',
     lead: 'The hypervigilance that came with chasing validation helped push my system into a kernel panic.',
   },
   {
@@ -486,7 +426,7 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'lust',
-    to: 'gym',
+    to: 'movement',
     lead: 'Steady gym going is more fuel on a fire that already burns high, and my AuDHD brain’s monotropic focus does the rest.',
     after:
       'Every session gives testosterone a short spike, and losing body fat lifts the baseline: the research is in this tab’s Links box. As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either. It was resourceful experimentation, and I learned how to manage this fire better.',
@@ -505,7 +445,7 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'mentor',
-    to: 'cycling',
+    to: 'movement',
     lead: 'Comfort may visit me. It will never become my god.',
     after: 'Cycling is where I apply it to myself.',
   },
@@ -554,7 +494,7 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'miku',
-    to: 'gym',
+    to: 'movement',
     lead: 'Miku is all over my gym playlist:',
     after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
   },
@@ -592,6 +532,50 @@ export const TAB_LINKS: TabLink[] = [
     after: 'World’s End Dancehall, Two-Faced Lovers and Sweet Devil are first in line.',
   },
   {
+    from: 'movement',
+    to: 'mentor',
+    lead: 'Cycling is my Mentor tab, applied to myself: comfort may visit me, but it will never become my god.',
+  },
+  {
+    from: 'movement',
+    to: 'painting',
+    lead: 'I was not born with high dexterity, as you can clearly see in my paintings.',
+  },
+  {
+    from: 'movement',
+    to: 'pets',
+    hash: '#pets-peeta',
+    lead: 'Most of my watch’s other “rides” were me pushing Peeta in his stroller.',
+  },
+  {
+    from: 'movement',
+    to: 'biomarkers',
+    hash: '#biomarkers-exercise',
+    lead: 'What the training does to my sleep and heart, in numbers.',
+  },
+  {
+    from: 'movement',
+    to: 'death',
+    lead: '2016 nearly drove me to end it all, as I talk about on the Death tab.',
+  },
+  {
+    from: 'movement',
+    to: 'miku',
+    lead: 'What’s in my headphones while I lift? Miku.',
+    after: 'PinocchioP, DECO*27, GigaP, jon-YAKITORY, wowaka, TAK and many more.',
+  },
+  {
+    from: 'movement',
+    to: 'lust',
+    lead: 'Steady gym going is more fuel on a fire that already burns high.',
+    after: 'As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either.',
+  },
+  {
+    from: 'movement',
+    to: 'influencer',
+    lead: 'Hypervigilance from chasing external validation as an influencer was part of the overload.',
+  },
+  {
     from: 'multilingual',
     to: 'author',
     lead: 'Vraki: I created it. Its story is on the Author tab.',
@@ -625,7 +609,7 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'painting',
-    to: 'cycling',
+    to: 'movement',
     lead: 'I was not born with high dexterity, as you can clearly see in my paintings.',
     after: 'That’s also why my mountain biking stays off the hard and extreme routes: I value still having my teeth.',
   },
@@ -636,7 +620,7 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'pets',
-    to: 'cycling',
+    to: 'movement',
     lead: 'Ridin’ with Peeta: most of my watch’s other “bike rides” were me pushing him in his stroller.',
   },
   {
