@@ -1,6 +1,6 @@
 // Gifts from "Influencer Deo" (#579): the old social videos Deo resurfaced as unlisted YouTube videos, one list for
 // every place that shows them. Each tab that holds one reads it from here (the "A gift from “Influencer Deo”" sections
-// on Author, Fishing, 初音ミク, Painting/Drawing and Theater & Opera › Participated, the Ridin' with Peeta Short on Movement, the Singapore flight on
+// on Author, Fishing, 初音ミク, Painting/Drawing, Pets and Theater & Opera › Participated, the Ridin' with Peeta Short on Movement, the Singapore flight on
 // Aviation), and the Influencer tab's "Gifts from Influencer Deo" lists them all with the tab each lives on.
 //
 //   id      the YouTube id (youtube.com/shorts/<id> or youtu.be/<id>).
@@ -45,6 +45,63 @@ export const INFLUENCER_VIDEOS: InfluencerVideo[] = [
   { id: 'qKd4PzPhbW0', title: 'Miku Expo 2024', facet: 'miku', hash: '#miku-gift', short: true },
   { id: 'LCINp0T8LzY', title: 'Miku Expo 2026', facet: 'miku', hash: '#miku-gift', short: true },
   { id: '_CXDfs6LjcQ', title: 'Post-Modern Explosive Deo', facet: 'painting', hash: '#painting-gift' },
+  {
+    id: '5hToUg-dI9s',
+    title: 'Monster under the bed',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
+  {
+    id: 'mkRsPJHW-FU',
+    title: 'Waking Peeta for a walk',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
+  { id: '7jgA15qDRMw', title: 'Clingy Cat', facet: 'pets', hash: '#pets-peeta', short: true, pets: ['peeta'] },
+  {
+    id: 'JQSksI1388E',
+    title: 'Playing Oblivion with Peeta',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
+  {
+    id: '7zYdtonpdms',
+    title: 'Car ride with Peeta!',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
+  {
+    id: 'fz1zUHD10o0',
+    title: 'Back from traveling!',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
+  {
+    id: 'tOrQlzu4fr4',
+    title: 'Peeta wants to go to the gym too!',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
+  {
+    id: 'KMlSgNd7e9I',
+    title: 'Usual Peeta Shenanigans',
+    facet: 'pets',
+    hash: '#pets-peeta',
+    short: true,
+    pets: ['peeta'],
+  },
   {
     id: 'Qr3Fjz5ma8Y',
     title: 'The Book That Goes Wrong',
