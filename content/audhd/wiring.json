@@ -1,0 +1,36 @@
+{
+  "sides": [
+    {
+      "title": "My autistic side",
+      "tattoo": "Left wrist: Be Awesome!",
+      "lines": [
+        { "text": "Be true to myself: know myself, my inner structure and my moral compass.", "to": "#tattoo-left-forearm" },
+        { "text": "Built that moral compass.", "to": "#lust" },
+        { "text": "Wants the same safe routine at home.", "to": "#movement-cycling" },
+        { "text": "Loves a plane: a flying pile of systems with firm rules.", "to": "#aviation" },
+        { "text": "Hooked on Best of the Worst in the background while I code.", "to": "#botw" }
+      ]
+    },
+    {
+      "title": "The inner council",
+      "tattoo": "Chest: Vegvísir, the compass",
+      "middle": true,
+      "lines": [
+        { "text": "I’m always listening to the two driving forces within me.", "to": "#tattoo-chest" },
+        { "text": "The opposing forces meet in the middle and help steer the boat together instead of fighting each other.", "to": "#hacks-systematize-your-brain" },
+        { "text": "I refuse to amputate parts of myself to become easier to classify.", "to": "#mentor" }
+      ]
+    },
+    {
+      "title": "My ADHD side",
+      "tattoo": "Right wrist: Do Better!",
+      "lines": [
+        { "text": "Strive to learn and always grow: ambition, collaboration and community.", "to": "#tattoo-right-forearm" },
+        { "text": "Keeps asking what’s behind the next door." },
+        { "text": "Wants a new trail or a new hill every time.", "to": "#movement-cycling" },
+        { "text": "Goes with the flow: no recipes, nothing written down.", "to": "#cooking" },
+        { "text": "Has too many ideas, and turns them into games.", "to": "#gamedev" }
+      ]
+    }
+  ]
+}

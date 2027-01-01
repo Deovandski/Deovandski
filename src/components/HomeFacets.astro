@@ -18,6 +18,7 @@ import ChurrascoFacet from './ChurrascoFacet.astro';
 import LifeHacksFacet from './LifeHacksFacet.astro';
 import FamilyFacet from './FamilyFacet.astro';
 import MovementFacet from './MovementFacet.astro';
+import AudhdFacet from './AudhdFacet.astro';
 import AnimeFacet from './AnimeFacet.astro';
 import PotatoFacet from './PotatoFacet.astro';
 import BiomarkersFacet from './BiomarkersFacet.astro';
@@ -58,11 +59,16 @@ import shotLeague from '../assets/developer/the-league-of-stench.png';
 import shotWds from '../assets/developer/wizard-deo-solutions.jpg';
 import shotLedMatrix from '../assets/developer/led-matrix-manager.jpg';
 import shotKeyboardTester from '../assets/developer/deo-keyboard-tester.png';
+import { Content as AudhdConnectionSources } from '../../content/audhd/sources/connection.md';
+import { Content as AudhdCopingSources } from '../../content/audhd/sources/coping.md';
+import { Content as AudhdDesireSources } from '../../content/audhd/sources/desire.md';
+import { Content as AudhdExerciseSources } from '../../content/audhd/sources/exercise.md';
+import { Content as AudhdMaskingSources } from '../../content/audhd/sources/masking.md';
+import { Content as AudhdSleepSources } from '../../content/audhd/sources/sleep.md';
+import { Content as AudhdWiringSources } from '../../content/audhd/sources/wiring.md';
 import { Content as DeathSources } from '../../content/death-sources.md';
 import { Content as AviationSources } from '../../content/aviation-sources.md';
 import { Content as FamilyCrosscheckSources } from '../../content/family/crosscheck-sources.md';
-import { Content as LustAudhdSources } from '../../content/lust-audhd-sources.md';
-import { Content as LustCopingSources } from '../../content/lust-coping-sources.md';
 import { Content as LustSources } from '../../content/lust-sources.md';
 import { Content as LustGymSources } from '../../content/lust-gym-sources.md';
 import { Content as FishingStory } from '../../content/fishing/story.md';
@@ -425,7 +431,8 @@ const foodieGame: LinkItem[] = [
   { href: 'https://pubmed.ncbi.nlm.nih.gov/28371743/', label: 'Sensory hypersensitivity in adult ADHD' },
   { href: 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', label: 'Safe cooking temperatures for meat (FoodSafety.gov)' },
 ];
-const cookingResearch: LinkItem[] = [
+// The AuDHD tab's Links box: the senses (from Cooking) and pets (from Pets), as buttons; the rest are in content/audhd/sources/.
+const audhdSenses: LinkItem[] = [
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7543022/', label: 'ADHD and loose, unstructured creativity' },
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4407326/', label: 'Autistic adults and smell' },
   { href: 'https://pubmed.ncbi.nlm.nih.gov/28371743/', label: 'Sensory hypersensitivity in adult ADHD' },
@@ -1460,6 +1467,49 @@ const { only } = Astro.props;
       )}
     </section>
 
+  <section class="panel" role="region" id="panel-audhd" aria-labelledby="tab-audhd" tabindex="0" data-panel="audhd" hidden={only !== 'audhd'}>
+      {only === 'audhd' ? (
+      <Fragment>
+    <LinksMenu
+      id="audhd-links"
+      toggle="external"
+      items={[
+        { separator: 'Wiring' },
+        { slot: 'wiring' },
+        { separator: 'Masking' },
+        { slot: 'masking' },
+        { separator: 'Coping' },
+        { slot: 'coping' },
+        { separator: 'Desire and novelty' },
+        { slot: 'desire' },
+        { separator: 'Senses' },
+        { style: 'secondary', links: audhdSenses },
+        { separator: 'Sleep' },
+        { slot: 'sleep' },
+        { separator: 'Exercise' },
+        { slot: 'exercise' },
+        { separator: 'Connection' },
+        { slot: 'connection' },
+        { separator: 'Pets and autism' },
+        { style: 'secondary', links: petLinks.autism },
+      ]}
+    >
+      <SourceList slot="wiring"><AudhdWiringSources /></SourceList>
+      <SourceList slot="masking"><AudhdMaskingSources /></SourceList>
+      <SourceList slot="coping"><AudhdCopingSources /></SourceList>
+      <SourceList slot="desire"><AudhdDesireSources /></SourceList>
+      <SourceList slot="sleep"><AudhdSleepSources /></SourceList>
+      <SourceList slot="exercise"><AudhdExerciseSources /></SourceList>
+      <SourceList slot="connection"><AudhdConnectionSources /></SourceList>
+    </LinksMenu>
+    <TabFacets from="audhd" />
+    <AudhdFacet />
+  </Fragment>
+      ) : (
+        <PanelLink id="audhd" />
+      )}
+    </section>
+
   <section class="panel" role="region" id="panel-tattoo" aria-labelledby="tab-tattoo" tabindex="0" data-panel="tattoo" hidden={only !== 'tattoo'}>
       {only === 'tattoo' ? (
       <Fragment>
@@ -1588,7 +1638,7 @@ const { only } = Astro.props;
     <LinksMenu
       id="cooking-links"
       toggle="external"
-      items={[{ links: cookingLinks }, { separator: 'Research' }, { style: 'secondary', links: cookingResearch }]}
+      items={[{ links: cookingLinks }]}
     />
     <TabFacets from="cooking" />
     <div class="story">
@@ -1951,7 +2001,7 @@ const { only } = Astro.props;
     <LinksMenu
       id="pets-links"
       toggle="external"
-      items={[{ separator: 'How pets help people' }, { links: petLinks.health }, { separator: 'Pets and autism' }, { style: 'secondary', links: petLinks.autism }]}
+      items={[{ separator: 'How pets help people' }, { links: petLinks.health }]}
     />
     <TabFacets from="pets" />
     <PetsFacet />
@@ -1965,7 +2015,7 @@ const { only } = Astro.props;
       {only === 'lust' ? (
       <Fragment>
     <GimmickPlay tab="lust" />
-    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="AuDHD, desire and novelty"><LustAudhdSources /></SourceList><SourceList title="Masking, coping and cravings"><LustCopingSources /></SourceList><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
+    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
     <TabFacets from="lust" />
     <LustFacet />
   </Fragment>
@@ -2086,7 +2136,7 @@ const { only } = Astro.props;
 
   .facet-head { scroll-margin-top: 6rem; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 0; border-top: 1px solid rgba(57, 197, 187, 0.2); }
   .facet-head[hidden], .facet-head [hidden] { display: none; }
-  #panel-death, #panel-mentor, #panel-movement {
+  #panel-audhd, #panel-death, #panel-mentor, #panel-movement {
     --sources-title: var(--silver);
     --sources-title-font: var(--font-display);
     --sources-text: var(--muted);

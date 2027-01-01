@@ -7,6 +7,7 @@
 export type Sub = { id: string; icon: string; label: string; hash: string };
 export const facets: { id: string; icon: string; label: string; sortAs?: string; subs?: Sub[] }[] = [
   { id: 'anime', icon: '🍥', label: 'Anime' },
+  { id: 'audhd', icon: '🧠', label: 'AuDHD' },
   { id: 'author', icon: '✍️', label: 'Author' },
   { id: 'aviation', icon: '✈️', label: 'Aviation' },
   { id: 'biomarkers', icon: '🫀', label: 'Biomarker Lab' },
@@ -107,7 +108,7 @@ export const branches = [
     icon: '🧭',
     label: 'Philosophy',
     blurb: 'How Deo thinks: mortality, mentoring, discipline, desire and ink.',
-    facets: ['death', 'lust', 'mentor', 'movement', 'tattoo'],
+    facets: ['audhd', 'death', 'lust', 'mentor', 'movement', 'tattoo'],
   },
   {
     id: 'play',

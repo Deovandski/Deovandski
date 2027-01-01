@@ -1,0 +1,37 @@
+---
+/**
+ * FacetLink: a small chip that opens another tab, or a spot in it: the tab's icon and name from the facet tree.
+ * Only for the AuDHD tab, which gathers what the other tabs tell, so each line there says where its story is (#740).
+ * Everywhere else, links between tabs go in the ⇄ Facets box (.claude/rules/tabs.md, "Links between tabs").
+ *
+ *   <FacetLink to="#theater-participated" />
+ */
+import { facetById } from '../lib/facets';
+
+interface Props {
+  to: string;
+}
+const { to } = Astro.props;
+const facet = facetById.get(to.slice(1).split('-')[0]);
+if (!facet) throw new Error(`FacetLink: "${to}" doesn't start with a tab from src/lib/facets.ts.`);
+---
+
+<a class="facet-link" href={to}><span aria-hidden="true">{facet.icon}</span> <span>{facet.label}</span></a>
+
+<style>
+  .facet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 1.9em;
+    padding: 0 0.7em;
+    border: 1px solid rgba(57, 197, 187, 0.35);
+    border-radius: 999px;
+    color: var(--teal);
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .facet-link:hover { background: rgba(57, 197, 187, 0.14); }
+  .facet-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>

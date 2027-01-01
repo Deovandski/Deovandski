@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import WizardDeoCard from '../components/reusable/WizardDeoCard.astro';
 import { CLAUDE_PROFILE_URL } from '../lib/claudeProfile';
+import { PERSONAL_EMAIL } from '../lib/contact';
+import { url } from '../lib/url';
 
 const channels = [
   {
     label: 'Personal and HusbandOutWorld',
-    email: 'Deovandski@outlook.com',
+    email: PERSONAL_EMAIL,
   },
   {
     label: 'Wizard Deo Solutions',
@@ -33,6 +35,10 @@ const channels = [
     <div>
       <dt>Friends or emergencies.<small class="note">*I strongly prefer text over calls.</small></dt>
       <dd><a href="tel:+17014910010">(701) 491-0010</a></dd>
+    </div>
+    <div>
+      <dt>Scientists and researchers</dt>
+      <dd><a href={url('/audhd/#audhd-researchers')}>Talk to me about AuDHD</a></dd>
     </div>
     <div>
       <dt>LinkedIn</dt>
