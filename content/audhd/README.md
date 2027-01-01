@@ -7,7 +7,7 @@ works, it lives here; if it tells what happened to me, it stays on its own tab a
 |---|---|
 | `why.md` | The opening. |
 | `wiring.json` | The two sides and the inner council. Each line has its `text` and, in `to`, the tab it comes from (`#aviation`, or a spot in one: `#tattoo-chest`). |
-| `timeline.json` | The root cause analysis, oldest first: `when`, `text` (one paragraph per entry) the tabs that tell it in full (`to`, optional) and the light novel's afterwords that do (`afterwords`, optional: `vol1` to `vol4`, from `src/lib/afterwords.ts`). |
+| `timeline.json` | The root cause analysis, oldest first: `when`, `text` (one paragraph per entry) the tabs that tell it in full (`to`, optional) and the light novel's afterwords that do (`afterwords`, optional: `vol1` to `vol4`, and `writersRoom` for the Writers' Room, from `src/lib/afterwords.ts`). |
 | `loop.md` | The loop: special interest, fizzle, coping. |
 | `after-the-mask.md` | What I notice since unmasking. |
 | `cozy-cap.md` and `2027-01-01-cozy-cap.jpg` | The cozy cap, beside its photo. |
