@@ -1,0 +1,40 @@
+---
+/**
+ * FacetLink: a small chip that opens another tab, or a spot in it: the tab's icon and name from the facet tree.
+ * Only for the AuDHD tab, which gathers what the other tabs tell, so each line there says where its story is (#740).
+ * Everywhere else, links between tabs go in the ⇄ Facets box (.claude/rules/tabs.md, "Links between tabs").
+ *
+ *   <FacetLink to="#theater-participated" />
+ *   <FacetLink afterword="vol1" />   the same chip, to one of the light novel's afterwords (src/lib/afterwords.ts)
+ */
+import { afterwords } from '../lib/afterwords';
+import { facetById } from '../lib/facets';
+
+type Props = { to: string; afterword?: undefined } | { to?: undefined; afterword: string };
+const { to, afterword } = Astro.props;
+const book = afterword ? afterwords[afterword as keyof typeof afterwords] : undefined;
+if (afterword && !book) throw new Error(`FacetLink: "${afterword}" isn't in src/lib/afterwords.ts.`);
+const facet = to ? facetById.get(to.slice(1).split('-')[0]) : undefined;
+if (to && !facet) throw new Error(`FacetLink: "${to}" doesn't start with a tab from src/lib/facets.ts.`);
+---
+
+{facet && <a class="facet-link" href={to}><span aria-hidden="true">{facet.icon}</span> <span>{facet.label}</span></a>}
+{book && <a class="facet-link" href={book.href}><span aria-hidden="true">📖</span> <span>{book.label}</span></a>}
+
+<style>
+  .facet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 1.9em;
+    padding: 0 0.7em;
+    border: 1px solid rgba(57, 197, 187, 0.35);
+    border-radius: 999px;
+    color: var(--teal);
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .facet-link:hover { background: rgba(57, 197, 187, 0.14); }
+  .facet-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>

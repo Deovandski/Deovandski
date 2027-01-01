@@ -4,11 +4,7 @@ As a citizen of the world, I've experienced many cultures, and I built my own mo
 
 Are neurodivergent people more lustful? I went looking. People with ADHD do report more sexual desire on average. Autistic adults land about where everyone else does, with a few thin hints of more. As for people with both, I couldn't find a study that measured it.
 
-Two things do show up:
-
-## Novelty
-
-ADHD scores high on novelty seeking, autism scores lower, and people with both lean toward the ADHD side. That fits me: my autistic side built the moral compass, and my ADHD side keeps asking what's behind the next door.
+Two things do show up: novelty, which I get into in my AuDHD facet with the research behind all of this, and coping.
 
 ## Coping
 

@@ -1,0 +1,2 @@
+- **Yi Yang and colleagues**, *Journal of Global Health* (2025), a meta-analysis of physical activity and inhibitory control in adults with ADHD: both single sessions and regular exercise improved it, regular exercise the most. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11907377/)
+- **Shuqi Jia and colleagues**, *Frontiers in Pediatrics* (2023), a meta-analysis of 14 randomized trials: exercise improved social communication in autistic people, most of all in programs with several participants that ran longer. [Paper](https://doi.org/10.3389/fped.2023.1193648)

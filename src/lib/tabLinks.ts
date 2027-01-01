@@ -23,12 +23,124 @@ export type TabLink = {
 };
 
 export const TAB_LINKS: TabLink[] = [
+  {
+    from: 'anime',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'Depressed, heavily masked, and unable to break the loop: how I got there, and out.',
+  },
   { from: 'anime', to: 'miku', lead: 'From anime to the diva herself.' },
   {
     from: 'anime',
     to: 'lust',
     lead: 'Anime was the match dropped on the gasoline that fueled my self-discovery.',
     after: 'How far can I push Ecchi? 😏',
+  },
+  {
+    from: 'audhd',
+    to: 'anime',
+    lead: 'One anime hit me like a freight train in 2019 and triggered hyperfocus.',
+  },
+  {
+    from: 'audhd',
+    to: 'author',
+    lead: 'All that pent-up energy, before my unmasking and the rebound, fueled the novel series.',
+  },
+  {
+    from: 'audhd',
+    to: 'aviation',
+    lead: 'With my autistic brain, it’s no surprise I love aviation.',
+  },
+  {
+    from: 'audhd',
+    to: 'biomarkers',
+    lead: 'Where I check whether a patch works: sleep, heart rate and stress, day by day.',
+  },
+  {
+    from: 'audhd',
+    to: 'botw',
+    lead: 'A strange thing for my autism to get hooked on, but it clearly works.',
+  },
+  {
+    from: 'audhd',
+    to: 'camping',
+    lead: 'If only I’d known I was masking my AuDHD by sheer willpower.',
+  },
+  {
+    from: 'audhd',
+    to: 'cooking',
+    lead: 'Going with the flow is very ADHD of me: no recipes, and I don’t write stuff down.',
+  },
+  {
+    from: 'audhd',
+    to: 'death',
+    lead: 'The masking itself was corroding my soul and draining its energy every single day.',
+  },
+  {
+    from: 'audhd',
+    to: 'dev',
+    lead: 'Being a developer for a living was a special interest: endless fuel to keep me going, at a price.',
+  },
+  {
+    from: 'audhd',
+    to: 'gamedev',
+    lead: 'A guy with too many ideas alongside a brain powered by AuDHD.',
+  },
+  {
+    from: 'audhd',
+    to: 'hacks',
+    hash: '#hacks-systematize-your-brain',
+    lead: 'An inner council, where the opposing forces meet in the middle and help steer the boat together.',
+  },
+  {
+    from: 'audhd',
+    to: 'influencer',
+    lead: 'The influencer “Artist Deo” persona acted as a really good mask.',
+    after: 'Cracking the social media algorithm was a special interest too.',
+  },
+  {
+    from: 'audhd',
+    to: 'lust',
+    lead: 'With all the masking, something has to give. Lust was one way I coped.',
+  },
+  {
+    from: 'audhd',
+    to: 'mentor',
+    lead: 'I refuse to amputate parts of myself to become easier to classify.',
+    after: 'My core mantras are fueled by AuDHD in one way or another.',
+  },
+  {
+    from: 'audhd',
+    to: 'miku',
+    lead: 'My ADHD side completely took over with excitement, and those three days still feel dreamy in my head.',
+  },
+  {
+    from: 'audhd',
+    to: 'movement',
+    lead: 'It had fucking finally clicked! I’m full-blown AuDHD.',
+  },
+  {
+    from: 'audhd',
+    to: 'pets',
+    hash: '#pets-peeta',
+    lead: 'Peeta is the true alarm clock in the house.',
+  },
+  {
+    from: 'audhd',
+    to: 'tattoo',
+    lead: 'Be Awesome! is my autistic side. Do Better! is my ADHD side to the core.',
+  },
+  {
+    from: 'audhd',
+    to: 'theater',
+    hash: '#theater-participated',
+    lead: 'The real me was already learning to mask, and to flip masks depending on the social situation.',
+  },
+  {
+    from: 'author',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'My Vol. 1 afterword said GAD. It turned out to be AuDHD.',
   },
   {
     from: 'author',
@@ -76,6 +188,11 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'aviation',
+    to: 'audhd',
+    lead: 'Why my autistic brain loves a flying pile of systems with firm rules, research included.',
+  },
+  {
+    from: 'aviation',
     to: 'hacks',
     hash: '#hacks-externalize-your-conscience',
     lead: 'A plane is a flying pile of systems with firm rules.',
@@ -94,6 +211,12 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'biomarkers',
+    to: 'audhd',
+    hash: '#audhd-patches',
+    lead: 'The patches these numbers put to the test.',
+  },
+  {
+    from: 'biomarkers',
     to: 'movement',
     lead: 'Where the training happens.',
     after: 'The bike rides I logged count toward my exercise minutes here.',
@@ -106,8 +229,19 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'botw',
+    to: 'audhd',
+    lead: 'The autism that got hooked on these guys.',
+  },
+  {
+    from: 'botw',
     to: 'churrasco',
     lead: 'I can even make Churrasco in exchange for Spotted Cow!',
+  },
+  {
+    from: 'camping',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'Masking my AuDHD by sheer willpower: what came before, and after.',
   },
   {
     from: 'camping',
@@ -143,6 +277,12 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'cooking',
+    to: 'audhd',
+    hash: '#audhd-research',
+    lead: 'My sensitive nose is the AuDHD in me. The research on the senses is there.',
+  },
+  {
+    from: 'cooking',
     to: 'churrasco',
     lead: 'Churrasco warrants a facet of its own!',
   },
@@ -152,6 +292,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Like my mom, I don’t follow recipes and I don’t write stuff down.',
   },
   { from: 'cooking', to: 'foodie', lead: 'Eating out instead?' },
+  {
+    from: 'death',
+    to: 'audhd',
+    lead: 'Much of what I’d been fighting was the negative side of AuDHD.',
+  },
   {
     from: 'death',
     to: 'movement',
@@ -191,6 +336,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'death',
     to: 'traveler',
     lead: 'Making the most of every second includes going out and seeing the world.',
+  },
+  {
+    from: 'dev',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'What that endless fuel cost me, year by year.',
   },
   {
     from: 'dev',
@@ -280,6 +431,11 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'gamedev',
+    to: 'audhd',
+    lead: 'The brain behind a guy with too many ideas.',
+  },
+  {
+    from: 'gamedev',
     to: 'author',
     lead: 'Sinoi the Fisherman is set in the world of #HusbandOutWorld.',
   },
@@ -326,6 +482,12 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'hacks',
+    to: 'audhd',
+    hash: '#audhd-wiring',
+    lead: 'The opposing forces these tools bring together.',
+  },
+  {
+    from: 'hacks',
     to: 'aviation',
     lead: 'Life hack #4 is, in a way, related to aviation.',
     after: 'Crosschecks, workflows and steps, so nothing rides on memory alone.',
@@ -348,6 +510,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'traveler',
     hash: '#traveler-planning',
     lead: 'How I plan a trip: hard commitments on the calendar first, then fill the chunks.',
+  },
+  {
+    from: 'influencer',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'What was behind the “Artist Deo” mask.',
   },
   {
     from: 'influencer',
@@ -413,6 +581,12 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'lust',
+    to: 'audhd',
+    hash: '#audhd-research',
+    lead: 'Novelty, masking and coping: the research behind them.',
+  },
+  {
+    from: 'lust',
     to: 'anime',
     lead: 'Anime sparked the curiosity: a match dropped on the gasoline that fueled my self-discovery.',
     after: 'And I love pushing boundaries. How far can I push Ecchi? 😏',
@@ -430,6 +604,11 @@ export const TAB_LINKS: TabLink[] = [
     lead: 'Steady gym going is more fuel on a fire that already burns high, and my AuDHD brain’s monotropic focus does the rest.',
     after:
       'Every session gives testosterone a short spike, and losing body fat lifts the baseline: the research is in this tab’s Links box. As I say in my Vol 4 afterword, I’m not proud of it, but I’m not ashamed either. It was resourceful experimentation, and I learned how to manage this fire better.',
+  },
+  {
+    from: 'mentor',
+    to: 'audhd',
+    lead: 'Look at yourself first. That’s where I do it, down to the wire.',
   },
   {
     from: 'mentor',
@@ -465,6 +644,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'mentor',
     to: 'traveler',
     lead: 'I’ve seen people’s faiths across the world. Here’s where I’ve been.',
+  },
+  {
+    from: 'miku',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'I still didn’t know about the AuDHD stuff at most of these concerts. Now I do.',
   },
   { from: 'miku', to: 'anime', lead: 'Where the rest of the weeb lives.' },
   {
@@ -530,6 +715,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'musician',
     lead: 'I can keep a beat, which is why I want to get into drumming one day!',
     after: 'World’s End Dancehall, Two-Faced Lovers and Sweet Devil are first in line.',
+  },
+  {
+    from: 'movement',
+    to: 'audhd',
+    hash: '#audhd-loop',
+    lead: 'A special interest fuels my energy until it fizzles out, and the cycle starts over.',
   },
   {
     from: 'movement',
@@ -620,6 +811,11 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'pets',
+    to: 'audhd',
+    lead: 'What the research says about autistic people and their pets.',
+  },
+  {
+    from: 'pets',
     to: 'movement',
     lead: 'Ridin’ with Peeta: most of my watch’s other “bike rides” were me pushing him in his stroller.',
   },
@@ -673,6 +869,12 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'tattoo',
+    to: 'audhd',
+    hash: '#audhd-wiring',
+    lead: 'One wrist per side, and a compass that listens to both.',
+  },
+  {
+    from: 'tattoo',
     to: 'miku',
     lead: 'Miku-chan is a cornerstone of my life.',
     after: 'She stands for my passion, my drive, and the anxiety side of my personality.',
@@ -682,6 +884,12 @@ export const TAB_LINKS: TabLink[] = [
     to: 'pm',
     hash: '#pm-prototyping',
     lead: 'Do Better! in practice: fail fast, fail often, learn, and grow.',
+  },
+  {
+    from: 'theater',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'Where flipping masks led, year by year.',
   },
   {
     from: 'theater',
