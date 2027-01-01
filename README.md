@@ -15,7 +15,7 @@ architecting solutions, mentoring developers, and leading client discussions. I 
 | Repo | What it is | Tech stack | Related | Since |
 |---|---|---|---|---|
 | [Deovandski](https://github.com/Deovandski/Deovandski)<br>[![Tests](https://raw.githubusercontent.com/Deovandski/Deovandski/badges/tests.svg)](https://github.com/Deovandski/Deovandski/actions/workflows/badges.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deovandski/badges/coverage.svg)](https://github.com/Deovandski/Deovandski/actions/workflows/badges.yml) | This profile and the source of my site: every facet of my life, with a game behind every tab | Astro, TypeScript, GitHub Pages | [deovandski.com](https://deovandski.com/) · [Tracker](https://deovandski.com/tracker/) | 2026 |
-| [Wizard-Deo-Solutions](https://github.com/Deovandski/Wizard-Deo-Solutions) | The website of Wizard Deo Solutions, my software company, with two minigames about squashing bugs | Astro, TypeScript, GitHub Pages | [wizarddeosolutions.com](https://www.wizarddeosolutions.com/) | 2026 |
+| [Wizard-Deo-Solutions](https://github.com/Deovandski/Wizard-Deo-Solutions)<br>[![Tests](https://raw.githubusercontent.com/Deovandski/Wizard-Deo-Solutions/badges/tests.svg)](https://github.com/Deovandski/Wizard-Deo-Solutions/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Wizard-Deo-Solutions/badges/coverage.svg)](https://github.com/Deovandski/Wizard-Deo-Solutions/actions/workflows/ci.yml) | The website of Wizard Deo Solutions, my software company, with two minigames about squashing bugs | Astro, TypeScript, GitHub Pages | [wizarddeosolutions.com](https://www.wizarddeosolutions.com/) | 2026 |
 
 ### ✨ #HusbandOutWorld
 
