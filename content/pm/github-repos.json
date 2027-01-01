@@ -1,5 +1,5 @@
 {
-  "_about": "The repos GitHub Mission Control shows, on the Tracker page (#334). scripts/github-stats.mjs (npm run github) lists every repo Deovandski owns, forks left out; new ones join by themselves on the next deploy (#685). This list only sets the order (any repo not here comes after, newest push first) and is the whole list when the token can't list an account's repos. Repos pushed in the last 12 months are active; the rest go in History.",
+  "_about": "The repos GitHub Mission Control shows, on the Tracker page (#334). scripts/github-stats.mjs (npm run github) lists every repo Deovandski owns, forks left out; new ones join by themselves on the next deploy (#685). This list only sets the order (any repo not here comes after, newest push first) and is the whole list when the token can't list an account's repos. Repos pushed in the last 12 months are active; the rest go in History. ignoreBranches: branches the Branch Tracker leaves out in every repo (#753); badges only holds the README's badge pictures (Repo-Badges).",
   "owner": "Deovandski",
   "repos": [
     "Deovandski",
@@ -28,6 +28,7 @@
     "deo-embercli-guide",
     "fakktion"
   ],
+  "ignoreBranches": ["badges"],
   "overrides": {
     "_about": "Per-repo corrections the pull applies after counting (#336). claudeShare: the share of commits made with Claude (0 to 1), for repos whose commits don't carry a Co-Authored-By: Claude line.",
     "Deo-keyboard-tester": {

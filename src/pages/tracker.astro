@@ -36,6 +36,7 @@ import PaperbackPile from '../components/reusable/PaperbackPile.astro';
 import Receipt from '../components/reusable/Receipt.astro';
 import { claudeTokens as ct } from '../lib/claudeTokens';
 import { REPO } from '../lib/pulls';
+import githubRepos from '../../content/pm/github-repos.json';
 import githubStats from '../../content/pm/github-stats.json';
 import { url } from '../lib/url';
 
@@ -173,7 +174,7 @@ const perWeek = (a: { total: number; written: number }) => [
           Every branch besides main in each repo: how many commits it is ahead of main and behind it, and its pull request,
           open, merged or closed, if it has one. A merged one is usually safe to delete.
         </p>
-        <GitHubTracker user="Deovandski" view="branches" snapshot={snapshot} />
+        <GitHubTracker user="Deovandski" view="branches" ignoreBranches={githubRepos.ignoreBranches} snapshot={snapshot} />
       </FastTab>
       <FastTab title="🛰️ GitHub Mission Control" summary="Every repo added together, from the first commit on" id="github-mission-control">
         <p class="intro">Mission control for my GitHub: commits, issues, pull requests, languages and when I code, for every repo, pulled from GitHub.</p>

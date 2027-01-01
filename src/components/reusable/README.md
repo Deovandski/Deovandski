@@ -322,6 +322,7 @@ import GitHubTracker from './reusable/GitHubTracker.astro';
 | `view` | `"builds"` | `"builds"`, `"issues"`, `"bots"` or `"branches"` (below). |
 | `bot` | `"github-actions"` | `view="bots"` only: the GitHub App whose pull requests show, by its slug. |
 | `forks` | `false` | Count forks too. |
+| `ignoreBranches` | `[]` | `view="branches"` only: branch names to leave out in every repo (this site: `badges`, generated pictures). A `snapshot` has to leave them out by itself. |
 | `snapshot` | `''` | The address of a copy of the same data made with a token (this site: `/github-tracker.json`, written each night by `scripts/github-tracker.mjs`). Shown the first time the tracker comes into view, "From the nightly copy, taken …"; Fetch Latest Info still asks GitHub live. |
 | `class` | none | Extra class. |
 

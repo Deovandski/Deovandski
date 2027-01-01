@@ -16,16 +16,18 @@
 //   issues    every open issue and pull request (search), and which issues each pull request closes, read from its
 //             description the way GitHub does ("Closes #12", "fixes owner/repo#12", an issue's URL),
 //             and who opened it, so Bot Synch PRs can pick out the GitHub Actions bot's;
-//   branches  every branch besides main, its pull request (the newest whose head is that branch, from this repo, any state)
+//   branches  every branch besides main (and ignoreBranches in content/pm/github-repos.json), its pull request (the newest whose head is that branch, from this repo, any state)
 //             and how many commits it is ahead of and behind main.
 // Public data only: names, numbers, titles, labels, states, dates and links, and the login that opened a
 // pull request. Pull request descriptions aren't kept.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const USER = 'Deovandski';
 const OUT = resolve(process.argv[2] || 'public/github-tracker.json');
-const API = 'https://api.github.com';
+const API = process.env.GITHUB_API_URL || 'https://api.github.com';
+// Branches nobody works on, left out in every repo (#753): the page gives the Branch Tracker the same list.
+const IGNORED = new Set(JSON.parse(readFileSync(resolve('content/pm/github-repos.json'), 'utf8')).ignoreBranches ?? []);
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
 // A finished run that says nothing about whether the code works.
@@ -145,7 +147,7 @@ async function main() {
       names.push(...data.map((b) => b.name));
       if (data.length < 100) break;
     }
-    return names.filter((n) => n !== repo.default_branch).map((name) => ({ repo, name }));
+    return names.filter((n) => n !== repo.default_branch && !IGNORED.has(n)).map((name) => ({ repo, name }));
   });
   const part = (s) => encodeURIComponent(s).replace(/%2F/gi, '/');
   const branches = await pool(lists.flat(), async ({ repo, name }) => {
