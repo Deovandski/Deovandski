@@ -1,0 +1,61 @@
+name: Badges
+
+# Draws the tests and coverage badges at the top of SITE.md again after each merge (.claude/rules/publishing.md). The script
+# is shared by all of Deo's repositories: it's in Repo-Badges. It only reports: the deploy doesn't wait for it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badges
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests, measured
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The same tests as npm test, and how much of the code they run.
+      - run: npm run test:report
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: |
+            tests.xml
+            coverage.lcov
+          retention-days: 5
+
+  # The only job here that may write, and only to the "badges" branch.
+  badges:
+    name: Badges for SITE.md
+    needs: tests
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-results
+      - uses: Deovandski/Repo-Badges@main
+        with:
+          tests: tests.xml
+          coverage: coverage.lcov
+          source: |
+            src/**/*.ts
+            scripts/*.mjs
+            !scripts/test-*.mjs
