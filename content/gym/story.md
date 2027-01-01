@@ -84,10 +84,14 @@ Wake up at 6am (or 5am; Peeta is the true alarm clock in the house), drink coffe
 - Started going in the mornings, at 6:30am.
   - I had no idea that would turn out to be the best time. I always thought I was a 7pm gym type of guy, but I was proven wrong. Or, better said: the masked Deo who died was the one going at 7pm and hating anything gym-related in the morning.
 
-## Now
+## 2027
 
-Scaling up weight training and chasing 200 lb. Sometimes the weight swings, and that's part of the journey: sleep quality, blood metrics, mental health, and body fat % are all part of the calculation. As long as I keep making progress and stay healthy, I won't crack the whip on my fat arse to push harder.
+I've discovered a whole other dimension to my weight swings, and to how I got that fat back in 2016, during my college years: food as a coping mechanism for my AuDHD. The downswings lined up with a special interest fueling my energy, which removed the need to cope... until it fizzled out and the cycle started over. I have yet to fully break it, but I keep unmasking, and I keep learning how my brain works and how to best accommodate it.
+
+My hope for other neurodivergent folks reading this: learn your own coping mechanisms. Food can be one. So can lust, alcohol, or even gambling. I never had a chemical addiction, but all that pent-up lust exploded outwards. I talk more about that in the Lust facet.
+
+## Future
 
 When I retire, I'll definitely train longer, because keeping healthy muscle mass into old age is a cornerstone of actively enjoying life until my last breath.
 
-**Onward to 200 lb!**
+**Onward to 200 lb! Or at least to building and keeping enough muscle for a healthy old age!**
