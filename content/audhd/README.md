@@ -10,7 +10,7 @@ works, it lives here; if it tells what happened to me, it stays on its own tab a
 | `timeline.json` | The root cause analysis, oldest first: `when`, `text` (one paragraph per entry) the tabs that tell it in full (`to`, optional) and the light novel's afterwords that do (`afterwords`, optional: `vol1` to `vol4`, from `src/lib/afterwords.ts`). |
 | `loop.md` | The loop: special interest, fizzle, coping. |
 | `cozy-cap.md` and `2027-01-01-cozy-cap.jpg` | The cozy cap, beside its photo. |
-| `patches.json` | What keeps the system running: `name`, `text` and the tab in `to`. |
+| `patches.json` | What keeps the system running: `name`, `text` and the tab in `to` (or, in `afterword`, one of the light novel's: `vol4`). |
 | `research.md` | What the research says, in plain words. |
 | `sources/` | The studies, one file per group of the Links box. A study goes in one place on the site, and it's here when it's about autism or ADHD. Keep the ones that disagree. |
 | `researchers.md` | The card for scientists and researchers. Its button's address is in `src/lib/contact.ts`. |

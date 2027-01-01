@@ -96,6 +96,7 @@ export const TAB_LINKS: TabLink[] = [
     from: 'audhd',
     to: 'influencer',
     lead: 'The influencer “Artist Deo” persona acted as a really good mask.',
+    after: 'Cracking the social media algorithm was a special interest too.',
   },
   {
     from: 'audhd',

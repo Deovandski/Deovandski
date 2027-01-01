@@ -19,6 +19,7 @@ type Side = { title: string; tattoo: string; middle?: boolean; lines: Line[] };
 type Entry = { when: string; text: string[]; to?: string[]; afterwords?: string[] };
 const sides: Side[] = wiring.sides;
 const entries: Entry[] = timeline;
+const cards: { name: string; text: string; to?: string; afterword?: string }[] = patches;
 const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.width), format: 'webp', quality: 72 })).src;
 ---
 
@@ -98,11 +99,12 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
     </div>
     <ul class="audhd__patches">
       {
-        patches.map((patch) => (
+        cards.map((patch) => (
           <li>
             <h3>{patch.name}</h3>
             <p>{patch.text}</p>
-            <FacetLink to={patch.to} />
+            {patch.to && <FacetLink to={patch.to} />}
+            {patch.afterword && <FacetLink afterword={patch.afterword} />}
           </li>
         ))
       }
