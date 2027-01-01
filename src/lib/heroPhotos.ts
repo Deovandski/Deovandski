@@ -85,8 +85,8 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
 /** content/<folder>/ → the facet it belongs to, where the names differ. */
 const FOLDER_TO_FACET: Record<string, string> = { travel: 'traveler', photography: 'photographer', tattoos: 'tattoo' };
 
-/** The pool, ready for HeroCarousel: each photo cut to 300 × 380 (twice the card on desktop), grouped by facet. */
-export async function heroPool(): Promise<{ src: string; caption: string; group: string }[]> {
+/** The pool, ready for HeroCarousel: each photo cut to 300 × 380 (twice the card on desktop), grouped by facet and opening its tab. */
+export async function heroPool(): Promise<{ src: string; caption: string; group: string; href: string }[]> {
   return Promise.all(
     Object.entries(files).map(async ([path, mod]) => {
       const folder = path.split('/')[2];
@@ -105,7 +105,7 @@ export async function heroPool(): Promise<{ src: string; caption: string; group:
         format: 'webp',
         quality: 72,
       });
-      return { src: img.src, caption: facet.label, group: id };
+      return { src: img.src, caption: facet.label, group: id, href: `#${id}` };
     }),
   );
 }
