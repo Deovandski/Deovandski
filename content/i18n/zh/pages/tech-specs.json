@@ -191,6 +191,10 @@
   "en": "how many times you have seen the comments drift under the King of Hues",
   "t": "你看到弹幕从 King of Hues 下方飘过的次数"
  },
+ "217b5a960346": {
+  "en": "\nThe King of Hues at the top of the home page plays by the same rules, from the same settings file as the sky. He's drawn in code, one game pixel at a time, and only when a pixel\n        has moved. The photos around him slide with animations the graphics chip moves on its own, the circuit traces are drawn once and only redrawn when the window changes size, and\n        the light pulses ride them without any script. Scroll past it, switch browser tabs or start a game, and it all stops.\n",
+  "t": "首页顶部的 King of Hues 遵守同样的规则，和星空用的是同一个设置文件。他是用代码画出来的，一次画一个游戏像素，而且只在有像素动了的时候才画。他周围的照片靠由显卡自己推动的动画滑过，电路走线只画一次，只有窗口大小改变时才重画，光脉冲沿着走线跑，不需要任何脚本。滚动离开、切换浏览器标签页或开始一个游戏，它就全部停下。"
+ },
  "218f37ac7c7d": {
   "en": "Under the hood",
   "t": "引擎盖下"
