@@ -10,6 +10,7 @@ interface Props {
   photoAlt: (sectionTitle: string, file: string) => string;
   layout?: 'rows' | 'cards';
   slots?: number; // force this many photo boxes per section (e.g. 2 for Fishing/Camping)
+  hideEmpty?: boolean; // a section with no photo shows only its text, not a "Photo coming soon" box (D&D, #2)
   empty?: string; // shown when the file has no sections yet
   avatarsDir?: string; // show a round image (or initials) left of each item, from <dir>/<item-slug>.jpg
   sortAlpha?: boolean; // sort sections and their items A-Z (ignoring a leading "The")
@@ -17,7 +18,7 @@ interface Props {
   noDescription?: string; // shown (muted) under a section that has no text yet
 }
 
-const { data, id, photoAlt, layout = 'rows', slots, empty, avatarsDir, sortAlpha, titleAbove, noDescription } = Astro.props;
+const { data, id, photoAlt, layout = 'rows', slots, hideEmpty, empty, avatarsDir, sortAlpha, titleAbove, noDescription } = Astro.props;
 const sortName = (n: string) => n.replace(/^the\s+/i, '').toLowerCase();
 const initials = (name: string) =>
   name
@@ -45,7 +46,7 @@ const areas = await Promise.all(
     return {
       ...a,
       photos: await Promise.all(photos.map(async (p) => ({ ...p, full: await bigCopy(p.src) }))),
-      hasSlot: slots ? true : a.hasSlot,
+      hasSlot: hideEmpty && a.photos.length === 0 ? false : slots ? true : a.hasSlot,
       missing: slots ? Math.max(0, slots - a.photos.length) : a.photos.length ? 0 : 1,
     };
   }),

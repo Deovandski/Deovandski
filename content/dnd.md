@@ -13,7 +13,7 @@ Edit and push; the D&D tab rebuilds from this file.
   lower case with dashes ("&" becomes "and"). Example: "## Solen Zara" goes in
   `content/dnd/solen-zara/`.
 - Each line of plain text under a heading is one paragraph.
-- Until a card has a picture, it shows a "Photo coming soon" box.
+- Until a card has a picture, it shows only its text.
 
 Copy this block for each card, remove the "<!--" and "-->" lines, and fill it in:
 
@@ -44,6 +44,7 @@ The company also counted the swordsman Takeo, the very same Takeo recorded in th
 The Defenders of Ordo did not fall to an army at the gates. They fell to one another. Their quarrels were fed by the charms of a spider-god of doll-like countenance, who lurked in the Rotten Unknown and wielded powers never fathomed. Thus the fellowship was undone from within, and its defenders passed into history. Yet to this day, the people of Ordo still speak of the Prince who pleased himself into the ley lines, an episode upon which the court chroniclers have respectfully declined to elaborate.
 
 ## Age of Ash
+subtitle: The Nobody Adventurers
 
 Deovandski had a habit of cheating death. Crit, down, death saves, and back on his feet, sometimes several times in the same night. He was building a large house in Vaeltheran so he could retire early, before a quest finished him off for real.
 
