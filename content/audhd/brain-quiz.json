@@ -1,0 +1,165 @@
+{
+  "_about": "The AuDHD tab's game (▶ Play, Brain Chemistry): 20 claims, five per kind of brain, half of them true. `why` shows after each answer, with the study it comes from. Each claim was checked against its source; change the words and the source together. The game asks all of them, in a new order each time.",
+  "questions": [
+    {
+      "brain": "neurotypical",
+      "claim": "We only use 10% of our brain.",
+      "answer": false,
+      "why": "The whole brain is always active, even while you sleep.",
+      "source": "Association for Psychological Science (2018)",
+      "href": "https://www.psychologicalscience.org/uncategorized/myth-we-only-use-10-of-our-brains.html"
+    },
+    {
+      "brain": "neurotypical",
+      "claim": "Logical people are left-brained, and creative people are right-brained.",
+      "answer": false,
+      "why": "Some jobs do lean to one side, like language. But scans of 1,011 people showed no sign of whole brains that lean left or right.",
+      "source": "Nielsen et al., PLoS ONE (2013)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743825/"
+    },
+    {
+      "brain": "neurotypical",
+      "claim": "Dopamine is the brain’s pleasure chemical.",
+      "answer": false,
+      "why": "It’s closer to an “I want that” chemical. In the research behind this idea, dopamine drives the wanting, while the liking runs on other systems, such as the brain’s own opioids.",
+      "source": "Berridge & Robinson, American Psychologist (2016)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5171207/"
+    },
+    {
+      "brain": "neurotypical",
+      "claim": "Your brain is about 2% of your weight, and it burns about 20% of your calories.",
+      "answer": true,
+      "why": "That’s the average adult, and it’s the bill for a brain at rest.",
+      "source": "Raichle & Gusnard, PNAS (2002)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC124895/"
+    },
+    {
+      "brain": "neurotypical",
+      "claim": "The average adult’s mind wanders almost half of the time.",
+      "answer": true,
+      "why": "An app checked on 2,250 adults at random moments, and their minds were somewhere else 46.9% of the time. Everybody zones out, ADHD or not.",
+      "source": "Killingsworth & Gilbert, Science (2010)",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/21071660/"
+    },
+    {
+      "brain": "adhd",
+      "claim": "ADHD is simply a brain that’s short on dopamine.",
+      "answer": false,
+      "why": "Dopamine is involved, but a 2024 review found only limited evidence for a plain shortage. It’s more complicated than one low tank.",
+      "source": "MacDonald et al., Frontiers in Psychiatry (2024)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604610/"
+    },
+    {
+      "brain": "adhd",
+      "claim": "The common ADHD stimulants raise both dopamine and noradrenaline.",
+      "answer": true,
+      "why": "Methylphenidate (like Ritalin) and amphetamine (like Adderall) both do. Noradrenaline also goes by norepinephrine.",
+      "source": "Faraone, Neuroscience & Biobehavioral Reviews (2018)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8063758/"
+    },
+    {
+      "brain": "adhd",
+      "claim": "In kids with ADHD, much of the brain’s outer layer matures about three years later.",
+      "answer": true,
+      "why": "In scans of 446 young people, half of that layer had reached its peak thickness by age 10.5 with ADHD, and by 7.5 without it. One part got there early: the motor cortex, which controls movement.",
+      "source": "Shaw et al., PNAS (2007), told by the NIMH",
+      "href": "https://www.nimh.nih.gov/news/science-news/2007/brain-matures-a-few-years-late-in-adhd-but-follows-normal-pattern"
+    },
+    {
+      "brain": "adhd",
+      "claim": "Most kids outgrow ADHD for good.",
+      "answer": false,
+      "why": "Out of 558 kids followed until they were about 25, only 9.1% recovered and stayed that way. For most of them, it came and went.",
+      "source": "Sibley et al., American Journal of Psychiatry (2022)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8810708/"
+    },
+    {
+      "brain": "adhd",
+      "claim": "A brain with ADHD can’t stay focused on anything.",
+      "answer": false,
+      "why": "Meet hyperfocus: being so deep in something that the rest of the world disappears. In a study of 623 adults, the ones with more ADHD symptoms reported more of it, not less.",
+      "source": "Hupfeld et al., ADHD Attention Deficit and Hyperactivity Disorders (2019)",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/30267329/"
+    },
+    {
+      "brain": "autistic",
+      "claim": "About 1 in 4 autistic people have high serotonin levels in their blood.",
+      "answer": true,
+      "why": "It was 28.3% in studies of whole blood, and 22.5% in studies of plasma rich in platelets. That’s the blood, though, not the brain.",
+      "source": "Gabriele et al., European Neuropsychopharmacology (2014)",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/24613076/"
+    },
+    {
+      "brain": "autistic",
+      "claim": "A nasal spray of oxytocin, the “cuddle hormone”, makes autistic kids more social.",
+      "answer": false,
+      "why": "In a trial with 290 autistic kids and teens, 24 weeks of the spray did no better than a placebo.",
+      "source": "Sikich et al., New England Journal of Medicine (2021)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9701092/"
+    },
+    {
+      "brain": "autistic",
+      "claim": "Autistic people pass information to each other about as well as neurotypical people do.",
+      "answer": true,
+      "why": "In a game of telephone, chains of autistic people kept up with chains of non-autistic people. The mixed chains lost the most details.",
+      "source": "Crompton et al., Autism (2020)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545656/"
+    },
+    {
+      "brain": "autistic",
+      "claim": "Most autistic people have a savant skill, like in the movies.",
+      "answer": false,
+      "why": "In a study of 137 autistic people, 28.5% had a savant skill or an exceptional ability. That’s a lot, but it isn’t most.",
+      "source": "Howlin et al., Philosophical Transactions of the Royal Society B (2009)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2677586/"
+    },
+    {
+      "brain": "autistic",
+      "claim": "Most autistic kids have sensory differences, with sounds, lights or textures for example.",
+      "answer": true,
+      "why": "They were on record for 74% of 25,627 autistic kids in the US.",
+      "source": "Kirby et al., Autism Research (2022)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9067163/"
+    },
+    {
+      "brain": "audhd",
+      "claim": "Until 2013, the US diagnostic manual didn’t allow autism and ADHD in the same person.",
+      "answer": true,
+      "why": "The DSM-IV ruled out ADHD if you were autistic. The DSM-5 was the first edition to allow both. So on paper, AuDHD didn’t exist before then.",
+      "source": "Leitner, Frontiers in Human Neuroscience (2014)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4010758/"
+    },
+    {
+      "brain": "audhd",
+      "claim": "It’s rare for an autistic person to have ADHD too.",
+      "answer": false,
+      "why": "It’s about 4 in 10, going by 63 papers put together: 38.5% at the time of the study, and 40.2% over a lifetime.",
+      "source": "Rong et al., Research in Autism Spectrum Disorders (2021)",
+      "href": "https://doi.org/10.1016/j.rasd.2021.101759"
+    },
+    {
+      "brain": "audhd",
+      "claim": "Autism and ADHD both come with rare gene changes, in similar sets of genes.",
+      "answer": true,
+      "why": "In DNA from more than 13,000 people, rare changes that break a gene were about as common with autism as with ADHD, and less common in people with neither.",
+      "source": "Satterstrom et al., Nature Neuroscience (2019)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6884695/"
+    },
+    {
+      "brain": "audhd",
+      "claim": "Autism and ADHD are still diagnosed without a blood test or a brain scan.",
+      "answer": true,
+      "why": "A 2023 review went through 780 studies looking for a marker of autism, ADHD and similar conditions. It didn’t find a single one that was accurate enough in two independent studies.",
+      "source": "Cortese et al., World Psychiatry (2023)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9840506/"
+    },
+    {
+      "brain": "audhd",
+      "claim": "ADHD medicine does nothing for someone who’s also autistic.",
+      "answer": false,
+      "why": "In a trial with autistic kids, methylphenidate helped 49% of them. That’s fewer than the 70 to 80% reported for kids with ADHD, and 18% stopped because of side effects.",
+      "source": "Nickels et al., Journal of Developmental & Behavioral Pediatrics (2008)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2585372/"
+    }
+  ]
+}

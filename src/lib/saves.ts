@@ -25,6 +25,7 @@ export const SAVES: SaveInfo[] = [
   },
   { key: 'temple-keeper', label: 'Temple Keeper', holds: 'best week score and weeks played' },
   { key: 'bomb-deck', label: 'Defuse the deck', holds: 'best run, wins and games played' },
+  { key: 'brain-chemistry', label: 'Brain Chemistry', holds: 'best game and games played' },
   {
     key: 'memory-match',
     label: 'Concentration',

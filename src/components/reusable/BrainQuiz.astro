@@ -1,0 +1,532 @@
+---
+/**
+ * BrainQuiz: "Brain Chemistry" (#751), the AuDHD tab's ▶ Play. A true or false game about different kinds of brain. Each
+ * claim is about one of them, and that brain is on the screen while you think, drawn in code with its molecules moving in
+ * their own way. After each answer comes the why and the study it's from. Right answers fill that brain's vial, and the end
+ * screen shows how well you know each kind, and the claims that fooled you. The best game is saved in this browser.
+ *
+ * Reusable on purpose: no imports; safe to use several times on a page. Nothing moves until it's on screen, and it stops when
+ * it isn't. Its styles are inline (every class starts with bq__), so only a page that shows the game downloads them.
+ *
+ *   ---
+ *   import { questions } from '../../content/audhd/brain-quiz.json';
+ *   ---
+ *   <BrainQuiz questions={questions} saveKey="brain-chemistry" />
+ *
+ * Props:
+ *   questions  [{ brain, claim, answer, why, source, href }]: `brain` is the id of one of `brains`, `answer` true or false,
+ *              `source` and `href` the study it comes from. All of them are asked, in a new order each game.
+ *   brains     [{ id, name, motion, colors }]: `motion` is how its molecules move: 'steady' (they drift), 'burst' (they
+ *              dash), 'pattern' (they keep to a grid, in waves) or 'both' (a grid on the left, dashes on the right, and some
+ *              in the middle). `colors` is one colour, or two for 'both'.
+ *   saveKey    local storage key for the best game ('' saves nothing).
+ *   label      what it is, for screen readers.
+ *
+ * Theming: --bq-panel, --bq-ink, --bq-muted, --bq-accent, --bq-yes, --bq-no.
+ *
+ * Accessible: True and False are buttons (T and F work too); the verdict and the why are announced politely, and the drawing is
+ * decoration, named in words next to it. With reduced motion the molecules hold still.
+ */
+type Motion = 'steady' | 'burst' | 'pattern' | 'both';
+interface Props {
+  questions: { brain: string; claim: string; answer: boolean; why: string; source: string; href: string }[];
+  brains?: { id: string; name: string; motion: Motion; colors: string[] }[];
+  saveKey?: string;
+  label?: string;
+}
+const {
+  questions,
+  brains = [
+    { id: 'neurotypical', name: 'Neurotypical', motion: 'steady', colors: ['#a9b8ff'] },
+    { id: 'adhd', name: 'ADHD', motion: 'burst', colors: ['#f5c518'] },
+    { id: 'autistic', name: 'Autistic', motion: 'pattern', colors: ['#39c5bb'] },
+    { id: 'audhd', name: 'AuDHD', motion: 'both', colors: ['#39c5bb', '#f5c518'] },
+  ],
+  saveKey = '',
+  label = 'Brain Chemistry: a true or false game about different kinds of brain',
+} = Astro.props;
+for (const q of questions) if (!brains.some((b) => b.id === q.brain)) throw new Error(`BrainQuiz: no brain called "${q.brain}" ("${q.claim}").`);
+const total = questions.length;
+const of = (id: string) => questions.filter((q) => q.brain === id).length;
+const strings: Record<string, string> = {
+  summary: `Best {n} of ${total}`,
+  count: 'Question {n} of {total}',
+  score: 'Right {n}',
+  rightTrue: 'Right! It’s true.',
+  rightFalse: 'Right! It’s false.',
+  wrongTrue: 'Nope, it’s true.',
+  wrongFalse: 'Nope, it’s false.',
+  next: 'Next question',
+  finish: 'See my score',
+  done: '{n} of {total} right',
+  rank4: 'You know your brains. All four kinds of them.',
+  rank3: 'Sharp. A few myths still got past you.',
+  rank2: 'A coin gets about half of these right, too. But the coin never reads the answers.',
+  rank1: 'A coin would have beaten you. You know more than the coin now, though.',
+  best: 'Best: {n} of {total}',
+  newBest: 'New best!',
+  isTrue: 'True',
+  isFalse: 'False',
+};
+---
+
+<section class="bq" data-brain-quiz data-save-key={saveKey} aria-label={label}>
+  <div hidden data-llms-skip>
+    {Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}
+    <ul>
+      {
+        questions.map((q) => (
+          <li data-q={q.brain} data-answer={String(q.answer)}>
+            <span>{q.claim}</span>
+            <span>{q.why}</span>
+            <a href={q.href} target="_blank" rel="noopener" translate="no">{q.source}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="bq__lab" data-no-zoom>
+    <div class="bq__view">
+      <canvas class="bq__brain" data-canvas width="640" height="500" aria-hidden="true"></canvas>
+      <p class="bq__kind" data-kind hidden></p>
+      <p class="bq__note">A cartoon, not a brain scan</p>
+    </div>
+
+    <div class="bq__card">
+      <div data-intro>
+        <p class="bq__claim">True or false?</p>
+        <p>{total} claims about four kinds of brain: neurotypical (what people call “normal”), ADHD, autistic, and AuDHD, which is both at once. Some are facts, and some are myths.</p>
+        <p class="bq__small">The answers come from studies, which talk about averages. No two brains are alike, and this isn’t a test for having any of them, or medical advice.</p>
+        <button type="button" class="bq__btn bq__btn--go" data-start>Start</button>
+      </div>
+
+      <div data-play hidden>
+        <p class="bq__top"><span data-count></span><span data-score></span></p>
+        <p class="bq__claim" data-claim dir="auto" tabindex="-1"></p>
+        <div class="bq__answers" data-answers>
+          <button type="button" class="bq__btn bq__btn--yes" data-pick="true">True</button>
+          <button type="button" class="bq__btn bq__btn--no" data-pick="false">False</button>
+        </div>
+        <div role="status" aria-live="polite">
+          <div data-result hidden>
+            <p class="bq__verdict" data-verdict dir="auto"></p>
+            <p data-why dir="auto"></p>
+            <p class="bq__small">Source: <span data-source></span></p>
+          </div>
+        </div>
+        <button type="button" class="bq__btn bq__btn--go" data-next hidden>Next question</button>
+      </div>
+
+      <div data-end hidden>
+        <p class="bq__claim" data-end-score tabindex="-1"></p>
+        <p data-end-rank></p>
+        <p class="bq__small" data-end-best></p>
+        <details class="bq__missed" data-missed>
+          <summary>The ones that fooled you</summary>
+          <ul></ul>
+        </details>
+        <button type="button" class="bq__btn bq__btn--go" data-start>Play again</button>
+      </div>
+    </div>
+
+    <ul class="bq__vials">
+      {
+        brains.map((b) => (
+          <li class="bq__vial" data-brain={b.id} data-motion={b.motion} data-colors={b.colors.join()} style={`--c1:${b.colors[0]};--c2:${b.colors[1] ?? b.colors[0]}`}>
+            <span class="bq__glass" aria-hidden="true"><span data-fill></span></span>
+            <span><strong data-name>{b.name}</strong><span class="bq__tally" dir="ltr"><span data-tally>0</span>/{of(b.id)}</span></span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style is:inline>
+  .bq {
+    --_ink: var(--bq-ink, #e8edf5);
+    --_muted: var(--bq-muted, #a9b6c8);
+    --_accent: var(--bq-accent, #39c5bb);
+    container-type: inline-size;
+    scroll-margin-top: 6rem;
+    color: var(--_ink);
+  }
+  .bq [hidden] { display: none !important; }
+  .bq p { margin: 0 0 0.75rem; line-height: 1.5; }
+  .bq__lab {
+    display: grid;
+    gap: 1rem 1.25rem;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+    border: 1px solid rgb(190 200 209 / 0.2);
+    border-radius: 18px;
+    background: var(--bq-panel, #0e1636);
+  }
+  .bq__view { position: relative; text-align: center; }
+  .bq__brain { display: block; width: min(100%, 12rem); height: auto; margin: 0 auto; }
+  .bq .bq__kind { margin: 0; font-size: 1.1rem; font-weight: 800; }
+  .bq .bq__note { margin: 0; color: var(--_muted); font-size: 0.8125rem; }
+  .bq__card { min-width: 0; }
+  .bq .bq__top { display: flex; justify-content: space-between; color: var(--_muted); font-size: 0.875rem; font-weight: 700; }
+  .bq .bq__claim { font-size: 1.3rem; font-weight: 800; line-height: 1.35; outline: none; }
+  .bq .bq__small { color: var(--_muted); font-size: 0.875rem; }
+  .bq__small a, .bq__missed a { color: var(--_accent); overflow-wrap: anywhere; }
+  .bq__answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .bq__btn {
+    min-height: 48px;
+    padding: 0.5rem 1.4rem;
+    border: 0;
+    border-radius: 12px;
+    color: #070b1f;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .bq__btn:hover { filter: brightness(1.1); }
+  .bq__btn { scroll-margin: 1rem; }
+  .bq__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .bq__btn--yes { background: var(--bq-yes, #5fd38d); }
+  .bq__btn--no { background: var(--bq-no, #ff8f8f); }
+  .bq__btn--go { background: var(--_accent); }
+  .bq .bq__verdict { margin-bottom: 0.35rem; font-size: 1.15rem; font-weight: 800; }
+  .bq__verdict.is-right { color: var(--bq-yes, #5fd38d); }
+  .bq__verdict.is-wrong { color: var(--bq-no, #ff8f8f); }
+  .bq__missed { margin: 0 0 1rem; }
+  .bq__missed summary { padding: 0.4rem 0; font-weight: 700; cursor: pointer; }
+  .bq__missed ul { margin: 0.5rem 0 0; padding-inline-start: 1.2rem; }
+  .bq__missed li + li { margin-top: 0.9rem; }
+  .bq__missed li p { margin-bottom: 0.25rem; }
+  .bq__vials { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0; padding: 1rem 0 0; border-top: 1px solid rgb(190 200 209 / 0.2); list-style: none; }
+  .bq__vial { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 0.5rem; border-radius: 12px; }
+  .bq__vial.is-on { background: rgb(255 255 255 / 0.08); }
+  .bq__glass {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    width: 20px;
+    height: 46px;
+    overflow: hidden;
+    border: 2px solid var(--_muted);
+    border-top-width: 4px;
+    border-radius: 4px 4px 11px 11px;
+  }
+  .bq__glass span { width: 100%; height: 0; background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); transition: height 0.5s ease; }
+  .bq__tally { display: block; color: var(--_muted); font-size: 0.875rem; }
+  @container (min-width: 40rem) {
+    .bq__lab { grid-template-columns: 17rem minmax(0, 1fr); padding: 1.5rem; }
+    .bq__brain { width: 17rem; }
+    .bq__card { min-height: 18.5rem; }
+    .bq__vials { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bq__glass span { transition: none; }
+  }
+</style>
+
+<script>
+  type Question = { brain: string; answer: boolean; claim: string; why: string; link: HTMLAnchorElement };
+  type Kind = { id: string; name: string; motion: string; colors: string[]; el: HTMLElement; of: number; right: number };
+
+  const shuffle = <T,>(a: T[]) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+  // A number from 0 to 1 that is always the same for the same two: a molecule's place needs no memory.
+  const noise = (a: number, b: number) => {
+    const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+
+  // The brain from the side, on a 320 x 250 sheet: its outline, its folds and its stem.
+  const OUTLINE =
+    'M40 150C22 132 24 100 44 84C50 56 82 36 110 38C132 20 170 18 190 30C220 24 254 42 264 66C290 78 302 108 292 132C296 156 280 174 258 176C250 198 222 210 198 202C192 196 186 190 180 186C160 198 128 200 112 186C100 176 96 170 92 166C72 172 50 166 40 150Z';
+  const FOLDS =
+    'M92 166C112 156 140 156 160 142C176 132 196 130 212 136M110 38C104 54 112 66 126 70M62 92C80 88 92 98 92 114M118 96C134 88 152 94 154 110M156 30C150 50 160 62 156 80M190 30C196 48 186 58 192 76M264 66C248 68 238 78 240 92M206 98C222 94 236 104 236 118M258 176C256 160 262 148 276 144M198 202C214 190 232 184 246 186M60 130C74 126 84 134 84 144M200 170C214 162 230 164 238 156';
+  const STEM = 'M168 190C172 208 176 222 176 240L200 240C198 226 196 214 198 200Z';
+
+  document.querySelectorAll<HTMLElement>('[data-brain-quiz]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const msg = (k: string, v: Record<string, string | number> = {}) =>
+      ($(`[data-k="${k}"]`)?.textContent ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x] ?? ''));
+    const questions: Question[] = [...root.querySelectorAll<HTMLElement>('[data-q]')].map((li) => ({
+      brain: li.dataset.q!,
+      answer: li.dataset.answer === 'true',
+      claim: li.children[0].textContent ?? '',
+      why: li.children[1].textContent ?? '',
+      link: li.querySelector('a')!,
+    }));
+    const kinds: Kind[] = [...root.querySelectorAll<HTMLElement>('[data-brain]')].map((el) => ({
+      id: el.dataset.brain!,
+      name: el.querySelector('[data-name]')!.textContent ?? '',
+      motion: el.dataset.motion!,
+      colors: el.dataset.colors!.split(','),
+      el,
+      of: questions.filter((q) => q.brain === el.dataset.brain).length,
+      right: 0,
+    }));
+    const total = questions.length;
+
+    // ---- The brain on the screen ----
+    const canvas = $<HTMLCanvasElement>('[data-canvas]');
+    const ctx = canvas.getContext('2d')!;
+    const outline = new Path2D(OUTLINE);
+    const folds = new Path2D(FOLDS);
+    const stem = new Path2D(STEM);
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let kind: Kind = kinds[kinds.length - 1];
+    let glow = 0; // 1 right after a right answer, -1 after a wrong one, then back to 0
+    let seen = false;
+    let frame = 0;
+    let last = 0;
+
+    const molecule = (x: number, y: number, r: number, color: string, alpha: number) => {
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) ctx.lineTo(x + r * Math.sin((k * Math.PI) / 3), y + r * Math.cos((k * Math.PI) / 3));
+      ctx.fill();
+    };
+    const size = () => 4 * (1 + Math.max(0, glow) * 0.5);
+    const light = () => 0.85 + Math.min(0, glow) * 0.55;
+    // Drifting, each around its own spot.
+    const steady = (t: number, color: string) => {
+      for (let i = 0; i < 70; i++) {
+        const a = t * 0.7 + i;
+        const x = 32 + (i % 10) * 28 + noise(i, 1) * 14 + Math.cos(a) * 6;
+        const y = 34 + Math.floor(i / 10) * 26 + noise(i, 2) * 12 + Math.sin(a) * 6;
+        molecule(x, y, size(), color, light());
+      }
+    };
+    // On a grid, with a wave running through it.
+    const pattern = (t: number, color: string, from: number, to: number) => {
+      for (let row = 0; row < 11; row++) {
+        for (let x = from + (row % 2) * 10; x < to; x += 20) {
+          const wave = (Math.sin(x * 0.045 + row * 0.5 - t * 1.8) + 1) / 2;
+          molecule(x, 26 + row * 18, size() * (0.55 + wave * 0.75), color, light() * (0.4 + wave * 0.6));
+        }
+      }
+    };
+    // Dashing from one spot to the next, each at its own pace, with a trail.
+    const burst = (t: number, color: string, from: number, to: number, n: number, seed = 0) => {
+      for (let i = seed; i < seed + n; i++) {
+        const beat = t / (0.8 + noise(i, 3) * 1.6) + noise(i, 4) * 9;
+        const step = Math.floor(beat);
+        const spot = (s: number) => [from + noise(i, s) * (to - from), 24 + noise(i, s + 0.5) * 180];
+        const [ax, ay] = spot(step);
+        const [bx, by] = spot(step + 1);
+        const go = (u: number) => 1 - (1 - Math.min(1, Math.max(0, u) * 2.6)) ** 3;
+        const now = go(beat - step);
+        const tail = go(beat - step - 0.07);
+        ctx.globalAlpha = 0.45 * light();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(ax + (bx - ax) * tail, ay + (by - ay) * tail);
+        ctx.lineTo(ax + (bx - ax) * now, ay + (by - ay) * now);
+        ctx.stroke();
+        molecule(ax + (bx - ax) * now, ay + (by - ay) * now, size() * (1.3 - 0.4 * now), color, light());
+      }
+    };
+
+    const draw = (t: number) => {
+      const [c1, c2 = c1] = kind.colors;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.clearRect(0, 0, 320, 250);
+      ctx.globalAlpha = 1;
+      const shade = ctx.createLinearGradient(30, 0, 290, 0);
+      shade.addColorStop(0, `${c1}30`);
+      shade.addColorStop(1, `${c2}30`);
+      const line = ctx.createLinearGradient(30, 0, 290, 0);
+      line.addColorStop(0.45, c1);
+      line.addColorStop(0.55, c2);
+      ctx.fillStyle = shade;
+      ctx.fill(stem);
+      ctx.fill(outline);
+      ctx.save();
+      ctx.clip(outline);
+      if (kind.motion === 'steady') steady(t, c1);
+      else if (kind.motion === 'pattern') pattern(t, c1, 24, 300);
+      else if (kind.motion === 'burst') burst(t, c1, 30, 292, 46);
+      else {
+        pattern(t, c1, 24, 150);
+        burst(t, c2, 166, 292, 24);
+        burst(t, c1, 110, 210, 5, 60);
+        burst(t, c2, 110, 210, 5, 80);
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 4;
+      ctx.stroke(stem);
+      ctx.stroke(outline);
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 3;
+      ctx.stroke(folds);
+    };
+    // About 30 frames a second, only while the brain is on screen and things may move.
+    const tick = (now: number) => {
+      frame = 0;
+      if (!seen || still.matches) return;
+      if (now - last >= 32) {
+        glow *= 0.5 ** (Math.min(100, now - last) / 450);
+        last = now;
+        draw(now / 1000);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (still.matches) {
+        glow = 0;
+        draw(2);
+      } else if (seen && !frame) frame = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver((entries) => {
+      seen = entries[entries.length - 1].isIntersecting;
+      wake();
+    }).observe(canvas);
+    still.addEventListener('change', wake);
+
+    const showKind = (id: string) => {
+      kind = kinds.find((k) => k.id === id) ?? kind;
+      kinds.forEach((k) => k.el.classList.toggle('is-on', k.id === id));
+      $('[data-kind]').textContent = kind.name;
+      $('[data-kind]').hidden = false;
+      wake();
+    };
+
+    // ---- The game ----
+    const saveKey = root.dataset.saveKey ?? '';
+    const load = (): { best?: number; games?: number } => {
+      try {
+        return (saveKey && JSON.parse(localStorage.getItem(saveKey) ?? '{}')) || {};
+      } catch {
+        return {};
+      }
+    };
+    let order: Question[] = [];
+    let missed: Question[] = [];
+    let at = 0;
+    let right = 0;
+    let open = false; // a question is waiting for its answer
+
+    const header = () => {
+      $('[data-count]').textContent = msg('count', { n: at + 1, total });
+      $('[data-score]').textContent = msg('score', { n: right });
+      kinds.forEach((k) => {
+        k.el.querySelector('[data-tally]')!.textContent = String(k.right);
+        k.el.querySelector<HTMLElement>('[data-fill]')!.style.height = `${(k.right / k.of) * 100}%`;
+      });
+    };
+    const only = (part: string) => ['intro', 'play', 'end'].forEach((p) => ($(`[data-${p}]`).hidden = p !== part));
+    // On a phone the brain can be above the screen by the next claim: bring the game's top back.
+    const toTop = (focus: HTMLElement) => {
+      focus.focus({ preventScroll: true });
+      if (canvas.getBoundingClientRect().top < 60) root.scrollIntoView({ block: 'start' });
+    };
+
+    const ask = () => {
+      const q = order[at];
+      open = true;
+      showKind(q.brain);
+      $('[data-claim]').textContent = q.claim;
+      $('[data-answers]').hidden = false;
+      $('[data-result]').hidden = true;
+      $('[data-next]').hidden = true;
+      header();
+      toTop($('[data-claim]'));
+    };
+
+    const pick = (guess: boolean) => {
+      if (!open) return;
+      open = false;
+      const q = order[at];
+      const ok = guess === q.answer;
+      if (ok) {
+        right += 1;
+        kind.right += 1;
+      } else missed.push(q);
+      glow = ok ? 1 : -1;
+      const verdict = $('[data-verdict]');
+      verdict.textContent = msg(`${ok ? 'right' : 'wrong'}${q.answer ? 'True' : 'False'}`);
+      verdict.className = `bq__verdict ${ok ? 'is-right' : 'is-wrong'}`;
+      $('[data-why]').textContent = q.why;
+      $('[data-source]').replaceChildren(q.link.cloneNode(true));
+      $('[data-answers]').hidden = true;
+      $('[data-result]').hidden = false;
+      $('[data-next]').textContent = msg(at + 1 < total ? 'next' : 'finish');
+      $('[data-next]').hidden = false;
+      header();
+      $('[data-next]').focus({ preventScroll: true });
+      $('[data-next]').scrollIntoView({ block: 'nearest' });
+    };
+
+    const end = () => {
+      const save = load();
+      const best = Math.max(right, Number(save.best) || 0);
+      const isNew = right > (Number(save.best) || 0);
+      try {
+        if (saveKey) localStorage.setItem(saveKey, JSON.stringify({ best, games: (Number(save.games) || 0) + 1 }));
+      } catch {
+        /* private mode: play on without saving */
+      }
+      const share = right / total;
+      $('[data-end-score]').textContent = msg('done', { n: right, total });
+      $('[data-end-rank]').textContent = msg(share >= 0.9 ? 'rank4' : share >= 0.7 ? 'rank3' : share >= 0.5 ? 'rank2' : 'rank1');
+      $('[data-end-best]').textContent = isNew ? msg('newBest') : msg('best', { n: best, total });
+      $('[data-missed]').hidden = !missed.length;
+      $('[data-missed] ul').replaceChildren(
+        ...missed.map((q) => {
+          const li = document.createElement('li');
+          li.dir = 'auto';
+          const claim = document.createElement('p');
+          const name = document.createElement('strong');
+          name.textContent = `${msg(q.answer ? 'isTrue' : 'isFalse')}: `;
+          claim.append(name, q.claim);
+          const why = document.createElement('p');
+          why.textContent = q.why;
+          li.append(claim, why, q.link.cloneNode(true));
+          return li;
+        }),
+      );
+      only('end');
+      showKind('');
+      kind = kinds[kinds.length - 1];
+      $('[data-kind]').hidden = true;
+      toTop($('[data-end-score]'));
+    };
+
+    const start = () => {
+      order = shuffle(questions);
+      missed = [];
+      at = 0;
+      right = 0;
+      kinds.forEach((k) => (k.right = 0));
+      $<HTMLDetailsElement>('[data-missed]').open = false;
+      only('play');
+      ask();
+    };
+
+    root.querySelectorAll('[data-start]').forEach((b) => b.addEventListener('click', start));
+    $('[data-next]').addEventListener('click', () => {
+      at += 1;
+      if (at < total) ask();
+      else end();
+    });
+    root.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.pick === 'true')));
+    root.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === 't' || key === 'f') pick(key === 't');
+    });
+  });
+</script>

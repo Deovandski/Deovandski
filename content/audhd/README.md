@@ -13,6 +13,7 @@ works, it lives here; if it tells what happened to me, it stays on its own tab a
 | `cozy-cap.md` and `2027-01-01-cozy-cap.jpg` | The cozy cap, beside its photo. |
 | `patches.json` | What keeps the system running: `name`, `text` and, optional, the tab in `to` (or, in `afterword`, one of the light novel's: `vol4`). |
 | `research.md` | What the research says, in plain words. |
+| `brain-quiz.json` | The tab's ▶ Play, Brain Chemistry: 20 true or false claims, five per kind of brain, each with its `why` and the study it comes from. Those studies show in the game, so they aren't in `sources/` too. |
 | `sources/` | The studies, one file per group of the Links box. A study goes in one place on the site, and it's here when it's about autism or ADHD. Keep the ones that disagree. |
 | `researchers.md` | The card for scientists and researchers. Its button's address is in `src/lib/contact.ts`. |
 

@@ -1469,6 +1469,7 @@ const { only } = Astro.props;
   <section class="panel" role="region" id="panel-audhd" aria-labelledby="tab-audhd" tabindex="0" data-panel="audhd" hidden={only !== 'audhd'}>
       {only === 'audhd' ? (
       <Fragment>
+    <GimmickPlay tab="audhd" />
     <LinksMenu
       id="audhd-links"
       toggle="external"

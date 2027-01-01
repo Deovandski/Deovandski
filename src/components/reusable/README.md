@@ -44,6 +44,7 @@ and a project without translations just shows the English.
 | [ShrugDeo.astro](ShrugDeo.astro) | Pixel Deo in his yellow robes, shrugging: shoulders and open palms up, brows raised. The same sprite as every other pixel Deo (`pixel-deo/sprite.ts`; the two poses are in `pixel-deo/shrug.ts`), drawn at build time into one inline SVG with no image file and no script. Shrugs again every few seconds; holds still with reduced motion. | 404 page (#618) |
 | [StickyNotes.astro](StickyNotes.astro) + [pixel-deo/sprite.ts](pixel-deo/sprite.ts) | Sticky Note Madness: a desk covered in sticky notes to sort into a whiteboard, a board, a calendar and a trash can before the day runs out, while more keep landing. A note in the wrong place comes back as two. Three days, each worse than the last. Drag and drop, press then press, or the keyboard. Pixel Deo reacts at the desk, and a cat walks through and takes a note. Saves the most time left on each day cleared. | Project Management tab ▶ Play and the Playground (#660) |
 | [BombDeck.astro](BombDeck.astro) | Defuse the deck: a push-your-luck card game in the spirit of the draw-until-it-blows-up party games, every card made up and drawn in code. Draw a card a turn; safe cards score, Peek, Shuffle and Skip go to your hand, a Defuse saves you from one bomb and lets you hide it back in the deck. A meter shows the odds that the next card is a bomb. Saved best run and wins. | Card Games tab ▶ Play and the Playground (#463) |
+| [BrainQuiz.astro](BrainQuiz.astro) | Brain Chemistry: a true or false game about different kinds of brain. The brain each claim is about is on the screen, drawn in code, its molecules drifting, dashing, keeping to a grid, or both. After each answer, why, and the study it's from. Right answers fill that brain's vial; the end shows how well you know each kind, and the claims that fooled you. Saved best. | AuDHD tab ▶ Play and the Playground (#751) |
 | [WouldEat.astro](WouldEat.astro) | "Would Deo eat it?": famous dishes come out on a plate one at a time; guess whether the person would eat each one, say meh or pass (#469), then see the answer and, for a meh or a no, the reason. Rounds of 10 with at least 3 that aren't a yes, a saved best. Pictures are fetched only when their dish comes out. | Foodie tab ▶ Play and the Playground (#464) |
 | [HigherLower.astro](HigherLower.astro) | A higher-or-lower game against a crowd: an item shows the crowd's number, you guess if the hidden one is higher or lower, and a streak runs until you miss (a dead heat counts). Items with a rank get a badge and, once revealed, a note. Fetches a long list from a URL when it first comes on screen, or takes it inline. Saved best streak. | Anime tab ▶ Play "Deo vs. the Crowd" and the Playground (#396) |
 | [BarList.astro](BarList.astro) | A small horizontal bar chart drawn at build time: label, bar and number per row, or two numbers per row as a dumbbell (two dots joined by a line, with a legend) for "mine against the crowd's". A row can be a drawer that opens to its list (a genre to its titles). No script. | Anime tab, Taste DNA (#396); Potato tab, both sub-tabs (#414) |
@@ -2242,6 +2243,28 @@ for them.
 | `label` | (a description) | What it is, for screen readers. |
 
 Theming: `--bd-felt`, `--bd-card`, `--bd-ink`, `--bd-accent`, `--bd-bomb`, `--bd-good`.
+
+## BrainQuiz
+
+```astro
+---
+import BrainQuiz from './reusable/BrainQuiz.astro';
+import { questions } from '../../content/audhd/brain-quiz.json';
+---
+<BrainQuiz questions={questions} saveKey="brain-chemistry" />
+```
+
+All the questions are asked, in a new order each game. The molecules move only while the brain is on screen, and hold still
+with reduced motion. Its styles are inline (`bq__` classes), so only pages that show it pay for them.
+
+| Prop | Default | |
+|---|---|---|
+| `questions` | (required) | `[{ brain, claim, answer, why, source, href }]`: the id of a brain, the claim, `true` or `false`, and the why with the study it comes from. |
+| `brains` | neurotypical, ADHD, autistic, AuDHD | `[{ id, name, motion, colors }]`: `motion` is `'steady'`, `'burst'`, `'pattern'` or `'both'`; `colors` is one colour, or two for `'both'`. |
+| `saveKey` | `''` | Local storage key for the best game and games played (`''` saves nothing). |
+| `label` | (a description) | What it is, for screen readers. |
+
+Theming: `--bq-panel`, `--bq-ink`, `--bq-muted`, `--bq-accent`, `--bq-yes`, `--bq-no`. T and F answer too.
 
 ## WouldEat
 
