@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "「ハッカーみたいにタイプ」の 10、20、30 語それぞれの1分あたりの最高語数と正確さ（<code>terminal-typer</code>）；"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "「指差喚呼」のベストシフトと、遊んだシフトの数（<code>shisa-kanko</code>）；"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "「付箋マッドネス」でクリアした日、各日の最多残り秒数、遊んだ回数（<code>sticky-notes</code>）；"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "「マクロを当てろ」のベストラウンドと、遊んだラウンドの数（<code>macro-guess</code>）；"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>詳細統計情報。</strong>デバッグページ（設定 › DEBUG、<code>/debug/</code>）は、ブラウザがページに伝える自分自身の情報を表示します：ブラウザと端末、画面、ストレージの使用量、接続、ページの所要時間。これを読み取るのは、そのページであなたに見せるためだけです。何も保存されず、どこにも送信されません。ページがするのは、このサイトにビルドファイル（<code>stats.json</code>）を求めることと、このサイトへの小さなリクエスト3回の時間を計ることだけです。"
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>動画。</strong>埋め込みの YouTube 動画は、再生を押すまで YouTube から何も読み込みません。押すと youtube-nocookie.com から再生されます。"
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "「Deo vs. みんな」の最高連勝と、遊んだ回数（<code>deo-vs-crowd</code>）；"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "バテイアの金の小瓶（採った砂金のミリグラム、皿の数、粒の数）、最高回収率、スマホの動きの使用を許可したかどうか（<code>bateia</code>。モーションセンサーを読み取るのは砂金採りの間だけで、何も送信しません）；"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "ホームページのいちばん上、King of Hues の下を盛り上げコメント（「huehuehue」「39!」）が流れていくのを見た回数。数字ひとつだけで、ほかには何もありません（<code>hype-comments</code>）；"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>GitHub トラッカー。</strong>トラッカーのページ（<code>/tracker/</code>、GitHub のカード）にある四つのライブ GitHub トラッカーは、俺のリポジトリ、メインブランチの最新ビルド、オープンな issue とプルリクエスト（GitHub Actions のボットのものには専用のトラッカーがあります）、ブランチとそれに伴うプルリクエストやコミット数を、あなたのブラウザから直接 GitHub の公開 API（<code>api.github.com</code>）に問い合わせます。ただし、トラッカーの「最新情報を取得」を押したときだけです。それまでは、GitHub が夜のうちにこのサイトのために作った同じ公開データのコピーをこのサイトから読み込んで（<code>github-tracker.json</code>）表示するので、開いただけでは GitHub に何も問い合わせません。ヘッダーのトラッカーのリンクは、俺のリポジトリに失敗しているビルドがあるかどうかを、ページを開くときに読み込むこのサイトの小さなファイル（<code>github-builds.json</code>）から示します。これも GitHub には何も問い合わせません。GitHub から見ると、こうしたリクエストは github.com への普通のアクセスと同じです（接続元のアドレスとブラウザ）。ほかには何も送信せず、何も保存しません。"
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "「欲望」タブが二つのバナーのどちらかをもう表示したこと。どちらも二度と出さないためで、どちらだったかは記録しません（<code>lust-banner-seen</code>）；"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "10 個と 20 個の違うタブを開いたときのバナーのうち、どれをもう見たか。それぞれ一度だけ表示するためで、どのタブを開いたかは決して記録しません（<code>facet-milestones</code>）；"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "「デッキ解除」のベストラン、クリアしたデッキの数、遊んだ回数（<code>bomb-deck</code>）；"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>翻訳トラッカー。</strong>トラッカーのページの三つ目のカードは、俺の各サイトがどれだけ翻訳されているかを示します。最初に表示されるのは夜のうちに作ったコピーで、このサイトから読み込みます（<code>translation-tracker.json</code>）。「最新情報を取得」を押したときだけ、ブラウザが GitHub の公開 API（<code>api.github.com</code>）に俺のリポジトリの一覧を問い合わせ、続いて俺の各サイト（<code>deovandski.github.io</code>、husbandoutworld.com とそのサブドメイン、そしてこのサイト）に公開ビルドファイル（<code>stats.json</code>）を問い合わせます。相手から見ると普通のアクセスと同じです。ほかには何も送信せず、何も保存しません。"
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "プライバシー | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "このサイトはほかの言語でも提供されています。それらは英語の原文から AI（Claude）が事前に翻訳したもので、ページ上部のバナーにそう書かれています。"
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "「神経衰弱」の設定ごとのベスト回数とタイム、勝った回数、最後に選んだ設定（<code>memory-match</code>）；"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>フィールドキット。</strong>フィールドキットがあなたの位置を読み取るのは「位置を取得」（または「ここをマーク」）を押したときだけで、コンパスは「スタート」を押した後だけです。ブラウザが教えてくれる場合はバッテリー残量を表示し、少ないときに省電力をすすめます。どれもどこにも送信せず、保存するのはマークした地点と動いているタイマーだけです（上記）。"
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>オフライン用のコピー。</strong>サイト（インストールした場合はアプリも）を接続なしで開けるように、Service Worker がホームページと、トラッカー、QRコード、プレイグラウンド、サバイバルガイド、フィールドキットの省電力ページのコピー（英語版と、翻訳ページを読んでいるときはその言語の版）を、スタイル、スクリプト、フォントと一緒にブラウザの Cache Storage に保存します。時計を一度開くと、そのファイル（画像も含む）も保存します。ギャラリーの写真やほかのサイトのものは決して保存しません。コピーはあなたのデバイスに残ります。"
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "古いPCのサウンド設定、オンかオフか（<code>old-pc</code>。プレイグラウンドの「俺の昔のブログ」）；"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "このサイトがあなたのブラウザに保存するものと、決してしないこと。"
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "「ステージフライト・カラオケ」の曲・難易度・操作ごとのベストスコアと、サウンド設定（<code>stage-karaoke</code>。マイクに向かって歌うとき、あなたの声は音の高さを知るためにブラウザが聞くだけで、録音も保存も送信も決してしません）；"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "「クリエイト・ア・スパッド」で最後に作ったポテト（すべてのスライダーと選択）とその名前（<code>spud-creator</code>。ダウンロードする画像はあなたのブラウザの中で作られ、アップロードされることはありません）；"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "ピクセルペット（<code>pixel-pet:&lt;name&gt;</code>）；"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "「氷上釣り」で釣った魚の数、いちばんの大物、サウンドとスクロール反転のボタン（<code>ice-fishing</code>）；"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>設定。</strong>設定メニュー（右上の歯車）は、選んだ言語、文字サイズ、ヴラキモードをブラウザのローカルストレージに <code>deovandski-site</code> という名前で保存するので、次に訪れたときもそのままです。"
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "このサイトにはアカウントも広告もアクセス解析も Cookie もありません。あなたに関することをどこかに送信することもありません。保存するものは、あなた自身のブラウザの中に保存します。「設定 › 完全リセット」ですべて削除でき、サイトのデータを消去しても同じです。"
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "「詳細統計情報」（設定 › DEBUG、<code>/debug/</code>）には、そのすべてと、それぞれについてこのブラウザが保存している内容が一覧で出ます。"
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "デスクロックの日付。「死」タブの ▶ プレイで「この端末に僕の時計を覚えておく」にチェックを入れたときだけです。あなたの答え（誕生日、喫煙、体重など）は決して保存も送信もしません。時計はブラウザの中で計算され、離れると忘れられます（<code>death-clock</code>）；"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>時計。</strong>#HusbandOutWorld の懐中時計（「作家」タブの ▶ プレイとプレイグラウンド）は、今の半timehunkを光らせるためにデバイスの時計を読み取るだけで、それ以外は何もしません。何も保存せず、何も送信しません。ファイルはこのサイトに置いたコピーなので、開いてもほかのサイトには何も問い合わせません。二つのリンク（時計の読み方、#HusbandOutWorld）だけが <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a> につながっています。"
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "「聖なる儀式」の道ごとのベストスコアとランク、サウンド設定（<code>holy-rite</code>）；"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>撮影会。</strong>「フォトグラファー」タブのカメラは、撮った写真を開いているページの中だけに、離れるまで置いておきます。写真一枚やロール全体（.zip）を保存すると、あなたのデバイスにダウンロードされます。ブラウザには何も保存せず、どこにも送信しません。"
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "「Deo は食べる？」のベストラウンドと、遊んだラウンドの数（<code>would-eat</code>）；"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "「サタデー・ナイト・フィーバー」の振り付けごとのリズムに合った最高連続と、音楽ボタン（<code>saturday-night-fever</code>）；"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "紙飛行機の最長飛距離（<code>paper-plane-best</code>）；"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "トラッカーのページの点検チェック：各スイッチ（ドア、猫の Peeta、オーブン、明かり、ガレージ、水）を切り替えた時刻。今日とその前の 2 日分で、チェックリストごとに保存はひとつ。それより古い日は削除します（<code>inspection-check:going-out</code>、<code>inspection-check:am-gym</code>、<code>inspection-check:sleep</code>）；"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "インストールしたアプリが「サバイバルガイドはオフラインで使える」というお知らせをもう表示したこと。一度だけ表示するためです（<code>survival-notice</code>）。"
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>俺の昔のブログ。</strong>プレイグラウンドの古いPCには俺の 2016 年のサイトが映ります。動画は YouTube に、一部の画像は Imgur に、スライドショーは Google Slides に置いてありました。どれも押すまではただの四角い枠で、押して初めてブラウザがそのサイトに取りに行きます。昔の打ち上げ計算機に入力した内容はページの中だけに残り、離れると消えます。"
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "「モグラたたきミク」のベストスコア（<code>whack-a-miku</code>）；"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "「神殿の守り人」の週の最高スコアと、遊んだ週の数（<code>temple-keeper</code>。読み取るのはバイオマーカー・ラボ自身の数値で、あなたの体については何も保存しません）；"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "Deo が流れ星に乗ってホームページの空を横切るのを見た回数。数字ひとつだけで、ほかには何もありません（<code>shooting-deo</code>）；"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "「ダイノ・アンブッシュ」の勝ち負けのラウンド数（<code>dino-ambush</code>）；"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>ゲーム。</strong>▶ プレイの中のゲームは、残しておく価値のあるもの（ハイスコア、進み具合、ゲームごとの設定）をローカルストレージに、このブラウザだけに保存します。Cookie には決して入れず、どこにも送信しません。今のところ、次のものです："
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "「Deoはどこにいた？」のベストスコア（<code>where-was-deo</code>）；"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "フィールドキットでマークした地点（最大三つ、その位置も。位置がデバイスの外に出ることは決してありません）と、動いているタイマー（<code>field-kit</code>。キャンプ/ハイキングの ▶ プレイ、プレイグラウンド、サバイバルガイドとその省電力ページ、どこからキットを開いても保存先は同じです）；"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "ボール農場（<code>balls-farm</code>）；"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "「完璧な卵料理」の卵ごとの最高評価と、サウンド設定（<code>perfect-egg</code>）；"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>どこから来たか。</strong><code>?src=…</code> の付いたリンク（<code>?src=LinkedIn</code> など）は、訪問の間だけセッションストレージ（<code>src</code>）に記憶され、その訪問者向けにページがいくつかのものを表示したり隠したりできます。タブを閉じると忘れられます。"
+ }
+}

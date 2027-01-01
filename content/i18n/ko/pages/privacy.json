@@ -1,0 +1,194 @@
+{
+ "0d4f71e3adaf": {
+  "en": "Type like a hacker’s best words per minute and accuracy for 10, 20 and 30 words (<code>terminal-typer</code>);",
+  "t": "‘해커처럼 타이핑’의 10, 20, 30단어별 분당 최고 단어 수와 정확도(<code>terminal-typer</code>);"
+ },
+ "1858a3a7be63": {
+  "en": "Point and call’s best shift and how many shifts you’ve played (<code>shisa-kanko</code>);",
+  "t": "‘지적 확인’의 최고 근무와 플레이한 근무 수(<code>shisa-kanko</code>);"
+ },
+ "1af464de5013": {
+  "en": "Sticky Note Madness’s days you’ve cleared, the most seconds you had left on each, and how many games you’ve played (<code>sticky-notes</code>);",
+  "t": "‘포스트잇 대소동’에서 끝낸 날, 날마다 가장 많이 남긴 초, 플레이한 횟수(<code>sticky-notes</code>);"
+ },
+ "273e3a63c596": {
+  "en": "Guess the macros’ best round and how many rounds you’ve played (<code>macro-guess</code>);",
+  "t": "‘매크로 맞히기’의 최고 라운드와 플레이한 라운드 수(<code>macro-guess</code>);"
+ },
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself:\nbrowser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page.\nNothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and\ntimes three small requests to it.",
+  "t": "<strong>전문가용 통계.</strong> 디버그 페이지(설정 › DEBUG, <code>/debug/</code>)는 브라우저가 페이지에 알려 주는 자신에 관한 정보를 보여 줍니다: 브라우저와 기기, 화면, 저장 공간 사용량, 연결, 페이지 소요 시간. 이 정보는 그 페이지에서 여러분에게 보여 주기 위해서만 읽습니다. 아무것도 저장하지 않고 어디에도 전송하지 않습니다. 페이지는 이 웹사이트에 빌드 파일(<code>stats.json</code>)을 요청하고, 이 웹사이트로 보내는 작은 요청 세 번의 시간을 잴 뿐입니다."
+ },
+ "32d229487c4b": {
+  "en": "<strong>Videos.</strong> Embedded YouTube videos load nothing from YouTube until you press play; then they play from\nyoutube-nocookie.com.",
+  "t": "<strong>동영상.</strong> 삽입된 YouTube 동영상은 재생을 누르기 전까지 YouTube에서 아무것도 불러오지 않습니다. 누르면 youtube-nocookie.com에서 재생됩니다."
+ },
+ "3a5b4010fb56": {
+  "en": "Deo vs. the Crowd’s best streak and how many runs you’ve played (<code>deo-vs-crowd</code>);",
+  "t": "‘Deo vs. 대중’의 최고 연승과 플레이한 횟수(<code>deo-vs-crowd</code>);"
+ },
+ "3ec9158b5e76": {
+  "en": "Bateia’s gold vial (the milligrams, pans and colors you’ve panned), your best recovery and whether you let it use your phone’s motion (<code>bateia</code>; the motion sensors are read only while you pan, and nothing is sent);",
+  "t": "바테이아의 금 유리병(지금까지 채취한 밀리그램, 접시 수, 알갱이 수), 최고 회수율, 휴대폰 움직임 사용을 허용했는지 여부(<code>bateia</code>; 움직임 센서는 사금을 채취하는 동안에만 읽으며, 아무것도 전송하지 않습니다);"
+ },
+ "4954368e4818": {
+  "en": "how many times you’ve seen the hype comments (“huehuehue”, “39!”) drift under the King of Hues at the top of the home page, a number and nothing else (<code>hype-comments</code>);",
+  "t": "홈페이지 맨 위 King of Hues 아래로 응원 댓글(“huehuehue”, “39!”)이 흘러가는 걸 본 횟수, 숫자 하나뿐이고 다른 것은 없습니다(<code>hype-comments</code>);"
+ },
+ "4b678753bb15": {
+  "en": "<strong>GitHub trackers.</strong> The four live GitHub trackers on the Tracker page (<code>/tracker/</code>, the GitHub card) ask GitHub’s public API\n(<code>api.github.com</code>) for my repositories, their latest builds on the main branch, their open issues and pull\nrequests (the GitHub Actions bot’s have a tracker of their own), and their branches with the pull requests and commit counts that go with them, straight from your browser, but only when you press a\ntracker’s Fetch Latest Info. Before that, each tracker shows a copy of the same public data that GitHub made overnight\nfor this site, read from this website (<code>github-tracker.json</code>), so opening it asks nothing of GitHub. The Tracker link in the\nheader shows whether any of my repos has a failing build from a small file on this website (<code>github-builds.json</code>), read\nwhen a page opens; that asks nothing of GitHub either. GitHub sees those requests like any visit to github.com (your connection’s address and your browser); nothing else\nis sent, and nothing is saved.",
+  "t": "<strong>GitHub 트래커.</strong> 트래커 페이지(<code>/tracker/</code>, GitHub 카드)의 실시간 GitHub 트래커 네 개는 내 저장소, 메인 브랜치의 최신 빌드, 열려 있는 이슈와 풀 리퀘스트(GitHub Actions 봇의 것은 전용 트래커가 있습니다), 그리고 브랜치와 거기에 딸린 풀 리퀘스트 및 커밋 수를 여러분의 브라우저에서 직접 GitHub의 공개 API(<code>api.github.com</code>)에 요청합니다. 단, 트래커의 ‘최신 정보 가져오기’를 눌렀을 때만 그렇습니다. 그 전까지 각 트래커는 GitHub가 밤사이 이 사이트를 위해 만든 같은 공개 데이터의 사본을 이 웹사이트에서 읽어(<code>github-tracker.json</code>) 보여 주므로, 열기만 해서는 GitHub에 아무것도 요청하지 않습니다. 머리글의 트래커 링크는 페이지가 열릴 때 읽는 이 웹사이트의 작은 파일(<code>github-builds.json</code>)로 내 저장소 중 빌드가 실패한 곳이 있는지 보여 줍니다. 이것도 GitHub에 아무것도 요청하지 않습니다. GitHub에는 이런 요청이 github.com을 방문한 것과 똑같이 보입니다(연결 주소와 브라우저). 그 밖에는 아무것도 전송하지 않고, 아무것도 저장하지 않습니다."
+ },
+ "4cb8d147a04d": {
+  "en": "that the Lust tab already showed you one of its two banners, so neither shows again; it doesn’t say which one (<code>lust-banner-seen</code>);",
+  "t": "욕망 탭이 두 배너 중 하나를 이미 보여 줬다는 것. 둘 다 다시 나오지 않게 하기 위해서이며, 어느 쪽인지는 기록하지 않습니다(<code>lust-banner-seen</code>);"
+ },
+ "4ccd7ac1ca9b": {
+  "en": "which of the banners for opening 10 and 20 different tabs you’ve already seen, so each shows only once; never which tabs you opened (<code>facet-milestones</code>);",
+  "t": "서로 다른 탭 10개와 20개를 열었을 때 나오는 배너 중 이미 본 것. 각각 한 번만 나오게 하기 위해서이며, 어떤 탭을 열었는지는 절대 기록하지 않습니다(<code>facet-milestones</code>);"
+ },
+ "4e812547bda6": {
+  "en": "Defuse the deck’s best run, how many decks you’ve cleared and how many games you’ve played (<code>bomb-deck</code>);",
+  "t": "‘덱 해체’의 최고 기록, 비운 덱 수, 플레이한 횟수(<code>bomb-deck</code>);"
+ },
+ "4f2712444380": {
+  "en": "<strong>Translation Trackers.</strong> The Tracker page’s third card shows how much of each of my sites is translated. It opens on a copy\nmade overnight, read from this website (<code>translation-tracker.json</code>). Only when you press its Fetch Latest Info does your\nbrowser ask GitHub’s public API (<code>api.github.com</code>) for my list of repositories, then each of my websites (on\n<code>deovandski.github.io</code>, husbandoutworld.com and its subdomains, and this one) for its public build file (<code>stats.json</code>). They see those requests\nlike any visit; nothing else is sent, and nothing is saved.",
+  "t": "<strong>번역 트래커.</strong> 트래커 페이지의 세 번째 카드는 내 사이트마다 얼마나 번역되었는지 보여 줍니다. 처음에는 밤사이 만든 사본을 이 웹사이트에서 읽어(<code>translation-tracker.json</code>) 보여 줍니다. ‘최신 정보 가져오기’를 눌렀을 때만 브라우저가 GitHub의 공개 API(<code>api.github.com</code>)에 내 저장소 목록을 요청하고, 이어서 내 웹사이트 각각(<code>deovandski.github.io</code>, husbandoutworld.com과 그 하위 도메인, 그리고 이 사이트)에 공개 빌드 파일(<code>stats.json</code>)을 요청합니다. 그쪽에는 이런 요청이 여느 방문과 똑같이 보입니다. 그 밖에는 아무것도 전송하지 않고, 아무것도 저장하지 않습니다."
+ },
+ "5881406e463b": {
+  "en": "Privacy | Deovandski",
+  "t": "개인정보 | Deovandski"
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the\nEnglish original and say so in a banner at the top.",
+  "t": "이 웹사이트는 다른 언어로도 제공됩니다. 그 버전들은 영어 원문을 바탕으로 AI(Claude)가 미리 번역한 것이며, 상단 배너에 그렇게 표시되어 있습니다."
+ },
+ "72e03a0538e9": {
+  "en": "Concentration’s best tries and time for each setting, how many games you’ve won, and the last settings you picked (<code>memory-match</code>);",
+  "t": "‘짝 맞추기’의 설정별 최고 시도 횟수와 시간, 이긴 횟수, 마지막으로 고른 설정(<code>memory-match</code>);"
+ },
+ "771f600c141f": {
+  "en": "<strong>Field kit.</strong> The Field kit reads your position only when you press Get position (or Mark here), and the compass only\nafter you press Start. Where your browser shares it, the kit shows your battery level, to suggest Power save when it’s\nlow. None of it is sent anywhere, and only the marked spots and a running timer are saved (above).",
+  "t": "<strong>야외 키트.</strong> 야외 키트는 ‘위치 찾기’(또는 ‘여기 표시’)를 눌렀을 때만 위치를 읽고, 나침반은 ‘시작’을 누른 뒤에만 읽습니다. 브라우저가 알려 주는 경우 배터리 잔량을 표시해, 낮을 때 절전을 권합니다. 이 중 어떤 것도 어디에도 전송하지 않으며, 표시한 장소와 돌아가는 타이머만 저장합니다(위 참고)."
+ },
+ "8766bcede5e0": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves\ncopies of the home page and the Tracker, QR Code, Playground, Survival guide and Field kit power-save pages (in English, and in\nyour language when you read a translated page), with their styles, scripts and fonts, in your browser’s Cache Storage, and the Time Keeper’s files (its picture included) once you’ve opened it. Gallery photos and anything from other websites are never saved. The copies stay on your device.",
+  "t": "<strong>오프라인 사본.</strong> 사이트(설치했다면 앱도)가 인터넷 연결 없이도 열리도록, 서비스 워커가 홈페이지와 트래커, QR 코드, 플레이그라운드, 생존 가이드, 야외 키트 절전 페이지의 사본(영어판, 그리고 번역된 페이지를 읽을 때는 그 언어판)을 스타일, 스크립트, 글꼴과 함께 브라우저의 Cache Storage에 저장합니다. 시계를 한 번 열면 그 파일(그림 포함)도 저장합니다. 갤러리 사진이나 다른 웹사이트의 것은 절대 저장하지 않습니다. 사본은 여러분의 기기에 남아 있습니다."
+ },
+ "94f2fac465c5": {
+  "en": "the old PC’s sound setting, on or off (<code>old-pc</code>; My old blog on the Playground);",
+  "t": "오래된 PC의 소리 설정, 켜기 또는 끄기(<code>old-pc</code>; 플레이그라운드의 ‘내 옛날 블로그’);"
+ },
+ "a0a154d610fc": {
+  "en": "What this website keeps in your browser, and what it never does.",
+  "t": "이 웹사이트가 여러분의 브라우저에 보관하는 것, 그리고 절대 하지 않는 것."
+ },
+ "a2b69b372222": {
+  "en": "Stage Fright Karaoke’s best score per song, difficulty and control, and its sound setting (<code>stage-karaoke</code>; when you sing into the microphone, your voice is only listened to by your browser to find its pitch: it is never recorded, saved or sent);",
+  "t": "‘무대 공포증 노래방’의 곡, 난이도, 조작 방식별 최고 점수와 소리 설정(<code>stage-karaoke</code>; 마이크에 대고 노래할 때 목소리는 음높이를 찾기 위해 브라우저만 듣습니다. 절대 녹음하거나 저장하거나 전송하지 않습니다);"
+ },
+ "a329cdec8084": {
+  "en": "Create-a-Spud’s last spud (every slider and pick) and its name (<code>spud-creator</code>; the picture you download is made in your browser and never uploaded);",
+  "t": "‘감자 캐릭터 만들기’에서 마지막으로 만든 감자(모든 슬라이더와 선택)와 그 이름(<code>spud-creator</code>; 내려받는 그림은 여러분의 브라우저에서 만들어지며 절대 업로드되지 않습니다);"
+ },
+ "aa1930f0e2c8": {
+  "en": "the pixel pets (<code>pixel-pet:&lt;name&gt;</code>);",
+  "t": "픽셀 펫(<code>pixel-pet:&lt;name&gt;</code>);"
+ },
+ "adfc6feae1f7": {
+  "en": "Ice fishing’s count of fish caught, the biggest one, and its Sound and Reverse scroll buttons (<code>ice-fishing</code>);",
+  "t": "‘얼음낚시’에서 잡은 물고기 수, 가장 큰 물고기, 소리 버튼과 스크롤 반전 버튼(<code>ice-fishing</code>);"
+ },
+ "afcd2be75fe4": {
+  "en": "<strong>Settings.</strong> The Settings menu (the gear, top right) saves your Language, Text size and Vraki mode choices in your browser’s local\nstorage, under <code>deovandski-site</code>, so they stick between visits.",
+  "t": "<strong>설정.</strong> 설정 메뉴(오른쪽 위 톱니바퀴)는 선택한 언어, 글자 크기, 브라키 모드를 브라우저의 로컬 저장소에 <code>deovandski-site</code>(이)라는 이름으로 저장하므로, 다음에 방문해도 그대로 유지됩니다."
+ },
+ "b107abd39c6c": {
+  "en": "This website has no accounts, no ads, no analytics and no cookies. It doesn’t send anything about you anywhere. What it\nkeeps, it keeps in your own browser. Settings › Master reset removes all of it, and so does clearing the site’s data.",
+  "t": "이 웹사이트에는 계정도, 광고도, 방문 분석도, 쿠키도 없습니다. 여러분에 관한 어떤 것도 어디에도 보내지 않습니다. 보관하는 것은 모두 여러분의 브라우저 안에 보관합니다. 설정 › 전체 초기화를 누르면 전부 삭제되고, 사이트 데이터를 지워도 마찬가지입니다."
+ },
+ "b7b85c2d2c87": {
+  "en": "Stats for nerds (Settings › DEBUG, <code>/debug/</code>) lists every one of\nthem, with what this browser holds for each.",
+  "t": "전문가용 통계(설정 › DEBUG, <code>/debug/</code>)에는 이 모든 항목과, 이 브라우저가 항목마다 보관하고 있는 내용이 나옵니다."
+ },
+ "b810a92855aa": {
+  "en": "the death clock’s date, only if you tick “Remember my clock on this device” on the Death tab’s ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (<code>death-clock</code>);",
+  "t": "죽음의 시계 날짜. 죽음 탭의 ▶ 플레이에서 ‘이 기기에 내 시계 기억하기’를 체크했을 때만 저장합니다. 답변(생일, 흡연, 몸무게 등)은 절대 저장하거나 전송하지 않습니다. 시계는 브라우저에서 계산되고 떠나면 잊힙니다(<code>death-clock</code>);"
+ },
+ "bb435f2af2e7": {
+  "en": "<strong>Time Keeper.</strong> The #HusbandOutWorld pocket watch (the Author tab’s ▶ Play and the Playground) reads your device’s clock\nto light the half timehunk it is right now, and nothing else. Nothing is saved and nothing is sent. Its files are a copy\nkept on this website, so opening it asks nothing of any other site; only its two links (How to read a Time Keeper,\n#HusbandOutWorld) lead to <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>.",
+  "t": "<strong>시계.</strong> #HusbandOutWorld의 회중시계(작가 탭의 ▶ 플레이와 플레이그라운드)는 지금의 반 timehunk에 불을 켜기 위해 기기의 시계를 읽을 뿐, 다른 것은 읽지 않습니다. 아무것도 저장하지 않고 아무것도 전송하지 않습니다. 파일은 이 웹사이트에 둔 사본이라서, 열어도 다른 사이트에 아무것도 요청하지 않습니다. 두 링크(시계 읽는 법, #HusbandOutWorld)만 <a href=\"http://www.husbandoutworld.com\">www.husbandoutworld.com</a>(으)로 이어집니다."
+ },
+ "bc00c8e44934": {
+  "en": "the Holy Rite’s best score and rank per path, and its sound setting (<code>holy-rite</code>);",
+  "t": "‘성스러운 의식’의 길별 최고 점수와 등급, 소리 설정(<code>holy-rite</code>);"
+ },
+ "bfb996a67dd1": {
+  "en": "<strong>Photo shoot.</strong> The camera on the Photographer tab keeps the photos you take only in the open page, until you leave it.\nSaving a photo or the roll (.zip) downloads it to your device. Nothing is stored in the browser or sent anywhere.",
+  "t": "<strong>사진 촬영.</strong> 사진가 탭의 카메라는 찍은 사진을 열려 있는 페이지에만, 페이지를 떠날 때까지 보관합니다. 사진 한 장이나 필름 전체(.zip)를 저장하면 기기에 내려받아집니다. 브라우저에는 아무것도 저장하지 않고 어디에도 전송하지 않습니다."
+ },
+ "c66d3ca75b04": {
+  "en": "Would Deo eat it?’s best round and how many rounds you’ve played (<code>would-eat</code>);",
+  "t": "‘Deo는 먹을까?’의 최고 라운드와 플레이한 라운드 수(<code>would-eat</code>);"
+ },
+ "c76471516702": {
+  "en": "Saturday Night Fever’s best on-beat streak per routine and its music button (<code>saturday-night-fever</code>);",
+  "t": "‘토요일 밤의 열기’의 안무별 박자에 맞춘 최고 연속과 음악 버튼(<code>saturday-night-fever</code>);"
+ },
+ "c80356be7828": {
+  "en": "the paper plane’s best distance (<code>paper-plane-best</code>);",
+  "t": "종이비행기의 최고 거리(<code>paper-plane-best</code>);"
+ },
+ "caa26d7af086": {
+  "en": "the Tracker page’s Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);",
+  "t": "트래커 페이지의 점검 체크: 각 스위치(문, 고양이 Peeta, 오븐, 전등, 차고, 물)를 바꾼 시간, 오늘과 그 전 2일, 체크리스트마다 저장 하나. 더 오래된 날은 삭제됩니다(<code>inspection-check:going-out</code>, <code>inspection-check:am-gym</code>, <code>inspection-check:sleep</code>);"
+ },
+ "d36bc27eed3d": {
+  "en": "that the installed app already showed you the “survival guide works offline” note, so it shows only once (<code>survival-notice</code>).",
+  "t": "설치된 앱이 ‘생존 가이드는 오프라인에서도 됩니다’라는 안내를 이미 보여 줬다는 것. 한 번만 나오게 하기 위해서입니다(<code>survival-notice</code>)."
+ },
+ "dc54dd6e4a04": {
+  "en": "<strong>My old blog.</strong> The old PC on the Playground shows my 2016 website, which kept its videos on YouTube, some pictures on Imgur\nand a slideshow on Google Slides. Each one is a plain box until you press it, and only then does your browser ask that\nwebsite for it. What you type into the old liftoff calculator stays on the page and is gone when you leave.",
+  "t": "<strong>내 옛날 블로그.</strong> 플레이그라운드의 오래된 PC는 내 2016년 웹사이트를 보여 줍니다. 그 사이트는 동영상을 YouTube에, 일부 그림을 Imgur에, 슬라이드쇼를 Google Slides에 두었습니다. 각각은 누르기 전까지 그냥 평범한 상자이고, 누르고 나서야 브라우저가 그 웹사이트에 요청합니다. 옛날 발사 계산기에 입력한 내용은 페이지 안에만 있고 떠나면 사라집니다."
+ },
+ "df34d025b298": {
+  "en": "Whack-a-Miku’s best score (<code>whack-a-miku</code>);",
+  "t": "‘미쿠 두더지 잡기’의 최고 점수(<code>whack-a-miku</code>);"
+ },
+ "e32d5c0c01ad": {
+  "en": "Temple Keeper’s best week score and how many weeks you’ve played (<code>temple-keeper</code>; it reads the Biomarker Lab’s own numbers and saves nothing about your body);",
+  "t": "‘신전 지킴이’의 최고 주간 점수와 플레이한 주 수(<code>temple-keeper</code>; 바이오마커 실험실 자체의 수치를 읽을 뿐, 여러분의 몸에 관해서는 아무것도 저장하지 않습니다);"
+ },
+ "e45497d850e1": {
+  "en": "how many times you’ve seen Deo ride a shooting star across the home page’s sky, a number and nothing else (<code>shooting-deo</code>);",
+  "t": "Deo가 별똥별을 타고 홈페이지 하늘을 가로지르는 걸 본 횟수, 숫자 하나뿐이고 다른 것은 없습니다(<code>shooting-deo</code>);"
+ },
+ "e71dfed99dd7": {
+  "en": "Dino Ambush’s rounds won and lost (<code>dino-ambush</code>);",
+  "t": "‘공룡 매복’에서 이긴 라운드와 진 라운드(<code>dino-ambush</code>);"
+ },
+ "f01be064c7bb": {
+  "en": "<strong>Games.</strong> Games behind ▶ Play keep what’s worth keeping (high scores, progress, their own settings) in local storage,\nin this browser only: never in a cookie, never sent anywhere. Today that’s:",
+  "t": "<strong>게임.</strong> ▶ 플레이 안의 게임은 보관할 만한 것(최고 점수, 진행 상황, 게임별 설정)을 로컬 저장소에, 이 브라우저에만 보관합니다. 쿠키에는 절대 넣지 않고, 어디에도 보내지 않습니다. 지금은 다음과 같습니다:"
+ },
+ "f280faf638cd": {
+  "en": "Where in the World Was Deo?’s best score (<code>where-was-deo</code>);",
+  "t": "‘Deo는 어디에 있었을까?’의 최고 점수(<code>where-was-deo</code>);"
+ },
+ "f4535c5a39fe": {
+  "en": "the Field kit’s marked spots (up to three, with their position, which never leaves your device) and a running timer (<code>field-kit</code>; the same save wherever the kit opens: Camping/Hiking’s ▶ Play, the Playground, the survival guide and its power-save page);",
+  "t": "야외 키트에 표시한 장소(최대 세 곳과 그 위치, 위치는 절대 기기 밖으로 나가지 않습니다)와 돌아가는 타이머(<code>field-kit</code>; 키트를 어디에서 열든 같은 저장 데이터를 씁니다: 캠핑/하이킹의 ▶ 플레이, 플레이그라운드, 생존 가이드와 그 절전 페이지);"
+ },
+ "f707b445a45a": {
+  "en": "the Balls farm (<code>balls-farm</code>);",
+  "t": "볼 농장(<code>balls-farm</code>);"
+ },
+ "f79a3eb6edb7": {
+  "en": "Cook the perfect egg’s best rating per egg and its sound setting (<code>perfect-egg</code>);",
+  "t": "‘완벽한 달걀 요리’의 달걀별 최고 평가와 소리 설정(<code>perfect-egg</code>);"
+ },
+ "f8e6de74537d": {
+  "en": "<strong>Where you came from.</strong> A link with <code>?src=…</code> (like <code>?src=LinkedIn</code>) is remembered for the visit in session storage\n(<code>src</code>), so the page can show or hide a few things for that audience. It’s forgotten when you close the tab.",
+  "t": "<strong>어디에서 왔는지.</strong> <code>?src=…</code>(이)가 붙은 링크(<code>?src=LinkedIn</code> 같은)는 방문하는 동안 세션 저장소(<code>src</code>)에 기억되어, 페이지가 그 방문자에게 몇 가지를 보여 주거나 숨길 수 있게 합니다. 탭을 닫으면 잊힙니다."
+ }
+}
