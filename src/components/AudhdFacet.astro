@@ -16,7 +16,7 @@ import capPhoto from '../../content/audhd/2027-01-01-cozy-cap.jpg';
 
 type Line = { text: string; to?: string };
 type Side = { title: string; tattoo: string; middle?: boolean; lines: Line[] };
-type Entry = { when: string; text: string[]; to?: string[] };
+type Entry = { when: string; text: string[]; to?: string[]; afterwords?: string[] };
 const sides: Side[] = wiring.sides;
 const entries: Entry[] = timeline;
 const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.width), format: 'webp', quality: 72 })).src;
@@ -60,7 +60,12 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
           <li>
             <h3>{entry.when}</h3>
             {entry.text.map((t) => <p>{t}</p>)}
-            {entry.to && <div class="audhd__links">{entry.to.map((to) => <FacetLink to={to} />)}</div>}
+            {(entry.to || entry.afterwords) && (
+              <div class="audhd__links">
+                {entry.to?.map((to) => <FacetLink to={to} />)}
+                {entry.afterwords?.map((key) => <FacetLink afterword={key} />)}
+              </div>
+            )}
           </li>
         ))
       }

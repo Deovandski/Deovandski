@@ -78,6 +78,11 @@ export const TAB_LINKS: TabLink[] = [
   },
   {
     from: 'audhd',
+    to: 'dev',
+    lead: 'Being a developer for a living was a special interest: endless fuel to keep me going, at a price.',
+  },
+  {
+    from: 'audhd',
     to: 'gamedev',
     lead: 'A guy with too many ideas alongside a brain powered by AuDHD.',
   },
@@ -101,6 +106,7 @@ export const TAB_LINKS: TabLink[] = [
     from: 'audhd',
     to: 'mentor',
     lead: 'I refuse to amputate parts of myself to become easier to classify.',
+    after: 'My core mantras are fueled by AuDHD in one way or another.',
   },
   {
     from: 'audhd',
@@ -329,6 +335,12 @@ export const TAB_LINKS: TabLink[] = [
     from: 'death',
     to: 'traveler',
     lead: 'Making the most of every second includes going out and seeing the world.',
+  },
+  {
+    from: 'dev',
+    to: 'audhd',
+    hash: '#audhd-timeline',
+    lead: 'What that endless fuel cost me, year by year.',
   },
   {
     from: 'dev',

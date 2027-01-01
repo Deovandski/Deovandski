@@ -54,6 +54,7 @@ import shotVrakiAtlas from '../assets/author/vraki-atlas.jpg';
 import shotLenders from '../assets/developer/the-lenders-of-vraki.png';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import { SINOI_PLAY_URL, SINOI_REPO_URL } from '../lib/sinoi';
+import { AFTERWORDS_URL, afterwords } from '../lib/afterwords';
 import { CLAUDE_PROFILE_URL } from '../lib/claudeProfile';
 import shotLeague from '../assets/developer/the-league-of-stench.png';
 import shotWds from '../assets/developer/wizard-deo-solutions.jpg';
@@ -395,7 +396,7 @@ const dndLinks: LinkItem[] = [{ href: 'https://westmarch.husbandoutworld.com/', 
 
 // Lust tab's Links box (#270).
 const lustLinks: LinkItem[] = [
-  { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-4-afterword-2027', label: 'Read my Vol 4 afterword' },
+  { href: afterwords.vol4.href, label: 'Read my Vol 4 afterword' },
   { href: 'https://www.husbandoutworld.com/blog/', label: '#HusbandOutWorld Blog' },
   { href: 'https://github.com/Deovandski/Deovandski', label: 'The source code of this site' },
 ];
@@ -540,11 +541,9 @@ const pmLinks: LinkItem[] = [
   { href: 'https://www.onecalendar.nl/', label: 'OneCalendar' },
   { href: CLAUDE_PROFILE_URL, label: 'My Claude profile' },
 ];
-const movementLinks: LinkItem[] = [
-  { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-3-afterword-2026', label: 'Vol. 3 afterword' },
-  { href: 'https://www.husbandoutworld.com/about/afterwords/#vol-1-afterword-2022', label: 'Vol. 1 afterword' },
-];
-const mentorLinks: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/about/afterwords/', label: 'The light novel afterwords' }];
+const movementLinks: LinkItem[] = [afterwords.vol3, afterwords.vol1];
+const audhdAfterwords: LinkItem[] = Object.values(afterwords);
+const mentorLinks: LinkItem[] = [{ href: AFTERWORDS_URL, label: 'The light novel afterwords' }];
 const botwLinks: LinkItem[] = [
   { href: 'https://www.youtube.com/@RedLetterMedia', label: 'Red Letter Media on YouTube' },
   { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld' },
@@ -560,7 +559,7 @@ const influencerLinks: LinkItem[] = [
   { href: MAL, label: 'MyAnimeList' },
   { href: 'https://www.linkedin.com/in/deovandski', label: 'LinkedIn' },
 ];
-const influencerRefs: LinkItem[] = [{ href: 'https://www.husbandoutworld.com/about/afterwords/#vol-4-afterword-2027', label: '#HusbandOutWorld Vol 4 afterword' }];
+const influencerRefs: LinkItem[] = [{ href: afterwords.vol4.href, label: '#HusbandOutWorld Vol 4 afterword' }];
 
 // The Multilingual tab's phrasebook (#412): what the Good Mood and Bad Mood banks lean on.
 const multilingualLinks: LinkItem[] = [
@@ -1474,6 +1473,8 @@ const { only } = Astro.props;
       id="audhd-links"
       toggle="external"
       items={[
+        { separator: 'From my afterwords' },
+        { links: audhdAfterwords },
         { separator: 'Wiring' },
         { slot: 'wiring' },
         { separator: 'Masking' },

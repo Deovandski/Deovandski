@@ -5,18 +5,21 @@
  * Everywhere else, links between tabs go in the ⇄ Facets box (.claude/rules/tabs.md, "Links between tabs").
  *
  *   <FacetLink to="#theater-participated" />
+ *   <FacetLink afterword="vol1" />   the same chip, to one of the light novel's afterwords (src/lib/afterwords.ts)
  */
+import { afterwords } from '../lib/afterwords';
 import { facetById } from '../lib/facets';
 
-interface Props {
-  to: string;
-}
-const { to } = Astro.props;
-const facet = facetById.get(to.slice(1).split('-')[0]);
-if (!facet) throw new Error(`FacetLink: "${to}" doesn't start with a tab from src/lib/facets.ts.`);
+type Props = { to: string; afterword?: undefined } | { to?: undefined; afterword: string };
+const { to, afterword } = Astro.props;
+const book = afterword ? afterwords[afterword as keyof typeof afterwords] : undefined;
+if (afterword && !book) throw new Error(`FacetLink: "${afterword}" isn't in src/lib/afterwords.ts.`);
+const facet = to ? facetById.get(to.slice(1).split('-')[0]) : undefined;
+if (to && !facet) throw new Error(`FacetLink: "${to}" doesn't start with a tab from src/lib/facets.ts.`);
 ---
 
-<a class="facet-link" href={to}><span aria-hidden="true">{facet.icon}</span> <span>{facet.label}</span></a>
+{facet && <a class="facet-link" href={to}><span aria-hidden="true">{facet.icon}</span> <span>{facet.label}</span></a>}
+{book && <a class="facet-link" href={book.href}><span aria-hidden="true">📖</span> <span>{book.label}</span></a>}
 
 <style>
   .facet-link {

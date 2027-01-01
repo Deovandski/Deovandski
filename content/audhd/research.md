@@ -12,6 +12,8 @@ ADHD scores high on novelty seeking, autism scores lower, and people with both l
 
 ### Connection
 
+I push people away romantically when I smell ambiguity. I do believe trust and lack of clarity are things we neurodivergent people struggle a lot with. I wrote more about that in my Vol. 4 afterword.
+
 - Autistic people report far more loneliness than neurotypical people, and that loneliness goes hand in hand with anxiety and depression.
 - Across 82 studies, autistic and ADHD men were as socially connected as other men at best, and never more. Less connection came with worse mental health.
 
