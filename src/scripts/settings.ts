@@ -28,11 +28,19 @@ function save(patch: Saved): void {
   }
 }
 
-/** The same page in another language: /ja/contact/ <-> /contact/ (the hash, like #multilingual, comes along). */
+/** The same page in another language: /ja/contact/ <-> /contact/ (the hash, like #multilingual, comes along).
+ *  The whole address, because at a domain root a path like //example.org/ would lead to another site. */
 function langHref(code: string): string {
   let path = location.pathname.slice(BASE.length);
   if (LANG && path.startsWith(`/${LANG}/`)) path = path.slice(LANG.length + 1);
-  return BASE + (code === 'en' ? '' : `/${code}`) + path + location.search + location.hash;
+  return (
+    location.origin +
+    BASE +
+    (code === 'en' ? '' : `/${encodeURIComponent(code)}`) +
+    path +
+    location.search +
+    location.hash
+  );
 }
 function goLang(code: string): void {
   save({ lang: code });
