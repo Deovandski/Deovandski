@@ -1,6 +1,6 @@
 <!-- AuDHD tab, "Survival mode" (#758). Deo's words, and the studies behind them (content/audhd/sources/trauma.md). Plain Markdown; edit and push. -->
 
-Survival mode usually starts with some trauma. In my case it was CPTSD (complex post-traumatic stress disorder). It fried my nervous system, and everything shifted into one job: survive.
+Survival mode usually starts with some trauma. In my case it was CPTSD (complex post-traumatic stress disorder). It's self-diagnosed, after lengthy research and self-reflection, and after a horrible trauma bond, limerence and somatic anxiety mangled my mind and body. It fried my nervous system, and everything shifted into one job: survive.
 
 Then my novelty-seeking side kicked in. I was trying to pull myself up and heal from the inside out, and it got so strong that I jumped out of a plane, went into lust mode, and checked off a bunch of other things from my backlog.
 
