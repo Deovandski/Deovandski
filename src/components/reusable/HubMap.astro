@@ -1,0 +1,236 @@
+---
+/**
+ * HubMap: one thing in the middle and what connects to it on each side, a curve from every item to the middle. An item on
+ * both sides shows on both, in the same row and in both colours, so its two curves meet in the middle.
+ * Built for the AuDHD tab: which facets come from the autistic side, and which from the ADHD side.
+ *
+ *   <HubMap
+ *     hub={{ label: 'AuDHD', icon: '🧠' }}
+ *     left={{ title: 'My autistic side', items: [{ id: 'aviation', label: 'Aviation', icon: '✈️', href: '#aviation' }, …] }}
+ *     right={{ title: 'My ADHD side', items: [{ id: 'cooking', label: 'Cooking', icon: '🍳', href: '#cooking' }, …] }}
+ *   />
+ *
+ * Props:
+ *   hub          { label, icon? }, the middle.
+ *   left, right  { title, items: { id, label, icon?, href }[] }. Items on both sides come first, then the rest, each in the order given.
+ *   class        extra class.
+ *
+ * The curves are drawn when the site builds and stretch with the rows, so it needs no JavaScript to show. The small script only
+ * lights up an item's curves (both of them, when it's on both sides) under the mouse or the keyboard.
+ * Accessible: two titled lists of links; the curves are decoration. Right-to-left pages swap the two sides.
+ * Theming: --hub-map-left (default #39c5bb), --hub-map-right (#f5c518), --hub-map-bg (behind the middle, #0b1230),
+ * --hub-map-ink, --hub-map-gap (the room for the middle, default clamp(6rem, 30cqi, 22rem)). Works several times on a page.
+ */
+interface Item {
+  id: string;
+  label: string;
+  icon?: string;
+  href: string;
+}
+interface Side {
+  title: string;
+  items: Item[];
+}
+interface Props {
+  hub: { label: string; icon?: string };
+  left: Side;
+  right: Side;
+  class?: string;
+}
+const { hub, left, right, class: className } = Astro.props;
+const shared = new Set(left.items.filter((l) => right.items.some((r) => r.id === l.id)).map((i) => i.id));
+// Shared items take their order from the left side, so each one is in the same row on both.
+const sharedIds = [...shared];
+const ordered = (items: Item[]) => [
+  ...sharedIds.map((id) => items.find((i) => i.id === id)!),
+  ...items.filter((i) => !shared.has(i.id)),
+];
+const sides = [
+  { name: 'left', title: left.title, items: ordered(left.items) },
+  { name: 'right', title: right.title, items: ordered(right.items) },
+];
+const rows = Math.max(...sides.map((s) => s.items.length));
+// The drawing is 200 wide and 10 per row, stretched to the real size; the middle is at 100, half way down.
+const curve = (side: string, row: number) => {
+  const y = row * 10 + 5;
+  const mid = rows * 5;
+  const x = (n: number) => (side === 'left' ? n : 200 - n);
+  return `M${x(0)},${y} C${x(60)},${y} ${x(96)},${+(y + (mid - y) * 0.35).toFixed(2)} ${x(100)},${mid}`;
+};
+const uid = `hub-map-${Math.random().toString(36).slice(2, 8)}`;
+// "Camping/Hiking" may break after its slash on a narrow screen, never mid-word.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\//g, '/<wbr>');
+---
+
+<div class:list={['hub-map', className]}>
+  <div class="hub-map__chart" style={`--rows:${rows}`}>
+    <svg class="hub-map__lines" viewBox={`0 0 200 ${rows * 10}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {sides.map((s) => s.items.map((i, row) => <path class={`hub-map__line--${s.name}`} data-id={i.id} d={curve(s.name, row)} />))}
+    </svg>
+    {
+      sides.map((s) => (
+        <Fragment>
+          <p class:list={['hub-map__title', `hub-map__title--${s.name}`]} id={`${uid}-${s.name}`}>{s.title}</p>
+          <ul class:list={['hub-map__side', `hub-map__side--${s.name}`]} role="list" aria-labelledby={`${uid}-${s.name}`}>
+            {s.items.map((i) => (
+              <li>
+                <a class:list={['hub-map__item', shared.has(i.id) && 'hub-map__item--both']} href={i.href} data-id={i.id}>
+                  {i.icon && <span aria-hidden="true">{i.icon}</span>}
+                  <span class="hub-map__label" set:html={esc(i.label)} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))
+    }
+    <p class="hub-map__hub">{hub.icon && <span class="hub-map__hub-icon" aria-hidden="true">{hub.icon}</span>}<span>{hub.label}</span></p>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.hub-map:not([data-ready])')) {
+    root.dataset.ready = '';
+    const light = (target: EventTarget | null) => {
+      const id = target instanceof Element ? target.closest<HTMLElement>('.hub-map__item')?.dataset.id : undefined;
+      root.classList.toggle('hub-map--lit', !!id);
+      for (const el of root.querySelectorAll<HTMLElement | SVGElement>('[data-id]')) {
+        el.classList.toggle('is-lit', el.dataset.id === id);
+      }
+    };
+    root.addEventListener('pointerover', (e) => light(e.target));
+    root.addEventListener('pointerleave', () => light(document.activeElement));
+    root.addEventListener('focusin', (e) => light(e.target));
+    root.addEventListener('focusout', (e) => light(e.relatedTarget));
+  }
+</script>
+
+<style>
+  .hub-map {
+    --_left: var(--hub-map-left, #39c5bb);
+    --_right: var(--hub-map-right, #f5c518);
+    --_bg: var(--hub-map-bg, #0b1230);
+    color: var(--hub-map-ink, inherit);
+    container: hub-map / inline-size;
+  }
+  .hub-map__chart {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--hub-map-gap, clamp(6rem, 30cqi, 22rem)) minmax(0, 1fr);
+    grid-template-rows: auto repeat(var(--rows), minmax(var(--_row, 2.3rem), 1fr));
+  }
+  .hub-map__title {
+    grid-row: 1;
+    align-self: end;
+    margin: 0 0 0.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .hub-map__title--left { grid-column: 1; color: var(--_left); text-align: end; }
+  .hub-map__title--right { grid-column: 3; color: var(--_right); text-align: start; }
+  .hub-map__side {
+    display: grid;
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hub-map__side--left { --_mine: var(--_left); grid-column: 1; justify-items: end; }
+  .hub-map__side--right { --_mine: var(--_right); grid-column: 3; justify-items: start; }
+  .hub-map__side li {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    margin: 0;
+    padding-block: 0.12rem;
+  }
+  .hub-map__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    max-width: 100%;
+    min-height: 1.95rem;
+    padding: 0.15rem 0.7rem;
+    border: 1.5px solid color-mix(in srgb, var(--_mine) 60%, transparent);
+    border-radius: 1rem;
+    color: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.15;
+    text-decoration: none;
+    transition: opacity 0.2s, box-shadow 0.2s;
+  }
+  /* A long word ("Softwareentwickler") breaks with a hyphen instead of leaving its column on a phone. */
+  .hub-map__label { min-width: 0; hyphens: auto; overflow-wrap: anywhere; }
+  /* On both sides: an outline that goes from one colour to the other. */
+  .hub-map__item--both {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--_bg), var(--_bg)) padding-box,
+      linear-gradient(var(--_toward, 90deg), var(--_left), var(--_right)) border-box;
+  }
+  .hub-map__side--left .hub-map__item { flex-direction: row-reverse; text-align: end; }
+  .hub-map__item:hover { color: inherit; }
+  .hub-map__item:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .hub-map__item.is-lit { box-shadow: 0 0 14px color-mix(in srgb, var(--_mine) 60%, transparent); }
+  .hub-map--lit .hub-map__item:not(.is-lit) { opacity: 0.4; }
+
+  .hub-map__lines {
+    grid-area: 2 / 2 / -1 / 3;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hub-map__lines path {
+    fill: none;
+    stroke-width: 1.75;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .hub-map__line--left { stroke: var(--_left); }
+  .hub-map__line--right { stroke: var(--_right); }
+  .hub-map--lit .hub-map__lines path { opacity: 0.1; }
+  .hub-map--lit .hub-map__lines path.is-lit { opacity: 1; stroke-width: 3.5; }
+
+  .hub-map__hub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    grid-area: 2 / 2 / -1 / 3;
+    place-self: center;
+    z-index: 1;
+    width: 4.6rem;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--_bg), var(--_bg)) padding-box,
+      linear-gradient(var(--_toward, 90deg), var(--_left), var(--_right)) border-box;
+    box-shadow: calc(-6px * var(--_sign, 1)) 0 22px color-mix(in srgb, var(--_left) 35%, transparent), calc(6px * var(--_sign, 1)) 0 22px color-mix(in srgb, var(--_right) 30%, transparent);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .hub-map__hub-icon { font-size: 1.6em; }
+
+  /* Right-to-left pages swap the two sides, like the rest of the page. */
+  :global([dir='rtl']) .hub-map { --_toward: 270deg; --_sign: -1; }
+  :global([dir='rtl']) .hub-map__lines { transform: scaleX(-1); }
+
+  @container hub-map (max-width: 30rem) {
+    .hub-map__chart { --_row: 2.5rem; grid-template-columns: minmax(0, 1fr) var(--hub-map-gap, 5.25rem) minmax(0, 1fr); }
+    .hub-map__item { gap: 0.25em; padding-inline: 0.4rem; font-size: 0.8rem; }
+    .hub-map__hub { width: 4.25rem; font-size: 0.875rem; }
+    .hub-map__title { font-size: 0.9375rem; }
+  }
+  @container hub-map (min-width: 44rem) {
+    .hub-map__hub { width: 7.5rem; font-size: 1.25rem; }
+    .hub-map__title { font-size: 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hub-map__item, .hub-map__lines path { transition: none; }
+  }
+</style>
