@@ -25,7 +25,17 @@ So, as somebody who is driven to connect the dots and build patterns, I started 
 - **A lot of lust is no shield either.** Among 1,121 men in relationships, the more hypersexual ones had more trouble with erections.
 - **The chemistry is dopamine, at least in part.** It works on both the wanting and the erection. Most of that evidence comes from rats, and we found nothing that ties it to erections in neurodivergent men.
 
-My hunch is that lust is one of my special interests, something I always had in me, and that's why ED is simply not in my vocabulary. Science can't confirm that one yet. Researchers do suspect that an autistic person's intense interests can turn sexual in adulthood, but we found no study that measured lust as a special interest. What the studies do support is a simpler version: a heavy gas pedal and light brakes. And if ED is in your vocabulary, talk to a doctor. It can be an early warning from your heart.
+My hunch is that lust is one of my special interests, something I always had in me. It began to spill out through my curiosity and love of ecchi anime, and then exploded outwards on the #HusbandOutWorld series as I explored things deeply (pun intended, huehuehue). And because I was always grounded partly in pleasing and being pleased, I never had performance anxiety in bed, despite my social anxiety. That's likely one of the core reasons ED is simply not in my vocabulary.
+
+So we checked that hunch too, piece by piece:
+
+- **No performance anxiety: this is the strongest piece.** The fear of not performing is the brake that stood out the most in men with ED. And in a survey of 3,586 men, anxiety, depression and low sexual interest were among the things that went with worse erections.
+- **Social anxiety doesn't have to follow you to bed.** In one small study, none of the 19 men with social anxiety had ED, though almost half of them finished too early. In another, men with social anxiety did report trouble with arousal. So it spares some men, not all.
+- **Pleasing and being pleased goes with more desire.** That's what studies of couples found, as long as you don't drop your own needs to please the other person. That's when it backfires. We found nothing that ties it to erections.
+- **The ecchi is innocent, as far as we can tell.** We found no study on ecchi, but among those same 3,586 men, how often they watched porn had nothing to do with their erections. In another survey, watching it in a problematic way did go with more ED.
+- **Lust as a special interest is still just a hunch.** Researchers suspect that an autistic person's intense interests can turn sexual in adulthood, but we found no study that measured it.
+
+Put together, what the studies support best is a heavy gas pedal and light brakes. And if ED is in your vocabulary, talk to a doctor. It can be an early warning from your heart.
 
 ## The cost
 
