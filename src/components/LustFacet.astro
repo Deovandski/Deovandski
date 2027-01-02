@@ -10,12 +10,12 @@ const siblings = (branches.find((b) => b.facets.includes('lust'))?.facets ?? [])
 
 <!-- Two banners: one when Lust is the first facet the visitor opens, one when they opened another facet first. -->
 <EasterEggBanner name="lust-first" image={url('/ara-ara.webp')} imageWidth={159} imageHeight={229} title="Ara ara~ That's the first thing you click?">
-  <p>Don't worry. You're human and curious. I am not tracking IPs or any other metrics.</p>
+  <p>Don't worry. You're human and curious. I am not tracking IPs or what you click in here.</p>
   <p>You don't have to trust me, you can check the source code yourself.</p>
 </EasterEggBanner>
 
 <EasterEggBanner name="lust-later" image={url('/yeah-yes.gif')} imageWidth={220} imageHeight={225} title="Huh. You didn't take the bait.">
-  <p>Zero tracking, zero metrics. I'll never know, so if you see me out in the wild, brag about it. 😉</p>
+  <p>Zero tracking in here. I'll never know, so if you see me out in the wild, brag about it. 😉</p>
 </EasterEggBanner>
 
 <div class="lust" data-lust-siblings={siblings.join(' ')}>
