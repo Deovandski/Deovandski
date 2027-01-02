@@ -2,9 +2,9 @@
 
 This is what I notice in myself since I unmasked. It's still a work in progress.
 
-### Two of me
+### An older version of me
 
-It's almost like there are two of me. There's the person who moves through the world, does stuff and talks to people. And then there's a controller of sorts, almost completely detached, managing what I want, what I do not want, and the protection of myself. What I thought was my intuition before kind of merged into that.
+I myself am the person: the one who moves through the world, does stuff and talks to people. And then there's an older version of myself who is protective of me. In some sense it's kind of like my intuition, but more present than it was before. It knows what I want and what I do not want, and it looks out for me.
 
 ### A new soul in an existing life
 
