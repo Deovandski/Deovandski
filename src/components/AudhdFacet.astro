@@ -2,6 +2,7 @@
 // The AuDHD tab (#740): how Deo's brain works, gathered from the other tabs. Its words are in content/audhd/ (README.md
 // there says which file holds what), its studies in the tab's Links box (content/audhd/sources/).
 import { Image, getImage } from 'astro:assets';
+import DrinkNote from './DrinkNote.astro';
 import FacetLink from './FacetLink.astro';
 import Helpline from './reusable/Helpline.astro';
 import { PERSONAL_EMAIL } from '../lib/contact';
@@ -80,6 +81,7 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
   <section>
     <h2 id="audhd-loop">The loop</h2>
     <Loop />
+    <DrinkNote id="drink-note-audhd" />
   </section>
 
   <section class="audhd__prose">

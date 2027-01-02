@@ -27,6 +27,7 @@ and a project without translations just shows the English.
 | [ThemeGallery.astro](ThemeGallery.astro) | A photo gallery split into themes: a flat ReelPicker row of theme cards (cover photo, name, photo count) to flip left and right, and the grid below swaps to that theme's photos. Built from ReelPicker and PhotoGrid. | Photographer tab (#316) |
 | [DayGallery.astro](DayGallery.astro) | Photos grouped by the day they were taken: each day gets a pennant-shaped banner (weekday, MM/DD/YYYY date, photo count) over a PhotoGrid of that day's photos, captioned. Each day is its own gallery in the photo viewer. Built on BannerGallery. | Cooking tab (#320) |
 | [Helpline.astro](Helpline.astro) | A quiet card that tells someone who is struggling where to call, text or chat: 988 in the US, findahelpline.com anywhere else. The words are in the component, so a number is corrected in one place. | Death and AuDHD tabs (#758) |
+| [NoteDialog.astro](NoteDialog.astro) | A footnote as a popup: a word in the text becomes a small button, and pressing it opens the note. No script. | AuDHD, Fishing, Lust, Movement and Theater & Opera tabs (Deo's drink of choice), through `DrinkNote` (#761) |
 | [AlertLink.astro](AlertLink.astro) | A loud, warning-style banner that is one big link: hazard tape top and bottom, an icon, a short message and an arrow. | Home page, under the King of Hues: "Go play Sinoi the Fisherman!" (#507) |
 | [BannerGallery.astro](BannerGallery.astro) | Photos in groups, each under a pennant-shaped banner (a title, an optional detail like a date, and the photo count) with its photos in a PhotoGrid. Each group is its own gallery in the photo viewer. Pulled out of DayGallery (which is now built on it). | Board Games and Card Games tabs (one banner per game, #117); Cooking (through DayGallery) |
 | [WinLossMeter.astro](WinLossMeter.astro) | A win/loss record on a glass tube: a colour spectrum from Win to Loss, and an LED inside the glass where the record falls (a white-hot centre with a soft, diffuse glow in that spot's colour). Off: dim glass, no light. `role="meter"` with a spoken reading ("mostly losses"). | Board Games and Card Games tabs: inside each game's banner on a wide screen, under it on a phone (#364, #487) |
@@ -1691,6 +1692,26 @@ import Helpline from './reusable/Helpline.astro';
 
 The default slot replaces the words; without it every card says the same. Theming: `--helpline-accent`,
 `--helpline-line`, `--helpline-bg`. No script.
+
+## NoteDialog
+
+```astro
+---
+import NoteDialog from './reusable/NoteDialog.astro';
+---
+<p>Stories to tell over a <button type="button" class="note-open" popovertarget="drink">drink</button>.</p>
+<NoteDialog id="drink" label="My drink of choice"><p>These days it's coffee, chimarrão or tea.</p></NoteDialog>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `id` | (required) | The id the button names in `popovertarget`. Several buttons can open the same note. |
+| `label` | (required) | What screen readers call the dialog. It isn't shown. |
+| `close` | `Close` | The words of the × button, for screen readers. |
+
+The default slot is the note. The button is plain HTML with the class `note-open`, so it also goes in the middle of a
+Markdown sentence. The browser's popover opens it, and closes it with the ×, Esc or a press outside. Theming:
+`--note-accent`, `--note-bg`, `--note-ink`, `--note-shade`. No script.
 
 ## AlertLink
 
