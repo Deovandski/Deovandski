@@ -2724,20 +2724,30 @@ them. Theme with `--badge-ok`, `--badge-bad`, `--badge-on-ok`, `--badge-on-bad`,
 ## FishingDeo
 
 Pixel Deo in his king's robes and crown hat, fishing from a hammock on a pier at sunset: the opening picture of Sinoi the
-Fisherman's Dev Mode (Deovandski/Sinoi-the-fisherman#622), moving. One lap takes about 20 seconds: hello, a doze, nibbles, a
-bite, the fight, the catch held up, back into the sea, a new cast; then the next of five fish. `fishing-deo/scene.ts` says what
-happens when, `fishing-deo/pier.png` and `fish.png` are cut from the game's own pictures, and the hammock is
-`pixel-deo/hammock.ts`, the drawing PixelHammock uses too.
+Fisherman's Dev Mode (Deovandski/Sinoi-the-fisherman#622), moving. One lap takes about 20 seconds: a few words, a doze,
+nibbles, a bite, the fight, the catch held up, back into the sea, a new cast. Five fish take turns, and every fourth catch is
+junk. Now and then something turns up behind him, as on the game's home screen: the True Sanbi King, a Winga, a leaping
+Sanbi and five more. `fishing-deo/scene.ts` says what happens when; `pier.png`, `catch.png` and `scenery.png` are cut from the
+game's own pictures (`scenery.ts` loads only when something turns up), and the hammock is `pixel-deo/hammock.ts`, the drawing
+PixelHammock uses too.
 
 ```astro
-<FishingDeo label="Pixel Deo fishing from a hammock on a pier" hello="Howdy there partner!" cheer="huehuehue" />
+<FishingDeo label="Pixel Deo fishing from a hammock on a pier" hello="Howdy there partner!"
+  sayings={['Lazy fishing is still fishing', 'Shh, the fish']}
+  catches={[{ text: 'huehuehue', keep: true }, { text: 'A boot!', when: 'boot' }]}
+  watched="u stalking me?" saveKey="fishing-hello" />
 ```
 
 | Prop | Default | |
 |---|---|---|
 | `label` | (required) | What's on screen, for screen readers. |
-| `hello` | `''` | The words in his bubble while he waits for a bite. |
-| `cheer` | `''` | The words in his bubble while he holds a fish up (`translate="no"`). |
+| `hello` | `''` | The words in his bubble while he waits for a bite, the first time. |
+| `sayings` | `[]` | What he says after that, one at random each round. |
+| `catches` | `[]` | `{ text, when?, keep? }`: what he says holding up a catch, one at random of those that fit it. `when` is `fish`, `junk` or one thing (`boot`, see `CAUGHT` in `scene.ts`); `keep` is for `translate="no"`. |
+| `watched` | `''` | What he says for one round, until the catch, after a `fishing:watched` event on `document`. |
+| `saveKey` | `''` | Local storage key that remembers he said hello, so a later visit starts with one of the sayings. |
+| `sceneryOdds` | `39` | Every second, 1 chance in this many that something turns up behind him. 0 for never. |
+| `previewParam` | `''` | An address parameter that shows one at once (`?fishing=king`, the names in `scenery.json`), or the `watched` words (`?fishing=watched`). |
 | `frameMs` | `66` | The time between two frames. It paints only when a pixel moved. |
 | `paceFrom` | `''` | An attribute on an element around it that holds its speed (1, slower, 0 for still), such as HeroCarousel's `data-hc-pace`. |
 

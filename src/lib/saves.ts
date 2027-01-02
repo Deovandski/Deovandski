@@ -72,6 +72,11 @@ export const SAVES: SaveInfo[] = [
     holds: 'how many times you have seen the comments drift under the King of Hues',
   },
   {
+    key: 'fishing-hello',
+    label: 'Fishing Deo',
+    holds: 'that he already greeted you, so he says something else next time',
+  },
+  {
     key: 'facet-milestones',
     label: 'Tab milestones',
     holds: 'which of the 10- and 20-tab banners were already shown (never which tabs you opened)',

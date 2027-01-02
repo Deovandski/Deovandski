@@ -1,7 +1,7 @@
 /**
  * fishing-deo/scene.ts: what happens in FishingDeo, worked out from the clock alone, so the same second always gives the
  * same picture (the build draws the still one with it too: still.ts). He says hello, dozes off, gets a bite, fights the
- * fish, holds it up, lets it go and casts again: LAP seconds, then the next fish.
+ * fish, holds it up, lets it go and casts again: LAP seconds, then the next fish (or a boot).
  *
  * Everything is in the game's own coordinates: the 240 x 440 art of Sinoi the Fisherman's Dev Mode pier, of which
  * pier.png keeps the part that can show (PIER). dots() gives single pixels; the component paints them.
@@ -10,8 +10,36 @@ import { GH, GW, HAND } from '../pixel-deo/hammock.ts';
 
 /** pier.png: four frames under each other, each this cut of the game's picture. */
 export const PIER = { x: 40, y: 160, w: 188, h: 160, frames: 4, frameSeconds: 0.5 };
-/** fish.png: the fish of Sanbi Bay, side by side, each 16 x 16 and looking right. */
-export const FISH = { size: 16, count: 5 };
+/** catch.png: five fish of Sanbi Bay, looking right, then five things people lost to the water, each 16 x 16. */
+export const CATCH = { size: 16, fish: 5 };
+const CAUGHT = [
+  'sanbi',
+  'sabala',
+  'magatum',
+  'galokamp',
+  'tainhamu',
+  'boot',
+  'journal',
+  'purse',
+  'water',
+  'teeth',
+] as const;
+/** What comes up, lap after lap: every fourth time it's junk. */
+export function catchOf(lap: number): number {
+  const junk = Math.floor(lap / 4);
+  return lap % 4 === 3 ? CATCH.fish + (junk % (CAUGHT.length - CATCH.fish)) : (lap - junk) % CATCH.fish;
+}
+
+/** Words for a catch. `when`: only for a fish, for junk, or for that very thing; without it, for anything. */
+export interface CatchLine {
+  text: string;
+  when?: 'fish' | 'junk' | (typeof CAUGHT)[number];
+  /** Written as it is, never translated. */
+  keep?: boolean;
+}
+/** Whether a line's `when` fits what came up. */
+export const fits = (when: string | undefined, n: number): boolean =>
+  !when || when === CAUGHT[n] || when === (n < CATCH.fish ? 'fish' : 'junk');
 /** The part that shows: its middle, its bottom row and its usual size. The component may show a little more or less. */
 export const VIEW = { mid: 132, bottom: 320, w: 144, h: 125 };
 /** The hammock's top left corner: its poles stand on the pier. */
@@ -51,7 +79,7 @@ export interface Scene {
   awake: boolean;
   /** Which bubble shows. */
   says: 'hello' | 'cheer' | '';
-  /** The fish in the air: which one, its middle, and where it looks. */
+  /** The catch in the air: which one (in catch.png), its middle, and where it looks (junk never turns). */
   fish: { n: number; x: number; y: number; looks: 'right' | 'up' | 'down' } | null;
   /** Under him (the rod and the line) and over him (the float, the splashes, the "!"). */
   behind: Dot[];
@@ -131,8 +159,8 @@ function mark(): Dot[] {
   return dots;
 }
 
-/** The scene `t` seconds in. */
-export function sceneAt(t: number): Scene {
+/** The scene `t` seconds in. `first` starts the catches somewhere else in their order. */
+export function sceneAt(t: number, first = 0): Scene {
   const lap = Math.floor(t / LAP);
   let s = t - lap * LAP,
     phase: Phase = 'hello',
@@ -146,7 +174,8 @@ export function sceneAt(t: number): Scene {
   const sway = Math.round(Math.sin(t / 0.9) * 1.4);
   const hand: Point = [DEO.x + HAND[0], DEO.y + HAND[1] + sway];
   const bob = Math.round(Math.sin(t * 2.2));
-  const n = lap % FISH.count;
+  const n = catchOf(lap + first);
+  const up = n < CATCH.fish ? 'up' : 'right';
 
   let tip: Point = [TIP[0], TIP[1] + Math.round(sway / 2)];
   let bend = 1,
@@ -182,13 +211,13 @@ export function sceneAt(t: number): Scene {
     tip = mix([TIP[0], TIP[1] + 7], TIP_UP, ease(k));
     bend = 7 - 4 * k;
     const [x, y] = mix([FLOAT[0] + 6, FLOAT[1] + 8], [TIP_UP[0], TIP_UP[1] + 14], ease(k));
-    fish = { n, x: x + Math.sin(Math.PI * k) * 8, y, looks: 'up' };
+    fish = { n, x: x + Math.sin(Math.PI * k) * 8, y, looks: up };
     end = [fish.x, fish.y - 7];
     front.push(...splash([FLOAT[0] + 6, FLOAT[1] + 2], s / 0.6, 11));
   } else if (phase === 'hold') {
     tip = [TIP_UP[0], TIP_UP[1] + Math.round(sway / 2)];
     bend = 3;
-    fish = { n, x: tip[0] + (s < 1.6 ? Math.round(Math.sin(s * 15)) : 0), y: tip[1] + 14, looks: 'up' };
+    fish = { n, x: tip[0] + (s < 1.6 ? Math.round(Math.sin(s * 15)) : 0), y: tip[1] + 14, looks: up };
     end = [fish.x, fish.y - 7];
     // It drips.
     for (const i of [0, 1, 2]) {
@@ -201,7 +230,12 @@ export function sceneAt(t: number): Scene {
     const from: Point = [TIP_UP[0], TIP_UP[1] + 14];
     const [x, y] = mix(from, [SPLASH[0], SPLASH[1] + 2], k);
     if (k < 0.92)
-      fish = { n, x, y: y - Math.sin(Math.PI * k) * 16, looks: k < 0.35 ? 'up' : k < 0.7 ? 'right' : 'down' };
+      fish = {
+        n,
+        x,
+        y: y - Math.sin(Math.PI * k) * 16,
+        looks: k < 0.35 ? up : k < 0.7 || up === 'right' ? 'right' : 'down',
+      };
     end = [tip[0] + 2, tip[1] + 12];
   } else {
     // He flicks the rod back, and the float flies out.

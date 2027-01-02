@@ -1,44 +1,64 @@
 ---
 /**
  * FishingDeo: pixel Deo in his king's robes and crown hat, lying in a hammock on a pier at sunset with a rod in his
- * hand. He says hello, dozes off, gets a bite, fights the fish, holds it up, lets it go and casts again (about 20
- * seconds), with another fish each time. Made for the home page's hero.
+ * hand. He says something, dozes off, gets a bite, fights the fish, holds it up, lets it go and casts again (about 20
+ * seconds), with another fish each time, and every fourth time junk. Made for the home page's hero.
  *
  * From Sinoi the Fisherman (Deovandski/Sinoi-the-fisherman): its Dev Mode opens on this pier (#622 there), drawn by
  * game/scripts/ui/dev_mode_header.gd with menu/dev_pier.png, and its hammock came from this site's PixelHammock. Here
- * the pier, the sunset and the fish are the game's own pictures (fishing-deo/pier.png, a cut of dev_pier.png, and
- * fish.png, five fish of Sanbi Bay), and the hammock is the drawing PixelHammock uses (pixel-deo/hammock.ts).
+ * the pier, the sunset, the catches and what turns up behind him are the game's own pictures (fishing-deo/pier.png, a cut of
+ * dev_pier.png, catch.png and scenery.png), and the hammock is the drawing PixelHammock uses (pixel-deo/hammock.ts).
  *
  * Reusable: copy this file, fishing-deo/, and pixel-deo/hammock.ts and png.ts. Several on a page work.
  *
- *   <FishingDeo label="Pixel Deo fishing from a hammock on a pier" hello="Howdy there partner!" cheer="huehuehue" />
+ *   <FishingDeo label="Pixel Deo fishing from a hammock on a pier" hello="Howdy there partner!"
+ *     sayings={['Lazy fishing is still fishing', …]} catches={[{ text: 'huehuehue', keep: true }, { text: 'A boot', when: 'boot' }]}
+ *     saveKey="fishing-hello" />
  *
  * Props:
  *   label     what's on screen, for screen readers.
- *   hello     the words in his bubble while he waits for a bite. '' for none.
- *   cheer     the words in his bubble while he holds a fish up (written as it is, never translated). '' for none.
+ *   hello     the words in his bubble while he waits for a bite, the first time. '' for none.
+ *   sayings   what he says after that: one at random each round, each once before any comes back. Default [] (always hello).
+ *   catches   what he says while he holds up his catch: [{ text, when?, keep? }], one at random of those that fit it
+ *             (`when`: 'fish', 'junk', or one thing, see CAUGHT in scene.ts). `keep` marks one translate="no". Default [].
+ *   watched   what he says for one round, until the catch, when the page sends a `fishing:watched` event on document. He
+ *             doesn't doze off while he says it. Default '' (never).
+ *   saveKey   local storage key that remembers this browser was greeted, so a later visit starts with one of the
+ *             sayings. Default '' (every visit starts with hello).
+ *   sceneryOdds     every second, 1 chance in this many that something turns up behind him. Default 39, as in the game.
+ *                   0 for never.
+ *   previewParam    an address parameter that shows one at once: ?fishing=king (scenery.json has the names), or
+ *                   ?fishing=watched for the words above. Default '' (none).
  *   frameMs   the time between two frames. Default 66 (15 a second, plenty for pixels this big).
  *   paceFrom  an attribute on an element around it that holds its speed: 1 is normal, 0.12 slow, 0 stands still
  *             (HeroCarousel's data-hc-pace). Default '' (always 1).
  *
  * It fills its parent's width, 144 x 125 in shape (--fishing-ratio). Every game pixel is a whole number of screen pixels,
  * so the picture is always crisp: a narrower or wider frame shows a little less or more of the sea. Off screen or in a
- * background browser tab it stands still. Reduced motion: one still picture, saying hello. Without JavaScript the same
+ * background browser tab it stands still. Reduced motion: one still picture, saying one thing. Without JavaScript the same
  * still picture shows (drawn by the build, in the page itself). Theme the bubble with --fishing-paper (#f4f4f4) and
  * --fishing-ink (#262b44).
  */
 import pierFile from './fishing-deo/pier.png?inline';
-import { DEO, VIEW } from './fishing-deo/scene';
+import { DEO, VIEW, type CatchLine } from './fishing-deo/scene';
 import { pierPixels, still } from './fishing-deo/still';
 
 interface Props {
   label: string;
   hello?: string;
-  cheer?: string;
+  sayings?: string[];
+  catches?: CatchLine[];
+  watched?: string;
+  saveKey?: string;
+  sceneryOdds?: number;
+  previewParam?: string;
   frameMs?: number;
   paceFrom?: string;
 }
-const { label, hello = '', cheer = '', frameMs = 66, paceFrom = '' } = Astro.props;
+const {
+  label, hello = '', sayings = [], catches = [], watched = '', saveKey = '', sceneryOdds = 39, previewParam = '', frameMs = 66,
+  paceFrom = '',
+} = Astro.props;
 const src = await still(await pierPixels(Buffer.from(pierFile.split(',')[1], 'base64')));
 // Where his hat is in the still picture, for the bubble. The script says it again for the size it draws.
 const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 2 };
@@ -49,12 +69,35 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
   data-fishing
   data-frame-ms={frameMs}
   data-pace-from={paceFrom}
+  data-save={saveKey}
+  data-odds={sceneryOdds}
+  data-preview={previewParam}
   style={`--hat-x:${((hat.x / VIEW.w) * 100).toFixed(2)}%;--hat-y:${((hat.y / VIEW.h) * 100).toFixed(2)}%`}
 >
   <img class="fishing__still" src={src} alt={label} width={VIEW.w} height={VIEW.h} data-no-zoom />
   <canvas class="fishing__canvas" aria-hidden="true"></canvas>
   {hello && <span class="fishing__bubble" data-says="hello">{hello}</span>}
-  {cheer && <span class="fishing__bubble" data-says="cheer" translate="no" data-llms-skip hidden>{cheer}</span>}
+  {catches.length > 0 && <span class="fishing__bubble" data-says="cheer" hidden></span>}
+  <div class="fishing__words" hidden data-llms-skip data-i18n-uncounted>
+    {sayings.map((words) => <i>{words}</i>)}
+    {catches.map(({ text, when = 'any', keep }) => <b data-when={when} translate={keep ? 'no' : undefined}>{text}</b>)}
+    {watched && <u>{watched}</u>}
+  </div>
+  {/* His first words, picked as the page is read, so they never change under the reader: hello on a first visit, and always
+      in a private window, where nothing can be kept. */}
+  {saveKey && sayings.length > 0 && (
+    <script is:inline>
+      (() => {
+        const root = document.currentScript.closest('.fishing'), key = root.dataset.save, list = root.querySelectorAll('.fishing__words i');
+        try {
+          if (!localStorage.getItem(key)) return localStorage.setItem(key, '1');
+        } catch { return; }
+        const words = list[Math.floor(Math.random() * list.length)], bubble = root.querySelector('[data-says=hello]');
+        bubble.textContent = words.textContent;
+        bubble.lang = words.lang;
+      })();
+    </script>
+  )}
 </div>
 
 <style>
@@ -94,7 +137,10 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
     font-size: clamp(1rem, 5cqi, 2rem);
     line-height: 1.25;
     text-align: center;
+    text-wrap: balance;
   }
+  /* With a catch in the air it stays on his side of the line. */
+  .fishing__bubble[data-says='cheer'] { max-width: 52%; }
   /* His bubble's tail: a dark triangle, and a light one over it that opens into the box. */
   .fishing__bubble::before,
   .fishing__bubble::after {
@@ -117,9 +163,8 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
 
 <script>
   import pierFile from './fishing-deo/pier.png?inline';
-  import fishFile from './fishing-deo/fish.png?inline';
   import { renderHammock } from './pixel-deo/hammock';
-  import { DEO, FISH, PIER, VIEW, sceneAt, type Dot } from './fishing-deo/scene';
+  import { CATCH, DEO, LAP, PIER, VIEW, fits, sceneAt, type Dot } from './fishing-deo/scene';
 
   const picture = async (src: string) => {
     const img = new Image();
@@ -134,10 +179,13 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
     const canvas = root.querySelector('canvas')!;
     const ctx = canvas.getContext('2d')!;
     const bubbles = [...root.querySelectorAll<HTMLElement>('[data-says]')];
+    const words = (tag: string) => [...root.querySelectorAll<HTMLElement>(`.fishing__words ${tag}`)];
+    const [sayings, catches, [watched]] = [words('i'), words('b'), words('u')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const frameMs = Number(root.dataset.frameMs) || 66;
     const from = root.dataset.paceFrom ? root.closest<HTMLElement>(`[${root.dataset.paceFrom}]`) : null;
-    const [pier, fish] = await Promise.all([picture(pierFile), picture(fishFile)]);
+    const pier = await picture(pierFile);
+    let caught: HTMLImageElement | undefined; // what he can pull up: fetched once he has dozed off, a while before he needs it
 
     // The hammock is drawn once for each way it can look.
     const hammocks = new Map<string, HTMLCanvasElement>();
@@ -161,6 +209,48 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
     };
 
     let left = 0, top = 0, t = 1, seen = '', visible = false, timer = 0, before = 0;
+    const first = Math.floor(Math.random() * 20); // not the same first catch on every visit
+
+    // ---- his words: a new one each round, each once before any comes back ----
+    const say = (says: string, line?: HTMLElement) => {
+      const bubble = bubbles.find((b) => b.dataset.says === says);
+      if (!bubble || !line) return;
+      bubble.textContent = line.textContent;
+      bubble.lang = line.lang;
+    };
+    const used = new Set<HTMLElement>(sayings.filter((s) => s.textContent === bubbles[0]?.textContent));
+    const pick = (lines: HTMLElement[]) => {
+      if (lines.every((l) => used.has(l))) for (const l of lines) used.delete(l);
+      const left = lines.filter((l) => !used.has(l));
+      const line = left[Math.floor(Math.random() * left.length)];
+      if (line) used.add(line);
+      return line;
+    };
+    let round = 0, held = -1, watchedRound = -1;
+
+    // ---- what turns up behind him, now and then ----
+    const odds = Number(root.dataset.odds);
+    let scenery: Awaited<ReturnType<typeof import('./fishing-deo/scenery').turnUp>> | null = null;
+    let sceneryFrom = 0, rolled = 1, loading = false;
+    let fetching = false;
+    async function fetchCatch() {
+      if (caught || fetching) return;
+      fetching = true;
+      try {
+        caught = await picture((await import('./fishing-deo/catch.png?inline')).default);
+      } catch {
+        fetching = false; // offline: tried again on his next round
+      }
+    }
+    async function turnUp(id?: string) {
+      if (loading || scenery) return;
+      loading = true;
+      try {
+        scenery = await (await import('./fishing-deo/scenery')).turnUp(id);
+        sceneryFrom = t;
+      } catch { /* offline: nothing turns up */ }
+      loading = false;
+    }
 
     // Whole screen pixels for every game pixel: the canvas covers the frame, and shows a little more or less of the sea.
     function fit() {
@@ -181,8 +271,26 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
     }
 
     function paint() {
-      const s = sceneAt(t);
-      const key = JSON.stringify(s);
+      const s = sceneAt(t, first);
+      const now = Math.floor(t / LAP);
+      if (now !== round) {
+        round = now;
+        say('hello', pick(sayings));
+      }
+      if (s.phase === 'doze') fetchCatch();
+      if (s.says === 'cheer' && held !== round) {
+        held = round;
+        say('cheer', pick(catches.filter((c) => fits(c.dataset.when === 'any' ? '' : c.dataset.when, s.fish!.n))));
+      }
+      // Watched: the same words until the fish is out of the water, and no dozing off.
+      if (watchedRound === round && ['hello', 'doze', 'nibble', 'bite', 'fight'].includes(s.phase)) {
+        say('hello', watched);
+        s.says = 'hello';
+        s.awake = true;
+      }
+      const behind = scenery?.(t - sceneryFrom);
+      if (!behind) scenery = null;
+      const key = JSON.stringify(s) + (behind?.key ?? '') + (s.says && bubbles.find((b) => b.dataset.says === s.says)?.textContent);
       if (key === seen) return; // nothing moved since the last frame
       seen = key;
       const dots = (list: Dot[]) => {
@@ -192,13 +300,17 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
         }
       };
       ctx.drawImage(pier, left - PIER.x, s.water * PIER.h + top - PIER.y, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+      if (behind?.from) {
+        const [x, y, w, h] = behind.from;
+        ctx.drawImage(behind.image, x, y, w, h, behind.x - left, behind.y - top, w, h);
+      }
       dots(s.behind);
       ctx.drawImage(hammock(s.sway, s.awake), DEO.x - left, DEO.y - top);
-      if (s.fish) {
+      if (s.fish && caught) {
         ctx.save();
         ctx.translate(Math.round(s.fish.x) - left, Math.round(s.fish.y) - top);
         ctx.rotate({ right: 0, up: -Math.PI / 2, down: Math.PI / 2 }[s.fish.looks]);
-        ctx.drawImage(fish, s.fish.n * FISH.size, 0, FISH.size, FISH.size, -FISH.size / 2, -FISH.size / 2, FISH.size, FISH.size);
+        ctx.drawImage(caught, s.fish.n * CATCH.size, 0, CATCH.size, CATCH.size, -CATCH.size / 2, -CATCH.size / 2, CATCH.size, CATCH.size);
         ctx.restore();
       }
       dots(s.front);
@@ -214,6 +326,10 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
       if (!speed) return;
       t += (Math.min(now - before, 250) / 1000) * speed;
       before = now;
+      if (Math.floor(t) > rolled) {
+        rolled = Math.floor(t);
+        if (odds > 0 && Math.random() < 1 / odds) turnUp();
+      }
       paint();
       next(speed);
     }
@@ -225,12 +341,26 @@ const hat = { x: DEO.x + 16 - (VIEW.mid - VIEW.w / 2), y: VIEW.bottom - DEO.y - 
       next(1);
     }
 
+    // Someone's watching him: he says so right away if he's waiting for a bite, else once he has cast again. Off screen
+    // nobody sees him skip ahead to it.
+    function watch() {
+      if (!watched || watchedRound >= round) return;
+      const now = Math.floor(t / LAP);
+      if (!visible && !calm) t = (now + 1) * LAP;
+      watchedRound = !visible || calm || ['hello', 'doze', 'nibble'].includes(sceneAt(t).phase) ? Math.floor(t / LAP) : now + 1;
+      paint();
+    }
+    document.addEventListener('fishing:watched', watch);
+    const show = root.dataset.preview && new URLSearchParams(location.search).get(root.dataset.preview);
+
     new ResizeObserver(fit).observe(root);
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       wake();
     }).observe(root);
     document.addEventListener('visibilitychange', wake);
+    if (show === 'watched') watch();
+    else if (show && !calm) turnUp(show);
     if (from) new MutationObserver(wake).observe(from, { attributeFilter: [root.dataset.paceFrom!] });
   }
 

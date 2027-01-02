@@ -36,6 +36,7 @@ in this browser only: never in a cookie, never sent anywhere. Today that's:
 - the death clock's date, only if you tick "Remember my clock on this device" on the Death tab's ▶ Play. Your answers (birthday, smoking, weight and the rest) are never saved or sent: the clock is worked out in your browser and forgotten when you leave (`death-clock`);
 - how many times you've seen Deo ride a shooting star across the home page's sky, a number and nothing else (`shooting-deo`);
 - how many times you've seen the hype comments ("huehuehue", "39!") drift under the King of Hues at the top of the home page, a number and nothing else (`hype-comments`);
+- that fishing Deo already said "Howdy there partner!" to you at the top of the home page, so he says something else next time (`fishing-hello`);
 - which of the banners for opening 10 and 20 different tabs you've already seen, so each shows only once; never which tabs you opened (`facet-milestones`);
 - that the Lust tab already showed you one of its two banners, so neither shows again; it doesn't say which one (`lust-banner-seen`);
 - the Tracker page's Inspection Check: the time you flipped each switch (doors, Peeta the cat, the oven, a light, the garage, water), for today and the 2 days before, one save per checklist; older days are deleted (`inspection-check:going-out`, `inspection-check:am-gym`, `inspection-check:sleep`);
