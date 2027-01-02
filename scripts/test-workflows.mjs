@@ -18,3 +18,13 @@ for (const file of fs.readdirSync(FOLDER).filter((f) => /\.ya?ml$/.test(f))) {
     }
   });
 }
+
+// A job that has to write asks for it itself, so the others (npm ci runs other people's code) can't.
+for (const file of fs.readdirSync(FOLDER).filter((f) => /\.ya?ml$/.test(f))) {
+  test(`${file}: may only read, unless a job asks for more`, () => {
+    const text = fs.readFileSync(path.join(FOLDER, file), 'utf8').replaceAll('\r\n', '\n');
+    const top = /^permissions:.*\n(?:[ #].*\n|\n)*/m.exec(text)?.[0];
+    assert.ok(top, 'no permissions at the top of the file');
+    assert.doesNotMatch(top.replaceAll(/#.*/g, ''), /write/, 'move this to the job that writes');
+  });
+}

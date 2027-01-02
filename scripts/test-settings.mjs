@@ -47,20 +47,27 @@ test('the menu lists every language the site has, and opens and closes', async (
 test('a language opens the same page in it, wherever the site is', async () => {
   let page = await open();
   page.choose('lang', 'ja');
-  assert.deepEqual(page.went, ['/ja/contact/?a=1#top']);
+  assert.deepEqual(page.went, ['https://example.com/ja/contact/?a=1#top']);
   assert.equal(page.kept().lang, 'ja');
 
   page = await open({ lang: 'pt', base: '/Deovandski' });
   assert.equal(page.$('[data-setting="lang"]').value, 'pt');
   page.choose('lang', 'ar');
   press(page.$('#to-en'));
-  assert.deepEqual(page.went, ['/Deovandski/ar/contact/?a=1#top', '/Deovandski/contact/?a=1#top']);
+  assert.deepEqual(page.went, [
+    'https://example.com/Deovandski/ar/contact/?a=1#top',
+    'https://example.com/Deovandski/contact/?a=1#top',
+  ]);
 
   page = await open();
   press(page.$('#to-en'));
   assert.deepEqual(page.went, [], 'already there');
   press(page.$('#to-ja b'));
-  assert.deepEqual(page.went, ['/ja/contact/?a=1#top'], 'a press on something inside the link counts');
+  assert.deepEqual(page.went, ['https://example.com/ja/contact/?a=1#top'], 'a press on something inside the link counts');
+
+  page = await open({ lang: 'ja', path: '//example.org/' });
+  press(page.$('#to-en'));
+  assert.deepEqual(page.went, ['https://example.com//example.org/'], 'never another site');
 });
 
 test('the text size grows the page and is kept', async () => {
@@ -97,7 +104,7 @@ test('Vraki mode is for the English page only', async () => {
   assert.ok(page.$('[data-setting="vraki"]').disabled);
   press(page.$('#vraki'));
   assert.deepEqual(page.kept(), { vraki: true, lang: 'en' });
-  assert.deepEqual(page.went, ['/contact/?a=1#top']);
+  assert.deepEqual(page.went, ['https://example.com/contact/?a=1#top']);
 });
 
 test('a damaged save starts from nothing', async () => {
