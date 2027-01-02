@@ -4,7 +4,9 @@ This is what I notice in myself since I unmasked. It's still a work in progress.
 
 ### An older version of me
 
-I myself am the person: the one who moves through the world, does stuff and talks to people. And then there's an older version of myself who is protective of me. In some sense it's kind of like my intuition, but more present than it was before. It knows what I want and what I do not want, and it looks out for me.
+I myself am the person: the one who moves through the world, does stuff and talks to people. And then there's an older version of myself who is protective of me. In some sense it's kind of like my intuition, but more present than it was before.
+
+That intuition-led person always existed. For a long time I overrode it: I was people-pleasing, I was masking, and I wasn't listening to my own needs. Now I do listen, to my intuition and to my body.
 
 ### A new soul in an existing life
 

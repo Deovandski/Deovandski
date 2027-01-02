@@ -9,7 +9,9 @@ works, it lives here; if it tells what happened to me, it stays on its own tab a
 | `wiring.json` | The two sides and the inner council. Each line has its `text` and, in `to`, the tab it comes from (`#aviation`, or a spot in one: `#tattoo-chest`). |
 | `timeline.json` | The root cause analysis, oldest first: `when`, `text` (one paragraph per entry) the tabs that tell it in full (`to`, optional) and the light novel's afterwords that do (`afterwords`, optional: `vol1` to `vol4`, and `writersRoom` for the Writers' Room, from `src/lib/afterwords.ts`). |
 | `loop.md` | The loop: special interest, fizzle, coping. |
+| `survival-mode.md` | Survival mode: what trauma did to my brain, and what studies say about ours. |
 | `after-the-mask.md` | What I notice since unmasking. |
+| `inner-reality.md` | The message to other neurodivergent people: boundaries, intuition, and the helplines (the same as in `content/death.md`: change both). |
 | `cozy-cap.md` and `2027-01-01-cozy-cap.jpg` | The cozy cap, beside its photo. |
 | `patches.json` | What keeps the system running: `name`, `text` and, optional, the tab in `to` (or, in `afterword`, one of the light novel's: `vol4`). |
 | `research.md` | What the research says, in plain words. |
