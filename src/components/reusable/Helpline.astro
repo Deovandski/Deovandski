@@ -1,0 +1,37 @@
+---
+/**
+ * Helpline: a quiet card that tells someone who is struggling where to call, text or chat. The US number (988) and
+ * findahelpline.com for everywhere else. Put it under any text that talks about suicide, trauma or a crisis.
+ *
+ *   <Helpline />
+ *   <Helpline>In Brazil, call <strong>188</strong>.</Helpline>
+ *
+ * Props:
+ *   class   extra class.
+ * The default slot replaces the words. Without it every card says the same, so a number is corrected in one place.
+ * Check both websites now and then: this is the one card that has to be right.
+ *
+ * Reusable: no imports, no script. Theming: --helpline-accent (default #39c5bb), --helpline-line
+ * (rgba(57, 197, 187, 0.4)), --helpline-bg (rgba(57, 197, 187, 0.08)). Works several times on a page.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['helpline', className]}>
+  <p><slot>If you’re struggling right now, you don’t have to carry it alone. I didn’t. In the US, call or text <strong>988</strong>, or chat at <a href="https://988lifeline.org/">988lifeline.org</a>. Anywhere else, <a href="https://findahelpline.com/">findahelpline.com</a> lists free, confidential helplines in your country.</slot></p>
+</div>
+
+<style>
+  .helpline {
+    margin: 1.25rem 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid var(--helpline-line, rgba(57, 197, 187, 0.4));
+    background: var(--helpline-bg, rgba(57, 197, 187, 0.08));
+  }
+  .helpline p { margin: 0; }
+  .helpline strong { color: var(--helpline-accent, #39c5bb); }
+</style>

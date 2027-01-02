@@ -1,5 +1,7 @@
 ---
 import { Content } from '../../content/death.md';
+import { Content as Compass } from '../../content/death-compass.md';
+import Helpline from './reusable/Helpline.astro';
 import LedClock from './reusable/LedClock.astro';
 import { DEO_DEATH } from '../lib/deathClock';
 
@@ -20,6 +22,8 @@ const TARGET = DEO_DEATH;
   <!-- See-also lines (#499), under the clock: the story below holds a numbered list. -->
   <slot />
   <Content />
+  <Helpline />
+  <Compass />
 </div>
 
 <style>
@@ -33,14 +37,6 @@ const TARGET = DEO_DEATH;
     padding-top: 1.1em;
     border-top: 1px solid rgba(225, 40, 133, 0.35);
   }
-  .death :global(.help) {
-    margin: 1.25rem 0;
-    padding: 0.9rem 1.1rem;
-    border-radius: 14px;
-    border: 1px solid rgba(57, 197, 187, 0.4);
-    background: rgba(57, 197, 187, 0.08);
-  }
-  .death :global(.help p) { margin: 0; }
   /* A highlighted line in the text (<mark> in content/death.md): teal like the rest of the site. */
   .death :global(mark) { background: var(--teal); color: var(--night); padding: 0.05em 0.3em; border-radius: 4px; font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   /* The funeral songs (content/death.md): three cards, each one a link to the song. */
