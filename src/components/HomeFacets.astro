@@ -52,6 +52,7 @@ import shotHusbandOutWorld from '../assets/author/husbandoutworld-cast.jpg';
 import shotSoundAlike from '../assets/author/husbandoutworld-soundalike.png';
 import { SOUNDALIKE_URL, SOUNDALIKE_REPO_URL } from '../lib/soundalike';
 import shotVrakiAtlas from '../assets/author/vraki-atlas.jpg';
+import shotVrakiWanderer from '../assets/author/vraki-wanderer.jpg';
 import shotLenders from '../assets/developer/the-lenders-of-vraki.png';
 import shotSinoi from '../assets/developer/sinoi-the-fisherman.png';
 import { SINOI_PLAY_URL, SINOI_REPO_URL } from '../lib/sinoi';
@@ -290,8 +291,20 @@ const gameCards = {
   ],
 };
 // Author tab (#444): the #HusbandOutWorld projects, newest first, cards like Developer › Software's. Vraki Language for
-// Windows (2017) joined from Software Developer in #477. HusbandOutWorld Sound-Alike joined in #588, Vraki Atlas in #671.
+// Windows (2017) joined from Software Developer in #477. HusbandOutWorld Sound-Alike joined in #588, Vraki Atlas in #671,
+// Vraki Wanderer in #766.
 const authorCards = [
+  {
+    title: 'Vraki Wanderer',
+    date: 'December 2026 – Present',
+    image: shotVrakiWanderer,
+    alt: 'The Vraki Wanderer website: a first-person walk through Sanbi in pixel art, with people crossing the square in front of the castle and a small map in the corner',
+    text: 'Walk through the towns of #HusbandOutWorld in first person, right in the browser. A small 3D engine written in Rust raises every street and house from the maps of Vraki Atlas, so when a town changes there, it changes here. You start in Sanbi, outside the castle’s gate, and more than a hundred other places are a journey away.',
+    links: [
+      { href: 'https://wanderer.husbandoutworld.com/', label: 'Visit the website' },
+      { href: 'https://github.com/Deovandski/Vraki-wanderer', label: 'GitHub' },
+    ],
+  },
   {
     title: 'Vraki Atlas',
     date: 'December 2026 – Present',
