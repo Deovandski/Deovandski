@@ -1,0 +1,3 @@
+<!-- The popup behind "drink" on the Lust tab, "drinks of choice" on Fishing, and "alcohol" on AuDHD, Movement and Theater & Opera (src/components/DrinkNote.astro). -->
+
+I can count exactly how many times I ever got truly drunk, as I was never much of a drinker, and the times I overenjoyed it, the aftermath was always stronger. I thought that was what everyone dealt with, but now I know my AuDHD sets me up to get far more wrecked by alcohol than the average person, because it causes a fibromyalgia flare-up... These days my drink of choice is coffee, chimarrão or tea. I might still enjoy a drink, but for the taste alone. Life is weird. Maybe even more so for autistic people?

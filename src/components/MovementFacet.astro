@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { Content as Story } from '../../content/gym/story.md';
 import { Content as Future } from '../../content/gym/future.md';
+import DrinkNote from './DrinkNote.astro';
 import MovementCycling from './MovementCycling.astro';
 
 // The Movement tab (Gym and Cycling were two tabs until they became this one): the weight and body fat charts, the gym story,
@@ -215,6 +216,7 @@ const fatText = (f: FatYear) => `${pf.format(f.percent)}%${f.est ? ' (est.)' : '
 
   <div class="story">
     <Story />
+    <DrinkNote id="drink-note-movement" />
   </div>
   <MovementCycling />
   <div class="story story--future">

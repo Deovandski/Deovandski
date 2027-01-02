@@ -1,6 +1,7 @@
 ---
 import { Content } from '../../content/lust.md';
 import { url } from '../lib/url';
+import DrinkNote from './DrinkNote.astro';
 import EasterEggBanner from './reusable/EasterEggBanner.astro';
 import { branches } from '../lib/facets';
 // The other facets in Lust's branch (Philosophy): the "didn't take the bait" banner needs one of them opened first.
@@ -19,6 +20,7 @@ const siblings = (branches.find((b) => b.facets.includes('lust'))?.facets ?? [])
 
 <div class="lust" data-lust-siblings={siblings.join(' ')}>
   <Content />
+  <DrinkNote id="drink-note-lust" />
 </div>
 
 <style>

@@ -24,6 +24,7 @@ import PotatoFacet from './PotatoFacet.astro';
 import BiomarkersFacet from './BiomarkersFacet.astro';
 import { Content as CyclingSources } from '../../content/cycling/sources.md';
 import LustFacet from './LustFacet.astro';
+import DrinkNote from './DrinkNote.astro';
 import DeathFacet from './DeathFacet.astro';
 import PetsFacet from './PetsFacet.astro';
 import PhotoGrid from './reusable/PhotoGrid.astro';
@@ -1353,6 +1354,7 @@ const { only } = Astro.props;
     <div class="story">
       <FishingStory />
       <FishingMore />
+      <DrinkNote id="drink-note-fishing" />
     </div>
     <div class="critics">
       <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
@@ -1820,7 +1822,7 @@ const { only } = Astro.props;
       />
       <div id="theater-hs" role="region" aria-label="High School Theater" hidden>
         {highSchoolTheater.intro.length > 0 ? (
-          <div class="story">{highSchoolTheater.intro.map((p) => <p>{p}</p>)}</div>
+          <div class="story">{highSchoolTheater.intro.map((p) => <p set:html={p} />)}<DrinkNote id="drink-note-theater" /></div>
         ) : (
           <p class="theater-soon">Words and photos are on their way.</p>
         )}
