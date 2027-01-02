@@ -1822,7 +1822,7 @@ const { only } = Astro.props;
       />
       <div id="theater-hs" role="region" aria-label="High School Theater" hidden>
         {highSchoolTheater.intro.length > 0 ? (
-          <div class="story">{highSchoolTheater.intro.map((p) => <p>{p}</p>)}</div>
+          <div class="story">{highSchoolTheater.intro.map((p) => <p set:html={p} />)}<DrinkNote id="drink-note-theater" /></div>
         ) : (
           <p class="theater-soon">Words and photos are on their way.</p>
         )}
