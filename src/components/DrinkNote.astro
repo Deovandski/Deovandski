@@ -1,0 +1,18 @@
+---
+/**
+ * DrinkNote: the popup behind "drink" on the Lust tab and "drinks of choice" on the Fishing tab. One text for both, in
+ * content/drink-of-choice.md. It says "this tab's Links box", so a tab that shows it also lists content/lust-sources.md
+ * ("Why I drink less") in its Links box.
+ *
+ *   <DrinkNote id="drink-note-lust" />
+ *   and in the tab's Markdown: <button type="button" class="note-open" popovertarget="drink-note-lust">drink</button>
+ */
+import { Content } from '../../content/drink-of-choice.md';
+import NoteDialog from './reusable/NoteDialog.astro';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<NoteDialog id={id} label="My drink of choice"><Content /></NoteDialog>

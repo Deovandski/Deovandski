@@ -1,0 +1,3 @@
+<!-- The popup behind "drink" on the Lust tab and "drinks of choice" on the Fishing tab (src/components/DrinkNote.astro). -->
+
+These days my drink of choice is coffee, chimarrão or tea. Booze tastes good, but I've learned enough to know that for someone like me it's more poison than pleasure. Since unmasking, I finally understand what my fibromyalgia was telling me: alcohol wrecks my sleep, bad sleep is a real kick in the teeth, and it sets me up for a flare-up that drains my bandwidth. The research is in this tab's Links box, the side that disagrees included... Life is weird. Maybe even more so for autistic people?

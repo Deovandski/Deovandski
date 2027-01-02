@@ -24,6 +24,7 @@ import PotatoFacet from './PotatoFacet.astro';
 import BiomarkersFacet from './BiomarkersFacet.astro';
 import { Content as CyclingSources } from '../../content/cycling/sources.md';
 import LustFacet from './LustFacet.astro';
+import DrinkNote from './DrinkNote.astro';
 import DeathFacet from './DeathFacet.astro';
 import PetsFacet from './PetsFacet.astro';
 import PhotoGrid from './reusable/PhotoGrid.astro';
@@ -1348,11 +1349,14 @@ const { only } = Astro.props;
           ],
         },
       ]}
-    />
+    >
+      <SourceList title="Why I drink less"><LustSources /></SourceList>
+    </LinksMenu>
     <TabFacets from="fishing" />
     <div class="story">
       <FishingStory />
       <FishingMore />
+      <DrinkNote id="drink-note-fishing" />
     </div>
     <div class="critics">
       <CriticAppraisal mood="good" id="fishing-critique" summary="Overly fancy, by request"><FishCritique /></CriticAppraisal>
