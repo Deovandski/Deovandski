@@ -147,6 +147,7 @@ const picture = (tag: string) => {
   return `<button type="button" class="later later--picture" data-load="${esc(real)}" style="${esc(style)}"><span>🖼️ ${esc(alt || 'Picture')}</span><small>Press to load it from ${esc(siteOf(real))}</small></button>`;
 };
 const video = (tag: string) => {
+  if (attr(tag, 'title')) return tag; // a player drawn already, by a page inside this one
   const src = attr(tag, 'src') ?? '';
   const style = `width:${size(attr(tag, 'width') ?? '300')};height:${size(attr(tag, 'height') ?? '150')}`;
   const site = siteOf(src);
