@@ -7,6 +7,7 @@ works, it lives here; if it tells what happened to me, it stays on its own tab a
 |---|---|
 | `why.md` | The opening. |
 | `wiring.json` | The two sides and the inner council. Each line has its `text` and, in `to`, the tab it comes from (`#aviation`, or a spot in one: `#tattoo-chest`). |
+| `sides.json` | The map above the panels: which facets hang off the autistic side and which off the ADHD side, by their ids in `src/lib/facets.ts`, A to Z. A facet on both lists shows on both sides. Every tab this one pairs with needs a side, and the sides in `wiring.json` have to agree, or the build stops (`src/lib/audhdSides.ts`). |
 | `timeline.json` | The root cause analysis, oldest first: `when`, `text` (one paragraph per entry) the tabs that tell it in full (`to`, optional) and the light novel's afterwords that do (`afterwords`, optional: `vol1` to `vol4`, and `writersRoom` for the Writers' Room, from `src/lib/afterwords.ts`). |
 | `loop.md` | The loop: special interest, fizzle, coping. |
 | `survival-mode.md` | Survival mode: what trauma did to my brain, and what studies say about ours. |

@@ -78,7 +78,8 @@ Every link from one tab to another lives in the tab's **⇄ Facets** box, with o
 - **No links inside the text** (#499): a sentence in a tab's story that names another tab keeps its words, unlinked, and the
   link becomes an entry in the ⇄ Facets box whose lead borrows those words. The only exceptions: the AuDHD tab, which
   gathers what the other tabs tell, so each line of its wiring, timeline and patches ends in a chip to the tab it comes
-  from (`FacetLink`, #740, from the proposal Deo approved); links inside a game (the
+  from (`FacetLink`, #740, from the proposal Deo approved), and its map of both sides links every tab it pairs with (`HubMap`,
+  from `content/audhd/sides.json`: a new pair with AuDHD needs a side there); links inside a game (the
   Ursu Sintasus easter egg's "More of my games on the Gamer tab", which also shows on the Playground), the Links box and
   the breadcrumb.
 - **← Back to …:** a tab opened from a ⇄ Facets entry shows a "← Back to 📣 Influencer" chip under its header, until the

@@ -5,7 +5,10 @@ import { Image, getImage } from 'astro:assets';
 import DrinkNote from './DrinkNote.astro';
 import FacetLink from './FacetLink.astro';
 import Helpline from './reusable/Helpline.astro';
+import HubMap from './reusable/HubMap.astro';
+import { audhdSides, sideTitles } from '../lib/audhdSides';
 import { PERSONAL_EMAIL } from '../lib/contact';
+import { facetById } from '../lib/facets';
 import { Content as Why } from '../../content/audhd/why.md';
 import { Content as Loop } from '../../content/audhd/loop.md';
 import { Content as SurvivalMode } from '../../content/audhd/survival-mode.md';
@@ -23,6 +26,8 @@ type Line = { text: string; to?: string };
 type Side = { title: string; tattoo: string; middle?: boolean; lines: Line[] };
 type Entry = { when: string; text: string[]; to?: string[]; afterwords?: string[] };
 const sides: Side[] = wiring.sides;
+const map = audhdSides();
+const { label, icon } = facetById.get('audhd')!;
 const entries: Entry[] = timeline;
 const cards: { name: string; text: string; to?: string; afterword?: string }[] = patches;
 const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.width), format: 'webp', quality: 72 })).src;
@@ -37,6 +42,13 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
   <section>
     <h2 id="audhd-wiring">The wiring</h2>
     <p>My tattoos already tell it: one wrist per side, and a compass on the chest that listens to both.</p>
+    <div class="audhd__map">
+      <HubMap
+        hub={{ label, icon }}
+        left={{ title: sideTitles.autistic, items: map.autistic }}
+        right={{ title: sideTitles.adhd, items: map.adhd }}
+      />
+    </div>
     <div class="audhd__wiring">
       {
         sides.map((side) => (
@@ -153,6 +165,7 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
   .audhd :global(strong) { color: var(--teal); }
   .audhd ul, .audhd ol { margin: 0; padding: 0; list-style: none; }
 
+  .audhd__map { max-width: 60rem; margin: 1.5rem auto 2rem; }
   .audhd__wiring { display: grid; gap: 1rem; margin-top: 1.25rem; }
   .audhd__side { padding: 1.1rem 1.2rem 1.25rem; border: 1px solid rgba(190, 200, 209, 0.22); border-radius: 16px; }
   .audhd__side--middle { border-color: var(--teal); background: rgba(57, 197, 187, 0.07); }

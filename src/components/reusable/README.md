@@ -92,6 +92,7 @@ and a project without translations just shows the English.
 | [SlideChecklist.astro](SlideChecklist.astro) | A daily checklist of slide-to-confirm switches: hold a knob and drag it to the far end to record the time (a tap or short drag springs back), Undo for today, and a table of the last few days. Can number the switches like a pilot's checklist. Saves only in the browser and prunes older days. Built new here. | Tracker page, Inspection check (#554) |
 | [FishingDeo.astro](FishingDeo.astro) | Pixel Deo fishing from his hammock on a pier at sunset, as in Sinoi the Fisherman's Dev Mode: he says hello, dozes, gets a bite, fights the fish, holds it up, lets it go and casts again. The pier and the fish are the game's own pictures, the hammock is PixelHammock's drawing. | Home page, in the King of Hues hero |
 | [HeroCarousel.astro](HeroCarousel.astro) | A hero picture that stays put while two strips of smaller photos slide past it, in columns on its left and right (one row below it on phones), wired into it like a motherboard: a trace from each photo to a bus line, fixed traces into a border beside the main picture, light pulses running along them. With a mouse the photos sit in a shadow; pointing at one stops its strip, lights it up and lets you press it. Once in a while (1 roll in 39) comments drift across under the main picture, niconico style. Can show a random pick per visit from a pool (`perGroup`). Pauses off screen, in a background tab, while a game is open; still with reduced motion. Layout in CSS (container queries), so no shift and no script needed to show it. Built new here; the traces follow the circuit trees in the Deovandski-repo-template and Deo-Scripts banners. | Home page, King of Hues (#536) |
+| [HubMap.astro](HubMap.astro) | One thing in the middle and what connects to it on each side, a curve from every item to the middle. An item on both sides shows on both, in the same row and both colours. Drawn when the site builds. | AuDHD tab, The wiring: the facets of each side |
 | [LinkMap.astro](LinkMap.astro) | Who links to whom, many to many: every item in a column on the left and again on the right, a curve for each link. Pick an item to light up where it leads (left) or what leads to it (right); a plain-text list of every link underneath. | Facet Charts page (#499) |
 | [LinksMenu.astro](LinksMenu.astro) | A drop-down box of link buttons, built from groups of buttons and separators (a line, optionally with a centred heading), opened by its own Links button or by one on the page. Works as an open box without JavaScript. | Every tab's links, from the Links button right of ▶ Play: Developer, Author, Gamer, Influencer, Musician, Anime, BOTW, Death, Mentor, Lust, D&D, Aviation, Life Architect (text lists between dividers, #481); and every tab's ⇄ Facets box (entries, through `TabFacets`, #548) |
 | [Breadcrumb.astro](Breadcrumb.astro) | A one-line breadcrumb trail that fits its width: the text shrinks to fit, and below a smallest size (11px) the items are cut with "…" instead (full text on hover). Drawn from `items`, or filled by a script. | The home page tab header (#266) |
@@ -410,6 +411,29 @@ then dates in the page's language). A new day starts the switches over when the 
 `slidechecklist:change` (bubbling) with `{ done, total, text }` after every change, for a summary like a FastTab's. Its
 words live in the hidden `.slide-checklist__strings`. Theme with `--slide-accent`, `--slide-track`, `--slide-knob`,
 `--slide-line` and `--slide-muted`.
+
+## HubMap
+
+```astro
+---
+import HubMap from './reusable/HubMap.astro';
+---
+<HubMap
+  hub={{ label: 'AuDHD', icon: '🧠' }}
+  left={{ title: 'My autistic side', items: [{ id: 'aviation', label: 'Aviation', icon: '✈️', href: '#aviation' }, …] }}
+  right={{ title: 'My ADHD side', items: [{ id: 'cooking', label: 'Cooking', icon: '🍳', href: '#cooking' }, …] }}
+/>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `hub` | required | `{ label, icon? }`, the middle. |
+| `left`, `right` | required | `{ title, items }`; an item is `{ id, label, icon?, href }`. The same `id` on both sides makes it a shared one: those come first. |
+| `class` | | Extra class. |
+
+Every item is a link. The curves are in the page from the start and stretch with the rows, so it shows without JavaScript; a
+small script lights up an item's curves under the mouse or the keyboard, both of them for a shared one. Right-to-left
+pages swap the two sides. Theming: `--hub-map-left`, `--hub-map-right`, `--hub-map-bg`, `--hub-map-ink`, `--hub-map-gap`.
 
 ## LinkMap
 
