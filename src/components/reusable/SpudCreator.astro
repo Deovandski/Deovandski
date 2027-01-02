@@ -112,7 +112,7 @@ const characters = PRESETS.slice(6);
       CONTROLS.map((tab, i) => (
         <div class="spud__list" role="tabpanel" id={`${uid}-panel-${tab.id}`} aria-labelledby={`${uid}-tab-${tab.id}`} hidden={i !== 0} tabindex="0">
           {tab.controls.map((c) => {
-            const id = `${uid}-${c.key}`;
+            const id = `${uid}-set-${c.key}`;
             const def = DEFAULT_SPUD[c.key];
             if (c.type === 'range')
               return (
