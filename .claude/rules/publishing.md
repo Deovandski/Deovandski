@@ -33,7 +33,12 @@ red one isn't merged. Pull requests from forks don't run (see "Outside contribut
 - **The type check** is TypeScript's own `tsc`, which reads `.astro` files through `@astrojs/ts-content-mapper` (`contentMappers`
   in `tsconfig.json`, as in the template). `@emnapi/runtime` is in `devDependencies` only for it: without that version at the top
   of `node_modules`, the mapper says "convertToTsx is not a function". Try without it when Astro updates the mapper.
-- **The tests** are `scripts/test-*.mjs`: these rules, the workflows and the stored translations.
+- **The tests** are `scripts/test-*.mjs`, one file per subject: every page, the facts behind the tabs, the games, the data
+  pulls, the build's own scripts, these rules, the workflows and the stored translations. They need no build, no browser and no
+  internet, and take about 15 seconds.
+- **A new script or game gets a test in a file of its own,** on made-up data, never on a real export. The helpers are in
+  `scripts/testing/`: `site-modules.mjs` opens the site's own `.ts` and `.astro` files, `browser.mjs` is a page with a clock the
+  test turns by hand, and `workshop.mjs` runs a script in a made-up folder with made-up answers from the web.
 - **The badges in [SITE.md](../../SITE.md)** say how many tests pass and how much of `src/` and `scripts/` they run, and are drawn
   again after each merge (`.github/workflows/badges.yml`). They are there and not in README.md, because that one is Deo's GitHub
   profile. A file no test touches counts as 0%. The script is [Repo-Badges](https://github.com/Deovandski/Repo-Badges), shared by
