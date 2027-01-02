@@ -20,7 +20,7 @@ export const SAYINGS = [
   "I'm here for the deep-fried walleye",
   'Beats fishing in a blizzard. Been there',
   'Pro tip: yellow snow is not bait',
-  'None of this made my dating profile',
+  'Does this page count as my dating profile?',
   'Grab a beer and sit down, partner',
   // The website
   "You had to come find me. I'm impressed",
@@ -50,13 +50,13 @@ export const SAYINGS = [
   'Sorry about the giant light stick at the show',
   'Two Miku concerts in one year? Damn right!',
   'Tone deaf, but I can keep a beat',
-  "I don't fly the plane, but I sure ride a lot of them",
+  'Do I like planes more than fishing? Perhaps.',
   'Peeta gets his cut in cat treats',
   "It's not really camping when it's work, is it?",
   'I invented a whole writing system. As one does',
   'Fishing and naps: peanut butter and raspberry jelly',
   'Thousands of hours of games, and here I am fishing',
-  'I value still having my teeth, so I fish',
+  "It's fishing time!",
 ];
 
 /** While he holds up his catch, one at random of those that fit it: any catch, a fish, junk, or that very thing. */
