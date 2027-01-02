@@ -43,7 +43,8 @@ also what `/code-review` and Code Review check (`REVIEW.md` sends them here and 
 - **The hero** (the King of Hues, `HeroCarousel`, #536; its photos are a pool in `src/lib/heroPhotos.ts`, one per tab shown at random each visit, #542) shares the sky's settings: `src/lib/motion.ts` (`MOTION`) holds the
   speeds, frame rates, the 1 in 39 and the pause rules, and both read it, so change a number there, not in either one.
   In the middle pixel Deo fishes (`FishingDeo`): a small canvas at 15 frames a second that paints only when a pixel moved, and
-  keeps the hero's pace (`data-hc-pace`).
+  keeps the hero's pace (`data-hc-pace`). Every second, 1 in 39, something from Sinoi's home screen turns up behind him
+  (`?fishing=king` to preview; the names are in `fishing-deo/scenery.json`), and its pictures load only then.
   Each of its two photo strips moves with one `transform` animation, its traces are drawn only when its size changes, its pulses are
   CSS (`offset-path`), and it stops off screen, in a background tab and while a game is open, and slows with a tab open.
   One roll in 39 (every 3.9 s while it's moving) sends hype comments under the King (`?hue-egg` to preview; seen count

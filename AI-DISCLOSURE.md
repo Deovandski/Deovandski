@@ -31,6 +31,7 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 | `critique.md` and `critique-bad.md` in [content/](content) | Deovandski's request for a good and a bad review. | **Written by the AI**, and signed as Claude's. |
 | Data pulls ([DATA-PULLS.md](DATA-PULLS.md)) | Deovandski's own numbers: rides, games, shows, reviews, repositories. | Wrote the scripts that count them and leave the private parts out. |
 | [public/time-keeper/](public/time-keeper), and the Vraki typeface in [src/assets/fonts/](src/assets/fonts) | #HusbandOutWorld. | Copied as they are. |
+| [src/lib/deoSays.ts](src/lib/deoSays.ts) (what pixel Deo says while he fishes on the home page) | Things Deovandski wrote on this website, and a few lines of his own ("Howdy there partner!", "u stalking me?"). | **Most lines are written by the AI** in his voice, and he approved them. |
 | [src/](src), [scripts/](scripts) | Deovandski's ideas, and components shared with his other repositories. | Designed and coded. |
 
 ## Contributing
