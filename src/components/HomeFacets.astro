@@ -66,6 +66,7 @@ import { Content as AudhdDesireSources } from '../../content/audhd/sources/desir
 import { Content as AudhdExerciseSources } from '../../content/audhd/sources/exercise.md';
 import { Content as AudhdMaskingSources } from '../../content/audhd/sources/masking.md';
 import { Content as AudhdSleepSources } from '../../content/audhd/sources/sleep.md';
+import { Content as AudhdTraumaSources } from '../../content/audhd/sources/trauma.md';
 import { Content as AudhdWiringSources } from '../../content/audhd/sources/wiring.md';
 import { Content as DeathSources } from '../../content/death-sources.md';
 import { Content as AviationSources } from '../../content/aviation-sources.md';
@@ -1480,6 +1481,8 @@ const { only } = Astro.props;
         { slot: 'wiring' },
         { separator: 'Masking' },
         { slot: 'masking' },
+        { separator: 'Trauma and manipulation' },
+        { slot: 'trauma' },
         { separator: 'Coping' },
         { slot: 'coping' },
         { separator: 'Desire and novelty' },
@@ -1498,6 +1501,7 @@ const { only } = Astro.props;
     >
       <SourceList slot="wiring"><AudhdWiringSources /></SourceList>
       <SourceList slot="masking"><AudhdMaskingSources /></SourceList>
+      <SourceList slot="trauma"><AudhdTraumaSources /></SourceList>
       <SourceList slot="coping"><AudhdCopingSources /></SourceList>
       <SourceList slot="desire"><AudhdDesireSources /></SourceList>
       <SourceList slot="sleep"><AudhdSleepSources /></SourceList>

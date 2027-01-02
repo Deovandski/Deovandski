@@ -3,10 +3,13 @@
 // there says which file holds what), its studies in the tab's Links box (content/audhd/sources/).
 import { Image, getImage } from 'astro:assets';
 import FacetLink from './FacetLink.astro';
+import Helpline from './reusable/Helpline.astro';
 import { PERSONAL_EMAIL } from '../lib/contact';
 import { Content as Why } from '../../content/audhd/why.md';
 import { Content as Loop } from '../../content/audhd/loop.md';
+import { Content as SurvivalMode } from '../../content/audhd/survival-mode.md';
 import { Content as AfterTheMask } from '../../content/audhd/after-the-mask.md';
+import { Content as InnerReality } from '../../content/audhd/inner-reality.md';
 import { Content as CozyCap } from '../../content/audhd/cozy-cap.md';
 import { Content as Research } from '../../content/audhd/research.md';
 import { Content as Researchers } from '../../content/audhd/researchers.md';
@@ -80,8 +83,19 @@ const capFull = (await getImage({ src: capPhoto, width: Math.min(1800, capPhoto.
   </section>
 
   <section class="audhd__prose">
+    <h2 id="audhd-survival">Survival mode</h2>
+    <SurvivalMode />
+  </section>
+
+  <section class="audhd__prose">
     <h2 id="audhd-after">After the mask</h2>
     <AfterTheMask />
+  </section>
+
+  <section class="audhd__prose">
+    <h2 id="audhd-inner-reality">Protect your inner reality</h2>
+    <InnerReality />
+    <Helpline />
   </section>
 
   <section>
