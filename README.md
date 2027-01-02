@@ -53,7 +53,7 @@ My repos are sorted by orchestration group: the Claude project that looks after 
 
 | Repo | What it is | Tech stack | Related | Badges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|---|---|
-| [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | Godot 4.7 (GDScript), web (PWA) and Android exports; HTML, CSS, JavaScript (website) | [Website and play](https://sinoi.husbandoutworld.com/) | [![Tests](https://raw.githubusercontent.com/Deovandski/Sinoi-the-fisherman/badges/tests.svg)](https://github.com/Deovandski/Sinoi-the-fisherman/actions/workflows/pages.yml) |
+| [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) | A touch-first pixel-art fishing game set in the world of #HusbandOutWorld | Godot 4.7 (GDScript), web (PWA) and Android exports; HTML, CSS, JavaScript (website) | [Website and play](https://sinoi.husbandoutworld.com/) | [![Coverage](https://raw.githubusercontent.com/Deovandski/Sinoi-the-fisherman/badges/coverage.svg)](https://github.com/Deovandski/Sinoi-the-fisherman/actions/workflows/pages.yml)<br>[![Tests](https://raw.githubusercontent.com/Deovandski/Sinoi-the-fisherman/badges/tests.svg)](https://github.com/Deovandski/Sinoi-the-fisherman/actions/workflows/pages.yml) |
 
 ### 🚶 Claude Duet
 
