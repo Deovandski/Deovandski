@@ -3,7 +3,7 @@
 // its order comes first), reads each one from GitHub's REST API, crunches the numbers and
 // writes content/pm/github-stats.json, which is committed. The build only reads that file,
 // and the dashboard shows when it was pulled ("As of …"). Every repo counts the same (#336: active and
-// History folded together); "active" (pushed in the last 12 months) only lights that repo's lamp. All the repos are public; one pull uses about 200 requests.
+// History folded together); "active" (a commit on main in the last 12 months) only lights that repo's lamp. All the repos are public; one pull uses about 200 requests.
 //
 //   npm run github                     uses $GITHUB_TOKEN, or your `gh` login when it isn't set
 //   npm run github -- --overrides-only re-applies the overrides to the pulled file, without calling GitHub
@@ -217,6 +217,8 @@ async function repoStats(name) {
     if (w >= 0 && w < 52) lines[51 - w] = { add, del: Math.abs(del) };
   }
 
+  // The newest commit on main, not GitHub's pushed_at: that one moves with a push to any branch, badges included (#753).
+  const pushed = commits[0]?.commit?.committer?.date ?? repo.pushed_at;
   const isPr = (i) => !!i.pull_request;
   const onlyIssues = issues.filter((i) => !isPr(i));
   const prs = issues.filter(isPr);
@@ -230,9 +232,9 @@ async function repoStats(name) {
     description: repo.description ?? '',
     homepage: repo.homepage || null,
     archived: !!repo.archived,
-    active: Date.now() - Date.parse(repo.pushed_at) < 365 * 86400000,
+    active: Date.now() - Date.parse(pushed) < 365 * 86400000,
     created: repo.created_at,
-    pushed: repo.pushed_at,
+    pushed,
     stars: repo.stargazers_count,
     forks: repo.forks_count,
     languages: Object.entries(langs ?? {})

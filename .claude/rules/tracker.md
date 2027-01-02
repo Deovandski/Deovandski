@@ -100,7 +100,9 @@ button in Project Management's Links box. Each is the reusable `GitHubTracker` w
   ones a workflow makes to carry something from one repo to another (HusbandOutWorld's city views from Vraki Atlas). One
   search (`author:app/github-actions`), so it costs 1 of the 60. Dependabot's don't count. They usually close no issue, so the
   Issue/PR Tracker flags them too.
-- **🌿 Branch Tracker** (`view="branches"`): every branch besides the default one, per repo: one call per repo for its
+- **🌿 Branch Tracker** (`view="branches"`): every branch besides the default one and the ones in `ignoreBranches`
+  (`content/pm/github-repos.json`, read by the nightly script and the page; `badges`, where Repo-Badges keeps the README's
+  badge pictures, #753), per repo: one call per repo for its
   branches, one per repo with extra branches for its 100 latest pull requests and one per older branch not among them (a
   branch's pull request is the newest whose head is that branch, forks left out: open, draft, merged or closed), and one compare per branch for how many commits it is
   ahead of and behind main. About 40 calls for 21 repos and 15 branches.

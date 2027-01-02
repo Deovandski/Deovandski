@@ -29,6 +29,8 @@
  *   view      "builds", "issues", "bots" or "branches". Default "builds".
  *   bot       view="bots" only: the GitHub App whose pull requests show, by its slug. Default "github-actions".
  *   forks     count forks too. Default false.
+ *   ignoreBranches  view="branches" only: branch names to leave out in every repo, like one that only holds generated
+ *             files. Default [] (none). A snapshot has to leave them out by itself.
  *   snapshot  the address of a nightly copy of the same data (scripts/github-tracker.mjs writes one with a token, so no
  *             visitor spends their 60 calls). When set, the tracker shows it the first time it comes into view, with
  *             "From the nightly copy, taken …", and Fetch Latest Info still asks GitHub live. Default '' (none).
@@ -73,10 +75,11 @@ interface Props {
   view?: View;
   bot?: string;
   forks?: boolean;
+  ignoreBranches?: string[];
   snapshot?: string;
   class?: string;
 }
-const { user = 'Deovandski', view = 'builds', bot = 'github-actions', forks = false, snapshot = '', class: className } = Astro.props;
+const { user = 'Deovandski', view = 'builds', bot = 'github-actions', forks = false, ignoreBranches = [], snapshot = '', class: className } = Astro.props;
 const common: Record<string, string> = {
   fetching: 'Asking GitHub…',
   done: 'Up to date as of {time}.',
@@ -140,7 +143,7 @@ const strings = { ...common, ...byView[view] };
 const id = (part: string) => `ght-${user}-${view}-${part}`;
 ---
 
-<div class:list={['ght', className]} data-ght data-user={user} data-view={view} data-bot={bot} data-forks={forks ? '1' : '0'} data-snapshot={snapshot || undefined}>
+<div class:list={['ght', className]} data-ght data-user={user} data-view={view} data-bot={bot} data-forks={forks ? '1' : '0'} data-ignore-branches={ignoreBranches.length ? JSON.stringify(ignoreBranches) : undefined} data-snapshot={snapshot || undefined}>
   <div class="ght__strings" hidden data-llms-skip>{Object.entries(strings).map(([k, v]) => <span data-k={k}>{v}</span>)}</div>
   <div class="ght__bar">
     <button type="button" class="ght__fetch"><span aria-hidden="true">⟳</span> Fetch Latest Info</button>
@@ -667,6 +670,7 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
     const view = root.dataset.view || 'builds';
     const bot = root.dataset.bot || 'github-actions';
     const withForks = root.dataset.forks === '1';
+    const ignored = new Set<string>(JSON.parse(root.dataset.ignoreBranches || '[]'));
     const msg = (key: string, vars: Record<string, string | number> = {}) =>
       (root.querySelector(`.ght__strings [data-k="${key}"]`)?.textContent ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
     const lang = document.documentElement.lang || 'en';
@@ -1051,7 +1055,7 @@ const id = (part: string) => `ght-${user}-${view}-${part}`;
           names.push(...data.map((b) => b.name));
           if (data.length < 100) break;
         }
-        return { repo, names: names.filter((b) => b !== repo.default_branch) };
+        return { repo, names: names.filter((b) => b !== repo.default_branch && !ignored.has(b)) };
       });
       const withBranches = lists.filter((l) => l.names.length);
       const branches: Branch[] = withBranches.flatMap((l) => l.names.map((name) => ({ repo: l.repo, name })));

@@ -85,7 +85,8 @@ Steam, Xbox and Takeout, except that it refreshes itself (below). By hand: `npm 
   a field in the file?** Raise `VERSION` in the script, so it doesn't start from a live copy in the old shape.
 - **Which repos:** every repo Deo owns, forks left out. `content/pm/github-repos.json` only sets the order (a new repo doesn't need a line there) and is the whole list
   when the token can't list an account's repos (a Claude session). Every repo counts the same (#337 folded active and History
-  together); a repo pushed in the last 12 months only gets a lit lamp under Fleet status.
+  together); a repo with a commit on main in the last 12 months only gets a lit lamp under Fleet status (not
+  GitHub's `pushed_at`, which a push to any branch moves, #753).
 - **Public numbers only:** counts, dates, languages and weekly totals. No code, no file names, nobody else's details.
 - **Overrides** (#336): `overrides` in `content/pm/github-repos.json` corrects a repo after counting. `claudeShare: 1` marks
   Deo Keyboard Tester as all Claude (its commits have no Co-Authored-By line). `npm run github -- --overrides-only` re-applies
