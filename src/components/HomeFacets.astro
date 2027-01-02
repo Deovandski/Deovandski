@@ -74,6 +74,7 @@ import { Content as DeathSources } from '../../content/death-sources.md';
 import { Content as AviationSources } from '../../content/aviation-sources.md';
 import { Content as FamilyCrosscheckSources } from '../../content/family/crosscheck-sources.md';
 import { Content as LustSources } from '../../content/lust-sources.md';
+import { Content as LustArousalSources } from '../../content/lust-arousal-sources.md';
 import { Content as LustGymSources } from '../../content/lust-gym-sources.md';
 import { Content as FishingStory } from '../../content/fishing/story.md';
 import { Content as FishingMore } from '../../content/fishing/more.md';
@@ -2042,7 +2043,7 @@ const { only } = Astro.props;
       {only === 'lust' ? (
       <Fragment>
     <GimmickPlay tab="lust" />
-    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
+    <LinksMenu id="lust-links" toggle="external" items={[{ links: lustLinks }]}><SourceList title="From 0 to 100"><LustArousalSources /></SourceList><SourceList title="Why I drink less"><LustSources /></SourceList><SourceList title="The gym and testosterone"><LustGymSources /></SourceList></LinksMenu>
     <TabFacets from="lust" />
     <LustFacet />
   </Fragment>
