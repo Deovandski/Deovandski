@@ -14,7 +14,7 @@ So my best guess is that you have to pay attention to why you crave something, a
 
 ## From 0 to 100
 
-"She told me that I'm not as rock hard as one of her favorite toys..." This is the type of sentence that maybe most people would just gloat about or forget, but for me, it led to a lot of research to see why. Erectile dysfunction (ED) is something I never had, and I don't understand how, mentally or bodily, I would ever get that kind of thing. For me it was always the opposite: other women told me that I go from 0 to 100 unusually fast...
+A woman asked if I had taken blue pills or something to enhance. I said no, and enquired... She then showed me her favorite toy, and how I was as rock hard as it. This is the type of thing that maybe most people would just gloat about or forget, but for me, it led to a lot of research to see why. Erectile dysfunction (ED) is something I never had, and I don't understand how, mentally or bodily, I would ever get that kind of thing. For me it was always the opposite: other women told me that I go from 0 to 100 unusually fast...
 
 So, as somebody who is driven to connect the dots and build patterns, I started to look into this, to figure out if it's something in my brain's neurochemistry that allows it, or if there's something more to it with neurodivergent people. Doing some hand in hand research with Claude, this is what we found:
 
